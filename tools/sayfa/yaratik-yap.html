@@ -1,0 +1,40 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../../bestiyer/">Bestiyer</a></p>
+          <h1 id="h">Özel homebrew yaratık ve statblock oluşturucu</h1>
+          <p class="t-lead">Kendi özgün yaratığını D&amp;D 5e SRD biçiminde yaz; anında bestiyer stilinde önizle, A4 yazdır, PNG kart veya Obsidian (.md) indir.</p>
+          <form id="yaratik-form" class="form" novalidate>
+            <div class="field field--full"><label for="yy-ad">Varlık adı</label><input id="yy-ad" type="text" maxlength="60" value="Kül Bekçisi"></div>
+            <div class="field field--full"><label for="yy-tur">Boyut, tür ve yönelim</label><input id="yy-tur" type="text" maxlength="80" value="Orta boy yapay varlık, yasal tarafsız"></div>
+            <div class="field"><label for="yy-zs">Zırh Sınıfı (ZS)</label><input id="yy-zs" type="text" maxlength="30" value="15 (taş kabuk)"></div>
+            <div class="field"><label for="yy-cp">Can Puanı (CP)</label><input id="yy-cp" type="text" maxlength="30" value="52 (7d8+21)"></div>
+            <div class="field"><label for="yy-hiz">Hız</label><input id="yy-hiz" type="text" maxlength="30" value="9 m"></div>
+            <div class="field"><label for="yy-zorluk">Zorluk (CR)</label><input id="yy-zorluk" type="text" maxlength="30" value="3 (700 TP)"></div>
+            <div class="field"><label for="yy-guc">GÜÇ</label><input id="yy-guc" type="number" min="1" max="30" value="16"></div>
+            <div class="field"><label for="yy-cev">ÇEV</label><input id="yy-cev" type="number" min="1" max="30" value="12"></div>
+            <div class="field"><label for="yy-day">DAY</label><input id="yy-day" type="number" min="1" max="30" value="16"></div>
+            <div class="field"><label for="yy-zek">ZEK</label><input id="yy-zek" type="number" min="1" max="30" value="8"></div>
+            <div class="field"><label for="yy-bil">BİL</label><input id="yy-bil" type="number" min="1" max="30" value="13"></div>
+            <div class="field"><label for="yy-kar">KAR</label><input id="yy-kar" type="number" min="1" max="30" value="8"></div>
+            <div class="field field--full"><label for="yy-oz">Özellikler (her satır bir özellik)</label>
+              <textarea id="yy-oz" rows="2">Kül Bulutu: Canı yarıya indiğinde 3 m çevreyi loş dumanla kaplar.</textarea></div>
+            <div class="field field--full"><label for="yy-ey">Eylemler (her satır bir eylem)</label>
+              <textarea id="yy-ey" rows="3">Demir Gürz: Yakın silah saldırısı, +5 isabet, 10 (2d6+3) ezici hasar.
+Köz Fırlat: Menzilli saldırı (18 m), +5 isabet, 9 (2d8) ateş hasarı.</textarea></div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="yy-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="yy-kopyala">Metni kopyala</button>
+            <button class="btn btn--secondary" type="button" id="yy-md">.md indir</button>
+            <button class="btn btn--secondary" type="button" id="yy-png">PNG kart</button>
+            <button class="btn btn--secondary" type="button" id="yy-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="yy-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

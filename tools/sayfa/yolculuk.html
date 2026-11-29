@@ -1,0 +1,23 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Anadolu ve bozkır yolculuk olayları</h1>
+          <p class="t-lead">İki şehir arasındaki yolculuğu sadece "3 gün geçtiniz" diye atlama. Arazi ve mevsime göre savaş dışı sahne, hava koşulu ve oyuncu seçeneği üret.</p>
+          <form id="yol-form" class="form" novalidate>
+            <div class="field"><label for="y-arazi">Arazi</label><select id="y-arazi"></select></div>
+            <div class="field"><label for="y-mevsim">Mevsim</label><select id="y-mevsim"></select></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Yeni olay üret</button></div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="y-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--secondary" type="button" id="y-kopyala">Metni kopyala</button>
+          </div>
+          <p class="form__status" role="status" id="y-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,38 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">SRD karşılaşma zorluğu hesaplayıcı</h1>
+          <p class="t-lead">Grup seviyesi ve oyuncu sayısına göre D&amp;D 5e SRD karşılaşma dengesini (Kolay, Orta, Zor, Ölümcül) ve TP ödülünü hesapla.</p>
+          <form id="karsilasma-form" class="form" novalidate>
+            <div class="field"><label for="k-oyuncu">Oyuncu sayısı</label>
+              <input id="k-oyuncu" type="number" min="1" max="12" value="4"></div>
+            <div class="field"><label for="k-seviye">Grup seviyesi</label>
+              <input id="k-seviye" type="number" min="1" max="20" value="3"></div>
+            <div class="field field--full"><label for="k-bestiyer">80 varlıklı bestiyerden ekle</label>
+              <select id="k-bestiyer"></select></div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="button" id="k-b-ekle">Bestiyerden ekle</button>
+              <button class="btn btn--secondary" type="button" id="k-oner">Rastgele dengeli öner</button>
+            </div>
+            <div class="field"><label for="k-cr">Veya serbest Zorluk (CR)</label>
+              <select id="k-cr"></select></div>
+            <div class="field"><label for="k-adet">Adet</label>
+              <input id="k-adet" type="number" min="1" max="20" value="1"></div>
+            <div class="btn-row">
+              <button class="btn btn--secondary" type="button" id="k-c-ekle">Serbest düşman ekle</button>
+              <button class="btn btn--secondary" type="button" id="k-paylas">Bağlantıyla paylaş</button>
+              <button class="btn btn--secondary" type="button" id="k-temizle">Listeyi temizle</button>
+            </div>
+            <p class="form__status" role="status" id="k-durum"></p>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="k-ozet" class="ui ui-panel statblock" aria-live="polite"></div>
+          <h2 style="margin-top: var(--s-6);">Karşılaşmadaki düşmanlar</h2>
+          <ul id="k-liste" class="rows" style="margin-top: var(--s-3);"></ul>
+        </div>
+      </div>
+    </div>
+  </section>

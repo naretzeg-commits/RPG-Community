@@ -1,0 +1,35 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../rp-masasi/">RP Masası</a></p>
+          <h1 id="h">Yazılı RP ilişki ve fraksiyon matrisi</h1>
+          <p class="t-lead">Devletler, loncalar ve hanedanlar arasındaki ittifakları, gerginlikleri ve savaşları tek listede tut; tur başında Discord/Telegram'a kopyala.</p>
+          <form id="iliski-form" class="form" novalidate>
+            <div class="field"><label for="il-a">1. Taraf</label>
+              <input id="il-a" type="text" maxlength="60" placeholder="Örn. Doğu Beyliği" required></div>
+            <div class="field"><label for="il-b">2. Taraf</label>
+              <input id="il-b" type="text" maxlength="60" placeholder="Örn. Serbest Loncalar" required></div>
+            <div class="field"><label for="il-durum">İlişki durumu</label>
+              <select id="il-durum"></select></div>
+            <div class="field"><label for="il-not">Antlaşma / gerekçe notu</label>
+              <input id="il-not" type="text" maxlength="100" placeholder="Örn. 3 turluk ateşkes"></div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">İlişki ekle</button>
+              <button class="btn btn--secondary" type="button" id="il-ornek">Örnek yükle</button>
+            </div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div class="btn-row rapor-araclar" style="margin-bottom: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="il-kopyala">Discord / RP Masası özeti</button>
+            <button class="btn btn--secondary" type="button" id="il-png">Diyagram PNG indir</button>
+            <button class="btn btn--secondary" type="button" id="il-temizle">Temizle</button>
+          </div>
+          <p class="form__status" role="status" id="il-bilgi"></p>
+          <div id="il-svg" style="margin-bottom: var(--s-4);" aria-live="polite"></div>
+          <ul class="rows" id="il-liste" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+  </section>

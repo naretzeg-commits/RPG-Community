@@ -1,0 +1,27 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Sıfırdan kasaba ve yerleşim üretici</h1>
+          <p class="t-lead">Köy, kasaba, sınır kalesi veya liman kentini saniyeler içinde kur: yönetim biçimi, ekonomi, 3 kilit yapı, yerel gerilim ve 2 hazır macera kancası.</p>
+          <form id="kasaba-form" class="form" novalidate>
+            <div class="field field--full"><label for="ks-olcek">Yerleşim ölçeği</label><select id="ks-olcek"></select></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Yeni yerleşim üret</button></div>
+          </form>
+          <p class="t-small muted" style="margin-top: var(--s-4);">Kasabanın içindeki dükkân ve hanlar için <a class="link" href="../dukkan/">Dükkân üreticiyi</a>, NPC'ler için <a class="link" href="../npc/">NPC üreticiyi</a> kullan.</p>
+        </div>
+        <div class="span-7">
+          <div id="ks-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="ks-kopyala">Özeti kopyala</button>
+            <button class="btn btn--secondary" type="button" id="ks-md">.md indir</button>
+            <button class="btn btn--secondary" type="button" id="ks-png">PNG kart</button>
+            <button class="btn btn--secondary" type="button" id="ks-oturum">Oturuma aktar</button>
+            <button class="btn btn--secondary" type="button" id="ks-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="ks-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

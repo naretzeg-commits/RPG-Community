@@ -1,0 +1,68 @@
+// Kullanım: node tools/hepsi.mjs  →  tüm derleme betiklerini, 26 birim testini ve kalite denetimlerini sırayla çalıştırır.
+import { execFileSync } from 'node:child_process';
+
+const ADIMLAR = [
+  'build-tools.mjs',
+  'build-bestiyer.mjs',
+  'build-araclar.mjs',
+  'build-kulupler.mjs',
+  'build-kulliyat.mjs',
+  'tools/build-arama.mjs',
+  'tools/build-og.mjs',
+  'tools/build-yayin.mjs',
+  'tools/build-seo.mjs',
+  'tools/test-terimler.mjs',
+  'tools/test-duyuru.mjs',
+  'tools/test-defter.mjs',
+  'tools/test-baslangic.mjs',
+  'tools/test-sozluk.mjs',
+  'tools/test-isim.mjs',
+  'tools/test-karsilasma.mjs',
+  'tools/test-yazili-rp.mjs',
+  'tools/test-oturum.mjs',
+  'tools/test-buyuler.mjs',
+  'tools/test-evren.mjs',
+  'tools/test-bestiyer.mjs',
+  'tools/test-arama.mjs',
+  'tools/test-siniflar.mjs',
+  'tools/test-ekipman.mjs',
+  'tools/test-durumlar.mjs',
+  'tools/test-pf2e.mjs',
+  'tools/test-bolge-defteri.mjs',
+  'tools/test-yolculuk.mjs',
+  'tools/test-kanca.mjs',
+  'tools/test-fate.mjs',
+  'tools/test-cairn.mjs',
+  'tools/test-solo.mjs',
+  'tools/test-iliski.mjs',
+  'tools/test-takvim.mjs',
+  'tools/test-masa-plani.mjs',
+  'tools/test-esyalar.mjs',
+  'tools/test-dukkan.mjs',
+  'tools/test-kasaba.mjs',
+  'tools/test-kriz.mjs',
+  'tools/test-soyagaci.mjs',
+  'tools/test-bes-oda.mjs',
+  'tools/test-yaratik-yap.mjs',
+  'tools/test-pano.mjs',
+  'tools/test-kampanya.mjs',
+  'tools/test-gecmis.mjs',
+  'tools/test-seviye.mjs',
+  'tools/test-oyuncu-notu.mjs',
+  'tools/test-kulliyat.mjs',
+  'tools/test-tasvir.mjs',
+  'tools/test-paket.mjs',
+  'tools/test-senaryolar.mjs',
+  'tools/test-discord-duyuru.mjs',
+  'tools/baglanti-kontrol.mjs',
+  'tools/denetle.mjs',
+  'tools/denetle-a11y.mjs',
+  'tools/boyut-kontrol.mjs',
+];
+
+for (const betik of ADIMLAR) {
+  console.log(`\n→ node ${betik}`);
+  execFileSync(process.execPath, [betik], { stdio: 'inherit' });
+}
+
+console.log('\nTüm derlemeler, 43 birim testi ve kalite denetimleri geçti.');

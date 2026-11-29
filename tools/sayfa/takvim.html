@@ -1,0 +1,33 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Kurgusal takvim ve kronoloji üretici</h1>
+          <p class="t-lead">Oyun evrenin için 12 aylık takvim, bayram günleri ve kronoloji belgesi çıkar; kopyala veya A4 yazdır.</p>
+          <form id="takvim-form" class="form" novalidate>
+            <div class="field field--full"><label for="tk-evren">Evren adı</label>
+              <input id="tk-evren" type="text" maxlength="70" value="Kızılbozkır Beylikleri"></div>
+            <div class="field"><label for="tk-tema">Takvim teması</label>
+              <select id="tk-tema"></select></div>
+            <div class="field"><label for="tk-yil">Güncel yıl</label>
+              <input id="tk-yil" type="number" min="1" max="99999" value="1240"></div>
+            <div class="field"><label for="tk-gun">Ay başına gün sayısı</label>
+              <input id="tk-gun" type="number" min="20" max="40" value="30"></div>
+            <div class="field field--full"><label for="tk-olay">Kronoloji olayları (her satır bir olay)</label>
+              <textarea id="tk-olay" rows="4" maxlength="800">1180 — Büyük Kış ve Kervansaraylar Birliği'nin kuruluşu
+1215 — Kızılgeçit Antlaşması'nın imzalanması
+1240 — Oyunun başlangıcı</textarea></div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="tk-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="tk-kopyala">Takvimi kopyala</button>
+            <button class="btn btn--secondary" type="button" id="tk-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="tk-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

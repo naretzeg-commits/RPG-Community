@@ -1,0 +1,33 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../sistemler/">Sistemler</a></p>
+          <h1 id="h">Solo FRP rehberi ve Ironsworn yemin defteri</h1>
+          <p class="t-lead">Grup bulamadığın akşam tek başına oynayabileceğin Ironsworn (CC BY 4.0) sisteminin temel döngüsü ve yerel kayıtlı 10 kutuluk Demir Yemin (Vow) defteri.</p>
+          <form id="solo-form" class="form" novalidate>
+            <div class="field field--full"><label for="sl-baslik">Demir Yemin (Hedef)</label>
+              <input id="sl-baslik" type="text" maxlength="90" placeholder="Örn. Kayıp kervanı kış gelmeden bul" required></div>
+            <div class="field"><label for="sl-derece">Zorluk derecesi</label>
+              <select id="sl-derece"></select></div>
+            <div class="field"><label for="sl-not">Kısa not (isteğe bağlı)</label>
+              <input id="sl-not" type="text" maxlength="100" placeholder="Örn. İlk ipucu Demirkale'de"></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Yemin ekle</button></div>
+          </form>
+          <p class="t-small muted" style="margin-top: var(--s-4);">Yeminlerin yalnızca bu tarayıcıda saklanır. Toplu yedek için <a class="link" href="../yedek/">Merkezi yedekleme</a> aracını kullan.</p>
+        </div>
+        <div class="span-7">
+          <p class="form__status" role="status" id="sl-durum"></p>
+          <ul class="rows" id="sl-liste" aria-live="polite"></ul>
+          <div class="prose" style="margin-top: var(--s-6);">
+            <h2>Solo FRP 3 adımda nasıl oynanır?</h2>
+            <ul>
+              <li><b>1. Bir yemin et:</b> Karakterinin peşine düşeceği somut bir hedef belirle ve zorluk derecesini seç.</li>
+              <li><b>2. Sahneyi kur, soruyu sor:</b> "Burada kim var?" veya "Kapı kilitli mi?" gibi belirsiz soruları kâhin tablosuna (Evet/Hayır) ya da fiziksel zarlarına sor.</li>
+              <li><b>3. İlerleme işaretle:</b> Her dönüm noktasında yemin çubuğunda bir adım ilerle; yeterince kutu dolunca yemini tamamlamayı dene.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

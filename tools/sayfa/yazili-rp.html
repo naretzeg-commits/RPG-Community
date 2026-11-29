@@ -1,0 +1,81 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Yazılı RP şablon ve biçimlendirici</h1>
+          <p class="t-lead">Discord, Telegram ve Facebook yazılı RP'leri için karakter kartı, ülke RP tur hamlesi ve RP sunucu ilanı hazırla, tek tıkla kopyala.</p>
+          <form id="yrp-form" class="form" novalidate>
+            <div class="field"><label for="y-sablon">Şablon türü</label>
+              <select id="y-sablon">
+                <option value="hamle">Ülke / Devlet RP tur hamlesi</option>
+                <option value="karakter">Edebi / Karakter RP biyografi kartı</option>
+                <option value="antlasma">Diplomasi antlaşması / Ferman</option>
+                <option value="ozet">Bölüm / Tur özeti (Recap)</option>
+                <option value="ilan">RP sunucu / grup ilanı</option>
+              </select></div>
+            <div class="field"><label for="y-platform">Hedef platform biçimi</label>
+              <select id="y-platform">
+                <option value="discord">Discord (Markdown + spoiler)</option>
+                <option value="telegram">Telegram (kalın başlıklar)</option>
+                <option value="facebook">Facebook (düz metin)</option>
+              </select></div>
+
+            <div id="alan-hamle" class="field--full form">
+              <div class="field"><label for="h-taraf">Devlet / Taraf adı</label><input id="h-taraf" type="text" placeholder="Örn. Anadolu Selçuklu Devleti"></div>
+              <div class="field"><label for="h-tur">Tur numarası</label><input id="h-tur" type="text" value="1"></div>
+              <div class="field field--full"><label for="h-eko">Ekonomi ve yatırım</label><textarea id="h-eko" rows="2" placeholder="Kervansaray inşası, vergi düzenlemesi..."></textarea></div>
+              <div class="field field--full"><label for="h-dip">Diplomasi</label><textarea id="h-dip" rows="2" placeholder="Elçi gönderimi, ticaret antlaşması..."></textarea></div>
+              <div class="field field--full"><label for="h-ask">Askeriye ve hareket</label><textarea id="h-ask" rows="2" placeholder="Sınır garnizonu takviyesi..."></textarea></div>
+              <div class="field field--full"><label for="h-ic">İç işleri ve reform</label><textarea id="h-ic" rows="2"></textarea></div>
+              <div class="field field--full"><label for="h-gizli">Gizli hamle (yalnızca GM)</label><textarea id="h-gizli" rows="2" placeholder="Discord'da otomatik ||spoiler|| içine alınır"></textarea></div>
+            </div>
+
+            <div id="alan-karakter" class="field--full form" hidden>
+              <div class="field"><label for="k-ad">Karakter adı</label><input id="k-ad" type="text" placeholder="Örn. Demir"></div>
+              <div class="field"><label for="k-unvan">Lakap / Rol</label><input id="k-unvan" type="text" placeholder="Örn. Kervan Kılavuzu"></div>
+              <div class="field"><label for="k-yas">Yaş</label><input id="k-yas" type="text" placeholder="28"></div>
+              <div class="field"><label for="k-koken">Köken / Halk</label><input id="k-koken" type="text" placeholder="Orta Anadolu"></div>
+              <div class="field field--full"><label for="k-gor">Görünüş</label><textarea id="k-gor" rows="2"></textarea></div>
+              <div class="field field--full"><label for="k-kis">Kişilik ve hedef</label><textarea id="k-kis" rows="2"></textarea></div>
+              <div class="field field--full"><label for="k-gec">Geçmiş</label><textarea id="k-gec" rows="3"></textarea></div>
+            </div>
+
+            <div id="alan-ilan" class="field--full form" hidden>
+              <div class="field field--full"><label for="il-ad">RP adı</label><input id="il-ad" type="text" placeholder="Örn. 13. Yüzyıl Anadolu RP"></div>
+              <div class="field"><label for="il-tur">RP türü</label><input id="il-tur" type="text" value="Ülke / Devlet Yönetimi RP"></div>
+              <div class="field"><label for="il-donem">Dönem / Evren</label><input id="il-donem" type="text" placeholder="1240, Anadolu"></div>
+              <div class="field field--full"><label for="il-ozet">Kısa hikâye ve ton</label><textarea id="il-ozet" rows="3"></textarea></div>
+              <div class="field field--full"><label for="il-kural">Temel kurallar</label><textarea id="il-kural" rows="2" placeholder="48 saatte 1 tur, metagaming yasak..."></textarea></div>
+              <div class="field field--full"><label for="il-bag">Katılım bağlantısı</label><input id="il-bag" type="text" placeholder="https://discord.gg/..."></div>
+            </div>
+
+            <div id="alan-antlasma" class="field--full form" hidden>
+              <div class="field field--full"><label for="an-bas">Antlaşma / Ferman adı</label><input id="an-bas" type="text" placeholder="Örn. Kızılırmak Ticaret Antlaşması"></div>
+              <div class="field"><label for="an-tar">Taraflar</label><input id="an-tar" type="text" placeholder="Konya Sultanlığı & Trabzon"></div>
+              <div class="field"><label for="an-sur">Geçerlilik süresi</label><input id="an-sur" type="text" placeholder="4 tur (1 yıl)"></div>
+              <div class="field field--full"><label for="an-mad">Maddeler (her satıra bir madde)</label><textarea id="an-mad" rows="4" placeholder="Gümrük vergisi %5'e düşürülür&#10;Kervan güvenliği ortak sağlanır"></textarea></div>
+              <div class="field field--full"><label for="an-muh">İmza / Mühür</label><input id="an-muh" type="text" placeholder="Divan Mührü · Tur 4"></div>
+            </div>
+
+            <div id="alan-ozet" class="field--full form" hidden>
+              <div class="field"><label for="oz-tur">Tur / Bölüm no</label><input id="oz-tur" type="text" value="1"></div>
+              <div class="field"><label for="oz-tar">Oyun içi tarih</label><input id="oz-tar" type="text" placeholder="Bahar 1241"></div>
+              <div class="field field--full"><label for="oz-ol">Öne çıkan olaylar (satır satır)</label><textarea id="oz-ol" rows="3"></textarea></div>
+              <div class="field field--full"><label for="oz-son">Sonuçlar ve değişimler (satır satır)</label><textarea id="oz-son" rows="3"></textarea></div>
+              <div class="field field--full"><label for="oz-sir">Sonraki tur beklentisi / son teslim</label><input id="oz-sir" type="text" placeholder="Hamleler Pazar 22:00'ye kadar GM'ye gönderilir."></div>
+            </div>
+          </form>
+        </div>
+        <div class="span-7 metin">
+          <h2><label for="y-cikti">Paylaşmaya hazır metin</label></h2>
+          <textarea id="y-cikti" readonly rows="16"></textarea>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="button" id="y-kopyala">Metni kopyala</button>
+            <a class="btn btn--secondary" href="../rp-masasi/">RP Masası'nı aç</a>
+          </div>
+          <p class="form__status" role="status" id="y-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

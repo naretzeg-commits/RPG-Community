@@ -1,0 +1,36 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose rapor-araclar">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Yazdırılabilir A4 masa materyalleri</h1>
+          <p class="t-lead">Kulüp etkinliklerinde ve ilk oyun masalarında doğrudan yazıcıdan çıkarıp masaya koyabileceğin 4 hazır A4 baskı seti.</p>
+          <form id="yazdir-form" class="form" novalidate>
+            <div class="field field--full"><label for="yz-tur">Baskı seti seç</label>
+              <select id="yz-tur">
+                <option value="xkart">X-Kartı (katlanabilir masa kartı)</option>
+                <option value="hizli">Yeni oyuncu D&amp;D 5e SRD hızlı başvuru kartı</option>
+                <option value="karakter">4 hazır 1. seviye SRD karakter baskı seti</option>
+                <option value="tabela">Kulüp masa tabelası (özelleştirilebilir)</option>
+              </select></div>
+            <div id="yz-tabela-alan" class="field--full form" hidden>
+              <div class="field field--full"><label for="yz-kulup">Kulüp adı</label>
+                <input id="yz-kulup" type="text" value="Örnek Üniversite FRP Kulübü"></div>
+              <div class="field"><label for="yz-masa">Masa no / başlık</label>
+                <input id="yz-masa" type="text" value="Masa 1"></div>
+              <div class="field"><label for="yz-sistem">Oyun sistemi</label>
+                <input id="yz-sistem" type="text" value="D&amp;D 5e (Yeni Başlayan)"></div>
+              <div class="field field--full"><label for="yz-not">Alt not (Discord / iletişim)</label>
+                <input id="yz-not" type="text" value="Kuralları bilmene gerek yok · İlk oyununa hoş geldin"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="button" id="yz-bas">Yazdır veya PDF kaydet</button>
+            </div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="yz-onizleme" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>

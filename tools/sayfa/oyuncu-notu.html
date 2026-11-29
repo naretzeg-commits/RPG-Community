@@ -1,0 +1,28 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Oyuncu oturum notu ve ganimet bölüştürücü</h1>
+          <p class="t-lead">Grup hazinesini (altın, gümüş, bakır) oyuncu sayısına kusursuz böl; çantanı ve oturum notlarını tarayıcında sakla.</p>
+          <form id="oyuncu-form" class="form" novalidate>
+            <div class="field field--full"><label for="on-kar">Karakter adı</label><input id="on-kar" type="text" maxlength="60" value="Selim"></div>
+            <div class="field"><label for="on-ap">Altın (ap)</label><input id="on-ap" type="number" min="0" value="125"></div>
+            <div class="field"><label for="on-gp">Gümüş (gp)</label><input id="on-gp" type="number" min="0" value="40"></div>
+            <div class="field"><label for="on-bp">Bakır (bp)</label><input id="on-bp" type="number" min="0" value="15"></div>
+            <div class="field"><label for="on-kisi">Oyuncu sayısı</label><input id="on-kisi" type="number" min="1" max="20" value="4"></div>
+            <div class="field field--full"><label for="on-env">Çanta ve ganimet eşyaları</label><textarea id="on-env" rows="3" placeholder="Örn. 2 İyileştirme İksiri, eski gümüş anahtar"></textarea></div>
+            <div class="field field--full"><label for="on-not">Oturum notları ve ipuçları</label><textarea id="on-not" rows="4" placeholder="Örn. Hancı Davut bize kuzey geçidindeki kurganı anlattı..."></textarea></div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="on-ozet" class="ui ui-panel statblock" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="on-kopyala">Notu kopyala</button>
+            <button class="btn btn--secondary" type="button" id="on-md">.md indir</button>
+          </div>
+          <p class="form__status" role="status" id="on-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

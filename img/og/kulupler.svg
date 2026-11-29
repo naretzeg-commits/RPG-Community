@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#101010"/>
+  <rect x="36" y="36" width="1128" height="558" fill="none" stroke="#2f2f2f" stroke-width="2"/>
+  <rect x="36" y="36" width="1128" height="8" fill="#d96b38"/>
+  <text x="84" y="130" fill="#d96b38" font-family="system-ui,sans-serif" font-size="24" font-weight="700" letter-spacing="2">RPG COMMUNITY · TÜRKİYE KULÜP HARİTASI</text>
+  <text x="84" y="270" fill="#f1efec" font-family="system-ui,sans-serif" font-size="60" font-weight="800">İl İl Türkiye FRP Kulüpleri</text>
+  <text x="84" y="350" fill="#b4afa8" font-family="system-ui,sans-serif" font-size="28">Üniversite kulüpleri, masa kafeleri ve dernekler. Kulübünü ücretsiz haritaya ekle.</text>
+  <text x="84" y="540" fill="#8f8a83" font-family="ui-monospace,monospace" font-size="22">Ücretsiz · Kayıt gerekmez · Yalnızca açık lisans (SRD / ORC / CC)</text>
+</svg>

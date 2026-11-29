@@ -1,0 +1,21 @@
+name: Denetle ve Test Et
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Derleme, test, bağlantı, a11y ve boyut denetimi
+        run: node tools/hepsi.mjs

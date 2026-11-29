@@ -1,0 +1,31 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Kampanya görev ve tehdit saatleri</h1>
+          <p class="t-lead">Uzun kampanyalarda kötülerin planlarını, yaklaşan felaketleri veya lonca itibarını 4, 6 ya da 8 dilimli görsel saatlerle takip et.</p>
+          <form id="kamp-form" class="form" novalidate>
+            <div class="field field--full"><label for="km-ad">Saat veya görev adı</label>
+              <input id="km-ad" type="text" maxlength="80" placeholder="Örn. Sınır Kalesinin Kuşatması" required></div>
+            <div class="field"><label for="km-dilim">Dilim sayısı</label>
+              <select id="km-dilim"><option value="4">4 dilim (Hızlı)</option><option value="6" selected>6 dilim (Orta)</option><option value="8">8 dilim (Uzun)</option></select></div>
+            <div class="field"><label for="km-not">Tetikleyici / sonuç notu</label>
+              <input id="km-not" type="text" maxlength="100" placeholder="Örn. Dolunca kale düşer"></div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">Saat ekle</button>
+              <button class="btn btn--secondary" type="button" id="km-ornek">Örnek yükle</button>
+            </div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div class="btn-row rapor-araclar" style="margin-bottom: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="km-kopyala">Markdown kopyala</button>
+            <button class="btn btn--secondary" type="button" id="km-md">.md indir</button>
+          </div>
+          <p class="form__status" role="status" id="km-durum"></p>
+          <ul class="rows" id="km-liste" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+  </section>

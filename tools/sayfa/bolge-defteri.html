@@ -1,0 +1,40 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../rp-masasi/">RP Masası</a></p>
+          <h1 id="h">Yazılı RP bölge ve harita defteri</h1>
+          <p class="t-lead">Eyaletleri, sınırları, kaynakları ve güncel durumu tek defterde tut; Discord, Telegram veya Facebook grubuna tek tıkla kopyala.</p>
+          <form id="bolge-form" class="form" novalidate>
+            <div class="field field--full"><label for="bd-evren">Evren veya oyun adı</label>
+              <input id="bd-evren" type="text" maxlength="80" value="Anadolu 1240 — Sınır Defteri"></div>
+            <div class="field"><label for="bd-ad">Bölge / eyalet adı</label>
+              <input id="bd-ad" type="text" maxlength="60" placeholder="Örn. Kızılgeçit Sancağı" required></div>
+            <div class="field"><label for="bd-sahip">Kontrol eden taraf</label>
+              <input id="bd-sahip" type="text" maxlength="60" placeholder="Örn. Doğu Beyliği"></div>
+            <div class="field"><label for="bd-baskent">Merkez / başkent</label>
+              <input id="bd-baskent" type="text" maxlength="60" placeholder="Örn. Demirkale"></div>
+            <div class="field"><label for="bd-kaynak">Başlıca kaynaklar</label>
+              <input id="bd-kaynak" type="text" maxlength="80" placeholder="Örn. Demir, tuz, liman"></div>
+            <div class="field field--full"><label for="bd-sinir">Sınırlar ve geçitler</label>
+              <input id="bd-sinir" type="text" maxlength="100" placeholder="Örn. Kuzeyde dağ geçidi, güneyde nehir"></div>
+            <div class="field field--full"><label for="bd-durum">Güncel durum / olay</label>
+              <input id="bd-durum" type="text" maxlength="100" placeholder="Örn. Ateşkes, kuşatma, kıtlık"></div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">Bölge ekle</button>
+              <button class="btn btn--secondary" type="button" id="bd-ornek">Örnek yükle</button>
+            </div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div class="btn-row rapor-araclar" style="margin-bottom: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="bd-kopyala">Discord / Telegram özeti kopyala</button>
+            <button class="btn btn--secondary" type="button" id="bd-json">JSON indir</button>
+            <button class="btn btn--secondary" type="button" id="bd-temizle">Tümünü temizle</button>
+          </div>
+          <p class="form__status" role="status" id="bd-durum-bilgi"></p>
+          <ul class="rows" id="bd-liste" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+  </section>

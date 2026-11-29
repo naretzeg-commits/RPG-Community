@@ -1,0 +1,34 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../sistemler/">Sistemler</a></p>
+          <h1 id="h">Fate Condensed yön ve karakter hazırlayıcı</h1>
+          <p class="t-lead">Hikâye odaklı Fate Condensed (CC BY 3.0) için Ana Kavram, Sorun, İlişki yönlerini ve beceri piramidini dakikalar içinde hazırla; A4 yazdır veya kopyala.</p>
+          <form id="fate-form" class="form" novalidate>
+            <div class="field field--full"><label for="ft-ad">Karakter adı</label>
+              <input id="ft-ad" type="text" maxlength="60" value="Selim Kaya"></div>
+            <div class="field field--full"><label for="ft-ana">Ana Kavram (High Concept)</label>
+              <input id="ft-ana" type="text" maxlength="100"></div>
+            <div class="field field--full"><label for="ft-sorun">Sorun (Trouble)</label>
+              <input id="ft-sorun" type="text" maxlength="100"></div>
+            <div class="field field--full"><label for="ft-bag">İlişki / Bağ yönü</label>
+              <input id="ft-bag" type="text" maxlength="100"></div>
+            <div class="field field--full"><label for="ft-numara">Numara (Stunt)</label>
+              <textarea id="ft-numara" rows="2" maxlength="200"></textarea></div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="button" id="ft-uret">Rastgele taslak üret</button>
+            </div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="ft-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="ft-kopyala">Karakteri kopyala</button>
+            <button class="btn btn--secondary" type="button" id="ft-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="ft-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

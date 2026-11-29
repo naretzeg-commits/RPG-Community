@@ -1,0 +1,37 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../rp-masasi/">RP Masası</a></p>
+          <h1 id="h">Hanedan ve karakter soy ağacı şablonu</h1>
+          <p class="t-lead">Ülke RP ve edebi RP'ler için 3 kuşaklık hanedan soy ağacı kur; canlı SVG şemayı PNG olarak indir ya da Discord/Telegram metni olarak kopyala.</p>
+          <form id="soy-form" class="form" novalidate>
+            <div class="field field--full"><label for="sy-baslik">Hanedan veya aile adı</label>
+              <input id="sy-baslik" type="text" maxlength="70" value="Kızılgeçit Hanedanı"></div>
+            <div class="field"><label for="sy-ad">Karakter adı</label>
+              <input id="sy-ad" type="text" maxlength="50" placeholder="Örn. Emir Kaya" required></div>
+            <div class="field"><label for="sy-unvan">Unvan / rol</label>
+              <input id="sy-unvan" type="text" maxlength="50" placeholder="Örn. Sınır Komutanı"></div>
+            <div class="field"><label for="sy-kusak">Kuşak</label>
+              <select id="sy-kusak"><option value="1">1. Kuşak (Kurucular)</option><option value="2" selected>2. Kuşak (Mevcut)</option><option value="3">3. Kuşak (Varisler)</option></select></div>
+            <div class="field"><label for="sy-durum">Durum</label>
+              <select id="sy-durum"><option>Yaşıyor</option><option>Kayıp</option><option>Merhum</option></select></div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">Üye ekle</button>
+              <button class="btn btn--secondary" type="button" id="sy-ornek">Örnek yükle</button>
+            </div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div class="btn-row rapor-araclar" style="margin-bottom: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="sy-png">Soy ağacı PNG indir</button>
+            <button class="btn btn--secondary" type="button" id="sy-kopyala">Metni kopyala</button>
+            <button class="btn btn--secondary" type="button" id="sy-temizle">Temizle</button>
+          </div>
+          <p class="form__status" role="status" id="sy-bilgi"></p>
+          <div id="sy-svg" style="margin-bottom: var(--s-4);" aria-live="polite"></div>
+          <ul class="rows" id="sy-liste"></ul>
+        </div>
+      </div>
+    </div>
+  </section>

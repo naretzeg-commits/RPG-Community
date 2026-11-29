@@ -1,0 +1,34 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../oturum/">Oturum kâğıdı</a></p>
+          <h1 id="h">Tek ekranda GM çalışma masası</h1>
+          <p class="t-lead">Sekme sekme gezmeden tek ekranda oturum hazırla: sol panelden NPC, dükkân, kasaba, yolculuk, ilan panosu veya kanca üretip anında sağdaki kampanya dosyana ekle.</p>
+          <form id="cm-form" class="form" novalidate>
+            <div class="field field--full"><label for="cm-baslik">Oturum / dosya başlığı</label>
+              <input id="cm-baslik" type="text" maxlength="80" value="Yeni Oturum Çalışma Dosyası"></div>
+          </form>
+          <div class="btn-row" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" data-ekle="kanca">+ Macera kancası</button>
+            <button class="btn btn--secondary" type="button" data-ekle="npc">+ NPC</button>
+            <button class="btn btn--secondary" type="button" data-ekle="kasaba">+ Kasaba</button>
+            <button class="btn btn--secondary" type="button" data-ekle="dukkan">+ Dükkân / Han</button>
+            <button class="btn btn--secondary" type="button" data-ekle="yolculuk">+ Yolculuk olayı</button>
+            <button class="btn btn--secondary" type="button" data-ekle="pano">+ İlan panosu</button>
+          </div>
+          <p class="t-small muted" style="margin-top: var(--s-4);">Tüm eklediklerin bu tarayıcıda saklanır. İstediğin bloğu silebilir, tek tıkla A4 yazdırabilir veya Obsidian (.md) indirebilirsin.</p>
+        </div>
+        <div class="span-7">
+          <div class="btn-row rapor-araclar" style="margin-bottom: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="cm-kopyala">Markdown kopyala</button>
+            <button class="btn btn--secondary" type="button" id="cm-md">Obsidian (.md) indir</button>
+            <button class="btn btn--secondary" type="button" id="cm-yazdir">A4 yazdır</button>
+            <button class="btn btn--secondary" type="button" id="cm-temizle">Dosyayı temizle</button>
+          </div>
+          <p class="form__status rapor-araclar" role="status" id="cm-durum"></p>
+          <article class="rapor" id="cm-dosya" aria-live="polite"></article>
+        </div>
+      </div>
+    </div>
+  </section>

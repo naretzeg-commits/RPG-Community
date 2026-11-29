@@ -1,0 +1,63 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <h1 id="h">Etkinlik defteri ve faaliyet raporu</h1>
+          <p class="t-lead">Etkinliklerini deftere yaz, dönem sonunda faaliyet raporu taslağı hazır olsun.</p>
+          <form id="defter-form" class="form" novalidate>
+            <input type="hidden" id="e-id" name="id">
+            <div class="field"><label for="e-baslik">Etkinlik adı</label>
+              <input id="e-baslik" name="baslik" type="text" autocomplete="off" maxlength="120" required aria-describedby="e-baslik-h">
+              <p class="field__error" id="e-baslik-h" hidden>Etkinliğin adını yaz.</p></div>
+            <div class="field"><label for="e-tur">Etkinlik türü</label><select id="e-tur" name="tur"></select></div>
+            <div class="field"><label for="e-tarih">Tarih</label>
+              <input id="e-tarih" name="tarih" type="date" required aria-describedby="e-tarih-h">
+              <p class="field__error" id="e-tarih-h" hidden>Etkinliğin tarihini seç.</p></div>
+            <div class="field"><label for="e-yer">Yer</label>
+              <input id="e-yer" name="yer" type="text" autocomplete="off" maxlength="120"></div>
+            <div class="field"><label for="e-katilimci">Katılımcı sayısı</label>
+              <input id="e-katilimci" name="katilimci" type="text" inputmode="numeric" autocomplete="off" maxlength="5"></div>
+            <div class="field"><label for="e-ozet">Kısa özet</label>
+              <textarea id="e-ozet" name="ozet" rows="3" maxlength="1200"></textarea></div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit" id="kaydet">Deftere kaydet</button>
+              <button class="btn btn--secondary" type="button" id="vazgec" hidden>Vazgeç</button>
+            </div>
+            <p class="form__status" role="status" id="durum"></p>
+            <p class="t-small muted">Üye adı ya da kişisel bilgi yazma: sadece etkinlik bilgisi ve katılımcı sayısı. Kayıtlar bu tarayıcıda saklanır, hiçbir yere gönderilmez. Tarayıcı verilerini silersen kayıtlar da gider, bu yüzden düzenli yedek indir.</p>
+          </form>
+        </div>
+        <div class="span-7">
+          <div class="ui ui-panel il-panel">
+            <div class="field"><label for="k-ad">Kulüp adı</label>
+              <input id="k-ad" type="text" autocomplete="off" maxlength="90"></div>
+            <div class="defter-donem">
+              <div class="field"><label for="donem-bas">Dönem başlangıcı</label><input id="donem-bas" type="date"></div>
+              <div class="field"><label for="donem-bit">Dönem bitişi</label><input id="donem-bit" type="date"></div>
+            </div>
+            <p id="ozet-satiri" class="t-small" aria-live="polite"></p>
+            <ul id="liste" class="defter-liste"></ul>
+            <p id="gizli-not" class="t-small muted" hidden></p>
+            <div class="defter-eylem">
+              <button type="button" id="yedek-indir">Yedek indir (.json)</button>
+              <button type="button" id="yedek-yukle">Yedek yükle</button>
+              <button type="button" id="csv-indir">Excel için indir (.csv)</button>
+              <input type="file" id="yedek-dosya" accept="application/json,.json" hidden>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="rapor-bolum" aria-labelledby="rapor-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="rapor-h">Faaliyet raporu taslağı. <span class="muted">Seçili dönemin kayıtlarından.</span></h2></div>
+      <div class="rapor-araclar btn-row">
+        <button class="btn btn--primary" type="button" id="yazdir">Yazdır ya da PDF kaydet</button>
+        <button class="btn btn--secondary" type="button" id="word">Word için indir (.doc)</button>
+        <button class="btn btn--secondary" type="button" id="rapor-kopya">Metni kopyala</button>
+      </div>
+      <p class="t-small muted rapor-araclar">Bu bir resmî form değildir. Üniversitenin SKS birimi ya da derneğin kendi şablonu farklıysa metni oraya taşı.</p>
+      <article id="rapor" class="rapor" aria-label="Faaliyet raporu taslağı"></article>
+    </div>
+  </section>

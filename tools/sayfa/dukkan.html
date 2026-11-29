@@ -1,0 +1,27 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Dükkân, han ve tüccar üretici</h1>
+          <p class="t-lead">Oyuncular aniden bir demirciye, simyacıya ya da hana mı girdi? İşletmeci kişiliği, pazarlık ZD'si, gizli kanca ve SRD fiyatlı stok listesi tek tıkla hazır.</p>
+          <form id="dukkan-form" class="form" novalidate>
+            <div class="field field--full"><label for="dk-tur">Mekân türü</label><select id="dk-tur"></select></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Yeni mekân üret</button></div>
+          </form>
+          <p class="t-small muted" style="margin-top: var(--s-4);">Tüm temel silah ve zırh fiyatları için <a class="link" href="../ekipman/">SRD ekipman rehberine</a> bak.</p>
+        </div>
+        <div class="span-7">
+          <div id="dk-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="dk-kopyala">Özeti kopyala</button>
+            <button class="btn btn--secondary" type="button" id="dk-md">.md indir</button>
+            <button class="btn btn--secondary" type="button" id="dk-png">PNG kart</button>
+            <button class="btn btn--secondary" type="button" id="dk-oturum">Oturuma aktar</button>
+            <button class="btn btn--secondary" type="button" id="dk-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="dk-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

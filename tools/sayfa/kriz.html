@@ -1,0 +1,27 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../rp-masasi/">RP Masası</a></p>
+          <h1 id="h">Ülke RP turluk kriz ve olay üretici</h1>
+          <p class="t-lead">Yazılı RP turlarını tekdüzelikten çıkar: kıtlık, sınır çatışması, saray entrikası veya doğal afet olayını A/B/C karar seçenekleriyle üret, tek tıkla Discord/Telegram'a yapıştır.</p>
+          <form id="kriz-form" class="form" novalidate>
+            <div class="field field--full"><label for="kr-ulke">Etkilenen ülke veya hanedan</label>
+              <input id="kr-ulke" type="text" maxlength="60" value="Doğu Beyliği"></div>
+            <div class="field field--full"><label for="kr-tur">Kriz kategorisi</label>
+              <select id="kr-tur"></select></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Yeni kriz olayı üret</button></div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="kr-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="kr-kopyala">Discord / Telegram metni kopyala</button>
+            <button class="btn btn--secondary" type="button" id="kr-md">.md indir</button>
+            <button class="btn btn--secondary" type="button" id="kr-png">PNG kart</button>
+          </div>
+          <p class="form__status" role="status" id="kr-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

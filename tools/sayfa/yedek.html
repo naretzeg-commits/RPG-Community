@@ -1,0 +1,30 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Merkezi veri yedekleme ve geri yükleme</h1>
+          <p class="t-lead">Bu sitedeki tüm araçlar verilerini yalnızca kendi tarayıcında (<code>localStorage</code>) saklar. Tüm kayıtlarını (RP Masası, oturum notları, etkinlik defteri, büyü kitabı, bölge defteri, solo yeminler) tek JSON dosyasına indir veya geri yükle.</p>
+          <div class="btn-row" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="yd-indir">Tüm verileri JSON olarak indir</button>
+            <button class="btn btn--secondary" type="button" id="yd-yukle-btn">Yedekten geri yükle</button>
+            <label for="yd-dosya" hidden>Yedek JSON dosyası</label>
+            <input type="file" id="yd-dosya" accept="application/json,.json" hidden>
+          </div>
+          <p class="form__status" role="status" id="yd-durum" style="margin-top: var(--s-3);"></p>
+          <p class="t-small muted">Yedek dosyası yalnızca senin cihazında oluşturulur; hiçbir sunucuya veri gönderilmez.</p>
+          <h2 style="margin-top: var(--s-6);">Çevrimdışı kullanım ve Ana Ekrana Ekleme (PWA)</h2>
+          <p>Bu site çevrimdışı önbellekleme (Service Worker) destekler; ilk ziyaretinden sonra oyun masasında internet çekmese bile bestiyer, büyü listesi, GM ekranı ve araçları açabilirsin:</p>
+          <ul>
+            <li><b>Android (Chrome / Edge):</b> Sağ üstteki menüden <b>Ana ekrana ekle</b> veya <b>Uygulamayı yükle</b> seçeneğine dokun.</li>
+            <li><b>iOS (Safari):</b> Alt ortadaki <b>Paylaş</b> simgesine dokun ve <b>Ana Ekrana Ekle</b> seçeneğini seç.</li>
+            <li><b>Masaüstü (Chrome / Edge):</b> Adres çubuğunun sağındaki <b>Yükle</b> simgesine tıkla; site bağımsız pencere olarak açılır.</li>
+          </ul>
+        </div>
+        <div class="span-6 start-7">
+          <h2>Bu tarayıcıda kayıtlı araç verileri</h2>
+          <ul class="rows" id="yd-liste" style="margin-top: var(--s-3);" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+  </section>

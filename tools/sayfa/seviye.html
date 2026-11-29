@@ -1,0 +1,21 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../siniflar/">12 Temel Sınıf</a></p>
+          <h1 id="h">D&amp;D 5e SRD seviye atlama ve çoklu sınıf rehberi</h1>
+          <p class="t-lead">Yeni seviyeye geçince neleri güncellemeyi unutma? 12 SRD sınıfında 1–20. seviye uzmanlık bonusu, can zarı, Yetenek Artışı ve çoklu sınıf şartları.</p>
+          <form id="seviye-form" class="form" novalidate>
+            <div class="field field--full"><label for="sv-sinif">Sınıf</label><select id="sv-sinif"></select></div>
+            <div class="field field--full"><label for="sv-sev">Geçtiğin seviye (1–20)</label><input id="sv-sev" type="number" min="1" max="20" value="3"></div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="sv-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--secondary" type="button" id="sv-yazdir">A4 yazdır</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

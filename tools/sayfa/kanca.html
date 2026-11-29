@@ -1,0 +1,28 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Tek oturumluk macera iskeleti üretici</h1>
+          <p class="t-lead">Akşam oyun var ve hazırlığa 15 dakikan mı kaldı? Kanca, mekân, bestiyerden merkez varlık, dönüm noktası ve ödülü tek tıkla çıkar.</p>
+          <form id="kanca-form" class="form" novalidate>
+            <div class="field field--full"><label for="kn-ton">Oturum tonu</label><select id="kn-ton"></select></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Yeni iskelet üret</button></div>
+          </form>
+          <p class="t-small muted" style="margin-top: var(--s-4);">İskeleti ayrıntılı oturum kâğıdına taşımak için <a class="link" href="../oturum/">Oturum hazırlık kâğıdını</a> açabilirsin.</p>
+        </div>
+        <div class="span-7">
+          <div id="kn-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--secondary" type="button" id="kn-kopyala">Metni kopyala</button>
+            <button class="btn btn--secondary" type="button" id="kn-md">.md indir</button>
+            <button class="btn btn--secondary" type="button" id="kn-png">PNG kart</button>
+            <button class="btn btn--secondary" type="button" id="kn-oturum">Oturuma aktar</button>
+            <a class="btn btn--secondary" href="../harita/?tema=dungeon">Haritada aç</a>
+            <button class="btn btn--secondary" type="button" id="kn-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="kn-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,42 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../../kulupler/">Kulüpler</a></p>
+          <h1 id="h">Kulüp masa dağılım planlayıcı</h1>
+          <p class="t-lead">Etkinlik akşamı hangi masada hangi sistem oynanacak, kaç kişilik yer var? Kapıya asılacak A4 masa listesini hazırla, etkinlik sonrası anonim geri bildirim şablonunu kopyala.</p>
+          <form id="masa-form" class="form" novalidate>
+            <div class="field field--full"><label for="mp-etkinlik">Etkinlik adı</label>
+              <input id="mp-etkinlik" type="text" maxlength="80" value="Cumartesi FRP Gecesi"></div>
+            <div class="field field--full"><label for="mp-tarih">Tarih ve saat</label>
+              <input id="mp-tarih" type="text" maxlength="60" placeholder="Örn. 14 Mayıs Cumartesi · 14:00–18:00"></div>
+            <div class="field field--full"><label for="mp-ad">Masa adı</label>
+              <input id="mp-ad" type="text" maxlength="70" placeholder="Örn. Masa 3 — Kurgan'ın Sırrı" required></div>
+            <div class="field"><label for="mp-sistem">Sistem</label>
+              <input id="mp-sistem" type="text" maxlength="40" value="D&amp;D 5e SRD"></div>
+            <div class="field"><label for="mp-gm">GM takma adı</label>
+              <input id="mp-gm" type="text" maxlength="40" placeholder="Örn. Kaan"></div>
+            <div class="field"><label for="mp-kontenjan">Oyuncu kontenjanı</label>
+              <input id="mp-kontenjan" type="number" min="1" max="12" value="4"></div>
+            <div class="field"><label for="mp-seviye">Uygunluk</label>
+              <select id="mp-seviye"><option>Yeni başlayanlar</option><option>Her seviye</option><option>Deneyimli oyuncular</option></select></div>
+            <div class="field field--full"><label for="mp-not">Kısa not (isteğe bağlı)</label>
+              <input id="mp-not" type="text" maxlength="100" placeholder="Örn. Hazır karakter verilecek"></div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">Masa ekle</button>
+              <button class="btn btn--secondary" type="button" id="mp-ornek">Örnek yükle</button>
+            </div>
+          </form>
+          <ul class="rows" id="mp-yonetim" style="margin-top: var(--s-4);"></ul>
+        </div>
+        <div class="span-7">
+          <div id="mp-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="mp-yazdir">A4 kapı listesi yazdır</button>
+            <button class="btn btn--secondary" type="button" id="mp-anket">Anonim anket şablonunu kopyala</button>
+          </div>
+          <p class="form__status" role="status" id="mp-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

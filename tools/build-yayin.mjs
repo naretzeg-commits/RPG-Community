@@ -1,0 +1,242 @@
+// Kullanım: node tools/build-yayin.mjs  →  gizlilik/index.html, 404.html, robots.txt ve sitemap.xml üretir.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { SITE_URL } from './site-config.mjs';
+
+const npc = readFileSync('araclar/npc/index.html', 'utf8');
+const bas = npc.slice(0, npc.indexOf('<main id="top">'));
+const alt = npc.slice(npc.indexOf('</main>'), npc.indexOf('<script type="module">'));
+const son = npc.slice(npc.indexOf('<script type="module" src="../../assets/system.js">'));
+
+function kabuk({ baslik, aciklama, og, govde, kok }) {
+  const cevir = (s) => s.replaceAll('../../', kok);
+  let b = cevir(bas)
+    .replace(/<title>.*?<\/title>/, `<title>${baslik}</title>`)
+    .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${aciklama}">`)
+    .replace(/<meta property="og:title" content=".*?">/, `<meta property="og:title" content="${og}">`)
+    .replace(/<meta property="og:description" content=".*?">/, `<meta property="og:description" content="${aciklama}">`)
+    .replace(/ aria-current="page"/g, '');
+  let a = cevir(alt);
+  let s = cevir(son);
+  // Menüdeki Araçlar bağlantısını kok + 'araclar/' yap
+  b = b.replace(/<a class="nav__link" href="[^"]*">Araçlar<\/a>/, `<a class="nav__link" href="${kok}araclar/">Araçlar</a>`);
+  a = a.replace(/<li><a href="[^"]*">Araçlar<\/a><\/li>/, `<li><a href="${kok}araclar/">Araçlar</a></li>`);
+  return `${b}<main id="top">\n${govde}\n${a}${s}`;
+}
+
+// 1. gizlilik/index.html (Gizlilik notu + Lisanslar ve Atıflar)
+mkdirSync('gizlilik', { recursive: true });
+const gizlilikGovde = `  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 prose">
+          <h1 id="h">Gizlilik ve lisanslar</h1>
+          <p class="t-lead">Bu site tamamen statiktir: hesap sistemi, izleme çerezi ve sunucu tarafında veri tabanı yoktur.</p>
+          <h2>Veri ve gizlilik notu</h2>
+          <ul>
+            <li><b>Veriler tarayıcıda kalır:</b> Etkinlik defteri, duyuru formu ve güvenlik sözleşmesine yazdığın bilgiler yalnızca kendi tarayıcının yerel belleğinde (<code>localStorage</code>) saklanır; hiçbir sunucuya gönderilmez.</li>
+            <li><b>Kişisel veri toplanmaz:</b> Kulüp haritasında yalnızca kulüplerin herkese açık iletişim bağlantıları, il ve ilçe bilgisi yer alır. Üye adı ya da ev adresi tutulmaz.</li>
+            <li><b>Üçüncü taraf yazı tipleri:</b> Sayfalarda Google Fonts (Archivo ve Martian Mono) bağlantısı kullanılır.</li>
+            <li><b>Düzeltme ve silme:</b> Haritadaki bir kulüp kaydının düzeltilmesi veya kaldırılması için <a class="link" href="../kulupler/#ekle">kulüp formunu</a> kullanabilirsin.</li>
+          </ul>
+          <p class="t-small muted">Bu metin bilgilendirme taslağıdır; yayına geçmeden önce güncel KVKK değerlendirmesi yapılacaktır.</p>
+        </div>
+        <div class="span-6 start-7 prose">
+          <h2>Lisanslar ve kaynak atıfları</h2>
+          <ul>
+            <li><b>D&amp;D 5e SRD (CC BY 4.0):</b> Bu sitedeki kurallı içerikler, Wizards of the Coast LLC'nin System Reference Document 5.1 / 5.2 belgelerinden Creative Commons Attribution 4.0 International lisansı ile alınmıştır.</li>
+            <li><b>Pathfinder 2e (ORC):</b> Pathfinder 2e Remaster başlangıç özeti ve terimler Paizo'nun Open RPG Creative (ORC) açık lisansına dayanır.</li>
+            <li><b>Fate Condensed (CC BY 3.0):</b> Evil Hat Productions tarafından yayımlanan Fate Condensed açık kurallarına dayanır.</li>
+            <li><b>Cairn (CC BY-SA 4.0):</b> Yochai Gal tarafından yayımlanan Cairn OSR açık kurallarına dayanır.</li>
+            <li><b>Ironsworn (CC BY 4.0):</b> Shawn Tomkin tarafından yayımlanan Ironsworn solo FRP açık kurallarına dayanır.</li>
+            <li><b>Türkiye il haritası:</b> Harita geometrisi Natural Earth (kamu malı) verisinden üretilmiştir.</li>
+            <li><b>X-Kartı (CC BY-SA 3.0):</b> John Stavropoulos tarafından geliştirilen X-Card güvenlik aracının Türkçe özeti kullanılmıştır.</li>
+            <li><b>Çizgiler ve Perdeler:</b> Ron Edwards'ın Lines and Veils kavramının Türkçe özetidir.</li>
+            <li><b>RP Masası (Yazılı RP aracı):</b> Abdullah Zubeyr Akyüz (Tullag) tarafından geliştirilmiştir; açık izniyle siteye eklenmiştir.</li>
+            <li><b>Dünya ve Türk mitolojisi bestiyeri:</b> 100 varlığın hikâye ve macera kancaları özgün olarak yazılmıştır; oyun istatistikleri SRD uyumlu homebrew olup oyun testinden geçmemiştir.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+writeFileSync('gizlilik/index.html', kabuk({
+  baslik: 'Gizlilik ve lisanslar | RPG Community',
+  aciklama: 'RPG Community gizlilik notu (yalnızca yerel tarayıcı belleği, izleme yok) ve SRD CC BY 4.0, Natural Earth, X-Kartı lisans atıfları.',
+  og: 'Gizlilik ve lisanslar',
+  govde: gizlilikGovde,
+  kok: '../',
+}));
+
+// 2. 404.html
+const notFoundGovde = `  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-7 prose">
+          <h1 id="h">Aradığın sayfa bulunamadı (404)</h1>
+          <p class="t-lead">Bağlantı taşınmış ya da yanlış yazılmış olabilir. Aşağıdaki bölümlerden devam edebilirsin.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="index.html">Ana sayfaya dön</a>
+            <a class="btn btn--secondary" href="bestiyer/">Bestiyeri aç</a>
+            <a class="btn btn--secondary" href="kulupler/">Kulüp haritası</a>
+            <a class="btn btn--secondary" href="araclar/">Araçlar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+writeFileSync('404.html', kabuk({
+  baslik: 'Sayfa bulunamadı (404) | RPG Community',
+  aciklama: 'Aradığın sayfa bulunamadı. RPG Community ana sayfasına, bestiyere, kulüplere ya da araçlara dön.',
+  og: 'Sayfa bulunamadı',
+  govde: notFoundGovde,
+  kok: '',
+}));
+
+// 2b. site-haritasi/index.html (İnsanlar için tüm site dizini)
+mkdirSync('site-haritasi', { recursive: true });
+const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 id="h">Site haritası ve tam dizin</h1>
+        <p class="t-lead">100 mitoloji varlığı (11 kategori), 60 RPG Külliyatı yapımı (4 dal + tarihçe), 55 ücretsiz araç ve Türkiye FRP kulüpleri tek sayfada.</p>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6 prose">
+          <h2>Ana Bölümler</h2>
+          <ul>
+            <li><a class="link" href="../index.html">Ana sayfa</a></li>
+            <li><a class="link" href="../bestiyer/">Dünya ve Türk Mitolojisi Bestiyeri (100 varlık)</a></li>
+            <li><a class="link" href="../kulliyat/">RPG Külliyatı (60 yapım + 4 dal)</a></li>
+            <li><a class="link" href="../kulliyat/tarihce/">RPG Tarihi Zaman Çizelgesi (1974–2025)</a></li>
+            <li><a class="link" href="../kulupler/">Türkiye FRP Kulüpleri Haritası</a></li>
+            <li><a class="link" href="../araclar/">55 Ücretsiz FRP ve Yazılı RP Aracı</a></li>
+            <li><a class="link" href="../araclar/ara/">Sitede Ara (595+ kayıt)</a></li>
+            <li><a class="link" href="../gizlilik/">Gizlilik ve Açık Lisanslar</a></li>
+          </ul>
+          <h2>11 Mitoloji Kategorisi</h2>
+          <ul>
+            <li><a class="link" href="../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu (50)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/mezopotamya/">Mezopotamya (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/yunan-ve-ege/">Yunan ve Ege (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/iskandinav/">İskandinav (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/slav/">Slav (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/misir/">Mısır (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/japon-yokai/">Japon / Yokai (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/kelt/">Kelt (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/pers-ve-iran/">Pers ve İran (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/afrika/">Afrika (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/maya-ve-aztek/">Maya ve Aztek (5)</a></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7 prose">
+          <h2>RPG Külliyatı Dalları</h2>
+          <ul>
+            <li><a class="link" href="../kulliyat/masaustu/">Masaüstü FRP</a></li>
+            <li><a class="link" href="../kulliyat/dijital/">Bilgisayar ve Konsol RPG</a></li>
+            <li><a class="link" href="../kulliyat/yazili-rp/">Yazılı RP (Text RP)</a></li>
+            <li><a class="link" href="../kulliyat/solo-larp/">Solo RPG ve LARP</a></li>
+          </ul>
+          <h2>Öne Çıkan Hızlı Araçlar</h2>
+          <ul>
+            <li><a class="link" href="../araclar/senaryolar/">8 Hazır Türkçe Macera ve Senaryo Kütüphanesi</a></li>
+            <li><a class="link" href="../araclar/paket/">Tek tıkla Hazır Tema Paketi</a></li>
+            <li><a class="link" href="../araclar/calisma-masasi/">Tek Ekranda GM Çalışma Masası</a></li>
+            <li><a class="link" href="../araclar/gm-cantasi/">İlk Oyun 4 Sayfalık A4 GM Çantası</a></li>
+            <li><a class="link" href="../araclar/rp-masasi/">RP Masası (Ülke &amp; Karakter RP)</a></li>
+            <li><a class="link" href="../araclar/karsilasma/">Karşılaşma Zorluğu Hesaplayıcı</a></li>
+            <li><a class="link" href="../araclar/buyuler/">120 SRD Büyü Rehberi (0–9. sv)</a></li>
+            <li><a class="link" href="../araclar/sozluk/">120 Terimli FRP ve Yazılı RP Sözlüğü</a></li>
+            <li><a class="link" href="../araclar/yedek/">Merkezi Veri Yedekleme (JSON)</a></li>
+          </ul>
+          <h2>Klavye Kısayolları</h2>
+          <p class="t-small muted"><code>Ctrl+K</code> Hızlı arama · <code>g</code> sonra <code>b</code> Bestiyer · <code>g</code> sonra <code>k</code> Külliyat · <code>g</code> sonra <code>a</code> Araçlar · <code>g</code> sonra <code>h</code> Ana sayfa.</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+writeFileSync('site-haritasi/index.html', kabuk({
+  baslik: 'Site haritası ve tam dizin | RPG Community',
+  aciklama: 'RPG Community tam dizini: 11 mitoloji kategorisi, 4 RPG Külliyatı dalı, 55 ücretsiz araç, kulüpler ve klavye kısayolları.',
+  og: 'Site haritası',
+  govde: siteHaritasiGovde,
+  kok: '../',
+}));
+
+// 3. robots.txt
+writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+
+// 4. sitemap.xml
+const KOKLER = ['index.html', 'araclar', 'bestiyer', 'kulliyat', 'kulupler', 'gizlilik', 'site-haritasi'];
+function topla(yol, sonuc = []) {
+  const st = statSync(yol);
+  if (st.isFile() && yol.endsWith('.html')) sonuc.push(yol);
+  else if (st.isDirectory()) {
+    for (const ad of readdirSync(yol)) topla(join(yol, ad), sonuc);
+  }
+  return sonuc;
+}
+const yollar = KOKLER.flatMap((k) => topla(k))
+  .map((p) => p.replaceAll('\\', '/'))
+  .map((p) => (p === 'index.html' ? '/' : '/' + p.replace(/index\.html$/, '')))
+  .sort();
+
+const bugun = new Date().toISOString().slice(0, 10);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${yollar.map((u) => `  <url><loc>${SITE_URL}${u}</loc><lastmod>${bugun}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+writeFileSync('sitemap.xml', sitemap);
+
+// 5. manifest.webmanifest (PWA)
+const manifest = {
+  name: 'RPG Community — Türkçe FRP ve Yazılı RP',
+  short_name: 'RPG Community',
+  description: 'Türkçe FRP topluluğu: Türk mitolojisi bestiyeri, D&D 5e SRD araçları, kulüp haritası ve yazılı RP araçları.',
+  lang: 'tr',
+  start_url: '/',
+  scope: '/',
+  display: 'standalone',
+  background_color: '#101010',
+  theme_color: '#101010',
+  icons: [
+    { src: '/img/logo-96.png', sizes: '96x96', type: 'image/png' },
+    { src: '/img/favicon.png', sizes: '64x64', type: 'image/png' },
+  ],
+};
+writeFileSync('manifest.webmanifest', JSON.stringify(manifest, null, 2) + '\n');
+
+// 6. sw.js (Ağ öncelikli + otomatik tarihli önbellek sürümleme)
+const swSurum = `rpg-community-${bugun.replaceAll('-', '')}`;
+const sw = `// RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: ${swSurum}).
+const CACHE = '${swSurum}';
+const ONBELLEK = ['/', '/page.css', '/araclar/', '/bestiyer/', '/kulupler/', '/data/arama-indeks.json'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ONBELLEK)).catch(() => {}));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || !req.url.startsWith(self.location.origin)) return;
+  e.respondWith(
+    fetch(req)
+      .then((res) => {
+        if (res.ok && res.type === 'basic') {
+          const kopya = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, kopya)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('/') : undefined)))
+  );
+});
+`;
+writeFileSync('sw.js', sw);
+
+console.log(`gizlilik/, 404.html, robots.txt, manifest.webmanifest, sw.js, sitemap.xml (${yollar.length} URL)`);

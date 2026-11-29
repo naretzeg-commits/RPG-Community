@@ -1,0 +1,30 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">5 odalı zindan ve harabe tasarımcısı</h1>
+          <p class="t-lead">Tek akşamlık zindan veya harabeyi klasik 5 oda yapısıyla planla: hazır şablon seç, kendi notlarınla düzenle, A4 yazdır veya Obsidian (.md) indir.</p>
+          <form id="besoda-form" class="form" novalidate>
+            <div class="field"><label for="bo-tema">Hazır şablon yükle</label><select id="bo-tema"></select></div>
+            <div class="field"><label for="bo-ad">Zindan / harabe adı</label><input id="bo-ad" type="text" maxlength="70"></div>
+            <div class="field field--full"><label for="bo-1">1. Giriş ve Muhafız</label><textarea id="bo-1" rows="2"></textarea></div>
+            <div class="field field--full"><label for="bo-2">2. Bulmaca / Rol Yapma</label><textarea id="bo-2" rows="2"></textarea></div>
+            <div class="field field--full"><label for="bo-3">3. Dönüm Noktası</label><textarea id="bo-3" rows="2"></textarea></div>
+            <div class="field field--full"><label for="bo-4">4. Zirve Çatışması</label><textarea id="bo-4" rows="2"></textarea></div>
+            <div class="field field--full"><label for="bo-5">5. Ödül ve Sır</label><textarea id="bo-5" rows="2"></textarea></div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="bo-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="bo-kopyala">Markdown kopyala</button>
+            <button class="btn btn--secondary" type="button" id="bo-md">.md indir</button>
+            <button class="btn btn--secondary" type="button" id="bo-oturum">Oturuma aktar</button>
+            <button class="btn btn--secondary" type="button" id="bo-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="bo-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

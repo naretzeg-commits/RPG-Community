@@ -1,0 +1,26 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Karakter geçmişi ve 10 soruluk röportaj</h1>
+          <p class="t-lead">Sayfalarca roman yazmadan derin bir karakter kur: 10 kısa soruyu yanıtla, GM'ine göndereceğin Discord/Obsidian biyografisi ve A4 sayfası hazır.</p>
+          <form id="gecmis-form" class="form" novalidate>
+            <div class="field"><label for="gc-ad">Karakter adı</label><input id="gc-ad" type="text" maxlength="60" value="Eren Demir"></div>
+            <div class="field"><label for="gc-sinif">Sınıf / soy</label><input id="gc-sinif" type="text" maxlength="60" value="İnsan Savaşçı"></div>
+            <div id="gc-sorular" class="field--full form"></div>
+            <div class="btn-row"><button class="btn btn--secondary" type="button" id="gc-ornek">Örnek yanıtları doldur</button></div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="gc-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="gc-kopyala">Biyografiyi kopyala</button>
+            <button class="btn btn--secondary" type="button" id="gc-md">.md indir</button>
+            <button class="btn btn--secondary" type="button" id="gc-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="gc-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

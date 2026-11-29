@@ -1,0 +1,122 @@
+[
+  {
+    "id": "koc-frp",
+    "ad": "Koç Üniversitesi FRP Kulübü",
+    "il": 34,
+    "ilce": "Sarıyer",
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://studentguide.ku.edu.tr/wp-content/uploads/2024/03/2023-2024-Kulupler-Mail-Adresleri-1.pdf"
+  },
+  {
+    "id": "odtu-bkft",
+    "ad": "ODTÜ Bilim Kurgu ve Fantazi Topluluğu (BKFT)",
+    "il": 6,
+    "ilce": "Çankaya",
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/odtubkft/",
+    "kaynak": "https://www.metucon.org"
+  },
+  {
+    "id": "siginak",
+    "ad": "Sığınak Rol Yapma ve Kutu Oyunları Derneği",
+    "il": 6,
+    "tur": "Dernek ya da vakıf",
+    "aciklama": "Rol yapma oyunları, kutu oyunları, minyatür boyama ve yaratıcı yazarlık meraklılarını bir araya getirmeyi amaçlar.",
+    "kaynak": "https://www.webtekno.com/siginak-dernegi-kuruldu-h160590.html"
+  },
+  {
+    "id": "abra",
+    "ad": "ABRA Derneği",
+    "il": 34,
+    "tur": "Dernek ya da vakıf",
+    "aciklama": "İstanbul merkezli; spekülatif kurgu ve masaüstü rol yapma oyunları derneği.",
+    "kaynak": "https://www.evrensel.net/haber/5999116/turkiyede-spekulatif-kurguya-yeni-bir-cati-platformu-abra-dernegi-kuruldu"
+  },
+  {
+    "id": "itu-frp",
+    "ad": "İTÜ FRP Kulübü",
+    "il": 34,
+    "ilce": "Sarıyer",
+    "tur": "Üniversite kulübü",
+    "aciklama": "Masaüstü rol yapma oyunları, kutu oyunları ve fantastik edebiyat etkinliklerini İTÜ öğrencileriyle buluşturur.",
+    "iletisim": "https://www.instagram.com/itufrpkulubu/",
+    "kaynak": "https://ogrencifaaliyetleri.itu.edu.tr/club/itu-frp-kulubu/31"
+  },
+  {
+    "id": "hubkft",
+    "ad": "Hacettepe Üniversitesi Bilim Kurgu ve Fantezi Topluluğu (HÜBKFT)",
+    "il": 6,
+    "ilce": "Çankaya",
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/hubkft/"
+  },
+  {
+    "id": "ege-bkft",
+    "ad": "Ege Üniversitesi Bilim Kurgu ve Fantastik Oyunlar Topluluğu",
+    "il": 35,
+    "ilce": "Bornova",
+    "tur": "Üniversite kulübü",
+    "aciklama": "FRP ve masa oyunları.",
+    "iletisim": "https://www.instagram.com/egebkft/"
+  },
+  {
+    "id": "kule-sakinleri",
+    "ad": "Kule Sakinleri Rol Yapma ve Strateji Oyunları Derneği",
+    "il": 35,
+    "ilce": "Karşıyaka",
+    "tur": "Dernek ya da vakıf",
+    "oyunlar": [
+      "Masaüstü rol yapma oyunları",
+      "Kutu oyunları",
+      "Minyatür savaş oyunları",
+      "Modelcilik ve boyama"
+    ],
+    "bulusma": "Perşembe 18:30, kutu oyunları",
+    "aciklama": "2012'de İzmir'de kurulan, kökleri 2008'e dayanan dernek. Yeni başlayanları etkinliklerine bekliyor.",
+    "iletisim": "https://kulesakinleri.org/",
+    "yeniOyuncu": true
+  },
+  {
+    "id": "van-frp",
+    "ad": "Van FRP ve Kutu Oyunları Kulübü",
+    "il": 65,
+    "tur": "Topluluk ya da arkadaş grubu",
+    "aciklama": "Rol yapma oyunları, kutu oyunları ve etkinlikler.",
+    "iletisim": "https://www.instagram.com/vanfrp/"
+  },
+  {
+    "id": "flankers",
+    "ad": "Flankers",
+    "il": 35,
+    "ilce": "Konak",
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Kutu oyunu kafesi: 100'den fazla kutu oyunu.",
+    "iletisim": "https://flankers.org/"
+  },
+  {
+    "id": "goblin",
+    "ad": "Goblin Oyun Kulübü",
+    "il": 34,
+    "ilce": "Kadıköy",
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Kutu oyunu ve koleksiyon kart oyunu mağazası.",
+    "iletisim": "https://goblin-store.com/"
+  },
+  {
+    "id": "istinye-bkf",
+    "ad": "İstinye Üniversitesi Bilim Kurgu ve Fantezi Kültür Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Deneyimli oyun yöneticileriyle gruplar hâlinde FRP etkinlikleri düzenler (son etkinlik: 15 Mart 2026, Topkapı Kampüsü).",
+    "kaynak": "https://www.istinye.edu.tr/en/sks/kulupler/news/science-fiction-and-fantasy-culture-club-frp-tabletop-role-playing-game-event"
+  },
+  {
+    "id": "tedu-bkf",
+    "ad": "TED Üniversitesi Bilim Kurgu ve Fantezi Topluluğu",
+    "il": 6,
+    "ilce": "Çankaya",
+    "tur": "Üniversite kulübü",
+    "aciklama": "D&D ve diğer FRP oyunları, kutu oyunları, anime ve cosplay etkinlikleri düzenler.",
+    "iletisim": "https://society.tedu.edu.tr/en/science-fiction-and-fantasy-society"
+  }
+]

@@ -1,0 +1,26 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Han ilan panosu ve söylenti üretici</h1>
+          <p class="t-lead">Oyuncular hana veya kasaba meydanına girince elden verebileceğin iş ilanları, kayıp duyuruları ve söylentiler. A4 yazdır veya PNG kart indir.</p>
+          <form id="pano-form" class="form" novalidate>
+            <div class="field"><label for="pn-ortam">Pano konumu</label><select id="pn-ortam"></select></div>
+            <div class="field"><label for="pn-adet">İlan sayısı</label><input id="pn-adet" type="number" min="3" max="8" value="5"></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Yeni pano üret</button></div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="pn-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="pn-kopyala">Metni kopyala</button>
+            <button class="btn btn--secondary" type="button" id="pn-md">.md indir</button>
+            <button class="btn btn--secondary" type="button" id="pn-png">PNG pano indir</button>
+            <button class="btn btn--secondary" type="button" id="pn-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="pn-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

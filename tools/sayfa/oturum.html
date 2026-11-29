@@ -1,0 +1,47 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">GM oturum hazırlık kâğıdı</h1>
+          <p class="t-lead">Masa öncesi hazırlığını 6 kısa blokta topla: güçlü başlangıç, sahneler, sırlar, NPC'ler, mekânlar ve karşılaşmalar. Tarayıcında saklanır, tek tıkla yazdırılır.</p>
+          <form id="oturum-form" class="form" novalidate>
+            <div class="field"><label for="o-ad">Oturum adı</label>
+              <input id="o-ad" type="text" maxlength="90" placeholder="Örn. 4. Oturum — Sarnıçtaki Mühür"></div>
+            <div class="field"><label for="o-tarih">Tarih (isteğe bağlı)</label>
+              <input id="o-tarih" type="date"></div>
+            <div class="field field--full"><label for="o-baslangic">Güçlü başlangıç (ilk sahne)</label>
+              <textarea id="o-baslangic" rows="3" placeholder="Oturumu hemen harekete geçiren ilk an..."></textarea></div>
+            <div class="field field--full"><label for="o-sahneler">Olası sahneler (her satıra bir sahne)</label>
+              <textarea id="o-sahneler" rows="3" placeholder="Han avlusunda tartışma&#10;Eski kütüphanede ipucu arama"></textarea></div>
+            <div class="field field--full"><label for="o-sirlar">Sırlar ve ipuçları (her satıra bir ipucu)</label>
+              <textarea id="o-sirlar" rows="3" placeholder="Tüccar aslında mührü kendi sakladı&#10;Kuyunun altında eski bir geçit var"></textarea></div>
+            <div class="field field--full"><label for="o-npcler">Önemli NPC'ler (her satıra bir NPC)</label>
+              <textarea id="o-npcler" rows="3" placeholder="Hancı Orhan — temkinli, borçlu&#10;Bekçi Defne — adil, yorgun"></textarea></div>
+            <div class="field field--full"><label for="o-mekanlar">Mekânlar (her satıra bir yer)</label>
+              <textarea id="o-mekanlar" rows="2" placeholder="Taş Han · Yeraltı Sarnıcı"></textarea></div>
+            <div class="field field--full"><label for="o-karsilasma">Karşılaşmalar ve ödüller</label>
+              <textarea id="o-karsilasma" rows="3" placeholder="2 Umacı (Zorluk 1) · 120 altın ve eski harita"></textarea></div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">Oturumu kaydet</button>
+              <button class="btn btn--secondary" type="button" id="o-yeni">Yeni oturum</button>
+            </div>
+            <p class="t-small muted">Tüm notların bu tarayıcıda kalır, hiçbir yere gönderilmez.</p>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="o-onizleme" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="o-kopyala">Markdown kopyala</button>
+            <button class="btn btn--secondary" type="button" id="o-md">Obsidian (.md) indir</button>
+            <button class="btn btn--secondary" type="button" id="o-yazdir">Kâğıdı yazdır</button>
+          </div>
+          <p class="form__status rapor-araclar" role="status" id="o-durum"></p>
+          <div class="rapor-araclar" style="margin-top: var(--s-6);">
+            <h2>Kayıtlı oturumlar</h2>
+            <ul id="o-liste" class="rows" style="margin-top: var(--s-3);"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

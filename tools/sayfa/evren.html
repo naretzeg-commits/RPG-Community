@@ -1,0 +1,55 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Yazılı RP evren ve kural kitapçığı üretici</h1>
+          <p class="t-lead">Discord, Telegram veya Facebook'ta yeni bir ülke RP'si ya da edebi RP açarken evren tanıtımını ve kural kitapçığını tek seferde hazırla.</p>
+          <form id="evren-form" class="form" novalidate>
+            <div class="field field--full"><label for="ev-ad">Evren / RP adı</label>
+              <input id="ev-ad" type="text" maxlength="90" value="Anadolu 1240: Uç Beylikleri"></div>
+            <div class="field"><label for="ev-tur">RP türü</label>
+              <select id="ev-tur">
+                <option>Ülke / Devlet Yönetimi RP</option>
+                <option>Edebi / Karakter RP</option>
+                <option>Karma (Devlet + Karakter)</option>
+              </select></div>
+            <div class="field"><label for="ev-donem">Dönem / Atmosfer</label>
+              <input id="ev-donem" type="text" value="13. Yüzyıl · Gerçekçi Tarih"></div>
+            <div class="field"><label for="ev-guc">Güç / Büyü düzeyi</label>
+              <select id="ev-guc">
+                <option>Büyüsüz (gerçekçi)</option>
+                <option>Düşük büyü</option>
+                <option>Yüksek fantezi</option>
+                <option>Bilimkurgu / Teknoloji</option>
+              </select></div>
+            <div class="field"><label for="ev-platform">Kopyalama biçimi</label>
+              <select id="ev-platform">
+                <option value="discord">Discord (Markdown)</option>
+                <option value="telegram">Telegram</option>
+                <option value="facebook">Facebook (düz metin)</option>
+              </select></div>
+            <div class="field field--full"><label for="ev-catisma">Ana çatışma ve hikâye</label>
+              <textarea id="ev-catisma" rows="3">Merkezî otorite zayıflarken sınır boylarındaki beylikler ticaret yolları ve kaleler için rekabet ediyor.</textarea></div>
+            <div class="field field--full"><label for="ev-bolge">Önemli bölgeler ve taraflar</label>
+              <textarea id="ev-bolge" rows="3">Batı Uçları, İç Anadolu Kervan Yolu, Karadeniz Limanları</textarea></div>
+            <div class="field field--full"><label for="ev-tursure">Tur düzeni ve süre</label>
+              <input id="ev-tursure" type="text" value="Her 48 saatte 1 tur (oyun içi 3 ay)."></div>
+            <div id="ev-kurallar" class="field--full form"></div>
+            <div class="field field--full"><label for="ev-ekkural">Ek kurallar (her satıra bir kural)</label>
+              <textarea id="ev-ekkural" rows="2" placeholder="Reformlar en fazla 150 kelime olur."></textarea></div>
+            <div class="field field--full"><label for="ev-basvuru">Katılım / başvuru notu</label>
+              <input id="ev-basvuru" type="text" placeholder="Başvuru kanalına taraf veya karakter kartını bırak."></div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="ev-onizleme" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="ev-kopyala">Kitapçığı kopyala</button>
+            <button class="btn btn--secondary" type="button" id="ev-yazdir">PDF / Yazdır</button>
+          </div>
+          <p class="form__status rapor-araclar" role="status" id="ev-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

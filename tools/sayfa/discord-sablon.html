@@ -1,0 +1,27 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../rp-masasi/">RP Masası</a></p>
+          <h1 id="h">Discord'da FRP ve Yazılı RP sunucusu kurma şablonu</h1>
+          <p class="t-lead">Sıfırdan sunucu veya kategori açarken vakit kaybetme: sunucu türünü seç, hazır kanal listesini, rol adlarını ve hoş geldin kurallarını tek tıkla kopyala.</p>
+          <form id="ds-form" class="form" novalidate>
+            <div class="field field--full"><label for="ds-ad">Sunucu veya grup adı</label>
+              <input id="ds-ad" type="text" maxlength="60" value="Kızılbozkır FRP Masası"></div>
+            <div class="field field--full"><label for="ds-tur">Sunucu türü</label>
+              <select id="ds-tur">
+                <option value="masaustu">Masaüstü FRP (Sesli + One-Shot / Kampanya)</option>
+                <option value="yazili">Yazılı RP (Ülke / Edebi Text RP)</option>
+              </select></div>
+          </form>
+        </div>
+        <div class="span-7">
+          <article class="rapor" id="ds-kart" aria-live="polite"></article>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="ds-kopyala">Şablonu panoya kopyala</button>
+          </div>
+          <p class="form__status" role="status" id="ds-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

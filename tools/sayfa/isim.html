@@ -1,0 +1,35 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">Türkçe isim, han ve mekân üretici</h1>
+          <p class="t-lead">Masaüstü FRP veya yazılı RP hazırlığı için tek tıkla dönemine uygun karakter adı, han/mekân atmosferi ve yerleşim söylentisi üret.</p>
+          <form id="isim-form" class="form" novalidate>
+            <div class="field"><label for="i-evren">Evren / dönem</label>
+              <select id="i-evren" name="evren"></select></div>
+            <div class="field"><label for="i-tur">Ne üretilsin?</label>
+              <select id="i-tur" name="tur">
+                <option value="karakter">Karakter adı ve lakap</option>
+                <option value="mekan">Han / mekân ve atmosfer</option>
+                <option value="yer">Yerleşim ve söylenti</option>
+              </select></div>
+            <div class="field"><label for="i-adet">Adet</label>
+              <select id="i-adet" name="adet">
+                <option value="5">5 öneri</option>
+                <option value="8" selected>8 öneri</option>
+                <option value="12">12 öneri</option>
+              </select></div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">Yeni liste üret</button>
+              <button class="btn btn--secondary" type="button" id="i-kopyala">Listeyi kopyala</button>
+            </div>
+            <p class="form__status" role="status" id="i-durum"></p>
+          </form>
+        </div>
+        <div class="span-7">
+          <ul id="i-liste" class="rows" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="tr" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D&amp;D 5e SRD karşılaşma zorluğu hesaplayıcı | RPG Community</title>
+<meta name="description" content="Grup seviyesi ve oyuncu sayısına göre D&amp;D 5e SRD karşılaşma zorluğunu (Kolay, Orta, Zor, Ölümcül) ve TP ödülünü hesapla; Türk mitolojisi bestiyerinden tek tıkla varlık ekle.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SRD karşılaşma zorluğu hesaplayıcı">
+<meta property="og:description" content="Grup seviyesi ve oyuncu sayısına göre D&amp;D 5e SRD karşılaşma zorluğunu (Kolay, Orta, Zor, Ölümcül) ve TP ödülünü hesapla; Türk mitolojisi bestiyerinden tek tıkla varlık ekle.">
+<meta property="og:image" content="../../share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/favicon.png" type="image/png">
+<meta name="theme-color" content="#101010">
+<meta name="site-kind" content="gaming">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Martian+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/system.css">
+<link rel="stylesheet" href="../../assets/ui/cards.css">
+<link rel="stylesheet" href="../../assets/motion/motion.css">
+<link rel="stylesheet" href="../../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../../assets/layout/layout.css">
+<link rel="stylesheet" href="../../assets/icons/icon.css">
+<link rel="stylesheet" href="../../assets/ui/base.css">
+<style>
+:root {
+  --p-bg: #101010; --p-surface: #1a1a1a; --p-ink: #f1efec; --p-muted: #a6a29d;
+  --p-accent: #e4002b; --p-accent-ink: #ffffff; --p-action: #e4002b; --p-action-ink: #ffffff;
+  --p-inv-bg: #f1efec; --p-inv-surface: #dfddda; --p-inv-ink: #101010; --p-inv-muted: #5b5a59;
+  --p-inv-accent: #e4002b; --p-inv-accent-ink: #ffffff; --p-inv-action: #e4002b; --p-inv-action-ink: #ffffff;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-text: "Archivo", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
+}
+</style>
+<link rel="stylesheet" href="../../page.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../../assets/moments/moments.js">
+<link rel="modulepreload" href="../../assets/moments/lib.js">
+<link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- seo:start -->
+<link rel="canonical" href="https://rpgcommunity.example/araclar/karsilasma/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:url" content="https://rpgcommunity.example/araclar/karsilasma/">
+<meta property="og:image" content="https://rpgcommunity.example/img/og/araclar.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SRD karşılaşma zorluğu hesaplayıcı","description":"Grup seviyesi ve oyuncu sayısına göre D&D 5e SRD karşılaşma zorluğunu (Kolay, Orta, Zor, Ölümcül) ve TP ödülünü hesapla; Türk mitolojisi bestiyerinden tek tıkla varlık ekle.","url":"https://rpgcommunity.example/araclar/karsilasma/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.example/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.example/araclar/"},{"@type":"ListItem","position":3,"name":"SRD karşılaşma zorluğu hesaplayıcı","item":"https://rpgcommunity.example/araclar/karsilasma/"}]}]}</script>
+<script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
+<script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">İçeriğe geç</a>
+    <a class="nav__logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
+    <nav class="nav__links" aria-label="Ana menü">
+      <div class="nav__item"><a class="nav__link" href="../../index.html#topluluk">Topluluk</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../bestiyer/">Bestiyer</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
+      <div class="nav__item"><a class="nav__link" href="../">Araçlar</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Tüm araçlar</a></p>
+          <h1 id="h">SRD karşılaşma zorluğu hesaplayıcı</h1>
+          <p class="t-lead">Grup seviyesi ve oyuncu sayısına göre D&amp;D 5e SRD karşılaşma dengesini (Kolay, Orta, Zor, Ölümcül) ve TP ödülünü hesapla.</p>
+          <form id="karsilasma-form" class="form" novalidate>
+            <div class="field"><label for="k-oyuncu">Oyuncu sayısı</label>
+              <input id="k-oyuncu" type="number" min="1" max="12" value="4"></div>
+            <div class="field"><label for="k-seviye">Grup seviyesi</label>
+              <input id="k-seviye" type="number" min="1" max="20" value="3"></div>
+            <div class="field field--full"><label for="k-bestiyer">80 varlıklı bestiyerden ekle</label>
+              <select id="k-bestiyer"></select></div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="button" id="k-b-ekle">Bestiyerden ekle</button>
+              <button class="btn btn--secondary" type="button" id="k-oner">Rastgele dengeli öner</button>
+            </div>
+            <div class="field"><label for="k-cr">Veya serbest Zorluk (CR)</label>
+              <select id="k-cr"></select></div>
+            <div class="field"><label for="k-adet">Adet</label>
+              <input id="k-adet" type="number" min="1" max="20" value="1"></div>
+            <div class="btn-row">
+              <button class="btn btn--secondary" type="button" id="k-c-ekle">Serbest düşman ekle</button>
+              <button class="btn btn--secondary" type="button" id="k-paylas">Bağlantıyla paylaş</button>
+              <button class="btn btn--secondary" type="button" id="k-temizle">Listeyi temizle</button>
+            </div>
+            <p class="form__status" role="status" id="k-durum"></p>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="k-ozet" class="ui ui-panel statblock" aria-live="polite"></div>
+          <h2 style="margin-top: var(--s-6);">Karşılaşmadaki düşmanlar</h2>
+          <ul id="k-liste" class="rows" style="margin-top: var(--s-3);"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
+        <p>Bir Discord hesabı yeterli.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
+          <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
+        </div>
+        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 RPG Community</span>
+        <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="application/json" id="bestiyer-veri">[{"slug":"tepegoz","ad":"Tepegöz","cr":"11"},{"slug":"sahmeran","ad":"Şahmeran","cr":"8"},{"slug":"albasti","ad":"Albastı (Al Karısı)","cr":"4"},{"slug":"tulpar","ad":"Tulpar","cr":"3"},{"slug":"karakoncolos","ad":"Karakoncolos","cr":"2"},{"slug":"yelbegen","ad":"Yelbegen","cr":"10"},{"slug":"evren","ad":"Evren (Türk ejderhası)","cr":"11"},{"slug":"gulyabani","ad":"Gulyabani","cr":"3"},{"slug":"umaci","ad":"Umacı","cr":"1"},{"slug":"su-iyesi","ad":"Su İyesi","cr":"5"},{"slug":"sureli","ad":"Şüreli (Şürale)","cr":"3"},{"slug":"zumruduanka","ad":"Zümrüdüanka (Simurg)","cr":"10"},{"slug":"huma","ad":"Hüma Kuşu","cr":"4"},{"slug":"bozkurt","ad":"Bozkurt (Asena)","cr":"5"},{"slug":"yalmavuz","ad":"Yalmavuz Kempir","cr":"9"},{"slug":"karabasan","ad":"Karabasan (Kâbus)","cr":"4"},{"slug":"hortlak","ad":"Hortlak","cr":"3"},{"slug":"ocak-iyesi","ad":"Ocak İyesi","cr":"2"},{"slug":"peri","ad":"Peri","cr":"3"},{"slug":"cin","ad":"Cin","cr":"5"},{"slug":"bay-terek","ad":"Bay Terek (Kutsal Kayın)","cr":"7"},{"slug":"itbarak","ad":"İtbarak","cr":"2"},{"slug":"kormos","ad":"Körmös","cr":"3"},{"slug":"bukrek","ad":"Bükrek","cr":"9"},{"slug":"arcura","ad":"Arçura","cr":"4"},{"slug":"yutpa","ad":"Yutpa","cr":"8"},{"slug":"abra","ad":"Abra","cr":"7"},{"slug":"yel-iyesi","ad":"Yel İyesi","cr":"5"},{"slug":"dag-iyesi","ad":"Dağ İyesi","cr":"6"},{"slug":"carsamba-karisi","ad":"Çarşamba Karısı","cr":"2"},{"slug":"sangal","ad":"Sangal","cr":"10"},{"slug":"kamos","ad":"Kamos","cr":"2"},{"slug":"kayisbacak","ad":"Kayışbacak","cr":"3"},{"slug":"merkut","ad":"Merküt (Gök Kartalı)","cr":"6"},{"slug":"alageyik","ad":"Alageyik","cr":"3"},{"slug":"erbuke","ad":"Erbüke","cr":"5"},{"slug":"emegen","ad":"Emegen","cr":"5"},{"slug":"cor","ad":"Çor","cr":"1"},{"slug":"ev-iyesi","ad":"Ev İyesi","cr":"1"},{"slug":"orman-iyesi","ad":"Orman İyesi","cr":"5"},{"slug":"gol-iyesi","ad":"Göl İyesi","cr":"4"},{"slug":"tas-iyesi","ad":"Taş İyesi","cr":"4"},{"slug":"kuyu-iyesi","ad":"Kuyu İyesi","cr":"2"},{"slug":"od-iyesi","ad":"Od İyesi (Ateş Ruhu)","cr":"3"},{"slug":"yel-ana","ad":"Yel Ana","cr":"7"},{"slug":"kiymac","ad":"Kıymaç","cr":"2"},{"slug":"kongur","ad":"Kongur (Bozkır Kurdu Ruhu)","cr":"3"},{"slug":"tepegol","ad":"Demirkıynak","cr":"5"},{"slug":"kizil-yilki","ad":"Kızıl Yılkı (Ateş Atı)","cr":"3"},{"slug":"karakurt","ad":"Ak Yılan","cr":"1"},{"slug":"lamassu","ad":"Lamassu","cr":"7"},{"slug":"humbaba","ad":"Humbaba","cr":"9"},{"slug":"anzu","ad":"Anzu","cr":"6"},{"slug":"pazuzu","ad":"Pazuzu","cr":"6"},{"slug":"mushussu","ad":"Muşhuşşu","cr":"5"},{"slug":"minotor","ad":"Minotor","cr":"3"},{"slug":"medusa","ad":"Gorgon (Medusa)","cr":"6"},{"slug":"himera","ad":"Khimaira (Kimera)","cr":"6"},{"slug":"siren","ad":"Siren","cr":"2"},{"slug":"hidra","ad":"Hidra (Lerna Ejderi)","cr":"8"},{"slug":"draugr","ad":"Draugr","cr":"3"},{"slug":"jormungand-yavrusu","ad":"Lindworm (İskandinav Ejderi)","cr":"7"},{"slug":"huldra","ad":"Huldra","cr":"3"},{"slug":"valkyrie","ad":"Valkür","cr":"7"},{"slug":"jotun","ad":"Buz Jötunn'u (Ayaz Devi)","cr":"8"},{"slug":"leshy","ad":"Leşiy (Orman Beyi)","cr":"5"},{"slug":"rusalka","ad":"Rusalka","cr":"3"},{"slug":"baba-yaga","ad":"Baba Yaga (Orman Cadısı)","cr":"8"},{"slug":"domovoy","ad":"Domovoy","cr":"1"},{"slug":"zmey-gorynych","ad":"Zmey Gorıniç","cr":"9"},{"slug":"sfenks","ad":"Büyük Sfenks","cr":"8"},{"slug":"ammut","ad":"Ammut (Ruh Yiyici)","cr":"6"},{"slug":"serpopard","ad":"Serpopard","cr":"4"},{"slug":"usabti-muhafiz","ad":"Uşabti Muhafızı","cr":"2"},{"slug":"bennu","ad":"Bennu (Mısır Anka Kuşu)","cr":"6"},{"slug":"kitsune","ad":"Kitsune (Dokuz Kuyruklu Tilki)","cr":"5"},{"slug":"tengu","ad":"Tengu","cr":"4"},{"slug":"kappa","ad":"Kappa","cr":"2"},{"slug":"oni","ad":"Oni","cr":"7"},{"slug":"yuki-onna","ad":"Yuki-Onna (Kar Kadını)","cr":"5"},{"slug":"banshee","ad":"Banshee","cr":"4"},{"slug":"kelpie","ad":"Kelpie","cr":"4"},{"slug":"dullahan","ad":"Dullahan","cr":"6"},{"slug":"selkie","ad":"Selkie","cr":"2"},{"slug":"pooka","ad":"Pooka","cr":"2"},{"slug":"manticore","ad":"Mantikor (Martikhora)","cr":"3"},{"slug":"simurg","ad":"Simurg","cr":"10"},{"slug":"div-i-sefid","ad":"Ak Dev (Div-i Sefid)","cr":"8"},{"slug":"azhdaha","ad":"Ejderha (Azhdaha)","cr":"9"},{"slug":"gopatshah","ad":"Gopatşah","cr":"5"},{"slug":"anansi","ad":"Anansi'nin Elçisi","cr":"3"},{"slug":"grootslang","ad":"Grootslang","cr":"8"},{"slug":"impundulu","ad":"İmpundulu (Şimşek Kuşu)","cr":"5"},{"slug":"mokele-mbembe","ad":"Mokele-Mbembe","cr":"6"},{"slug":"adaro","ad":"Adaro (Gökkuşağı Savaşçısı)","cr":"3"},{"slug":"camazotz","ad":"Camazotz (Gece Yarasası)","cr":"5"},{"slug":"ahuizotl","ad":"Ahuizotl","cr":"3"},{"slug":"cipactli","ad":"Cipactli Yavrusu","cr":"7"},{"slug":"chaneque","ad":"Chaneque","cr":"1"},{"slug":"quetzalcoatl-elcisi","ad":"Tüylü Yılan Elçisi","cr":"6"}]</script>
+<script type="module">
+import { CR_TP, hesapla, esc } from '../../assets/tools/karsilasma.js';
+import { linkKodla, linkCoz } from '../../assets/tools/disa-aktar.js';
+
+const $ = (id) => document.getElementById(id);
+const bestiyer = JSON.parse(document.getElementById('bestiyer-veri')?.textContent || '[]');
+
+$('k-bestiyer').innerHTML = bestiyer.map((v) => `<option value="${esc(v.slug)}">${esc(v.ad)} (Zorluk ${esc(v.cr)})</option>`).join('');
+$('k-cr').innerHTML = Object.keys(CR_TP).map((cr) => `<option value="${cr}" ${cr === '1' ? 'selected' : ''}>Zorluk ${cr} (${CR_TP[cr]} TP)</option>`).join('');
+
+let dusmanlar = [];
+
+function ekle(ad, cr, adet = 1, slug = '') {
+  const mevcut = dusmanlar.find((d) => d.ad === ad && d.cr === cr);
+  if (mevcut) mevcut.adet += adet;
+  else dusmanlar.push({ id: Date.now() + Math.random(), ad, cr, adet, slug });
+  ciz();
+}
+
+function ciz() {
+  const r = hesapla({
+    oyuncuSayisi: $('k-oyuncu').value,
+    seviye: $('k-seviye').value,
+    dusmanlar,
+  });
+
+  $('k-ozet').innerHTML = `
+<p class="statblock__name">${esc(r.derece)}</p>
+<p class="statblock__type">${r.oyuncuSayisi} oyuncu · Seviye ${r.seviye} · ${r.toplamAdet} düşman (çarpan ×${r.carpan})</p>
+<dl class="statblock__core">
+  <div><dt>Düzeltilmiş TP</dt><dd>${r.duzeltilmisTp.toLocaleString('tr-TR')}</dd></div>
+  <div><dt>Ham TP</dt><dd>${r.hamTp.toLocaleString('tr-TR')}</dd></div>
+  <div><dt>Kişi başı TP</dt><dd>${r.kisiBasiTp.toLocaleString('tr-TR')}</dd></div>
+</dl>
+<p class="t-small muted">Grup eşikleri — Kolay: ${r.esikler.kolay} · Orta: ${r.esikler.orta} · Zor: ${r.esikler.zor} · Ölümcül: ${r.esikler.olumcul} TP</p>`;
+
+  $('k-liste').innerHTML = dusmanlar.length
+    ? dusmanlar.map((d, i) => `<li>
+        <span class="rows__name">${d.slug ? `<a href="../../bestiyer/${esc(d.slug)}/">${esc(d.ad)}</a>` : esc(d.ad)} × ${d.adet}</span>
+        <p>Zorluk ${esc(d.cr)} · ${(CR_TP[d.cr] * d.adet).toLocaleString('tr-TR')} ham TP</p>
+        <span class="rows__value"><button type="button" class="btn btn--secondary btn--sm" data-sil="${i}">Çıkar</button></span>
+      </li>`).join('')
+    : '<li><span class="rows__name muted">Henüz düşman eklenmedi.</span></li>';
+}
+
+$('k-b-ekle').addEventListener('click', () => {
+  const v = bestiyer.find((x) => x.slug === $('k-bestiyer').value);
+  if (v) ekle(v.ad, v.cr, Math.max(1, Number($('k-adet').value) || 1), v.slug);
+});
+$('k-oner').addEventListener('click', () => {
+  if (!bestiyer.length) return;
+  const o = $('k-oyuncu').value, s = $('k-seviye').value;
+  const esikler = hesapla({ oyuncuSayisi: o, seviye: s, dusmanlar: [] }).esikler;
+  const uygun = [];
+  for (const v of bestiyer) {
+    for (const adet of [1, 2, 3]) {
+      const r = hesapla({ oyuncuSayisi: o, seviye: s, dusmanlar: [{ ad: v.ad, cr: v.cr, adet }] });
+      if (r.duzeltilmisTp >= esikler.kolay && r.duzeltilmisTp <= esikler.zor) uygun.push({ v, adet });
+    }
+  }
+  const secim = uygun.length
+    ? uygun[Math.floor(Math.random() * uygun.length)]
+    : { v: bestiyer[Math.floor(Math.random() * bestiyer.length)], adet: 1 };
+  dusmanlar = [{ id: Date.now() + Math.random(), ad: secim.v.ad, cr: secim.v.cr, adet: secim.adet, slug: secim.v.slug }];
+  ciz();
+});
+$('k-c-ekle').addEventListener('click', () => {
+  const cr = $('k-cr').value;
+  ekle(`Zorluk ${cr} varlık`, cr, Math.max(1, Number($('k-adet').value) || 1));
+});
+$('k-temizle').addEventListener('click', () => { dusmanlar = []; ciz(); });
+$('k-paylas')?.addEventListener('click', async () => {
+  const url = linkKodla({ o: $('k-oyuncu').value, s: $('k-seviye').value, d: dusmanlar.map((x) => ({ ad: x.ad, cr: x.cr, adet: x.adet, slug: x.slug || '' })) });
+  try { await navigator.clipboard.writeText(url); $('k-durum').textContent = 'Karşılaşma bağlantısı panoya kopyalandı.'; }
+  catch { $('k-durum').textContent = 'Pano izni yok.'; }
+});
+$('k-liste').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-sil]');
+  if (!b) return;
+  dusmanlar.splice(Number(b.dataset.sil), 1);
+  ciz();
+});
+$('karsilasma-form').addEventListener('input', ciz);
+$('karsilasma-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
+
+// #veri= veya ?ekle=<slug> ile gelen karşılaşmayı yükle
+const paylasilan = linkCoz();
+if (paylasilan && Array.isArray(paylasilan.d)) {
+  if (paylasilan.o) $('k-oyuncu').value = paylasilan.o;
+  if (paylasilan.s) $('k-seviye').value = paylasilan.s;
+  dusmanlar = paylasilan.d.map((x) => ({ id: Date.now() + Math.random(), ad: x.ad, cr: x.cr, adet: Number(x.adet) || 1, slug: x.slug || '' }));
+  ciz();
+} else {
+  const ekleSlug = new URLSearchParams(location.search).get('ekle');
+  const bulunan = ekleSlug && bestiyer.find((v) => v.slug === ekleSlug);
+  if (bulunan) ekle(bulunan.ad, bulunan.cr, 1, bulunan.slug);
+  else ciz();
+}
+</script>
+<script type="module" src="../../assets/system.js"></script>
+<script type="module" src="../../assets/motion/motion.js"></script>
+<script type="module" src="../../assets/layout/layout.js"></script>
+</body>
+</html>

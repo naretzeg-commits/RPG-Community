@@ -1,0 +1,61 @@
+  <style>
+    .gm-paneller { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .gm-panel { border: 1px solid var(--line, rgba(241,239,236,.2)); padding: 1rem; border-radius: 6px; }
+    .gm-panel h2 { font-size: 1rem; margin-top: 0; }
+    .gm-panel ul { padding-left: 1.1rem; margin: .4rem 0; font-size: .9rem; }
+    @media (max-width: 900px) { .gm-paneller { grid-template-columns: 1fr; } }
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      .gm-paneller { grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+      .gm-panel { border: 1px solid #333; padding: 4mm; color: #111; }
+    }
+  </style>
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="section-head rapor-araclar">
+        <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../durumlar/">14 Durum kartı</a></p>
+        <h1 id="h">3 panelli yatay A4 Türkçe GM ekranı</h1>
+        <p class="t-lead">D&amp;D 5e SRD 5.1 (CC BY 4.0) kurallarının en sık bakılan tabloları tek yatay A4 sayfasında. Yazdır, üç parçaya katla ve masaya dik.</p>
+        <div class="btn-row" style="margin-top: var(--s-4);">
+          <button class="btn btn--primary" type="button" onclick="window.print()">Yatay A4 GM ekranını yazdır</button>
+        </div>
+      </div>
+      <article class="rapor" style="margin-top: var(--s-5);">
+        <h2 style="font-size:1.1rem; margin-bottom:.6rem;">Türkçe SRD 5.1 GM Ekranı — 3 Panel</h2>
+        <div class="gm-paneller">
+          <div class="gm-panel">
+            <h2>Panel 1 · Zorluk ve Eylemler</h2>
+            <ul>
+              <li><b>Zorluk Derecesi (ZD):</b> Çok kolay 5 · Kolay 10 · Orta 15 · Zor 20 · Çok zor 25 · İmkânsız 30</li>
+              <li><b>Siper:</b> Yarım siper +2 ZS/ÇEV · Üç çeyrek siper +5 ZS/ÇEV · Tam siper hedeflenemez</li>
+              <li><b>Savaş eylemleri:</b> Saldırı, Büyü, Depar (2× hız), Çekilme (fırsat saldırısı yok), Kaçınma (saldırılar dezavantaj), Yardım (müttefike avantaj), Saklan, Hazırla, Ara, Nesne Kullan</li>
+              <li><b>Düşme hasarı:</b> Her 3 m için 1d6 ezici (en fazla 20d6) ve yere serilir</li>
+              <li><b>Nefes tutma:</b> 1 + DAY düzenleyicisi dakika (en az 30 sn)</li>
+            </ul>
+          </div>
+          <div class="gm-panel">
+            <h2>Panel 2 · Durumlar ve Dinlenme</h2>
+            <ul>
+              <li><b>Kör / Görünmez:</b> Saldırı dezavantaj/avantaj tersine döner</li>
+              <li><b>Korkmuş:</b> Kaynak görünürken test/saldırı dezavantaj, yaklaşamaz</li>
+              <li><b>Zehirlenmiş:</b> Saldırı ve yetenek testleri dezavantaj</li>
+              <li><b>Yere Serilmiş:</b> Kalkmak hızın yarısı; 1,5 m içi avantajlı, uzak dezavantajlı</li>
+              <li><b>Felçli / Bilinçsiz:</b> Eylem yok, GÜÇ/ÇEV kurtarma oto başarısız, 1,5 m içi kritik</li>
+              <li><b>Kısa dinlenme (1 sa):</b> Can zarı harca (+DAY)</li>
+              <li><b>Uzun dinlenme (8 sa):</b> Tam can, can zarlarının yarısı, yorgunluk -1</li>
+            </ul>
+          </div>
+          <div class="gm-panel">
+            <h2>Panel 3 · Yolculuk, Işık ve Fiyatlar</h2>
+            <ul>
+              <li><b>Yolculuk hızı:</b> Hızlı 48 km/gün (-5 Pasif Algı) · Normal 36 km/gün · Yavaş 27 km/gün (gizlenebilir)</li>
+              <li><b>Işık kaynakları:</b> Meşale 6/12 m (1 sa) · Kapaklı fener 9/18 m (6 sa) · Mum 1,5/3 m (1 sa)</li>
+              <li><b>Konaklama / Yemek:</b> Mütevazı 5 gp/gün · Rahat 2 ap/gün · Zengin 4 ap/gün</li>
+              <li><b>Temel iksir:</b> İyileştirme İksiri 50 ap (2d4+2 CP)</li>
+              <li><b>Seviye başı uzmanlık:</b> Sv 1–4 (+2) · Sv 5–8 (+3) · Sv 9–12 (+4) · Sv 13–16 (+5) · Sv 17–20 (+6)</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
