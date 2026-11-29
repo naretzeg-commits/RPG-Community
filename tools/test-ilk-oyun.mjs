@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
-import { ROLLER_DEMO, SAHNELER, zarCoz } from '../assets/tools/ilk-oyun.js';
+import { ROLLER_DEMO, SAHNELER, SENARYOLAR_DEMO, zarCoz } from '../assets/tools/ilk-oyun.js';
 
 assert.equal(ROLLER_DEMO.length, 4, '4 başlangıç rolü olmalı');
 assert.ok(SAHNELER.giris && SAHNELER.kiler && SAHNELER.kopru && SAHNELER.son, 'tüm ana sahneler mevcut olmalı');
+assert.ok(SENARYOLAR_DEMO['kis-hani'] && SENARYOLAR_DEMO['kayip-muhur'], '2 interaktif senaryo mevcut olmalı');
 
-for (const s of Object.values(SAHNELER)) {
-  for (const o of s.secenekler) {
-    assert.ok(SAHNELER[o.sonraki], `${s.id} -> ${o.sonraki} geçerli sahne olmalı`);
+for (const [id, sen] of Object.entries(SENARYOLAR_DEMO)) {
+  assert.ok(sen.sahneler.giris && sen.sahneler.son, `${id} başlangıç ve bitiş sahneleri olmalı`);
+  for (const s of Object.values(sen.sahneler)) {
+    assert.ok(s.atmosfer, `${id}/${s.id} atmosfer etiketi olmalı`);
+    for (const o of s.secenekler) {
+      assert.ok(sen.sahneler[o.sonraki], `${id}/${s.id} -> ${o.sonraki} geçerli sahne olmalı`);
+    }
   }
 }
 
@@ -23,4 +28,4 @@ assert.equal(rFelaket.felaket, true);
 assert.equal(rFelaket.basarili, false);
 assert.ok(rFelaket.hasar > 0);
 
-console.log('test-ilk-oyun: OK (4 rol, 4 sahne, zar çözücü)');
+console.log('test-ilk-oyun: OK (4 rol, 2 senaryo / 8 sahne, atmosfer & zar çözücü)');

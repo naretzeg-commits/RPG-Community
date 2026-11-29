@@ -65,13 +65,21 @@ function modalKur() {
   dialog.setAttribute('aria-label', 'Sitede hızlı ara');
   dialog.innerHTML = `<div class="ha-ic">
     <div class="ha-ust">
-      <label for="ha-girdi">Sitede hızlı ara (Enter ile arama sayfasına git)</label>
+      <label for="ha-girdi">Sitede hızlı ara (↑↓ seç, Enter ile aç veya arama sayfasına git)</label>
       <button type="button" class="btn btn--secondary" id="ha-kapat" aria-label="Aramayı kapat">Kapat</button>
     </div>
     <form id="ha-form" style="display:flex;gap:8px;" novalidate>
       <input id="ha-girdi" type="search" autocomplete="off" placeholder="Örn. hazine, Tepegöz, Ateş Topu, Pathfinder...">
       <button type="submit" class="btn btn--primary" style="flex:none;">Ara</button>
     </form>
+    <div class="ha-kat-row" id="ha-kat-row" role="tablist" aria-label="Kategori filtresi">
+      <button type="button" class="btn btn--primary" data-ha-kat="Tümü" aria-selected="true">Tümü</button>
+      <button type="button" class="btn btn--secondary" data-ha-kat="Araç" aria-selected="false">Araç</button>
+      <button type="button" class="btn btn--secondary" data-ha-kat="Bestiyer" aria-selected="false">Bestiyer</button>
+      <button type="button" class="btn btn--secondary" data-ha-kat="Büyü" aria-selected="false">Büyü</button>
+      <button type="button" class="btn btn--secondary" data-ha-kat="Külliyat" aria-selected="false">Külliyat</button>
+      <button type="button" class="btn btn--secondary" data-ha-kat="Efsane" aria-selected="false">Efsane</button>
+    </div>
     <p class="t-small muted" id="ha-durum" style="margin: .5rem 0;"></p>
     <ul class="rows ha-liste" id="ha-liste"></ul>
   </div>`;
@@ -81,10 +89,26 @@ function modalKur() {
   const girdi = dialog.querySelector('#ha-girdi');
   const listeEl = dialog.querySelector('#ha-liste');
   const durumEl = dialog.querySelector('#ha-durum');
+  const katRow = dialog.querySelector('#ha-kat-row');
+  let aktifKat = 'Tümü';
+  let seciliIndeks = -1;
+
+  function secimGuncelle() {
+    const ogeler = [...listeEl.querySelectorAll('li')];
+    ogeler.forEach((li, idx) => li.classList.toggle('ha-secili', idx === seciliIndeks));
+    if (seciliIndeks >= 0 && ogeler[seciliIndeks]) {
+      ogeler[seciliIndeks].scrollIntoView({ block: 'nearest' });
+    }
+  }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     e.stopImmediatePropagation();
+    const seciliBag = seciliIndeks >= 0 ? listeEl.querySelectorAll('li')[seciliIndeks]?.querySelector('a') : null;
+    if (seciliBag) {
+      location.href = seciliBag.href;
+      return;
+    }
     const q = girdi.value.trim();
     location.href = `${kok}araclar/ara/${q ? `?q=${encodeURIComponent(q)}` : ''}`;
   });
@@ -92,16 +116,47 @@ function modalKur() {
   async function ara() {
     const veri = await yukle();
     const q = katla(girdi.value);
+    const havuz = aktifKat === 'Tümü'
+      ? veri
+      : veri.filter((x) => katla(x.tur).includes(katla(aktifKat)));
     const sonuc = q
-      ? veri.filter((x) => katla(`${x.ad} ${x.ozet} ${x.tur} ${x.etiket || ''}`).includes(q)).slice(0, 12)
-      : veri.filter((x) => x.tur === 'Araç').slice(0, 8);
+      ? havuz.filter((x) => katla(`${x.ad} ${x.ozet} ${x.tur} ${x.etiket || ''}`).includes(q)).slice(0, 12)
+      : (aktifKat === 'Tümü' ? havuz.filter((x) => x.tur === 'Araç') : havuz).slice(0, 8);
+    seciliIndeks = -1;
     durumEl.textContent = q
-      ? `${sonuc.length} hızlı sonuç — Enter'a basarak tüm sonuçları arama sayfasında gör`
-      : 'Öne çıkan araçlar — yazarak 600+ kayıtta ara';
+      ? `${sonuc.length} hızlı sonuç (${aktifKat}) — ↑↓ ile seç veya Enter ile tüm sonuçları gör`
+      : `${aktifKat === 'Tümü' ? 'Öne çıkan araçlar' : aktifKat} — yazarak 600+ kayıtta ara`;
     listeEl.innerHTML = sonuc.length
       ? sonuc.map((x) => `<li><span class="rows__name"><a href="${esc(hedefUrl(x.url))}">${esc(x.ad)}</a></span><p>${esc(x.ozet)}</p><span class="rows__value">${esc(x.tur)}</span></li>`).join('')
-      : '<li><span class="rows__name">Eşleşme yok</span><p>Farklı bir sözcük dene veya Enter ile arama sayfasına git.</p><span class="rows__value">0</span></li>';
+      : '<li><span class="rows__name">Eşleşme yok</span><p>Farklı bir sözcük veya kategori dene, ya da Enter ile arama sayfasına git.</p><span class="rows__value">0</span></li>';
   }
+
+  katRow.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-ha-kat]');
+    if (!b) return;
+    aktifKat = b.dataset.haKat;
+    for (const btn of katRow.querySelectorAll('button[data-ha-kat]')) {
+      const sec = btn.dataset.haKat === aktifKat;
+      btn.className = `btn ${sec ? 'btn--primary' : 'btn--secondary'}`;
+      btn.setAttribute('aria-selected', sec ? 'true' : 'false');
+    }
+    ara();
+    girdi.focus();
+  });
+
+  girdi.addEventListener('keydown', (e) => {
+    const ogeler = [...listeEl.querySelectorAll('li')].filter((li) => li.querySelector('a'));
+    if (!ogeler.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      seciliIndeks = (seciliIndeks + 1) % ogeler.length;
+      secimGuncelle();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      seciliIndeks = seciliIndeks <= 0 ? ogeler.length - 1 : seciliIndeks - 1;
+      secimGuncelle();
+    }
+  });
 
   girdi.addEventListener('input', ara);
   dialog.querySelector('#ha-kapat').addEventListener('click', () => dialog.close());

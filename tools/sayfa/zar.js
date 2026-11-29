@@ -3,17 +3,40 @@ import { zarAt, sonucMetni } from '../../assets/tools/zar.js';
 const $ = (id) => document.getElementById(id);
 const gecmis = [];
 let son = null;
-const HIZLI = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', '2d20', 'd100', '2d6+1d4', 'd20 avantaj', 'd20 dezavantaj', '4d6k3'];
+const HIZLI = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', '2d20', 'd100', '2d6+1d4', '8d6', 'd20 avantaj', 'd20 dezavantaj', '4d6k3'];
 $('zr-hizli').innerHTML = HIZLI.map((h) => `<button type="button" class="btn btn--secondary" data-z="${h}">${h}</button>`).join('');
 
 const DEPO_3D = 'rpgcommunity-zar-3d-v1';
+const DEPO_SES = 'rpgcommunity-zar-ses-v1';
 const cb3d = $('zr-3d');
+const cbSes = $('zr-ses');
 const tepsi = $('zr-tepsi');
 try {
   const kayit = localStorage.getItem(DEPO_3D);
   if (kayit === '0') cb3d.checked = false;
   else if (kayit === null && matchMedia('(prefers-reduced-motion: reduce)').matches) cb3d.checked = false;
+  if (localStorage.getItem(DEPO_SES) === '0') cbSes.checked = false;
 } catch {}
+cbSes?.addEventListener('change', () => { try { localStorage.setItem(DEPO_SES, cbSes.checked ? '1' : '0'); } catch {} });
+
+function zarSesiCal(kritik = false) {
+  if (!cbSes?.checked) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    [0, 0.055, 0.12].forEach((t, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = kritik && i === 2 ? 'triangle' : 'square';
+      o.frequency.setValueAtTime(kritik && i === 2 ? 660 : 170 + i * 80, ctx.currentTime + t);
+      g.gain.setValueAtTime(0.055, ctx.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + (kritik && i === 2 ? 0.24 : 0.045));
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.25);
+    });
+  } catch {}
+}
 
 function guncelle3d() {
   tepsi.hidden = !cb3d.checked;
@@ -117,6 +140,7 @@ function at(ifade) {
   $('zr-ifade').removeAttribute('aria-invalid');
   gecmis.unshift(son);
   gecmis.length = Math.min(gecmis.length, 15);
+  zarSesiCal(son.kritik === 'kritik');
   tepsiCiz(son);
   sonuclariCiz();
 }

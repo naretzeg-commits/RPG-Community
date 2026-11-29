@@ -4,6 +4,7 @@ import { generateDnd5eNpc } from './assets/tools/npc.js';
 import { generateBalanced5eChestLoot, COIN_NAMES } from './assets/tools/loot.js';
 import { terimle } from './assets/tools/terimler.js';
 import { SINIFLAR as SRD_SINIFLAR } from './assets/tools/siniflar.js';
+import { BUYULER as SRD_BUYULER } from './assets/tools/buyuler.js';
 
 const npc = readFileSync('araclar/npc/index.html', 'utf8');
 const bas = npc.slice(0, npc.indexOf('<main id="top">'));
@@ -401,6 +402,13 @@ for (let i = 0; i < SRD_SINIFLAR.length; i++) {
   const s = SRD_SINIFLAR[i];
   const onceki = SRD_SINIFLAR[(i - 1 + SRD_SINIFLAR.length) % SRD_SINIFLAR.length];
   const sonraki = SRD_SINIFLAR[(i + 1) % SRD_SINIFLAR.length];
+  const sinifBuyuleri = SRD_BUYULER.filter((b) => b.sev <= 1 && Array.isArray(b.sinif) && b.sinif.includes(s.tr)).slice(0, 6);
+  const buyuVeyaEkipmanHtml = sinifBuyuleri.length
+    ? `<h2>Önerilen başlangıç büyüleri (SRD)</h2>
+          <ul>${sinifBuyuleri.map((b) => `<li><b>${snEsc(b.tr)}</b> <span class="muted">(${b.sev === 0 ? 'Küçük büyü' : `${b.sev}. seviye`})</span> — ${snEsc(b.ozet)}</li>`).join('')}</ul>
+          <p class="t-small"><a class="link" href="../../buyuler/">Tüm 144 SRD büyüsünü gör ve sınıfa göre süz →</a></p>`
+    : `<h2>Başlangıç ekipmanı ve karakter kâğıdı</h2>
+          <p>${snEsc(s.tr)} büyü yerine silah, zırh ve fiziksel yetenekleriyle öne çıkar. Başlangıç donanımını <a class="link" href="../../ekipman/">50 SRD silah &amp; zırh rehberinden</a> inceleyebilir, tek tıkla <a class="link" href="../../karakter/?sinif=${snEsc(s.karakterId)}">A4 ${snEsc(s.tr)} karakter kâğıdı</a> oluşturabilirsin.</p>`;
   const govdeSinif = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -415,6 +423,7 @@ for (let i = 0; i < SRD_SINIFLAR.length; i++) {
           </div>
           <h2>1–3. seviye temel özellikleri</h2>
           <ul>${(s.ozellikler || []).map((m) => `<li>${snEsc(m)}</li>`).join('')}</ul>
+          ${buyuVeyaEkipmanHtml}
           <h2>İlk kez oynayacaklara ipuçları</h2>
           <ul>${(s.ipuclari || []).map((m) => `<li>${snEsc(m)}</li>`).join('')}</ul>
           <p class="t-small muted"><b>Kime uygun?</b> ${snEsc(s.kime)}</p>

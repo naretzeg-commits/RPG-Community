@@ -91,6 +91,11 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-8 prose">
+          <nav class="btn-row" aria-label="Türkiye haritaları" style="margin-bottom: var(--s-3);">
+            <a class="btn btn--primary" href="#tr-harita" aria-current="page">FRP Kulüpleri Haritası</a>
+            <a class="btn btn--secondary" href="../efsaneler/">Anadolu Efsane Haritası</a>
+            <a class="btn btn--secondary" href="../efsaneler/yol/">Anadolu Yolu (Rota)</a>
+          </nav>
           <h1 id="h">FRP kulüpleri haritası</h1>
           <p class="t-lead">Türkiye'deki FRP kulüplerini il il bul. Bir il seç, oradaki kulüpleri gör. Kulübün haritada yoksa ekle.</p>
         </div>

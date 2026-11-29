@@ -73,4 +73,4 @@ for (const betik of ADIMLAR) {
   execFileSync(process.execPath, [betik], { stdio: 'inherit' });
 }
 
-console.log('\nTüm derlemeler, 43 birim testi ve kalite denetimleri geçti.');
+console.log('\nTüm derlemeler, 51 birim testi ve kalite denetimleri geçti.');

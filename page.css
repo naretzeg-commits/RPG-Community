@@ -138,6 +138,26 @@ html.acik-tema .io-rozet--sans { color: #15803d; border-color: rgba(21,128,61,.4
 .io-sonuc-kart--basari { border-color: rgba(74,222,128,.55); }
 .io-sonuc-kart--bedel { border-color: rgba(245,158,11,.55); }
 .io-sonuc-ust { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; }
+.io-ken-burns { animation: ioKenBurns 14s ease-in-out infinite alternate; }
+.io-giris-anim { animation: ioGiris .35s ease both; }
+.io-hp-darbe { animation: ioDarbe .4s ease; }
+.io-atmosfer { position: absolute; inset: 0; pointer-events: none; }
+.io-atm--kar .io-atmosfer { background-image: radial-gradient(2px 2px at 18% 22%, rgba(255,255,255,.75) 50%, transparent 51%), radial-gradient(2.5px 2.5px at 54% 48%, rgba(255,255,255,.65) 50%, transparent 51%), radial-gradient(2px 2px at 82% 28%, rgba(255,255,255,.7) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 36% 74%, rgba(255,255,255,.6) 50%, transparent 51%); background-size: 220px 160px; animation: ioKar 7s linear infinite; }
+.io-atm--mesale .io-atmosfer { background: radial-gradient(circle at 50% 45%, rgba(249,115,22,.22), rgba(10,10,10,.35) 70%); animation: ioMesale 2.2s ease-in-out infinite alternate; }
+.io-atm--sis .io-atmosfer { background: linear-gradient(90deg, transparent, rgba(226,232,240,.18) 45%, transparent 90%); background-size: 200% 100%; animation: ioSis 9s ease-in-out infinite alternate; }
+.io-atm--safak .io-atmosfer { background: radial-gradient(circle at 50% 20%, rgba(250,204,21,.24), transparent 72%); animation: ioMesale 3.5s ease-in-out infinite alternate; }
+.io-atm--sehir .io-atmosfer { background: radial-gradient(circle at 75% 35%, rgba(251,191,36,.18), transparent 65%); animation: ioMesale 3s ease-in-out infinite alternate; }
+.kul-kart, .mit-kart, .secenek { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.kul-kart:hover, .mit-kart:hover, .secenek:hover { transform: translateY(-2px); border-color: var(--p-accent); }
+.tr-harita path.secili { animation: haritaNabiz 2.4s ease-in-out infinite; }
+@keyframes ioKenBurns { from { transform: scale(1); } to { transform: scale(1.07); } }
+@keyframes ioGiris { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes ioDarbe { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 65% { transform: translateX(6px); } }
+@keyframes ioKar { from { background-position: 0 0; } to { background-position: 60px 160px; } }
+@keyframes ioMesale { from { opacity: .65; } to { opacity: 1; } }
+@keyframes ioSis { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes haritaNabiz { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
+@media (prefers-reduced-motion: reduce) { .io-ken-burns, .io-giris-anim, .io-hp-darbe, .io-atmosfer, .zar-3d-oge, .tr-harita path.secili { animation: none !important; } }
 @media (max-width: 639px) { .io-rol-izgara { grid-template-columns: 1fr; } .io-sahne-gorsel { height: 190px; } .io-sonuc-ust { grid-template-columns: 1fr; } }
 .btn--discord { background: #5865f2 !important; border-color: #5865f2 !important; color: #ffffff !important; display: inline-flex; align-items: center; gap: 8px; }
 .btn--discord:hover, .btn--discord:focus-visible { background: #4752c4 !important; border-color: #4752c4 !important; color: #ffffff !important; }
@@ -418,3 +438,7 @@ main > .section.bestiyer-ara { height: auto; min-height: 0; padding-block: var(-
 }
 
 .rozet-uyari { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(228,0,43,.18); color: inherit; white-space: nowrap; }
+.ha-liste { padding-right: 14px; }
+.ha-liste li.ha-secili { background: color-mix(in srgb, var(--p-accent) 14%, transparent); border-radius: var(--r-md); outline: 1px solid color-mix(in srgb, var(--p-accent) 55%, transparent); }
+.ha-kat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ha-kat-row .btn { min-height: 32px; padding: 0 12px; font-size: 13px; }

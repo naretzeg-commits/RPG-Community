@@ -122,6 +122,7 @@
 
 
 
+
 
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/ilk-oyun/">
@@ -161,10 +162,15 @@
         <div class="btn-row" style="margin-top: var(--s-3);" role="tablist" aria-label="Simülasyon modu">
           <button type="button" class="btn btn--primary" id="io-mod-hazir" role="tab" aria-selected="true">Görsel İnteraktif One-Shot (0 Kurulum)</button>
           <button type="button" class="btn btn--secondary" id="io-mod-ai" role="tab" aria-selected="false">Serbest Metin AI GM (İsteğe Bağlı)</button>
+          <button type="button" class="btn btn--secondary" id="io-ses-btn" aria-pressed="true">Zar sesi: Açık</button>
         </div>
       </div>
 
       <div id="io-panel-hazir">
+        <div class="btn-row" style="margin-bottom: var(--s-3);" role="group" aria-label="Mini senaryo seçimi">
+          <button type="button" class="btn btn--primary" data-senaryo="kis-hani">1. Kış Gecesi Hanı (Korku &amp; Keşif)</button>
+          <button type="button" class="btn btn--secondary" data-senaryo="kayip-muhur">2. Çarşıdaki Kayıp Mühür (Gizem &amp; Diplomasi)</button>
+        </div>
         <ol class="io-adimlar" id="io-adimlar" aria-label="Macera ilerleyişi">
           <li data-adim="0" class="aktif">0. Rol Seç</li>
           <li data-adim="1">1. Yol Hanı</li>
@@ -259,11 +265,37 @@
   </div>
 </footer>
 <script type="module">
-import { ROLLER_DEMO, SAHNELER, YETENEK_AD, zarCoz } from '../../assets/tools/ilk-oyun.js';
+import { ROLLER_DEMO, SENARYOLAR_DEMO, YETENEK_AD, zarCoz } from '../../assets/tools/ilk-oyun.js';
+import { kartPngIndir } from '../../assets/tools/disa-aktar.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const d20At = () => Math.floor((crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32) * 20) + 1;
+
+let sesAcik = true;
+function zarSesiCal(kritik = false) {
+  if (!sesAcik) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    [0, 0.06, 0.13].forEach((t, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = kritik && i === 2 ? 'triangle' : 'square';
+      o.frequency.setValueAtTime(kritik && i === 2 ? 660 : 180 + i * 75, ctx.currentTime + t);
+      g.gain.setValueAtTime(0.06, ctx.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + (kritik && i === 2 ? 0.25 : 0.05));
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.26);
+    });
+  } catch {}
+}
+$('io-ses-btn')?.addEventListener('click', () => {
+  sesAcik = !sesAcik;
+  $('io-ses-btn').textContent = sesAcik ? 'Zar sesi: Açık' : 'Zar sesi: Kapalı';
+  $('io-ses-btn').setAttribute('aria-pressed', sesAcik ? 'true' : 'false');
+});
 
 function modSec(ai) {
   $('io-panel-hazir').hidden = ai;
@@ -276,17 +308,33 @@ function modSec(ai) {
 $('io-mod-hazir').addEventListener('click', () => modSec(false));
 $('io-mod-ai').addEventListener('click', () => modSec(true));
 
+let senaryoId = 'kis-hani';
 let rol = null;
 let cp = 0;
 let sahneId = 'rol';
 let bekleyenSonraki = null;
+let atisSayisi = 0;
+
+function aktifSenaryo() {
+  return SENARYOLAR_DEMO[senaryoId] || SENARYOLAR_DEMO['kis-hani'];
+}
 
 function adimGuncelle(no) {
-  for (const li of document.querySelectorAll('#io-adimlar li')) {
-    const n = Number(li.dataset.adim);
-    li.className = n < no ? 'tamam' : n === no ? 'aktif' : '';
-  }
+  const adimlar = aktifSenaryo().adimlar;
+  $('io-adimlar').innerHTML = adimlar
+    .map((ad, i) => `<li data-adim="${i}" class="${i < no ? 'tamam' : i === no ? 'aktif' : ''}">${esc(ad)}</li>`)
+    .join('');
 }
+
+document.addEventListener('click', (e) => {
+  const sb = e.target.closest('button[data-senaryo]');
+  if (!sb) return;
+  senaryoId = sb.dataset.senaryo;
+  for (const b of document.querySelectorAll('button[data-senaryo]')) {
+    b.className = 'btn ' + (b.dataset.senaryo === senaryoId ? 'btn--primary' : 'btn--secondary');
+  }
+  cizRolSecimi();
+});
 
 function d20Svg(deger, kritik, felaket) {
   const dolgu = kritik ? '#991b1b' : felaket ? '#18181b' : '#7f1d1d';
@@ -351,23 +399,25 @@ function cizRolSecimi() {
 function cizSahne(id) {
   sahneId = id;
   bekleyenSonraki = null;
-  const s = SAHNELER[id];
+  const s = aktifSenaryo().sahneler[id];
   if (!s) return;
   adimGuncelle(s.adimNo || 1);
   const bitis = id === 'son';
-  $('io-sahne-kutu').innerHTML = `<div class="io-sahne-ust">
-      <img class="io-sahne-gorsel" src="${esc(s.gorsel)}" alt="${esc(s.gorselAlt || s.baslik)}" width="720" height="260">
+  $('io-sahne-kutu').innerHTML = `<div class="io-sahne-ust io-atm--${esc(s.atmosfer || 'kar')}">
+      <img class="io-sahne-gorsel io-ken-burns" src="${esc(s.gorsel)}" alt="${esc(s.gorselAlt || s.baslik)}" width="720" height="260">
+      <div class="io-atmosfer" aria-hidden="true"></div>
       <div class="io-sahne-etiket">
         <h2>${esc(s.baslik)}</h2>
       </div>
     </div>
-    <div class="io-sahne-ic">
+    <div class="io-sahne-ic io-giris-anim">
       <p style="font-size:1.05rem;line-height:1.6;margin:0 0 var(--s-3);">${esc(s.metin)}</p>
       <p class="io-ipucu"><b>FRP Mantığı:</b> ${esc(s.gmGiris)}</p>
       ${bitis ? `<div class="btn-row" style="margin-top:var(--s-4);">
-        <a class="btn btn--primary" href="../karakter/?sinif=${esc(rol.id)}">Kendi ${esc(rol.ad)} Karakterini Kur</a>
-        <a class="btn btn--secondary" href="../../duyurular/">Açık Discord Masalarını Gör</a>
-        <button type="button" class="btn btn--secondary" id="io-tekrar">Farklı Rolle Tekrar Oyna</button>
+        <button type="button" class="btn btn--primary" id="io-sertifika">İlk FRP Sertifikası PNG İndir</button>
+        <a class="btn btn--secondary" href="../karakter/?sinif=${esc(rol.id)}">Kendi ${esc(rol.ad)} Karakterini Kur</a>
+        <a class="btn btn--secondary" href="../../duyurular/">Açık Discord Masaları</a>
+        <button type="button" class="btn btn--secondary" id="io-tekrar">Tekrar Oyna</button>
       </div>` : `<div class="io-secimler">
         ${s.secenekler.map((o) => {
           const b = rol.bonus[o.yetenek] ?? 0;
@@ -397,17 +447,37 @@ $('io-sahne-kutu').addEventListener('click', (e) => {
     return;
   }
   if (e.target.id === 'io-tekrar') { cizRolSecimi(); return; }
+  if (e.target.id === 'io-sertifika' && rol) {
+    kartPngIndir({
+      baslik: 'RPG Community — İlk FRP Maceramı Tamamladım!',
+      alt: `${aktifSenaryo().ad} · Kahraman: ${rol.ad} (${cp}/${rol.cp} CP)`,
+      satirlar: [
+        'd20 + Yetenek Bonusu, Zorluk Derecesi (ZD) ve yaratıcı rol yapma mantığını oynayarak tamamladı.',
+        'Sıradaki adım: Discord sunucumuzdaki yeni başlayan masalarına katıl!',
+      ],
+      dosyaAdi: 'ilk-frp-sertifikam.png',
+    });
+    return;
+  }
   if (e.target.id === 'io-devam' && bekleyenSonraki) { cizSahne(bekleyenSonraki); return; }
   const sb = e.target.closest('button[data-secim]');
   if (!sb || !rol || bekleyenSonraki) return;
-  const s = SAHNELER[sahneId];
+  const s = aktifSenaryo().sahneler[sahneId];
   const secim = s?.secenekler.find((x) => x.id === sb.dataset.secim);
   if (!secim) return;
 
   const r = zarCoz(rol, secim, d20At());
+  atisSayisi++;
+  zarSesiCal(r.kritik);
   cp = Math.max(1, cp - r.hasar);
   bekleyenSonraki = r.sonraki;
   guncelleKart();
+  if (r.hasar > 0) {
+    const k = $('io-hp-kutu');
+    k.classList.remove('io-hp-darbe');
+    void k.offsetWidth;
+    k.classList.add('io-hp-darbe');
+  }
 
   // Seçenekleri kilitle, zar sonucunu ve "Sonraki Sahneye Geç" düğmesini görsel kutuda göster
   for (const b of $('io-sahne-kutu').querySelectorAll('button[data-secim]')) {

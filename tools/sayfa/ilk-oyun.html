@@ -7,10 +7,15 @@
         <div class="btn-row" style="margin-top: var(--s-3);" role="tablist" aria-label="Simülasyon modu">
           <button type="button" class="btn btn--primary" id="io-mod-hazir" role="tab" aria-selected="true">Görsel İnteraktif One-Shot (0 Kurulum)</button>
           <button type="button" class="btn btn--secondary" id="io-mod-ai" role="tab" aria-selected="false">Serbest Metin AI GM (İsteğe Bağlı)</button>
+          <button type="button" class="btn btn--secondary" id="io-ses-btn" aria-pressed="true">Zar sesi: Açık</button>
         </div>
       </div>
 
       <div id="io-panel-hazir">
+        <div class="btn-row" style="margin-bottom: var(--s-3);" role="group" aria-label="Mini senaryo seçimi">
+          <button type="button" class="btn btn--primary" data-senaryo="kis-hani">1. Kış Gecesi Hanı (Korku &amp; Keşif)</button>
+          <button type="button" class="btn btn--secondary" data-senaryo="kayip-muhur">2. Çarşıdaki Kayıp Mühür (Gizem &amp; Diplomasi)</button>
+        </div>
         <ol class="io-adimlar" id="io-adimlar" aria-label="Macera ilerleyişi">
           <li data-adim="0" class="aktif">0. Rol Seç</li>
           <li data-adim="1">1. Yol Hanı</li>

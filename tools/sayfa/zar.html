@@ -10,7 +10,10 @@
               <input id="zr-ifade" type="text" value="2d20" autocomplete="off" spellcheck="false" aria-describedby="zr-ipucu">
               <p class="t-small muted" id="zr-ipucu">Örnekler: <code>2d20</code>, <code>2d6+1d4</code>, <code>d20 avantaj</code>, <code>4d6k3</code> (en yüksek 3'ü tut).</p>
               <p class="field__error" id="zr-hata" role="alert" hidden></p></div>
-            <div class="field field--full"><label for="zr-3d"><input type="checkbox" id="zr-3d" checked> 3D çokyüzlü zar görünümü</label></div>
+            <div class="field field--full" style="display:flex;flex-wrap:wrap;gap:14px;">
+              <label for="zr-3d"><input type="checkbox" id="zr-3d" checked> 3D çokyüzlü zar görünümü</label>
+              <label for="zr-ses"><input type="checkbox" id="zr-ses" checked> Zar sesi</label>
+            </div>
             <div class="btn-row"><button class="btn btn--primary" type="submit">Zar at</button></div>
           </form>
           <div class="zr-hizli" role="group" aria-label="Hızlı zarlar" id="zr-hizli"></div>
