@@ -1,0 +1,45 @@
+name: Yeni FRP Kulübü Ekle / Güncelle
+description: Türkiye FRP Kulüpleri Haritası'na doğrulanmış bir kulüp, dernek veya kafe ekle ya da mevcut bilgiyi düzelt.
+title: "[Kulüp] "
+labels: ["kulup"]
+body:
+  - type: markdown
+    attributes:
+      value: "Lütfen yalnızca herkese açık kulüp bilgilerini (il, ilçe, Instagram/web/Discord) paylaşın; kişisel telefon veya ev adresi yazmayın."
+  - type: input
+    id: ad
+    attributes:
+      label: Kulüp / Topluluk Adı
+      placeholder: "Örn. Ankara FRP Topluluğu"
+    validations:
+      required: true
+  - type: input
+    id: il
+    attributes:
+      label: İl ve İlçe
+      placeholder: "Örn. Ankara / Çankaya"
+    validations:
+      required: true
+  - type: dropdown
+    id: tur
+    attributes:
+      label: Tür
+      options:
+        - Üniversite kulübü
+        - Dernek ya da vakıf
+        - Kafe ya da mekân
+        - Topluluk ya da arkadaş grubu
+    validations:
+      required: true
+  - type: input
+    id: iletisim
+    attributes:
+      label: Herkese Açık İletişim Bağlantısı (Instagram / Web / Discord)
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: aciklama
+    attributes:
+      label: Kısa Açıklama ve Buluşma Düzeni
+      placeholder: "Oynanan sistemler, yeni başlayanlara açıklık durumu, buluşma günleri..."

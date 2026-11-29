@@ -13,6 +13,7 @@ export function metinTemizle(ham) {
     .replace(/<#\d+>/g, '#kanal')             // kanal etiketleri
     .replace(/\*\*(.+?)\*\*/g, '$1')          // kalın markdown
     .replace(/__(.+?)__/g, '$1')
+    .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?]|$)/g, '$1$2') // tek yıldız italik
     .replace(/`([^`]+)`/g, '$1')
     .replace(/^#+\s*/gm, '')                  // başlık # işaretleri
     .replace(/\r/g, '')
@@ -20,10 +21,33 @@ export function metinTemizle(ham) {
     .trim();
 }
 
+export function etiketBul(metin) {
+  const k = String(metin ?? '').toLocaleLowerCase('tr');
+  let sistem = 'Genel FRP';
+  if (/shadowdark/.test(k)) sistem = 'Shadowdark';
+  else if (/pathfinder|pf2e|pf1e/.test(k)) sistem = 'Pathfinder';
+  else if (/cthulhu|coc\b/.test(k)) sistem = 'Call of Cthulhu';
+  else if (/vampire|vtm|v5|world of darkness|wod\b/.test(k)) sistem = 'Vampire / WoD';
+  else if (/cairn|osr\b|mörk borg|mork borg/.test(k)) sistem = 'OSR / Cairn';
+  else if (/\bfate\b/.test(k)) sistem = 'Fate';
+  else if (/cyberpunk/.test(k)) sistem = 'Cyberpunk';
+  else if (/d&d|dnd|5e|2014|2024|forgotten realms/.test(k)) sistem = 'D&D 5e';
+  else if (/text rp|yazılı rp|yazili rp|ülke rp|pbp/.test(k)) sistem = 'Yazılı RP';
+
+  let format = 'Oyun İlanı';
+  if (/text rp|yazılı\s*\(|yazılı rp|play[- ]by[- ]post/.test(k)) format = 'Yazılı RP';
+  else if (/one[- ]?shot|tek oturum/.test(k)) format = 'One-Shot';
+  else if (/kampanya|campaign|seans|her hafta|her cumartesi|her pazar|her cuma/.test(k)) format = 'Kampanya';
+
+  return { sistem, format };
+}
+
 export function mesajTemizle(m, { guildId = '', channelId = '' } = {}) {
   const ham = metinTemizle(m?.content || m?.embeds?.[0]?.description || '');
   const baslikEmbed = metinTemizle(m?.embeds?.[0]?.title || '');
   if (!ham && !baslikEmbed) return null;
+  // "İlan hala aktif" / "up" gibi 40 karakterden kısa bump mesajlarını ele
+  if (!baslikEmbed && ham.length < 40) return null;
 
   const satirlar = ham.split('\n').map((s) => s.trim()).filter(Boolean);
   const hamBaslik = baslikEmbed || satirlar[0] || 'Oyun duyurusu';
@@ -31,6 +55,7 @@ export function mesajTemizle(m, { guildId = '', channelId = '' } = {}) {
   const govdeSatirlar = baslikEmbed ? satirlar : satirlar.slice(1);
   const govdeHam = govdeSatirlar.join(' · ') || ham;
   const ozet = govdeHam.length > 220 ? `${govdeHam.slice(0, 217).trimEnd()}...` : govdeHam;
+  const { sistem, format } = etiketBul(`${baslik} ${govdeHam}`);
 
   const yazar = String(m?.author?.global_name || m?.author?.username || 'RPG Community').slice(0, 48);
   const tarih = typeof m?.timestamp === 'string' ? m.timestamp : new Date().toISOString();
@@ -38,7 +63,7 @@ export function mesajTemizle(m, { guildId = '', channelId = '' } = {}) {
     ? `https://discord.com/channels/${guildId}/${channelId}/${m.id}`
     : DAVET;
 
-  return { id: String(m?.id || ''), baslik, ozet, yazar, tarih, url };
+  return { id: String(m?.id || ''), baslik, ozet, sistem, format, yazar, tarih, url };
 }
 
 async function calistir() {
@@ -51,7 +76,7 @@ async function calistir() {
     return;
   }
 
-  const res = await fetch(`https://discord.com/api/v10/channels/${encodeURIComponent(channelId)}/messages?limit=15`, {
+  const res = await fetch(`https://discord.com/api/v10/channels/${encodeURIComponent(channelId)}/messages?limit=30`, {
     headers: {
       Authorization: `Bot ${token}`,
       'User-Agent': 'RPGCommunityStaticSync/1.0',
@@ -66,7 +91,7 @@ async function calistir() {
     .filter((m) => m && (m.type === 0 || m.type === 19 || m.type === undefined))
     .map((m) => mesajTemizle(m, { guildId, channelId }))
     .filter(Boolean)
-    .slice(0, 6);
+    .slice(0, 20);
 
   const cikti = {
     guncelleme: new Date().toISOString(),

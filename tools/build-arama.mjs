@@ -17,6 +17,7 @@ const ARACLAR = [
   { ad: 'NPC üretici', url: '../npc/', ozet: '11 meslek, istatistik bloğu, sır ve macera kancası.' },
   { ad: 'Hazine üretici', url: '../hazine/', ozet: 'Zindan sandığı ve düşman ganimeti: para ve 29 eşya.' },
   { ad: 'Harita üretici', url: '../harita/', ozet: '12 mekân için yukarıdan görünümlü savaş haritası, PNG indir.' },
+  { ad: 'Canlı Discord oyun duyuruları (#oyun-duyurusu)', url: '../../duyurular/', ozet: 'Discord sunucusundan otomatik çekilen güncel masa, one-shot ve kampanya ilanları.' },
   { ad: 'Hazır Türkçe macera ve senaryo kütüphanesi', url: '../senaryolar/', ozet: '8 tek oturumluk senaryo: 5 D&D 5e SRD, Cairn OSR, Fate Condensed ve Yazılı RP (A4/.md).' },
   { ad: 'RPG Tarihi Zaman Çizelgesi (1974–2025)', url: '../../kulliyat/tarihce/', ozet: '1974 D&D\'den 2023 Baldur\'s Gate 3 ve açık lisanslara 18 dönüm noktası.' },
   { ad: 'Karşılaşma zorluğu hesaplayıcı', url: '../karsilasma/', ozet: 'D&D 5e SRD TP eşikleri, 100 bestiyer varlığı ve rastgele dengeli önerici.' },

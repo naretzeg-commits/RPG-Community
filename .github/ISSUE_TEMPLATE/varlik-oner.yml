@@ -1,0 +1,35 @@
+name: Bestiyere Mitoloji Varlığı Öner
+description: Türk/Anadolu veya Dünya Mitolojisi Bestiyeri için yeni bir varlık öner.
+title: "[Bestiyer] "
+labels: ["bestiyer"]
+body:
+  - type: markdown
+    attributes:
+      value: "Bestiyerde yalnızca açık kaynak / SRD 5.1 uyumlu özgün içerikler yayımlanır. Kaynakça (kitap, folklor derlemesi veya akademik kaynak) eklemeniz incelemeyi hızlandırır."
+  - type: input
+    id: ad
+    attributes:
+      label: Varlık Adı
+      placeholder: "Örn. Alkarısı, Kitsune, Anzu..."
+    validations:
+      required: true
+  - type: input
+    id: mitoloji
+    attributes:
+      label: Mitoloji / Köken
+      placeholder: "Örn. Türk ve Anadolu, Yunan, İskandinav..."
+    validations:
+      required: true
+  - type: textarea
+    id: ozet
+    attributes:
+      label: Kısa Özet ve Folklorik Özellikler
+    validations:
+      required: true
+  - type: input
+    id: kaynak
+    attributes:
+      label: Güvenilir Kaynak / Referans
+      placeholder: "Kitap adı, makale veya güvenilir ansiklopedi bağlantısı"
+    validations:
+      required: true

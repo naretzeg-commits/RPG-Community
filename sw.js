@@ -1,6 +1,6 @@
 // RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: rpg-community-20261129).
 const CACHE = 'rpg-community-20261129';
-const ONBELLEK = ['/', '/page.css', '/araclar/', '/bestiyer/', '/kulupler/', '/data/arama-indeks.json'];
+const ONBELLEK = ['./', './page.css', './araclar/', './bestiyer/', './kulupler/', './duyurular/', './data/arama-indeks.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ONBELLEK)).catch(() => {}));
@@ -24,6 +24,6 @@ self.addEventListener('fetch', (e) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('/') : undefined)))
+      .catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('./') : undefined)))
   );
 });

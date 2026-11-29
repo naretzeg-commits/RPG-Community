@@ -139,7 +139,11 @@ ${yollar}
         <div class="span-6 prose">
           <h2 id="ekle-h">Kulübünü ekle ya da bilgiyi düzelt.</h2>
           <p>Formu doldur, bilgiler incelendikten sonra kulübün haritada görünür. Kulüp bilgilerinin herkese açık olduğunu unutma: il ve ilçe yeterli, ev adresi yazma.</p>
-          <p class="t-small muted">Gönderim şu an e-posta ile alınıyor, kulübünü kendin yönetebileceğin hesap sistemi sonra gelecek.</p>
+          <div class="btn-row" style="margin-top: var(--s-3);">
+            <a class="btn btn--secondary" href="https://github.com/naretzeg-commits/RPG-Community/issues/new?template=kulup-ekle.yml" rel="noopener">GitHub'dan tek tıkla kulüp öner</a>
+            <a class="btn btn--secondary" href="../araclar/kulup-kurma/">Kulüp kurma rehberi</a>
+          </div>
+          <p class="t-small muted">GitHub hesabın varsa yukarıdaki formdan doğrudan kayıt açabilir, yoksa sağdaki formu doldurup kopyalayabilirsin.</p>
         </div>
         <div class="span-6 start-7">
           <form class="form" action="mailto:${EPOSTA}" method="post" enctype="text/plain" data-endpoint="" data-sent="Kulüp başvurun alındı. İncelenince haritada görünür." novalidate>

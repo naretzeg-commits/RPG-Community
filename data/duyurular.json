@@ -3,17 +3,11 @@
   "kaynak": "Discord #oyun-duyurusu",
   "mesajlar": [
     {
-      "id": "1576138481258995793",
-      "baslik": "İlan hala aktif",
-      "ozet": "İlan hala aktif",
-      "yazar": "Kedyy",
-      "tarih": "2026-11-28T07:31:37.169000+00:00",
-      "url": "https://discord.com/channels/758990269684121631/1516037537938931824/1576138481258995793"
-    },
-    {
       "id": "1575591649579368449",
-      "baslik": "PİLTOVER TEŞKİLATI MESAİYE ÇAĞIRIYOR 🚨",
+      "baslik": "PİLTOVER TEŞKİLATI MESAİYE ÇAĞIRIYOR",
       "ozet": "Oyun İsmi: Piltover Dosyaları: Operasyon Hedef Jinx (3 seans oynandı bir sonraki hafta 4 seans oynanıcak) · Sistem: D&D 5e (2014) / Runeterra Lore · Format: Orta Soluklu Kampanya (Mid-Length Campaign) · Kontenjan: 5/4...",
+      "sistem": "D&D 5e",
+      "format": "Kampanya",
       "yazar": "Shadow",
       "tarih": "2026-11-26T19:18:42.337000+00:00",
       "url": "https://discord.com/channels/758990269684121631/1516037537938931824/1575591649579368449"
@@ -21,23 +15,29 @@
     {
       "id": "1575526412562079808",
       "baslik": "MMO tadında bir D&D deneyimi hayal ettin mi?",
-      "ozet": "Altın ve XP kasılan türden değil. Forgotten Realms'te gerçekten yaşayan bir karakter olduğun, önüne çizilmiş bir yolun olmadığı bir sandbox dünya. · ✍️ Foundry VTT üzerinden, tamamen yazılı (text RP) bir kampanya. · O...",
+      "ozet": "Altın ve XP kasılan türden değil. Forgotten Realms'te gerçekten yaşayan bir karakter olduğun, önüne çizilmiş bir yolun olmadığı bir sandbox dünya. · Foundry VTT üzerinden, tamamen yazılı (text RP) bir kampanya...",
+      "sistem": "D&D 5e",
+      "format": "Yazılı RP",
       "yazar": "mayflower",
       "tarih": "2026-11-26T14:59:28.620000+00:00",
       "url": "https://discord.com/channels/758990269684121631/1516037537938931824/1575526412562079808"
     },
     {
       "id": "1575259960642904149",
-      "baslik": "Selam! Ben Can, 22 yaşında üniversite öğrencisiyim. Arkadaşlarımla 4-5 yıldır çeşitli F...",
-      "ozet": "Sistem: DnD 2024 + homebrew · Takvim: Her cumartesi 12-4 arası · Konu: Bir lonca tarafından görevlendirilen hazine (relic) avcıları olarak bir yandan size verilen görevleri tamamlayıp maceralarınızda edindiğiniz yan ö...",
+      "baslik": "DnD 2024 + homebrew — Her cumartesi 12–4 arası",
+      "ozet": "Sistem: DnD 2024 + homebrew · Takvim: Her cumartesi 12-4 arası · Konu: Bir lonca tarafından görevlendirilen hazine (relic) avcıları olarak görevleri tamamlayıp maceralarda edindiğiniz yan ögelerle...",
+      "sistem": "D&D 5e",
+      "format": "Kampanya",
       "yazar": "can",
       "tarih": "2026-11-25T21:20:41.532000+00:00",
       "url": "https://discord.com/channels/758990269684121631/1516037537938931824/1575259960642904149"
     },
     {
       "id": "1575052501315485857",
-      "baslik": "🌑 SHADOWDARK: TANIŞMA MACERASI 🌑",
-      "ozet": "*Tek oturumluk, yeni başlayanlar için tanışma oyunu* · Shadowdark'a hiç bulaşmadın mı? Sorun değil. · Bu oyun tam tanışmak için. · Karanlık, eski ve unutulmuş bir yere giriyoruz. · Ne kuralları ezbere bilmen gerekiyor...",
+      "baslik": "SHADOWDARK: TANIŞMA MACERASI",
+      "ozet": "Tek oturumluk, yeni başlayanlar için tanışma oyunu · Shadowdark'a hiç bulaşmadın mı? Sorun değil. · Bu oyun tam tanışmak için. · Karanlık, eski ve unutulmuş bir yere giriyoruz. · Kuralları ezbere bilmen gerekmiyor...",
+      "sistem": "Shadowdark",
+      "format": "One-Shot",
       "yazar": "Kedyy",
       "tarih": "2026-11-25T07:36:19.374000+00:00",
       "url": "https://discord.com/channels/758990269684121631/1516037537938931824/1575052501315485857"

@@ -97,12 +97,14 @@
 
 
 
+
+
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.example/">
+<link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/">
 <link rel="manifest" href="manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.example/">
-<meta property="og:image" content="https://rpgcommunity.example/img/og/ana.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"RPG Community","url":"https://rpgcommunity.example/","sameAs":["https://discord.gg/W9HGQgy"]},{"@type":"WebSite","name":"RPG Community","url":"https://rpgcommunity.example/","inLanguage":"tr","description":"2.400 üyeli Türkçe Discord sunucusu: FRP ağırlıklı, genel RPG oyunlarına da açık. Katıl, masa bul, Türk mitolojisi varlıklarına göz at."}]}</script>
+<meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/">
+<meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/ana.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"RPG Community","url":"https://naretzeg-commits.github.io/RPG-Community/","sameAs":["https://discord.gg/W9HGQgy"]},{"@type":"WebSite","name":"RPG Community","url":"https://naretzeg-commits.github.io/RPG-Community/","inLanguage":"tr","description":"2.400 üyeli Türkçe Discord sunucusu: FRP ağırlıklı, genel RPG oyunlarına da açık. Katıl, masa bul, Türk mitolojisi varlıklarına göz at."}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 <script type="module" src="assets/tools/hizli-ara.js" data-hizli-ara data-kok=""></script>
 <!-- seo:end -->
@@ -183,6 +185,10 @@
       <ul class="rows" id="duyuru-liste" aria-live="polite">
         <li><span class="rows__name"><a href="https://discord.gg/W9HGQgy" rel="noopener">Discord #oyun-duyurusu kanalını aç</a></span><p>Açık masaları, yeni one-shot ilanlarını ve haftalık buluşmaları doğrudan Discord sunucumuzda görebilirsin.</p><span class="rows__value">Discord</span></li>
       </ul>
+      <div class="btn-row" style="margin-top: var(--s-4);">
+        <a class="btn btn--secondary" href="duyurular/">Tüm oyun ilanları (filtreli)</a>
+        <a class="btn btn--secondary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a>
+      </div>
     </div>
   </section>
 
@@ -280,11 +286,12 @@ fetch('data/duyurular.json').then((r) => r.ok ? r.json() : null).then((d) => {
   if (durum && d.guncelleme) {
     try { durum.textContent = 'Son senkronizasyon: ' + fmt.format(new Date(d.guncelleme)); } catch {}
   }
-  liste.innerHTML = d.mesajlar.slice(0, 6).map((m) => {
+  liste.innerHTML = d.mesajlar.slice(0, 5).map((m) => {
     let t = '';
     try { t = fmt.format(new Date(m.tarih)); } catch {}
     const url = /^https:\/\/discord\.(com|gg)\//.test(m.url || '') ? m.url : 'https://discord.gg/W9HGQgy';
-    return '<li><span class="rows__name"><a href="' + esc(url) + '" rel="noopener">' + esc(m.baslik) + '</a></span><p>' + esc(m.ozet) + '<br><span class="muted">' + esc(m.yazar) + '</span></p><span class="rows__value">' + esc(t) + '</span></li>';
+    const rozet = [m.sistem, m.format].filter(Boolean).join(' · ');
+    return '<li><span class="rows__name"><a href="' + esc(url) + '" rel="noopener">' + esc(m.baslik) + '</a></span><p>' + esc(m.ozet) + '<br><span class="muted">' + esc(m.yazar) + (rozet ? ' · ' + esc(rozet) : '') + '</span></p><span class="rows__value">' + esc(t) + '</span></li>';
   }).join('');
 }).catch(() => {});
 </script>

@@ -107,6 +107,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
           <h2>Ana Bölümler</h2>
           <ul>
             <li><a class="link" href="../index.html">Ana sayfa</a></li>
+            <li><a class="link" href="../duyurular/">Canlı Discord Oyun Duyuruları (#oyun-duyurusu)</a></li>
             <li><a class="link" href="../bestiyer/">Dünya ve Türk Mitolojisi Bestiyeri (100 varlık)</a></li>
             <li><a class="link" href="../kulliyat/">RPG Külliyatı (60 yapım + 4 dal)</a></li>
             <li><a class="link" href="../kulliyat/tarihce/">RPG Tarihi Zaman Çizelgesi (1974–2025)</a></li>
@@ -165,11 +166,84 @@ writeFileSync('site-haritasi/index.html', kabuk({
   kok: '../',
 }));
 
+// 2c. duyurular/index.html (Canlı Discord #oyun-duyurusu ilan akışı)
+mkdirSync('duyurular', { recursive: true });
+const duyurularGovde = `  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="section-head">
+        <p><a class="link" href="../index.html">Ana sayfa</a></p>
+        <h1 id="h">Canlı Discord oyun duyuruları</h1>
+        <p class="t-lead">RPG Community Discord sunucusundaki <code>#oyun-duyurusu</code> kanalından her 30 dakikada bir otomatik çekilen güncel masa ve one-shot ilanları.</p>
+        <div class="btn-row" style="margin-top: var(--s-3);">
+          <a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl ve masaya başvur</a>
+          <a class="btn btn--secondary" href="../araclar/senaryolar/">8 Hazır Senaryo</a>
+        </div>
+      </div>
+      <form id="dy-form" class="form" style="margin-bottom: var(--s-4);" novalidate>
+        <div class="field"><label for="dy-sistem">Sistem</label>
+          <select id="dy-sistem"><option value="Tümü">Tümü</option></select></div>
+        <div class="field"><label for="dy-ara">İlanlarda ara</label>
+          <input id="dy-ara" type="search" autocomplete="off" placeholder="Örn. D&amp;D, Shadowdark, one-shot, cumartesi, text rp"></div>
+      </form>
+      <p class="t-small muted" id="dy-durum" style="margin-bottom: var(--s-3);" aria-live="polite">İlanlar yükleniyor...</p>
+      <ul class="rows" id="dy-liste" aria-live="polite"></ul>
+    </div>
+  </section>`;
+const duyurularScript = `<script type="module">
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const katla = (s) => String(s ?? '').replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı:'i', İ:'i', ş:'s', Ş:'s', ğ:'g', Ğ:'g', ü:'u', Ü:'u', ö:'o', Ö:'o', ç:'c', Ç:'c' }[c])).toLowerCase().trim();
+const fmt = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeStyle: 'short' });
+let mesajlar = [];
+let guncelleme = '';
+
+function ciz() {
+  const sis = $('dy-sistem').value;
+  const q = katla($('dy-ara').value);
+  const sonuc = mesajlar.filter((m) => {
+    if (sis !== 'Tümü' && (m.sistem || 'Genel FRP') !== sis) return false;
+    if (!q) return true;
+    return katla([m.baslik, m.ozet, m.sistem, m.format, m.yazar].join(' ')).includes(q);
+  });
+  $('dy-durum').textContent = sonuc.length + ' ilan gösteriliyor.' + (guncelleme ? ' Son senkronizasyon: ' + guncelleme : '');
+  $('dy-liste').innerHTML = sonuc.length
+    ? sonuc.map((m) => {
+        let t = '';
+        try { t = fmt.format(new Date(m.tarih)); } catch {}
+        const url = /^https:\\/\\/discord\\.(com|gg)\\//.test(m.url || '') ? m.url : 'https://discord.gg/W9HGQgy';
+        const rozet = [m.sistem, m.format].filter(Boolean).join(' · ');
+        return '<li><span class="rows__name"><a href="' + esc(url) + '" rel="noopener">' + esc(m.baslik) + '</a></span><p>' + esc(m.ozet) + '<br><span class="muted">' + esc(m.yazar) + (rozet ? ' · ' + esc(rozet) : '') + '</span></p><span class="rows__value">' + esc(t || 'Discord') + '</span></li>';
+      }).join('')
+    : '<li><span class="rows__name"><a href="https://discord.gg/W9HGQgy" rel="noopener">Eşleşen ilan yok — Discord\\\'a göz at</a></span><p>Filtreyi temizleyebilir veya doğrudan #oyun-duyurusu kanalına bakabilirsin.</p><span class="rows__value">0</span></li>';
+}
+
+fetch('../data/duyurular.json').then((r) => r.ok ? r.json() : null).then((d) => {
+  mesajlar = Array.isArray(d?.mesajlar) ? d.mesajlar : [];
+  if (d?.guncelleme) { try { guncelleme = fmt.format(new Date(d.guncelleme)); } catch {} }
+  const sistemler = ['Tümü', ...new Set(mesajlar.map((m) => m.sistem || 'Genel FRP'))];
+  $('dy-sistem').innerHTML = sistemler.map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
+  ciz();
+}).catch(() => { $('dy-durum').textContent = 'İlanlar şu an okunamadı; doğrudan Discord sunucumuza göz atabilirsin.'; });
+
+$('dy-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); });
+$('dy-sistem').addEventListener('change', ciz);
+$('dy-ara').addEventListener('input', ciz);
+</script>\n`;
+
+const dyHtml = kabuk({
+  baslik: 'Canlı Discord oyun duyuruları (#oyun-duyurusu) | RPG Community',
+  aciklama: 'RPG Community Discord sunucusundaki #oyun-duyurusu kanalından güncel masaüstü FRP, one-shot ve yazılı RP ilanları.',
+  og: 'Canlı Discord Oyun Duyuruları',
+  govde: duyurularGovde,
+  kok: '../',
+}).replace('<script type="module" src="../assets/system.js">', `${duyurularScript}<script type="module" src="../assets/system.js">`);
+writeFileSync('duyurular/index.html', dyHtml);
+
 // 3. robots.txt
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 // 4. sitemap.xml
-const KOKLER = ['index.html', 'araclar', 'bestiyer', 'kulliyat', 'kulupler', 'gizlilik', 'site-haritasi'];
+const KOKLER = ['index.html', 'araclar', 'bestiyer', 'duyurular', 'kulliyat', 'kulupler', 'gizlilik', 'site-haritasi'];
 function topla(yol, sonuc = []) {
   const st = statSync(yol);
   if (st.isFile() && yol.endsWith('.html')) sonuc.push(yol);
@@ -187,29 +261,29 @@ const bugun = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${yollar.map((u) => `  <url><loc>${SITE_URL}${u}</loc><lastmod>${bugun}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 writeFileSync('sitemap.xml', sitemap);
 
-// 5. manifest.webmanifest (PWA)
+// 5. manifest.webmanifest (PWA — göreceli yollar hem kök alan adında hem GitHub Pages alt klasöründe çalışır)
 const manifest = {
   name: 'RPG Community — Türkçe FRP ve Yazılı RP',
   short_name: 'RPG Community',
   description: 'Türkçe FRP topluluğu: Türk mitolojisi bestiyeri, D&D 5e SRD araçları, kulüp haritası ve yazılı RP araçları.',
   lang: 'tr',
-  start_url: '/',
-  scope: '/',
+  start_url: './',
+  scope: './',
   display: 'standalone',
   background_color: '#101010',
   theme_color: '#101010',
   icons: [
-    { src: '/img/logo-96.png', sizes: '96x96', type: 'image/png' },
-    { src: '/img/favicon.png', sizes: '64x64', type: 'image/png' },
+    { src: './img/logo-96.png', sizes: '96x96', type: 'image/png' },
+    { src: './img/favicon.png', sizes: '64x64', type: 'image/png' },
   ],
 };
 writeFileSync('manifest.webmanifest', JSON.stringify(manifest, null, 2) + '\n');
 
-// 6. sw.js (Ağ öncelikli + otomatik tarihli önbellek sürümleme)
+// 6. sw.js (Ağ öncelikli + otomatik tarihli önbellek sürümleme + göreceli yollar)
 const swSurum = `rpg-community-${bugun.replaceAll('-', '')}`;
 const sw = `// RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: ${swSurum}).
 const CACHE = '${swSurum}';
-const ONBELLEK = ['/', '/page.css', '/araclar/', '/bestiyer/', '/kulupler/', '/data/arama-indeks.json'];
+const ONBELLEK = ['./', './page.css', './araclar/', './bestiyer/', './kulupler/', './duyurular/', './data/arama-indeks.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ONBELLEK)).catch(() => {}));
@@ -233,7 +307,7 @@ self.addEventListener('fetch', (e) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('/') : undefined)))
+      .catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('./') : undefined)))
   );
 });
 `;

@@ -65,12 +65,14 @@
 
 
 
+
+
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.example/kulupler/">
+<link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/kulupler/">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.example/kulupler/">
-<meta property="og:image" content="https://rpgcommunity.example/img/og/kulupler.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"FRP kulüpleri haritası","description":"Türkiye'deki FRP kulüplerini il il bul, kendi kulübünü haritaya ekle. Üniversite kulüpleri, kafeler, dernekler ve topluluklar.","inLanguage":"tr","url":"https://rpgcommunity.example/kulupler/"},{"@type":"HowTo","name":"Şehrinde veya kampüste FRP kulübü kurma (5 adım)","step":[{"@type":"HowToStep","position":1,"name":"İlk masayı topla","text":"3–4 meraklı kişi ve halka açık sakin bir mekân ilk buluşma için yeterli."},{"@type":"HowToStep","position":2,"name":"Hazır karakterle başla","text":"İlk akşamı 2–3 saatlik kısa bir maceraya ayır ve başlangıç kitini kullan."},{"@type":"HowToStep","position":3,"name":"Düzenli duyuru çıkar","text":"Buluşmaları en az bir hafta önceden duyuru ve afiş üreticiyle paylaş."},{"@type":"HowToStep","position":4,"name":"Etkinlikleri kaydet","text":"Etkinlik defteriyle dönem sonu faaliyet raporunu hazır tut."},{"@type":"HowToStep","position":5,"name":"Haritaya ekle","text":"Kulüp başvuru formuyla haritaya eklet, şehrindeki oyuncular seni bulsun."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.example/"},{"@type":"ListItem","position":2,"name":"Kulüpler","item":"https://rpgcommunity.example/kulupler/"}]}]}</script>
+<meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/kulupler/">
+<meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/kulupler.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"FRP kulüpleri haritası","description":"Türkiye'deki FRP kulüplerini il il bul, kendi kulübünü haritaya ekle. Üniversite kulüpleri, kafeler, dernekler ve topluluklar.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/kulupler/"},{"@type":"HowTo","name":"Şehrinde veya kampüste FRP kulübü kurma (5 adım)","step":[{"@type":"HowToStep","position":1,"name":"İlk masayı topla","text":"3–4 meraklı kişi ve halka açık sakin bir mekân ilk buluşma için yeterli."},{"@type":"HowToStep","position":2,"name":"Hazır karakterle başla","text":"İlk akşamı 2–3 saatlik kısa bir maceraya ayır ve başlangıç kitini kullan."},{"@type":"HowToStep","position":3,"name":"Düzenli duyuru çıkar","text":"Buluşmaları en az bir hafta önceden duyuru ve afiş üreticiyle paylaş."},{"@type":"HowToStep","position":4,"name":"Etkinlikleri kaydet","text":"Etkinlik defteriyle dönem sonu faaliyet raporunu hazır tut."},{"@type":"HowToStep","position":5,"name":"Haritaya ekle","text":"Kulüp başvuru formuyla haritaya eklet, şehrindeki oyuncular seni bulsun."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Kulüpler","item":"https://naretzeg-commits.github.io/RPG-Community/kulupler/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../sw.js').catch(()=>{});</script>
 <script type="module" src="../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../"></script>
 <!-- seo:end -->
@@ -236,7 +238,11 @@
         <div class="span-6 prose">
           <h2 id="ekle-h">Kulübünü ekle ya da bilgiyi düzelt.</h2>
           <p>Formu doldur, bilgiler incelendikten sonra kulübün haritada görünür. Kulüp bilgilerinin herkese açık olduğunu unutma: il ve ilçe yeterli, ev adresi yazma.</p>
-          <p class="t-small muted">Gönderim şu an e-posta ile alınıyor, kulübünü kendin yönetebileceğin hesap sistemi sonra gelecek.</p>
+          <div class="btn-row" style="margin-top: var(--s-3);">
+            <a class="btn btn--secondary" href="https://github.com/naretzeg-commits/RPG-Community/issues/new?template=kulup-ekle.yml" rel="noopener">GitHub'dan tek tıkla kulüp öner</a>
+            <a class="btn btn--secondary" href="../araclar/kulup-kurma/">Kulüp kurma rehberi</a>
+          </div>
+          <p class="t-small muted">GitHub hesabın varsa yukarıdaki formdan doğrudan kayıt açabilir, yoksa sağdaki formu doldurup kopyalayabilirsin.</p>
         </div>
         <div class="span-6 start-7">
           <form class="form" action="mailto:kulupler@rpgcommunity.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Kulüp başvurun alındı. İncelenince haritada görünür." novalidate>

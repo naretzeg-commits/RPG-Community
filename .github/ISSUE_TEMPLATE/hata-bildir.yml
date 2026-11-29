@@ -1,0 +1,19 @@
+name: Hata veya Kırık Bağlantı Bildir
+description: Sitede çalışan bir araçta hata, yazım yanlışı veya açılmayan bir bağlantı bildir.
+title: "[Hata] "
+labels: ["bug"]
+body:
+  - type: input
+    id: sayfa
+    attributes:
+      label: Sayfa Adresi (URL)
+      placeholder: "Örn. /araclar/senaryolar/"
+    validations:
+      required: true
+  - type: textarea
+    id: detay
+    attributes:
+      label: Sorunun Açıklaması
+      placeholder: "Ne oldu, ne olmasını bekliyordunuz? (Mobil/masaüstü bilgisiyle birlikte)"
+    validations:
+      required: true
