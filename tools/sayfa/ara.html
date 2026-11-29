@@ -5,12 +5,14 @@
         <h1 id="h">Sitede ara</h1>
         <p class="t-lead">Bestiyer varlıkları, SRD büyüleri, terimler sözlüğü, kulüpler ve tüm araçlar içinde anında ara.</p>
       </div>
+      <div class="btn-row" id="sa-tur-hap" role="tablist" aria-label="Bölüm hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
       <form id="site-ara-form" class="form" novalidate>
         <div class="field"><label for="sa-q">Ne arıyorsun?</label>
-          <input id="sa-q" type="search" autocomplete="off" placeholder="Örn. Tepegöz, Ateş Topu, İstanbul, Metagaming, Pathfinder"></div>
+          <input id="sa-q" type="search" autocomplete="off" placeholder="Örn. hazine, Tepegöz, Ateş Topu, İstanbul, Pathfinder"></div>
         <div class="field"><label for="sa-tur">Bölüm</label>
           <select id="sa-tur"></select></div>
       </form>
+      <p class="t-small muted" id="sa-oneriler" style="margin-top: var(--s-2);">Hızlı dene: <button type="button" class="link" data-sa-ornek="hazine" style="background:none;border:0;padding:0;cursor:pointer;">hazine</button> · <button type="button" class="link" data-sa-ornek="Tepegöz" style="background:none;border:0;padding:0;cursor:pointer;">Tepegöz</button> · <button type="button" class="link" data-sa-ornek="Ateş Topu" style="background:none;border:0;padding:0;cursor:pointer;">Ateş Topu</button> · <button type="button" class="link" data-sa-ornek="Şahmeran" style="background:none;border:0;padding:0;cursor:pointer;">Şahmeran</button> · <button type="button" class="link" data-sa-ornek="ilk oyun" style="background:none;border:0;padding:0;cursor:pointer;">ilk oyun</button></p>
       <p id="sa-sayac" class="t-small muted" aria-live="polite" style="margin-top: var(--s-4);"></p>
       <ul id="sa-liste" class="rows" style="margin-top: var(--s-4);"></ul>
     </div>
