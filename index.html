@@ -109,6 +109,16 @@
   .slayt-oklar { display: flex; gap: 6px; }
   .slayt-ok { min-width: 34px; min-height: 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(16,16,16,.72); color: #ffffff; font: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
   .slayt-ok:hover, .slayt-ok:focus-visible { background: #e4002b; border-color: #e4002b; }
+  .discord-kart { margin-top: var(--s-5); padding: 18px 20px; border-radius: var(--r-lg); background: #2b2d31; color: #f2f3f5; border: 1px solid rgba(255,255,255,.10); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  html.acik-tema .discord-kart { background: #f2f3f5; color: #1e1f22; border-color: rgba(0,0,0,.14); }
+  .discord-kart__sol { display: flex; align-items: center; gap: 14px; }
+  .discord-kart__logo { width: 54px; height: 54px; border-radius: 14px; object-fit: cover; flex: none; background: #101010; }
+  .discord-kart__ust { margin: 0 0 2px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .75; font-family: var(--font-mono); }
+  .discord-kart__ad { margin: 0 0 4px; font-size: 1.1rem; font-weight: 700; }
+  .discord-kart__sayilar { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin: 0; }
+  .dc-nokta { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 6px; vertical-align: middle; }
+  .dc-nokta--online { background: #23a55a; }
+  .dc-nokta--uye { background: #80848e; }
   @media (max-width: 639px) { .slayt-kart img { height: 280px; } }
   html.buyuk-yazi { font-size: 118%; }
   html.buyuk-yazi body { line-height: 1.7; }
@@ -316,6 +326,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -443,6 +454,20 @@
         <div class="stat"><p class="t-stat">100</p><p class="t-small muted"><a class="link" href="bestiyer/">mitoloji varlığı</a></p></div>
         <div class="stat"><p class="t-stat">61</p><p class="t-small muted"><a class="link" href="kulliyat/">kült RPG külliyatı</a></p></div>
         <div class="stat"><p class="t-stat">57</p><p class="t-small muted"><a class="link" href="araclar/">ücretsiz araç</a></p></div>
+      </div>
+      <div class="discord-kart" id="discord-davet-kart" role="region" aria-label="Discord sunucu daveti ve canlı üye sayısı">
+        <div class="discord-kart__sol">
+          <img class="discord-kart__logo" src="img/logo-96.png" alt="RPG Community Discord sunucu simgesi" width="54" height="54">
+          <div>
+            <p class="discord-kart__ust">BİR DİSCORD SUNUCUSUNA DAVET EDİLDİN</p>
+            <p class="discord-kart__ad" id="dc-sunucu-ad">RPG Community</p>
+            <p class="discord-kart__sayilar">
+              <span><span class="dc-nokta dc-nokta--online" aria-hidden="true"></span><b id="dc-online">—</b> Çevrimiçi</span>
+              <span><span class="dc-nokta dc-nokta--uye" aria-hidden="true"></span><b id="dc-uyeler">2.400+</b> Üye</span>
+            </p>
+          </div>
+        </div>
+        <a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Sunucuya Katıl</a>
       </div>
     </div>
   </section>
@@ -745,6 +770,18 @@ if (slaytKutu) {
     }, 6000);
   }
 }
+
+// Canlı Discord davet kartı (çevrimiçi ve toplam üye sayısı — herkese açık resmi Invite API)
+fetch('https://discord.com/api/v10/invites/W9HGQgy?with_counts=true')
+  .then((r) => (r.ok ? r.json() : null))
+  .then((d) => {
+    if (!d) return;
+    const nf = new Intl.NumberFormat('tr-TR');
+    if (d.guild?.name) document.getElementById('dc-sunucu-ad').textContent = d.guild.name;
+    if (typeof d.approximate_presence_count === 'number') document.getElementById('dc-online').textContent = nf.format(d.approximate_presence_count);
+    if (typeof d.approximate_member_count === 'number') document.getElementById('dc-uyeler').textContent = nf.format(d.approximate_member_count);
+  })
+  .catch(() => {});
 </script>
 </body>
 </html>
