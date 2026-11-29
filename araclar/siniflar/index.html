@@ -127,6 +127,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/siniflar/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -163,6 +164,7 @@
         <h1 id="h">D&amp;D 5e SRD 12 temel sınıf rehberi</h1>
         <p class="t-lead">Hangi sınıfı seçeceğine karar veremedin mi? 12 temel SRD sınıfının rolü, can zarı, kurtarma atışları ve oyun tarzı tek sayfada.</p>
       </div>
+      <div class="btn-row" id="sn-rol-hap" role="tablist" aria-label="Sınıf rolü hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
       <form id="sinif-form" class="form" novalidate>
         <div class="field"><label for="sn-rol">Oyun rolüne göre süz</label>
           <select id="sn-rol"></select></div>
@@ -201,11 +203,30 @@ import { ROLLER, sinifSuz, sinifKartHtml } from '../../assets/tools/siniflar.js'
 
 const $ = (id) => document.getElementById(id);
 $('sn-rol').innerHTML = ROLLER.map((r) => `<option value="${r}">${r}</option>`).join('');
+if ($('sn-rol-hap')) {
+  $('sn-rol-hap').innerHTML = ROLLER.map((r, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-sn-rol="${r}" aria-selected="${i === 0 ? 'true' : 'false'}">${r}</button>`).join('');
+}
+
+function hapGuncelle() {
+  const v = $('sn-rol').value;
+  for (const b of document.querySelectorAll('#sn-rol-hap button[data-sn-rol]')) {
+    const sec = b.dataset.snRol === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
+}
 
 function ciz() {
+  hapGuncelle();
   $('sn-izgara').innerHTML = sinifSuz($('sn-rol').value).map(sinifKartHtml).join('');
 }
 
+$('sn-rol-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-sn-rol]');
+  if (!b) return;
+  $('sn-rol').value = b.dataset.snRol;
+  ciz();
+});
 $('sinif-form').addEventListener('change', ciz);
 $('sinif-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
 ciz();

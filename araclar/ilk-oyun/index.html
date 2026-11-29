@@ -127,6 +127,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/ilk-oyun/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -419,6 +420,7 @@ function cizSahne(id) {
       <p class="io-ipucu"><b>FRP Mantığı:</b> ${esc(s.gmGiris)}</p>
       ${bitis ? `<div class="btn-row" style="margin-top:var(--s-4);">
         <button type="button" class="btn btn--primary" id="io-sertifika">İlk FRP Sertifikası PNG İndir</button>
+        <button type="button" class="btn btn--secondary" id="io-sonraki-senaryo">Sıradaki Senaryoyu Oyna →</button>
         <a class="btn btn--secondary" href="../karakter/?sinif=${esc(rol.id)}">Kendi ${esc(rol.ad)} Karakterini Kur</a>
         <a class="btn btn--secondary" href="../../duyurular/">Açık Discord Masaları</a>
         <button type="button" class="btn btn--secondary" id="io-tekrar">Tekrar Oyna</button>
@@ -451,6 +453,16 @@ $('io-sahne-kutu').addEventListener('click', (e) => {
     return;
   }
   if (e.target.id === 'io-tekrar') { cizRolSecimi(); return; }
+  if (e.target.id === 'io-sonraki-senaryo') {
+    const anahtarlar = Object.keys(SENARYOLAR_DEMO);
+    const idx = anahtarlar.indexOf(senaryoId);
+    senaryoId = anahtarlar[(idx + 1) % anahtarlar.length];
+    for (const b of document.querySelectorAll('button[data-senaryo]')) {
+      b.className = 'btn ' + (b.dataset.senaryo === senaryoId ? 'btn--primary' : 'btn--secondary');
+    }
+    cizRolSecimi();
+    return;
+  }
   if (e.target.id === 'io-sertifika' && rol) {
     kartPngIndir({
       baslik: 'RPG Community — İlk FRP Maceramı Tamamladım!',
