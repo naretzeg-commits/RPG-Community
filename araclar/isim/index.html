@@ -136,6 +136,8 @@
 
 
 
+
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/isim/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -172,6 +174,11 @@
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">Türkçe isim, han ve mekân üretici</h1>
           <p class="t-lead">Masaüstü FRP veya yazılı RP hazırlığı için tek tıkla dönemine uygun karakter adı, han/mekân atmosferi ve yerleşim söylentisi üret.</p>
+          <div class="btn-row" id="i-tur-hap" role="tablist" aria-label="Üretim türü hızlı seçimi" style="margin-bottom: var(--s-3);">
+            <button type="button" class="btn btn--primary" data-i-tur="karakter" aria-selected="true">Karakter adı</button>
+            <button type="button" class="btn btn--secondary" data-i-tur="mekan" aria-selected="false">Han / mekân</button>
+            <button type="button" class="btn btn--secondary" data-i-tur="yer" aria-selected="false">Yerleşim</button>
+          </div>
           <form id="isim-form" class="form" novalidate>
             <div class="field"><label for="i-evren">Evren / dönem</label>
               <select id="i-evren" name="evren"></select></div>
@@ -232,10 +239,36 @@ const $ = (id) => document.getElementById(id);
 $('i-evren').innerHTML = Object.entries(EVRENLER).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 
 let son = [];
-function ciz() {
-  son = uret({ evren: $('i-evren').value, tur: $('i-tur').value, adet: $('i-adet').value });
-  $('i-liste').innerHTML = son.map((x) => `<li><span class="rows__name">${esc(x.ad)}</span>${x.not ? `<p>${esc(x.not)}</p>` : ''}</li>`).join('');
+function hapGuncelle() {
+  const v = $('i-tur').value;
+  for (const b of document.querySelectorAll('#i-tur-hap button[data-i-tur]')) {
+    const sec = b.dataset.iTur === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
 }
+function ciz() {
+  hapGuncelle();
+  son = uret({ evren: $('i-evren').value, tur: $('i-tur').value, adet: $('i-adet').value });
+  $('i-liste').innerHTML = son.map((x) => `<li><span class="rows__name">${esc(x.ad)}</span>${x.not ? `<p>${esc(x.not)}</p>` : ''}<span class="rows__value"><button type="button" class="btn btn--secondary btn--sm" data-isim-kopya="${esc(x.ad)}">Kopyala</button></span></li>`).join('');
+}
+
+$('i-tur-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-i-tur]');
+  if (!b) return;
+  $('i-tur').value = b.dataset.iTur;
+  ciz();
+});
+$('i-liste')?.addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-isim-kopya]');
+  if (!b) return;
+  try {
+    await navigator.clipboard.writeText(b.dataset.isimKopya);
+    $('i-durum').textContent = `"${b.dataset.isimKopya}" kopyalandı.`;
+  } catch {
+    $('i-durum').textContent = 'Pano izni yok.';
+  }
+});
 
 $('isim-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); $('i-durum').textContent = ''; });
 $('isim-form').addEventListener('change', ciz);

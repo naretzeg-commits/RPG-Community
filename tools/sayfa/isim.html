@@ -5,6 +5,11 @@
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">Türkçe isim, han ve mekân üretici</h1>
           <p class="t-lead">Masaüstü FRP veya yazılı RP hazırlığı için tek tıkla dönemine uygun karakter adı, han/mekân atmosferi ve yerleşim söylentisi üret.</p>
+          <div class="btn-row" id="i-tur-hap" role="tablist" aria-label="Üretim türü hızlı seçimi" style="margin-bottom: var(--s-3);">
+            <button type="button" class="btn btn--primary" data-i-tur="karakter" aria-selected="true">Karakter adı</button>
+            <button type="button" class="btn btn--secondary" data-i-tur="mekan" aria-selected="false">Han / mekân</button>
+            <button type="button" class="btn btn--secondary" data-i-tur="yer" aria-selected="false">Yerleşim</button>
+          </div>
           <form id="isim-form" class="form" novalidate>
             <div class="field"><label for="i-evren">Evren / dönem</label>
               <select id="i-evren" name="evren"></select></div>
