@@ -67,6 +67,8 @@
 
 
 
+
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/npc/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -154,10 +156,24 @@ $('f-tavir').insertAdjacentHTML('beforeend', Object.entries(NPC_ATTITUDE_LABELS)
 
 const AD = { STR: 'GÜÇ', DEX: 'ÇEV', CON: 'DAY', INT: 'ZEK', WIS: 'BİL', CHA: 'KAR' };
 const list = (baslik, items) => items?.length ? `<h3>${baslik}</h3>${items.map((x) => `<p>${esc(x)}</p>`).join('')}` : '';
+function portreSec(n) {
+  const r = String(n.roleId || n.roleLabel || '').toLocaleLowerCase('tr');
+  if (/guard|knight|soldier|mercenary|muhafız|şövalye|asker|savaşçı|paralı/.test(r)) return '../../img/portre/savasci.jpg';
+  if (/mage|wizard|sage|priest|cleric|acolyte|büyücü|bilge|rahip|soylu|noble/.test(r)) return '../../img/portre/buyucu.jpg';
+  if (/thief|rogue|scout|spy|assassin|bandit|hırsız|izci|casus|suikast|haydut/.test(r)) return '../../img/portre/duzenbaz.jpg';
+  return '../../img/portre/hanci.jpg';
+}
 function ciz(n) {
+  const portre = portreSec(n);
   $('npc-card').innerHTML = `<div class="ui ui-panel statblock">
-<p class="statblock__name">${esc(n.name)}</p>
-<p class="statblock__type">${esc(n.size)} ${esc(n.creatureType)}, ${esc(n.alignment)}</p>
+<div class="npc-portre-kutu">
+  <img class="npc-portre" src="${portre}" alt="${esc(n.name)} — ${esc(n.roleLabel)} portresi" width="120" height="160">
+  <div>
+    <p class="statblock__name">${esc(n.name)}</p>
+    <p class="statblock__type">${esc(n.size)} ${esc(n.creatureType)}, ${esc(n.alignment)}</p>
+    <p class="t-small muted" style="margin-top:6px;">${esc(n.roleLabel)} · ${esc(n.race)}</p>
+  </div>
+</div>
 <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>${n.ac} (${esc(n.armorDesc)})</dd></div><div><dt>Can puanı</dt><dd>${n.hpMax} (${esc(n.hitDiceFormula)})</dd></div><div><dt>Hız</dt><dd>${esc(n.speed)}</dd></div></dl>
 <dl class="statblock__abil">${Object.entries(AD).map(([k, ad]) => `<div><dt>${ad}</dt><dd>${n.stats[k]}</dd></div>`).join('')}</dl>
 <p><b>Kurtarma.</b> ${esc(n.savingThrows.join(', ') || '-')}</p>

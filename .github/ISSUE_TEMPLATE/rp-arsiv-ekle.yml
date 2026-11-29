@@ -1,0 +1,56 @@
+name: Oynanmış Yazılı RP'yi Arşive Ekle
+description: Discord, Telegram veya Facebook'ta oynanmış veya devam eden bir Yazılı RP projesini RP Arşivi vitrinine ekle.
+title: "[RP Arşivi] "
+labels: ["rp-arsivi"]
+body:
+  - type: input
+    id: ad
+    attributes:
+      label: RP Evreni / Proje Adı
+      placeholder: "Örn. 1648 Avrupa Devletleri RP"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Discord
+        - Telegram
+        - Facebook
+    validations:
+      required: true
+  - type: dropdown
+    id: tur
+    attributes:
+      label: Tür
+      options:
+        - Ülke RP
+        - Edebi Karakter RP
+        - Sandbox & Evren RP
+    validations:
+      required: true
+  - type: input
+    id: donem
+    attributes:
+      label: Oynandığı Dönem & Durum
+      placeholder: "Örn. 2024–2025 · Tamamlandı (28 Tur)"
+    validations:
+      required: true
+  - type: input
+    id: yonetici
+    attributes:
+      label: Kurucu / GM Takma Adı
+    validations:
+      required: true
+  - type: textarea
+    id: ozet
+    attributes:
+      label: Kısa Hikâye Özeti (2–3 cümle)
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: İsteğe Bağlı Arşiv / Discord / Grup Bağlantısı
+      placeholder: "https://..."

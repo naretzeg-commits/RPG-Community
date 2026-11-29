@@ -54,6 +54,7 @@ const gizlilikGovde = `  <section class="section page-top" aria-labelledby="h">
             <li><b>Çizgiler ve Perdeler:</b> Ron Edwards'ın Lines and Veils kavramının Türkçe özetidir.</li>
             <li><b>RP Masası (Yazılı RP aracı):</b> Abdullah Zubeyr Akyüz (Tullag) tarafından geliştirilmiştir; açık izniyle siteye eklenmiştir.</li>
             <li><b>Dünya ve Türk mitolojisi bestiyeri:</b> 100 varlığın hikâye ve macera kancaları özgün olarak yazılmıştır; oyun istatistikleri SRD uyumlu homebrew olup oyun testinden geçmemiştir.</li>
+            <li><b>Klasik gravür ve illüstrasyonlar (Kamu Malı / CC0):</b> 12 sınıf kartı, NPC portreleri, hazine ve vitrin görsellerinde Howard Pyle, Arthur Rackham, Gustave Doré, Ivan Bilibin, Albrecht Dürer ve Pieter van der Heyden'in Wikimedia Commons kamu malı eserleri kullanılmıştır (tam liste: <code>data/pd-atiflar.json</code>).</li>
           </ul>
         </div>
       </div>
@@ -108,6 +109,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
           <ul>
             <li><a class="link" href="../index.html">Ana sayfa</a></li>
             <li><a class="link" href="../duyurular/">Canlı Discord Oyun Duyuruları (#oyun-duyurusu)</a></li>
+            <li><a class="link" href="../rp-arsivi/">Yazılı RP Arşivi ve Vitrini (Discord / Telegram / Facebook)</a></li>
             <li><a class="link" href="../bestiyer/">Dünya ve Türk Mitolojisi Bestiyeri (100 varlık)</a></li>
             <li><a class="link" href="../kulliyat/">RPG Külliyatı (60 yapım + 4 dal)</a></li>
             <li><a class="link" href="../kulliyat/tarihce/">RPG Tarihi Zaman Çizelgesi (1974–2025)</a></li>
@@ -239,11 +241,80 @@ const dyHtml = kabuk({
 }).replace('<script type="module" src="../assets/system.js">', `${duyurularScript}<script type="module" src="../assets/system.js">`);
 writeFileSync('duyurular/index.html', dyHtml);
 
+// 2d. rp-arsivi/index.html (Discord / Telegram / Facebook Yazılı RP Arşivi ve Vitrini)
+mkdirSync('rp-arsivi', { recursive: true });
+const rpArsivGovde = `  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="section-head">
+        <p><a class="link" href="../index.html">Ana sayfa</a> · <a class="link" href="../araclar/rp-masasi/">RP Masası</a></p>
+        <h1 id="h">Yazılı RP Arşivi ve Vitrini</h1>
+        <p class="t-lead">Discord, Telegram ve Facebook'ta oynanmış veya süren Türkçe yazılı RP evrenlerinin arşivi. Kendi tamamladığın veya yönettiğin RP'yi vitrine ekleyip hatırasını ve evren özetini kalıcı kılabilirsin.</p>
+        <div class="btn-row" style="margin-top: var(--s-3);">
+          <a class="btn btn--primary" href="https://github.com/naretzeg-commits/RPG-Community/issues/new?template=rp-arsiv-ekle.yml" rel="noopener">Oynanmış RP'ni Arşive Ekle</a>
+          <a class="btn btn--secondary" href="../araclar/rp-masasi/">RP Masası aracını aç</a>
+          <a class="btn btn--secondary" href="../araclar/evren/">Evren kitapçığı hazırla</a>
+        </div>
+      </div>
+      <form id="rpa-form" class="form" style="margin-bottom: var(--s-4);" novalidate>
+        <div class="field"><label for="rpa-plat">Platform</label>
+          <select id="rpa-plat"><option value="Tümü">Tümü</option><option value="Discord">Discord</option><option value="Telegram">Telegram</option><option value="Facebook">Facebook</option></select></div>
+        <div class="field"><label for="rpa-tur">RP Türü</label>
+          <select id="rpa-tur"><option value="Tümü">Tümü</option><option value="Ülke RP">Ülke RP</option><option value="Edebi Karakter RP">Edebi Karakter RP</option><option value="Sandbox &amp; Evren RP">Sandbox &amp; Evren RP</option></select></div>
+        <div class="field field--full"><label for="rpa-ara">Arşivde ara</label>
+          <input id="rpa-ara" type="search" autocomplete="off" placeholder="Örn. Osmanlı, Forgotten Realms, Telegram, Discord"></div>
+      </form>
+      <p class="t-small muted" id="rpa-durum" style="margin-bottom: var(--s-3);" aria-live="polite"></p>
+      <ul class="rows" id="rpa-liste" aria-live="polite"></ul>
+    </div>
+  </section>`;
+const rpArsivScript = `<script type="module">
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const katla = (s) => String(s ?? '').replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı:'i', İ:'i', ş:'s', Ş:'s', ğ:'g', Ğ:'g', ü:'u', Ü:'u', ö:'o', Ö:'o', ç:'c', Ç:'c' }[c])).toLowerCase().trim();
+let liste = [];
+
+function ciz() {
+  const plat = $('rpa-plat').value;
+  const tur = $('rpa-tur').value;
+  const q = katla($('rpa-ara').value);
+  const sonuc = liste.filter((x) => {
+    if (plat !== 'Tümü' && x.platform !== plat) return false;
+    if (tur !== 'Tümü' && x.tur !== tur) return false;
+    if (q && !katla([x.ad, x.ozet, x.platform, x.tur, x.yonetici, x.donem].join(' ')).includes(q)) return false;
+    return true;
+  });
+  $('rpa-durum').textContent = sonuc.length + ' arşiv kaydı gösteriliyor. Yeni Facebook/Telegram/Discord RP kaydı eklemek için yukarıdaki düğmeyi kullanabilirsin.';
+  $('rpa-liste').innerHTML = sonuc.length
+    ? sonuc.map((x) => {
+        const adHtml = x.url && /^https?:\\/\\//.test(x.url)
+          ? '<a href="' + esc(x.url) + '" rel="noopener">' + esc(x.ad) + '</a>'
+          : esc(x.ad);
+        return '<li><span class="rows__name">' + adHtml + '</span><p>' + esc(x.ozet) + '<br><span class="muted">' + esc(x.platform) + ' · ' + esc(x.tur) + ' · Yönetici: ' + esc(x.yonetici) + ' · ' + esc(x.donem) + '</span></p><span class="rows__value">' + esc(x.durum || 'Arşiv') + '</span></li>';
+      }).join('')
+    : '<li><span class="rows__name">Bu filtrede henüz kayıt yok</span><p>Kendi Facebook, Telegram veya Discord RP geçmişini yukarıdaki düğmeden ekleyerek arşivi başlatabilirsin.</p><span class="rows__value">0</span></li>';
+}
+
+fetch('../data/rp-arsivi.json').then((r) => r.ok ? r.json() : []).then((d) => { liste = Array.isArray(d) ? d : []; ciz(); }).catch(() => ciz());
+$('rpa-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); });
+$('rpa-plat').addEventListener('change', ciz);
+$('rpa-tur').addEventListener('change', ciz);
+$('rpa-ara').addEventListener('input', ciz);
+</script>\n`;
+
+const rpaHtml = kabuk({
+  baslik: 'Yazılı RP Arşivi ve Vitrini (Discord, Telegram, Facebook) | RPG Community',
+  aciklama: 'Discord, Telegram ve Facebook üzerinde oynanmış ve devam eden Türkçe yazılı RP evrenlerinin sergilenme arşivi.',
+  og: 'Yazılı RP Arşivi ve Vitrini',
+  govde: rpArsivGovde,
+  kok: '../',
+}).replace('<script type="module" src="../assets/system.js">', `${rpArsivScript}<script type="module" src="../assets/system.js">`);
+writeFileSync('rp-arsivi/index.html', rpaHtml);
+
 // 3. robots.txt
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 // 4. sitemap.xml
-const KOKLER = ['index.html', 'araclar', 'bestiyer', 'duyurular', 'kulliyat', 'kulupler', 'gizlilik', 'site-haritasi'];
+const KOKLER = ['index.html', 'araclar', 'bestiyer', 'duyurular', 'rp-arsivi', 'kulliyat', 'kulupler', 'gizlilik', 'site-haritasi'];
 function topla(yol, sonuc = []) {
   const st = statSync(yol);
   if (st.isFile() && yol.endsWith('.html')) sonuc.push(yol);

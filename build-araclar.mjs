@@ -59,7 +59,12 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 function ciz(h, baslik) {
   const paralar = Object.entries(h.coins).filter(([, n]) => n > 0);
+  const gorsel = baslik === 'Zindan sandığı' ? '../../img/hazine-sandik.jpg' : '../../img/hazine-ganimet.jpg';
+  const gorselAlt = baslik === 'Zindan sandığı'
+    ? 'Meşale ışığında altın, mücevher ve parşömen dolu açık ahşap zindan sandığı'
+    : 'Taş zemin üzerinde düşman ganimeti: hançer, kese, iksir şişesi ve yüzük';
   $('hazine-kart').innerHTML = \`<div class="ui ui-panel statblock">
+<img class="hazine-gorsel" src="\${gorsel}" alt="\${gorselAlt}" width="800" height="450">
 <p class="statblock__name">\${esc(baslik)}</p>
 <h3>Paralar</h3>
 \${paralar.length ? \`<dl class="statblock__coins">\${paralar.map(([k, n]) => \`<div><dt>\${esc(COIN_NAMES[k])}</dt><dd>\${n}</dd></div>\`).join('')}</dl>\` : '<p>Para yok.</p>'}

@@ -17,6 +17,7 @@ assert.ok(kulliyatSuz(veri, { dal: 'Bilgisayar ve Konsol RPG' }).length >= 18);
 assert.ok(kulliyatSuz(veri, { ara: 'baldur' }).some((x) => x.id === 'baldurs-gate-3'));
 const oneri = rpgOner(veri, { ortam: 'Masaüstü FRP', tema: 'Fantezi', zorluk: 'Başlangıç', ucretsiz: 'evet' });
 assert.equal(oneri.length, 3);
-assert.ok(kulliyatKartHtml(oneri[0]).includes('rows__name'));
+assert.ok(kulliyatKartHtml(oneri[0]).includes('kul-kart'));
+assert.ok(kulliyatKartHtml(oneri[0]).includes('kul-kapak'));
 assert.ok(kiyaslaHtml(veri[0], veri[1]).includes('<table>'));
 console.log(`RPG Külliyatı testi geçti (${veri.length} yapım)`);

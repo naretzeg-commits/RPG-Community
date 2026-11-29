@@ -34,15 +34,18 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
       <div class="grid grid--top">
         <div class="span-7 prose">
           <h1 id="h">RPG Külliyatı: ${veri.length} kült rol yapma oyunu</h1>
-          <p class="t-lead">Masaüstü FRP'den bilgisayar CRPG'lerine, yazılı RP'den solo oyunlara: türün temel taşlarını tanı, 4 soruda sana uygun oyunu bul ve doğrudan sitedeki araçlara geç.</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="#oner">Bana RPG öner</a>
-            <a class="btn btn--secondary" href="#kiyasla">2 RPG kıyasla</a>
+          <p class="t-lead">Masaüstü FRP'den bilgisayar CRPG'lerine, yazılı RP'den solo oyunlara: doğrudan istediğin bölüme atla, 4 soruda oyun bul veya yan yana kıyasla.</p>
+          <nav class="icindekiler-bar" aria-label="Külliyat içindekiler ve doğrudan git">
+            <a class="btn btn--primary" href="#oner">Bana RPG Öner</a>
+            <a class="btn btn--secondary" href="#kiyasla">2 RPG Kıyasla</a>
+            <a class="btn btn--secondary" href="#liste-bolum">60 Yapım Kartları</a>
             <a class="btn btn--secondary" href="tarihce/">RPG Tarihi (1974–2025)</a>
-            <a class="btn btn--secondary" href="#liste-bolum">Tüm külliyat (${veri.length})</a>
-            <a class="btn btn--secondary" href="#gecis">CRPG'den masaüstüne geçiş</a>
-          </div>
-          <p class="t-small muted" style="margin-top: var(--s-4);">Dallara göre doğrudan git: <a class="link" href="masaustu/">${dalArma('Masaüstü FRP')}Masaüstü FRP</a> · <a class="link" href="dijital/">${dalArma('Bilgisayar ve Konsol RPG')}Bilgisayar ve Konsol RPG</a> · <a class="link" href="yazili-rp/">${dalArma('Yazılı RP')}Yazılı RP</a> · <a class="link" href="solo-larp/">${dalArma('Solo RPG ve LARP')}Solo RPG ve LARP</a></p>
+            <a class="btn btn--secondary" href="masaustu/">${dalArma('Masaüstü FRP')}Masaüstü FRP</a>
+            <a class="btn btn--secondary" href="dijital/">${dalArma('Bilgisayar ve Konsol RPG')}Dijital RPG</a>
+            <a class="btn btn--secondary" href="yazili-rp/">${dalArma('Yazılı RP')}Yazılı RP</a>
+            <a class="btn btn--secondary" href="solo-larp/">${dalArma('Solo RPG ve LARP')}Solo &amp; LARP</a>
+            <a class="btn btn--secondary" href="#gecis">CRPG → Masaüstü</a>
+          </nav>
         </div>
         <div class="span-5 start-8">
           <div class="ui ui-panel statblock">
@@ -89,7 +92,7 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
         </div>
         <div class="span-7">
           <h3>Senin için en uygun 3 öneri</h3>
-          <ul class="rows" id="oner-sonuc" style="margin-top: var(--s-3);" aria-live="polite"></ul>
+          <ul class="kul-grid" id="oner-sonuc" style="margin-top: var(--s-3);" aria-live="polite"></ul>
         </div>
       </div>
     </div>
@@ -98,9 +101,17 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
   <section class="section" id="kiyasla" aria-labelledby="kiyasla-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="kiyasla-h">İki RPG'yi yan yana kıyasla. <span class="muted">Hangisi masana daha uygun?</span></h2>
+        <h2 id="kiyasla-h">İki RPG'yi yan yana kıyasla. <span class="muted">Masaüstü FRP ve dijital oyunlar ayrı ayrı.</span></h2>
       </div>
       <form id="kiyas-form" class="form" novalidate>
+        <div class="field field--full"><label for="ky-tur">Karşılaştırma kategorisi</label>
+          <select id="ky-tur">
+            <option value="Masaüstü FRP">Masaüstü FRP Sistemleri</option>
+            <option value="Bilgisayar ve Konsol RPG">Bilgisayar ve Konsol RPG Oyunları</option>
+            <option value="Yazılı RP">Yazılı RP Türleri</option>
+            <option value="Solo RPG ve LARP">Solo RPG ve LARP</option>
+            <option value="Tümü">Tüm Dallar (Karışık)</option>
+          </select></div>
         <div class="field"><label for="ky-a">1. Yapım</label><select id="ky-a"></select></div>
         <div class="field"><label for="ky-b">2. Yapım</label><select id="ky-b"></select></div>
       </form>
@@ -130,7 +141,7 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
         <div class="field field--full"><label for="kl-acik"><input type="checkbox" id="kl-acik"> Yalnızca ücretsiz / açık lisanslı sistem ve türler</label></div>
       </form>
       <p class="t-small muted" id="kl-sayac" style="margin-top: var(--s-4);" aria-live="polite"></p>
-      <ul class="rows" id="kl-liste" style="margin-top: var(--s-3);"></ul>
+      <ul class="kul-grid" id="kl-liste" style="margin-top: var(--s-3);"></ul>
     </div>
   </section>
 
@@ -181,11 +192,19 @@ function guncelleProfilBar() {
 $('kl-dal').innerHTML = DALLAR.map((x) => '<option value="' + x + '">' + x + '</option>').join('');
 $('kl-tema').innerHTML = TEMALAR.map((x) => '<option value="' + x + '">' + x + '</option>').join('');
 $('kl-zorluk').innerHTML = ZORLUKLAR.map((x) => '<option value="' + x + '">' + x + '</option>').join('');
-const secenekler = veri.map((x) => '<option value="' + x.id + '">' + x.ad + '</option>').join('');
-$('ky-a').innerHTML = secenekler;
-$('ky-b').innerHTML = secenekler;
-$('ky-a').value = 'dnd-5e';
-$('ky-b').value = 'pathfinder-2e';
+
+function doldurKiyas() {
+  const tur = $('ky-tur').value;
+  const havuz = tur === 'Tümü' ? veri : veri.filter((x) => x.dal === tur);
+  const sec = havuz.map((x) => '<option value="' + x.id + '">' + x.ad + '</option>').join('');
+  $('ky-a').innerHTML = sec;
+  $('ky-b').innerHTML = sec;
+  if (havuz.length > 1) {
+    $('ky-a').value = havuz[0].id;
+    $('ky-b').value = havuz[1].id;
+  }
+  cizKiyas();
+}
 
 function cizKiyas() {
   const a = veri.find((x) => x.id === $('ky-a').value);
@@ -264,11 +283,13 @@ $('kul-form').addEventListener('input', cizListe);
 $('kul-form').addEventListener('change', cizListe);
 $('kul-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); cizListe(); });
 
-$('kiyas-form').addEventListener('change', cizKiyas);
+$('ky-tur').addEventListener('change', doldurKiyas);
+$('ky-a').addEventListener('change', cizKiyas);
+$('ky-b').addEventListener('change', cizKiyas);
 $('kiyas-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); cizKiyas(); });
 
 cizOner();
-cizKiyas();
+doldurKiyas();
 cizListe();
 </script>
 `;

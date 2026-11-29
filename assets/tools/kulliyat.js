@@ -1,4 +1,4 @@
-// RPG Külliyatı süzme ve 4 soruluk "Bana RPG Öner" eşleştirici.
+// RPG Külliyatı süzme, 4 soruluk "Bana RPG Öner" eşleştirici, görsel kapak kartları ve tür ayrımıyla kıyaslama.
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -40,19 +40,56 @@ export function rpgOner(veri, { ortam = 'Masaüstü FRP', tema = 'Fantezi', zorl
     .map((r) => r.x);
 }
 
+const TEMA_RENK = {
+  Fantezi: ['#2a1a1f', '#b45309', '#f59e0b'],
+  'Karanlık Fantezi': ['#1b1116', '#991b1b', '#ef4444'],
+  'Korku ve Gizem': ['#101c1c', '#115e59', '#2dd4bf'],
+  'Bilimkurgu ve Siberpunk': ['#11162a', '#4338ca', '#38bdf8'],
+  Tarihsel: ['#211a14', '#92400e', '#fbbf24'],
+  Evrensel: ['#1b1b22', '#52525b', '#a1a1aa'],
+};
+
+const DAL_KISA = {
+  'Masaüstü FRP': 'MASAÜSTÜ',
+  'Bilgisayar ve Konsol RPG': 'DİJİTAL RPG',
+  'Yazılı RP': 'YAZILI RP',
+  'Solo RPG ve LARP': 'SOLO / LARP',
+};
+
+function kapakSvg(x) {
+  const [c1, c2, c3] = TEMA_RENK[x.tema] || TEMA_RENK.Evrensel;
+  const dalEtiket = DAL_KISA[x.dal] || 'RPG';
+  const simge = x.dal === 'Masaüstü FRP'
+    ? `<polygon points="278,16 304,31 304,61 278,76 252,61 252,31" fill="none" stroke="${c3}" stroke-width="2" opacity="0.75"/><polygon points="278,26 296,56 260,56" fill="none" stroke="${c3}" stroke-width="1.5" opacity="0.5"/>`
+    : x.dal === 'Bilgisayar ve Konsol RPG'
+      ? `<rect x="246" y="24" width="60" height="40" rx="8" fill="none" stroke="${c3}" stroke-width="2" opacity="0.75"/><circle cx="264" cy="44" r="6" fill="none" stroke="${c3}" stroke-width="1.5"/><circle cx="290" cy="40" r="3" fill="${c3}"/><circle cx="296" cy="48" r="3" fill="${c3}"/>`
+      : x.dal === 'Yazılı RP'
+        ? `<path d="M254 68 L298 24 M284 24 L298 24 L298 38 M250 72 L262 66" stroke="${c3}" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>`
+        : `<circle cx="278" cy="46" r="24" fill="none" stroke="${c3}" stroke-width="2" opacity="0.7"/><path d="M278 22 L283 41 L302 46 L283 51 L278 70 L273 51 L254 46 L273 41 Z" fill="${c3}" opacity="0.45"/>`;
+  return `<svg class="kul-kapak" viewBox="0 0 320 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g-${esc(x.id)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="320" height="92" fill="url(#g-${esc(x.id)})"/>
+    ${simge}
+    <text x="16" y="34" fill="#f1efec" font-family="ui-monospace,monospace" font-size="11" letter-spacing="1.2" opacity="0.85">${esc(dalEtiket)}</text>
+    <text x="16" y="64" fill="#ffffff" font-family="system-ui,sans-serif" font-size="20" font-weight="700">${esc(x.yil)}</text>
+  </svg>`;
+}
+
 export function kulliyatKartHtml(x, durum = '') {
-  const araclar = (x.araclar || [])
-    .map(([ad, url]) => `<a class="link" href="${esc(url)}">${esc(ad)}</a>`)
-    .join(' · ');
   const oynadi = durum === 'oynadim';
   const listede = durum === 'listem';
-  return `<li>
-    <span class="rows__name"><a href="${esc(x.id)}/">${esc(x.ad)}</a> <span class="muted">(${esc(x.yil)})</span></span>
-    <p>${esc(x.ozet)}<br><span class="muted">${esc(x.dal)} · ${esc(x.tema)} · ${esc(x.zorluk)}${x.acikLisans ? ' · Ücretsiz / Açık Lisans' : ''}</span>${araclar ? `<br><b>İlgili site araçları:</b> ${araclar}` : ''}</p>
-    <span class="rows__value" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
-      <button type="button" class="btn ${oynadi ? 'btn--primary' : 'btn--secondary'}" data-oynadim="${esc(x.id)}" style="min-height:38px;padding:4px 10px;">${oynadi ? 'Oynadım ✓' : 'Oynadım'}</button>
-      <button type="button" class="btn ${listede ? 'btn--primary' : 'btn--secondary'}" data-listem="${esc(x.id)}" style="min-height:38px;padding:4px 10px;">${listede ? 'Listemde ✓' : 'Listem'}</button>
-    </span>
+  return `<li class="kul-kart">
+    <a href="${esc(x.id)}/" aria-label="${esc(x.ad)} detay sayfası">${kapakSvg(x)}</a>
+    <div class="kul-govde">
+      <h3><a href="${esc(x.id)}/">${esc(x.ad)}</a></h3>
+      <p class="kul-ozet">${esc(x.ozet)}</p>
+      <p class="t-small muted" style="margin:0;">${esc(x.tema)} · ${esc(x.zorluk)}${x.acikLisans ? ' · Açık Lisans' : ''}</p>
+      <div class="kul-alt">
+        <a class="btn btn--secondary" href="${esc(x.id)}/">Detay</a>
+        <button type="button" class="btn ${oynadi ? 'btn--primary' : 'btn--secondary'}" data-oynadim="${esc(x.id)}">${oynadi ? 'Oynadım ✓' : 'Oynadım'}</button>
+        <button type="button" class="btn ${listede ? 'btn--primary' : 'btn--secondary'}" data-listem="${esc(x.id)}">${listede ? 'Listemde ✓' : 'Listem'}</button>
+      </div>
+    </div>
   </li>`;
 }
 

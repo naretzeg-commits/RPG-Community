@@ -1,4 +1,4 @@
-// Her sayfada Ctrl+K (Cmd+K) ile açılan site geneli hızlı arama penceresi + son kullanılan araç kaydı.
+// Site geneli hızlı arama (Ctrl+K + Enter ile /araclar/ara/), güneş/ay tema geçişi, sağ alt erişilebilirlik düğmesi ve Discord rozeti.
 
 const scriptEl = document.currentScript || document.querySelector('script[data-hizli-ara]');
 const kok = scriptEl?.dataset?.kok ?? '';
@@ -17,7 +17,21 @@ try {
   }
 } catch {}
 
-// 2. Ctrl+K Hızlı Arama Modalı
+// 2. Simgeler (SVG)
+const DISCORD_SVG = '<svg class="discord-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>';
+const ARA_SVG = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 18 18"/></svg>';
+const GUNES_SVG = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="4"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4"/></svg>';
+const AY_SVG = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>';
+const ERISIM_SVG = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4.5" r="1.8"/><path d="M3.5 8h13M10 8v4.5M10 12.5 7 17M10 12.5 13 17"/></svg>';
+
+for (const a of document.querySelectorAll('a.btn[href*="discord.gg"]')) {
+  a.classList.add('btn--discord');
+  if (!a.querySelector('.discord-ico')) {
+    a.insertAdjacentHTML('afterbegin', DISCORD_SVG);
+  }
+}
+
+// 3. Ctrl+K Hızlı Arama Modalı (Enter'a basınca tam arama sayfasına gider!)
 const katla = (s) => String(s || '')
   .replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı: 'i', İ: 'i', ş: 's', Ş: 's', ğ: 'g', Ğ: 'g', ü: 'u', Ü: 'u', ö: 'o', Ö: 'o', ç: 'c', Ç: 'c' }[c]))
   .toLowerCase()
@@ -28,7 +42,6 @@ let indeks = null;
 let dialog = null;
 
 function hedefUrl(ham) {
-  // arama-indeks.json içindeki url'ler araclar/ara/ konumuna göre görelidir (../npc/ veya ../../bestiyer/...)
   if (ham.startsWith('../../')) return kok + ham.slice(6);
   if (ham.startsWith('../')) return kok + 'araclar/' + ham.slice(3);
   return kok + ham;
@@ -52,18 +65,29 @@ function modalKur() {
   dialog.setAttribute('aria-label', 'Sitede hızlı ara');
   dialog.innerHTML = `<div class="ha-ic">
     <div class="ha-ust">
-      <label for="ha-girdi">Sitede hızlı ara (varlık, büyü, ekipman, araç, kulüp)</label>
+      <label for="ha-girdi">Sitede hızlı ara (Enter ile arama sayfasına git)</label>
       <button type="button" class="btn btn--secondary" id="ha-kapat" aria-label="Aramayı kapat">Kapat</button>
     </div>
-    <input id="ha-girdi" type="search" autocomplete="off" placeholder="Örn. Tepegöz, Kitsune, Ateş Topu, Pathfinder, dükkân...">
+    <form id="ha-form" style="display:flex;gap:8px;" novalidate>
+      <input id="ha-girdi" type="search" autocomplete="off" placeholder="Örn. hazine, Tepegöz, Ateş Topu, Pathfinder...">
+      <button type="submit" class="btn btn--primary" style="flex:none;">Ara</button>
+    </form>
     <p class="t-small muted" id="ha-durum" style="margin: .5rem 0;"></p>
     <ul class="rows ha-liste" id="ha-liste"></ul>
   </div>`;
   document.body.appendChild(dialog);
 
+  const form = dialog.querySelector('#ha-form');
   const girdi = dialog.querySelector('#ha-girdi');
   const listeEl = dialog.querySelector('#ha-liste');
   const durumEl = dialog.querySelector('#ha-durum');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const q = girdi.value.trim();
+    location.href = `${kok}araclar/ara/${q ? `?q=${encodeURIComponent(q)}` : ''}`;
+  });
 
   async function ara() {
     const veri = await yukle();
@@ -71,10 +95,12 @@ function modalKur() {
     const sonuc = q
       ? veri.filter((x) => katla(`${x.ad} ${x.ozet} ${x.tur} ${x.etiket || ''}`).includes(q)).slice(0, 12)
       : veri.filter((x) => x.tur === 'Araç').slice(0, 8);
-    durumEl.textContent = q ? `${sonuc.length} hızlı sonuç (tüm sonuçlar için Sitede Ara)` : 'Öne çıkan araçlar — yazarak 450+ kayıtta ara';
+    durumEl.textContent = q
+      ? `${sonuc.length} hızlı sonuç — Enter'a basarak tüm sonuçları arama sayfasında gör`
+      : 'Öne çıkan araçlar — yazarak 600+ kayıtta ara';
     listeEl.innerHTML = sonuc.length
       ? sonuc.map((x) => `<li><span class="rows__name"><a href="${esc(hedefUrl(x.url))}">${esc(x.ad)}</a></span><p>${esc(x.ozet)}</p><span class="rows__value">${esc(x.tur)}</span></li>`).join('')
-      : '<li><span class="rows__name">Eşleşme yok</span><p>Farklı bir sözcük dene.</p><span class="rows__value">0</span></li>';
+      : '<li><span class="rows__name">Eşleşme yok</span><p>Farklı bir sözcük dene veya Enter ile arama sayfasına git.</p><span class="rows__value">0</span></li>';
   }
 
   girdi.addEventListener('input', ara);
@@ -93,6 +119,97 @@ function ac() {
   if (!d.open) d.dispatchEvent(new Event('show-search'));
 }
 
+// 4. Tema (Güneş / Ay) ve Sağ Alt Erişilebilirlik Ayarları
+const YAZI_DEPO = 'rpgcommunity-buyuk-yazi-v1';
+const TEMA_DEPO = 'rpgcommunity-tema-v1';
+const KONTRAST_DEPO = 'rpgcommunity-yuksek-kontrast-v1';
+const HAREKET_DEPO = 'rpgcommunity-az-hareket-v1';
+
+try { if (localStorage.getItem(YAZI_DEPO) === '1') document.documentElement.classList.add('buyuk-yazi'); } catch {}
+try { if (localStorage.getItem(TEMA_DEPO) === 'acik') document.documentElement.classList.add('acik-tema'); } catch {}
+try { if (localStorage.getItem(KONTRAST_DEPO) === '1') document.documentElement.classList.add('yuksek-kontrast'); } catch {}
+try { if (localStorage.getItem(HAREKET_DEPO) === '1') document.documentElement.classList.add('az-hareket'); } catch {}
+
+function temaIkonGuncelle() {
+  const acik = document.documentElement.classList.contains('acik-tema');
+  const svg = acik ? AY_SVG : GUNES_SVG;
+  const etiket = acik ? 'Koyu temaya geç' : 'Açık temaya geç';
+  for (const id of ['nav-tema-btn', 'mobil-tema-btn']) {
+    const b = document.getElementById(id);
+    if (!b) continue;
+    b.innerHTML = svg;
+    b.setAttribute('aria-label', etiket);
+    b.title = etiket;
+    b.setAttribute('aria-pressed', acik ? 'true' : 'false');
+  }
+}
+
+function temaDegistir() {
+  const acik = document.documentElement.classList.toggle('acik-tema');
+  try { localStorage.setItem(TEMA_DEPO, acik ? 'acik' : 'koyu'); } catch {}
+  temaIkonGuncelle();
+  erisimDurumCiz();
+}
+
+let erisimDialog = null;
+function erisimDurumCiz() {
+  if (!erisimDialog) return;
+  const buyuk = document.documentElement.classList.contains('buyuk-yazi');
+  const kont = document.documentElement.classList.contains('yuksek-kontrast');
+  const har = document.documentElement.classList.contains('az-hareket');
+  const ayarla = (id, aktif, acikMetin, kapaliMetin) => {
+    const b = erisimDialog.querySelector('#' + id);
+    if (!b) return;
+    b.className = 'btn ' + (aktif ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+    b.textContent = aktif ? acikMetin : kapaliMetin;
+  };
+  ayarla('er-yazi', buyuk, 'Büyük yazı: Açık', 'Büyük yazı: Kapalı');
+  ayarla('er-kontrast', kont, 'Yüksek kontrast: Açık', 'Yüksek kontrast: Kapalı');
+  ayarla('er-hareket', har, 'Animasyonları azalt: Açık', 'Animasyonları azalt: Kapalı');
+}
+
+function erisimAc() {
+  if (!erisimDialog) {
+    erisimDialog = document.createElement('dialog');
+    erisimDialog.id = 'rpg-erisim';
+    erisimDialog.setAttribute('aria-label', 'Erişilebilirlik ayarları');
+    erisimDialog.innerHTML = `<div class="ha-ic">
+      <div class="ha-ust">
+        <p style="margin:0;font-weight:600;">Erişilebilirlik ayarları</p>
+        <button type="button" class="btn btn--secondary" id="er-kapat" aria-label="Ayarları kapat">Kapat</button>
+      </div>
+      <div class="er-grid">
+        <button type="button" class="btn btn--secondary" id="er-yazi"></button>
+        <button type="button" class="btn btn--secondary" id="er-kontrast"></button>
+        <button type="button" class="btn btn--secondary" id="er-hareket"></button>
+      </div>
+      <p class="t-small muted" style="margin:.75rem 0 0;">Tercihlerin yalnızca bu tarayıcıda saklanır.</p>
+    </div>`;
+    document.body.appendChild(erisimDialog);
+    erisimDialog.querySelector('#er-kapat').addEventListener('click', () => erisimDialog.close());
+    erisimDialog.addEventListener('click', (e) => { if (e.target === erisimDialog) erisimDialog.close(); });
+    erisimDialog.querySelector('#er-yazi').addEventListener('click', () => {
+      const a = document.documentElement.classList.toggle('buyuk-yazi');
+      try { localStorage.setItem(YAZI_DEPO, a ? '1' : '0'); } catch {}
+      erisimDurumCiz();
+    });
+    erisimDialog.querySelector('#er-kontrast').addEventListener('click', () => {
+      const a = document.documentElement.classList.toggle('yuksek-kontrast');
+      try { localStorage.setItem(KONTRAST_DEPO, a ? '1' : '0'); } catch {}
+      erisimDurumCiz();
+    });
+    erisimDialog.querySelector('#er-hareket').addEventListener('click', () => {
+      const a = document.documentElement.classList.toggle('az-hareket');
+      try { localStorage.setItem(HAREKET_DEPO, a ? '1' : '0'); } catch {}
+      erisimDurumCiz();
+    });
+  }
+  erisimDurumCiz();
+  if (!erisimDialog.open) erisimDialog.showModal();
+}
+
+// 5. Klavye kısayolları
 let gBekliyor = false;
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -117,75 +234,58 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Masaüstü üst çubuğa tek tıkla arama, açık/koyu tema ve okuma rahatlığı; mobilde sade Tema + Ara düğmeleri
-const YAZI_DEPO = 'rpgcommunity-buyuk-yazi-v1';
-const TEMA_DEPO = 'rpgcommunity-tema-v1';
-try { if (localStorage.getItem(YAZI_DEPO) === '1') document.documentElement.classList.add('buyuk-yazi'); } catch {}
-try { if (localStorage.getItem(TEMA_DEPO) === 'acik') document.documentElement.classList.add('acik-tema'); } catch {}
-
-function temaGuncelle() {
-  const acik = document.documentElement.classList.contains('acik-tema');
-  const dBtn = document.getElementById('nav-tema-btn');
-  const mBtn = document.getElementById('mobil-tema-btn');
-  if (dBtn) { dBtn.textContent = acik ? 'Koyu tema' : 'Açık tema'; dBtn.setAttribute('aria-pressed', acik ? 'true' : 'false'); }
-  if (mBtn) { mBtn.textContent = acik ? 'Koyu' : 'Açık'; mBtn.setAttribute('aria-pressed', acik ? 'true' : 'false'); }
-}
-
-function temaDegistir() {
-  const acik = document.documentElement.classList.toggle('acik-tema');
-  try { localStorage.setItem(TEMA_DEPO, acik ? 'acik' : 'koyu'); } catch {}
-  temaGuncelle();
-}
-
+// 6. Masaüstü üst çubuk: [Büyüteç] [Güneş/Ay] [Discord'a katıl]
 const aksiyon = document.querySelector('.nav__actions');
 if (aksiyon && !document.getElementById('nav-ara-btn')) {
-  const yBtn = document.createElement('button');
-  yBtn.type = 'button';
-  yBtn.id = 'nav-yazi-btn';
-  yBtn.className = 'btn btn--secondary nav-ara-btn';
-  yBtn.textContent = document.documentElement.classList.contains('buyuk-yazi') ? 'Normal yazı' : 'Büyük yazı';
-  yBtn.addEventListener('click', () => {
-    const acik = document.documentElement.classList.toggle('buyuk-yazi');
-    yBtn.textContent = acik ? 'Normal yazı' : 'Büyük yazı';
-    try { localStorage.setItem(YAZI_DEPO, acik ? '1' : '0'); } catch {}
-  });
-  aksiyon.prepend(yBtn);
-
   const tBtn = document.createElement('button');
   tBtn.type = 'button';
   tBtn.id = 'nav-tema-btn';
-  tBtn.className = 'btn btn--secondary nav-ara-btn';
+  tBtn.className = 'btn btn--secondary nav-ara-btn nav-ico-btn';
   tBtn.addEventListener('click', temaDegistir);
   aksiyon.prepend(tBtn);
 
   const b = document.createElement('button');
   b.type = 'button';
   b.id = 'nav-ara-btn';
-  b.className = 'btn btn--secondary nav-ara-btn';
-  b.textContent = 'Ara (Ctrl+K)';
+  b.className = 'btn btn--secondary nav-ara-btn nav-ico-btn';
+  b.setAttribute('aria-label', 'Sitede ara (Ctrl+K)');
+  b.title = 'Sitede ara (Ctrl+K)';
+  b.innerHTML = ARA_SVG;
   b.addEventListener('click', ac);
   aksiyon.prepend(b);
 }
 
-// Mobilde (<900px) üst çubuğun sağında menü düğmesinin hemen yanına kompakt Tema + Ara düğmeleri
+// 7. Mobilde (<900px) üst çubuk: [Logo] [Büyüteç] [Güneş/Ay] [Menü]
 const navBar = document.querySelector('.nav__bar');
 const navToggle = document.querySelector('.nav__toggle');
 if (navBar && navToggle && !document.getElementById('mobil-ara-btn')) {
-  const mt = document.createElement('button');
-  mt.type = 'button';
-  mt.id = 'mobil-tema-btn';
-  mt.className = 'btn btn--secondary mobil-ara-btn';
-  mt.setAttribute('aria-label', 'Açık veya koyu temaya geç');
-  mt.addEventListener('click', temaDegistir);
-  navBar.insertBefore(mt, navToggle);
-
   const mb = document.createElement('button');
   mb.type = 'button';
   mb.id = 'mobil-ara-btn';
-  mb.className = 'btn btn--secondary mobil-ara-btn';
+  mb.className = 'btn btn--secondary mobil-ara-btn nav-ico-btn';
   mb.setAttribute('aria-label', 'Sitede ara');
-  mb.textContent = 'Ara';
+  mb.innerHTML = ARA_SVG;
   mb.addEventListener('click', ac);
   navBar.insertBefore(mb, navToggle);
+
+  const mt = document.createElement('button');
+  mt.type = 'button';
+  mt.id = 'mobil-tema-btn';
+  mt.className = 'btn btn--secondary mobil-ara-btn nav-ico-btn';
+  mt.addEventListener('click', temaDegistir);
+  navBar.insertBefore(mt, navToggle);
 }
-temaGuncelle();
+temaIkonGuncelle();
+
+// 8. Sağ altta sabit Erişilebilirlik düğmesi
+if (!document.getElementById('erisim-fab')) {
+  const fab = document.createElement('button');
+  fab.type = 'button';
+  fab.id = 'erisim-fab';
+  fab.className = 'erisim-fab';
+  fab.setAttribute('aria-label', 'Erişilebilirlik ayarlarını aç');
+  fab.title = 'Erişilebilirlik ayarları';
+  fab.innerHTML = ERISIM_SVG + '<span class="erisim-fab__yazi">Erişilebilirlik</span>';
+  fab.addEventListener('click', erisimAc);
+  document.body.appendChild(fab);
+}

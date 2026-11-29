@@ -49,32 +49,84 @@
 <link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
 <style>
   .nav__logo img, .footer-logo img { display: block; width: 64px; height: 64px; margin-block: -8px; }
-  .hero-visual img { object-fit: cover; }
-  .stats { display: grid; gap: var(--s-6); align-content: start; }
-  .stat { border-top: 1px solid var(--line, rgba(241,239,236,.16)); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
+  main { overflow-x: clip; }
+  main > .section { height: auto !important; min-height: 0 !important; padding-block: var(--s-7) !important; }
+  main > .section.page-top { padding-top: calc(var(--nav) + var(--s-7)) !important; padding-bottom: var(--s-6) !important; }
+  .hero-split { align-items: center !important; }
+  .hero-copy { align-self: center !important; }
+  .hero-visual { align-self: center !important; max-height: 440px; }
+  .hero-visual img { object-fit: cover; width: 100%; height: 100%; max-height: 440px; }
+  .stats-serit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line, rgba(241,239,236,.16)); }
+  .stat { display: grid; gap: 4px; }
+  .stat .t-stat { margin: 0; font-size: clamp(1.6rem, 3vw, 2.3rem); }
   .rows__value { white-space: nowrap; }
-  #topluluk .stats { grid-template-columns: 1fr; }
-  main > .section#topluluk, main > .section#duyurular { height: auto; min-height: 0; }
-  #bestiyer .panel { --p-h: 500px; background: var(--p-surface); display: grid; }
-  .statblock { box-sizing: border-box; height: 100%; align-self: stretch; padding: var(--s-5); display: grid; align-content: start; gap: var(--s-3); font-size: 16px; line-height: 1.5; }
+  .hizli-kart { padding: var(--s-4); background: var(--p-surface); border: 1px solid var(--line, rgba(241,239,236,.14)); border-radius: var(--r-lg); display: grid; gap: 8px; align-content: start; }
+  .hizli-kart h3 { margin: 0; font-size: 1.05rem; }
+  .hizli-kart p { margin: 0; }
+  .bestiyer-akordeon { display: grid; gap: 10px; margin-top: var(--s-4); }
+  .bestiyer-akordeon details { background: var(--p-surface); border: 1px solid var(--line, rgba(241,239,236,.16)); border-radius: var(--r-md); padding: 0; }
+  .bestiyer-akordeon summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; min-height: 48px; font-weight: 500; }
+  .bestiyer-akordeon summary::-webkit-details-marker { display: none; }
+  .bestiyer-akordeon summary::after { content: "▸"; font-size: 1.1rem; color: var(--p-accent); transition: transform .18s ease; }
+  .bestiyer-akordeon details[open] summary::after { transform: rotate(90deg); }
+  .bestiyer-akordeon .ak-ic { padding: 0 18px 16px; border-top: 1px solid var(--line, rgba(241,239,236,.12)); display: grid; gap: 10px; padding-top: 12px; }
+  .statblock { box-sizing: border-box; padding: var(--s-4); display: grid; align-content: start; gap: var(--s-2); font-size: 15px; line-height: 1.5; }
   .statblock p { margin: 0; }
-  .statblock__name { font: 500 28px/1.1 var(--font-display); letter-spacing: -0.02em; }
-  .statblock__type { color: var(--muted); font-style: italic; }
   .statblock dl { margin: 0; display: grid; gap: var(--s-2); }
   .statblock dl > div { display: grid; gap: 2px; }
-  .statblock dt { color: var(--muted); font-size: 13px; font-weight: 500; }
+  .statblock dt { color: var(--muted); font-size: 12px; font-weight: 500; }
   .statblock dd { margin: 0; font-weight: 500; }
-  .statblock__core { grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--p-accent); border-bottom: 1px solid var(--p-accent); padding-block: var(--s-3); }
+  .statblock__core { grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--p-accent); border-bottom: 1px solid var(--p-accent); padding-block: var(--s-2); }
   .statblock__abil { grid-template-columns: repeat(6, 1fr); text-align: center; }
-  #bestiyer .rows__name a { display: inline-flex; align-items: center; min-height: 44px; }
+  .btn--discord { background: #5865f2 !important; border-color: #5865f2 !important; color: #ffffff !important; display: inline-flex; align-items: center; gap: 8px; }
+  .btn--discord:hover, .btn--discord:focus-visible { background: #4752c4 !important; border-color: #4752c4 !important; color: #ffffff !important; }
+  .discord-ico { flex: none; display: inline-block; }
+  .nav-ico-btn { padding-inline: 12px !important; min-width: 44px; justify-content: center; }
+  #rpg-hizli-ara, #rpg-erisim { width: min(680px, 94vw); max-height: 82svh; border: 1px solid rgba(241,239,236,.22); border-radius: 10px; background: #141414; color: #f1efec; padding: 1.25rem; }
+  #rpg-erisim { width: min(460px, 94vw); }
+  #rpg-hizli-ara::backdrop, #rpg-erisim::backdrop { background: rgba(0,0,0,.72); }
+  #rpg-hizli-ara .ha-ust, #rpg-erisim .ha-ust { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+  #rpg-hizli-ara input[type="search"] { width: 100%; padding: .65rem .8rem; font: inherit; background: #1e1e1e; color: #f1efec; border: 1px solid rgba(241,239,236,.25); border-radius: 6px; }
+  #rpg-hizli-ara .ha-liste { max-height: 52svh; overflow-y: auto; margin-top: .5rem; }
+  .er-grid { display: grid; gap: 10px; }
+  .er-grid .btn { width: 100%; justify-content: center; }
+  .erisim-fab { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(241,239,236,.28); background: var(--p-surface); color: var(--p-ink); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+  .erisim-fab:hover, .erisim-fab:focus-visible { border-color: var(--p-accent); outline: none; }
+  @media (max-width: 899px) { .erisim-fab { bottom: 76px; padding: 0 12px; } .erisim-fab__yazi { display: none; } }
+  .hero-slayt { position: relative; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line, rgba(241,239,236,.18)); background: var(--p-surface); }
+  .slayt-kart { display: none; position: relative; }
+  .slayt-kart.aktif { display: block; }
+  .slayt-kart img { display: block; width: 100%; height: 390px; object-fit: cover; object-position: center 22%; }
+  .slayt-alt { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px 52px; background: linear-gradient(transparent, rgba(10,10,10,.88) 45%, rgba(10,10,10,.96)); color: #f1efec; }
+  .slayt-etiket { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #ff6b6b; margin: 0 0 4px; }
+  .slayt-alt h2 { margin: 0 0 4px; font-size: 1.15rem; color: #ffffff; }
+  .slayt-alt p { margin: 0; font-size: 14px; color: #d6d3ce; }
+  .slayt-alt a { color: #ffffff; text-decoration: underline; font-weight: 500; }
+  .slayt-kontrol { position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 2; }
+  .slayt-noktalar { display: flex; gap: 6px; }
+  .slayt-nokta { width: 10px; height: 10px; border-radius: 999px; border: 0; padding: 0; background: rgba(255,255,255,.35); cursor: pointer; }
+  .slayt-nokta[aria-current="true"] { width: 24px; background: #ffffff; }
+  .slayt-oklar { display: flex; gap: 6px; }
+  .slayt-ok { min-width: 34px; min-height: 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(16,16,16,.72); color: #ffffff; font: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .slayt-ok:hover, .slayt-ok:focus-visible { background: #e4002b; border-color: #e4002b; }
+  @media (max-width: 639px) { .slayt-kart img { height: 280px; } }
+  html.buyuk-yazi { font-size: 118%; }
+  html.buyuk-yazi body { line-height: 1.7; }
+  html.yuksek-kontrast { --p-muted: #d6d3ce; --line: rgba(241,239,236,.38); }
+  html.acik-tema.yuksek-kontrast { --p-bg: #ffffff; --p-surface: #eeeeee; --p-ink: #000000; --p-muted: #222222; --line: rgba(0,0,0,.38); }
+  html.az-hareket *, html.az-hareket *::before, html.az-hareket *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   html.acik-tema { --p-bg: #f5f2eb; --p-surface: #e8e3d9; --p-ink: #141414; --p-muted: #524e47; --p-inv-bg: #141414; --p-inv-surface: #222222; --p-inv-ink: #f5f2eb; --p-inv-muted: #b5b0a6; --line: rgba(20, 20, 20, .16); color-scheme: light; }
   html.acik-tema body, html.acik-tema header.nav { background: var(--p-bg); color: var(--p-ink); }
   html.acik-tema .footer--dark { background: #e8e3d9; color: #141414; }
-  @media (max-width: 899px) { .nav-ara-btn { display: none !important; } }
+  html.acik-tema #rpg-hizli-ara, html.acik-tema #rpg-erisim { background: #f5f2eb; color: #141414; border-color: rgba(20, 20, 20, .2); }
+  html.acik-tema #rpg-hizli-ara input[type="search"] { background: #ffffff; color: #141414; border-color: rgba(20, 20, 20, .25); }
+  @media (max-width: 899px) { .nav-ara-btn, .nav__actions { display: none !important; } .stats-serit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .mobil-ara-btn { display: none; min-height: 44px; padding: 0 12px; font-size: .875rem; }
-  @media (max-width: 899px) { .mobil-ara-btn { display: inline-flex; align-items: center; } }
-  @media (max-width: 639px) { #bestiyer .panel { display: none; } #bestiyer .rows > li { padding-block: var(--s-2); row-gap: 2px; } .statblock__abil { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 899px) { .mobil-ara-btn { display: inline-flex; align-items: center; justify-content: center; } }
+  @media (max-width: 639px) { .statblock__abil { grid-template-columns: repeat(3, 1fr); } .hero-visual { max-height: 300px; } }
 </style>
+
+
 
 
 
@@ -135,43 +187,114 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <section class="section page-top" id="hero" aria-labelledby="hero-h">
     <div class="wrap">
-      <div class="hero-text grid hero-split">
-        <div class="hero-copy span-6">
+      <div class="grid grid--top hero-split">
+        <div class="span-6 prose">
           <h1 id="hero-h">Türkçe FRP ve RPG topluluğu</h1>
-          <p class="t-lead">2.400 üyeli Discord sunucusu. Çoğumuz FRP oynuyoruz, genel RPG oyunlarına da açığız.</p>
+          <p class="t-lead">2.400 üyeli Discord sunucusu: masaüstü FRP, dijital RPG ve yazılı RP masaları, 100 mitoloji varlığı, 60 kült RPG ve 55 ücretsiz araç.</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-            <a class="btn btn--secondary" href="#bestiyer">Bestiyeri gör</a>
+            <a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a>
+            <a class="btn btn--secondary" href="#hizli-baslangic">Hızlı Başlangıç</a>
+            <a class="btn btn--secondary" href="#duyurular">Oyun İlanları</a>
           </div>
-          <dl class="hero-facts">
-            <div><dt>Dil</dt><dd>Türkçe</dd></div>
-            <div><dt>Platform</dt><dd>Discord</dd></div>
-            <div><dt>Odak</dt><dd>FRP</dd></div>
-          </dl>
         </div>
-        <div class="hero-visual frame frame--photo span-6 start-7">
-          <img class="frame__img" src="img/logo-hero.jpg" alt="RPG Community logosu: kırmızı yirmi yüzlü zar parçalanıyor" width="1200" height="1200" fetchpriority="high" data-source="client" data-subject="logo">
+        <div class="span-6 start-7">
+          <div class="hero-slayt" id="hero-slayt" role="region" aria-roledescription="slayt vitrini" aria-label="RPG Community öne çıkanlar">
+            <div class="slayt-kart aktif">
+              <img src="img/logo-hero.jpg" alt="RPG Community logosu: kırmızı yirmi yüzlü zar" width="1200" height="1200" fetchpriority="high">
+              <div class="slayt-alt">
+                <p class="slayt-etiket">TOPLULUK · 2.400+ ÜYE</p>
+                <h2>Her hafta yeni FRP ve Yazılı RP masaları</h2>
+                <p>Discord sunucumuzdaki güncel ilanları gör — <a href="duyurular/">Oyun ilanlarını aç</a></p>
+              </div>
+            </div>
+            <div class="slayt-kart">
+              <img src="img/pd/ejderha.jpg" alt="Arthur Rackham kamu malı ejderha illüstrasyonu: Sigurd ve Fafnir" width="520" height="390" loading="lazy">
+              <div class="slayt-alt">
+                <p class="slayt-etiket">BESTİYER · 100 VARLIK</p>
+                <h2>Türk ve Dünya Mitolojisi Bestiyeri</h2>
+                <p>11 mitoloji, 6 çevre ve D&amp;D 5e istatistik blokları — <a href="bestiyer/">Bestiyeri keşfet</a></p>
+              </div>
+            </div>
+            <div class="slayt-kart">
+              <img src="img/harita-zindan.jpg" alt="Zindan savaş haritası: beş oda, koridorlar ve meşaleler" width="1400" height="900" loading="lazy">
+              <div class="slayt-alt">
+                <p class="slayt-etiket">55 ÜCRETSİZ ARAÇ</p>
+                <h2>Harita, NPC, 120 büyü ve 12 SRD sınıfı</h2>
+                <p>Kayıt gerekmez, çevrimdışı çalışır — <a href="araclar/">Araçları aç</a></p>
+              </div>
+            </div>
+            <div class="slayt-kart">
+              <img src="img/pd/paladin.jpg" alt="Howard Pyle kamu malı şövalye illüstrasyonu" width="520" height="390" loading="lazy">
+              <div class="slayt-alt">
+                <p class="slayt-etiket">YAZILI RP VİTRİNİ</p>
+                <h2>Discord, Telegram ve Facebook RP Arşivi</h2>
+                <p>Oynanmış RP evrenlerini incele veya kendi RP'ni ekle — <a href="rp-arsivi/">RP Arşivine git</a></p>
+              </div>
+            </div>
+            <div class="slayt-kontrol">
+              <div class="slayt-noktalar" role="tablist" aria-label="Slayt seç">
+                <button type="button" class="slayt-nokta" data-slayt="0" aria-label="1. slayt: Topluluk" aria-current="true"></button>
+                <button type="button" class="slayt-nokta" data-slayt="1" aria-label="2. slayt: Bestiyer"></button>
+                <button type="button" class="slayt-nokta" data-slayt="2" aria-label="3. slayt: Araçlar"></button>
+                <button type="button" class="slayt-nokta" data-slayt="3" aria-label="4. slayt: Yazılı RP Arşivi"></button>
+              </div>
+              <div class="slayt-oklar">
+                <button type="button" class="slayt-ok" id="slayt-geri" aria-label="Önceki slayt">‹</button>
+                <button type="button" class="slayt-ok" id="slayt-ileri" aria-label="Sonraki slayt">›</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="topluluk" aria-labelledby="topluluk-h">
+  <section class="section" id="topluluk" aria-labelledby="hizli-baslangic">
     <div class="wrap">
+      <div class="section-head">
+        <h2 id="hizli-baslangic">Hızlı başlangıç. <span class="muted">İhtiyacını seç, doğrudan başla.</span></h2>
+      </div>
       <div class="grid grid--top">
-        <div class="section-head span-6">
-          <h2 id="topluluk-h">Sunucuda ve sitede ne var. <span class="muted">Masalar, külliyat, bestiyer ve 55 araç.</span></h2>
-          <p>Üyelerin çoğu masaüstü FRP oynuyor; bilgisayar/konsol RPG'leri ve yazılı RP (Text RP) masaları da var. Katılmak için bir Discord hesabı yeterli.</p>
-          <div class="btn-row"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a><a class="btn btn--secondary" href="kulliyat/">RPG Külliyatı (60)</a><a class="btn btn--secondary" href="araclar/">Araçlar (55)</a><a class="btn btn--secondary" href="araclar/senaryolar/">8 Hazır Senaryo</a><a class="btn btn--secondary" href="kulupler/">Kulüp haritası</a></div>
-        </div>
-        <div class="span-6 start-7 stats" data-moment="counter-rolls">
-          <div class="stat"><p class="t-stat">2.400</p><p class="t-small muted">Discord üyesi</p></div>
-          <div class="stat"><p class="t-stat">100</p><p class="t-small muted">mitoloji varlığı (11 köken)</p></div>
-          <div class="stat"><p class="t-stat">55</p><p class="t-small muted">ücretsiz araç ve rehber</p></div>
-          <div class="stat"><p class="t-stat">60</p><p class="t-small muted">kült yapım RPG Külliyatı'nda</p></div>
-        </div>
+        <article class="hizli-kart span-3">
+          <h3>Hiçbir şey bilmiyorum</h3>
+          <p class="t-small muted">FRP nedir, ilk masaya nasıl oturulur, bana hangi RPG uyar?</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="araclar/frp-nedir/">FRP Nedir?</a>
+            <a class="btn btn--secondary" href="kulliyat/#oner">Bana RPG Öner</a>
+          </div>
+        </article>
+        <article class="hizli-kart span-3">
+          <h3>Oyun Yöneticisiyim (GM)</h3>
+          <p class="t-small muted">Hazır senaryo, NPC, harita, karşılaşma ve GM çalışma masası.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="araclar/senaryolar/">8 Hazır Senaryo</a>
+            <a class="btn btn--secondary" href="araclar/calisma-masasi/">GM Masası</a>
+          </div>
+        </article>
+        <article class="hizli-kart span-3">
+          <h3>Yazılı RP yönetiyorum</h3>
+          <p class="t-small muted">Discord/Telegram/Facebook RP araçları ve oynanmış RP arşivi.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="araclar/rp-masasi/">RP Masası</a>
+            <a class="btn btn--secondary" href="rp-arsivi/">RP Arşivi</a>
+          </div>
+        </article>
+        <article class="hizli-kart span-3">
+          <h3>Kulüp başkanıyım</h3>
+          <p class="t-small muted">Kulüp kurma rehberi, PNG afiş, masa dağılımı ve dönem raporu.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="araclar/kulup-kurma/">Kulüp Rehberi</a>
+            <a class="btn btn--secondary" href="araclar/duyuru/">Afiş Üretici</a>
+          </div>
+        </article>
+      </div>
+      <div class="stats-serit" data-moment="counter-rolls">
+        <div class="stat"><p class="t-stat">2.400</p><p class="t-small muted">Discord üyesi</p></div>
+        <div class="stat"><p class="t-stat">100</p><p class="t-small muted"><a class="link" href="bestiyer/">mitoloji varlığı</a></p></div>
+        <div class="stat"><p class="t-stat">60</p><p class="t-small muted"><a class="link" href="kulliyat/">kült RPG külliyatı</a></p></div>
+        <div class="stat"><p class="t-stat">55</p><p class="t-small muted"><a class="link" href="araclar/">ücretsiz araç</a></p></div>
       </div>
     </div>
   </section>
@@ -187,57 +310,72 @@
       </ul>
       <div class="btn-row" style="margin-top: var(--s-4);">
         <a class="btn btn--secondary" href="duyurular/">Tüm oyun ilanları (filtreli)</a>
-        <a class="btn btn--secondary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a>
+        <a class="btn btn--secondary" href="kulupler/">Türkiye FRP kulüpleri</a>
       </div>
     </div>
   </section>
 
-  <section class="section g2" id="bestiyer" aria-labelledby="bestiyer-h">
+  <section class="section" id="bestiyer" aria-labelledby="bestiyer-h">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="bestiyer-h">Türk mitolojisi bestiyeri. <span class="muted">Her varlık D&amp;D 5e istatistikli.</span></h2>
-        </div>
-        <div class="grid grid--top">
-          <ul class="rows span-6">
-            <li><span class="rows__name"><a href="bestiyer/tepegoz/">Tepegöz</a></span><p>Tek gözlü dev; ok ve kılıç işlemez.</p><span class="rows__value">Zorluk 11</span></li>
-            <li><span class="rows__name"><a href="bestiyer/evren/">Evren</a></span><p>Dev yılan biçimli ejder, hazine bekçisi.</p><span class="rows__value">Zorluk 11</span></li>
-            <li><span class="rows__name"><a href="bestiyer/yelbegen/">Yelbegen</a></span><p>Çok başlı dev; başları tek tek kesilir.</p><span class="rows__value">Zorluk 10</span></li>
-            <li><span class="rows__name"><a href="bestiyer/sahmeran/">Şahmeran</a></span><p>Yılanların şahı, yalanı sezer.</p><span class="rows__value">Zorluk 8</span></li>
-            <li><span class="rows__name"><a href="bestiyer/su-iyesi/">Su İyesi</a></span><p>Pınarın sahibi; saygıya saygıyla karşılık verir.</p><span class="rows__value">Zorluk 5</span></li>
-            <li><span class="rows__name"><a href="bestiyer/albasti/">Albastı</a></span><p>Lohusaya musallat olur, demirden korkar.</p><span class="rows__value">Zorluk 4</span></li>
-          </ul>
-          <div class="panel span-6 start-7" role="img" aria-label="Tepegöz istatistik bloğu: zırh sınıfı 15, can puanı 200, zorluk 11">
-            <div class="ui ui-panel statblock">
-              <p class="statblock__name">Tepegöz</p>
-              <p class="statblock__type">İri cüsseli dev, kaotik kötü</p>
+      <div class="section-head">
+        <h2 id="bestiyer-h">Mitoloji bestiyeri. <span class="muted">Oka tıkla, D&amp;D 5e istatistiklerini aç.</span></h2>
+      </div>
+      <div class="bestiyer-akordeon">
+        <details>
+          <summary><span><b>Tepegöz</b> <span class="muted">— Tek gözlü dev; ok ve kılıç işlemez · Zorluk 11</span></span></summary>
+          <div class="ak-ic">
+            <div class="statblock">
               <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>15</dd></div><div><dt>Can puanı</dt><dd>200</dd></div><div><dt>Hız</dt><dd>12 m</dd></div></dl>
               <dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>25</dd></div><div><dt>ÇEV</dt><dd>9</dd></div><div><dt>DAY</dt><dd>22</dd></div><div><dt>ZEK</dt><dd>7</dd></div><div><dt>BİL</dt><dd>12</dd></div><div><dt>KAR</dt><dd>9</dd></div></dl>
-              <p><b>Peri Yüzüğü.</b> Silahlardan gelen hasara bağışık; yüzük çıkarılırsa bağışıklık biter.</p>
-              <p><b>Tek Göz.</b> Göze tek seferde 20 hasar gelirse kalıcı kör olur.</p><p><b>Kaya Fırlat.</b> 29 ezici hasar, 18/72 m menzil.</p>
+              <p><b>Peri Yüzüğü.</b> Silahlardan gelen hasara bağışık; yüzük çıkarılırsa bağışıklık biter. <b>Tek Göz.</b> Göze tek seferde 20 hasar gelirse kalıcı kör olur.</p>
             </div>
+            <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/tepegoz/">Tepegöz tam sayfası</a></div>
           </div>
-        </div>
+        </details>
+        <details>
+          <summary><span><b>Şahmeran</b> <span class="muted">— Yılanların şahı, yalanı sezer · Zorluk 8</span></span></summary>
+          <div class="ak-ic">
+            <div class="statblock">
+              <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>15</dd></div><div><dt>Can puanı</dt><dd>127</dd></div><div><dt>Hız</dt><dd>9 m</dd></div></dl>
+              <dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>16</dd></div><div><dt>ÇEV</dt><dd>16</dd></div><div><dt>DAY</dt><dd>16</dd></div><div><dt>ZEK</dt><dd>18</dd></div><div><dt>BİL</dt><dd>20</dd></div><div><dt>KAR</dt><dd>18</dd></div></dl>
+              <p><b>Yalanı Sezer.</b> Bilerek yalan söyleyeni anlar. <b>Büyüleyici Bakış.</b> ZD 16 Bilgelik; başarısızlık 1 dakika büyüler.</p>
+            </div>
+            <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/sahmeran/">Şahmeran tam sayfası</a></div>
+          </div>
+        </details>
+        <details>
+          <summary><span><b>Su İyesi</b> <span class="muted">— Pınarın sahibi; saygıya saygıyla karşılık verir · Zorluk 5</span></span></summary>
+          <div class="ak-ic">
+            <p>Tatlı su kaynaklarının koruyucu ruhu. Kuru Çeşme'nin Sırrı hazır 1. seviye macerasında merkez karakter olarak yer alır.</p>
+            <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/su-iyesi/">Su İyesi tam sayfası</a><a class="btn btn--secondary" href="araclar/senaryolar/?sec=kuru-cesme">İlgili senaryo</a></div>
+          </div>
+        </details>
+        <details>
+          <summary><span><b>Tulpar</b> <span class="muted">— Rüzgârdan hızlı kanatlı at; yalnızca batırı taşır · Zorluk 3</span></span></summary>
+          <div class="ak-ic">
+            <p>Türk destanlarının kanatlı binek atı; yoldaşını seçer ve gökyüzünde sıçrayarak savaş alanını aşar.</p>
+            <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/tulpar/">Tulpar tam sayfası</a></div>
+          </div>
+        </details>
+        <details>
+          <summary><span><b>Karakoncolos</b> <span class="muted">— Zemheri gecesi adınla seslenir · Zorluk 2</span></span></summary>
+          <div class="ak-ic">
+            <p>Kış gecelerinde yolcuyu kapıya çağırıp bilmece soran kurnaz yaratık. Kış Gecesi Hanı başlangıç macerasında geçer.</p>
+            <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/karakoncolos/">Karakoncolos tam sayfası</a><a class="btn btn--secondary" href="araclar/senaryolar/?sec=kis-gecesi-hani">İlgili senaryo</a></div>
+          </div>
+        </details>
+        <details>
+          <summary><span><b>Umacı</b> <span class="muted">— Karanlıkta bekleyen öcü · Zorluk 1</span></span></summary>
+          <div class="ak-ic">
+            <p>1. seviye gruplar için ideal başlangıç yaratığı; ateş ve ışık karşısında geri çekilir.</p>
+            <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/umaci/">Umacı tam sayfası</a></div>
+          </div>
+        </details>
       </div>
-      <div class="grid grid--top">
-        <div class="span-6"><ul class="rows">
-          <li><span class="rows__name"><a href="bestiyer/tulpar/">Tulpar</a></span><p>Rüzgârdan hızlı kanatlı at; yalnızca batırı taşır.</p><span class="rows__value">Zorluk 3</span></li>
-          <li><span class="rows__name"><a href="bestiyer/gulyabani/">Gulyabani</a></span><p>Mezarlıkta yolcuyu yolundan saptırır.</p><span class="rows__value">Zorluk 3</span></li>
-          <li><span class="rows__name"><a href="bestiyer/sureli/">Şüreli</a></span><p>Orman ruhu; gıdıklayarak öldürür.</p><span class="rows__value">Zorluk 3</span></li>
-          <li><span class="rows__name"><a href="bestiyer/karakoncolos/">Karakoncolos</a></span><p>Zemheri gecesi adınla seslenir.</p><span class="rows__value">Zorluk 2</span></li>
-          <li><span class="rows__name"><a href="bestiyer/umaci/">Umacı</a></span><p>Karanlıkta bekleyen öcü.</p><span class="rows__value">Zorluk 1</span></li>
-        </ul>
-        <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/#mitolojiler">11 mitoloji kategorisi</a><a class="btn btn--secondary" href="kulliyat/#oner">Bana RPG öner</a><a class="btn btn--secondary" href="araclar/gm-cantasi/">İlk Oyun A4 Çantası</a></div></div>
-        <div class="panel span-6 start-7" role="img" aria-label="Şahmeran istatistik bloğu: zırh sınıfı 15, can puanı 127, zorluk 8">
-          <div class="ui ui-panel statblock">
-            <p class="statblock__name">Şahmeran</p>
-            <p class="statblock__type">Büyük canavar, iyi yönelimli</p>
-            <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>15</dd></div><div><dt>Can puanı</dt><dd>127</dd></div><div><dt>Hız</dt><dd>9 m</dd></div></dl>
-            <dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>16</dd></div><div><dt>ÇEV</dt><dd>16</dd></div><div><dt>DAY</dt><dd>16</dd></div><div><dt>ZEK</dt><dd>18</dd></div><div><dt>BİL</dt><dd>20</dd></div><div><dt>KAR</dt><dd>18</dd></div></dl>
-            <p><b>Yalanı Sezer.</b> Kendisine bilerek yalan söyleyeni her zaman anlar.</p>
-            <p><b>Isırık.</b> 10 delici ve 14 zehir hasarı.</p><p><b>Büyüleyici Bakış.</b> ZD 16 Bilgelik; başarısızlık 1 dakika büyüler.</p>
-          </div>
-        </div>
+      <div class="btn-row" style="margin-top: var(--s-5);">
+        <a class="btn btn--primary" href="bestiyer/">100 Varlığın Tamamını Gör</a>
+        <a class="btn btn--secondary" href="bestiyer/#mitolojiler">11 Mitoloji Kategorisi</a>
+        <a class="btn btn--secondary" href="kulliyat/">60 RPG Külliyatı</a>
       </div>
     </div>
   </section>
@@ -286,7 +424,7 @@ fetch('data/duyurular.json').then((r) => r.ok ? r.json() : null).then((d) => {
   if (durum && d.guncelleme) {
     try { durum.textContent = 'Son senkronizasyon: ' + fmt.format(new Date(d.guncelleme)); } catch {}
   }
-  liste.innerHTML = d.mesajlar.slice(0, 5).map((m) => {
+  liste.innerHTML = d.mesajlar.slice(0, 3).map((m) => {
     let t = '';
     try { t = fmt.format(new Date(m.tarih)); } catch {}
     const url = /^https:\/\/discord\.(com|gg)\//.test(m.url || '') ? m.url : 'https://discord.gg/W9HGQgy';
@@ -294,6 +432,31 @@ fetch('data/duyurular.json').then((r) => r.ok ? r.json() : null).then((d) => {
     return '<li><span class="rows__name"><a href="' + esc(url) + '" rel="noopener">' + esc(m.baslik) + '</a></span><p>' + esc(m.ozet) + '<br><span class="muted">' + esc(m.yazar) + (rozet ? ' · ' + esc(rozet) : '') + '</span></p><span class="rows__value">' + esc(t) + '</span></li>';
   }).join('');
 }).catch(() => {});
+
+// Hero slayt vitrini (otomatik 6 sn, fare üstündeyken veya azaltılmış harekette durur)
+const slaytKutu = document.getElementById('hero-slayt');
+if (slaytKutu) {
+  const kartlar = [...slaytKutu.querySelectorAll('.slayt-kart')];
+  const noktalar = [...slaytKutu.querySelectorAll('.slayt-nokta')];
+  let idx = 0, durdu = false;
+  function goster(n) {
+    idx = (n + kartlar.length) % kartlar.length;
+    kartlar.forEach((k, i) => k.classList.toggle('aktif', i === idx));
+    noktalar.forEach((b, i) => b.setAttribute('aria-current', i === idx ? 'true' : 'false'));
+  }
+  document.getElementById('slayt-geri')?.addEventListener('click', () => goster(idx - 1));
+  document.getElementById('slayt-ileri')?.addEventListener('click', () => goster(idx + 1));
+  noktalar.forEach((b) => b.addEventListener('click', () => goster(Number(b.dataset.slayt))));
+  slaytKutu.addEventListener('mouseenter', () => { durdu = true; });
+  slaytKutu.addEventListener('mouseleave', () => { durdu = false; });
+  slaytKutu.addEventListener('focusin', () => { durdu = true; });
+  slaytKutu.addEventListener('focusout', () => { durdu = false; });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      if (!durdu && !document.documentElement.classList.contains('az-hareket')) goster(idx + 1);
+    }, 6000);
+  }
+}
 </script>
 </body>
 </html>
