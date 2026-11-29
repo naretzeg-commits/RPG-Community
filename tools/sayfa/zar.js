@@ -3,39 +3,103 @@ import { zarAt, sonucMetni } from '../../assets/tools/zar.js';
 const $ = (id) => document.getElementById(id);
 const gecmis = [];
 let son = null;
-const HIZLI = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd100', 'd20 avantaj', 'd20 dezavantaj', '4d6k3'];
+const HIZLI = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', '2d20', 'd100', '2d6+1d4', 'd20 avantaj', 'd20 dezavantaj', '4d6k3'];
 $('zr-hizli').innerHTML = HIZLI.map((h) => `<button type="button" class="btn btn--secondary" data-z="${h}">${h}</button>`).join('');
 
 const DEPO_3D = 'rpgcommunity-zar-3d-v1';
 const cb3d = $('zr-3d');
-const sahne3d = $('zr-sahne');
-const kup3d = $('zr-kup');
-const yuzOn = $('zr-yuz-on');
+const tepsi = $('zr-tepsi');
 try {
   const kayit = localStorage.getItem(DEPO_3D);
   if (kayit === '0') cb3d.checked = false;
   else if (kayit === null && matchMedia('(prefers-reduced-motion: reduce)').matches) cb3d.checked = false;
 } catch {}
+
 function guncelle3d() {
-  sahne3d.hidden = !cb3d.checked;
+  tepsi.hidden = !cb3d.checked;
+  if (cb3d.checked && son) tepsiCiz(son);
 }
 cb3d.addEventListener('change', () => {
   try { localStorage.setItem(DEPO_3D, cb3d.checked ? '1' : '0'); } catch {}
   guncelle3d();
 });
-guncelle3d();
 
-let turSayac = 0;
-function animasyon3d(sonuc) {
-  if (!cb3d.checked) return;
-  turSayac++;
-  const rx = turSayac * 360;
-  const ry = turSayac * 720;
-  kup3d.classList.remove('zar-kup--kritik', 'zar-kup--felaket');
-  kup3d.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-  yuzOn.textContent = String(sonuc.toplam);
-  if (sonuc.kritik === 'kritik') kup3d.classList.add('zar-kup--kritik');
-  else if (sonuc.kritik === 'felaket') kup3d.classList.add('zar-kup--felaket');
+const ZAR_RENK = {
+  4: ['#7c2d12', '#f97316'],
+  6: ['#1e3a5f', '#38bdf8'],
+  8: ['#14532d', '#4ade80'],
+  10: ['#4c1d95', '#a78bfa'],
+  12: ['#701a75', '#e879f9'],
+  20: ['#7f1d1d', '#ef4444'],
+  100: ['#3f3f46', '#facc15'],
+};
+
+function zarSvg(yuz, deger) {
+  const [dolgu, kenar] = ZAR_RENK[yuz] || ['#27272a', '#e4002b'];
+  const y = String(deger);
+  const fz = y.length >= 3 ? 22 : y.length === 2 ? 28 : 32;
+  let sekil = '';
+  let ty = 59;
+  if (yuz === 4) {
+    ty = 72;
+    sekil = `<polygon points="50,8 92,86 8,86" fill="${dolgu}" stroke="${kenar}" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M50,8 L50,48 M50,48 L8,86 M50,48 L92,86" stroke="${kenar}" stroke-width="1.4" opacity="0.45"/>`;
+  } else if (yuz === 6) {
+    sekil = `<rect x="12" y="12" width="76" height="76" rx="14" fill="${dolgu}" stroke="${kenar}" stroke-width="3.5"/>
+      <rect x="21" y="21" width="58" height="58" rx="8" fill="none" stroke="${kenar}" stroke-width="1.4" opacity="0.4"/>`;
+  } else if (yuz === 8) {
+    sekil = `<polygon points="50,6 92,50 50,94 8,50" fill="${dolgu}" stroke="${kenar}" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="50,22 76,50 50,78 24,50" fill="none" stroke="${kenar}" stroke-width="1.4" opacity="0.45"/>`;
+  } else if (yuz === 10 || yuz === 100) {
+    ty = 56;
+    sekil = `<polygon points="50,6 90,42 50,94 10,42" fill="${dolgu}" stroke="${kenar}" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M50,6 L50,24 M10,42 L50,60 L90,42 M50,60 L50,94" stroke="${kenar}" stroke-width="1.4" opacity="0.45"/>`;
+  } else if (yuz === 12) {
+    ty = 61;
+    sekil = `<polygon points="50,6 92,36 76,88 24,88 8,36" fill="${dolgu}" stroke="${kenar}" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="50,22 76,41 66,74 34,74 24,41" fill="none" stroke="${kenar}" stroke-width="1.4" opacity="0.45"/>`;
+  } else {
+    // d20 ikosahedron (ve diğer özel yüzler)
+    sekil = `<polygon points="50,5 89,27 89,73 50,95 11,73 11,27" fill="${dolgu}" stroke="${kenar}" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="50,18 78,68 22,68" fill="none" stroke="${kenar}" stroke-width="1.5" opacity="0.5"/>
+      <path d="M50,5 L50,18 M89,27 L78,68 M89,73 L78,68 M11,27 L22,68 M11,73 L22,68 M50,95 L22,68 M50,95 L78,68" stroke="${kenar}" stroke-width="1.2" opacity="0.35"/>`;
+  }
+  return `<svg class="zar-svg" viewBox="0 0 100 100" width="84" height="84" aria-hidden="true">
+    ${sekil}
+    <text x="50" y="${ty}" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,monospace" font-size="${fz}" font-weight="700">${y}</text>
+  </svg>`;
+}
+
+function tepsiCiz(s) {
+  if (!cb3d.checked) { tepsi.hidden = true; return; }
+  const ogeler = [];
+  for (const p of s.parcalar) {
+    if (p.sabit !== undefined) continue;
+    const yuz = p.terim.yuz;
+    const kalan = [...p.tutulan];
+    for (const v of p.zarlar) {
+      const idx = kalan.indexOf(v);
+      const tutuldu = idx >= 0;
+      if (tutuldu) kalan.splice(idx, 1);
+      const kritik = yuz === 20 && v === 20;
+      const felaket = yuz === 20 && v === 1;
+      ogeler.push({ yuz, v, tutuldu, kritik, felaket });
+    }
+  }
+  if (!ogeler.length) { tepsi.innerHTML = ''; return; }
+  const gosterilen = ogeler.slice(0, 20);
+  const fazla = ogeler.length - gosterilen.length;
+  tepsi.hidden = false;
+  tepsi.innerHTML = gosterilen.map((o, i) => {
+    const sinif = 'zar-3d-oge'
+      + (!o.tutuldu ? ' zar-3d-oge--elenen' : '')
+      + (o.kritik ? ' zar-3d-oge--kritik' : '')
+      + (o.felaket ? ' zar-3d-oge--felaket' : '');
+    return `<div class="${sinif}" style="animation-delay:${i * 45}ms" data-yuz="d${o.yuz}">
+      ${zarSvg(o.yuz, o.v)}
+      <span class="zar-etiket">d${o.yuz}${!o.tutuldu ? ' (elendi)' : ''}</span>
+    </div>`;
+  }).join('') + (fazla > 0 ? `<div class="zar-3d-fazla">+${fazla} zar</div>` : '');
 }
 
 function sonuclariCiz() {
@@ -45,6 +109,7 @@ function sonuclariCiz() {
   }
   $('zr-gecmis').innerHTML = gecmis.map((g) => `<li>${g.ifade}: <b>${g.toplam}</b></li>`).join('');
 }
+
 function at(ifade) {
   $('zr-hata').hidden = true;
   try { son = zarAt(ifade); }
@@ -52,9 +117,10 @@ function at(ifade) {
   $('zr-ifade').removeAttribute('aria-invalid');
   gecmis.unshift(son);
   gecmis.length = Math.min(gecmis.length, 15);
-  animasyon3d(son);
+  tepsiCiz(son);
   sonuclariCiz();
 }
+
 $('zr-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); at($('zr-ifade').value); });
 $('zr-hizli').addEventListener('click', (e) => {
   const b = e.target.closest('[data-z]');
@@ -65,4 +131,11 @@ $('zr-kopya').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(sonucMetni(son)); $('zr-durum').textContent = 'Sonuç kopyalandı.'; }
   catch { $('zr-durum').textContent = 'Kopyalanamadı; tarayıcı izin vermedi.'; }
 });
-$('zr-temizle').addEventListener('click', () => { gecmis.length = 0; son = null; $('zr-sonuc').innerHTML = '<p class="muted">Henüz zar atılmadı.</p>'; sonuclariCiz(); $('zr-durum').textContent = 'Geçmiş temizlendi.'; });
+$('zr-temizle').addEventListener('click', () => {
+  gecmis.length = 0; son = null;
+  tepsi.innerHTML = '';
+  $('zr-sonuc').innerHTML = '<p class="muted">Henüz zar atılmadı.</p>';
+  sonuclariCiz();
+  $('zr-durum').textContent = 'Geçmiş temizlendi.';
+});
+guncelle3d();

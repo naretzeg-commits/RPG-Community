@@ -2,26 +2,34 @@
     <div class="wrap">
       <div class="section-head">
         <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../frp-nedir/">FRP Nedir?</a></p>
-        <h1 id="h">10 Dakikalık İlk FRP Deneyimi (İnteraktif Simülasyon)</h1>
-        <p class="t-lead">FRP hiç oynamadıysan okuyarak değil, 3 sahnelik kısa bir macerayı bizzat oynayarak öğren. Zar at, karar ver, her adımda kuralların neden öyle çalıştığını gör.</p>
+        <h1 id="h">10 Dakikalık İlk FRP Deneyimi</h1>
+        <p class="t-lead">Okuyarak değil, oynayarak öğren: kahramanını seç, sahneyi gör, d20 at ve her adımda FRP mantığını yaşayarak keşfet.</p>
         <div class="btn-row" style="margin-top: var(--s-3);" role="tablist" aria-label="Simülasyon modu">
-          <button type="button" class="btn btn--primary" id="io-mod-hazir" role="tab" aria-selected="true">Hazır İnteraktif One-Shot (0 Kurulum)</button>
+          <button type="button" class="btn btn--primary" id="io-mod-hazir" role="tab" aria-selected="true">Görsel İnteraktif One-Shot (0 Kurulum)</button>
           <button type="button" class="btn btn--secondary" id="io-mod-ai" role="tab" aria-selected="false">Serbest Metin AI GM (İsteğe Bağlı)</button>
         </div>
       </div>
 
       <div id="io-panel-hazir">
+        <ol class="io-adimlar" id="io-adimlar" aria-label="Macera ilerleyişi">
+          <li data-adim="0" class="aktif">0. Rol Seç</li>
+          <li data-adim="1">1. Yol Hanı</li>
+          <li data-adim="2">2. Karanlık Kiler</li>
+          <li data-adim="3">3. Taş Köprü</li>
+          <li data-adim="4">Final</li>
+        </ol>
         <div class="grid grid--top">
           <div class="span-4">
             <div class="ui ui-panel statblock" id="io-karakter-kutu">
-              <h2 class="statblock__name" id="io-rol-ad">Rolünü Seç</h2>
+              <img class="io-yan-portre" id="io-rol-img" src="../../img/portre/savasci.jpg" alt="Seçili kahraman portresi" width="320" height="220" hidden>
+              <h2 class="statblock__name" id="io-rol-ad">Kahramanını Seç</h2>
               <p class="statblock__type" id="io-rol-unvan">1. Seviye · Başlangıç</p>
-              <dl class="statblock__core">
-                <div><dt>Can Puanı</dt><dd id="io-cp">—</dd></div>
-                <div><dt>Sahne</dt><dd id="io-sahne-no">0 / 3</dd></div>
-                <div><dt>Son d20</dt><dd id="io-son-zar">—</dd></div>
-              </dl>
-              <p class="t-small muted" id="io-rol-ozet">Başlamak için sağdan 4 karakterden birini seç.</p>
+              <div class="io-hp-kutu" id="io-hp-kutu" hidden>
+                <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Can Puanı (CP)</span><b id="io-cp">12 / 12</b></div>
+                <div class="io-hp-iz"><div class="io-hp-dolgu" id="io-hp-dolgu" style="width:100%;"></div></div>
+              </div>
+              <div class="io-stat-rozetler" id="io-stat-rozetler"></div>
+              <p class="t-small muted" id="io-rol-ozet">Sağdan 4 kahramandan birine tıkla, macera hemen başlasın.</p>
               <div class="btn-row" style="margin-top: var(--s-2);">
                 <button type="button" class="btn btn--secondary" id="io-sifirla" hidden>Baştan oyna</button>
               </div>
@@ -29,8 +37,7 @@
           </div>
 
           <div class="span-8 start-5">
-            <div class="ui ui-panel" id="io-sahne-kutu" style="padding: var(--s-5);" aria-live="polite"></div>
-            <div class="ui ui-panel" id="io-sonuc-kutu" style="padding: var(--s-4); margin-top: var(--s-4);" hidden aria-live="polite"></div>
+            <div class="ui ui-panel io-sahne-kart" id="io-sahne-kutu" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -39,9 +46,9 @@
         <div class="grid grid--top">
           <div class="span-5 prose">
             <h2>Serbest Metin AI GM Modu</h2>
-            <p>Kendi cümlelerinle 10 dakikalık serbest bir FRP denemesi yapmak istersen, bu sayfa iki güvenli bağlantı yolunu destekler:</p>
+            <p>Kendi cümlelerinle 10 dakikalık serbest bir FRP denemesi yapmak istersen iki güvenli bağlantı yolu desteklenir:</p>
             <ul>
-              <li><b>1. Topluluk Cloudflare Worker'ı:</b> Sunucu sahibi <code>workers/ai-gm-worker.js</code> dosyasını ücretsiz Cloudflare Workers'a yükleyip URL'yi aşağıya girebilir.</li>
+              <li><b>1. Topluluk Cloudflare Worker'ı:</b> <code>workers/ai-gm-worker.js</code> dosyasını ücretsiz Cloudflare Workers'a yükleyip URL'yi aşağıya girebilirsin.</li>
               <li><b>2. Kendi Ücretsiz Gemini Anahtarın:</b> Anahtarın hiçbir yere gönderilmez, yalnızca bu tarayıcı sekmesinde (<code>sessionStorage</code>) tutulur.</li>
             </ul>
             <form id="ai-ayar-form" class="form" novalidate>
@@ -56,7 +63,7 @@
           <div class="span-7">
             <div class="ui ui-panel" style="padding: var(--s-4);">
               <div id="ai-log" style="display:grid; gap:12px; max-height:420px; overflow-y:auto; margin-bottom:var(--s-4);" aria-live="polite">
-                <p class="muted" style="margin:0;">Soldan Worker URL'si veya kendi Gemini anahtarını girip <b>AI GM Oturumunu Başlat</b>'a bas. AI GM sana 1. sahneyi kuracak ve her hamlede FRP mantığını öğretecek.</p>
+                <p class="muted" style="margin:0;">Soldan Worker URL'si veya kendi Gemini anahtarını girip <b>AI GM Oturumunu Başlat</b>'a bas.</p>
               </div>
               <form id="ai-sohbet-form" class="form" novalidate>
                 <div class="field field--full"><label for="ai-mesaj">Karakterin ne yapıyor?</label>

@@ -3,30 +3,21 @@
       <div class="grid grid--top">
         <div class="span-5 prose">
           <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../karakter/">Karakter oluşturucu</a></p>
-          <h1 id="h">Zar atıcı: d20, avantaj ve 4d6</h1>
-          <p class="t-lead">Masada zarın yoksa ya da Discord'da hızlıca atmak istiyorsan: ifadeyi yaz, at, sonucu kopyala. Kayıt yok, her atış tarayıcında yapılır.</p>
+          <h1 id="h">Zar atıcı: d4, d6, d8, d10, d12, d20 ve d100</h1>
+          <p class="t-lead">Masada zarın yoksa ya da Discord'da hızlıca atmak istiyorsan: ifadeyi yaz, her zar kendi çokyüzlü biçimiyle 3D yuvarlansın. Kayıt yok, her atış tarayıcında yapılır.</p>
           <form id="zr-form" class="form" novalidate>
             <div class="field field--full"><label for="zr-ifade">Zar ifadesi</label>
-              <input id="zr-ifade" type="text" value="1d20" autocomplete="off" spellcheck="false" aria-describedby="zr-ipucu">
-              <p class="t-small muted" id="zr-ipucu">Örnekler: <code>2d6+3</code>, <code>d20 avantaj</code>, <code>4d6k3</code> (en yüksek 3'ü tut), <code>4d6kl1</code> (en düşük 1'i tut).</p>
+              <input id="zr-ifade" type="text" value="2d20" autocomplete="off" spellcheck="false" aria-describedby="zr-ipucu">
+              <p class="t-small muted" id="zr-ipucu">Örnekler: <code>2d20</code>, <code>2d6+1d4</code>, <code>d20 avantaj</code>, <code>4d6k3</code> (en yüksek 3'ü tut).</p>
               <p class="field__error" id="zr-hata" role="alert" hidden></p></div>
-            <div class="field field--full"><label for="zr-3d"><input type="checkbox" id="zr-3d" checked> 3D zar animasyonu</label></div>
+            <div class="field field--full"><label for="zr-3d"><input type="checkbox" id="zr-3d" checked> 3D çokyüzlü zar görünümü</label></div>
             <div class="btn-row"><button class="btn btn--primary" type="submit">Zar at</button></div>
           </form>
           <div class="zr-hizli" role="group" aria-label="Hızlı zarlar" id="zr-hizli"></div>
         </div>
         <div class="span-7">
-          <div class="zr-sahne" id="zr-sahne" aria-hidden="true">
-            <div class="zar-kup" id="zr-kup">
-              <div class="zar-yuz zar-yuz--on" id="zr-yuz-on">20</div>
-              <div class="zar-yuz zar-yuz--arka">1</div>
-              <div class="zar-yuz zar-yuz--sag">14</div>
-              <div class="zar-yuz zar-yuz--sol">7</div>
-              <div class="zar-yuz zar-yuz--ust">18</div>
-              <div class="zar-yuz zar-yuz--alt">3</div>
-            </div>
-          </div>
-          <div class="ui ui-panel zr-sonuc" id="zr-sonuc" aria-live="polite"><p class="muted">Henüz zar atılmadı.</p></div>
+          <div class="zr-tepsi" id="zr-tepsi" aria-hidden="true"></div>
+          <div class="ui ui-panel zr-sonuc" id="zr-sonuc" aria-live="polite"><p class="muted">Henüz zar atılmadı. Soldan bir zar seç ya da ifade yaz.</p></div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="zr-kopya">Sonucu kopyala</button>
             <button class="btn btn--secondary" type="button" id="zr-temizle">Geçmişi temizle</button>

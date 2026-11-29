@@ -4,7 +4,6 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const d20At = () => Math.floor((crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32) * 20) + 1;
 
-// Sekme geçişi
 function modSec(ai) {
   $('io-panel-hazir').hidden = ai;
   $('io-panel-ai').hidden = !ai;
@@ -16,67 +15,115 @@ function modSec(ai) {
 $('io-mod-hazir').addEventListener('click', () => modSec(false));
 $('io-mod-ai').addEventListener('click', () => modSec(true));
 
-// Mod 1: Hazır İnteraktif One-Shot
 let rol = null;
 let cp = 0;
 let sahneId = 'rol';
-let adim = 0;
+let bekleyenSonraki = null;
 
-function guncelleKart(sonZar = '—') {
+function adimGuncelle(no) {
+  for (const li of document.querySelectorAll('#io-adimlar li')) {
+    const n = Number(li.dataset.adim);
+    li.className = n < no ? 'tamam' : n === no ? 'aktif' : '';
+  }
+}
+
+function d20Svg(deger, kritik, felaket) {
+  const dolgu = kritik ? '#991b1b' : felaket ? '#18181b' : '#7f1d1d';
+  const kenar = kritik ? '#facc15' : felaket ? '#a1a1aa' : '#ef4444';
+  return `<svg class="zar-svg io-d20-svg" viewBox="0 0 100 100" width="76" height="76" aria-hidden="true">
+    <polygon points="50,5 89,27 89,73 50,95 11,73 11,27" fill="${dolgu}" stroke="${kenar}" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="50,18 78,68 22,68" fill="none" stroke="${kenar}" stroke-width="1.5" opacity="0.5"/>
+    <text x="50" y="59" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,monospace" font-size="30" font-weight="700">${deger}</text>
+  </svg>`;
+}
+
+function guncelleKart() {
   if (!rol) {
-    $('io-rol-ad').textContent = 'Rolünü Seç';
+    $('io-rol-img').hidden = true;
+    $('io-hp-kutu').hidden = true;
+    $('io-rol-ad').textContent = 'Kahramanını Seç';
     $('io-rol-unvan').textContent = '1. Seviye · Başlangıç';
-    $('io-cp').textContent = '—';
-    $('io-sahne-no').textContent = '0 / 3';
-    $('io-son-zar').textContent = '—';
-    $('io-rol-ozet').textContent = 'Başlamak için sağdan 4 karakterden birini seç.';
+    $('io-stat-rozetler').innerHTML = '';
+    $('io-rol-ozet').textContent = 'Sağdan 4 kahramandan birine tıkla, macera hemen başlasın.';
     $('io-sifirla').hidden = true;
     return;
   }
+  $('io-rol-img').src = rol.gorsel;
+  $('io-rol-img').alt = `${rol.ad} portresi`;
+  $('io-rol-img').hidden = false;
+  $('io-hp-kutu').hidden = false;
   $('io-rol-ad').textContent = rol.ad;
   $('io-rol-unvan').textContent = rol.unvan;
   $('io-cp').textContent = `${cp} / ${rol.cp}`;
-  $('io-sahne-no').textContent = `${Math.min(adim, 3)} / 3`;
-  $('io-son-zar').textContent = sonZar;
+  $('io-hp-dolgu').style.width = `${Math.max(8, Math.round((cp / rol.cp) * 100))}%`;
+  $('io-stat-rozetler').innerHTML = Object.entries(rol.bonus)
+    .map(([k, v]) => `<span class="io-rozet">${esc(YETENEK_AD[k])} <b>${v >= 0 ? '+' + v : v}</b></span>`)
+    .join('');
   $('io-rol-ozet').textContent = rol.ozet;
   $('io-sifirla').hidden = false;
 }
 
 function cizRolSecimi() {
-  rol = null; cp = 0; sahneId = 'rol'; adim = 0;
+  rol = null; cp = 0; sahneId = 'rol'; bekleyenSonraki = null;
+  adimGuncelle(0);
   guncelleKart();
-  $('io-sonuc-kutu').hidden = true;
-  $('io-sahne-kutu').innerHTML = `<h2 style="margin-top:0;">Adım 0: Karakterini Seç</h2>
-    <p>FRP'de önce nasıl bir kahraman oynamak istediğini seçersin. Her karakterin güçlü olduğu yetenekler farklıdır:</p>
-    <div class="grid grid--top" style="margin-top:var(--s-4);">
-      ${ROLLER_DEMO.map((r) => `<div class="span-6"><div class="ui ui-panel" style="padding:var(--s-4);display:grid;gap:8px;">
-        <h3 style="margin:0;">${esc(r.ad)}</h3>
-        <p class="t-small muted" style="margin:0;">${esc(r.unvan)} · ${r.cp} CP</p>
-        <p class="t-small" style="margin:0;">${esc(r.ozet)}</p>
-        <div><button type="button" class="btn btn--primary" data-rol="${esc(r.id)}">${esc(r.ad)} ile başla</button></div>
-      </div></div>`).join('')}
-    </div>`;
+  $('io-sahne-kutu').innerHTML = `<div class="io-sahne-ic">
+    <h2 style="margin:0 0 6px;">Kahramanını Seç ve Başla</h2>
+    <p class="t-small muted" style="margin:0 0 var(--s-4);">Her karakterin güçlü olduğu yetenekler farklıdır; birine tıkla ve ilk sahneye gir:</p>
+    <div class="io-rol-izgara">
+      ${ROLLER_DEMO.map((r) => {
+        const gucluler = Object.entries(r.bonus).sort((a, b) => b[1] - a[1]).slice(0, 2)
+          .map(([k, v]) => `${YETENEK_AD[k]} +${v}`).join(' · ');
+        return `<button type="button" class="io-rol-kart" data-rol="${esc(r.id)}">
+          <img src="${esc(r.gorsel)}" alt="${esc(r.ad)} portresi" width="240" height="160">
+          <div class="io-rol-kart__govde">
+            <b>${esc(r.ad)}</b>
+            <span class="t-small muted">${esc(r.unvan)} · ${r.cp} CP</span>
+            <span class="io-rozet">${esc(gucluler)}</span>
+          </div>
+        </button>`;
+      }).join('')}
+    </div>
+  </div>`;
 }
 
 function cizSahne(id) {
   sahneId = id;
+  bekleyenSonraki = null;
   const s = SAHNELER[id];
   if (!s) return;
+  adimGuncelle(s.adimNo || 1);
   const bitis = id === 'son';
-  $('io-sahne-kutu').innerHTML = `<h2 style="margin-top:0;">${esc(s.baslik)}</h2>
-    <p style="font-size:1.05rem;line-height:1.65;">${esc(s.metin)}</p>
-    <p class="t-small muted" style="border-left:3px solid var(--p-accent);padding-left:12px;"><b>FRP Mantığı:</b> ${esc(s.gmGiris)}</p>
-    ${bitis ? `<div class="btn-row" style="margin-top:var(--s-4);">
-      <a class="btn btn--primary" href="../karakter/?sinif=${esc(rol.id)}">Kendi ${esc(rol.ad)} Karakterini Kur</a>
-      <a class="btn btn--secondary" href="../../duyurular/">Açık Discord Masalarını Gör</a>
-      <button type="button" class="btn btn--secondary" id="io-tekrar">Farklı Rolle Tekrar Oyna</button>
-    </div>` : `<div style="display:grid;gap:10px;margin-top:var(--s-4);">
-      ${s.secenekler.map((o) => {
-        const b = rol.bonus[o.yetenek] ?? 0;
-        const bStr = b >= 0 ? `+${b}` : String(b);
-        return `<button type="button" class="btn btn--secondary" style="justify-content:flex-start;text-align:left;height:auto;padding:12px 16px;white-space:normal;" data-secim="${esc(o.id)}">${esc(o.etiket)} — Senin bonusun: ${esc(YETENEK_AD[o.yetenek])} ${bStr}</button>`;
-      }).join('')}
-    </div>`}`;
+  $('io-sahne-kutu').innerHTML = `<div class="io-sahne-ust">
+      <img class="io-sahne-gorsel" src="${esc(s.gorsel)}" alt="${esc(s.gorselAlt || s.baslik)}" width="720" height="260">
+      <div class="io-sahne-etiket">
+        <h2>${esc(s.baslik)}</h2>
+      </div>
+    </div>
+    <div class="io-sahne-ic">
+      <p style="font-size:1.05rem;line-height:1.6;margin:0 0 var(--s-3);">${esc(s.metin)}</p>
+      <p class="io-ipucu"><b>FRP Mantığı:</b> ${esc(s.gmGiris)}</p>
+      ${bitis ? `<div class="btn-row" style="margin-top:var(--s-4);">
+        <a class="btn btn--primary" href="../karakter/?sinif=${esc(rol.id)}">Kendi ${esc(rol.ad)} Karakterini Kur</a>
+        <a class="btn btn--secondary" href="../../duyurular/">Açık Discord Masalarını Gör</a>
+        <button type="button" class="btn btn--secondary" id="io-tekrar">Farklı Rolle Tekrar Oyna</button>
+      </div>` : `<div class="io-secimler">
+        ${s.secenekler.map((o) => {
+          const b = rol.bonus[o.yetenek] ?? 0;
+          const bStr = b >= 0 ? `+${b}` : String(b);
+          const sans = Math.min(95, Math.max(5, (21 - (o.zd - b)) * 5));
+          return `<button type="button" class="io-secim-kart" data-secim="${esc(o.id)}">
+            <span class="io-secim-kart__baslik">${esc(o.etiket.replace(/\s*\([^)]+\)\s*$/, ''))}</span>
+            <span class="io-secim-kart__alt">
+              <span class="io-rozet">${esc(YETENEK_AD[o.yetenek])} ${bStr}</span>
+              <span class="io-rozet">ZD ${o.zd}</span>
+              <span class="io-rozet io-rozet--sans">%${sans} başarı şansı</span>
+            </span>
+          </button>`;
+        }).join('')}
+      </div>`}
+      <div id="io-zar-sonuc"></div>
+    </div>`;
 }
 
 $('io-sahne-kutu').addEventListener('click', (e) => {
@@ -84,29 +131,44 @@ $('io-sahne-kutu').addEventListener('click', (e) => {
   if (rb) {
     rol = ROLLER_DEMO.find((x) => x.id === rb.dataset.rol);
     cp = rol.cp;
-    adim = 1;
     guncelleKart();
     cizSahne('giris');
     return;
   }
   if (e.target.id === 'io-tekrar') { cizRolSecimi(); return; }
+  if (e.target.id === 'io-devam' && bekleyenSonraki) { cizSahne(bekleyenSonraki); return; }
   const sb = e.target.closest('button[data-secim]');
-  if (!sb || !rol) return;
+  if (!sb || !rol || bekleyenSonraki) return;
   const s = SAHNELER[sahneId];
   const secim = s?.secenekler.find((x) => x.id === sb.dataset.secim);
   if (!secim) return;
 
   const r = zarCoz(rol, secim, d20At());
   cp = Math.max(1, cp - r.hasar);
-  adim++;
-  const bStr = r.bonus >= 0 ? `+${r.bonus}` : String(r.bonus);
-  guncelleKart(`${r.d20} (${r.toplam})`);
+  bekleyenSonraki = r.sonraki;
+  guncelleKart();
 
-  $('io-sonuc-kutu').hidden = false;
-  $('io-sonuc-kutu').innerHTML = `<p style="margin:0 0 8px;"><b>Zar Atışı (${esc(r.yetenekAd)} · ZD ${r.zd}):</b> d20 = <b>${r.d20}</b> ${bStr} = <b>${r.toplam}</b> — ${r.kritik ? '<b>Kritik Başarı!</b>' : r.basarili ? '<b>Başarılı!</b>' : '<b>Zorlandı (Bedelli İlerleme)</b>'}</p>
-    <p style="margin:0 0 8px;">${esc(r.sonucMetin)}</p>
-    <p class="t-small muted" style="margin:0;"><b>GM Kutusu:</b> ${esc(r.gmDers)}</p>`;
-  cizSahne(r.sonraki);
+  // Seçenekleri kilitle, zar sonucunu ve "Sonraki Sahneye Geç" düğmesini görsel kutuda göster
+  for (const b of $('io-sahne-kutu').querySelectorAll('button[data-secim]')) {
+    b.disabled = true;
+    if (b === sb) b.classList.add('io-secim-kart--secili');
+  }
+  const bStr = r.bonus >= 0 ? `+${r.bonus}` : String(r.bonus);
+  const durum = r.kritik ? 'Kritik Başarı (Doğal 20)!' : r.basarili ? 'Başarılı!' : 'Zorlandı (Bedelli İlerleme)';
+  $('io-zar-sonuc').innerHTML = `<div class="io-sonuc-kart ${r.basarili ? 'io-sonuc-kart--basari' : 'io-sonuc-kart--bedel'}">
+    <div class="io-sonuc-ust">
+      <div class="zar-3d-oge">${d20Svg(r.d20, r.kritik, r.felaket)}</div>
+      <div>
+        <p class="t-small muted" style="margin:0;">${esc(r.yetenekAd)} Testi · ZD ${r.zd}</p>
+        <p style="margin:2px 0;font-size:1.15rem;"><b>d20 (${r.d20}) ${bStr} = ${r.toplam}</b> — ${esc(durum)}</p>
+        <p style="margin:4px 0 0;">${esc(r.sonucMetin)}</p>
+      </div>
+    </div>
+    <p class="io-ipucu" style="margin:var(--s-3) 0 0;"><b>GM Kutusu:</b> ${esc(r.gmDers)}</p>
+    <div class="btn-row" style="margin-top:var(--s-3);">
+      <button type="button" class="btn btn--primary" id="io-devam">${r.sonraki === 'son' ? 'Finali Gör →' : 'Sonraki Sahneye Geç →'}</button>
+    </div>
+  </div>`;
 });
 
 $('io-sifirla').addEventListener('click', cizRolSecimi);
