@@ -23,9 +23,15 @@ function ciz() {
     dusmanlar,
   });
 
+  const oran = r.esikler.olumcul ? Math.min(100, Math.round((r.duzeltilmisTp / r.esikler.olumcul) * 100)) : 0;
+  const renk = r.derece.includes('Ölümcül') ? '#e4002b'
+    : r.derece.includes('Zor') ? '#f97316'
+    : r.derece.includes('Orta') ? '#eab308'
+    : '#22c55e';
   $('k-ozet').innerHTML = `
 <p class="statblock__name">${esc(r.derece)}</p>
 <p class="statblock__type">${r.oyuncuSayisi} oyuncu · Seviye ${r.seviye} · ${r.toplamAdet} düşman (çarpan ×${r.carpan})</p>
+<div class="kr-bar" role="progressbar" aria-label="Karşılaşma zorluk göstergesi" aria-valuenow="${oran}" aria-valuemin="0" aria-valuemax="100"><div class="kr-bar__dolgu" style="width:${oran}%;background:${renk};"></div></div>
 <dl class="statblock__core">
   <div><dt>Düzeltilmiş TP</dt><dd>${r.duzeltilmisTp.toLocaleString('tr-TR')}</dd></div>
   <div><dt>Ham TP</dt><dd>${r.hamTp.toLocaleString('tr-TR')}</dd></div>
