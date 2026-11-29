@@ -442,3 +442,5 @@ main > .section.bestiyer-ara { height: auto; min-height: 0; padding-block: var(-
 .ha-liste li.ha-secili { background: color-mix(in srgb, var(--p-accent) 14%, transparent); border-radius: var(--r-md); outline: 1px solid color-mix(in srgb, var(--p-accent) 55%, transparent); }
 .ha-kat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .ha-kat-row .btn { min-height: 32px; padding: 0 12px; font-size: 13px; }
+.kk-portre-kutu { margin-bottom: var(--s-3); }
+.kk-portre-kutu img { max-height: 210px; }

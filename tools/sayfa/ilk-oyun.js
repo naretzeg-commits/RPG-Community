@@ -221,7 +221,7 @@ $('io-sahne-kutu').addEventListener('click', (e) => {
   const durum = r.kritik ? 'Kritik Başarı (Doğal 20)!' : r.basarili ? 'Başarılı!' : 'Zorlandı (Bedelli İlerleme)';
   $('io-zar-sonuc').innerHTML = `<div class="io-sonuc-kart ${r.basarili ? 'io-sonuc-kart--basari' : 'io-sonuc-kart--bedel'}">
     <div class="io-sonuc-ust">
-      <div class="zar-3d-oge">${d20Svg(r.d20, r.kritik, r.felaket)}</div>
+      <div class="zar-3d-oge" id="io-d20-yuva">${d20Svg(r.d20, r.kritik, r.felaket)}</div>
       <div>
         <p class="t-small muted" style="margin:0;">${esc(r.yetenekAd)} Testi · ZD ${r.zd}</p>
         <p style="margin:2px 0;font-size:1.15rem;"><b>d20 (${r.d20}) ${bStr} = ${r.toplam}</b> — ${esc(durum)}</p>
@@ -233,6 +233,16 @@ $('io-sahne-kutu').addEventListener('click', (e) => {
       <button type="button" class="btn btn--primary" id="io-devam">${r.sonraki === 'son' ? 'Finali Gör →' : 'Sonraki Sahneye Geç →'}</button>
     </div>
   </div>`;
+  const azHareket = document.documentElement.classList.contains('az-hareket') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const txtEl = $('io-d20-yuva')?.querySelector('text');
+  if (txtEl && !azHareket) {
+    let adim = 0;
+    const t = setInterval(() => {
+      adim++;
+      if (adim >= 6) { clearInterval(t); txtEl.textContent = String(r.d20); return; }
+      txtEl.textContent = String(((r.d20 + adim * 5) % 20) + 1);
+    }, 40);
+  }
 });
 
 $('io-sifirla').addEventListener('click', cizRolSecimi);

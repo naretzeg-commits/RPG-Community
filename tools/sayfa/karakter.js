@@ -60,6 +60,11 @@ function girdi() {
     serbest: secili('sy'), sinifBecerileri: secili('sb'), ozelBecerileri: secili('ob'), ekBecerileri: secili('eb'),
   };
 }
+const SINIF_GORSEL = {
+  barbar: 'barbar.jpg', ozan: 'ozan.jpg', rahip: 'rahip.jpg', druid: 'druid.jpg',
+  savasci: 'savasci.jpg', kesis: 'kesis.jpg', sovalye: 'paladin.jpg', korucu: 'korucu.jpg',
+  duzenbaz: 'duzenbaz.jpg', efsuncu: 'efsuncu.jpg', antlasmaci: 'kara-buyucu.jpg', buyucu: 'buyucu.jpg',
+};
 let son = null;
 function ciz() {
   son = karakterHesapla(girdi());
@@ -67,7 +72,9 @@ function ciz() {
     $('kk-buyu-sev1').dataset.sinir = son.buyu.seviye1Adet;
     $('kk-sev1-b').textContent = `1. seviye büyüler: ${son.buyu.seviye1Adet} seç`;
   }
-  $('kk-kart').innerHTML = karakterHtml(son);
+  const pd = SINIF_GORSEL[son.sinif.id];
+  const portre = pd ? `<div class="kk-portre-kutu"><img class="sinif-gorsel sinif-gorsel--detay" src="../../img/pd/${pd}" alt="${esc(son.sinif.ad)} klasik kamu malı illüstrasyonu" width="520" height="220"></div>` : '';
+  $('kk-kart').innerHTML = portre + karakterHtml(son);
 }
 
 // Seçim sınırı: dolu gruplarda fazladan kutu işaretlenemez

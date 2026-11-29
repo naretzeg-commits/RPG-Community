@@ -3,7 +3,7 @@ import { ROLLER_DEMO, SAHNELER, SENARYOLAR_DEMO, zarCoz } from '../assets/tools/
 
 assert.equal(ROLLER_DEMO.length, 4, '4 başlangıç rolü olmalı');
 assert.ok(SAHNELER.giris && SAHNELER.kiler && SAHNELER.kopru && SAHNELER.son, 'tüm ana sahneler mevcut olmalı');
-assert.ok(SENARYOLAR_DEMO['kis-hani'] && SENARYOLAR_DEMO['kayip-muhur'], '2 interaktif senaryo mevcut olmalı');
+assert.ok(SENARYOLAR_DEMO['kis-hani'] && SENARYOLAR_DEMO['kayip-muhur'] && SENARYOLAR_DEMO.kizkalesi, '3 interaktif senaryo mevcut olmalı');
 
 for (const [id, sen] of Object.entries(SENARYOLAR_DEMO)) {
   assert.ok(sen.sahneler.giris && sen.sahneler.son, `${id} başlangıç ve bitiş sahneleri olmalı`);
