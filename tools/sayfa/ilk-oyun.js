@@ -48,6 +48,30 @@ let sahneId = 'rol';
 let bekleyenSonraki = null;
 let atisSayisi = 0;
 
+const TAMAM_DEPO = 'rpgcommunity-ilk-oyun-tamam-v1';
+let tamamlanan = new Set();
+try {
+  const k = JSON.parse(localStorage.getItem(TAMAM_DEPO) || '[]');
+  if (Array.isArray(k)) tamamlanan = new Set(k);
+} catch {}
+
+function ilerlemeGuncelle() {
+  const toplam = Object.keys(SENARYOLAR_DEMO).length;
+  const adet = [...tamamlanan].filter((id) => SENARYOLAR_DEMO[id]).length;
+  const el = $('io-ilerleme');
+  if (el) {
+    el.textContent = adet === toplam
+      ? `Tebrikler! ${adet} / ${toplam} mini maceranın tamamını bitirdin.`
+      : `Tamamlanan maceralar: ${adet} / ${toplam}`;
+  }
+  for (const b of document.querySelectorAll('button[data-senaryo]')) {
+    const id = b.dataset.senaryo;
+    const temel = b.dataset.etiket || b.textContent.replace(/^✓\s*/, '');
+    b.dataset.etiket = temel;
+    b.textContent = tamamlanan.has(id) ? `✓ ${temel}` : temel;
+  }
+}
+
 function aktifSenaryo() {
   return SENARYOLAR_DEMO[senaryoId] || SENARYOLAR_DEMO['kis-hani'];
 }
@@ -136,6 +160,11 @@ function cizSahne(id) {
   if (!s) return;
   adimGuncelle(s.adimNo || 1);
   const bitis = id === 'son';
+  if (bitis && !tamamlanan.has(senaryoId)) {
+    tamamlanan.add(senaryoId);
+    try { localStorage.setItem(TAMAM_DEPO, JSON.stringify([...tamamlanan])); } catch {}
+    ilerlemeGuncelle();
+  }
   $('io-sahne-kutu').innerHTML = `<div class="io-sahne-ust io-atm--${esc(s.atmosfer || 'kar')}">
       <img class="io-sahne-gorsel io-ken-burns" src="${esc(s.gorsel)}" alt="${esc(s.gorselAlt || s.baslik)}" width="720" height="260">
       <div class="io-atmosfer" aria-hidden="true"></div>
@@ -262,6 +291,7 @@ $('io-sahne-kutu').addEventListener('click', (e) => {
 });
 
 $('io-sifirla').addEventListener('click', cizRolSecimi);
+ilerlemeGuncelle();
 cizRolSecimi();
 
 // Mod 2: Serbest Metin AI GM (Cloudflare Worker veya tarayıcı içi Gemini API anahtarı)

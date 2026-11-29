@@ -460,3 +460,5 @@ main > .section.bestiyer-ara { height: auto; min-height: 0; padding-block: var(-
 .am-satir--aktif output { color: var(--p-accent); font-weight: 700; }
 html.az-hareket .am-caliyor .am-eq i { animation: none; height: 12px; }
 @media (prefers-reduced-motion: reduce) { .am-caliyor .am-eq i { animation: none; height: 12px; } }
+.zar-3d-oge--kritik svg { filter: drop-shadow(0 0 10px rgba(250, 204, 21, .75)); }
+.zar-3d-oge--felaket svg { filter: drop-shadow(0 0 10px rgba(228, 0, 43, .7)); }
