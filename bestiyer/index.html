@@ -143,6 +143,12 @@
   </section>
   <section class="section bestiyer-ara" id="ara" aria-label="Bestiyer arama ve süzgeç">
     <div class="wrap">
+      <div class="btn-row" id="b-zor-hap" role="tablist" aria-label="Zorluk hızlı filtresi" style="margin-bottom: var(--s-3);">
+        <button type="button" class="btn btn--primary" data-b-zor="hepsi" aria-selected="true">Tüm zorluklar</button>
+        <button type="button" class="btn btn--secondary" data-b-zor="dusuk" aria-selected="false">Düşük (CR 1–3)</button>
+        <button type="button" class="btn btn--secondary" data-b-zor="orta" aria-selected="false">Orta (CR 4–6)</button>
+        <button type="button" class="btn btn--secondary" data-b-zor="yuksek" aria-selected="false">Yüksek (CR 7+)</button>
+      </div>
       <form id="bestiyer-ara-form" class="form" novalidate>
         <div class="field"><label for="b-ara">Varlık ara</label>
           <input id="b-ara" type="search" autocomplete="off" placeholder="Örn. Tepegöz, Kitsune, orman"></div>
@@ -544,7 +550,22 @@ const zEl = document.getElementById('b-zorluk');
 const sonucEl = document.getElementById('b-sonuc');
 const bolumler = [...document.querySelectorAll('.bestiyer-liste')];
 const katla = (s) => String(s || '').replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı:'i', İ:'i', ş:'s', Ş:'s', ğ:'g', Ğ:'g', ü:'u', Ü:'u', ö:'o', Ö:'o', ç:'c', Ç:'c' }[c])).toLowerCase().trim();
+function zorHapGuncelle() {
+  const v = zEl.value;
+  for (const b of document.querySelectorAll('#b-zor-hap button[data-b-zor]')) {
+    const sec = b.dataset.bZor === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
+}
+document.getElementById('b-zor-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-b-zor]');
+  if (!b) return;
+  zEl.value = b.dataset.bZor;
+  suz();
+});
 function suz() {
+  zorHapGuncelle();
   const q = katla(araEl.value);
   const m = mEl ? mEl.value : 'hepsi';
   const c = cEl ? cEl.value : 'hepsi';

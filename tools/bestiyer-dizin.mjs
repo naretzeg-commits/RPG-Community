@@ -144,6 +144,12 @@ ${(v.istatistik.ozellikler ?? []).slice(0, 2).map(([a, m]) => `<p><b>${esc(a)}.<
   </section>
   <section class="section bestiyer-ara" id="ara" aria-label="Bestiyer arama ve süzgeç">
     <div class="wrap">
+      <div class="btn-row" id="b-zor-hap" role="tablist" aria-label="Zorluk hızlı filtresi" style="margin-bottom: var(--s-3);">
+        <button type="button" class="btn btn--primary" data-b-zor="hepsi" aria-selected="true">Tüm zorluklar</button>
+        <button type="button" class="btn btn--secondary" data-b-zor="dusuk" aria-selected="false">Düşük (CR 1–3)</button>
+        <button type="button" class="btn btn--secondary" data-b-zor="orta" aria-selected="false">Orta (CR 4–6)</button>
+        <button type="button" class="btn btn--secondary" data-b-zor="yuksek" aria-selected="false">Yüksek (CR 7+)</button>
+      </div>
       <form id="bestiyer-ara-form" class="form" novalidate>
         <div class="field"><label for="b-ara">Varlık ara</label>
           <input id="b-ara" type="search" autocomplete="off" placeholder="Örn. Tepegöz, Kitsune, orman"></div>

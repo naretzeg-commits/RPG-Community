@@ -445,5 +445,18 @@ main > .section.bestiyer-ara { height: auto; min-height: 0; padding-block: var(-
 .kk-portre-kutu { margin-bottom: var(--s-3); }
 .kk-portre-kutu img { max-height: 210px; }
 .gv-kart__img { width: 100%; height: 200px; object-fit: cover; border-radius: var(--r-md); display: block; margin-bottom: var(--s-2); }
-#bu-sev-hap, #dy-haplar, #rpa-haplar, #hb-haplar, #kat-sekmeler, #sn-rol-hap, #ek-kat-hap, #es-end-hap, #s-kat-hap, #sa-tur-hap, #dr-hap, #kl-dal-hap { flex-direction: row !important; flex-wrap: wrap; gap: 6px; }
-#bu-sev-hap .btn, #dy-haplar .btn, #rpa-haplar .btn, #hb-haplar .btn, #kat-sekmeler .btn, #sn-rol-hap .btn, #ek-kat-hap .btn, #es-end-hap .btn, #s-kat-hap .btn, #sa-tur-hap .btn, #dr-hap .btn, #kl-dal-hap .btn { width: auto; flex: 0 0 auto; min-height: 36px; padding: 0 14px; font-size: 14px; }
+#bu-sev-hap, #dy-haplar, #rpa-haplar, #hb-haplar, #kat-sekmeler, #sn-rol-hap, #ek-kat-hap, #es-end-hap, #s-kat-hap, #sa-tur-hap, #dr-hap, #kl-dal-hap, #b-zor-hap, #io-senaryo-bar, .sis-gecis { flex-direction: row !important; flex-wrap: wrap; gap: 6px; }
+#bu-sev-hap .btn, #dy-haplar .btn, #rpa-haplar .btn, #hb-haplar .btn, #kat-sekmeler .btn, #sn-rol-hap .btn, #ek-kat-hap .btn, #es-end-hap .btn, #s-kat-hap .btn, #sa-tur-hap .btn, #dr-hap .btn, #kl-dal-hap .btn, #b-zor-hap .btn, #io-senaryo-bar .btn, .sis-gecis .btn { width: auto; flex: 0 0 auto; min-height: 36px; padding: 0 14px; font-size: 14px; }
+.am-ust { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: var(--s-3); padding-bottom: var(--s-2); border-bottom: 1px solid var(--line, rgba(241,239,236,.12)); }
+.am-eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; }
+.am-eq i { display: block; width: 3px; height: 5px; border-radius: 2px; background: var(--p-muted); transition: height .2s, background .2s; }
+.am-caliyor .am-eq i { background: var(--p-accent); animation: am-dalga .9s ease-in-out infinite alternate; }
+.am-caliyor .am-eq i:nth-child(2) { animation-delay: .15s; }
+.am-caliyor .am-eq i:nth-child(3) { animation-delay: .3s; }
+.am-caliyor .am-eq i:nth-child(4) { animation-delay: .45s; }
+.am-caliyor .am-eq i:nth-child(5) { animation-delay: .6s; }
+@keyframes am-dalga { 0% { height: 4px; } 100% { height: 18px; } }
+.am-satir--aktif label { color: var(--p-ink); }
+.am-satir--aktif output { color: var(--p-accent); font-weight: 700; }
+html.az-hareket .am-caliyor .am-eq i { animation: none; height: 12px; }
+@media (prefers-reduced-motion: reduce) { .am-caliyor .am-eq i { animation: none; height: 12px; } }

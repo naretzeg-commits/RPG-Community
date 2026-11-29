@@ -287,7 +287,22 @@ const zEl = document.getElementById('b-zorluk');
 const sonucEl = document.getElementById('b-sonuc');
 const bolumler = [...document.querySelectorAll('.bestiyer-liste')];
 const katla = (s) => String(s || '').replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı:'i', İ:'i', ş:'s', Ş:'s', ğ:'g', Ğ:'g', ü:'u', Ü:'u', ö:'o', Ö:'o', ç:'c', Ç:'c' }[c])).toLowerCase().trim();
+function zorHapGuncelle() {
+  const v = zEl.value;
+  for (const b of document.querySelectorAll('#b-zor-hap button[data-b-zor]')) {
+    const sec = b.dataset.bZor === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
+}
+document.getElementById('b-zor-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-b-zor]');
+  if (!b) return;
+  zEl.value = b.dataset.bZor;
+  suz();
+});
 function suz() {
+  zorHapGuncelle();
   const q = katla(araEl.value);
   const m = mEl ? mEl.value : 'hepsi';
   const c = cEl ? cEl.value : 'hepsi';

@@ -3,7 +3,7 @@ import { ROLLER_DEMO, SAHNELER, SENARYOLAR_DEMO, zarCoz } from '../assets/tools/
 
 assert.equal(ROLLER_DEMO.length, 4, '4 başlangıç rolü olmalı');
 assert.ok(SAHNELER.giris && SAHNELER.kiler && SAHNELER.kopru && SAHNELER.son, 'tüm ana sahneler mevcut olmalı');
-assert.ok(SENARYOLAR_DEMO['kis-hani'] && SENARYOLAR_DEMO['kayip-muhur'] && SENARYOLAR_DEMO.kizkalesi, '3 interaktif senaryo mevcut olmalı');
+assert.ok(SENARYOLAR_DEMO['kis-hani'] && SENARYOLAR_DEMO['kayip-muhur'] && SENARYOLAR_DEMO.kizkalesi && SENARYOLAR_DEMO.bozkir, '4 interaktif senaryo mevcut olmalı');
 
 for (const [id, sen] of Object.entries(SENARYOLAR_DEMO)) {
   assert.ok(sen.sahneler.giris && sen.sahneler.son, `${id} başlangıç ve bitiş sahneleri olmalı`);
@@ -28,4 +28,4 @@ assert.equal(rFelaket.felaket, true);
 assert.equal(rFelaket.basarili, false);
 assert.ok(rFelaket.hasar > 0);
 
-console.log('test-ilk-oyun: OK (4 rol, 2 senaryo / 8 sahne, atmosfer & zar çözücü)');
+console.log('test-ilk-oyun: OK (4 rol, 4 senaryo / 16 sahne, atmosfer & zar çözücü)');
