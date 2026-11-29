@@ -444,4 +444,6 @@ main > .section.bestiyer-ara { height: auto; min-height: 0; padding-block: var(-
 .ha-kat-row .btn { min-height: 32px; padding: 0 12px; font-size: 13px; }
 .kk-portre-kutu { margin-bottom: var(--s-3); }
 .kk-portre-kutu img { max-height: 210px; }
-.gv-kart__img { width: 100%; height: 180px; object-fit: cover; border-radius: var(--r-md); display: block; margin-bottom: var(--s-2); }
+.gv-kart__img { width: 100%; height: 200px; object-fit: cover; border-radius: var(--r-md); display: block; margin-bottom: var(--s-2); }
+#bu-sev-hap, #dy-haplar, #rpa-haplar, #hb-haplar, #kat-sekmeler { flex-direction: row !important; flex-wrap: wrap; gap: 6px; }
+#bu-sev-hap .btn, #dy-haplar .btn, #rpa-haplar .btn, #hb-haplar .btn, #kat-sekmeler .btn { width: auto; flex: 0 0 auto; min-height: 36px; padding: 0 14px; font-size: 14px; }

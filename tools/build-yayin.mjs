@@ -262,6 +262,7 @@ const duyurularGovde = `  <section class="section page-top" aria-labelledby="h">
           <a class="btn btn--secondary" href="../araclar/senaryolar/">Hazır Senaryo</a>
         </div>
       </div>
+      <div class="btn-row" id="dy-haplar" role="tablist" aria-label="Sistem hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
       <form id="dy-form" class="form" style="margin-bottom: var(--s-4);" novalidate>
         <div class="field"><label for="dy-sistem">Sistem</label>
           <select id="dy-sistem"><option value="Tümü">Tümü</option></select></div>
@@ -306,11 +307,29 @@ fetch('../data/duyurular.json').then((r) => r.ok ? r.json() : null).then((d) => 
   if (d?.guncelleme) { try { guncelleme = fmt.format(new Date(d.guncelleme)); } catch {} }
   const sistemler = ['Tümü', ...new Set(mesajlar.map((m) => m.sistem || 'Genel FRP'))];
   $('dy-sistem').innerHTML = sistemler.map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
+  if ($('dy-haplar')) {
+    $('dy-haplar').innerHTML = sistemler.map((s, i) => '<button type="button" class="btn ' + (i === 0 ? 'btn--primary' : 'btn--secondary') + '" data-dy-sis="' + esc(s) + '" aria-selected="' + (i === 0 ? 'true' : 'false') + '">' + esc(s) + '</button>').join('');
+  }
   ciz();
 }).catch(() => { $('dy-durum').textContent = 'İlanlar şu an okunamadı; doğrudan Discord sunucumuza göz atabilirsin.'; });
 
+function dyHapGuncelle() {
+  const v = $('dy-sistem').value;
+  for (const b of document.querySelectorAll('#dy-haplar button[data-dy-sis]')) {
+    const sec = b.dataset.dySis === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
+}
+$('dy-haplar')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-dy-sis]');
+  if (!b) return;
+  $('dy-sistem').value = b.dataset.dySis;
+  dyHapGuncelle();
+  ciz();
+});
 $('dy-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); });
-$('dy-sistem').addEventListener('change', ciz);
+$('dy-sistem').addEventListener('change', () => { dyHapGuncelle(); ciz(); });
 $('dy-ara').addEventListener('input', ciz);
 </script>\n`;
 

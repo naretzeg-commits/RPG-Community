@@ -126,6 +126,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/buyuler/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -161,6 +162,19 @@
         <p><a class="link" href="../">Tüm araçlar</a></p>
         <h1 id="h">D&amp;D 5e SRD büyü hızlı başvuru</h1>
         <p class="t-lead">Masada en sık kullanılan 144 temel SRD 5.1 büyüsü (Küçük büyüler ve 1.–9. seviye). Süz, karakterinin büyü kitabına ekle ve A4 olarak yazdır.</p>
+      </div>
+      <div class="btn-row rapor-araclar" id="bu-sev-hap" role="tablist" aria-label="Büyü seviyesi hızlı filtresi" style="margin-bottom: var(--s-3);">
+        <button type="button" class="btn btn--primary" data-bu-sev="hepsi" aria-selected="true">Tümü</button>
+        <button type="button" class="btn btn--secondary" data-bu-sev="0" aria-selected="false">0 (Küçük)</button>
+        <button type="button" class="btn btn--secondary" data-bu-sev="1" aria-selected="false">1. sv</button>
+        <button type="button" class="btn btn--secondary" data-bu-sev="2" aria-selected="false">2. sv</button>
+        <button type="button" class="btn btn--secondary" data-bu-sev="3" aria-selected="false">3. sv</button>
+        <button type="button" class="btn btn--secondary" data-bu-sev="4" aria-selected="false">4. sv</button>
+        <button type="button" class="btn btn--secondary" data-bu-sev="5" aria-selected="false">5. sv</button>
+        <button type="button" class="btn btn--secondary" data-bu-sev="6" aria-selected="false">6. sv</button>
+        <button type="button" class="btn btn--secondary" data-bu-sev="7" aria-selected="false">7. sv</button>
+        <button type="button" class="btn btn--secondary" data-bu-sev="8" aria-selected="false">8. sv</button>
+        <button type="button" class="btn btn--secondary" data-bu-sev="9" aria-selected="false">9. sv</button>
       </div>
       <form id="buyu-form" class="form rapor-araclar" novalidate>
         <div class="field"><label for="bu-ara">Büyü adı veya etki ara</label>
@@ -233,6 +247,24 @@ import { ekle } from '../../assets/tools/canta.js';
 const $ = (id) => document.getElementById(id);
 const DEPO = 'rpgcommunity-buyu-kitabi-v1';
 $('bu-sinif').innerHTML = SINIFLAR.map((s) => `<option value="${s}">${s}</option>`).join('');
+const urlSinif = new URLSearchParams(location.search).get('sinif');
+if (urlSinif && SINIFLAR.includes(urlSinif)) $('bu-sinif').value = urlSinif;
+
+function sevHapGuncelle() {
+  const v = $('bu-sev').value;
+  for (const b of document.querySelectorAll('#bu-sev-hap button[data-bu-sev]')) {
+    const sec = b.dataset.buSev === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
+}
+$('bu-sev-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-bu-sev]');
+  if (!b) return;
+  $('bu-sev').value = b.dataset.buSev;
+  sevHapGuncelle();
+  ciz();
+});
 
 let secili = [];
 try { secili = JSON.parse(localStorage.getItem(DEPO) || '[]'); } catch { secili = []; }
@@ -265,7 +297,7 @@ $('bu-liste').addEventListener('click', (e) => {
 $('bu-yazdir').addEventListener('click', () => window.print());
 $('bu-temizle').addEventListener('click', () => { secili = []; sakla(); ciz(); });
 $('buyu-form').addEventListener('input', ciz);
-$('buyu-form').addEventListener('change', ciz);
+$('buyu-form').addEventListener('change', () => { sevHapGuncelle(); ciz(); });
 $('buyu-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); });
 ciz();
 

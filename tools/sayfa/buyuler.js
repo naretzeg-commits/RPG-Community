@@ -4,6 +4,24 @@ import { ekle } from '../../assets/tools/canta.js';
 const $ = (id) => document.getElementById(id);
 const DEPO = 'rpgcommunity-buyu-kitabi-v1';
 $('bu-sinif').innerHTML = SINIFLAR.map((s) => `<option value="${s}">${s}</option>`).join('');
+const urlSinif = new URLSearchParams(location.search).get('sinif');
+if (urlSinif && SINIFLAR.includes(urlSinif)) $('bu-sinif').value = urlSinif;
+
+function sevHapGuncelle() {
+  const v = $('bu-sev').value;
+  for (const b of document.querySelectorAll('#bu-sev-hap button[data-bu-sev]')) {
+    const sec = b.dataset.buSev === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
+}
+$('bu-sev-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-bu-sev]');
+  if (!b) return;
+  $('bu-sev').value = b.dataset.buSev;
+  sevHapGuncelle();
+  ciz();
+});
 
 let secili = [];
 try { secili = JSON.parse(localStorage.getItem(DEPO) || '[]'); } catch { secili = []; }
@@ -36,7 +54,7 @@ $('bu-liste').addEventListener('click', (e) => {
 $('bu-yazdir').addEventListener('click', () => window.print());
 $('bu-temizle').addEventListener('click', () => { secili = []; sakla(); ciz(); });
 $('buyu-form').addEventListener('input', ciz);
-$('buyu-form').addEventListener('change', ciz);
+$('buyu-form').addEventListener('change', () => { sevHapGuncelle(); ciz(); });
 $('buyu-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); });
 ciz();
 

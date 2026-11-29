@@ -406,7 +406,7 @@ for (let i = 0; i < SRD_SINIFLAR.length; i++) {
   const buyuVeyaEkipmanHtml = sinifBuyuleri.length
     ? `<h2>Önerilen başlangıç büyüleri (SRD)</h2>
           <ul>${sinifBuyuleri.map((b) => `<li><b>${snEsc(b.tr)}</b> <span class="muted">(${b.sev === 0 ? 'Küçük büyü' : `${b.sev}. seviye`})</span> — ${snEsc(b.ozet)}</li>`).join('')}</ul>
-          <p class="t-small"><a class="link" href="../../buyuler/">Tüm 144 SRD büyüsünü gör ve sınıfa göre süz →</a></p>`
+          <p class="t-small"><a class="link" href="../../buyuler/?sinif=${encodeURIComponent(s.tr)}">Tüm ${snEsc(s.tr)} büyülerini gör (144 SRD büyüsü içinde) →</a></p>`
     : `<h2>Başlangıç ekipmanı ve karakter kâğıdı</h2>
           <p>${snEsc(s.tr)} büyü yerine silah, zırh ve fiziksel yetenekleriyle öne çıkar. Başlangıç donanımını <a class="link" href="../../ekipman/">50 SRD silah &amp; zırh rehberinden</a> inceleyebilir, tek tıkla <a class="link" href="../../karakter/?sinif=${snEsc(s.karakterId)}">A4 ${snEsc(s.tr)} karakter kâğıdı</a> oluşturabilirsin.</p>`;
   const govdeSinif = `  <section class="section page-top" aria-labelledby="h">
