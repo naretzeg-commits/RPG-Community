@@ -106,7 +106,7 @@ function guncelleKart() {
 }
 
 function cizRolSecimi() {
-  rol = null; cp = 0; sahneId = 'rol'; bekleyenSonraki = null;
+  rol = null; cp = 0; sahneId = 'rol'; bekleyenSonraki = null; atisSayisi = 0;
   adimGuncelle(0);
   guncelleKart();
   $('io-sahne-kutu').innerHTML = `<div class="io-sahne-ic">
@@ -146,7 +146,12 @@ function cizSahne(id) {
     <div class="io-sahne-ic io-giris-anim">
       <p style="font-size:1.05rem;line-height:1.6;margin:0 0 var(--s-3);">${esc(s.metin)}</p>
       <p class="io-ipucu"><b>FRP Mantığı:</b> ${esc(s.gmGiris)}</p>
-      ${bitis ? `<div class="btn-row" style="margin-top:var(--s-4);">
+      ${bitis ? `<div class="io-stat-rozetler" style="margin-top:var(--s-3);">
+        <span class="io-rozet">Kahraman: <b>${esc(rol.ad)}</b></span>
+        <span class="io-rozet">Kalan Can: <b>${cp}/${rol.cp} CP</b></span>
+        <span class="io-rozet">Atılan d20: <b>${atisSayisi}</b></span>
+      </div>
+      <div class="btn-row" style="margin-top:var(--s-4);">
         <button type="button" class="btn btn--primary" id="io-sertifika">İlk FRP Sertifikası PNG İndir</button>
         <button type="button" class="btn btn--secondary" id="io-sonraki-senaryo">Sıradaki Senaryoyu Oyna →</button>
         <a class="btn btn--secondary" href="../karakter/?sinif=${esc(rol.id)}">Kendi ${esc(rol.ad)} Karakterini Kur</a>

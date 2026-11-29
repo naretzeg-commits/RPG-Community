@@ -128,6 +128,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/esyalar/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -164,6 +165,7 @@
         <h1 id="h">D&amp;D 5e SRD 36 büyülü eşya rehberi</h1>
         <p class="t-lead">Enderliğe, uyum (attunement) gereksinimine ve anahtar sözcüğe göre SRD 5.1 büyülü eşyalarını hızla süz.</p>
       </div>
+      <div class="btn-row" id="es-end-hap" role="tablist" aria-label="Enderlik hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
       <form id="esya-form" class="form" novalidate>
         <div class="field"><label for="es-ara">Eşya veya etki ara</label>
           <input id="es-ara" type="search" autocomplete="off" placeholder="Örn. iksir, uçma, +1, yüzük"></div>
@@ -206,8 +208,21 @@ import { ENDERLIKLER, esyaSuz, esyaSatirHtml } from '../../assets/tools/esyalar.
 
 const $ = (id) => document.getElementById(id);
 $('es-end').innerHTML = ENDERLIKLER.map((e) => `<option value="${e}">${e}</option>`).join('');
+if ($('es-end-hap')) {
+  $('es-end-hap').innerHTML = ENDERLIKLER.map((e, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-es-end="${e}" aria-selected="${i === 0 ? 'true' : 'false'}">${e}</button>`).join('');
+}
+
+function hapGuncelle() {
+  const v = $('es-end').value;
+  for (const b of document.querySelectorAll('#es-end-hap button[data-es-end]')) {
+    const sec = b.dataset.esEnd === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
+}
 
 function ciz() {
+  hapGuncelle();
   const liste = esyaSuz({ enderlik: $('es-end').value, ara: $('es-ara').value, sadeceUyumsuz: $('es-uyum').checked });
   $('es-sayac').textContent = `${liste.length} büyülü eşya gösteriliyor.`;
   $('es-liste').innerHTML = liste.length
@@ -215,6 +230,12 @@ function ciz() {
     : '<li><span class="rows__name">Eşleşme yok</span><p>Farklı bir filtre dene.</p><span class="rows__value">0</span></li>';
 }
 
+$('es-end-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-es-end]');
+  if (!b) return;
+  $('es-end').value = b.dataset.esEnd;
+  ciz();
+});
 $('esya-form').addEventListener('input', ciz);
 $('esya-form').addEventListener('change', ciz);
 $('esya-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
