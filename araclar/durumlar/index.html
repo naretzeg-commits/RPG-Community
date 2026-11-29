@@ -131,6 +131,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/durumlar/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -167,6 +168,16 @@
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">D&amp;D 5e SRD 14 durum ve yorgunluk kartları</h1>
           <p class="t-lead">Savaş sırasında "Sersemlemiş ne yapıyordu?" diye kitap karıştırmadan anında bak; tek tıkla A4 masa kartı olarak yazdır.</p>
+          <div class="btn-row rapor-araclar" id="dr-hap" role="tablist" aria-label="Sık kullanılan durumlar" style="margin-bottom: var(--s-3);">
+            <button type="button" class="btn btn--primary" data-dr="" aria-selected="true">Tümü</button>
+            <button type="button" class="btn btn--secondary" data-dr="Felçli" aria-selected="false">Felçli</button>
+            <button type="button" class="btn btn--secondary" data-dr="Sersemlemiş" aria-selected="false">Sersemlemiş</button>
+            <button type="button" class="btn btn--secondary" data-dr="Kısıtlı" aria-selected="false">Kısıtlı</button>
+            <button type="button" class="btn btn--secondary" data-dr="Görünmez" aria-selected="false">Görünmez</button>
+            <button type="button" class="btn btn--secondary" data-dr="Zehirli" aria-selected="false">Zehirli</button>
+            <button type="button" class="btn btn--secondary" data-dr="Kör" aria-selected="false">Kör</button>
+            <button type="button" class="btn btn--secondary" data-dr="Bilinçsiz" aria-selected="false">Bilinçsiz</button>
+          </div>
           <form id="durum-form" class="form" novalidate>
             <div class="field field--full"><label for="dr-ara">Durum veya etki ara</label>
               <input id="dr-ara" type="search" autocomplete="off" placeholder="Örn. felçli, dezavantaj, kritik, hız"></div>
@@ -212,11 +223,27 @@ import { durumSuz, durumKartHtml } from '../../assets/tools/durumlar.js';
 
 const $ = (id) => document.getElementById(id);
 
+function hapGuncelle() {
+  const v = $('dr-ara').value.trim().toLowerCase();
+  for (const b of document.querySelectorAll('#dr-hap button[data-dr]')) {
+    const sec = b.dataset.dr.toLowerCase() === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
+}
+
 function ciz() {
+  hapGuncelle();
   const liste = durumSuz($('dr-ara').value);
   $('dr-kart').innerHTML = durumKartHtml(liste);
 }
 
+$('dr-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-dr]');
+  if (!b) return;
+  $('dr-ara').value = b.dataset.dr;
+  ciz();
+});
 $('durum-form').addEventListener('input', ciz);
 $('durum-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
 $('dr-yazdir').addEventListener('click', () => window.print());

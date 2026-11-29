@@ -131,6 +131,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/kulliyat/">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -276,6 +277,7 @@
         </div>
       </div>
       <p class="form__status" role="status" id="profil-durum"></p>
+      <div class="btn-row" id="kl-dal-hap" role="tablist" aria-label="RPG dalı hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
       <form id="kul-form" class="form" novalidate>
         <div class="field"><label for="kl-ara">Oyun veya anahtar sözcük ara</label>
           <input id="kl-ara" type="search" autocomplete="off" placeholder="Örn. Baldur's Gate, korku, d6, Osmanlı, solo"></div>
@@ -307,7 +309,8 @@
           <h3>İlk masana 3 adımda otur</h3>
           <p>Ücretsiz Türkçe araçlarla bugün başlayabilirsin:</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="../araclar/baslangic/">İlk oyun başlangıç kiti</a>
+            <a class="btn btn--primary" href="../araclar/ilk-oyun/">10 Dk İnteraktif İlk Oyun</a>
+            <a class="btn btn--secondary" href="../araclar/baslangic/">İlk oyun başlangıç kiti</a>
             <a class="btn btn--secondary" href="../kulupler/">İlindeki FRP kulübünü bul</a>
             <a class="btn btn--secondary" href="../araclar/siniflar/">12 SRD sınıfına bak</a>
           </div>
@@ -358,6 +361,15 @@ function guncelleProfilBar() {
 }
 
 $('kl-dal').innerHTML = DALLAR.map((x) => '<option value="' + x + '">' + x + '</option>').join('');
+if ($('kl-dal-hap')) {
+  $('kl-dal-hap').innerHTML = DALLAR.map((x, i) => '<button type="button" class="btn ' + (i === 0 ? 'btn--primary' : 'btn--secondary') + '" data-kl-dal="' + x + '" aria-selected="' + (i === 0 ? 'true' : 'false') + '">' + x + '</button>').join('');
+  $('kl-dal-hap').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-kl-dal]');
+    if (!b) return;
+    $('kl-dal').value = b.dataset.klDal;
+    cizListe();
+  });
+}
 $('kl-tema').innerHTML = TEMALAR.map((x) => '<option value="' + x + '">' + x + '</option>').join('');
 $('kl-zorluk').innerHTML = ZORLUKLAR.map((x) => '<option value="' + x + '">' + x + '</option>').join('');
 
@@ -390,7 +402,17 @@ function cizOner() {
   $('oner-sonuc').innerHTML = secilen.map((x) => kulliyatKartHtml(x, profil[x.id] || '')).join('');
 }
 
+function klDalHapGuncelle() {
+  const v = $('kl-dal').value;
+  for (const b of document.querySelectorAll('#kl-dal-hap button[data-kl-dal]')) {
+    const sec = b.dataset.klDal === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
+}
+
 function cizListe() {
+  klDalHapGuncelle();
   const sonuc = kulliyatSuz(veri, {
     ara: $('kl-ara').value,
     dal: $('kl-dal').value,
