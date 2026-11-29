@@ -1,5 +1,6 @@
 import { SENARYO_SISTEMLER, SENARYOLAR, ACIK_KAYNAK_SENARYOLAR, senaryoSuz, senaryoMarkdown, senaryoHtml } from '../../assets/tools/senaryolar.js';
 import { mdIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { ekle, sil, varMi } from '../../assets/tools/canta.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -9,8 +10,16 @@ $('sn-sistem').innerHTML = SENARYO_SISTEMLER.map((x) => `<option value="${esc(x)
 const urlSec = new URLSearchParams(location.search).get('sec');
 let secili = SENARYOLAR.find((x) => x.id === urlSec) || SENARYOLAR[0];
 
+function cantaDurum() {
+  const icinde = varMi('Senaryo', secili.id);
+  $('sn-canta').textContent = icinde ? 'Çantada ✓' : 'Çantaya ekle';
+  $('sn-canta').classList.toggle('btn--primary', icinde);
+  $('sn-canta').classList.toggle('btn--secondary', !icinde);
+}
+
 function cizDetay() {
   $('sn-cikti').innerHTML = senaryoHtml(secili);
+  cantaDurum();
 }
 
 function cizListe() {
@@ -78,3 +87,10 @@ $('ak-liste').innerHTML = ACIK_KAYNAK_SENARYOLAR.map((a) => `<li>
 
 cizDetay();
 cizListe();
+
+$('sn-canta').addEventListener('click', () => {
+  if (varMi('Senaryo', secili.id)) sil('Senaryo', secili.id);
+  else ekle({ tur: 'Senaryo', id: secili.id, ad: secili.ad, url: 'araclar/senaryolar/?sec=' + secili.id, yer: secili.sistem + ', ' + secili.seviye, satirlar: secili.sahneler.slice(0, 8).map((x) => x.ad + ' (' + x.yer + ')'), ozet: secili.ipucu });
+  dispatchEvent(new Event('storage'));
+  cantaDurum();
+});

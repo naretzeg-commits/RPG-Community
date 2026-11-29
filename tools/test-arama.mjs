@@ -11,5 +11,13 @@ assert.ok(siteAra(indeks, 'ates topu').some((x) => x.tur === 'Büyü' && x.ad.in
 assert.ok(siteAra(indeks, 'istanbul', 'Kulüp').length >= 1);
 assert.ok(siteAra(indeks, 'metagaming', 'Sözlük').length === 1);
 assert.equal(siteAra(indeks, 'bulunmayan-xyz-999').length, 0);
+// Ek ve yazım hatası toleransı
+assert.ok(siteAra(indeks, 'tepegozun').some((x) => x.ad.includes('Tepegöz')), 'ek toleransı');
+assert.ok(siteAra(indeks, 'sahmaran').some((x) => x.tur === 'Efsane' || x.ad.includes('Şahmeran')), 'yazım hatası toleransı');
+assert.ok(siteAra(indeks, 'kulupleri', 'Kulüp').length >= 1, 'kulüpleri -> kulüp');
+assert.ok(siteAra(indeks, 'kizkalesi', 'Efsane').length >= 1, 'efsane aranabilir');
+assert.ok(siteAra(indeks, 'akdamar').some((x) => x.tur === 'Efsane'));
+// Tam eşleşme, toleranslı eşleşmenin önünde gelir
+assert.equal(siteAra(indeks, 'tepegoz')[0].ad.includes('Tepegöz'), true);
 
 console.log(`arama testleri geçti (${indeks.length} kayıt)`);

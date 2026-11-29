@@ -9,6 +9,7 @@ import { PF2E_TERIMLER } from '../assets/tools/pf2e.js';
 
 const varliklar = JSON.parse(readFileSync('data/varliklar.json', 'utf8'));
 const kulupler = JSON.parse(readFileSync('data/kulupler.json', 'utf8'));
+const efsaneler = JSON.parse(readFileSync('data/efsaneler.json', 'utf8')).efsaneler;
 const kulliyat = JSON.parse(readFileSync('data/kulliyat.json', 'utf8'));
 const iller = JSON.parse(readFileSync('data/turkiye-iller.json', 'utf8'));
 const ilAd = new Map(iller.iller.map((x) => [x.plaka, x.ad]));
@@ -19,7 +20,9 @@ const ARACLAR = [
   { ad: 'Harita üretici', url: '../harita/', ozet: '12 mekân için yukarıdan görünümlü savaş haritası, PNG indir.' },
   { ad: 'Canlı Discord oyun duyuruları (#oyun-duyurusu)', url: '../../duyurular/', ozet: 'Discord sunucusundan otomatik çekilen güncel masa, one-shot ve kampanya ilanları.' },
   { ad: 'Yazılı RP Arşivi ve Vitrini (Discord, Telegram, Facebook)', url: '../../rp-arsivi/', ozet: 'Önceden oynanmış ve süren yazılı RP evrenlerinin sergilendiği topluluk arşivi.' },
-  { ad: 'Hazır Türkçe macera ve senaryo kütüphanesi', url: '../senaryolar/', ozet: '8 tek oturumluk senaryo: 5 D&D 5e SRD, Cairn OSR, Fate Condensed ve Yazılı RP (A4/.md).' },
+  { ad: 'Topluluk Homebrew Vitrini', url: '../../homebrew/', ozet: 'Kategorilere ayrılmış topluluk homebrew yaratık, büyülü eşya, büyü ve kural arşivi.' },
+  { ad: '10 Dakikalık İlk FRP Deneyimi (İnteraktif Simülasyon)', url: '../ilk-oyun/', ozet: 'Oynayarak d20, ZD ve rol yapma mantığını öğreten 10 dakikalık mini one-shot + isteğe bağlı AI GM.' },
+  { ad: 'Hazır Türkçe macera ve senaryo kütüphanesi', url: '../senaryolar/', ozet: 'Cairn CAS-1 ile CAS-4 arası: açık lisanslı dört macera, Türkçe çeviri (A4/.md).' },
   { ad: 'RPG Tarihi Zaman Çizelgesi (1974–2025)', url: '../../kulliyat/tarihce/', ozet: '1974 D&D\'den 2023 Baldur\'s Gate 3 ve açık lisanslara 18 dönüm noktası.' },
   { ad: 'Karşılaşma zorluğu hesaplayıcı', url: '../karsilasma/', ozet: 'D&D 5e SRD TP eşikleri, 100 bestiyer varlığı ve rastgele dengeli önerici.' },
   { ad: 'GM oturum hazırlık kâğıdı', url: '../oturum/', ozet: '6 bloklu oturum planı, tarayıcıda kayıt ve yazdırma.' },
@@ -28,6 +31,16 @@ const ARACLAR = [
   { ad: '5 duyu sahne tasvir üretici ve atmosfer rehberi', url: '../tasvir/', ozet: '8 mekân için masada okunacak Türkçe tasvir paragrafları ve ses önerisi.' },
   { ad: 'Tek oturumluk macera iskeleti', url: '../kanca/', ozet: 'Kanca, mekân, bestiyerden merkez varlık, dönüm noktası ve ödül.' },
   { ad: '5 odalı zindan ve harabe tasarımcısı', url: '../bes-oda/', ozet: 'Klasik 5 oda yapısıyla tek oturumluk zindan planla; A4 ve .md.' },
+  { ad: 'Senaryonu gönder: topluluk senaryo rafı', url: '../senaryo-gonder/', ozet: 'Oynattığın macerayı yazarının adıyla ve CC BY 4.0 ile yayınlat.' },
+  { ad: 'Masa günlüğü: oynadığın oturumu anlat', url: '../masa-gunlugu/', ozet: 'Gerçek bir oturumun neyin işe yaradığını ve yaramadığını yaz.' },
+  { ad: 'Anadolu efsane haritası', url: '../../efsaneler/', ozet: 'İl il kaynaklı Anadolu efsaneleri: Şahmeran, Kızkalesi, Akdamar, Ferhat ile Şirin.' },
+  { ad: 'Anadolu Yolu: efsanelerle kampanya rotası', url: '../../efsaneler/yol/', ozet: 'İki il seç, aradaki yolda efsanesi olan durakları rota olarak çıkar; GM için kampanya iskeleti.' },
+  { ad: 'Masa Çantam', url: '../canta/', ozet: 'Bestiyerden varlık ve efsane topla, tek A4 kitapçığı olarak yazdır.' },
+  { ad: 'Ambiyans mikseri', url: '../ambiyans/', ozet: 'Yağmur, rüzgâr, ateş ve han sesi katmanlarını karıştır; sesler tarayıcıda üretilir.' },
+  { ad: 'Atasözü çek', url: '../atasozu/', ozet: 'Bir atasözü ve anlamı; masada yorumlatan bir soruyla.' },
+  { ad: 'GTA 5 ve FiveM sunucu RP rehberi', url: '../sunucu-rp/', ozet: 'Sunucu rol yapma nedir, nasıl başlanır; RDM, VDM, metagaming ve diğer terimler.' },
+  { ad: 'D&D 5e karakter oluşturucu: 1. seviye', url: '../karakter/', ozet: '9 SRD ırkı ve 12 sınıfla karakter; ZS, CP, kurtarma ve beceri bonusları otomatik hesaplanır.' },
+  { ad: 'Zar atıcı: d20, avantaj, 4d6', url: '../zar/', ozet: '2d6+3, d20 avantaj ve 4d6k3 gibi zar ifadelerini at ve sonucu kopyala.' },
   { ad: 'Özel homebrew yaratık ve statblock oluşturucu', url: '../yaratik-yap/', ozet: 'Kendi SRD yaratığını tasarla; PNG kart, .md ve A4 baskı.' },
   { ad: 'Han ilan panosu ve söylenti üretici', url: '../pano/', ozet: 'Oyunculara elden verilecek A4/PNG iş ilanları ve söylentiler.' },
   { ad: 'Kampanya görev ve SVG tehdit saatleri', url: '../kampanya/', ozet: '4, 6 ve 8 dilimli görsel saatlerle kampanya ve tehdit takibi.' },
@@ -78,7 +91,7 @@ const indeks = [
   ...varliklar.map((v) => ({
     tur: 'Bestiyer',
     ad: v.ad,
-    ozet: `${v.mitoloji || 'Türk ve Anadolu'} · ${v.cevre || 'Bozkır'} · ${v.ozet}`,
+    ozet: `${v.kaynakUyari ? '[Kaynak doğrulanamadı] ' : ''}${v.mitoloji || 'Türk ve Anadolu'} · ${v.cevre || 'Bozkır'} · ${v.ozet}`,
     url: `../../bestiyer/${v.slug}/`,
     etiket: `${v.mitoloji || 'Türk ve Anadolu'} ${v.cevre || ''} ${v.istatistik.tur} zorluk ${(v.istatistik.satirlar.find(([a]) => a === 'Zorluk')?.[1] || '')}`,
   })),
@@ -130,6 +143,13 @@ const indeks = [
     ozet: `${ilAd.get(k.il) || ''} ${k.ilce ? '· ' + k.ilce : ''} — ${k.aciklama || k.tur}`.trim(),
     url: `../../kulupler/#il=${k.il}`,
     etiket: `${ilAd.get(k.il) || ''} ${k.ilce || ''} ${k.tur} ${(k.oyunlar || []).join(' ')}`,
+  })),
+  ...efsaneler.map((e) => ({
+    tur: 'Efsane',
+    ad: e.baslik,
+    ozet: `${ilAd.get(e.il) || ''}, ${e.yer} — ${e.ozet.slice(0, 120)}`,
+    url: `../../efsaneler/#e-${e.id}`,
+    etiket: `efsane anlati ${ilAd.get(e.il) || ''} ${e.yer}`,
   })),
   ...kulliyat.map((g) => ({
     tur: 'Külliyat',

@@ -1,0 +1,47 @@
+name: Topluluk Homebrew Ekle
+description: Kendi özgün D&D 5e SRD, Cairn, Pathfinder 2e veya Fate homebrew içeriğini (yaratık, büyü, büyülü eşya, alt sınıf, kural, mekân) siteye ekle.
+title: "[Homebrew] "
+labels: ["homebrew"]
+body:
+  - type: markdown
+    attributes:
+      value: "Lütfen yalnızca kendi özgün içeriğinizi (CC BY 4.0 açık lisansıyla paylaşılabilir) gönderin; telifli kitaplardan doğrudan kopyalama kabul edilmez."
+  - type: input
+    id: ad
+    attributes:
+      label: Homebrew Başlığı
+      placeholder: "Örn. Bozkır Rüzgârı Kılıcı / Gölge Ozanı Alt Sınıfı"
+    validations:
+      required: true
+  - type: dropdown
+    id: kategori
+    attributes:
+      label: Kategori
+      options:
+        - Yaratık / Canavar
+        - Büyülü Eşya
+        - Büyü
+        - Alt Sınıf / Tür
+        - Kural / Mekanik
+        - Macera / Mekân
+    validations:
+      required: true
+  - type: input
+    id: sistem
+    attributes:
+      label: Sistem
+      placeholder: "Örn. D&D 5e SRD, Cairn, Pathfinder 2e, Fate, Sistemden Bağımsız"
+    validations:
+      required: true
+  - type: input
+    id: yazar
+    attributes:
+      label: Yazar Adı / Takma Adı
+    validations:
+      required: true
+  - type: textarea
+    id: icerik
+    attributes:
+      label: Kısa Özet ve Kural / İstatistik Metni
+    validations:
+      required: true

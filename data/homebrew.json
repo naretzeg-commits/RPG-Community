@@ -1,0 +1,22 @@
+[
+  {
+    "id": "tepegoz-srd",
+    "ad": "Tepegöz (Türk Mitolojisi D&D 5e Yaratığı)",
+    "kategori": "Yaratık / Canavar",
+    "sistem": "D&D 5e SRD",
+    "yazar": "RPG Community",
+    "lisans": "CC BY 4.0",
+    "ozet": "Peri yüzüğü çıkarılana kadar silahlardan gelen hasara bağışık, tek gözüne 20 hasar gelirse kalıcı kör olan Zorluk 11 dev.",
+    "url": "../bestiyer/tepegoz/"
+  },
+  {
+    "id": "anadolu-yolculuk",
+    "ad": "Anadolu ve Bozkır Yolculuk Olayları",
+    "kategori": "Kural / Mekanik",
+    "sistem": "Sistemden Bağımsız",
+    "yazar": "RPG Community",
+    "lisans": "CC BY 4.0",
+    "ozet": "4 arazi ve 4 mevsime göre savaş dışı kervan, hava durumu ve yerel karşılaşma sahneleri üreten yolculuk tablosu.",
+    "url": "../araclar/yolculuk/"
+  }
+]

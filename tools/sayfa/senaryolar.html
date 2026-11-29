@@ -4,11 +4,11 @@
         <div class="span-5 prose">
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">Hazır Türkçe macera ve senaryo kütüphanesi</h1>
-          <p class="t-lead">Masaya hemen oturabileceğin 8 ücretsiz tek oturumluk macera ve senaryo: 5 D&amp;D 5e SRD one-shot (1–4. seviye), 1 Cairn OSR zindanı, 1 Fate Condensed şehir gizemi ve 1 Yazılı RP diplomasi senaryosu.</p>
+          <p class="t-lead">Açık lisanslı, insan yazımı maceraların Türkçe çevirileri: şu an Cairn için «İkiz Göller&#39;de Dert», «Kan Olm&#39;larının Yükselişi» «Tegny Ormanı Şöleni» ve «Lockwood Konağı» (CC BY-SA 4.0). Yazarlar ve özgün bağlantılar her macerada belirtilir.</p>
           <form id="senaryo-form" class="form" novalidate>
             <div class="field"><label for="sn-sistem">Sistem</label><select id="sn-sistem"></select></div>
             <div class="field"><label for="sn-ara">Senaryo veya konu ara</label>
-              <input id="sn-ara" type="search" autocomplete="off" placeholder="Örn. han, kurgan, cairn, diplomasi"></div>
+              <input id="sn-ara" type="search" autocomplete="off" placeholder="Örn. olm, mağara, rusal, metan"></div>
           </form>
           <p class="t-small muted" id="sn-sayac" style="margin-top: var(--s-3);" aria-live="polite"></p>
           <ul class="rows" id="sn-liste" style="margin-top: var(--s-3);"></ul>
@@ -19,6 +19,8 @@
             <button type="button" class="btn btn--secondary" id="sn-oturum">Oturum kâğıdına aktar</button>
             <button type="button" class="btn btn--secondary" id="sn-md">Obsidian (.md) indir</button>
             <button type="button" class="btn btn--secondary" id="sn-kopyala">Markdown kopyala</button>
+            <button type="button" class="btn btn--secondary" id="sn-canta">Çantaya ekle</button>
+            <a class="btn btn--secondary" href="../senaryo-gonder/">Kendi senaryonu gönder</a>
           </div>
           <p class="form__status" role="status" id="sn-durum"></p>
           <div id="sn-cikti" aria-live="polite"></div>

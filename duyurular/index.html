@@ -68,12 +68,66 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- seo:start -->
-<link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/npc/">
+<link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/duyurular/">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/araclar/npc/">
-<meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://naretzeg-commits.github.io/RPG-Community/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://naretzeg-commits.github.io/RPG-Community/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://naretzeg-commits.github.io/RPG-Community/araclar/npc/"}]}]}</script>
+<meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/duyurular/">
+<meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/ana.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Canlı Discord oyun duyuruları","description":"RPG Community Discord sunucusundaki #oyun-duyurusu kanalından güncel masaüstü FRP, one-shot ve yazılı RP ilanları.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/duyurular/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Gizlilik ve lisanslar","item":"https://naretzeg-commits.github.io/RPG-Community/duyurular/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../sw.js').catch(()=>{});</script>
 <script type="module" src="../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../"></script>
 <!-- seo:end -->
@@ -88,6 +142,8 @@
       <div class="nav__item"><a class="nav__link" href="../bestiyer/">Bestiyer</a></div>
       <div class="nav__item"><a class="nav__link" href="../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../kulupler/">Kulüpler</a></div>
+      <div class="nav__item"><a class="nav__link" href="../duyurular/">Duyurular</a></div>
+      <div class="nav__item"><a class="nav__link" href="../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -103,7 +159,7 @@
         <p class="t-lead">RPG Community Discord sunucusundaki <code>#oyun-duyurusu</code> kanalından her 30 dakikada bir otomatik çekilen güncel masa ve one-shot ilanları.</p>
         <div class="btn-row" style="margin-top: var(--s-3);">
           <a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl ve masaya başvur</a>
-          <a class="btn btn--secondary" href="../araclar/senaryolar/">8 Hazır Senaryo</a>
+          <a class="btn btn--secondary" href="../araclar/senaryolar/">Hazır Senaryo</a>
         </div>
       </div>
       <form id="dy-form" class="form" style="margin-bottom: var(--s-4);" novalidate>
@@ -113,7 +169,7 @@
           <input id="dy-ara" type="search" autocomplete="off" placeholder="Örn. D&amp;D, Shadowdark, one-shot, cumartesi, text rp"></div>
       </form>
       <p class="t-small muted" id="dy-durum" style="margin-bottom: var(--s-3);" aria-live="polite">İlanlar yükleniyor...</p>
-      <ul class="rows" id="dy-liste" aria-live="polite"></ul>
+      <div class="dc" role="region" aria-label="Discord #oyun-duyurusu kanalı"><div class="dc__bas"><span class="dc__hash" aria-hidden="true">#</span><b>oyun-duyurusu</b><span class="dc__alt">Açık masalar ve one-shot ilanları</span></div><ul class="dc__liste" id="dy-liste" aria-live="polite"></ul></div>
     </div>
   </section>
 </main>
@@ -132,10 +188,10 @@
           <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../index.html" aria-label="RPG Community, ana sayfa"><img src="../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../index.html#topluluk">Topluluk</a></li><li><a href="../bestiyer/">Bestiyer</a></li><li><a href="../kulliyat/">Külliyat</a></li><li><a href="../kulupler/">Kulüpler</a></li><li><a href="../araclar/">Araçlar</a></li><li><a href="../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../araclar/ara/">Sitede Ara</a></li><li><a href="../site-haritasi/">Site Haritası</a></li><li><a href="../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../index.html#topluluk">Topluluk</a></li><li><a href="../bestiyer/">Bestiyer</a></li><li><a href="../kulliyat/">Külliyat</a></li><li><a href="../kulupler/">Kulüpler</a></li><li><a href="../duyurular/">Duyurular</a></li><li><a href="../rp-arsivi/">RP Arşivi</a></li><li><a href="../araclar/">Araçlar</a></li><li><a href="../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../araclar/ara/">Sitede Ara</a></li><li><a href="../site-haritasi/">Site Haritası</a></li><li><a href="../hakkinda/">Hakkında</a></li><li><a href="../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -164,9 +220,10 @@ function ciz() {
         try { t = fmt.format(new Date(m.tarih)); } catch {}
         const url = /^https:\/\/discord\.(com|gg)\//.test(m.url || '') ? m.url : 'https://discord.gg/W9HGQgy';
         const rozet = [m.sistem, m.format].filter(Boolean).join(' · ');
-        return '<li><span class="rows__name"><a href="' + esc(url) + '" rel="noopener">' + esc(m.baslik) + '</a></span><p>' + esc(m.ozet) + '<br><span class="muted">' + esc(m.yazar) + (rozet ? ' · ' + esc(rozet) : '') + '</span></p><span class="rows__value">' + esc(t || 'Discord') + '</span></li>';
+        const ad = String(m.yazar || 'Üye');
+        return '<li class="dc__mesaj"><span class="dc__avatar" aria-hidden="true">' + esc(ad.trim().charAt(0).toUpperCase() || '?') + '</span><div class="dc__govde"><p class="dc__ust"><b>' + esc(ad) + '</b><time>' + esc(t) + '</time></p><p><a href="' + esc(url) + '" rel="noopener"><b>' + esc(m.baslik) + '</b></a></p><p>' + esc(m.ozet) + '</p>' + (rozet ? '<p class="dc__etiket">' + esc(rozet) + '</p>' : '') + '</div></li>';
       }).join('')
-    : '<li><span class="rows__name"><a href="https://discord.gg/W9HGQgy" rel="noopener">Eşleşen ilan yok — Discord\'a göz at</a></span><p>Filtreyi temizleyebilir veya doğrudan #oyun-duyurusu kanalına bakabilirsin.</p><span class="rows__value">0</span></li>';
+    : '<li class="dc__mesaj"><span class="dc__avatar" aria-hidden="true">R</span><div class="dc__govde"><p class="dc__ust"><b>RPG Community</b><span class="dc__bot">SUNUCU</span></p><p>Eşleşen ilan yok. Filtreyi temizle ya da Discord sunucusuna göz at.</p><a class="dc__dugme" href="https://discord.gg/W9HGQgy" rel="noopener">Kanalı Discord üzerinde aç</a></div></li>';
 }
 
 fetch('../data/duyurular.json').then((r) => r.ok ? r.json() : null).then((d) => {

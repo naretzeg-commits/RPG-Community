@@ -1,0 +1,52 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 prose">
+          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../senaryolar/">Hazır senaryolar</a> · <a class="link" href="../masa-gunlugu/">Masa günlüğü</a></p>
+          <h1 id="h">Senaryonu gönder: topluluk senaryo rafı</h1>
+          <p class="t-lead">Sitedeki senaryolar gerçek masalarda oynanmış, gerçek insanların yazdığı senaryolar olsun istiyoruz. Oynattığın bir macerayı yaz, adınla ve CC BY 4.0 lisansıyla yayınlayalım.</p>
+          <p>Yalnızca en az bir kez oynattığın ve tamamen sana ait senaryoları kabul ediyoruz. Telifli bir kitaptan ya da başka birinin metninden alınan içerik, yapay zekâya yazdırılmış hazır metin ve oynanmamış taslaklar yayınlanmaz. Başkasının eserine dayanıyorsan (örneğin SRD) bunu belirt.</p>
+          <ul>
+            <li><b>Rumuz yeter.</b> Gerçek adın şart değil.</li>
+            <li><b>Lisans:</b> senaryon CC BY 4.0 ile yayınlanır, yani başkaları senden söz ederek kullanabilir.</li>
+            <li><b>Süreç:</b> taslağını e-postayla gönderirsin, okuyup düzeltme önerir, sonra yayınlarız. Gönderdiğin hiçbir şey otomatik yayınlanmaz.</li>
+          </ul>
+        </div>
+        <div class="span-6 start-7">
+          <form id="sg-form" class="form" novalidate>
+            <div class="field field--full"><label for="sg-baslik">Başlık</label><input id="sg-baslik" type="text" maxlength="100" autocomplete="off"></div>
+            <div class="field"><label for="sg-yazar">Yazar adı ya da rumuz</label><input id="sg-yazar" type="text" maxlength="60" autocomplete="off"></div>
+            <div class="field"><label for="sg-sistem">Oyun sistemi</label><input id="sg-sistem" type="text" maxlength="60" placeholder="Örn. D&amp;D 5e, Cairn, Fate" autocomplete="off"></div>
+            <div class="field"><label for="sg-seviye">Seviye ya da güçlük</label><input id="sg-seviye" type="text" maxlength="40" autocomplete="off"></div>
+            <div class="field"><label for="sg-sure">Süre</label><input id="sg-sure" type="text" maxlength="40" placeholder="Örn. 3 saat" autocomplete="off"></div>
+            <div class="field"><label for="sg-oyuncu">Oyuncu sayısı</label><input id="sg-oyuncu" type="text" maxlength="20" placeholder="Örn. 3 ile 5" autocomplete="off"></div>
+            <div class="field"><label for="sg-oynanma">Kaç kez oynattın?</label><input id="sg-oynanma" type="number" min="0" max="999" value="0"></div>
+            <div class="field field--full"><label for="sg-ozet">Özet (en az iki cümle)</label><textarea id="sg-ozet" rows="3" maxlength="600"></textarea></div>
+            <div class="field field--full"><label for="sg-sahneler">Sahneler (her satıra bir sahne, en az 3)</label><textarea id="sg-sahneler" rows="6" maxlength="3000"></textarea></div>
+            <div class="field field--full"><label for="sg-ipucu">Masada sana en çok işe yarayan şey (isteğe bağlı)</label><textarea id="sg-ipucu" rows="2" maxlength="500"></textarea></div>
+            <label class="kk-kutu" for="sg-onay-yazar"><input type="checkbox" id="sg-onay-yazar"> Bu metin bana ait ya da kullanım iznim var.</label>
+            <label class="kk-kutu" for="sg-onay-lisans"><input type="checkbox" id="sg-onay-lisans"> CC BY 4.0 ile yayınlanmasına izin veriyorum.</label>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">Taslağı hazırla</button>
+            </div>
+          </form>
+          <div id="sg-hata" class="kk-uyari" role="alert" hidden></div>
+          <div id="sg-sonuc" hidden>
+            <p class="form__status" role="status" id="sg-durum"></p>
+            <label for="sg-taslak" class="t-small muted">Hazırlanan taslak</label><textarea id="sg-taslak" rows="10" readonly></textarea>
+            <div class="btn-row" style="margin-top: var(--s-3);">
+              <button class="btn btn--secondary" type="button" id="sg-kopya">Kopyala</button>
+              <a class="btn btn--secondary" id="sg-mail" href="#">E-posta uygulamasında aç</a>
+              <button class="btn btn--secondary" type="button" id="sg-indir">.md indir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="raf" aria-labelledby="raf-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="raf-h">Topluluk senaryoları. <span class="muted">Yazarıyla birlikte.</span></h2></div>
+      <ul class="rows" id="sg-raf"></ul>
+    </div>
+  </section>

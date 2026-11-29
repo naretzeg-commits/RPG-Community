@@ -24,7 +24,7 @@ for (const ad of readdirSync('assets/tools')) {
   if (boyut > 250) hatalar.push(`${yol}: ${boyut} KB (bütçe ≤ 250 KB)`);
 }
 
-const KOKLER = ['index.html', '404.html', 'araclar', 'bestiyer', 'kulliyat', 'kulupler', 'gizlilik', 'site-haritasi'];
+const KOKLER = ['index.html', '404.html', 'araclar', 'bestiyer', 'kulliyat', 'kulupler', 'gizlilik', 'hakkinda', 'efsaneler', 'site-haritasi'];
 function topla(yol, sonuc = []) {
   const st = statSync(yol);
   if (st.isFile() && yol.endsWith('.html')) sonuc.push(yol);

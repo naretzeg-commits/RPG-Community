@@ -5,7 +5,7 @@ import { dirname, extname, join } from 'node:path';
 
 const altSayfalar = (klasor) => !existsSync(klasor) ? [] : readdirSync(klasor, { withFileTypes: true })
   .filter((e) => e.isDirectory() && !e.name.startsWith('.')).map((e) => `${klasor}/${e.name}/index.html`).filter(existsSync);
-const sayfalar = ['index.html', 'duyurular/index.html', 'rp-arsivi/index.html', 'site-haritasi/index.html', 'kulliyat/index.html', ...altSayfalar('kulliyat'), 'kulupler/index.html', ...altSayfalar('kulupler'), 'araclar/index.html', ...altSayfalar('araclar'), 'bestiyer/index.html', ...altSayfalar('bestiyer'), ...altSayfalar('bestiyer/mitoloji')]
+const sayfalar = ['index.html', 'duyurular/index.html', 'homebrew/index.html', 'rp-arsivi/index.html', 'site-haritasi/index.html', 'hakkinda/index.html', 'efsaneler/index.html', 'efsaneler/yol/index.html', 'gizlilik/index.html', 'kulliyat/index.html', ...altSayfalar('kulliyat'), 'kulupler/index.html', ...altSayfalar('kulupler'), 'araclar/index.html', ...altSayfalar('araclar'), ...altSayfalar('araclar/siniflar'), 'bestiyer/index.html', ...altSayfalar('bestiyer'), ...altSayfalar('bestiyer/mitoloji')]
   .filter(existsSync);
 
 let kirik = 0, toplam = 0;

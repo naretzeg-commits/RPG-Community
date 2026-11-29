@@ -38,7 +38,7 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
           <nav class="icindekiler-bar" aria-label="Külliyat içindekiler ve doğrudan git">
             <a class="btn btn--primary" href="#oner">Bana RPG Öner</a>
             <a class="btn btn--secondary" href="#kiyasla">2 RPG Kıyasla</a>
-            <a class="btn btn--secondary" href="#liste-bolum">60 Yapım Kartları</a>
+            <a class="btn btn--secondary" href="#liste-bolum">${veri.length} Yapım Kartları</a>
             <a class="btn btn--secondary" href="tarihce/">RPG Tarihi (1974–2025)</a>
             <a class="btn btn--secondary" href="masaustu/">${dalArma('Masaüstü FRP')}Masaüstü FRP</a>
             <a class="btn btn--secondary" href="dijital/">${dalArma('Bilgisayar ve Konsol RPG')}Dijital RPG</a>
@@ -60,6 +60,19 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <div class="motif-ayrac motif-ayrac--ic" aria-hidden="true"></div>
+  <section class="section" id="dallar" aria-labelledby="dallar-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="dallar-h">Nereden başlamak istersin?</h2></div>
+      <ul class="secenek-izgara">
+        <li><a class="secenek secenek--dal" href="masaustu/">${dalArma('Masaüstü FRP')}<b>Masaüstü FRP</b><span>${veri.filter((x) => x.dal === 'Masaüstü FRP').length} oyun, arkadaşlarla masada</span></a></li>
+        <li><a class="secenek secenek--dal" href="dijital/">${dalArma('Bilgisayar ve Konsol RPG')}<b>Dijital RPG</b><span>${veri.filter((x) => x.dal === 'Bilgisayar ve Konsol RPG').length} oyun, tek başına</span></a></li>
+        <li><a class="secenek secenek--dal" href="yazili-rp/">${dalArma('Yazılı RP')}<b>Yazılı RP</b><span>${veri.filter((x) => x.dal === 'Yazılı RP').length} tür, Discord ve forum</span></a></li>
+        <li><a class="secenek secenek--dal" href="solo-larp/">${dalArma('Solo RPG ve LARP')}<b>Solo ve LARP</b><span>${veri.filter((x) => x.dal === 'Solo RPG ve LARP').length} yapım, yalnız ya da canlı</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -347,7 +360,7 @@ for (const d of DAL_SAYFALARI) {
 const OZEL_NOTLAR = {
   'baldurs-gate-3': {
     neden: ['D&D 5e kurallarını yüksek prodüksiyonlu sıra tabanlı taktikle birleştirir.', 'Hemen her görev savaş, diyalog, gizlilik veya çevre etkileşimiyle farklı yollardan çözülebilir.', '4 kişiye kadar co-op desteğiyle masaüstü ekip hissini dijitalde verir.'],
-    ipucu: 'CRPG türüne ilk kez giriyorsan Kâşif zorluğuyla başla; büyü ve sınıf mantığını masaüstüne taşımak için 12 SRD Sınıf ve 120 Büyü rehberine göz at.',
+    ipucu: 'CRPG türüne ilk kez giriyorsan Kâşif zorluğuyla başla; büyü ve sınıf mantığını masaüstüne taşımak için 12 SRD Sınıf ve 144 Büyü rehberine göz at.',
   },
   'mount-and-blade': {
     neden: ['Hiçbir çizgisel görev dayatmadan kendi klanını, krallığını veya paralı asker bölüğünü kurmanı sağlar.', 'Yönlü kılıç dövüşü ve yüzlerce askerli meydan/kale kuşatmalarını tek karakter perspektifinden yaşatır.', 'Türkiye\'de çıkmış en güçlü açık uçlu Orta Çağ sandbox RPG deneyimidir.'],

@@ -1,0 +1,28 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <p><a class="link" href="../">Efsane haritası</a> · <a class="link" href="../../araclar/yolculuk/">Yolculuk olayları</a></p>
+          <h1 id="h">Anadolu Yolu: efsanelerle bir kampanya rotası</h1>
+          <p class="t-lead">Bir başlangıç ve bir varış ili seç. Aradaki yolda uğrayacağın, gerçek bir efsanesi olan yerleri rota olarak çıkaralım: her durak bir sahne, her efsane bir dönüm noktası.</p>
+          <form id="yl-form" class="form" novalidate>
+            <div class="field"><label for="yl-bas">Nereden başlıyorsunuz?</label><select id="yl-bas"></select></div>
+            <div class="field"><label for="yl-bit">Nereye varıyorsunuz?</label><select id="yl-bit"></select></div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">Rotayı çiz</button>
+              <button class="btn btn--secondary" type="button" id="yl-rastgele">Rastgele rota</button>
+              <button class="btn btn--secondary" type="button" id="yl-yazdir">A4 yazdır</button>
+            </div>
+          </form>
+          <p class="t-small muted">Efsaneler gerçek kaynaklardan, her durağın altında kaynak bağlantısı var. Soruları masada yorumlamak GM'e kalır. Haritada yalnızca efsanesi kayıtlı iller yer alır, yeni efsane eklendikçe rotalar zenginleşir.</p>
+        </div>
+        <div class="span-7"><svg class="tr-harita" id="yl-harita" role="img" aria-label="Rota haritası" viewBox="0 0 1000 422"></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="duraklar" aria-labelledby="duraklar-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="duraklar-h">Rota. <span class="muted" id="yl-ozet"></span></h2></div>
+      <ol class="yol-liste" id="yl-liste" aria-live="polite"></ol>
+    </div>
+  </section>

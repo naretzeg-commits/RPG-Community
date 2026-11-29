@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const KOKLER = ['index.html', '404.html', 'araclar', 'bestiyer', 'kulliyat', 'kulupler', 'gizlilik', 'site-haritasi'];
+const KOKLER = ['index.html', '404.html', 'araclar', 'bestiyer', 'kulliyat', 'kulupler', 'gizlilik', 'hakkinda', 'efsaneler', 'site-haritasi'];
 const YASAK_SRD = /\b(Tasha|Xanathar|Artificer|TCoE|XGtE)\b/i;
 
 function topla(yol, sonuc = []) {

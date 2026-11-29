@@ -118,5 +118,43 @@
     "tur": "Üniversite kulübü",
     "aciklama": "D&D ve diğer FRP oyunları, kutu oyunları, anime ve cosplay etkinlikleri düzenler.",
     "iletisim": "https://society.tedu.edu.tr/en/science-fiction-and-fantasy-society"
+  },
+  {
+    "id": "baskent-bkft",
+    "ad": "Başkent Üniversitesi Bilimkurgu, Fantezi ve RPG Topluluğu",
+    "il": 6,
+    "tur": "Üniversite kulübü",
+    "aciklama": "1998'de kurulmuş. FRP ve kutu oyunları oynar, film ve kitap yorumlama etkinlikleri düzenler.",
+    "bulusma": "Üniversitenin topluluk sayfasında haftalık oyun etkinlikleri listeleniyor.",
+    "iletisim": "https://topluluk.baskent.edu.tr/bkft",
+    "kaynak": "https://topluluk.baskent.edu.tr/bkft"
+  },
+  {
+    "id": "gazi-bkfrt",
+    "ad": "Gazi Üniversitesi Bilim-Kurgu ve Fantastik Rol Yapma Topluluğu",
+    "il": 6,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Gazi Üniversitesi'nin resmî topluluk listesinde yer alıyor. Ayrıntı için topluluk sayfasına bak.",
+    "iletisim": "https://topluluklar.gazi.edu.tr/view/page/188529",
+    "kaynak": "https://topluluklar.gazi.edu.tr/view/page/188529"
+  },
+  {
+    "id": "gsu-fbkt",
+    "ad": "Galatasaray Üniversitesi Fantastik ve Bilim Kurgu Topluluğu",
+    "il": 34,
+    "ilce": "Beşiktaş",
+    "tur": "Üniversite kulübü",
+    "aciklama": "Fantastik ve bilim kurgu eserlerini tartışır, rol yapma ve kutu oyunlarıyla öğrenciler arası iletişim kurmayı amaçlar.",
+    "iletisim": "https://sks.gsu.edu.tr/tr/ogrenci/ogrenci-kulupleri/fantastik-ve-bilim-kurgu-toplulugu-2024",
+    "kaynak": "https://sks.gsu.edu.tr/tr/ogrenci/ogrenci-kulupleri/fantastik-ve-bilim-kurgu-toplulugu-2024"
+  },
+  {
+    "id": "dpu-bkft",
+    "ad": "Dumlupınar Üniversitesi Bilim Kurgu ve Fantezi Topluluğu",
+    "il": 43,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Sağlık Kültür ve Spor Daire Başkanlığı bünyesinde çalışır. Mayıs 2025'te Motto Kafe'de yaklaşık 10 katılımcılı bir FRP tanıtım gecesi düzenledi.",
+    "iletisim": "https://sks.dpu.edu.tr/tr/index/sayfa/16352/frp-gecesi",
+    "kaynak": "https://sks.dpu.edu.tr/tr/index/sayfa/16352/frp-gecesi"
   }
 ]

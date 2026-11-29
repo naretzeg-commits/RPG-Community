@@ -1,0 +1,224 @@
+import { IRKLAR, SINIFLAR, BECERILER, YETENEKLER, bul, standartDagit, rastgeleDagit, rastgeleGirdi, karakterHesapla, karakterHtml, karakterMetni } from '../../assets/tools/karakter.js';
+import { EKIPMAN, buyuSecenekleri } from '../../assets/tools/karakter-ekipman.js';
+import { RENK, satirlaraBol, zeminCiz, kilimCiz, pngIndir, dosyaAdi } from '../../assets/tools/kart-ciz.js';
+
+const $ = (id) => document.getElementById(id);
+const rng = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+$('kk-irk').innerHTML = IRKLAR.map((i) => `<option value="${i.id}">${i.ad}</option>`).join('');
+$('kk-sinif').innerHTML = SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</option>`).join('');
+const urlSinif = new URLSearchParams(location.search).get('sinif');
+if (urlSinif && SINIFLAR.some((s) => s.id === urlSinif)) $('kk-sinif').value = urlSinif;
+$('kk-puanlar').innerHTML = YETENEKLER.map((y) => `<label class="kk-puan">${y}<input type="number" min="3" max="18" data-y="${y}" value="10"></label>`).join('');
+
+const kutular = (hedef, ad, liste, sinirla) => {
+  $(hedef).innerHTML = liste.map((b) => `<label class="kk-kutu"><input type="checkbox" name="${ad}" value="${b}"> ${BECERILER[b] ? BECERILER[b][0] : b}</label>`).join('');
+  $(hedef).dataset.sinir = sinirla;
+};
+const secili = (ad) => [...document.querySelectorAll(`input[name="${ad}"]:checked`)].map((x) => x.value);
+const puanlariYaz = (d) => YETENEKLER.forEach((y) => { document.querySelector(`[data-y="${y}"]`).value = d[y]; });
+
+function secenekleriKur() {
+  const irk = bul(IRKLAR, $('kk-irk').value), sinif = bul(SINIFLAR, $('kk-sinif').value);
+  kutular('kk-sinif-becerileri', 'sb', sinif.sec[1], sinif.sec[0]);
+  $('kk-sinif-b').textContent = `Sınıf becerileri: ${sinif.sec[0]} seç`;
+  kutular('kk-ozel-becerileri', 'ob', Object.keys(BECERILER), 2);
+  kutular('kk-ek-becerileri', 'eb', Object.keys(BECERILER), irk.ekBeceri ?? 0);
+  $('kk-serbest').innerHTML = YETENEKLER.filter((y) => y !== 'KAR').map((y) => `<label class="kk-kutu"><input type="checkbox" name="sy" value="${y}"> ${y}</label>`).join('');
+  $('kk-serbest').dataset.sinir = irk.serbest ?? 0;
+  $('kk-serbest-set').hidden = !irk.serbest;
+  $('kk-ek-set').hidden = !irk.ekBeceri;
+  $('kk-ozel-set').hidden = $('kk-gecmis').value !== 'ozel';
+  // Ekipman: her grup bir radyo grubu, ilk seçenek varsayılan
+  const ek = EKIPMAN[sinif.id];
+  $('kk-ekipman').innerHTML = (ek.sabit.length ? `<p class="t-small muted">Her zaman: ${esc(ek.sabit.map((x) => x.metin).join('; '))}.</p>` : '')
+    + ek.secimler.map((grup, i) => `<div class="kk-ekgrup" role="radiogroup" aria-label="Ekipman seçimi ${i + 1}">${grup.map((x, j) => `<label class="kk-kutu"><input type="radio" name="ek${i}" value="${j}"${j === 0 ? ' checked' : ''}> ${esc(x.metin)}</label>`).join('')}</div>`).join('');
+  // Büyüler: yalnızca rehberde yeterli büyü listesi olan sınıflar için
+  const spec = sinif.buyu ? { ...sinif.buyu, hazirla: sinif.buyu.hazirla ? 3 : null } : null;
+  const sec = spec ? buyuSecenekleri(sinif.id, spec) : null;
+  $('kk-buyu-set').hidden = !sec;
+  if (sec) {
+    const satir = (b) => `<label class="kk-kutu" title="${esc(b.ozet)}"><input type="checkbox" name="BNAME" value="${esc(b.en)}"> ${esc(b.tr)}</label>`;
+    $('kk-buyu-hile').innerHTML = sec.hile.map((b) => satir(b).replace('BNAME', 'bh')).join('');
+    $('kk-buyu-sev1').innerHTML = sec.seviye1.map((b) => satir(b).replace('BNAME', 'bs')).join('');
+    $('kk-buyu-hile').dataset.sinir = sinif.buyu.hile;
+    $('kk-buyu-sev1').dataset.sinir = 0;
+    $('kk-hile-b').textContent = `Hileli büyüler (cantrip): ${sinif.buyu.hile} seç`;
+    $('kk-buyu-not').textContent = sinif.buyu.hazirla ? 'Bu sınıf, her gün listesinden büyü hazırlar; ilk günlük hazırlığını seç.' : sinif.buyu.buyuKitabi ? 'Başlangıç büyü kitabına yazacağın büyüleri seç.' : 'Bildiğin büyüleri seç.';
+  }
+}
+
+function girdi() {
+  const buyuAcik = !$('kk-buyu-set').hidden;
+  const ekipmanSecim = EKIPMAN[$('kk-sinif').value].secimler.map((_, i) => Number(document.querySelector(`input[name="ek${i}"]:checked`)?.value ?? 0));
+  return {
+    ekipmanSecim,
+    ...(buyuAcik ? { buyuler: { hile: secili('bh'), seviye1: secili('bs') } } : {}),
+    ad: $('kk-ad').value, irk: $('kk-irk').value, sinif: $('kk-sinif').value, gecmis: $('kk-gecmis').value,
+    temel: Object.fromEntries(YETENEKLER.map((y) => [y, document.querySelector(`[data-y="${y}"]`).value])),
+    serbest: secili('sy'), sinifBecerileri: secili('sb'), ozelBecerileri: secili('ob'), ekBecerileri: secili('eb'),
+  };
+}
+let son = null;
+function ciz() {
+  son = karakterHesapla(girdi());
+  if (son.buyu?.secimVar) {
+    $('kk-buyu-sev1').dataset.sinir = son.buyu.seviye1Adet;
+    $('kk-sev1-b').textContent = `1. seviye büyüler: ${son.buyu.seviye1Adet} seç`;
+  }
+  $('kk-kart').innerHTML = karakterHtml(son);
+}
+
+// Seçim sınırı: dolu gruplarda fazladan kutu işaretlenemez
+$('kk-form').addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.type === 'checkbox') {
+    const grup = t.closest('[data-sinir]');
+    if (grup && secili(t.name).length > Number(grup.dataset.sinir)) t.checked = false;
+  }
+  if (t.id === 'kk-irk' || t.id === 'kk-sinif' || t.id === 'kk-gecmis') {
+    secenekleriKur();
+    if (t.id === 'kk-sinif') puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value)));
+  }
+  ciz();
+});
+$('kk-form').addEventListener('input', ciz);
+$('kk-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
+$('kk-standart').addEventListener('click', () => { puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value))); ciz(); });
+$('kk-zar').addEventListener('click', () => { puanlariYaz(rastgeleDagit(bul(SINIFLAR, $('kk-sinif').value), rng)); ciz(); });
+$('kk-yazdir').addEventListener('click', () => window.print());
+$('kk-kopya').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(karakterMetni(son)); $('kk-durum').textContent = 'Karakter metni kopyalandı.'; }
+  catch { $('kk-durum').textContent = 'Kopyalanamadı; tarayıcı izin vermedi.'; }
+});
+
+// Formu bir girdiden doldur
+function formuDoldur(g) {
+  $('kk-ad').value = g.ad ?? '';
+  $('kk-irk').value = g.irk;
+  $('kk-sinif').value = g.sinif;
+  $('kk-gecmis').value = g.gecmis === 'ozel' ? 'ozel' : 'acolyte';
+  secenekleriKur();
+  puanlariYaz(g.temel);
+  const isaretle = (ad, liste) => document.querySelectorAll(`input[name="${ad}"]`).forEach((x) => { x.checked = (liste ?? []).includes(x.value); });
+  isaretle('sy', g.serbest);
+  isaretle('sb', g.sinifBecerileri);
+  isaretle('ob', g.ozelBecerileri);
+  isaretle('eb', g.ekBecerileri);
+  EKIPMAN[g.sinif].secimler.forEach((_, i) => { const r = document.querySelector(`input[name="ek${i}"][value="${g.ekipmanSecim?.[i] ?? 0}"]`); if (r) r.checked = true; });
+  isaretle('bh', g.buyuler?.hile);
+  isaretle('bs', g.buyuler?.seviye1);
+  ciz();
+}
+$('kk-rastgele').addEventListener('click', () => {
+  formuDoldur(rastgeleGirdi(rng));
+  $('kk-durum').textContent = 'Rastgele bir karakter üretildi. Adını yazıp kaydedebilirsin.';
+});
+
+// Tarayıcıya kayıt (en çok 20 karakter)
+const ANAHTAR = 'rpgc.karakter.v1';
+const kayitlari = () => { try { const l = JSON.parse(localStorage.getItem(ANAHTAR) || '[]'); return Array.isArray(l) ? l : []; } catch { return []; } };
+const kayitlariYaz = (l) => { try { localStorage.setItem(ANAHTAR, JSON.stringify(l.slice(0, 20))); return true; } catch { return false; } };
+const gecerliGirdi = (g) => !!(g && typeof g === 'object' && bul(IRKLAR, g.irk) && bul(SINIFLAR, g.sinif) && g.temel && typeof g.temel === 'object');
+
+function listeCiz() {
+  const l = kayitlari();
+  $('kk-kayitli').innerHTML = l.length
+    ? l.map((g, i) => `<li><span class="rows__name">${esc(g.ad || 'Adsız karakter')}</span><p>${esc((bul(IRKLAR, g.irk)?.ad ?? '') + ' · ' + (bul(SINIFLAR, g.sinif)?.ad ?? ''))}</p><span class="rows__value"><button type="button" class="btn btn--secondary" data-yukle="${i}">Yükle</button> <button type="button" class="btn btn--secondary" data-sil="${i}">Sil</button></span></li>`).join('')
+    : '<li><span class="rows__name">Henüz kayıt yok</span><p>Kaydettiğin karakterler bu tarayıcıda durur.</p><span class="rows__value"></span></li>';
+}
+$('kk-kaydet').addEventListener('click', () => {
+  const g = girdi();
+  const l = kayitlari().filter((x) => !(x.ad && x.ad === g.ad));
+  l.unshift(g);
+  $('kk-durum').textContent = kayitlariYaz(l) ? 'Karakter bu tarayıcıya kaydedildi.' : 'Kaydedilemedi; tarayıcı depolamaya izin vermiyor.';
+  listeCiz();
+});
+$('kk-kayitli').addEventListener('click', (e) => {
+  const y = e.target.closest('[data-yukle]'), s = e.target.closest('[data-sil]');
+  const l = kayitlari();
+  if (y && gecerliGirdi(l[Number(y.dataset.yukle)])) formuDoldur(l[Number(y.dataset.yukle)]);
+  if (s) { l.splice(Number(s.dataset.sil), 1); kayitlariYaz(l); listeCiz(); }
+});
+$('kk-json').addEventListener('click', () => {
+  const g = girdi();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ surum: 1, karakter: g }, null, 2)], { type: 'application/json' }));
+  a.download = ((g.ad || 'karakter').replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '') || 'karakter') + '.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+$('kk-dosya').addEventListener('change', async (e) => {
+  const f = e.target.files?.[0];
+  e.target.value = '';
+  if (!f) return;
+  try {
+    if (f.size > 100000) throw new Error('büyük');
+    const o = JSON.parse(await f.text());
+    const g = o.karakter ?? o;
+    if (!gecerliGirdi(g)) throw new Error('geçersiz');
+    formuDoldur(g);
+    $('kk-durum').textContent = 'Karakter dosyadan yüklendi.';
+  } catch { $('kk-durum').textContent = 'Dosya okunamadı. Bu araçtan indirilmiş bir JSON dosyası seç.'; }
+});
+
+secenekleriKur();
+puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value)));
+ciz();
+listeCiz();
+
+// PNG kart: 1080x1350, Discord'da paylaşmak için
+function kartCiz(k) {
+  const G = 1080, Y = 1350;
+  const cv = document.createElement('canvas');
+  cv.width = G; cv.height = Y;
+  const c = cv.getContext('2d');
+  const yazi = 'Archivo, system-ui, sans-serif';
+  const f = (px, kalin) => { c.font = (kalin ? '700 ' : '400 ') + px + 'px ' + yazi; };
+  zeminCiz(c, G, Y);
+  c.textAlign = 'left';
+  c.fillStyle = RENK.yazi; f(68, true);
+  c.fillText((k.ad || 'Adsız karakter').slice(0, 24), 80, 150);
+  c.fillStyle = RENK.soluk; f(32);
+  c.fillText(k.irk.ad + '  ·  ' + k.sinif.ad + '  ·  1. seviye', 80, 200);
+  kilimCiz(c, 80, 228, G - 160, RENK.vurgu, 14);
+  // Üç büyük sayı
+  const sayilar = [['ZIRH SINIFI', k.zs], ['CAN PUANI', k.cp], ['HIZ', String(k.hiz).replace('.', ',') + ' m']];
+  sayilar.forEach(([e, d], i) => {
+    const x = 80 + i * 300;
+    c.fillStyle = RENK.yuzey; c.fillRect(x, 280, 280, 170);
+    c.fillStyle = RENK.soluk; f(24); c.fillText(e, x + 24, 322);
+    c.fillStyle = RENK.vurgu; f(84, true); c.fillText(String(d), x + 24, 420);
+  });
+  // Altı yetenek
+  YETENEKLER.forEach((y, i) => {
+    const x = 80 + (i % 3) * 300, yy = 480 + Math.floor(i / 3) * 150;
+    c.fillStyle = RENK.yuzey; c.fillRect(x, yy, 280, 130);
+    c.fillStyle = RENK.soluk; f(24); c.fillText(y, x + 24, yy + 36);
+    c.fillStyle = RENK.yazi; f(60, true); c.fillText(String(k.puan[y]), x + 24, yy + 102);
+    c.fillStyle = RENK.vurgu; f(34, true); c.fillText((k.modlar[y] >= 0 ? '+' : '') + k.modlar[y], x + 150, yy + 100);
+  });
+  // Metin blokları
+  let y = 810;
+  const blok = (baslik, metin, enFazla) => {
+    c.fillStyle = RENK.vurgu; f(24, true); c.fillText(baslik, 80, y); y += 34;
+    c.fillStyle = RENK.yazi; f(28);
+    const satirlar = satirlaraBol(metin, G - 160, (t) => c.measureText(t).width).slice(0, enFazla);
+    for (const s of satirlar) { c.fillText(s, 80, y); y += 38; }
+    y += 18;
+  };
+  const isaret = (n) => (n >= 0 ? '+' : '') + n;
+  blok('KURTARMA ZARLARI', k.kurtarma.filter((x) => x.usta).map((x) => x.yetenek + ' ' + isaret(x.bonus)).join(', '), 1);
+  blok('BECERİLER', k.beceriler.filter((b) => b.usta).map((b) => b.ad + ' ' + isaret(b.bonus)).join(', ') || '-', 3);
+  blok('EKİPMAN', k.ekipman.liste.join(', '), 4);
+  if (k.buyu?.secili) blok('BÜYÜLER', [...k.buyu.secili.hile, ...k.buyu.secili.seviye1].map((b) => b.tr).join(', '), 3);
+  c.fillStyle = RENK.soluk; f(24);
+  c.fillText('RPG Community  ·  D&D 5e SRD 5.1 (CC BY 4.0)', 80, Y - 56);
+  return cv;
+}
+$('kk-png').addEventListener('click', () => {
+  if (!son) return;
+  pngIndir(kartCiz(son), 'karakter-' + dosyaAdi(son.ad, 'adsiz'));
+  $('kk-durum').textContent = 'Karakter kartı indirildi.';
+});

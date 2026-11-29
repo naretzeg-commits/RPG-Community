@@ -3,7 +3,8 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE_URL, SITE_AD, DISCORD_URL } from './site-config.mjs';
 
-const KOKLER = ['index.html', 'araclar', 'bestiyer', 'kulliyat', 'kulupler', 'gizlilik', 'site-haritasi'];
+const KOKLER = ['index.html', 'araclar', 'bestiyer', 'duyurular', 'rp-arsivi', 'kulliyat', 'kulupler', 'gizlilik', 'hakkinda', 'efsaneler', 'site-haritasi'];
+const BUGUN = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
 
 function topla(yol, sonuc = []) {
   const st = statSync(yol);
@@ -194,6 +195,8 @@ for (const dosya of KOKLER.flatMap((k) => topla(k))) {
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': semalar(dosya, html, url) }).replace(/</g, '\\u003c');
   const blok = `\n<!-- seo:start -->\n<link rel="canonical" href="${tamUrl}">\n<link rel="manifest" href="${kok}manifest.webmanifest">\n<meta property="og:url" content="${tamUrl}">\n<meta property="og:image" content="${SITE_URL}/img/og/${ogKart}.svg">\n<script type="application/ld+json">${jsonLd}</script>\n<script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('${kok}sw.js').catch(()=>{});</script>\n<script type="module" src="${kok}assets/tools/hizli-ara.js" data-hizli-ara data-kok="${kok}"></script>\n<!-- seo:end -->`;
   html = html.replace('</head>', `${blok}\n</head>`);
+  // Alt bilgi: son güncelleme damgası (her derlemede bugünün tarihi)
+  html = html.replace(/<span>&copy; (\d{4}) RPG Community[^<]*<\/span>/, `<span>&copy; $1 RPG Community · Son güncelleme: ${BUGUN}</span>`);
   writeFileSync(dosya, html);
   islenen++;
 }

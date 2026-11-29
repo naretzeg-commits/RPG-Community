@@ -14,7 +14,7 @@
       "Tepegöz'ün yüzüğü bir mezardan çalındı. Artık bir insan parmağında ve sahibi yenilmez hale geldi."
     ],
     "kaynak": "Dede Korkut Kitabı, \"Basat'ın Tepegöz'ü Öldürdüğü Boy\".",
-    "kaynakUrl": "",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/Tepeg%C3%B6z",
     "istatistik": {
       "tur": "İri cüsseli dev, kaotik kötü",
       "zs": "15 (doğal zırh)",
@@ -271,7 +271,7 @@
       "İki boy, bir tulparın kime ait olduğu konusunda savaşın eşiğinde. At ise ikisini de istemiyor."
     ],
     "kaynak": "Kırgız Manas Destanı ve Türk halklarının kanatlı at anlatıları.",
-    "kaynakUrl": "",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/Tulpar",
     "istatistik": {
       "tur": "Büyük göksel, tarafsız iyi",
       "zs": "13",
@@ -673,8 +673,8 @@
       "Bir karakterin çocukluğundaki umacı gerçekmiş. Ve onu unutmamış.",
       "Bir dadı, umacıyı uzak tutmak için her gece okuduğu bir tekerlemeyi unuttu. Oyuncuların tekerlemeyi bulması gerekiyor."
     ],
-    "kaynak": "Kâşgarlı Mahmud, Divânu Lugâti't-Türk (\"abaçı\"). İzmir'den derlenen halk inançları üzerine çalışmalar.",
-    "kaynakUrl": "",
+    "kaynak": "Kure Ansiklopedisi, \"Umacı\" maddesi; çocukları korkutmak için anlatılan hayalî varlık (öcü) anlatıları.",
+    "kaynakUrl": "https://kureansiklopedi.com/tr/detay/umaci-d292c",
     "istatistik": {
       "tur": "Orta boy peri, kaotik kötü",
       "zs": "12",
@@ -1761,7 +1761,8 @@
       ]
     },
     "mitoloji": "Türk ve Anadolu",
-    "cevre": "Bozkır"
+    "cevre": "Bozkır",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/%C4%B0tbarak"
   },
   {
     "slug": "kormos",
@@ -1830,7 +1831,8 @@
       ]
     },
     "mitoloji": "Türk ve Anadolu",
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Kormos"
   },
   {
     "slug": "bukrek",
@@ -1907,7 +1909,8 @@
       ]
     },
     "mitoloji": "Türk ve Anadolu",
-    "cevre": "Yeraltı ve Harabe"
+    "cevre": "Yeraltı ve Harabe",
+    "kaynakUrl": "https://kureansiklopedi.com/tr/detay/turk-mitolojisinde-ejderha-motifi-7fa86"
   },
   {
     "slug": "arcura",
@@ -1980,7 +1983,8 @@
       ]
     },
     "mitoloji": "Türk ve Anadolu",
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/Ar%C3%A7ura"
   },
   {
     "slug": "yutpa",
@@ -2049,7 +2053,8 @@
       ]
     },
     "mitoloji": "Türk ve Anadolu",
-    "cevre": "Yeraltı ve Harabe"
+    "cevre": "Yeraltı ve Harabe",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/Abra_ve_Yutpa"
   },
   {
     "slug": "abra",
@@ -2118,7 +2123,8 @@
       ]
     },
     "mitoloji": "Türk ve Anadolu",
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/Abra_ve_Yutpa"
   },
   {
     "slug": "yel-iyesi",
@@ -2187,7 +2193,8 @@
       ]
     },
     "mitoloji": "Türk ve Anadolu",
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/Yel_%C4%B0yesi"
   },
   {
     "slug": "dag-iyesi",
@@ -2256,7 +2263,8 @@
       ]
     },
     "mitoloji": "Türk ve Anadolu",
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/%C4%B0ye"
   },
   {
     "slug": "carsamba-karisi",
@@ -2317,7 +2325,8 @@
       ]
     },
     "mitoloji": "Türk ve Anadolu",
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/%C3%87ar%C5%9Famba_kar%C4%B1s%C4%B1"
   },
   {
     "slug": "sangal",
@@ -2378,7 +2387,8 @@
         ]
       ]
     },
-    "cevre": "Yerleşim ve Gece"
+    "cevre": "Yerleşim ve Gece",
+    "kaynakUrl": "https://kureansiklopedi.com/tr/detay/turk-mitolojisinde-ejderha-motifi-7fa86"
   },
   {
     "slug": "kamos",
@@ -2435,7 +2445,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/Kamos"
   },
   {
     "slug": "kayisbacak",
@@ -2492,7 +2503,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUyari": "Bu varlığın anlatısı yalnızca halk sözlüğü niteliğindeki kaynaklarda bulundu. Akademik kaynaklarda \"kayış ayak\" adı, Dobruca Türklerinde loğusaya musallat olan bir yaratık olarak geçer; buradaki ayrıntılar doğrulanmadı."
   },
   {
     "slug": "merkut",
@@ -2553,7 +2565,8 @@
         ]
       ]
     },
-    "cevre": "Dağ"
+    "cevre": "Dağ",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/Markut"
   },
   {
     "slug": "alageyik",
@@ -2610,7 +2623,8 @@
         ]
       ]
     },
-    "cevre": "Orman"
+    "cevre": "Orman",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/Alageyik"
   },
   {
     "slug": "erbuke",
@@ -2671,7 +2685,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/List_of_Turkic_mythological_figures"
   },
   {
     "slug": "emegen",
@@ -2687,7 +2702,7 @@
       "Bir Emegen geçidi tutmuş, geçiş için ağır haraç ya da bir bilmece yarışı istiyor.",
       "Mağarada esir tutulan kervancıları Emegen uykudayken sessizce kurtarmak gerekiyor."
     ],
-    "kaynak": "Karaçay-Malkar Nart Destanları; Türk halk destanları.",
+    "kaynak": "Karaçay-Malkar Nart destanları; Koçak (2018), Aydın Türklük Bilgisi Dergisi 7 (Nart destanlarında Emegen).",
     "istatistik": {
       "tur": "Büyük dev, kaotik kötü",
       "zs": "14 (doğal zırh)",
@@ -2789,7 +2804,8 @@
         ]
       ]
     },
-    "cevre": "Yeraltı ve Harabe"
+    "cevre": "Yeraltı ve Harabe",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/%C3%87or"
   },
   {
     "slug": "ev-iyesi",
@@ -2846,7 +2862,8 @@
         ]
       ]
     },
-    "cevre": "Yerleşim ve Gece"
+    "cevre": "Yerleşim ve Gece",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/Ev_iyesi"
   },
   {
     "slug": "orman-iyesi",
@@ -2907,7 +2924,8 @@
         ]
       ]
     },
-    "cevre": "Orman"
+    "cevre": "Orman",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/%C4%B0ye"
   },
   {
     "slug": "gol-iyesi",
@@ -2968,7 +2986,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUyari": "İye inancı genel olarak kaynaklıdır, ama bu varlığın adına özgü bir kayıt bulamadık. Masada özgün bir uyarlama olarak ele al."
   },
   {
     "slug": "tas-iyesi",
@@ -3025,7 +3044,8 @@
         ]
       ]
     },
-    "cevre": "Yeraltı ve Harabe"
+    "cevre": "Yeraltı ve Harabe",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/%C4%B0ye"
   },
   {
     "slug": "kuyu-iyesi",
@@ -3078,7 +3098,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUyari": "İye inancı genel olarak kaynaklıdır, ama bu varlığın adına özgü bir kayıt bulamadık. Masada özgün bir uyarlama olarak ele al."
   },
   {
     "slug": "od-iyesi",
@@ -3135,7 +3156,8 @@
         ]
       ]
     },
-    "cevre": "Yerleşim ve Gece"
+    "cevre": "Yerleşim ve Gece",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/Od_iyesi"
   },
   {
     "slug": "yel-ana",
@@ -3196,7 +3218,8 @@
         ]
       ]
     },
-    "cevre": "Yerleşim ve Gece"
+    "cevre": "Yerleşim ve Gece",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/Yel_Ana"
   },
   {
     "slug": "kiymac",
@@ -3253,7 +3276,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUyari": "Bu varlığın adını ve anlatısını güvenilir bir kaynakta doğrulayamadık. Masada özgün bir yaratım olarak ele al, folklor bilgisi olarak aktarma."
   },
   {
     "slug": "kongur",
@@ -3310,7 +3334,8 @@
         ]
       ]
     },
-    "cevre": "Dağ"
+    "cevre": "Dağ",
+    "kaynakUyari": "Bu varlığın adını ve anlatısını güvenilir bir kaynakta doğrulayamadık. Masada özgün bir yaratım olarak ele al, folklor bilgisi olarak aktarma."
   },
   {
     "slug": "tepegol",
@@ -3367,7 +3392,8 @@
         ]
       ]
     },
-    "cevre": "Orman"
+    "cevre": "Orman",
+    "kaynakUrl": "https://tr.wikipedia.org/wiki/Demirk%C4%B1ynak"
   },
   {
     "slug": "kizil-yilki",
@@ -3420,7 +3446,8 @@
         ]
       ]
     },
-    "cevre": "Bozkır"
+    "cevre": "Bozkır",
+    "kaynakUyari": "Bu varlığın adını ve anlatısını güvenilir bir kaynakta doğrulayamadık. Masada özgün bir yaratım olarak ele al, folklor bilgisi olarak aktarma."
   },
   {
     "slug": "karakurt",
@@ -3477,7 +3504,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUyari": "Bu varlığın adını ve anlatısını güvenilir bir kaynakta doğrulayamadık. Masada özgün bir yaratım olarak ele al, folklor bilgisi olarak aktarma."
   },
   {
     "slug": "lamassu",
@@ -3538,7 +3566,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Lamassu"
   },
   {
     "slug": "humbaba",
@@ -3599,7 +3628,8 @@
         ]
       ]
     },
-    "cevre": "Orman"
+    "cevre": "Orman",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Humbaba"
   },
   {
     "slug": "anzu",
@@ -3660,7 +3690,8 @@
         ]
       ]
     },
-    "cevre": "Dağ"
+    "cevre": "Dağ",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Anz%C3%BB"
   },
   {
     "slug": "pazuzu",
@@ -3717,7 +3748,8 @@
         ]
       ]
     },
-    "cevre": "Yerleşim ve Gece"
+    "cevre": "Yerleşim ve Gece",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Pazuzu"
   },
   {
     "slug": "mushussu",
@@ -3778,7 +3810,8 @@
         ]
       ]
     },
-    "cevre": "Yerleşim ve Gece"
+    "cevre": "Yerleşim ve Gece",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Mu%C5%A1%E1%B8%ABu%C5%A1%C5%A1u"
   },
   {
     "slug": "minotor",
@@ -3839,7 +3872,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Minotaur"
   },
   {
     "slug": "medusa",
@@ -3900,7 +3934,8 @@
         ]
       ]
     },
-    "cevre": "Yeraltı ve Harabe"
+    "cevre": "Yeraltı ve Harabe",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Medusa"
   },
   {
     "slug": "himera",
@@ -3961,7 +3996,8 @@
         ]
       ]
     },
-    "cevre": "Dağ"
+    "cevre": "Dağ",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Chimera_(mythology)"
   },
   {
     "slug": "siren",
@@ -4014,7 +4050,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Siren_(mythology)"
   },
   {
     "slug": "hidra",
@@ -4071,7 +4108,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Lernaean_Hydra"
   },
   {
     "slug": "draugr",
@@ -4128,7 +4166,8 @@
         ]
       ]
     },
-    "cevre": "Yeraltı ve Harabe"
+    "cevre": "Yeraltı ve Harabe",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Draugr"
   },
   {
     "slug": "jormungand-yavrusu",
@@ -4189,7 +4228,8 @@
         ]
       ]
     },
-    "cevre": "Orman"
+    "cevre": "Orman",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Lindworm"
   },
   {
     "slug": "huldra",
@@ -4246,7 +4286,8 @@
         ]
       ]
     },
-    "cevre": "Orman"
+    "cevre": "Orman",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Hulder"
   },
   {
     "slug": "valkyrie",
@@ -4303,7 +4344,8 @@
         ]
       ]
     },
-    "cevre": "Yerleşim ve Gece"
+    "cevre": "Yerleşim ve Gece",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Valkyrie"
   },
   {
     "slug": "jotun",
@@ -4364,7 +4406,8 @@
         ]
       ]
     },
-    "cevre": "Dağ"
+    "cevre": "Dağ",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/J%C3%B6tunn"
   },
   {
     "slug": "leshy",
@@ -4425,7 +4468,8 @@
         ]
       ]
     },
-    "cevre": "Orman"
+    "cevre": "Orman",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Leshy"
   },
   {
     "slug": "rusalka",
@@ -4482,7 +4526,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Rusalka"
   },
   {
     "slug": "baba-yaga",
@@ -4543,7 +4588,8 @@
         ]
       ]
     },
-    "cevre": "Orman"
+    "cevre": "Orman",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Baba_Yaga"
   },
   {
     "slug": "domovoy",
@@ -4596,7 +4642,8 @@
         ]
       ]
     },
-    "cevre": "Dağ"
+    "cevre": "Dağ",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Domovoy"
   },
   {
     "slug": "zmey-gorynych",
@@ -4657,7 +4704,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Zmei_(Russian_folklore)"
   },
   {
     "slug": "sfenks",
@@ -4718,7 +4766,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
   },
   {
     "slug": "ammut",
@@ -4775,7 +4824,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Ammit"
   },
   {
     "slug": "serpopard",
@@ -4836,7 +4886,8 @@
         ]
       ]
     },
-    "cevre": "Bozkır"
+    "cevre": "Bozkır",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Serpopard"
   },
   {
     "slug": "usabti-muhafiz",
@@ -4889,7 +4940,8 @@
         ]
       ]
     },
-    "cevre": "Yeraltı ve Harabe"
+    "cevre": "Yeraltı ve Harabe",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Ushabti"
   },
   {
     "slug": "bennu",
@@ -4950,7 +5002,8 @@
         ]
       ]
     },
-    "cevre": "Bozkır"
+    "cevre": "Bozkır",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Bennu"
   },
   {
     "slug": "kitsune",
@@ -5007,7 +5060,8 @@
         ]
       ]
     },
-    "cevre": "Yerleşim ve Gece"
+    "cevre": "Yerleşim ve Gece",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Kitsune"
   },
   {
     "slug": "tengu",
@@ -5068,7 +5122,8 @@
         ]
       ]
     },
-    "cevre": "Orman"
+    "cevre": "Orman",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Tengu"
   },
   {
     "slug": "kappa",
@@ -5121,7 +5176,8 @@
         ]
       ]
     },
-    "cevre": "Deniz ve Su"
+    "cevre": "Deniz ve Su",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Kappa"
   },
   {
     "slug": "oni",
@@ -5182,7 +5238,8 @@
         ]
       ]
     },
-    "cevre": "Dağ"
+    "cevre": "Dağ",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Oni"
   },
   {
     "slug": "yuki-onna",
@@ -5239,7 +5296,8 @@
         ]
       ]
     },
-    "cevre": "Yerleşim ve Gece"
+    "cevre": "Yerleşim ve Gece",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Yuki-onna"
   },
   {
     "slug": "banshee",
@@ -5299,7 +5357,8 @@
           "9 m içindeki duyabilen tüm canlılar ZD 13 Dayanıklılık kurtarması atar; başarısızlık 21 (6d6) psişik hasar ve 1 tur korku verir."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Banshee"
   },
   {
     "slug": "kelpie",
@@ -5359,7 +5418,8 @@
           "Yakalanmış hedefi 9 m yüzerek derin suya sürükler."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Kelpie"
   },
   {
     "slug": "dullahan",
@@ -5419,7 +5479,8 @@
           "Yakın silah saldırısı (3 m erim): +7 isabet, 11 (2d6+4) kesici ve 7 (2d6) nekrotik hasar."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Dullahan"
   },
   {
     "slug": "selkie",
@@ -5479,7 +5540,8 @@
           "9 m içindeki 2 müttefike 1d8+3 geçici can puanı verir veya düşmanı ZD 13 Bilgelik testiyle 1 tur yatıştırır."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Selkie"
   },
   {
     "slug": "pooka",
@@ -5539,7 +5601,8 @@
           "9 m içindeki hedef ZD 13 Bilgelik kurtarmasını geçemezse 1 tur tepki alamaz ve dezavantajlı saldırır."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/P%C3%BAca"
   },
   {
     "slug": "manticore",
@@ -5599,7 +5662,8 @@
           "Yakın silah saldırısı: +5 isabet, 6 (1d6+3) kesici hasar."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Manticore"
   },
   {
     "slug": "simurg",
@@ -5663,7 +5727,8 @@
           "9 m koni içindeki müttefikler 4d8+6 can puanı iyileşir ve zehir/hastalıktan arınır."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Simurgh"
   },
   {
     "slug": "div-i-sefid",
@@ -5722,7 +5787,8 @@
           "6 m yarıçaplı alan yoğun sisle kaplanır; içindekiler ZD 15 Dayanıklılık testi geçemezse 1 tur körleşir."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Div-e_Sepid"
   },
   {
     "slug": "azhdaha",
@@ -5785,7 +5851,8 @@
           "9 m koni, ZD 16 Çeviklik kurtarması: başarısızlıkta 35 (10d6) ateş hasarı, başarıda yarısı."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Azhdaha"
   },
   {
     "slug": "gopatshah",
@@ -5899,7 +5966,8 @@
           "Yakın silah saldırısı: +6 isabet, 6 (1d4+4) delici + 7 (2d6) zehir hasarı."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Anansi"
   },
   {
     "slug": "grootslang",
@@ -5962,7 +6030,8 @@
           "Hedef ZD 16 Güç kurtarmasını geçemezse yakalanır ve her tur başında 14 (2d8+5) ezici hasar alır."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Grootslang"
   },
   {
     "slug": "impundulu",
@@ -6021,7 +6090,8 @@
           "18 m düz çizgide elektrik boşaltır; ZD 14 Çeviklik kurtarması, başarısızlıkta 24 (7d6) yıldırım hasarı."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Lightning_bird"
   },
   {
     "slug": "mokele-mbembe",
@@ -6076,7 +6146,8 @@
           "6 m çevredeki küçük tekneleri sarsar; ayakta kalanlar ZD 14 Çeviklik testi atar."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Mokele-mbembe"
   },
   {
     "slug": "adaro",
@@ -6131,7 +6202,8 @@
           "Yakın veya fırlatma (9/27 m): +6 isabet, 8 (1d8+4) delici hasar."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Adaro"
   },
   {
     "slug": "camazotz",
@@ -6194,7 +6266,8 @@
           "9 m konide ZD 14 Dayanıklılık testi; başarısızlıkta 14 (4d6) gök gürültüsü hasarı ve sıradan meşaleler söner."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Camazotz"
   },
   {
     "slug": "ahuizotl",
@@ -6253,7 +6326,8 @@
           "Yakın silah saldırısı: +5 isabet, 8 (1d10+3) delici hasar."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Ahuizotl"
   },
   {
     "slug": "cipactli",
@@ -6316,7 +6390,8 @@
           "Yakın silah saldırısı: +8 isabet, 14 (2d8+5) ezici hasar."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Cipactli"
   },
   {
     "slug": "chaneque",
@@ -6371,7 +6446,8 @@
           "9 m içindeki hedef ZD 12 Bilgelik kurtarması atar; başarısızlıkta 1 tur boyunca rastgele bir yöne hareket eder."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Chaneque"
   },
   {
     "slug": "quetzalcoatl-elcisi",
@@ -6430,6 +6506,7 @@
           "Yakın silah saldırısı: +7 isabet, 12 (2d6+5) ezici hasar."
         ]
       ]
-    }
+    },
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Quetzalc%C5%8D%C4%81tl"
   }
 ]

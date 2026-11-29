@@ -1,20 +1,92 @@
-// D&D 5e SRD 5.1 (CC BY 4.0) 12 temel sınıf Türkçe başvuru verisi.
+// D&D 5e SRD 5.1 (CC BY 4.0) 12 temel sınıf Türkçe başvuru verisi ve detay bilgileri.
 
 export const ROLLER = ['Tümü', 'Ön saf', 'Destek', 'Büyücü', 'Keşif ve gizlilik'];
 
 export const SINIFLAR = [
-  { en: 'Barbarian', tr: 'Barbar', rol: 'Ön saf', canZari: 'd12', ana: 'Güç', kurtarma: 'GÜÇ, DAY', zirh: 'Hafif, orta zırh, kalkan', gorsel: 'barbar.jpg', ozet: 'Öfke (Rage) ile fiziksel hasara direnç kazanır, en yüksek can puanına sahip ön saf savaşçısıdır.', kime: 'Doğrudan öne atılıp yüksek hasar almak ve vermek isteyenlere.' },
-  { en: 'Bard', tr: 'Ozan', rol: 'Destek', canZari: 'd8', ana: 'Karizma', kurtarma: 'ÇEV, KAR', zirh: 'Hafif zırh', gorsel: 'ozan.jpg', ozet: 'Ozan İlhamı ile müttefiklere zar bonusu verir; çok yönlü büyüler ve yüksek sosyal beceriler taşır.', kime: 'Konuşmayı, iknayı ve takım arkadaşlarını güçlendirmeyi sevenlere.' },
-  { en: 'Cleric', tr: 'Rahip', rol: 'Destek', canZari: 'd8', ana: 'Bilgelik', kurtarma: 'BİL, KAR', zirh: 'Hafif, orta zırh, kalkan', gorsel: 'rahip.jpg', ozet: 'İyileştirme, koruma ve ilahi büyülerle grubu ayakta tutar; zırhlı olduğu için ön safta da durabilir.', kime: 'Hem büyü yapıp hem grubu koruyup iyileştirmek isteyenlere.' },
-  { en: 'Druid', tr: 'Druid', rol: 'Destek', canZari: 'd8', ana: 'Bilgelik', kurtarma: 'ZEK, BİL', zirh: 'Hafif, orta zırh, kalkan (metal dışı)', gorsel: 'druid.jpg', ozet: 'Doğa büyüleri ve Vahşi Biçim (hayvana dönüşme) ile keşif, alan kontrolü ve iyileştirme yapar.', kime: 'Doğa teması ve hayvana dönüşerek farklı roller üstlenmek isteyenlere.' },
-  { en: 'Fighter', tr: 'Savaşçı', rol: 'Ön saf', canZari: 'd10', ana: 'Güç veya Çeviklik', kurtarma: 'GÜÇ, DAY', zirh: 'Tüm zırhlar ve kalkanlar', gorsel: 'savasci.jpg', ozet: 'Dövüş Stili, İkinci Nefes ve Eylem Patlaması ile her silah türünde güvenilir, öğrenmesi en kolay sınıf.', kime: 'İlk kez oynayanlara ve saf dövüş ustalığı arayanlara.' },
-  { en: 'Monk', tr: 'Keşiş', rol: 'Keşif ve gizlilik', canZari: 'd8', ana: 'Çeviklik ve Bilgelik', kurtarma: 'GÜÇ, ÇEV', zirh: 'Zırhsız Savunma', gorsel: 'kesis.jpg', ozet: 'Zırhsız yüksek hareket hızı, çıplak elle ardışık saldırılar ve Ki puanlarıyla çevik dövüşür.', kime: 'Savaş alanında hızla yer değiştirip dövüş sanatları oynamak isteyenlere.' },
-  { en: 'Paladin', tr: 'Paladin', rol: 'Ön saf', canZari: 'd10', ana: 'Güç ve Karizma', kurtarma: 'BİL, KAR', zirh: 'Tüm zırhlar ve kalkanlar', gorsel: 'paladin.jpg', ozet: 'Ağır zırh, El Koyma ile iyileştirme ve İlahi Darbe (Divine Smite) ile patlayıcı yakın dövüş hasarı.', kime: 'Hem tanklık yapıp hem iyileştirme ve güçlü tek darbe isteyenlere.' },
-  { en: 'Ranger', tr: 'Korucu', rol: 'Keşif ve gizlilik', canZari: 'd10', ana: 'Çeviklik ve Bilgelik', kurtarma: 'GÜÇ, ÇEV', zirh: 'Hafif, orta zırh, kalkan', gorsel: 'korucu.jpg', ozet: 'İz sürme, menzilli okçuluk, doğa büyüleri ve yaban ortamında hayatta kalma uzmanı.', kime: 'Okçu, izci ve doğa rehberi karakter kurmak isteyenlere.' },
-  { en: 'Rogue', tr: 'Düzenbaz', rol: 'Keşif ve gizlilik', canZari: 'd8', ana: 'Çeviklik', kurtarma: 'ÇEV, ZEK', zirh: 'Hafif zırh', gorsel: 'duzenbaz.jpg', ozet: 'Sinsi Saldırı ile yüksek tek hedef hasarı; tuzak, kilit açma ve gizlilikte grubun gözü kulağıdır.', kime: 'Kurnazlık, gizlilik ve beceri testlerinde parlamak isteyenlere.' },
-  { en: 'Sorcerer', tr: 'Sihirbaz', rol: 'Büyücü', canZari: 'd6', ana: 'Karizma', kurtarma: 'DAY, KAR', zirh: 'Yok', gorsel: 'efsuncu.jpg', ozet: 'Doğuştan gelen büyü gücü ve Metabüyü ile büyülerini hızlandırır, uzatır veya ikizler.', kime: 'Az ama güçlü büyüleri esnek biçimde büküp patlatmak isteyenlere.' },
-  { en: 'Warlock', tr: 'Büyübağlı', rol: 'Büyücü', canZari: 'd8', ana: 'Karizma', kurtarma: 'BİL, KAR', zirh: 'Hafif zırh', gorsel: 'kara-buyucu.jpg', ozet: 'Kısa dinlenmede yenilenen büyü yuvaları, Esrarengiz Işın ve kadim bir varlıkla yapılan anlaşma.', kime: 'Karanlık/gizemli hikâye ve kısa dinlenmede yenilenen büyü isteyenlere.' },
-  { en: 'Wizard', tr: 'Büyücü', rol: 'Büyücü', canZari: 'd6', ana: 'Zekâ', kurtarma: 'ZEK, BİL', zirh: 'Yok', gorsel: 'buyucu.jpg', ozet: 'En geniş büyü listesine ve ritüel esnekliğine sahip bilgin; her duruma uygun bir büyüsü vardır.', kime: 'Plan yapmayı, büyü kitabı toplamayı ve alan kontrolünü sevenlere.' },
+  {
+    slug: 'barbar', karakterId: 'barbar', en: 'Barbarian', tr: 'Barbar', rol: 'Ön saf', canZari: 'd12', ana: 'Güç', kurtarma: 'GÜÇ, DAY', zirh: 'Hafif, orta zırh, kalkan', gorsel: 'barbar.jpg',
+    ozet: 'Öfke (Rage) ile fiziksel hasara direnç kazanır, en yüksek can puanına sahip ön saf savaşçısıdır.',
+    kime: 'Doğrudan öne atılıp yüksek hasar almak ve vermek isteyenlere.',
+    ozellikler: ['1. Seviye — Öfke (Rage): Bonus eylemle başlar; kesici, delici, ezici hasara direnç ve yakın dövüş hasar bonusu.', '1. Seviye — Zırhsız Savunma: Zırh giymiyorken ZS = 10 + ÇEV + DAY.', '2. Seviye — Pervasız Saldırı & Tehlike Hissi: Saldırılarda avantaj alma seçeneği ve tuzak/alan etkilerinde ÇEV kurtarma avantajı.'],
+    ipuclari: ['Öfke sürerken her tur ya saldır ya da hasar al; aksi halde öfke söner.', 'En yüksek puanlarını Güç ve Dayanıklılığa ver; kalkanla zırhsız savunmanı daha da yükseltebilirsin.'],
+  },
+  {
+    slug: 'ozan', karakterId: 'ozan', en: 'Bard', tr: 'Ozan', rol: 'Destek', canZari: 'd8', ana: 'Karizma', kurtarma: 'ÇEV, KAR', zirh: 'Hafif zırh', gorsel: 'ozan.jpg',
+    ozet: 'Ozan İlhamı ile müttefiklere zar bonusu verir; çok yönlü büyüler ve yüksek sosyal beceriler taşır.',
+    kime: 'Konuşmayı, iknayı ve takım arkadaşlarını güçlendirmeyi sevenlere.',
+    ozellikler: ['1. Seviye — Ozan İlhamı (d6): Bonus eylemle bir müttefikin saldırı, beceri veya kurtarma zarına ekleyebileceği ilham zarı.', '1. Seviye — Büyü Yapma (KAR): İyileştirme, kontrol ve yanılsama büyüleri.', '2. Seviye — Her İşin Ustası & Dinlenme Ezgisi: Uzman olmadığın becerilere yarım yeterlilik bonusu.'],
+    ipuclari: ['Ozan İlhamı\'nı saklama; zorlu bir kurtarma veya saldırı öncesi takım arkadaşlarına ver.', 'İyileştirici Söz (Healing Word) büyüsü düşmüş bir müttefiki uzaktan bonus eylemle ayağa kaldırır.'],
+  },
+  {
+    slug: 'rahip', karakterId: 'rahip', en: 'Cleric', tr: 'Rahip', rol: 'Destek', canZari: 'd8', ana: 'Bilgelik', kurtarma: 'BİL, KAR', zirh: 'Hafif, orta zırh, kalkan', gorsel: 'rahip.jpg',
+    ozet: 'İyileştirme, koruma ve ilahi büyülerle grubu ayakta tutar; zırhlı olduğu için ön safta da durabilir.',
+    kime: 'Hem büyü yapıp hem grubu koruyup iyileştirmek isteyenlere.',
+    ozellikler: ['1. Seviye — İlahi Alan (SRD: Yaşam Alanı): Ağır zırh yeterliliği ve iyileştirme büyülerinde ek can bonusu.', '1. Seviye — Büyü Yapma (BİL): Her uzun dinlenmede tüm rahip listesinden yeni büyüler hazırlayabilirsin.', '2. Seviye — İlahi Güç Aktarımı: Ölümsüzleri Kovma veya Yaşamı Koruma ile toplu şifa.'],
+    ipuclari: ['Sadece iyileştirici değilsin; Kutsama (Bless) ve Kılavuz Işın (Guiding Bolt) savaşın kaderini çevirir.', 'Her sabah (uzun dinlenme sonrası) maceraya göre büyü listeni değiştirebilirsin.'],
+  },
+  {
+    slug: 'druid', karakterId: 'druid', en: 'Druid', tr: 'Druid', rol: 'Destek', canZari: 'd8', ana: 'Bilgelik', kurtarma: 'ZEK, BİL', zirh: 'Hafif, orta zırh, kalkan (metal dışı)', gorsel: 'druid.jpg',
+    ozet: 'Doğa büyüleri ve Vahşi Biçim (hayvana dönüşme) ile keşif, alan kontrolü ve iyileştirme yapar.',
+    kime: 'Doğa teması ve hayvana dönüşerek farklı roller üstlenmek isteyenlere.',
+    ozellikler: ['1. Seviye — Druidce & Büyü Yapma (BİL): Doğa, alan kontrolü ve iyileştirme büyüleri.', '2. Seviye — Vahşi Biçim (Wild Shape): Gördüğün hayvanlara dönüşerek keşif veya dövüş yapma.', '2. Seviye — Druid Çemberi (SRD: Toprak Çemberi): Kısa dinlenmede büyü yuvası yenileme.'],
+    ipuclari: ['Vahşi Biçim sadece savaş için değildir; küçük bir kedi veya fare olup gözcülük yapabilirsin.', 'Dolaştırma (Entangle) gibi alan kontrolü büyüleri grubuna büyük avantaj sağlar.'],
+  },
+  {
+    slug: 'savasci', karakterId: 'savasci', en: 'Fighter', tr: 'Savaşçı', rol: 'Ön saf', canZari: 'd10', ana: 'Güç veya Çeviklik', kurtarma: 'GÜÇ, DAY', zirh: 'Tüm zırhlar ve kalkanlar', gorsel: 'savasci.jpg',
+    ozet: 'Dövüş Stili, İkinci Nefes ve Eylem Patlaması ile her silah türünde güvenilir, öğrenmesi en kolay sınıf.',
+    kime: 'İlk kez oynayanlara ve saf dövüş ustalığı arayanlara.',
+    ozellikler: ['1. Seviye — Dövüş Stili: Savunma, Düello, Okçuluk veya Çift Silah uzmanlığı.', '1. Seviye — İkinci Nefes (Second Wind): Bonus eylemle 1d10 + seviye can yenileme (kısa dinlenmede yenilenir).', '2. Seviye — Eylem Patlaması (Action Surge): Turunda fazladan bir tam eylem hakkı!'],
+    ipuclari: ['FRP\'ye ilk kez başlıyorsan en rahat öğrenilen ve her masada parlayan sınıftır.', 'Hem yakın dövüş hem okçuluk için harika çalışır; kısa dinlenmelerde tüm güçlerin yenilenir.'],
+  },
+  {
+    slug: 'kesis', karakterId: 'kesis', en: 'Monk', tr: 'Keşiş', rol: 'Keşif ve gizlilik', canZari: 'd8', ana: 'Çeviklik ve Bilgelik', kurtarma: 'GÜÇ, ÇEV', zirh: 'Zırhsız Savunma', gorsel: 'kesis.jpg',
+    ozet: 'Zırhsız yüksek hareket hızı, çıplak elle ardışık saldırılar ve Ki puanlarıyla çevik dövüşür.',
+    kime: 'Savaş alanında hızla yer değiştirip dövüş sanatları oynamak isteyenlere.',
+    ozellikler: ['1. Seviye — Zırhsız Savunma: ZS = 10 + ÇEV + BİL.', '1. Seviye — Dövüş Sanatları: Çeviklik ile silahsız saldırı ve bonus eylemle ek yumruk.', '2. Seviye — Ki Puanları & Zırhsız Hareket: Darbe Yağmuru, Sabırlı Savunma ve +3 m hız.'],
+    ipuclari: ['Düşmanların ortasında sabit tanklık yapmak yerine yüksek hızınla vur-kaç oyna.', 'Ki puanların kısa dinlenmede tamamen yenilenir; harcamaktan çekinme.'],
+  },
+  {
+    slug: 'paladin', karakterId: 'sovalye', en: 'Paladin', tr: 'Paladin', rol: 'Ön saf', canZari: 'd10', ana: 'Güç ve Karizma', kurtarma: 'BİL, KAR', zirh: 'Tüm zırhlar ve kalkanlar', gorsel: 'paladin.jpg',
+    ozet: 'Ağır zırh, El Koyma ile iyileştirme ve İlahi Darbe (Divine Smite) ile patlayıcı yakın dövüş hasarı.',
+    kime: 'Hem tanklık yapıp hem iyileştirme ve güçlü tek darbe isteyenlere.',
+    ozellikler: ['1. Seviye — İlahi His & Şifa Eli (Lay on Hands): Seviye × 5 puanlık esnek iyileştirme havuzu.', '2. Seviye — Dövüş Stili & İlahi Darbe (Divine Smite): İsabet eden saldırıya büyü yuvası harcayıp +2d8 ışınım hasarı ekleme.', '3. Seviye — Kutsal Yemin (SRD: Adanmışlık Yemini).'],
+    ipuclari: ['İlahi Darbe\'yi saldırı isabet ettikten sonra (özellikle kritik 20 attığında!) kullanırsan büyü yuvan asla boşa gitmez.', 'Şifa Eli\'nden 1 puan bile harcasan bilinci kapalı bir arkadaşını hemen ayağa kaldırabilirsin.'],
+  },
+  {
+    slug: 'korucu', karakterId: 'korucu', en: 'Ranger', tr: 'Korucu', rol: 'Keşif ve gizlilik', canZari: 'd10', ana: 'Çeviklik ve Bilgelik', kurtarma: 'GÜÇ, ÇEV', zirh: 'Hafif, orta zırh, kalkan', gorsel: 'korucu.jpg',
+    ozet: 'İz sürme, menzilli okçuluk, doğa büyüleri ve yaban ortamında hayatta kalma uzmanı.',
+    kime: 'Okçu, izci ve doğa rehberi karakter kurmak isteyenlere.',
+    ozellikler: ['1. Seviye — Gözde Düşman & Doğa Kâşifi: Belirli arazi ve yaratık türlerinde iz sürme ve rehberlik avantajı.', '2. Seviye — Dövüş Stili (Okçuluk +2 isabet) & Doğa Büyüleri (Avcı İşareti vb.).', '3. Seviye — Korucu Arketipi (SRD: Avcı).'],
+    ipuclari: ['Avcı İşareti (Hunter\'s Mark) büyüsü her isabetli okuna +1d6 hasar ekler.', 'Yolculuk ve keşif sahnelerinde grubun en değerli rehberisin; GM\'e çevre ipuçları sormayı unutma.'],
+  },
+  {
+    slug: 'duzenbaz', karakterId: 'duzenbaz', en: 'Rogue', tr: 'Düzenbaz', rol: 'Keşif ve gizlilik', canZari: 'd8', ana: 'Çeviklik', kurtarma: 'ÇEV, ZEK', zirh: 'Hafif zırh', gorsel: 'duzenbaz.jpg',
+    ozet: 'Sinsi Saldırı ile yüksek tek hedef hasarı; tuzak, kilit açma ve gizlilikte grubun gözü kulağıdır.',
+    kime: 'Kurnazlık, gizlilik ve beceri testlerinde parlamak isteyenlere.',
+    ozellikler: ['1. Seviye — Uzmanlık (Expertise): Seçtiğin 2 beceride çifte yeterlilik bonusu.', '1. Seviye — Sinsi Saldırı (Sneak Attack): Avantajın varsa veya hedefin yanında müttefikin duruyorsa +1d6 ek hasar.', '2. Seviye — Kurnaz Eylem (Cunning Action): Bonus eylemle Depar, Geri Çekilme veya Saklanma.'],
+    ipuclari: ['Sinsi Saldırı için mutlaka saklanman gerekmez; ön saf arkadaşının yanındaki düşmana vurman da yeterlidir!', 'Kurnaz Eylem sayesinde vurup hemen siperin arkasına çekilebilirsin.'],
+  },
+  {
+    slug: 'sihirbaz', karakterId: 'efsuncu', en: 'Sorcerer', tr: 'Sihirbaz', rol: 'Büyücü', canZari: 'd6', ana: 'Karizma', kurtarma: 'DAY, KAR', zirh: 'Yok', gorsel: 'efsuncu.jpg',
+    ozet: 'Doğuştan gelen büyü gücü ve Metabüyü ile büyülerini hızlandırır, uzatır veya ikizler.',
+    kime: 'Az ama güçlü büyüleri esnek biçimde büküp patlatmak isteyenlere.',
+    ozellikler: ['1. Seviye — Büyücülük Kökeni (SRD: Ejder Soyu): Zırhsız ZS = 13 + ÇEV ve her seviyede +1 CP.', '2. Seviye — Büyü Kaynağı (Sorcery Points): Puanları büyü yuvasına çevirme.', '3. Seviye — Metabüyü: Hızlandırılmış, İkizlenmiş veya Gizli Büyü ile kuralları esnetme.'],
+    ipuclari: ['Bildiğin büyü sayısı sınırlıdır; hem saldırı hem savunma (Kalkan) hem sosyal bir büyü seçerek dengeli bir liste kur.', 'Dayanıklılık kurtarma yeterliliğin sayesinde odaklanma (Concentration) büyülerini kolay kolay kaybetmezsin.'],
+  },
+  {
+    slug: 'buyubagli', karakterId: 'antlasmaci', en: 'Warlock', tr: 'Büyübağlı', rol: 'Büyücü', canZari: 'd8', ana: 'Karizma', kurtarma: 'BİL, KAR', zirh: 'Hafif zırh', gorsel: 'kara-buyucu.jpg',
+    ozet: 'Kısa dinlenmede yenilenen büyü yuvaları, Esrarengiz Işın ve kadim bir varlıkla yapılan anlaşma.',
+    kime: 'Karanlık/gizemli hikâye ve kısa dinlenmede yenilenen büyü isteyenlere.',
+    ozellikler: ['1. Seviye — Öte Dünya Hamisi (SRD: İblis) & Antlaşma Büyüsü: Büyü yuvaların kısa dinlenmede yenilenir.', '1. Seviye — Esrarengiz Işın (Eldritch Blast): Güçlü ve güvenilir temel büyü saldırısı.', '2. Seviye — Esrarengiz Çağrılar (Invocations): Büyülerini kalıcı pasif güçlerle özelleştirme.'],
+    ipuclari: ['Az büyü yuvan var diye çekinme; kısa dinlenme aldığında hepsi en yüksek seviyeden geri gelir.', 'Haminle yaptığın anlaşma GM için harika bir rol yapma ve hikâye kancasıdır.'],
+  },
+  {
+    slug: 'buyucu', karakterId: 'buyucu', en: 'Wizard', tr: 'Büyücü', rol: 'Büyücü', canZari: 'd6', ana: 'Zekâ', kurtarma: 'ZEK, BİL', zirh: 'Yok', gorsel: 'buyucu.jpg',
+    ozet: 'En geniş büyü listesine ve ritüel esnekliğine sahip bilgin; her duruma uygun bir büyüsü vardır.',
+    kime: 'Plan yapmayı, büyü kitabı toplamayı ve alan kontrolünü sevenlere.',
+    ozellikler: ['1. Seviye — Büyü Kitabı & Ritüel Büyü: Kitabındaki ritüel büyüleri yuva harcamadan (10 dk sürede) yapabilirsin.', '1. Seviye — Gizemli Yenilenme (Arcane Recovery): Günde bir kez kısa dinlenmede büyü yuvası geri kazanma.', '2. Seviye — Gizemli Gelenek (SRD: Çağrışım / Evocation Okulu).'],
+    ipuclari: ['Can puanın düşüktür; Büyücü Zırhı (Mage Armor) ve Kalkan (Shield) büyüleri hayatta kalmanın anahtarıdır.', 'Macerada bulduğun büyü parşömenlerini kitabına geçirerek repertuvarını sınırsız büyütebilirsin.'],
+  },
 ];
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
@@ -27,8 +99,8 @@ export function sinifSuz(rol = 'Tümü') {
 
 export function sinifKartHtml(s) {
   return `<div class="span-6"><div class="ui ui-panel statblock">
-<img class="sinif-gorsel" src="../../img/pd/${esc(s.gorsel)}" alt="${esc(s.tr)} (${esc(s.en)}) klasik kamu malı illüstrasyonu" width="520" height="320" loading="lazy">
-<p class="statblock__name">${esc(s.tr)} <span class="muted">(${esc(s.en)})</span></p>
+<a href="${esc(s.slug)}/" aria-label="${esc(s.tr)} detay sayfası"><img class="sinif-gorsel" src="../../img/pd/${esc(s.gorsel)}" alt="${esc(s.tr)} (${esc(s.en)}) klasik kamu malı illüstrasyonu" width="520" height="320" loading="lazy"></a>
+<p class="statblock__name"><a href="${esc(s.slug)}/" style="color:inherit;text-decoration:none;">${esc(s.tr)} <span class="muted">(${esc(s.en)})</span></a></p>
 <p class="statblock__type">${esc(s.rol)} · Can zarı: ${esc(s.canZari)}</p>
 <dl class="statblock__core">
   <div><dt>Birincil</dt><dd>${esc(s.ana)}</dd></div>
@@ -37,5 +109,9 @@ export function sinifKartHtml(s) {
 </dl>
 <p>${esc(s.ozet)}</p>
 <p class="t-small muted"><b>Kime uygun?</b> ${esc(s.kime)}</p>
+<div class="btn-row" style="margin-top:var(--s-2);">
+  <a class="btn btn--primary" href="${esc(s.slug)}/">${esc(s.tr)} detayları</a>
+  <a class="btn btn--secondary" href="../karakter/?sinif=${esc(s.karakterId)}">Karakter oluştur</a>
+</div>
 </div></div>`;
 }

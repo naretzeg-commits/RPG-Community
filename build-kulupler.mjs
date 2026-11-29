@@ -1,12 +1,24 @@
 // Kullanım: node build-kulupler.mjs  →  kulupler/index.html (harita) ve kulupler/<il>/index.html (il sayfaları)
 // Veri: data/kulupler.json (onaylanmış kulüpler), data/turkiye-iller.json (tools/harita-uret.mjs üretir).
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
-const EPOSTA = 'kulupler@rpgcommunity.example'; // TODO: gerçek başvuru adresi; şu an yer tutucu
+const EPOSTA = 'rpgcommunitytr@gmail.com';
 const DISCORD = 'https://discord.gg/W9HGQgy';
 const harita = JSON.parse(readFileSync('data/turkiye-iller.json', 'utf8'));
 const kulupler = JSON.parse(readFileSync('data/kulupler.json', 'utf8'));
+// İl fotoğrafları: img/foto/il-<plaka>.jpg (Van için Akdamar fotoğrafı); atıflar data/foto-atiflar.json
+const efsaneIl = new Map();
+for (const e of JSON.parse(readFileSync('data/efsaneler.json', 'utf8')).efsaneler) efsaneIl.set(e.il, [...(efsaneIl.get(e.il) ?? []), e]);
+const efsaneBag = (plaka) => { const l = efsaneIl.get(plaka); return l ? `<p class="t-small"><b>Bu ilin efsaneleri:</b> ${l.map((e) => `<a class="link" href="../../efsaneler/#e-${esc(e.id)}">${esc(e.baslik)}</a>`).join(', ')}.</p>` : ''; };
+const fotoAtif = new Map(JSON.parse(readFileSync('data/foto-atiflar.json', 'utf8')).map((f) => [f.dosya, f]));
+const ilFotoDosya = (plaka) => [`img/foto/il-${plaka}.jpg`, plaka === 65 ? 'img/foto/akdamar.jpg' : null].find((d) => d && existsSync(d) && fotoAtif.has(d));
+const ilFoto = (plaka, ad) => {
+  const d = ilFotoDosya(plaka);
+  if (!d) return '';
+  const f = fotoAtif.get(d);
+  return `<figure class="mit-foto"><img src="../../${d}" alt="${esc(ad)} manzarası" width="1280" height="720" loading="lazy"><figcaption class="t-small muted">Fotoğraf: ${esc(f.yazar)}, <a class="link" href="${esc(f.kaynak)}" rel="noopener">${esc(f.lisans)}</a></figcaption></figure>`;
+};
 
 // Kendi kendini kontrol: her kulüp geçerli bir il plakası ve zorunlu alanlarla gelmeli.
 const plakalar = new Set(harita.iller.map((i) => i.plaka));
@@ -176,9 +188,12 @@ ${yollar}
     </div>
   </section>`;
 
+const efsaneVeri = {};
+for (const [pl, l] of efsaneIl) efsaneVeri[pl] = l.map((e) => ({ id: e.id, baslik: e.baslik }));
 const script = `<script type="application/json" id="kulup-verisi">${JSON.stringify(kulupler).replace(/</g, '\\u003c')}</script>
 <script type="module">
 const veri = JSON.parse(document.getElementById('kulup-verisi').textContent);
+const efsaneler = ${JSON.stringify(efsaneVeri).replace(/</g, '\u003c')};
 const yollar = [...document.querySelectorAll('#tr-harita path')];
 const panel = document.getElementById('il-panel');
 const ilSecici = document.getElementById('harita-il');
@@ -216,7 +231,7 @@ function genel() {
   const aktif = suzVeri();
   const s = boya();
   panel.innerHTML = aktif.length
-    ? '<p class="statblock__name">' + aktif.length + ' kulüp</p><p>' + s.size + ' ilde kayıtlı. Bir il seç.</p>'
+    ? '<p class="statblock__name">' + aktif.length + ' kulüp</p><p>' + s.size + ' ilde kayıtlı. Bir il seç.</p><p class="t-small">İlinin efsanelerini de seçince görürsün: <a class="link" href="../efsaneler/">Anadolu efsane haritası</a>.</p>'
     : '<p class="statblock__name">Eşleşen kulüp yok</p><p>Filtreyi temizleyebilir ya da kulübünü ekleyebilirsin.</p><p><a class="link" href="#ekle">Kulübünü ekle</a></p>';
 }
 function sec(plaka) {
@@ -245,8 +260,10 @@ function sec(plaka) {
       yakinHtml = '<p class="t-small muted">En yakın kayıtlı iller: ' + dolu.map((x) => '<a class="link" href="#il=' + x.pl + '" data-yakin="' + x.pl + '">' + esc(x.ad) + '</a>').join(', ') + '.</p>';
     }
   }
+  const ef = efsaneler[plaka] || [];
+  const efHtml = ef.length ? '<p class="t-small"><b>Bu ilin efsaneleri:</b> ' + ef.map((e) => '<a class="link" href="../efsaneler/#e-' + esc(e.id) + '">' + esc(e.baslik) + '</a>').join(', ') + '.</p>' : '';
   panel.innerHTML = '<p class="statblock__name">' + esc(p.dataset.ad) + '</p>'
-    + (liste.length ? liste.map(kart).join('') : '<p>Bu ilde kayıtlı kulüp yok.</p>' + yakinHtml + '<p><a class="link" href="#ekle" id="bu-il-ekle">Bu ile kulüp ekle</a></p>');
+    + (liste.length ? liste.map(kart).join('') : '<p>Bu ilde kayıtlı kulüp yok.</p>' + yakinHtml + '<p><a class="link" href="#ekle" id="bu-il-ekle">Bu ile kulüp ekle</a></p>') + efHtml;
   for (const a of panel.querySelectorAll('a[data-yakin]')) {
     a.addEventListener('click', (e) => { e.preventDefault(); sec(Number(a.dataset.yakin)); });
   }
@@ -323,6 +340,8 @@ for (const [plaka, liste] of ilGruplari) {
           <p><a class="link" href="../#il=${plaka}">Tüm harita</a></p>
           <h1 id="h">${esc(ad)}'de FRP kulüpleri</h1>
           <p class="t-lead">${esc(ad)}'de masaüstü rol yapma ve kutu oyunu oynayabileceğin ${ayrik}, dernek ve mekân.</p>
+          ${ilFoto(plaka, ad)}
+          ${efsaneBag(plaka)}
           ${liste.map((k) => kartHtml(k, `../?duzelt=${k.id}#ekle`)).join('\n          ')}
         </div>
         <div class="span-4">

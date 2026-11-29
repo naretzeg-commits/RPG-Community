@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { SINIFLAR, BUYULER, suz, buyuKitabiHtml } from '../assets/tools/buyuler.js';
 
-assert.equal(BUYULER.length, 120, '120 temel SRD büyüsü olmalı');
+assert.equal(BUYULER.length, 144, '144 temel SRD büyüsü olmalı');
 const enler = new Set(BUYULER.map((b) => b.en));
 assert.equal(enler.size, BUYULER.length, 'yinelenen büyü olmamalı');
 

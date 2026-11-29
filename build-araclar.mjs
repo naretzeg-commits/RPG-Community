@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { generateDnd5eNpc } from './assets/tools/npc.js';
 import { generateBalanced5eChestLoot, COIN_NAMES } from './assets/tools/loot.js';
 import { terimle } from './assets/tools/terimler.js';
+import { SINIFLAR as SRD_SINIFLAR } from './assets/tools/siniflar.js';
 
 const npc = readFileSync('araclar/npc/index.html', 'utf8');
 const bas = npc.slice(0, npc.indexOf('<main id="top">'));
@@ -18,8 +19,10 @@ const kabuk = ({ baslik, aciklama, og, govde, script = '', yol }) => {
   let a = alt;
   let s = son;
   if (yol === '../') { // araclar/ düzeyi: bir seviye yukarı
-    for (const t of [b, a, s]) void t;
     const k = (x) => x.replaceAll('../../', '../');
+    b = k(b); a = k(a); s = k(s);
+  } else if (yol === '../../../') { // araclar/siniflar/<slug>/ düzeyi: üç seviye yukarı
+    const k = (x) => x.replaceAll('../../', '../../../');
     b = k(b); a = k(a); s = k(s);
   }
   return `${b}<main id="top">\n${govde}\n${a}${script}${s}`;
@@ -61,8 +64,8 @@ function ciz(h, baslik) {
   const paralar = Object.entries(h.coins).filter(([, n]) => n > 0);
   const gorsel = baslik === 'Zindan sandığı' ? '../../img/hazine-sandik.jpg' : '../../img/hazine-ganimet.jpg';
   const gorselAlt = baslik === 'Zindan sandığı'
-    ? 'Meşale ışığında altın, mücevher ve parşömen dolu açık ahşap zindan sandığı'
-    : 'Taş zemin üzerinde düşman ganimeti: hançer, kese, iksir şişesi ve yüzük';
+    ? 'Arthur Rackham kamu malı fantezi illüstrasyonu: hazine koruyucusu sahnesi'
+    : 'Pieter van der Heyden (1558) kamu malı gravürü: para keseleri ve sandıklar mücadelesi';
   $('hazine-kart').innerHTML = \`<div class="ui ui-panel statblock">
 <img class="hazine-gorsel" src="\${gorsel}" alt="\${gorselAlt}" width="800" height="450">
 <p class="statblock__name">\${esc(baslik)}</p>
@@ -283,7 +286,7 @@ writeFileSync('araclar/oturum/index.html', menuDuzelt(kabuk({
 // ---- D&D 5e SRD büyü hızlı başvuru
 mkdirSync('araclar/buyuler', { recursive: true });
 writeFileSync('araclar/buyuler/index.html', menuDuzelt(kabuk({
-  baslik: 'D&amp;D 5e SRD büyü hızlı başvuru: 40 temel büyü | RPG Community',
+  baslik: 'D&amp;D 5e SRD büyü hızlı başvuru: 144 temel büyü | RPG Community',
   aciklama: 'D&amp;D 5e SRD 5.1 (CC BY 4.0) temel büyüleri (seviye 0–3): sınıfa, seviyeye, odaklanma ve ritüele göre anında süz.',
   og: 'D&amp;D 5e SRD büyü hızlı başvuru',
   govde: readFileSync('tools/sayfa/buyuler.html', 'utf8').trimEnd(),
@@ -353,6 +356,14 @@ const YENI_ARACLAR = [
   { slug: 'kriz', baslik: 'Ülke RP turluk kriz ve olay üretici | RPG Community', aciklama: 'Yazılı RP ve ülke RP turları için kıtlık, sınır çatışması, saray entrikası ve salgın krizlerini A/B/C seçenekleriyle üret.', og: 'Ülke RP kriz üretici', js: true },
   { slug: 'soyagaci', baslik: 'Hanedan ve karakter soy ağacı şablonu (SVG / PNG) | RPG Community', aciklama: 'Ülke RP ve edebi RP\'ler için 3 kuşaklık hanedan soy ağacı kur, canlı SVG şemayı PNG olarak indir.', og: 'Hanedan soy ağacı şablonu', js: true },
   { slug: 'bes-oda', baslik: '5 odalı zindan ve harabe tasarımcısı | RPG Community', aciklama: 'Tek oturumluk zindan veya harabeyi klasik 5 oda yapısıyla planla, A4 yazdır veya Obsidian (.md) indir.', og: '5 odalı zindan tasarımcısı', js: true },
+  { slug: 'canta', baslik: 'Masa Çantam: varlık ve efsane topla, A4 yazdır | RPG Community', aciklama: 'Bestiyerden varlık, efsane haritasından efsane topla; tek A4 kitapçığı olarak yazdır ya da .md indir. Çantan yalnızca tarayıcında durur.', og: 'Masa Çantam', js: true },
+  { slug: 'ambiyans', baslik: 'Ambiyans mikseri: yağmur, rüzgâr, ateş, han sesi | RPG Community', aciklama: 'Masana ortam sesi kur: yağmur, rüzgâr, ateş çıtırtısı, han uğultusu, dere ve gök gürültüsü katmanlarını karıştır. Sesler tarayıcıda üretilir, dosya gerekmez.', og: 'Ambiyans mikseri', js: true },
+  { slug: 'atasozu', baslik: 'Atasözü çek: masana bir söz | RPG Community', aciklama: 'Bir atasözü çek, anlamını oku, masada yorumlatan bir soruyla sahneye taşı. Halk malı sözler, hazır kanca yok.', og: 'Atasözü çek', js: true },
+  { slug: 'senaryo-gonder', baslik: 'Senaryonu gönder: topluluk senaryo rafı | RPG Community', aciklama: 'Oynattığın bir macerayı yazarının adıyla ve CC BY 4.0 lisansıyla yayınlat. Taslak hazırla, e-postayla gönder, topluluk rafında yer al.', og: 'Senaryonu gönder', js: true },
+  { slug: 'masa-gunlugu', baslik: 'Masa günlüğü: oynadığın oturumu anlat | RPG Community', aciklama: 'Gerçek bir oturumu kısaca yaz: ne oynandı, ne işe yaradı, ne yaramadı. Yeni GM\'ler için topluluk günlüğü, CC BY 4.0.', og: 'Masa günlüğü', js: true },
+  { slug: 'sunucu-rp', baslik: 'GTA 5 ve FiveM sunucu RP rehberi: yeni başlayanlar | RPG Community', aciklama: 'Sunucu rol yapma nedir, nasıl başlanır? İlk hafta adımları, RDM, VDM, metagaming gibi terimler ve dikkat edilecekler. Bir sunucuyu önermez.', og: 'GTA 5 ve FiveM sunucu RP rehberi', js: false },
+  { slug: 'karakter', baslik: 'D&amp;D 5e karakter oluşturucu: 1. seviye, SRD | RPG Community', aciklama: 'Irk, sınıf ve yetenek puanlarını seç; zırh sınıfı, can puanı, kurtarma zarı ve beceri bonuslarını otomatik hesapla. SRD 5.1, A4 yazdır.', og: 'D&amp;D 5e karakter oluşturucu', js: true },
+  { slug: 'zar', baslik: 'Zar atıcı: d20, avantaj, dezavantaj ve 4d6 | RPG Community', aciklama: 'Zar ifadesi yaz (2d6+3, d20 avantaj, 4d6k3), at ve sonucu Discord için kopyala. Kayıt yok, tarayıcıda çalışır.', og: 'Zar atıcı', js: true },
   { slug: 'yaratik-yap', baslik: 'Özel homebrew yaratık ve SRD statblock oluşturucu | RPG Community', aciklama: 'Kendi özgün yaratığını D&amp;D 5e SRD biçiminde oluştur; bestiyer stilinde A4 yazdır, PNG kart veya .md indir.', og: 'Homebrew statblock oluşturucu', js: true },
   { slug: 'pano', baslik: 'Han ilan panosu ve söylenti üretici | RPG Community', aciklama: 'Oyunculara elden verilecek (A4) veya Discord\'a atılacak (PNG) iş ilanları, kayıp duyuruları ve söylentiler.', og: 'Han ilan panosu üretici', js: true },
   { slug: 'kampanya', baslik: 'Kampanya görev ve SVG tehdit saatleri defteri | RPG Community', aciklama: 'Uzun kampanyalar için 4, 6 ve 8 dilimli görsel SVG tehdit ve görev saatleri; tarayıcıda kayıtlı.', og: 'Kampanya tehdit saatleri', js: true },
@@ -365,8 +376,9 @@ const YENI_ARACLAR = [
   { slug: 'oyuncu-rehberi', baslik: 'Oyuncular için masa başı rol yapma ipuçları | RPG Community', aciklama: 'FRP masasında ekip uyumu, sahne paylaşımı ve rol yapma derinliği için 6 pratik oyuncu alışkanlığı.', og: 'Oyuncular için rol yapma ipuçları', js: false },
   { slug: 'calisma-masasi', baslik: 'Tek ekranda GM çalışma masası | RPG Community', aciklama: 'NPC, dükkân, kasaba, yolculuk, ilan panosu ve macera kancasını tek ekranda üretip tek A4/Obsidian dosyasında topla.', og: 'GM Çalışma Masası', js: true },
   { slug: 'tasvir', baslik: '5 duyu sahne tasvir üretici ve atmosfer rehberi | RPG Community', aciklama: '8 farklı mekân için masada doğrudan okunabilecek görme, ses ve koku odaklı Türkçe sahne tasvirleri ve atmosfer önerileri.', og: '5 Duyu Sahne Tasvir Üretici', js: true },
-  { slug: 'senaryolar', baslik: 'Hazır Türkçe macera ve senaryo kütüphanesi (D&amp;D SRD, Cairn, Fate, Yazılı RP) | RPG Community', aciklama: '8 ücretsiz tek oturumluk Türkçe macera ve senaryo ile 6 doğrulanmış açık kaynak one-shot arşivi. A4 yazdır, oturuma aktar veya .md indir.', og: 'Hazır Türkçe Macera Kütüphanesi', js: true },
+  { slug: 'senaryolar', baslik: 'Hazır Türkçe macera ve senaryo kütüphanesi (Cairn CAS-2) | RPG Community', aciklama: 'Açık lisanslı (CC BY-SA 4.0) Cairn macerası Kan Olm&#39;larının Yükselişi&#39;nin Türkçe çevirisi ve 6 doğrulanmış açık kaynak macera arşivi. A4 yazdır, oturuma aktar veya .md indir.', og: 'Hazır Türkçe Macera Kütüphanesi', js: true },
   { slug: 'kulup-kurma', baslik: 'Üniversitede veya şehrinde FRP kulübü kurma rehberi | RPG Community', aciklama: 'Sıfır bütçeyle üniversite FRP kulübü kurma adımları, ilk tanışma etkinliği akışı ve ücretsiz A4 başlangıç araçları.', og: 'FRP Kulübü Kurma Rehberi', js: false },
+  { slug: 'ilk-oyun', baslik: '10 Dakikalık İlk FRP Deneyimi (İnteraktif Simülasyon + AI GM) | RPG Community', aciklama: 'FRP hiç oynamadıysan 10 dakikalık interaktif mini one-shot oynayarak d20, ZD ve rol yapma mantığını öğren; isteğe bağlı AI GM modu.', og: '10 Dakikalık İlk FRP Deneyimi', js: true },
 ];
 
 for (const a of YENI_ARACLAR) {
@@ -378,6 +390,63 @@ for (const a of YENI_ARACLAR) {
     govde: readFileSync(`tools/sayfa/${a.slug}.html`, 'utf8').trimEnd(),
     script: a.js ? `<script type="module">\n${readFileSync(`tools/sayfa/${a.slug}.js`, 'utf8')}</script>\n` : '',
   }), false));
+}
+
+// ---- 12 SRD Sınıfı Detay Sayfaları: araclar/siniflar/<slug>/index.html
+const ucNav = (s) => s
+  .replace(/<a class="nav__link" href="[^"]*">Araçlar<\/a>/, '<a class="nav__link" href="../../" aria-current="page">Araçlar</a>')
+  .replace(/<li><a href="[^"]*">Araçlar<\/a><\/li>/, '<li><a href="../../">Araçlar</a></li>');
+const snEsc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+for (let i = 0; i < SRD_SINIFLAR.length; i++) {
+  const s = SRD_SINIFLAR[i];
+  const onceki = SRD_SINIFLAR[(i - 1 + SRD_SINIFLAR.length) % SRD_SINIFLAR.length];
+  const sonraki = SRD_SINIFLAR[(i + 1) % SRD_SINIFLAR.length];
+  const govdeSinif = `  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-7 prose">
+          <p><a class="link" href="../../">Tüm araçlar</a> · <a class="link" href="../">12 SRD sınıfı</a></p>
+          <h1 id="h">${snEsc(s.tr)} (${snEsc(s.en)}) — D&amp;D 5e SRD Sınıf Rehberi</h1>
+          <p class="t-lead">${snEsc(s.ozet)}</p>
+          <div class="btn-row" style="margin-top: var(--s-4);">
+            <a class="btn btn--primary" href="../../karakter/?sinif=${snEsc(s.karakterId)}">${snEsc(s.tr)} karakteri oluştur</a>
+            <a class="btn btn--secondary" href="../../buyuler/">SRD büyü listesi</a>
+            <a class="btn btn--secondary" href="../../seviye/">1–20. seviye tablosu</a>
+          </div>
+          <h2>1–3. seviye temel özellikleri</h2>
+          <ul>${(s.ozellikler || []).map((m) => `<li>${snEsc(m)}</li>`).join('')}</ul>
+          <h2>İlk kez oynayacaklara ipuçları</h2>
+          <ul>${(s.ipuclari || []).map((m) => `<li>${snEsc(m)}</li>`).join('')}</ul>
+          <p class="t-small muted"><b>Kime uygun?</b> ${snEsc(s.kime)}</p>
+          <nav class="btn-row" aria-label="Diğer sınıflar" style="margin-top: var(--s-5);">
+            <a class="btn btn--secondary" href="../${snEsc(onceki.slug)}/">Önceki: ${snEsc(onceki.tr)}</a>
+            <a class="btn btn--secondary" href="../${snEsc(sonraki.slug)}/">Sonraki: ${snEsc(sonraki.tr)}</a>
+          </nav>
+        </div>
+        <div class="span-5 start-8">
+          <div class="ui ui-panel statblock">
+            <img class="sinif-gorsel sinif-gorsel--detay" src="../../../img/pd/${snEsc(s.gorsel)}" alt="${snEsc(s.tr)} (${snEsc(s.en)}) klasik kamu malı illüstrasyonu" width="520" height="320">
+            <h2 class="statblock__name">${snEsc(s.tr)}</h2>
+            <p class="statblock__type">${snEsc(s.rol)} · Can zarı: ${snEsc(s.canZari)}</p>
+            <dl class="statblock__core">
+              <div><dt>Birincil Yetenek</dt><dd>${snEsc(s.ana)}</dd></div>
+              <div><dt>Kurtarma Atışları</dt><dd>${snEsc(s.kurtarma)}</dd></div>
+              <div><dt>Zırh Yeterliliği</dt><dd>${snEsc(s.zirh)}</dd></div>
+            </dl>
+            <p class="t-small muted">Kaynak: D&amp;D 5e SRD 5.1 (CC BY 4.0). Görsel: Wikimedia Commons Kamu Malı.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+  mkdirSync(`araclar/siniflar/${s.slug}`, { recursive: true });
+  writeFileSync(`araclar/siniflar/${s.slug}/index.html`, ucNav(kabuk({
+    baslik: `${snEsc(s.tr)} (${snEsc(s.en)}) — D&amp;D 5e SRD Sınıf Rehberi | RPG Community`,
+    aciklama: `${snEsc(s.tr)} (${snEsc(s.en)}): ${snEsc(s.ozet)} Can zarı ${snEsc(s.canZari)}, birincil yetenek ${snEsc(s.ana)}.`,
+    og: `${snEsc(s.tr)} — D&amp;D 5e SRD Sınıf Rehberi`,
+    govde: govdeSinif,
+    yol: '../../../',
+  })));
 }
 
 // ---- Tek tıkla Hazır Tema Paketi (100 varlıklı bestiyerle bağlı)
@@ -427,7 +496,7 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
           <dl class="hero-facts">
             <div><dt>Fiyat</dt><dd>Ücretsiz</dd></div>
             <div><dt>Kayıt</dt><dd>Gerekmez</dd></div>
-            <div><dt>Araç</dt><dd>55</dd></div>
+            <div><dt>Araç</dt><dd>57</dd></div>
           </dl>
         </div>
         <div class="hero-visual frame frame--photo span-6 start-7">
@@ -472,11 +541,27 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
       </div>
     </div>
   </section>
+  <div class="motif-ayrac" aria-hidden="true"></div>
+  <section class="section" id="populer" aria-labelledby="populer-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="populer-h">En çok kullanılanlar.</h2></div>
+      <ul class="secenek-izgara">
+        <li><a class="secenek" href="karakter/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><b>Karakter oluştur</b><span>1. seviye, A4 çıktı</span></a></li>
+        <li><a class="secenek" href="zar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z M12 2v20 M3 7l9 5 9-5"/></svg><b>Zar at</b><span>d20, avantaj, 4d6</span></a></li>
+        <li><a class="secenek" href="harita/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg><b>Harita üret</b><span>Zindan ve han</span></a></li>
+        <li><a class="secenek" href="npc/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21v-4a6 6 0 0112 0v4z"/></svg><b>NPC üret</b><span>İsim, sır, kanca</span></a></li>
+        <li><a class="secenek" href="hazine/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v9H4z M4 10a8 5 0 0116 0 M12 13v3"/></svg><b>Hazine üret</b><span>Sandık ve ganimet</span></a></li>
+        <li><a class="secenek" href="senaryolar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z M8 8h8M8 12h8"/></svg><b>Hazır senaryo</b><span>Tek oturumluk</span></a></li>
+        <li><a class="secenek" href="duyuru/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l8 4V5L8 9z M19 9a4 4 0 010 6"/></svg><b>Afiş yap</b><span>Etkinlik duyurusu</span></a></li>
+        <li><a class="secenek" href="sunucu-rp/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z M8 9h8"/></svg><b>Sunucu RP rehberi</b><span>GTA 5 ve FiveM</span></a></li>
+      </ul>
+    </div>
+  </section>
   <section class="section arac-katalog" id="katalog" aria-labelledby="katalog-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="katalog-h">Tüm araçlar ve rehberler. <span class="muted">Dört kategoride 55 ücretsiz araç.</span></h2>
-        <div class="btn-row"><a class="btn btn--secondary" href="senaryolar/">8 Hazır Senaryo</a><a class="btn btn--secondary" href="paket/">Hazır Tema Paketi</a><a class="btn btn--secondary" href="calisma-masasi/">GM Çalışma Masası</a><a class="btn btn--secondary" href="ara/">Tüm sitede ara</a><a class="btn btn--secondary" href="yedek/">Verileri yedekle</a></div>
+        <h2 id="katalog-h">Tüm araçlar ve rehberler. <span class="muted">Dört kategoride 57 ücretsiz araç.</span></h2>
+        <div class="btn-row"><a class="btn btn--secondary" href="senaryolar/">Hazır Senaryo</a><a class="btn btn--secondary" href="paket/">Hazır Tema Paketi</a><a class="btn btn--secondary" href="calisma-masasi/">GM Çalışma Masası</a><a class="btn btn--secondary" href="ara/">Tüm sitede ara</a><a class="btn btn--secondary" href="yedek/">Verileri yedekle</a></div>
       </div>
       <div class="ui ui-panel" id="arac-secici" style="margin-bottom: var(--s-5);">
         <p style="margin: 0 0 var(--s-3);"><b>Hangi aracı açayım?</b> <span class="muted">Rolünü ve ihtiyacını seç, en uygun 3 aracı anında gör.</span></p>
@@ -505,7 +590,7 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
         <div class="span-3"><div class="ui ui-panel"><p><b>Kulüp etkinliği kuruyorum</b></p><p class="t-small"><a class="link" href="duyuru/">Afiş</a> · <a class="link" href="masa-plani/">Masa Planı</a> · <a class="link" href="hosgeldin/">Broşür</a> · <a class="link" href="defter/">Defter</a></p></div></div>
       </div>
       <form id="katalog-suz-form" class="form" style="margin-bottom: var(--s-4);" novalidate>
-        <div class="field field--full"><label for="kat-ara">55 araç içinde anında süz</label>
+        <div class="field field--full"><label for="kat-ara">57 araç içinde anında süz</label>
           <input id="kat-ara" type="search" autocomplete="off" placeholder="Örn. senaryo, büyü, harita, pathfinder, kriz, kulüp"></div>
       </form>
       <div id="favori-araclar" style="margin-bottom: var(--s-4);" hidden>
@@ -520,12 +605,17 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
         <div class="span-6">
           <h3>Masa hazırlığı (GM)</h3>
           <ul class="rows">
-            <li><span class="rows__name"><a href="senaryolar/">Hazır Türkçe macera ve senaryo kütüphanesi</a></span><p>8 tek oturumluk senaryo (5 D&amp;D SRD, Cairn, Fate, Yazılı RP); A4 ve .md.</p><span class="rows__value">8 senaryo</span></li>
+            <li><span class="rows__name"><a href="senaryolar/">Hazır Türkçe macera ve senaryo kütüphanesi</a></span><p>Cairn için açık lisanslı dört macera (İkiz Göller&#39;de Dert, Kan Olm&#39;larının Yükselişi, Tegny Ormanı Şöleni, Lockwood Konağı) Türkçe çeviriyle; A4 ve .md.</p><span class="rows__value">4 macera</span></li>
+            <li><span class="rows__name"><a href="senaryo-gonder/">Senaryonu gönder: topluluk rafı</a></span><p>Oynattığın macerayı adınla ve CC BY 4.0 ile yayınlat.</p><span class="rows__value">Topluluk</span></li>
+            <li><span class="rows__name"><a href="masa-gunlugu/">Masa günlüğü</a></span><p>Gerçek bir oturumu anlat: ne işe yaradı, ne yaramadı.</p><span class="rows__value">Topluluk</span></li>
             <li><span class="rows__name"><a href="karsilasma/">Karşılaşma zorluğu hesaplayıcı</a></span><p>SRD TP eşikleri, 100 bestiyer varlığı ve rastgele dengeli önerici.</p><span class="rows__value">D&amp;D 5e</span></li>
             <li><span class="rows__name"><a href="oturum/">GM oturum hazırlık kâğıdı</a></span><p>6 bloklu oturum planı, tarayıcıda kayıt ve yazdırma.</p><span class="rows__value">Hazırlık</span></li>
             <li><span class="rows__name"><a href="calisma-masasi/">Tek ekranda GM çalışma masası</a></span><p>NPC, dükkân, kasaba, kanca ve yolculuğu tek A4/.md dosyasında topla.</p><span class="rows__value">Kokpit</span></li>
+            <li><span class="rows__name"><a href="canta/">Masa Çantam</a></span><p>Varlık ve efsane topla, tek A4 kitapçığı yazdır.</p><span class="rows__value">Çanta</span></li>
             <li><span class="rows__name"><a href="paket/">Tek tıkla hazır tema başlangıç paketi</a></span><p>5 evren temasında kasaba, han, yolculuk, tasvir ve 3 mitoloji varlığı.</p><span class="rows__value">Paket</span></li>
             <li><span class="rows__name"><a href="tasvir/">5 duyu sahne tasvir ve atmosfer</a></span><p>8 mekân için masada okunacak tasvir paragrafları ve ses önerisi.</p><span class="rows__value">Tasvir</span></li>
+            <li><span class="rows__name"><a href="ambiyans/">Ambiyans mikseri</a></span><p>Yağmur, rüzgâr, ateş ve han sesi; tarayıcıda üretilir.</p><span class="rows__value">Ses</span></li>
+            <li><span class="rows__name"><a href="atasozu/">Atasözü çek</a></span><p>Bir söz ve anlamı; masada yorumlatan bir soruyla.</p><span class="rows__value">Söz</span></li>
             <li><span class="rows__name"><a href="kanca/">Tek oturumluk macera iskeleti</a></span><p>Kanca, mekân, bestiyer varlığı, dönüm noktası ve ödül.</p><span class="rows__value">One-Shot</span></li>
             <li><span class="rows__name"><a href="bes-oda/">5 odalı zindan ve harabe tasarımcısı</a></span><p>Klasik 5 oda yapısıyla tek oturumluk zindan planla; .md ve A4.</p><span class="rows__value">Zindan</span></li>
             <li><span class="rows__name"><a href="yaratik-yap/">Özel homebrew statblock oluşturucu</a></span><p>Kendi SRD yaratığını tasarla; PNG kart, .md ve A4 baskı.</p><span class="rows__value">Homebrew</span></li>
@@ -535,7 +625,7 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
             <li><span class="rows__name"><a href="kasaba/">Sıfırdan kasaba ve yerleşim üretici</a></span><p>Köy, kasaba, kale veya liman kenti: 3 yapı, gerilim ve 2 kanca.</p><span class="rows__value">Yerleşim</span></li>
             <li><span class="rows__name"><a href="yolculuk/">Anadolu ve bozkır yolculuk olayları</a></span><p>4 arazi ve 4 mevsime göre savaş dışı sahne ve hava durumu.</p><span class="rows__value">Yolculuk</span></li>
             <li><span class="rows__name"><a href="isim/">Türkçe isim, han ve mekân üretici</a></span><p>4 evren için karakter adı, han atmosferi ve söylenti.</p><span class="rows__value">İsimler</span></li>
-            <li><span class="rows__name"><a href="buyuler/">SRD büyü hızlı başvuru</a></span><p>120 temel SRD 5.1 büyüsü (0–9. seviye), kişisel büyü kitabı ve A4 baskı.</p><span class="rows__value">0–9. sev.</span></li>
+            <li><span class="rows__name"><a href="buyuler/">SRD büyü hızlı başvuru</a></span><p>144 temel SRD 5.1 büyüsü (0–9. seviye), kişisel büyü kitabı ve A4 baskı.</p><span class="rows__value">0–9. sev.</span></li>
             <li><span class="rows__name"><a href="ekipman/">SRD ekipman, silah ve zırh rehberi</a></span><p>50 temel SRD silahı, zırhı ve macera eşyası; anında arama.</p><span class="rows__value">50 eşya</span></li>
             <li><span class="rows__name"><a href="esyalar/">SRD 36 büyülü eşya rehberi</a></span><p>Enderlik ve uyum (attunement) filtresiyle büyülü eşyalar.</p><span class="rows__value">36 eşya</span></li>
             <li><span class="rows__name"><a href="durumlar/">SRD 14 durum ve yorgunluk kartları</a></span><p>Savaş durumları ve 6 yorgunluk seviyesi; A4 masa kartı.</p><span class="rows__value">14 durum</span></li>
@@ -545,8 +635,12 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
           </ul>
           <h3 style="margin-top: var(--s-6);">Yeni başlayan ve açık sistemler</h3>
           <ul class="rows">
+            <li><span class="rows__name"><a href="ilk-oyun/">10 dakikalık İlk FRP Deneyimi (simülasyon)</a></span><p>Oynayarak d20, ZD ve rol yapma mantığını öğren + isteğe bağlı AI GM.</p><span class="rows__value">İnteraktif</span></li>
             <li><span class="rows__name"><a href="frp-nedir/">FRP nedir, nasıl oynanır?</a></span><p>30 saniyelik oyun örneği, başlangıç yolları ve SSS.</p><span class="rows__value">Rehber</span></li>
             <li><span class="rows__name"><a href="baslangic/">İlk oyun başlangıç kiti</a></span><p>Güvenlik araçları, 4 hazır karakter ve 5 one-shot (Sv 1–4).</p><span class="rows__value">Başlangıç</span></li>
+            <li><span class="rows__name"><a href="sunucu-rp/">GTA 5 ve FiveM sunucu RP rehberi</a></span><p>Sunucu rol yapma nedir, ilk hafta, RDM ve metagaming gibi terimler.</p><span class="rows__value">Sunucu RP</span></li>
+            <li><span class="rows__name"><a href="karakter/">D&amp;D 5e karakter oluşturucu</a></span><p>9 SRD ırkı, 12 sınıf; ZS, CP, kurtarma ve beceri bonusları otomatik, A4 çıktı.</p><span class="rows__value">1. seviye</span></li>
+            <li><span class="rows__name"><a href="zar/">Zar atıcı</a></span><p>2d6+3, d20 avantaj ve 4d6k3 gibi ifadeleri at; sonucu Discord için kopyala.</p><span class="rows__value">Zar</span></li>
             <li><span class="rows__name"><a href="siniflar/">D&amp;D 5e SRD 12 temel sınıf</a></span><p>Barbar\'dan Büyücü\'ye tüm temel sınıflar ve rol filtresi.</p><span class="rows__value">12 sınıf</span></li>
             <li><span class="rows__name"><a href="seviye/">SRD seviye atlama ve çoklu sınıf rehberi</a></span><p>1–20. seviye uzmanlık, ASI, can zarı ve çoklu sınıf şartları.</p><span class="rows__value">Oyuncu</span></li>
             <li><span class="rows__name"><a href="gecmis/">Karakter geçmişi ve 10 soruluk röportaj</a></span><p>10 kısa soruda derin karakter arka planı; .md ve A4 baskı.</p><span class="rows__value">Biyografi</span></li>
@@ -603,9 +697,9 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
     </div>
   </section>`;
 let dizin = kabuk({
-  baslik: 'D&amp;D ve yazılı RP araçları: 55 ücretsiz Türkçe araç ve rehber | RPG Community',
-  aciklama: 'D&amp;D 5e SRD, Pathfinder 2e, Fate, Cairn, Solo FRP, Yazılı RP ve kulüp yönetimi için 55 ücretsiz Türkçe araç. Kayıt gerekmez.',
-  og: '55 ücretsiz FRP ve yazılı RP aracı', govde: dizinGovde, yol: '../',
+  baslik: 'D&amp;D ve yazılı RP araçları: 57 ücretsiz Türkçe araç ve rehber | RPG Community',
+  aciklama: 'D&amp;D 5e SRD, Pathfinder 2e, Fate, Cairn, Solo FRP, Yazılı RP ve kulüp yönetimi için 57 ücretsiz Türkçe araç. Kayıt gerekmez.',
+  og: '57 ücretsiz FRP ve yazılı RP aracı', govde: dizinGovde, yol: '../',
   script: `<script type="module">
 const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 try {
@@ -674,7 +768,7 @@ const ONERILER = {
   'gm:baslangic': [['gm-rehberi/', 'İlk Kez GM Rehberi'], ['gm-cantasi/', 'İlk Oyun A4 Çantası'], ['baslangic/', 'Başlangıç Kiti']],
   'gm:cikti': [['gm-ekrani/', 'Yatay A4 GM Ekranı'], ['harita/', 'Harita Üretici (PNG)'], ['pano/', 'Han İlan Panosu']],
   'gm:evren': [['paket/', 'Hazır Tema Paketi'], ['kasaba/', 'Kasaba Üretici'], ['kampanya/', 'Tehdit Saatleri']],
-  'oyuncu:hizli': [['oyuncu-notu/', 'Ganimet & Notlar'], ['buyuler/', '120 SRD Büyü'], ['durumlar/', '14 SRD Durum']],
+  'oyuncu:hizli': [['oyuncu-notu/', 'Ganimet & Notlar'], ['buyuler/', '144 SRD Büyü'], ['durumlar/', '14 SRD Durum']],
   'oyuncu:baslangic': [['frp-nedir/', 'FRP Nedir?'], ['siniflar/', '12 SRD Sınıf'], ['oyuncu-rehberi/', 'Rol Yapma İpuçları']],
   'oyuncu:cikti': [['gecmis/', 'Karakter Geçmişi (A4)'], ['baslangic/', '4 Hazır Karakter'], ['cairn/', 'Cairn Karakter']],
   'oyuncu:evren': [['gecmis/', '10 Soruluk Röportaj'], ['seviye/', 'Seviye Atlama'], ['solo/', 'Solo FRP Defteri']],

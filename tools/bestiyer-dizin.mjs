@@ -1,4 +1,5 @@
 // Bestiyer dizin sayfasının gövdesi: 11 mitoloji kategori vitrini + Oturum Destem + Varlık Kıyaslama + mitolojiye göre gruplu 100 varlık.
+import { existsSync } from 'node:fs';
 import { mitolojiArma } from './svg-armalar.mjs';
 const OK = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 const AD = { guc: 'GÜÇ', cev: 'ÇEV', day: 'DAY', zek: 'ZEK', bil: 'BİL', kar: 'KAR' };
@@ -21,6 +22,8 @@ export const MITOLOJI_OZET = {
   'Afrika': 'Batı, Orta ve Güney Afrika sözlü geleneğinin bilge ruhları ve nehir/mağara devleri.',
   'Maya ve Aztek': 'Mezoamerika orman, göl ve yeraltı Xibalba mitolojisi.',
 };
+
+const mitFoto = (m) => existsSync(`img/foto/mit-${mitolojiSlug(m)}.jpg`);
 
 export function dizinGovde(varliklar, { esc, zorluk, DISCORD }) {
   const zNum = (v) => Number(zorluk(v.istatistik).replace(',', '.').split('/').reduce((a, c, i) => (i ? a / c : Number(c)), 0)) || 0;
@@ -99,12 +102,13 @@ ${(v.istatistik.ozellikler ?? []).slice(0, 2).map(([a, m]) => `<p><b>${esc(a)}.<
       <div class="section-head">
         <h2 id="mit-h">11 mitoloji kategorisi. <span class="muted">İstediğin kökene doğrudan geç.</span></h2>
       </div>
-      <ul class="rows">
+      <ul class="mit-izgara">
         ${mitolojiler.map((m) => {
           const adet = varliklar.filter((v) => (v.mitoloji || 'Türk ve Anadolu') === m).length;
-          return `<li><span class="rows__name"><a href="mitoloji/${mitolojiSlug(m)}/">${mitolojiArma(m)}${esc(m)}</a></span><p>${esc(MITOLOJI_OZET[m] || '')}</p><span class="rows__value">${adet} varlık</span></li>`;
-        }).join('\n        ')}
+          return `<li><a class="mit-kart${mitFoto(m) ? ' mit-kart--foto' : ''}" href="mitoloji/${mitolojiSlug(m)}/">${mitFoto(m) ? `<img class="mit-kart__foto" src="../img/foto/mit-${mitolojiSlug(m)}-k.jpg" alt="" width="1280" height="720" loading="lazy">` : ''}<span class="mit-bant mit-bant--${mitolojiSlug(m)}" aria-hidden="true"></span><span class="mit-kart__arma">${mitolojiArma(m)}</span><span class="mit-kart__ad">${esc(m)}</span><span class="mit-kart__say">${adet} varlık</span><span class="mit-kart__ozet">${esc(MITOLOJI_OZET[m] || '')}</span></a></li>`;
+        }).join('')}
       </ul>
+      <p class="t-small muted">Kategori fotoğrafları Wikimedia Commons'tan, serbest lisanslı. Sahipleri <a class="link" href="../gizlilik/">Gizlilik ve lisanslar</a> sayfasında.</p>
     </div>
   </section>
   <section class="section bestiyer-ara" id="deste-bolum" aria-labelledby="deste-h">
