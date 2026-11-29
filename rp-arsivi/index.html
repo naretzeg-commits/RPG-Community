@@ -125,6 +125,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/rp-arsivi/">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -165,6 +166,12 @@
           <a class="btn btn--secondary" href="../araclar/rp-masasi/">RP Masası aracını aç</a>
           <a class="btn btn--secondary" href="../araclar/evren/">Evren kitapçığı hazırla</a>
         </div>
+      </div>
+      <div class="btn-row" id="rpa-haplar" role="tablist" aria-label="Platform filtresi" style="margin-bottom: var(--s-3);">
+        <button type="button" class="btn btn--primary" data-rpa-plat="Tümü" aria-selected="true">Tümü</button>
+        <button type="button" class="btn btn--secondary" data-rpa-plat="Discord" aria-selected="false">Discord</button>
+        <button type="button" class="btn btn--secondary" data-rpa-plat="Telegram" aria-selected="false">Telegram</button>
+        <button type="button" class="btn btn--secondary" data-rpa-plat="Facebook" aria-selected="false">Facebook</button>
       </div>
       <form id="rpa-form" class="form" style="margin-bottom: var(--s-4);" novalidate>
         <div class="field"><label for="rpa-plat">Platform</label>
@@ -231,8 +238,23 @@ function ciz() {
 }
 
 fetch('../data/rp-arsivi.json').then((r) => r.ok ? r.json() : []).then((d) => { liste = Array.isArray(d) ? d : []; ciz(); }).catch(() => ciz());
+function rpaHapGuncelle() {
+  const v = $('rpa-plat').value;
+  for (const b of document.querySelectorAll('#rpa-haplar button[data-rpa-plat]')) {
+    const sec = b.dataset.rpaPlat === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
+}
+$('rpa-haplar')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-rpa-plat]');
+  if (!b) return;
+  $('rpa-plat').value = b.dataset.rpaPlat;
+  rpaHapGuncelle();
+  ciz();
+});
 $('rpa-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); });
-$('rpa-plat').addEventListener('change', ciz);
+$('rpa-plat').addEventListener('change', () => { rpaHapGuncelle(); ciz(); });
 $('rpa-tur').addEventListener('change', ciz);
 $('rpa-ara').addEventListener('input', ciz);
 </script>

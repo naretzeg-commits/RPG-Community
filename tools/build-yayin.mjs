@@ -436,6 +436,12 @@ const rpArsivGovde = `  <section class="section page-top" aria-labelledby="h">
           <a class="btn btn--secondary" href="../araclar/evren/">Evren kitapçığı hazırla</a>
         </div>
       </div>
+      <div class="btn-row" id="rpa-haplar" role="tablist" aria-label="Platform filtresi" style="margin-bottom: var(--s-3);">
+        <button type="button" class="btn btn--primary" data-rpa-plat="Tümü" aria-selected="true">Tümü</button>
+        <button type="button" class="btn btn--secondary" data-rpa-plat="Discord" aria-selected="false">Discord</button>
+        <button type="button" class="btn btn--secondary" data-rpa-plat="Telegram" aria-selected="false">Telegram</button>
+        <button type="button" class="btn btn--secondary" data-rpa-plat="Facebook" aria-selected="false">Facebook</button>
+      </div>
       <form id="rpa-form" class="form" style="margin-bottom: var(--s-4);" novalidate>
         <div class="field"><label for="rpa-plat">Platform</label>
           <select id="rpa-plat"><option value="Tümü">Tümü</option><option value="Discord">Discord</option><option value="Telegram">Telegram</option><option value="Facebook">Facebook</option></select></div>
@@ -476,8 +482,23 @@ function ciz() {
 }
 
 fetch('../data/rp-arsivi.json').then((r) => r.ok ? r.json() : []).then((d) => { liste = Array.isArray(d) ? d : []; ciz(); }).catch(() => ciz());
+function rpaHapGuncelle() {
+  const v = $('rpa-plat').value;
+  for (const b of document.querySelectorAll('#rpa-haplar button[data-rpa-plat]')) {
+    const sec = b.dataset.rpaPlat === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
+}
+$('rpa-haplar')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-rpa-plat]');
+  if (!b) return;
+  $('rpa-plat').value = b.dataset.rpaPlat;
+  rpaHapGuncelle();
+  ciz();
+});
 $('rpa-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); });
-$('rpa-plat').addEventListener('change', ciz);
+$('rpa-plat').addEventListener('change', () => { rpaHapGuncelle(); ciz(); });
 $('rpa-tur').addEventListener('change', ciz);
 $('rpa-ara').addEventListener('input', ciz);
 </script>\n`;
@@ -504,6 +525,15 @@ const hbGovde = `  <section class="section page-top" aria-labelledby="h">
           <a class="btn btn--secondary" href="../araclar/yaratik-yap/">Statblock oluşturucu</a>
           <a class="btn btn--secondary" href="../araclar/senaryo-gonder/">Macera / senaryo gönder</a>
         </div>
+      </div>
+      <div class="btn-row" id="hb-haplar" role="tablist" aria-label="Kategori filtresi" style="margin-bottom: var(--s-3);">
+        <button type="button" class="btn btn--primary" data-hb-kat="Tümü" aria-selected="true">Tümü</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Yaratık / Canavar" aria-selected="false">Yaratık</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Büyülü Eşya" aria-selected="false">Büyülü Eşya</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Büyü" aria-selected="false">Büyü</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Alt Sınıf / Tür" aria-selected="false">Alt Sınıf</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Kural / Mekanik" aria-selected="false">Kural</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Macera / Mekân" aria-selected="false">Macera</button>
       </div>
       <form id="hb-form" class="form" style="margin-bottom: var(--s-4);" novalidate>
         <div class="field"><label for="hb-kat">Kategori</label>
@@ -545,8 +575,23 @@ function ciz() {
     : '<li><span class="rows__name">Bu kategoride henüz kayıt yok</span><p>İlk homebrew içeriğini yukarıdaki düğmeden göndererek bu kategoriyi açabilirsin.</p><span class="rows__value">0</span></li>';
 }
 fetch('../data/homebrew.json').then((r) => r.ok ? r.json() : []).then((d) => { liste = Array.isArray(d) ? d : []; ciz(); }).catch(() => ciz());
+function hbHapGuncelle() {
+  const v = $('hb-kat').value;
+  for (const b of document.querySelectorAll('#hb-haplar button[data-hb-kat]')) {
+    const sec = b.dataset.hbKat === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
+}
+$('hb-haplar')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-hb-kat]');
+  if (!b) return;
+  $('hb-kat').value = b.dataset.hbKat;
+  hbHapGuncelle();
+  ciz();
+});
 $('hb-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); });
-$('hb-kat').addEventListener('change', ciz);
+$('hb-kat').addEventListener('change', () => { hbHapGuncelle(); ciz(); });
 $('hb-ara').addEventListener('input', ciz);
 </script>\n`;
 const hbHtml = kabuk({

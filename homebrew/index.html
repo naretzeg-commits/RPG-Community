@@ -124,6 +124,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/npc/">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -164,6 +165,15 @@
           <a class="btn btn--secondary" href="../araclar/yaratik-yap/">Statblock oluşturucu</a>
           <a class="btn btn--secondary" href="../araclar/senaryo-gonder/">Macera / senaryo gönder</a>
         </div>
+      </div>
+      <div class="btn-row" id="hb-haplar" role="tablist" aria-label="Kategori filtresi" style="margin-bottom: var(--s-3);">
+        <button type="button" class="btn btn--primary" data-hb-kat="Tümü" aria-selected="true">Tümü</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Yaratık / Canavar" aria-selected="false">Yaratık</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Büyülü Eşya" aria-selected="false">Büyülü Eşya</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Büyü" aria-selected="false">Büyü</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Alt Sınıf / Tür" aria-selected="false">Alt Sınıf</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Kural / Mekanik" aria-selected="false">Kural</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Macera / Mekân" aria-selected="false">Macera</button>
       </div>
       <form id="hb-form" class="form" style="margin-bottom: var(--s-4);" novalidate>
         <div class="field"><label for="hb-kat">Kategori</label>
@@ -230,8 +240,23 @@ function ciz() {
     : '<li><span class="rows__name">Bu kategoride henüz kayıt yok</span><p>İlk homebrew içeriğini yukarıdaki düğmeden göndererek bu kategoriyi açabilirsin.</p><span class="rows__value">0</span></li>';
 }
 fetch('../data/homebrew.json').then((r) => r.ok ? r.json() : []).then((d) => { liste = Array.isArray(d) ? d : []; ciz(); }).catch(() => ciz());
+function hbHapGuncelle() {
+  const v = $('hb-kat').value;
+  for (const b of document.querySelectorAll('#hb-haplar button[data-hb-kat]')) {
+    const sec = b.dataset.hbKat === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+  }
+}
+$('hb-haplar')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-hb-kat]');
+  if (!b) return;
+  $('hb-kat').value = b.dataset.hbKat;
+  hbHapGuncelle();
+  ciz();
+});
 $('hb-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); });
-$('hb-kat').addEventListener('change', ciz);
+$('hb-kat').addEventListener('change', () => { hbHapGuncelle(); ciz(); });
 $('hb-ara').addEventListener('input', ciz);
 </script>
 <script type="module" src="../assets/system.js"></script>

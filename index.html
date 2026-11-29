@@ -329,6 +329,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -569,7 +570,11 @@
         <div class="span-6 prose">
           <h2 id="gv-h">Günün varlığı. <span class="muted">Her gün başka bir kayıt.</span></h2>
           <p class="t-small muted">Bestiyerdeki 100 varlıktan biri tarihe göre seçilir. Masana al ya da bir karşılaşmaya koy.</p>
-          <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/">Tüm varlıklar</a> <a class="btn btn--secondary" href="efsaneler/">Anadolu efsane haritası</a></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" id="gv-rastgele">Rastgele varlık çek</button>
+            <a class="btn btn--secondary" href="bestiyer/">Tüm varlıklar</a>
+            <a class="btn btn--secondary" href="efsaneler/">Anadolu efsane haritası</a>
+          </div>
         </div>
         <div class="span-6 start-7" id="gv-kart" aria-live="polite"></div>
       </div>
@@ -738,12 +743,29 @@ Promise.all([fetch('data/turkiye-iller.json').then((r) => r.json()), fetch('data
   document.getElementById('kulup-il').textContent = varOlan.size;
 }).catch(() => {});
 
-// Günün varlığı
+// Günün varlığı + Rastgele varlık çek
 fetch('data/gunun-varliklari.json').then((r) => r.json()).then((l) => {
   const kutu = document.getElementById('gv-kart');
   if (!kutu || !l.length) return;
-  const v = l[Math.floor(Date.now() / 86400000) % l.length];
-  kutu.innerHTML = '<a class="gv-kart" href="bestiyer/' + esc(v.slug) + '/"><h3>' + esc(v.ad) + '</h3><p class="t-small muted">' + esc(v.mitoloji) + ' · ' + esc(v.tur) + '</p><p>' + esc(v.ozet) + '</p><dl class="gv-say"><div><dt>Zırh sınıfı</dt><dd>' + esc(v.zs) + '</dd></div><div><dt>Can puanı</dt><dd>' + esc(v.cp) + '</dd></div><div><dt>Zorluk</dt><dd>' + esc(v.zorluk) + '</dd></div></dl></a>';
+  const mSlug = (s) => String(s || 'turk-ve-anadolu').toLocaleLowerCase('tr').replace(/[ıİ]/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/â/g, 'a').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  let aktif = Math.floor(Date.now() / 86400000) % l.length;
+  function goster(i) {
+    const v = l[i];
+    const foto = 'img/foto/mit-' + mSlug(v.mitoloji) + '-k.jpg';
+    kutu.innerHTML = '<a class="gv-kart io-giris-anim" href="bestiyer/' + esc(v.slug) + '/">'
+      + '<img class="gv-kart__img" src="' + esc(foto) + '" alt="' + esc(v.mitoloji) + ' atmosferi" width="640" height="360" loading="lazy">'
+      + '<h3>' + esc(v.ad) + '</h3>'
+      + '<p class="t-small muted">' + esc(v.mitoloji) + ' · ' + esc(v.tur) + '</p>'
+      + '<p>' + esc(v.ozet) + '</p>'
+      + '<dl class="gv-say"><div><dt>Zırh sınıfı</dt><dd>' + esc(v.zs) + '</dd></div><div><dt>Can puanı</dt><dd>' + esc(v.cp) + '</dd></div><div><dt>Zorluk</dt><dd>' + esc(v.zorluk) + '</dd></div></dl></a>';
+  }
+  goster(aktif);
+  document.getElementById('gv-rastgele')?.addEventListener('click', () => {
+    let yeni = Math.floor(Math.random() * l.length);
+    if (l.length > 1 && yeni === aktif) yeni = (yeni + 1) % l.length;
+    aktif = yeni;
+    goster(aktif);
+  });
 }).catch(() => {});
 
 // Hero d20: tıkla, zar at

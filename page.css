@@ -444,3 +444,4 @@ main > .section.bestiyer-ara { height: auto; min-height: 0; padding-block: var(-
 .ha-kat-row .btn { min-height: 32px; padding: 0 12px; font-size: 13px; }
 .kk-portre-kutu { margin-bottom: var(--s-3); }
 .kk-portre-kutu img { max-height: 210px; }
+.gv-kart__img { width: 100%; height: 180px; object-fit: cover; border-radius: var(--r-md); display: block; margin-bottom: var(--s-2); }
