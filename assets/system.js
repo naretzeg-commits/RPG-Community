@@ -581,7 +581,17 @@ async function moments() {
   await m.ready;
 }
 
+function sayac() {
+  if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || document.querySelector('script[data-goatcounter]')) return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.dataset.goatcounter = 'https://rpgcommunity.goatcounter.com/count';
+  s.src = 'https://gc.zgo.at/count.js';
+  document.head.appendChild(s);
+}
+
 function init() {
+  try { sayac(); } catch {}
   try { tone(); } catch (e) { console.warn('system.js: tone', e); }
   nav();
   tabs();
