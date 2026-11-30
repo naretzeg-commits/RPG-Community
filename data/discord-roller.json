@@ -1,0 +1,11 @@
+{
+  "guildId": "758990269684121631",
+  "sunucuAdi": "RPG Community",
+  "arcaneUrl": "https://arcane.bot/leaderboard/758990269684121631",
+  "aciklama": "Discord Sunucu Ayarları → Roller → sağ tık 'Rol Kimliğini Kopyala' ile rol ID'lerini aşağıya eklediğinde /profil/ sayfasında kendi renkleri ve XP katkılarıyla görünür.",
+  "roller": {
+    "ORNEK_GM_ROL_ID": { "ad": "Oyun Yöneticisi (GM)", "renk": "#e4002b", "xp": 150 },
+    "ORNEK_ARCANE_SV10_ID": { "ad": "Arcane Sv 10+", "renk": "#38bdf8", "xp": 200 },
+    "ORNEK_VETERAN_ID": { "ad": "Kıdemli Üye", "renk": "#f59e0b", "xp": 300 }
+  }
+}

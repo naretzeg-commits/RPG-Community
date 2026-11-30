@@ -1,12 +1,16 @@
 import {
-  ROLLER, SISTEMLER, aktifKullanici, okuJson, profilOku, profilYaz,
-  istatistikTopla, seviyeHesapla, rozetlerHesapla, oyuncuKartiPngIndir,
+  ROLLER, SISTEMLER, ARCANE_URL, aktifKullanici, okuJson, profilOku, profilYaz,
+  discordUyeOku, istatistikTopla, seviyeHesapla, rozetlerHesapla, oyuncuKartiPngIndir,
   discordProfilMetni, bulutDurumDinle, bulutaKaydet, buluttanIndir,
   bulutSil, cikisYap, girisModaliAc,
 } from './bulut-hesap.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+let rolSozluk = {};
+fetch('../data/discord-roller.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
+  if (d?.roller) { rolSozluk = d.roller; profilCiz(aktifKullanici()); }
+}).catch(() => {});
 
 if ($('pr-rol') && $('pr-sistem')) {
   $('pr-rol').innerHTML = ROLLER.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
@@ -53,6 +57,26 @@ function profilCiz(user) {
 
   $('pr-rozet-say').textContent = `${roz.filter((r) => r.acik).length}/${roz.length}`;
   $('pr-rozetler').innerHTML = roz.map((r) => `<span class="bh-rozet${r.acik ? '' : ' kilitli'}">${r.acik ? '✓ ' : '○ '}${esc(r.ad)}</span>`).join('');
+
+  const dk = $('pr-discord-kutu');
+  if (dk) {
+    const du = discordUyeOku();
+    if (du?.uye) {
+      let katilim = '';
+      if (du.katilim) {
+        try { katilim = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long' }).format(new Date(du.katilim)) + ' tarihinden beri üye'; } catch {}
+      }
+      const eslesen = (du.roller || []).map((id) => rolSozluk[id]).filter(Boolean);
+      const rozetHtml = eslesen.length
+        ? eslesen.map((r) => `<span class="pr-chip" style="border-color:${esc(r.renk || '#5865F2')};color:${esc(r.renk || '#f1efec')};font-weight:700;">${esc(r.ad)}</span>`).join('')
+        : `<span class="pr-chip">✓ Doğrulanmış Sunucu Üyesi (${(du.roller || []).length} Discord rolü)</span>`;
+      dk.innerHTML = `<p style="margin:0;font-size:14px;"><b>${esc(du.nick || ad)}</b>${katilim ? ` <span class="t-small muted">· ${esc(katilim)}</span>` : ''}</p><div class="pr-chipler" style="margin-top:8px;">${rozetHtml}<a class="pr-chip" href="${ARCANE_URL}" target="_blank" rel="noopener">Arcane XP Sıralamamı Gör ↗</a></div>`;
+    } else if (du && du.uye === false) {
+      dk.innerHTML = `<p class="t-small muted" style="margin:0;">Discord hesabın henüz RPG Community sunucusunda görünmüyor. <a class="link" href="https://discord.gg/W9HGQgy" rel="noopener">Sunucuya katıl</a> ve tekrar giriş yap.</p>`;
+    } else {
+      dk.innerHTML = `<p class="t-small muted" style="margin:0;">Discord ile giriş yaptığında sunucu üyeliğin, takma adın, katılım tarihin ve özel sunucu rollerin otomatik eşitlenir. <a class="link" href="${ARCANE_URL}" target="_blank" rel="noopener">Arcane XP Sıralaması</a></p>`;
+    }
+  }
 
   const kar = okuJson('rpgc.karakter.v1', []);
   $('pr-karakterler').innerHTML = Array.isArray(kar) && kar.length

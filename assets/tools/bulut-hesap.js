@@ -3,8 +3,12 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY, bulutHazir } from './bulut-ayar.js';
 
 const STIL_ID = 'bh-stil';
 export const PROFIL_ANAHTAR = 'rpgcommunity-oyuncu-profili-v1';
+export const DISCORD_UYE_ANAHTAR = 'rpgcommunity-discord-uye-v1';
+export const DISCORD_GUILD_ID = '758990269684121631';
+export const ARCANE_URL = 'https://arcane.bot/leaderboard/758990269684121631';
 export const ESITLENECEK_ANAHTARLAR = [
   PROFIL_ANAHTAR,
+  DISCORD_UYE_ANAHTAR,
   'rpgc.karakter.v1',
   'rpgcommunity-canta-v1',
   'rpgcommunity-buyu-kitabi-v1',
@@ -134,8 +138,46 @@ export function istatistikTopla() {
   };
 }
 
+export function discordUyeOku() {
+  const d = okuJson(DISCORD_UYE_ANAHTAR, null);
+  return d && typeof d === 'object' ? d : null;
+}
+
+export async function discordSunucuSenkron(providerToken) {
+  if (!providerToken) return null;
+  try {
+    const r = await fetch(`https://discord.com/api/v10/users/@me/guilds/${DISCORD_GUILD_ID}/member`, {
+      headers: { Authorization: 'Bearer ' + providerToken },
+    });
+    if (!r.ok) {
+      if (r.status === 404) {
+        const veri = { uye: false, guncelleme: new Date().toISOString() };
+        try { localStorage.setItem(DISCORD_UYE_ANAHTAR, JSON.stringify(veri)); } catch {}
+        bildir();
+        return veri;
+      }
+      return null;
+    }
+    const m = await r.json();
+    const veri = {
+      uye: true,
+      nick: m.nick || m.user?.global_name || m.user?.username || '',
+      katilim: m.joined_at || '',
+      roller: Array.isArray(m.roles) ? m.roles : [],
+      guncelleme: new Date().toISOString(),
+    };
+    try { localStorage.setItem(DISCORD_UYE_ANAHTAR, JSON.stringify(veri)); } catch {}
+    bildir();
+    return veri;
+  } catch {
+    return null;
+  }
+}
+
 export function seviyeHesapla(st, girisli = !!kullanici) {
-  const xp = (girisli ? 50 : 0) + st.karakter * 40 + st.buyu * 10 + st.canta * 15 + st.oynanan * 15 + st.deste * 20 + st.fav * 10 + st.oturum * 30;
+  const dUye = discordUyeOku();
+  const discordBonus = dUye?.uye ? 60 + Math.min(200, (dUye.roller?.length || 0) * 15) : 0;
+  const xp = (girisli ? 50 : 0) + discordBonus + st.karakter * 40 + st.buyu * 10 + st.canta * 15 + st.oynanan * 15 + st.deste * 20 + st.fav * 10 + st.oturum * 30;
   const seviye = Math.min(20, 1 + Math.floor(xp / 100));
   const yuzde = seviye >= 20 ? 100 : xp % 100;
   const unvan = UNVANLAR[Math.min(UNVANLAR.length - 1, Math.floor((seviye - 1) / 2))];
@@ -421,7 +463,10 @@ function modalKur() {
       durumYaz('Yönlendiriliyor...');
       const { error } = await client.auth.signInWithOAuth({
         provider: g.dataset.bhGiris,
-        options: { redirectTo: location.origin + location.pathname },
+        options: {
+          redirectTo: location.origin + location.pathname,
+          ...(g.dataset.bhGiris === 'discord' ? { scopes: 'identify email guilds.members.read' } : {}),
+        },
       });
       if (error) durumYaz('Giriş başlatılamadı: ' + error.message);
       return;
@@ -462,6 +507,9 @@ export async function bulutHesapBaslat() {
       navGuncelle();
       bildir();
       if (modal?.classList.contains('acik')) modalCiz();
+      if (session?.provider_token && session?.user?.app_metadata?.provider === 'discord') {
+        discordSunucuSenkron(session.provider_token);
+      }
       if (ev === 'SIGNED_IN') buluttanIndir(false);
     });
   } catch {}
