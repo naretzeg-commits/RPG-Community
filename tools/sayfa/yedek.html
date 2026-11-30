@@ -13,6 +13,14 @@
           </div>
           <p class="form__status" role="status" id="yd-durum" style="margin-top: var(--s-3);"></p>
           <p class="t-small muted">Yedek dosyası yalnızca senin cihazında oluşturulur; hiçbir sunucuya veri gönderilmez.</p>
+          <h2 style="margin-top: var(--s-5);">Hesapsız Build &amp; Yedek Kodu (<code>RPGC1-...</code>)</h2>
+          <p class="t-small muted">Dosya indirmeden tek satırlık kod üretip kopyala; başka cihazda veya tarayıcı temizlendikten sonra kodu yapıştırıp tüm kayıtlarını anında geri getir.</p>
+          <div class="btn-row" style="margin-top: var(--s-3);">
+            <button class="btn btn--primary" type="button" id="yd-kod-uret">Build Kodu Üret &amp; Kopyala</button>
+            <button class="btn btn--secondary" type="button" id="yd-kod-yukle">Kodu Yapıştır &amp; Yükle</button>
+          </div>
+          <label for="yd-kod" class="t-small muted" style="display:block;margin-top:8px;">Build / Yedek Kodu</label>
+          <textarea id="yd-kod" rows="2" placeholder="RPGC1-... kodunu buraya yapıştır veya yukarıdan üret" style="width:100%;font-family:var(--font-mono,monospace);font-size:12px;margin-top:4px;"></textarea>
           <h2 style="margin-top: var(--s-6);">Çevrimdışı kullanım ve Ana Ekrana Ekleme (PWA)</h2>
           <p>Bu site çevrimdışı önbellekleme (Service Worker) destekler; ilk ziyaretinden sonra oyun masasında internet çekmese bile bestiyer, büyü listesi, GM ekranı ve araçları açabilirsin:</p>
           <ul>

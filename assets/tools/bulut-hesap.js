@@ -237,6 +237,63 @@ function yereleYaz(veri) {
   return n;
 }
 
+const b64uEnc = (bytes) => {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+const b64uDec = (str) => {
+  const s = str.replace(/-/g, '+').replace(/_/g, '/');
+  const pad = s + '='.repeat((4 - (s.length % 4)) % 4);
+  const bin = atob(pad);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+};
+
+export async function buildKoduUret() {
+  const veri = yerelPaketle();
+  if (!Object.keys(veri).length) return { ok: false, mesaj: 'Henüz kaydedilmiş karakter, büyü, çanta veya profil verin yok.' };
+  const raw = new TextEncoder().encode(JSON.stringify(veri));
+  if (typeof CompressionStream !== 'undefined') {
+    const cs = new CompressionStream('deflate-raw');
+    const w = cs.writable.getWriter();
+    w.write(raw);
+    w.close();
+    const buf = await new Response(cs.readable).arrayBuffer();
+    return { ok: true, kod: 'RPGC1-' + b64uEnc(new Uint8Array(buf)), gruplar: Object.keys(veri).length };
+  }
+  return { ok: true, kod: 'RPGC0-' + b64uEnc(raw), gruplar: Object.keys(veri).length };
+}
+
+export async function buildKoduYukle(girdi) {
+  const temiz = String(girdi || '').trim().replace(/\s+/g, '');
+  if (!/^RPGC[01]-[A-Za-z0-9_-]{4,}$/.test(temiz)) {
+    return { ok: false, mesaj: 'Geçersiz kod biçimi. Kod RPGC1- veya RPGC0- ile başlamalı.' };
+  }
+  try {
+    const bytes = b64uDec(temiz.slice(6));
+    let jsonStr = '';
+    if (temiz.startsWith('RPGC1-')) {
+      if (typeof DecompressionStream === 'undefined') return { ok: false, mesaj: 'Tarayıcı bu sıkıştırılmış kodu desteklemiyor.' };
+      const ds = new DecompressionStream('deflate-raw');
+      const w = ds.writable.getWriter();
+      w.write(bytes);
+      w.close();
+      jsonStr = await new Response(ds.readable).text();
+    } else {
+      jsonStr = new TextDecoder().decode(bytes);
+    }
+    const veri = JSON.parse(jsonStr);
+    const n = yereleYaz(veri);
+    if (!n) return { ok: false, mesaj: 'Kodun içinde geçerli RPG Community verisi bulunamadı.' };
+    bildir();
+    return { ok: true, mesaj: `✓ ${n} veri grubu (karakter, çanta, büyü, profil) koddan yüklendi!` };
+  } catch {
+    return { ok: false, mesaj: 'Kod çözülemedi — eksik veya bozuk yapıştırılmış olabilir.' };
+  }
+}
+
 function otoEsitlePlanla() {
   if (!sb || !kullanici) return;
   clearTimeout(otoZaman);

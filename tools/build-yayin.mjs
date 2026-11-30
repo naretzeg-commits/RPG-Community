@@ -638,6 +638,16 @@ const profilGovde = `  <style>
             <button type="button" class="btn btn--secondary" id="pr-sil" hidden>Bulut Verimi Sil</button>
           </div>
         </div>
+        <div class="pr-kart" style="grid-column:1 / -1;">
+          <h2>Hesapsız Build &amp; Yedek Kodu <span class="t-small muted">Hesap açmadan taşı / paylaş</span></h2>
+          <p class="t-small muted" style="margin:0;">Tarayıcı önbelleğin silinse bile karakterlerini, Masa Çantam'ı, Büyü Kitabı'nı ve Bestiyer desteni tek bir <code>RPGC1-...</code> koduyla geri getirebilir ya da arkadaşına paylaşabilirsin.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" id="pr-kod-uret">Build Kodu Üret &amp; Kopyala</button>
+            <button type="button" class="btn btn--secondary" id="pr-kod-yukle">Yapıştırılan Kodu Yükle</button>
+          </div>
+          <label class="t-small muted" for="pr-kod-alan">Build / Yedek Kodu</label>
+          <textarea id="pr-kod-alan" rows="2" placeholder="RPGC1-... kodunu buraya yapıştır veya yukarıdan üret" style="width:100%;font-family:var(--font-mono,monospace);font-size:12px;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.3);color:var(--p-ink,#f1efec);"></textarea>
+        </div>
       </div>
     </div>
   </section>`;

@@ -2,7 +2,7 @@ import {
   ROLLER, SISTEMLER, ARCANE_URL, aktifKullanici, okuJson, profilOku, profilYaz,
   discordUyeOku, istatistikTopla, seviyeHesapla, rozetlerHesapla, oyuncuKartiPngIndir,
   discordProfilMetni, bulutDurumDinle, bulutaKaydet, buluttanIndir,
-  bulutSil, cikisYap, girisModaliAc, hesapBagla,
+  bulutSil, cikisYap, girisModaliAc, hesapBagla, buildKoduUret, buildKoduYukle,
 } from './bulut-hesap.js';
 
 const $ = (id) => document.getElementById(id);
@@ -148,5 +148,17 @@ $('pr-discord-kutu')?.addEventListener('click', async (e) => {
   $('pr-durum').textContent = await hesapBagla(b.dataset.prBagla);
 });
 $('pr-ayar-form')?.addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
+$('pr-kod-uret')?.addEventListener('click', async () => {
+  const r = await buildKoduUret();
+  if (!r.ok) { $('pr-durum').textContent = r.mesaj; return; }
+  if ($('pr-kod-alan')) $('pr-kod-alan').value = r.kod;
+  try { await navigator.clipboard.writeText(r.kod); $('pr-durum').textContent = `✓ Build kodu (${r.gruplar} veri grubu) üretildi ve panoya kopyalandı!`; }
+  catch { $('pr-durum').textContent = `✓ Build kodu üretildi (${r.kod.length} karakter) — kutudan kopyalayabilirsin.`; }
+});
+$('pr-kod-yukle')?.addEventListener('click', async () => {
+  const r = await buildKoduYukle($('pr-kod-alan')?.value || '');
+  $('pr-durum').textContent = r.mesaj;
+  if (r.ok) profilCiz(aktifKullanici());
+});
 
 bulutDurumDinle(profilCiz);

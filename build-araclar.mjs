@@ -643,7 +643,7 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
         <a class="arac-vitrin__kart" href="karakter/" style="--v-renk:#22c55e"><span class="arac-vitrin__etiket">Oyuncu · D&amp;D 5e</span><b>Karakter Oluşturucu</b><span>Tek tıkla zar atılabilir 1. sv kâğıt</span></a>
         <a class="arac-vitrin__kart" href="zar/" style="--v-renk:#f59e0b"><span class="arac-vitrin__etiket">Masa · Hızlı</span><b>Zar Atıcı</b><span>d20, avantaj/dezavantaj ve 4d6k3</span></a>
         <a class="arac-vitrin__kart" href="buyuler/" style="--v-renk:#a855f7"><span class="arac-vitrin__etiket">Büyü · 144 SRD</span><b>Büyü Hızlı Başvuru</b><span>Tıklanabilir hasar zarları + büyü kitabı</span></a>
-        <a class="arac-vitrin__kart" href="karsilasma/" style="--v-renk:#38bdf8"><span class="arac-vitrin__etiket">GM · Denge</span><b>Karşılaşma Hesaplayıcı</b><span>157 varlık, TP dengesi ve inisiyatif</span></a>
+        <a class="arac-vitrin__kart" href="karsilasma/" style="--v-renk:#38bdf8"><span class="arac-vitrin__etiket">GM · Denge</span><b>Karşılaşma Hesaplayıcı</b><span>166 varlık, TP dengesi ve inisiyatif</span></a>
         <a class="arac-vitrin__kart" href="harita/" style="--v-renk:#14b8a6"><span class="arac-vitrin__etiket">GM · VTT</span><b>Harita &amp; Mini-VTT</b><span>Zindan/han üret, sis ve piyon yönet</span></a>
       </div>
       <form id="katalog-suz-form" class="form" style="margin-bottom: var(--s-3);" novalidate>
@@ -702,7 +702,7 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
             <li><span class="rows__name"><a href="senaryolar/">Hazır Türkçe macera ve senaryo kütüphanesi</a></span><p>Cairn için açık lisanslı dört macera (İkiz Göller&#39;de Dert, Kan Olm&#39;larının Yükselişi, Tegny Ormanı Şöleni, Lockwood Konağı) Türkçe çeviriyle; A4 ve .md.</p><span class="rows__value">4 macera</span></li>
             <li><span class="rows__name"><a href="senaryo-gonder/">Senaryonu gönder: topluluk rafı</a></span><p>Oynattığın macerayı adınla ve CC BY 4.0 ile yayınlat.</p><span class="rows__value">Topluluk</span></li>
             <li><span class="rows__name"><a href="masa-gunlugu/">Masa günlüğü</a></span><p>Gerçek bir oturumu anlat: ne işe yaradı, ne yaramadı.</p><span class="rows__value">Topluluk</span></li>
-            <li><span class="rows__name"><a href="karsilasma/">Karşılaşma zorluğu hesaplayıcı</a></span><p>SRD TP eşikleri, 157 bestiyer varlığı ve rastgele dengeli önerici.</p><span class="rows__value">D&amp;D 5e</span></li>
+            <li><span class="rows__name"><a href="karsilasma/">Karşılaşma zorluğu hesaplayıcı</a></span><p>SRD TP eşikleri, 166 bestiyer varlığı ve rastgele dengeli önerici.</p><span class="rows__value">D&amp;D 5e</span></li>
             <li><span class="rows__name"><a href="oturum/">GM oturum hazırlık kâğıdı</a></span><p>6 bloklu oturum planı, tarayıcıda kayıt ve yazdırma.</p><span class="rows__value">Hazırlık</span></li>
             <li><span class="rows__name"><a href="calisma-masasi/">Tek ekranda GM çalışma masası</a></span><p>NPC, dükkân, kasaba, kanca ve yolculuğu tek A4/.md dosyasında topla.</p><span class="rows__value">Kokpit</span></li>
             <li><span class="rows__name"><a href="canta/">Masa Çantam</a></span><p>Varlık ve efsane topla, tek A4 kitapçığı yazdır.</p><span class="rows__value">Çanta</span></li>

@@ -24,6 +24,7 @@ export const MITOLOJI_OZET = {
   'Afrika': 'Batı, Orta, Doğu ve Güney Afrika sözlü geleneğinden 10 varlık: Anansi, Grootslang, Tikoloshe, Asanbosam, Popobawa ve dahası.',
   'Maya': 'Yucatán ormanları ve Popol Vuh destanından Camazotz, Alux, Xtabay, Balam ve Zipacna.',
   'Aztek': 'Tenochtitlan göl ve gök mitolojisinden Quetzalcoatl Elçisi, Ahuizotl, Cipactli, Chaneque ve Tzitzimime.',
+  'Klasik Fantastik': 'Masaüstü FRP zindanlarının vazgeçilmez klasikleri: Goblin, Ork, Ogre, İskelet, Zombi, Trol, Mimic, Lich ve Kan Tazısı (SRD 5.1 uyumlu).',
 };
 
 const MIT_KAPAK_ES = {
@@ -31,6 +32,7 @@ const MIT_KAPAK_ES = {
   anadolu: 'img/varlik/illuyanka.jpg',
   mezopotamya: 'img/varlik/lamassu.jpg',
   kenan: 'img/varlik/baal-hadad.jpg',
+  'klasik-fantastik': 'img/varlik/lich.jpg',
   yunan: 'img/varlik/minotor.jpg',
   iskandinav: 'img/varlik/draugr.jpg',
   slav: 'img/varlik/baba-yaga.jpg',

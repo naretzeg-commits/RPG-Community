@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { dizinGovde, mitolojiSlug, MITOLOJI_OZET } from './tools/bestiyer-dizin.mjs';
 import { mitolojiArma } from './tools/svg-armalar.mjs';
 const fotoAtif = new Map(JSON.parse(readFileSync('data/foto-atiflar.json', 'utf8')).map((f) => [f.dosya, f]));
-const MIT_FOTO_ES = { turk: 'img/foto/mit-turk-ve-anadolu.jpg', anadolu: 'img/varlik/illuyanka.jpg', kenan: 'img/varlik/baal-hadad.jpg', yunan: 'img/foto/mit-yunan-ve-ege.jpg', pers: 'img/foto/mit-pers-ve-iran.jpg', maya: 'img/varlik/balam.jpg', aztek: 'img/foto/mit-maya-ve-aztek.jpg' };
+const MIT_FOTO_ES = { turk: 'img/foto/mit-turk-ve-anadolu.jpg', anadolu: 'img/varlik/illuyanka.jpg', kenan: 'img/varlik/baal-hadad.jpg', 'klasik-fantastik': 'img/varlik/lich.jpg', yunan: 'img/foto/mit-yunan-ve-ege.jpg', pers: 'img/foto/mit-pers-ve-iran.jpg', maya: 'img/varlik/balam.jpg', aztek: 'img/foto/mit-maya-ve-aztek.jpg' };
 const mitolojiFoto = (m) => {
   const s = mitolojiSlug(m);
   const dosya = MIT_FOTO_ES[s] || `img/foto/mit-${s}.jpg`;

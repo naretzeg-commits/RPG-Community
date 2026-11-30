@@ -1,3 +1,4 @@
+import { buildKoduUret, buildKoduYukle } from '../../assets/tools/bulut-hesap.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const izinliAnahtar = (k) => k.startsWith('rpgcommunity-') || k.startsWith('rpgc.') || k === 'rpm1';
@@ -55,6 +56,19 @@ $('yd-dosya').addEventListener('change', async (e) => {
     $('yd-durum').textContent = 'Dosya okunamadı; geçerli bir RPG Community JSON yedeği seç.';
   }
   e.target.value = '';
+});
+
+$('yd-kod-uret')?.addEventListener('click', async () => {
+  const r = await buildKoduUret();
+  if (!r.ok) { $('yd-durum').textContent = r.mesaj; return; }
+  if ($('yd-kod')) $('yd-kod').value = r.kod;
+  try { await navigator.clipboard.writeText(r.kod); $('yd-durum').textContent = `✓ Build kodu (${r.gruplar} veri grubu) panoya kopyalandı!`; }
+  catch { $('yd-durum').textContent = `✓ Build kodu üretildi (${r.kod.length} karakter).`; }
+});
+$('yd-kod-yukle')?.addEventListener('click', async () => {
+  const r = await buildKoduYukle($('yd-kod')?.value || '');
+  $('yd-durum').textContent = r.mesaj;
+  if (r.ok) ciz();
 });
 
 ciz();

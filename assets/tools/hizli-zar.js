@@ -37,7 +37,16 @@ function stilEkle() {
 .hz-tepsi__alt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
 .hz-tepsi__alt button{padding:5px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .hz-tepsi__alt button:hover{border-color:var(--p-accent,#e4002b)}
-@media print{.hz-tepsi,.hz-hp{display:none!important}}
+@media print{.hz-tepsi,.hz-hp,.hz-sys{display:none!important}}
+.hz-sys{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.12)}
+.hz-sys__btn{padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:inherit;font:700 12px/1.2 var(--font-sans,system-ui);cursor:pointer;transition:border-color .14s,background .14s}
+.hz-sys__btn:hover{border-color:var(--p-accent,#e4002b)}
+.hz-sys__btn.aktif{background:var(--p-accent,#e4002b);border-color:var(--p-accent,#e4002b);color:#fff}
+.hz-conv{display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5}
+.hz-conv__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.hz-conv__kutu{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);text-align:center}
+.hz-conv__kutu b{display:block;font-size:15px}
+.hz-conv__kutu span{font-size:11px;opacity:.75}
 `;
   document.head.appendChild(s);
 }
@@ -142,4 +151,143 @@ export function hizliZarBagla(kok = document) {
     if (!btn) return;
     zarGoster({ ad: btn.dataset.hzAd || btn.textContent.trim(), ifade: btn.dataset.hzZar });
   });
+  sistemDonusturucuKur();
+}
+
+function sistemDonusturucuKur() {
+  const sb = document.getElementById('sb-kutu');
+  if (!sb || sb.dataset.hzSys) return;
+  sb.dataset.hzSys = '1';
+
+  const ad = sb.querySelector('.statblock__name')?.textContent.trim() || 'Varlık';
+  const tur = sb.querySelector('.statblock__type')?.textContent.trim() || '';
+  const txt = sb.textContent || '';
+  const num = (re, def) => { const m = txt.match(re); return m ? Number(m[1].replace(',', '.')) : def; };
+  const crM = txt.match(/Zorluk\.?\s*([0-9]+(?:\/[0-9]+)?)/i);
+  const cr = crM ? (crM[1].includes('/') ? Number(crM[1].split('/')[0]) / Number(crM[1].split('/')[1]) : Number(crM[1])) : 3;
+  const ac = num(/Zırh sınıfı\s*(\d+)/i, 13);
+  const hp = Number(sb.querySelector('[data-hz-hp]')?.dataset.hzHp) || num(/Can puanı\s*(\d+)/i, 45);
+  const skorlar = [...sb.querySelectorAll('.statblock__scores dd')].map((d) => {
+    const m = d.textContent.match(/(\d+)/);
+    return m ? Number(m[1]) : 10;
+  });
+  const [guc = 12, cev = 12, day = 12, zek = 10, bil = 12, kar = 10] = skorlar;
+  const mod = (v) => Math.floor((v - 10) / 2);
+  const sgn = (n) => (n >= 0 ? `+${n}` : String(n));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  const orijinal = [...sb.children];
+  const bar = document.createElement('div');
+  bar.className = 'hz-sys';
+  bar.setAttribute('role', 'tablist');
+  bar.setAttribute('aria-label', 'RPG Sistemi Dönüştürücü');
+  const sistemler = [
+    ['5e', 'D&D 5e'],
+    ['pf2e', 'Pathfinder 2e'],
+    ['cairn', 'Cairn / OSR'],
+    ['fate', 'Fate'],
+    ['coc', 'CoC 7e'],
+  ];
+  bar.innerHTML = sistemler.map(([id, lbl], i) => `<button type="button" class="hz-sys__btn${i === 0 ? ' aktif' : ''}" role="tab" aria-selected="${i === 0}" data-sys="${id}">${lbl}</button>`).join('');
+
+  const conv = document.createElement('div');
+  conv.className = 'hz-conv';
+  conv.hidden = true;
+
+  const uret = (sys) => {
+    const lvl = Math.max(-1, Math.min(20, Math.round(cr)));
+    if (sys === 'pf2e') {
+      const pfAc = Math.round(14 + lvl * 1.45);
+      const pfHp = Math.max(8, Math.round(hp * 1.15));
+      const pfAtk = Math.round(6 + lvl * 1.5);
+      const pfDmg = lvl <= 2 ? `1d8+${2 + Math.max(0, lvl)}` : lvl <= 7 ? `2d8+${4 + lvl}` : `3d10+${6 + lvl}`;
+      const fort = Math.round(4 + lvl * 1.4 + mod(day) * 0.5);
+      const ref = Math.round(4 + lvl * 1.3 + mod(cev) * 0.5);
+      const will = Math.round(4 + lvl * 1.3 + mod(bil) * 0.5);
+      const algi = Math.round(5 + lvl * 1.4 + mod(bil) * 0.5);
+      return `
+        <p style="margin:0;"><b>${esc(ad)}</b> · <b>Yaratık ${lvl}</b> <span class="muted">(${esc(tur)})</span></p>
+        <div class="hz-conv__grid">
+          <div class="hz-conv__kutu"><b>ZS ${pfAc}</b><span>Savunma</span></div>
+          <div class="hz-conv__kutu"><b>CP ${pfHp}</b><span>Can Puanı</span></div>
+          <div class="hz-conv__kutu"><b><button type="button" class="hz-zar" data-hz-zar="1d20${sgn(algi)}" data-hz-ad="${esc(ad)} · Algı">${sgn(algi)}</button></b><span>Algı (İnisiyatif)</span></div>
+        </div>
+        <p style="margin:0;"><b>Kurtarmalar:</b> Day <button type="button" class="hz-zar" data-hz-zar="1d20${sgn(fort)}" data-hz-ad="Dayanıklılık">${sgn(fort)}</button> · Ref <button type="button" class="hz-zar" data-hz-zar="1d20${sgn(ref)}" data-hz-ad="Refleks">${sgn(ref)}</button> · İrd <button type="button" class="hz-zar" data-hz-zar="1d20${sgn(will)}" data-hz-ad="İrade">${sgn(will)}</button></p>
+        <p style="margin:0;"><b>[◆] Vuruş:</b> <button type="button" class="hz-zar" data-hz-zar="1d20${sgn(pfAtk)}" data-hz-ad="${esc(ad)} · PF2e Vuruş">${sgn(pfAtk)}</button> isabet · Hasar: <button type="button" class="hz-zar" data-hz-zar="${pfDmg}" data-hz-ad="${esc(ad)} · Hasar">${pfDmg}</button></p>
+        <p class="t-small muted" style="margin:0;">D&amp;D 5e (Zorluk ${cr}) değerlerinden Pathfinder 2e Remaster eğrisine otomatik uyarlandı.</p>`;
+    }
+    if (sys === 'cairn') {
+      const cHp = Math.max(3, Math.min(24, Math.round(cr * 1.4 + 3)));
+      const cArm = ac >= 18 ? 3 : ac >= 15 ? 2 : ac >= 13 ? 1 : 0;
+      const cStr = Math.min(18, Math.max(6, Math.round(guc * 0.78)));
+      const cDex = Math.min(18, Math.max(6, Math.round(cev * 0.78)));
+      const cWil = Math.min(18, Math.max(6, Math.round(Math.max(bil, kar) * 0.78)));
+      const cDmg = cr >= 10 ? '1d12' : cr >= 5 ? '1d10' : cr >= 2 ? '1d8' : '1d6';
+      return `
+        <p style="margin:0;"><b>${esc(ad)}</b> · Cairn / OSR Uyarlaması</p>
+        <div class="hz-conv__grid">
+          <div class="hz-conv__kutu"><b>${cHp} CP</b><span>Koruma</span></div>
+          <div class="hz-conv__kutu"><b>${cArm} Zırh</b><span>Hasar Azaltma</span></div>
+          <div class="hz-conv__kutu"><b><button type="button" class="hz-zar" data-hz-zar="${cDmg}" data-hz-ad="${esc(ad)} · Cairn Hasar">${cDmg}</button></b><span>Saldırı Zarı</span></div>
+        </div>
+        <p style="margin:0;"><b>Özellikler:</b> GÜÇ ${cStr} · ÇEV ${cDex} · İRD ${cWil} <span class="muted">(Kurtarma: <button type="button" class="hz-zar" data-hz-zar="1d20" data-hz-ad="Cairn Kurtarma">d20 ≤ değer</button>)</span></p>
+        <p style="margin:0;"><b>Kritik Hasar:</b> Hedef GÜÇ kurtarmasını başaramazsa savrulur, sersemler veya lanet/zehir etkisi altına girer.</p>`;
+    }
+    if (sys === 'fate') {
+      const tepe = cr >= 10 ? 5 : cr >= 5 ? 4 : cr >= 2 ? 3 : 2;
+      const stres = cr >= 8 ? '☐ ☐ ☐ ☐' : cr >= 3 ? '☐ ☐ ☐' : '☐ ☐';
+      const kosul = cr >= 6 ? 'Hafif (-2), Orta (-4), Ağır (-6)' : 'Hafif (-2), Orta (-4)';
+      return `
+        <p style="margin:0;"><b>${esc(ad)}</b> · Fate Condensed Uyarlaması</p>
+        <p style="margin:0;"><b>Yüksek Kavram:</b> ${esc(ad)} (${esc(tur || 'Kadim Varlık')})<br><b>Sorun:</b> Efsanevi zayıflığı veya doğasına bağlı takıntısı</p>
+        <div class="hz-conv__grid">
+          <div class="hz-conv__kutu"><b>+${tepe}</b><span>Zirve Yetenek</span></div>
+          <div class="hz-conv__kutu"><b>+${tepe - 1} / +${Math.max(1, tepe - 2)}</b><span>İkincil</span></div>
+          <div class="hz-conv__kutu"><b>${stres}</b><span>Stres Kutuları</span></div>
+        </div>
+        <p style="margin:0;"><b>Sonuçlar:</b> ${kosul}</p>
+        <p style="margin:0;"><b>Dublör (Stunt):</b> Kendi ortamında veya imza saldırısında +2 bonus alır (<button type="button" class="hz-zar" data-hz-zar="4d3-8+${tepe}" data-hz-ad="${esc(ad)} · Fate Zarı">4dF+${tepe} At</button>).</p>`;
+    }
+    // Call of Cthulhu 7e
+    const str7 = Math.min(180, guc * 5);
+    const con7 = Math.min(180, day * 5);
+    const siz7 = Math.min(180, Math.round((guc + day) * 2.8));
+    const dex7 = Math.min(120, cev * 5);
+    const pow7 = Math.min(150, Math.max(bil, kar) * 5);
+    const hp7 = Math.max(6, Math.floor((con7 + siz7) / 10));
+    const mp7 = Math.max(4, Math.floor(pow7 / 5));
+    const kavga = Math.min(95, Math.max(35, 35 + Math.round(cr * 4)));
+    const san = cr >= 10 ? '1d6 / 1d20' : cr >= 4 ? '1d4 / 1d10' : '1 / 1d6';
+    return `
+      <p style="margin:0;"><b>${esc(ad)}</b> · Call of Cthulhu 7e Uyarlaması</p>
+      <div class="hz-conv__grid">
+        <div class="hz-conv__kutu"><b>CP ${hp7} · BP ${mp7}</b><span>Can &amp; Büyü Puanı</span></div>
+        <div class="hz-conv__kutu"><b><button type="button" class="hz-zar" data-hz-zar="1d100" data-hz-ad="${esc(ad)} · Dövüş (%${kavga})">%${kavga}</button></b><span>Dövüş (d100 ≤)</span></div>
+        <div class="hz-conv__kutu"><b>${san}</b><span>Akıl Sağlığı (SAN)</span></div>
+      </div>
+      <p style="margin:0;"><b>STR</b> ${str7} · <b>CON</b> ${con7} · <b>SIZ</b> ${siz7} · <b>DEX</b> ${dex7} · <b>INT</b> ${zek * 5} · <b>POW</b> ${pow7}</p>
+      <p style="margin:0;"><b>Kaçınma:</b> <button type="button" class="hz-zar" data-hz-zar="1d100" data-hz-ad="${esc(ad)} · Kaçınma">%${Math.floor(dex7 / 2)}</button> · <b>Zırh:</b> ${ac >= 16 ? '4 puan (doğal)' : ac >= 13 ? '2 puan' : 'Yok'}</p>`;
+  };
+
+  bar.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sys]');
+    if (!b) return;
+    bar.querySelectorAll('[data-sys]').forEach((x) => {
+      const a = x === b;
+      x.classList.toggle('aktif', a);
+      x.setAttribute('aria-selected', String(a));
+    });
+    const sys = b.dataset.sys;
+    if (sys === '5e') {
+      conv.hidden = true;
+      orijinal.forEach((el) => { el.hidden = false; });
+    } else {
+      orijinal.forEach((el) => { el.hidden = true; });
+      conv.innerHTML = uret(sys);
+      conv.hidden = false;
+    }
+  });
+
+  sb.prepend(conv);
+  sb.prepend(bar);
 }
