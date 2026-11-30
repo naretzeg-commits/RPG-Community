@@ -2,7 +2,7 @@ import {
   ROLLER, SISTEMLER, ARCANE_URL, aktifKullanici, okuJson, profilOku, profilYaz,
   discordUyeOku, istatistikTopla, seviyeHesapla, rozetlerHesapla, oyuncuKartiPngIndir,
   discordProfilMetni, bulutDurumDinle, bulutaKaydet, buluttanIndir,
-  bulutSil, cikisYap, girisModaliAc,
+  bulutSil, cikisYap, girisModaliAc, hesapBagla,
 } from './bulut-hesap.js';
 
 const $ = (id) => document.getElementById(id);
@@ -61,6 +61,12 @@ function profilCiz(user) {
   const dk = $('pr-discord-kutu');
   if (dk) {
     const du = discordUyeOku();
+    const kimlikler = (user?.identities || []).map((i) => i.provider);
+    const discordBagli = kimlikler.includes('discord');
+    const googleBagli = kimlikler.includes('google');
+    const baglaBtnler = user
+      ? `<div class="btn-row" style="margin-top:10px;">${!discordBagli ? '<button type="button" class="btn btn--primary btn--discord" data-pr-bagla="discord">Discord Hesabını Bağla</button>' : '<button type="button" class="btn btn--secondary" data-pr-bagla="discord">Discord Rollerini Yenile</button>'}${!googleBagli ? '<button type="button" class="btn btn--secondary" data-pr-bagla="google">Google (Gmail) Bağla</button>' : ''}</div>`
+      : '';
     if (du?.uye) {
       let katilim = '';
       if (du.katilim) {
@@ -73,11 +79,11 @@ function profilCiz(user) {
       const rozetHtml = eslesen.length
         ? eslesen.map((r) => `<span class="pr-chip" style="border-color:${esc(r.renk || '#5865F2')};color:${esc(r.renk || '#f1efec')};font-weight:700;">${esc(r.ad)}</span>`).join('')
         : `<span class="pr-chip">✓ Doğrulanmış Sunucu Üyesi (${(du.roller || []).length} Discord rolü)</span>`;
-      dk.innerHTML = `<p style="margin:0;font-size:14px;"><b>${esc(du.nick || ad)}</b>${katilim ? ` <span class="t-small muted">· ${esc(katilim)}</span>` : ''}</p><div class="pr-chipler" style="margin-top:8px;">${rozetHtml}<a class="pr-chip" href="${ARCANE_URL}" target="_blank" rel="noopener">Arcane XP Sıralamamı Gör ↗</a></div>`;
+      dk.innerHTML = `<p style="margin:0;font-size:14px;"><b>${esc(du.nick || ad)}</b>${katilim ? ` <span class="t-small muted">· ${esc(katilim)}</span>` : ''}</p><div class="pr-chipler" style="margin-top:8px;">${rozetHtml}<a class="pr-chip" href="${ARCANE_URL}" target="_blank" rel="noopener">Arcane XP Sıralamamı Gör ↗</a></div>${baglaBtnler}`;
     } else if (du && du.uye === false) {
-      dk.innerHTML = `<p class="t-small muted" style="margin:0;">Discord hesabın henüz RPG Community sunucusunda görünmüyor. <a class="link" href="https://discord.gg/W9HGQgy" rel="noopener">Sunucuya katıl</a> ve tekrar giriş yap.</p>`;
+      dk.innerHTML = `<p class="t-small muted" style="margin:0;">Discord hesabın henüz RPG Community sunucusunda görünmüyor. <a class="link" href="https://discord.gg/W9HGQgy" rel="noopener">Sunucuya katıl</a> ve tekrar bağla.</p>${baglaBtnler}`;
     } else {
-      dk.innerHTML = `<p class="t-small muted" style="margin:0;">Discord ile giriş yaptığında sunucu üyeliğin, takma adın, katılım tarihin ve özel sunucu rollerin otomatik eşitlenir. <a class="link" href="${ARCANE_URL}" target="_blank" rel="noopener">Arcane XP Sıralaması</a></p>`;
+      dk.innerHTML = `<p class="t-small muted" style="margin:0;">${user ? 'Hesabına Discord bağlayarak sunucu rollerini, takma adını ve katılım tarihini profiline aktarabilirsin.' : 'Discord ile giriş yaptığında sunucu üyeliğin, takma adın, katılım tarihin ve özel sunucu rollerin otomatik eşitlenir.'} <a class="link" href="${ARCANE_URL}" target="_blank" rel="noopener">Arcane XP Sıralaması</a></p>${baglaBtnler}`;
     }
   }
 
@@ -126,6 +132,11 @@ $('pr-kaydet')?.addEventListener('click', async () => {
 });
 $('pr-indir')?.addEventListener('click', async () => { $('pr-durum').textContent = await buluttanIndir(true); });
 $('pr-sil')?.addEventListener('click', async () => { $('pr-durum').textContent = await bulutSil(); });
+$('pr-discord-kutu')?.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-pr-bagla]');
+  if (!b) return;
+  $('pr-durum').textContent = await hesapBagla(b.dataset.prBagla);
+});
 $('pr-ayar-form')?.addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
 
 bulutDurumDinle(profilCiz);

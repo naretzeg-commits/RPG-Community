@@ -309,6 +309,26 @@ export async function bulutSil() {
   return m;
 }
 
+export async function hesapBagla(saglayici) {
+  const client = await sbYukle();
+  if (!client || !kullanici) return 'Önce giriş yap.';
+  const opts = {
+    redirectTo: location.origin + location.pathname,
+    ...(saglayici === 'discord' ? { scopes: 'identify email guilds.members.read' } : {}),
+  };
+  const bagli = (kullanici.identities || []).some((i) => i.provider === saglayici);
+  const { error } = bagli
+    ? await client.auth.signInWithOAuth({ provider: saglayici, options: opts })
+    : await client.auth.linkIdentity({ provider: saglayici, options: opts });
+  if (error) {
+    if (/manual linking/i.test(error.message)) {
+      return 'Supabase panelinde Authentication → Settings → "Enable Manual Linking" açılmalı.';
+    }
+    return 'Bağlanamadı: ' + error.message;
+  }
+  return 'Yönlendiriliyor...';
+}
+
 export async function cikisYap() {
   if (sb) await sb.auth.signOut();
   kullanici = null;
@@ -507,8 +527,11 @@ export async function bulutHesapBaslat() {
       navGuncelle();
       bildir();
       if (modal?.classList.contains('acik')) modalCiz();
-      if (session?.provider_token && session?.user?.app_metadata?.provider === 'discord') {
-        discordSunucuSenkron(session.provider_token);
+      if (session?.provider_token) {
+        const saglayicilar = (session.user?.identities || []).map((i) => i.provider);
+        if (session.user?.app_metadata?.provider === 'discord' || saglayicilar.includes('discord')) {
+          discordSunucuSenkron(session.provider_token);
+        }
       }
       if (ev === 'SIGNED_IN') buluttanIndir(false);
     });
