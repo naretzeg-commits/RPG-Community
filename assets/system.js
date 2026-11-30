@@ -590,8 +590,39 @@ function sayac() {
   document.head.appendChild(s);
 }
 
+function yazdirStil() {
+  if (document.getElementById('rpgc-print-css')) return;
+  const st = document.createElement('style');
+  st.id = 'rpgc-print-css';
+  st.textContent = `@media print{
+@page{size:A4;margin:12mm}
+:root,html,body{--paper:#fff!important;--surface:#fff!important;--surface-2:#f4f4f4!important;--ink:#111!important;--ink-2:#222!important;--muted:#444!important;--line:#bbb!important;--line-2:#888!important;background:#fff!important;color:#111!important;font-size:10.5pt!important;line-height:1.45!important}
+*{box-shadow:none!important;text-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header.nav,footer.closing,.actionbar,.skip-link,.nav__drawer,.erisim-fab,.canta-fab,.bh-nav-btn,.bh-modal,.hz-tepsi,.hz-hp,.rapor-araclar,.btn-row,button,form,.cn-eylem,.cn-sil,[data-canta-ekle],.canta-ekle,.k-filtre,.b-ara{display:none!important}
+main:not(:has(.rapor:not(:empty))):not(:has(.statblock))>section{display:block!important;padding:0 0 6mm!important;height:auto!important;min-height:0!important}
+main>section:has(.rapor:not(:empty)),main>section:has(.statblock){display:block!important;padding:0!important;height:auto!important;min-height:0!important}
+main>section:has(.rapor:not(:empty)) .grid,main>section:has(.statblock) .grid{display:block!important}
+main>section .wrap{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+main>section [class*="span-"],main>section [class*="start-"]{width:100%!important;max-width:none!important;grid-column:auto!important;margin:0!important}
+.rapor:empty{display:none!important}
+.rapor,.statblock,.kk-kagit,.canta-blok{display:block!important;width:100%!important;max-width:none!important;background:#fff!important;color:#111!important;border:1.5px solid #222!important;border-radius:0!important;padding:12px 16px!important;margin:0 0 6mm!important}
+.rapor::before,.kk-kagit::before{content:none!important;display:none!important}
+.rapor *,.statblock *,.kk-kagit *,.canta-blok *,.prose *{color:#111!important;border-color:#999!important}
+.rapor a,.statblock a,.canta-blok a,.prose a{color:#111!important;text-decoration:none!important}
+.rapor th,.statblock th,.rapor .ozet-serit,.statblock .ozet-serit,.statblock__scores>div{background:#f3f3f3!important}
+.statblock__scores{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:4px!important}
+table{width:100%!important;border-collapse:collapse!important}
+th,td{border:1px solid #bbb!important;padding:4px 6px!important;background:#fff!important}
+h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#111!important}
+.statblock,.canta-blok,.yol-durak,tr,figure{break-inside:avoid;page-break-inside:avoid}
+img{max-width:100%!important;max-height:75mm!important;width:auto!important;height:auto!important;object-fit:contain!important}
+}`;
+  document.head.appendChild(st);
+}
+
 function init() {
   try { sayac(); } catch {}
+  try { yazdirStil(); } catch {}
   try { tone(); } catch (e) { console.warn('system.js: tone', e); }
   nav();
   tabs();
