@@ -24,7 +24,7 @@ const ARACLAR = [
   { ad: '10 Dakikalık İlk FRP Deneyimi (İnteraktif Simülasyon)', url: '../ilk-oyun/', ozet: 'Oynayarak d20, ZD ve rol yapma mantığını öğreten 10 dakikalık mini one-shot + isteğe bağlı AI GM.' },
   { ad: 'Hazır Türkçe macera ve senaryo kütüphanesi', url: '../senaryolar/', ozet: 'Cairn CAS-1 ile CAS-4 arası: açık lisanslı dört macera, Türkçe çeviri (A4/.md).' },
   { ad: 'RPG Tarihi Zaman Çizelgesi (1974–2025)', url: '../../kulliyat/tarihce/', ozet: '1974 D&D\'den 2023 Baldur\'s Gate 3 ve açık lisanslara 18 dönüm noktası.' },
-  { ad: 'Karşılaşma zorluğu hesaplayıcı', url: '../karsilasma/', ozet: 'D&D 5e SRD TP eşikleri, 144 bestiyer varlığı ve rastgele dengeli önerici.' },
+  { ad: 'Karşılaşma zorluğu hesaplayıcı', url: '../karsilasma/', ozet: 'D&D 5e SRD TP eşikleri, 150 bestiyer varlığı ve rastgele dengeli önerici.' },
   { ad: 'GM oturum hazırlık kâğıdı', url: '../oturum/', ozet: '6 bloklu oturum planı, tarayıcıda kayıt ve yazdırma.' },
   { ad: 'Tek ekranda GM çalışma masası', url: '../calisma-masasi/', ozet: 'NPC, dükkân, kasaba, kanca ve yolculuğu tek A4/.md dosyasında topla.' },
   { ad: 'Tek tıkla hazır tema başlangıç paketi', url: '../paket/', ozet: '5 evren temasında kasaba, han, yolculuk, tasvir ve 3 mitoloji varlığı (A4/.md).' },
