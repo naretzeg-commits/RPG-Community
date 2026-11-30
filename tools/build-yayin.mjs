@@ -570,6 +570,84 @@ const rpaHtml = kabuk({
 }).replace('<script type="module" src="../assets/system.js">', `${rpArsivScript}<script type="module" src="../assets/system.js">`);
 writeFileSync('rp-arsivi/index.html', rpaHtml);
 
+
+// 2h. profil/index.html (Tam Sayfa RPG Oyuncu Profili & Bulut Paneli)
+mkdirSync('profil', { recursive: true });
+const profilGovde = `  <style>
+    .pr-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 24px; border-radius: 18px; border: 1px solid rgba(228,0,43,.35); background: linear-gradient(135deg, rgba(228,0,43,.14), color-mix(in srgb, var(--p-surface, #1a1a1a) 92%, transparent)); margin-bottom: var(--s-5); }
+    .pr-kimlik { display: flex; align-items: center; gap: 16px; flex: 1 1 280px; }
+    .pr-avatar { width: 72px; height: 72px; border-radius: 999px; border: 2px solid var(--p-accent, #e4002b); object-fit: cover; display: grid; place-items: center; background: rgba(255,255,255,.06); font-size: 28px; font-weight: 800; flex: 0 0 auto; }
+    .pr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: var(--s-5); }
+    @media (max-width: 820px) { .pr-grid { grid-template-columns: 1fr; } }
+    .pr-kart { padding: 18px 20px; border-radius: 14px; border: 1px solid var(--line, rgba(255,255,255,.12)); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 90%, transparent); display: flex; flex-direction: column; gap: 10px; }
+    .pr-kart h2 { margin: 0; font-size: 17px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pr-chipler { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pr-chip { padding: 4px 10px; border-radius: 999px; font-size: 12.5px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); text-decoration: none; color: inherit; }
+    .pr-chip:hover { border-color: var(--p-accent, #e4002b); }
+  </style>
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="pr-hero" id="pr-hero">
+        <div class="pr-kimlik">
+          <div class="pr-avatar" id="pr-avatar" aria-hidden="true">R</div>
+          <div style="flex:1;min-width:0;">
+            <p class="t-small" style="margin:0;color:var(--p-accent,#e4002b);font-weight:700;" id="pr-seviye-ust">SEVİYE 1 · HAN YOLCUSU</p>
+            <h1 id="h" style="margin:2px 0 4px;font-size:clamp(24px,3vw,34px);">Oyuncu Profilim</h1>
+            <p class="t-small muted" id="pr-alt" style="margin:0;">Yerel tarayıcı profili · İsteğe bağlı Discord/Google girişiyle buluta eşitle.</p>
+            <div class="bh-xp-bar" style="max-width:360px;margin-top:8px;"><div class="bh-xp-dolgu" id="pr-xp-dolgu" style="width:0%;"></div></div>
+          </div>
+        </div>
+        <div class="btn-row" id="pr-hero-aksiyon">
+          <button type="button" class="btn btn--primary" id="pr-giris-btn">Discord / Google ile Bağla</button>
+          <button type="button" class="btn btn--secondary" id="pr-png-btn">Oyuncu Kartı PNG</button>
+          <button type="button" class="btn btn--secondary" id="pr-discord-kopya">Discord'a Kopyala</button>
+        </div>
+      </div>
+      <p class="form__status" role="status" id="pr-durum"></p>
+      <div class="bh-statlar" id="pr-statlar" style="grid-template-columns:repeat(auto-fit,minmax(135px,1fr));"></div>
+      <div class="pr-kart" style="margin-top:var(--s-4);">
+        <h2>Kazanılan Rozetler <span class="t-small muted" id="pr-rozet-say"></span></h2>
+        <div class="bh-rozetler" id="pr-rozetler"></div>
+      </div>
+      <div class="pr-grid">
+        <div class="pr-kart">
+          <h2>Kayıtlı Karakterlerim <a class="link t-small" href="../araclar/karakter/">Karakter kur →</a></h2>
+          <div class="pr-chipler" id="pr-karakterler"></div>
+        </div>
+        <div class="pr-kart">
+          <h2>Büyü Kitabım <a class="link t-small" href="../araclar/buyuler/">144 Büyü →</a></h2>
+          <div class="pr-chipler" id="pr-buyuler"></div>
+        </div>
+        <div class="pr-kart">
+          <h2>Masa Çantam &amp; Bestiyer Destem <a class="link t-small" href="../araclar/canta/">Çantayı aç →</a></h2>
+          <div class="pr-chipler" id="pr-canta"></div>
+        </div>
+        <div class="pr-kart">
+          <h2>Oyuncu Kimliği &amp; Bulut Ayarları</h2>
+          <form class="bh-form" id="pr-ayar-form">
+            <label>Masa Rolün<select id="pr-rol"></select></label>
+            <label>Favori Sistemin<select id="pr-sistem"></select></label>
+            <label class="tam">Kısa Motto / Masa Notu<input id="pr-not" type="text" maxlength="120" placeholder="Örn. Cuma akşamları D&amp;D 5e one-shot oynatıyorum"></label>
+          </form>
+          <div class="btn-row" style="margin-top:6px;">
+            <button type="button" class="btn btn--primary" id="pr-kaydet">Kaydet &amp; Eşitle</button>
+            <button type="button" class="btn btn--secondary" id="pr-indir" hidden>Buluttan İndir</button>
+            <button type="button" class="btn btn--secondary" id="pr-sil" hidden>Bulut Verimi Sil</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+const profilScript = `<script type="module" src="../assets/tools/profil-sayfa.js"></script>\n`;
+const profilHtml = kabuk({
+  baslik: 'RPG Oyuncu Profilim: Karakterler, Rozetler ve Bulut Eşitleme | RPG Community',
+  aciklama: 'Kayıtlı D&D karakterlerin, Büyü Kitabın, Masa Çantam, RPG seviyen, rozetlerin ve isteğe bağlı Discord/Google bulut senkronizasyonu.',
+  og: 'RPG Oyuncu Profilim',
+  govde: profilGovde,
+  kok: '../',
+}).replace('<script type="module" src="../assets/system.js">', `${profilScript}<script type="module" src="../assets/system.js">`);
+writeFileSync('profil/index.html', profilHtml);
+
 // 2g. homebrew/index.html (Kategorili Topluluk Homebrew Vitrini)
 mkdirSync('homebrew', { recursive: true });
 const hbGovde = `  <section class="section page-top" aria-labelledby="h">

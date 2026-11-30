@@ -1,9 +1,9 @@
-// İsteğe bağlı Discord & Google ile Giriş + RPG Oyuncu Profili + Otomatik Bulut Eşitleme (Supabase Auth + RLS)
+// İsteğe bağlı Discord & Google ile Giriş + RPG Oyuncu Profili + Seviye/XP + Otomatik Bulut Eşitleme (Supabase Auth + RLS)
 import { SUPABASE_URL, SUPABASE_ANON_KEY, bulutHazir } from './bulut-ayar.js';
 
 const STIL_ID = 'bh-stil';
-const PROFIL_ANAHTAR = 'rpgcommunity-oyuncu-profili-v1';
-const ESITLENECEK_ANAHTARLAR = [
+export const PROFIL_ANAHTAR = 'rpgcommunity-oyuncu-profili-v1';
+export const ESITLENECEK_ANAHTARLAR = [
   PROFIL_ANAHTAR,
   'rpgc.karakter.v1',
   'rpgcommunity-canta-v1',
@@ -11,12 +11,19 @@ const ESITLENECEK_ANAHTARLAR = [
   'rpgcommunity-kulliyat-profil-v1',
   'rpgcommunity-bestiyer-deste-v1',
   'rpgcommunity-fav-araclar-v1',
+  'rpgcommunity-oturumlar-v1',
+  'rpgcommunity-oyuncu-notu-v1',
+  'rpgcommunity-solo-v1',
 ];
-const ROLLER = ['Oyuncu', 'Oyun Yöneticisi (GM)', 'Hem Oyuncu Hem GM', 'Yazılı RP Yazarı'];
-const SISTEMLER = ['D&D 5e', 'Pathfinder 2e', 'Call of Cthulhu', 'Vampire V5', 'Fate Condensed', 'Cairn (OSR)', 'Yazılı RP'];
+export const ROLLER = ['Oyuncu', 'Oyun Yöneticisi (GM)', 'Hem Oyuncu Hem GM', 'Yazılı RP Yazarı'];
+export const SISTEMLER = ['D&D 5e', 'Pathfinder 2e', 'Call of Cthulhu', 'Vampire V5', 'Fate Condensed', 'Cairn (OSR)', 'Yazılı RP'];
+const UNVANLAR = [
+  'Han Yolcusu', 'Çırak Maceracı', 'Kâşif', 'Zindan Rehberi', 'Kıdemli Maceracı',
+  'Usta Anlatıcı', 'Efsanevi Kahraman', 'Diyar Koruyucusu', 'Kadim Bilge', 'Masa Efsanesi',
+];
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const okuJson = (k, varsayilan) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? varsayilan; } catch { return varsayilan; } };
+export const okuJson = (k, varsayilan) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? varsayilan; } catch { return varsayilan; } };
 
 function kokBul() {
   const sc = document.querySelector('script[data-kok]');
@@ -44,6 +51,8 @@ function stilEkle() {
 .bh-oauth--google{background:#fff;color:#18181b;border-color:#e5e7eb}
 .bh-profil{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(228,0,43,.14),rgba(255,255,255,.03));border:1px solid rgba(228,0,43,.32)}
 .bh-profil img{width:52px;height:52px;border-radius:999px;object-fit:cover;border:2px solid var(--p-accent,#e4002b)}
+.bh-xp-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}
+.bh-xp-dolgu{height:100%;background:linear-gradient(90deg,#e4002b,#f59e0b);transition:width .35s ease}
 .bh-statlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media(max-width:480px){.bh-statlar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bh-stat{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);text-decoration:none;color:inherit;transition:border-color .15s,transform .12s}
@@ -60,9 +69,9 @@ function stilEkle() {
 .bh-form select,.bh-form input{min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.3);color:var(--p-ink,#f1efec);font-size:13px}
 .bh-durum{font-size:12.5px;color:var(--p-muted,#a6a29d);margin:0;min-height:18px}
 .bh-islem{display:flex;flex-wrap:wrap;gap:8px}
-.bh-islem button{flex:1 1 118px;padding:9px 11px;min-height:38px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
-.bh-islem button.ana{background:var(--p-accent,#e4002b);border-color:var(--p-accent,#e4002b);color:#fff}
-.bh-islem button:hover{border-color:var(--p-accent,#e4002b)}
+.bh-islem button,.bh-islem a{flex:1 1 118px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:9px 11px;min-height:38px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:inherit;font-size:12.5px;font-weight:600;cursor:pointer;box-sizing:border-box}
+.bh-islem .ana{background:var(--p-accent,#e4002b);border-color:var(--p-accent,#e4002b);color:#fff}
+.bh-islem button:hover,.bh-islem a:hover{border-color:var(--p-accent,#e4002b)}
 .bh-islem .bh-tehlike:hover{border-color:#ef4444;color:#f87171}
 @media print{.bh-nav-btn,.bh-modal{display:none!important}}
 `;
@@ -79,8 +88,13 @@ let modal = null;
 let navBtn = null;
 let otoZaman = null;
 let yerelKancaKuruldu = false;
+const dinleyiciler = new Set();
 
-function profilOku() {
+function bildir() { for (const fn of dinleyiciler) { try { fn(kullanici); } catch {} } }
+export function bulutDurumDinle(fn) { dinleyiciler.add(fn); fn(kullanici); return () => dinleyiciler.delete(fn); }
+export function aktifKullanici() { return kullanici; }
+
+export function profilOku() {
   const p = okuJson(PROFIL_ANAHTAR, {});
   return {
     rol: ROLLER.includes(p.rol) ? p.rol : ROLLER[0],
@@ -89,33 +103,74 @@ function profilOku() {
   };
 }
 
-function istatistikTopla() {
+export function profilYaz(yeni) {
+  const temiz = {
+    rol: ROLLER.includes(yeni.rol) ? yeni.rol : ROLLER[0],
+    sistem: SISTEMLER.includes(yeni.sistem) ? yeni.sistem : SISTEMLER[0],
+    not: String(yeni.not || '').trim().slice(0, 120),
+  };
+  try { localStorage.setItem(PROFIL_ANAHTAR, JSON.stringify(temiz)); } catch {}
+  return temiz;
+}
+
+export function istatistikTopla() {
   const kar = okuJson('rpgc.karakter.v1', []);
   const canta = okuJson('rpgcommunity-canta-v1', []);
   const buyu = okuJson('rpgcommunity-buyu-kitabi-v1', []);
   const kul = okuJson('rpgcommunity-kulliyat-profil-v1', {});
   const deste = okuJson('rpgcommunity-bestiyer-deste-v1', []);
   const fav = okuJson('rpgcommunity-fav-araclar-v1', []);
+  const oturum = okuJson('rpgcommunity-oturumlar-v1', []);
   const oynanan = Object.values(kul || {}).filter((v) => v === 'oynadim').length;
+  const istek = Object.values(kul || {}).filter((v) => v === 'listem').length;
   return {
     karakter: Array.isArray(kar) ? kar.length : 0,
     canta: Array.isArray(canta) ? canta.length : 0,
     buyu: Array.isArray(buyu) ? buyu.length : 0,
-    oynanan,
+    oynanan, istek,
     deste: Array.isArray(deste) ? deste.length : 0,
     fav: Array.isArray(fav) ? fav.length : 0,
+    oturum: Array.isArray(oturum) ? oturum.length : 0,
   };
 }
 
-function rozetlerHesapla(st) {
+export function seviyeHesapla(st, girisli = !!kullanici) {
+  const xp = (girisli ? 50 : 0) + st.karakter * 40 + st.buyu * 10 + st.canta * 15 + st.oynanan * 15 + st.deste * 20 + st.fav * 10 + st.oturum * 30;
+  const seviye = Math.min(20, 1 + Math.floor(xp / 100));
+  const yuzde = seviye >= 20 ? 100 : xp % 100;
+  const unvan = UNVANLAR[Math.min(UNVANLAR.length - 1, Math.floor((seviye - 1) / 2))];
+  return { xp, seviye, yuzde, unvan };
+}
+
+export function rozetlerHesapla(st, girisli = !!kullanici) {
+  const sv = seviyeHesapla(st, girisli);
   return [
-    { ad: 'Bulut Kaşifi', acik: !!kullanici },
+    { ad: 'Bulut Kaşifi', acik: girisli },
     { ad: 'Kahraman Kurucu', acik: st.karakter >= 1 },
     { ad: 'Büyücü Çırağı', acik: st.buyu >= 3 },
     { ad: 'Hazırlıklı Masa', acik: st.canta >= 3 },
     { ad: 'RPG Gurmesi', acik: st.oynanan >= 5 },
     { ad: 'Canavar Avcısı', acik: st.deste >= 2 },
+    { ad: 'Araç Ustası', acik: st.fav >= 3 },
+    { ad: 'Kıdemli Maceracı', acik: sv.seviye >= 5 },
   ];
+}
+
+export function discordProfilMetni() {
+  const meta = kullanici?.user_metadata || {};
+  const ad = meta.full_name || meta.name || meta.preferred_username || 'RPG Oyuncusu';
+  const pr = profilOku();
+  const st = istatistikTopla();
+  const sv = seviyeHesapla(st);
+  const roz = rozetlerHesapla(st).filter((r) => r.acik).map((r) => r.ad);
+  return [
+    `**${ad}** · Seviye ${sv.seviye} ${sv.unvan} (${sv.xp} XP)`,
+    `Rol: ${pr.rol} · Favori Sistem: ${pr.sistem}`,
+    pr.not ? `> "${pr.not}"` : '',
+    `Karakter: ${st.karakter} · Büyü Kitabı: ${st.buyu} · Masa Çantam: ${st.canta} · Oynanan RPG: ${st.oynanan} · Bestiyer Deste: ${st.deste}`,
+    roz.length ? `Rozetler: ${roz.join(', ')}` : '',
+    'https://naretzeg-commits.github.io/RPG-Community/profil/',
+  ].filter(Boolean).join('\n');
 }
 
 function yerelPaketle() {
@@ -173,58 +228,78 @@ function durumYaz(metin) {
   if (el) el.textContent = metin;
 }
 
-async function bulutaKaydet(sessiz = false) {
-  if (!sb || !kullanici) return;
+export async function bulutaKaydet(sessiz = false) {
+  if (!sb || !kullanici) return 'Önce Discord veya Google ile giriş yap.';
   const veri = yerelPaketle();
   if (new Blob([JSON.stringify(veri)]).size > 64000) {
-    if (!sessiz) durumYaz('Veri 64 KB sınırını aşıyor; bazı eski kayıtları temizle.');
-    return;
+    const msg = 'Veri 64 KB sınırını aşıyor; bazı eski kayıtları temizle.';
+    if (!sessiz) durumYaz(msg);
+    return msg;
   }
   const { error } = await sb.from('kullanici_verisi').upsert({ user_id: kullanici.id, veri }, { onConflict: 'user_id' });
-  if (!sessiz || error) {
-    const saat = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-    durumYaz(error ? 'Eşitleme hatası: ' + error.message : `✓ Bulutla eşitlendi (${saat}).`);
-  }
+  const saat = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  const msg = error ? 'Eşitleme hatası: ' + error.message : `✓ Bulutla eşitlendi (${saat}).`;
+  if (!sessiz || error) durumYaz(msg);
+  return msg;
 }
 
-async function buluttanIndir(yenile = false) {
-  if (!sb || !kullanici) return;
+export async function buluttanIndir(yenile = false) {
+  if (!sb || !kullanici) return 'Önce giriş yap.';
   const { data, error } = await sb.from('kullanici_verisi').select('veri, guncelleme').eq('user_id', kullanici.id).maybeSingle();
-  if (error) { durumYaz('Bulut okunamadı: ' + error.message); return; }
+  if (error) { const m = 'Bulut okunamadı: ' + error.message; durumYaz(m); return m; }
   if (!data?.veri || !Object.keys(data.veri).length) {
-    await bulutaKaydet(true);
-    return;
+    return await bulutaKaydet(true);
   }
   const n = yereleYaz(data.veri);
-  durumYaz(`✓ Buluttan ${n} veri grubu indirildi.${yenile ? ' Sayfa yenileniyor...' : ''}`);
+  const m = `✓ Buluttan ${n} veri grubu indirildi.${yenile ? ' Sayfa yenileniyor...' : ''}`;
+  durumYaz(m);
+  bildir();
   if (yenile) setTimeout(() => location.reload(), 650);
-  else modalCiz();
+  else if (modal?.classList.contains('acik')) modalCiz();
+  return m;
 }
 
-async function bulutSil() {
-  if (!sb || !kullanici) return;
+export async function bulutSil() {
+  if (!sb || !kullanici) return 'Önce giriş yap.';
   const { error } = await sb.from('kullanici_verisi').delete().eq('user_id', kullanici.id);
-  durumYaz(error ? 'Silinemedi: ' + error.message : 'Buluttaki kayıtların silindi (yerel verilerin tarayıcıda kaldı).');
+  const m = error ? 'Silinemedi: ' + error.message : 'Buluttaki kayıtların silindi (yerel verilerin tarayıcıda kaldı).';
+  durumYaz(m);
+  return m;
 }
 
-function oyuncuKartiPngIndir() {
+export async function cikisYap() {
+  if (sb) await sb.auth.signOut();
+  kullanici = null;
+  navGuncelle();
+  modalCiz();
+  bildir();
+}
+
+export function girisModaliAc() {
+  modalKur();
+  modalCiz();
+  modal.classList.add('acik');
+}
+
+export function oyuncuKartiPngIndir() {
   const meta = kullanici?.user_metadata || {};
   const ad = meta.full_name || meta.name || meta.preferred_username || 'RPG Oyuncusu';
   const pr = profilOku();
   const st = istatistikTopla();
+  const sv = seviyeHesapla(st);
   const acikRozet = rozetlerHesapla(st).filter((r) => r.acik).map((r) => r.ad);
 
   const c = document.createElement('canvas');
-  c.width = 900; c.height = 480;
+  c.width = 900; c.height = 500;
   const x = c.getContext('2d');
-  const grd = x.createLinearGradient(0, 0, 900, 480);
+  const grd = x.createLinearGradient(0, 0, 900, 500);
   grd.addColorStop(0, '#141416'); grd.addColorStop(1, '#261116');
-  x.fillStyle = grd; x.fillRect(0, 0, 900, 480);
+  x.fillStyle = grd; x.fillRect(0, 0, 900, 500);
   x.fillStyle = '#e4002b'; x.fillRect(0, 0, 900, 8);
-  x.strokeStyle = 'rgba(255,255,255,0.14)'; x.lineWidth = 2; x.strokeRect(20, 24, 860, 432);
+  x.strokeStyle = 'rgba(255,255,255,0.14)'; x.lineWidth = 2; x.strokeRect(20, 24, 860, 452);
 
   x.fillStyle = '#e4002b'; x.font = '700 15px system-ui, sans-serif';
-  x.fillText('RPG COMMUNITY · OYUNCU KARTI', 48, 66);
+  x.fillText(`RPG COMMUNITY · SEVİYE ${sv.seviye} ${sv.unvan.toUpperCase()} (${sv.xp} XP)`, 48, 66);
   x.fillStyle = '#f1efec'; x.font = '800 38px system-ui, sans-serif';
   x.fillText(ad.slice(0, 26), 48, 118);
   x.fillStyle = '#a6a29d'; x.font = '500 20px system-ui, sans-serif';
@@ -240,7 +315,7 @@ function oyuncuKartiPngIndir() {
   ];
   kutular.forEach(([etiket, deger], i) => {
     const col = i % 3, row = Math.floor(i / 3);
-    const bx = 48 + col * 274, by = 220 + row * 82;
+    const bx = 48 + col * 274, by = 222 + row * 84;
     x.fillStyle = 'rgba(255,255,255,0.05)';
     x.fillRect(bx, by, 256, 68);
     x.strokeStyle = 'rgba(255,255,255,0.12)';
@@ -252,9 +327,9 @@ function oyuncuKartiPngIndir() {
   });
 
   x.fillStyle = '#4ade80'; x.font = '600 14px system-ui, sans-serif';
-  x.fillText('Rozetler: ' + (acikRozet.length ? acikRozet.join(' · ') : 'Yeni Başlayan'), 48, 424);
+  x.fillText('Rozetler: ' + (acikRozet.length ? acikRozet.slice(0, 5).join(' · ') : 'Yeni Başlayan'), 48, 434);
   x.fillStyle = '#a6a29d'; x.font = '500 13px monospace';
-  x.fillText('naretzeg-commits.github.io/RPG-Community', 520, 424);
+  x.fillText('naretzeg-commits.github.io/RPG-Community/profil/', 475, 434);
 
   const a = document.createElement('a');
   a.href = c.toDataURL('image/png');
@@ -280,6 +355,7 @@ function navGuncelle() {
 
 function modalCiz() {
   if (!modal) return;
+  const kok = kokBul();
   const baslik = modal.querySelector('#bh-baslik');
   const ic = modal.querySelector('#bh-ic');
   if (!kullanici) {
@@ -290,21 +366,22 @@ function modalCiz() {
         <button type="button" class="bh-oauth bh-oauth--discord" data-bh-giris="discord">${DISCORD_SVG} Discord ile Devam Et</button>
         <button type="button" class="bh-oauth bh-oauth--google" data-bh-giris="google">${GOOGLE_SVG} Google (Gmail) ile Devam Et</button>
       </div>
+      <div class="bh-islem"><a href="${esc(kok)}profil/">Giriş yapmadan yerel profilime bak</a></div>
       <p class="t-small muted" style="margin:0;">Şifre saklanmaz (OAuth2 + PKCE). Google ekranında bulut altyapı adresi (<code>supabase.co</code>) görünür; verilerin yalnızca sana açıktır (PostgreSQL RLS).</p>
       <p class="bh-durum" id="bh-durum" role="status"></p>`;
     return;
   }
   if (baslik) baslik.textContent = 'RPG Oyuncu Profilim';
-  const kok = kokBul();
   const meta = kullanici.user_metadata || {};
   const ad = meta.full_name || meta.name || meta.preferred_username || 'Oyuncu';
   const avatar = /^https:\/\//.test(meta.avatar_url || '') ? `<img src="${esc(meta.avatar_url)}" alt="${esc(ad)} avatarı" width="52" height="52">` : USER_SVG;
   const pr = profilOku();
   const st = istatistikTopla();
+  const sv = seviyeHesapla(st);
   const rozetler = rozetlerHesapla(st);
 
   ic.innerHTML = `
-    <div class="bh-profil">${avatar}<div><b style="font-size:17px;">${esc(ad)}</b><p class="t-small muted" style="margin:3px 0 0;">${esc(pr.rol)} · ${esc(pr.sistem)}</p></div></div>
+    <div class="bh-profil">${avatar}<div style="flex:1;min-width:0;"><b style="font-size:17px;">${esc(ad)}</b><p class="t-small muted" style="margin:2px 0 0;">Sv ${sv.seviye} ${esc(sv.unvan)} · ${sv.xp} XP · ${esc(pr.rol)}</p><div class="bh-xp-bar"><div class="bh-xp-dolgu" style="width:${sv.yuzde}%;"></div></div></div></div>
     <div class="bh-statlar" aria-label="Kayıtlı RPG verilerin">
       <a class="bh-stat" href="${esc(kok)}araclar/karakter/"><b>${st.karakter}</b><span>Karakter</span></a>
       <a class="bh-stat" href="${esc(kok)}araclar/buyuler/"><b>${st.buyu}</b><span>Büyü Kitabı</span></a>
@@ -317,17 +394,11 @@ function modalCiz() {
       <p class="t-small muted" style="margin:0 0 6px;">Kazanılan Rozetler (${rozetler.filter((r) => r.acik).length}/${rozetler.length})</p>
       <div class="bh-rozetler">${rozetler.map((r) => `<span class="bh-rozet${r.acik ? '' : ' kilitli'}">${r.acik ? '✓ ' : '○ '}${esc(r.ad)}</span>`).join('')}</div>
     </div>
-    <form class="bh-form" id="bh-profil-form">
-      <label>Masa Rolün<select id="bh-rol">${ROLLER.map((x) => `<option value="${esc(x)}"${x === pr.rol ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
-      <label>Favori Sistemin<select id="bh-sistem">${SISTEMLER.map((x) => `<option value="${esc(x)}"${x === pr.sistem ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
-      <label class="tam">Kısa Oyuncu Notu / Motto<input id="bh-not" type="text" maxlength="120" value="${esc(pr.not)}" placeholder="Örn. Cuma akşamları D&D ve CoC one-shot oynatıyorum"></label>
-    </form>
     <div class="bh-islem">
-      <button type="button" class="ana" data-bh-act="kaydet">Profili &amp; Bulutu Eşitle</button>
+      <a class="ana" href="${esc(kok)}profil/">Tam Profil Sayfamı Aç</a>
+      <button type="button" data-bh-act="kaydet">Buluta Eşitle</button>
       <button type="button" data-bh-act="png">Oyuncu Kartı PNG</button>
-      <button type="button" data-bh-act="indir">Buluttan İndir</button>
       <button type="button" data-bh-act="cikis">Çıkış Yap</button>
-      <button type="button" class="bh-tehlike" data-bh-act="sil">Bulut Verimi Sil</button>
     </div>
     <p class="bh-durum" id="bh-durum" role="status">Değişikliklerin oturum açıkken otomatik buluta eşitlenir.</p>`;
 }
@@ -340,24 +411,11 @@ function modalKur() {
   modal.setAttribute('aria-modal', 'true');
   modal.setAttribute('aria-label', 'Hesap oluştur veya giriş yap');
   modal.innerHTML = `<div class="bh-kutu"><div class="bh-ust"><h2 id="bh-baslik">Hesap Oluştur / Giriş Yap</h2><button type="button" class="bh-kapat" aria-label="Kapat">×</button></div><div id="bh-ic" style="display:flex;flex-direction:column;gap:12px;"></div></div>`;
-  modal.addEventListener('change', (e) => {
-    if (!e.target.closest('#bh-profil-form')) return;
-    const yeni = {
-      rol: modal.querySelector('#bh-rol')?.value || ROLLER[0],
-      sistem: modal.querySelector('#bh-sistem')?.value || SISTEMLER[0],
-      not: (modal.querySelector('#bh-not')?.value || '').trim().slice(0, 120),
-    };
-    try { localStorage.setItem(PROFIL_ANAHTAR, JSON.stringify(yeni)); } catch {}
-    durumYaz('Profil güncellendi; buluta eşitleniyor...');
-  });
   modal.addEventListener('click', async (e) => {
     if (e.target === modal || e.target.closest('.bh-kapat')) { modal.classList.remove('acik'); return; }
     const g = e.target.closest('[data-bh-giris]');
     if (g) {
-      if (!bulutHazir()) {
-        durumYaz('Bulut girişi çok yakında aktif olacak (Supabase anahtarı bekleniyor).');
-        return;
-      }
+      if (!bulutHazir()) { durumYaz('Bulut girişi bekleniyor.'); return; }
       const client = await sbYukle();
       if (!client) return;
       durumYaz('Yönlendiriliyor...');
@@ -369,26 +427,9 @@ function modalKur() {
       return;
     }
     const act = e.target.closest('[data-bh-act]')?.dataset.bhAct;
-    if (act === 'kaydet') {
-      const f = modal.querySelector('#bh-profil-form');
-      if (f) {
-        const yeni = {
-          rol: modal.querySelector('#bh-rol')?.value || ROLLER[0],
-          sistem: modal.querySelector('#bh-sistem')?.value || SISTEMLER[0],
-          not: (modal.querySelector('#bh-not')?.value || '').trim().slice(0, 120),
-        };
-        try { Storage.prototype.setItem.call(localStorage, PROFIL_ANAHTAR, JSON.stringify(yeni)); } catch {}
-      }
-      await bulutaKaydet(false);
-    } else if (act === 'png') oyuncuKartiPngIndir();
-    else if (act === 'indir') await buluttanIndir(true);
-    else if (act === 'sil') await bulutSil();
-    else if (act === 'cikis' && sb) {
-      await sb.auth.signOut();
-      kullanici = null;
-      navGuncelle();
-      modalCiz();
-    }
+    if (act === 'kaydet') await bulutaKaydet(false);
+    else if (act === 'png') oyuncuKartiPngIndir();
+    else if (act === 'cikis') await cikisYap();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal?.classList.remove('acik'); });
   document.body.appendChild(modal);
@@ -415,9 +456,11 @@ export async function bulutHesapBaslat() {
     const { data } = await client.auth.getSession();
     kullanici = data?.session?.user || null;
     navGuncelle();
+    bildir();
     client.auth.onAuthStateChange((ev, session) => {
       kullanici = session?.user || null;
       navGuncelle();
+      bildir();
       if (modal?.classList.contains('acik')) modalCiz();
       if (ev === 'SIGNED_IN') buluttanIndir(false);
     });
