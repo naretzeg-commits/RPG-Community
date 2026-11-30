@@ -9443,5 +9443,79 @@
         ]
       ]
     }
+  },
+  {
+    "slug": "khepri",
+    "ad": "Khepri",
+    "mitoloji": "Mısır",
+    "cevre": "Çöl ve Vaha",
+    "ozet": "Şafak güneşini gökyüzünde yuvarlayan bokböceği başlı Mısır yaratılış ve yeniden doğuş tanrısı; Ra'nın sabah biçimi ve kendi kendine var oluşun simgesi.",
+    "hikaye": [
+      "Adı Mısırcada \"oluşmak, var olmak\" anlamına gelen kheper kökünden türeyen Khepri, kutsal bokböceği (skarabe) ya da bokböceği başlı insan biçiminde betimlenir. Bokböceğinin çöl kumunda yuvarladığı topun içinden yeni yaşamın çıkması, Mısırlılar için güneşin her sabah doğu ufkundan yeniden doğuşunun ve kendi kendine yaratılışın canlı simgesiydi.",
+      "Güneşin üç evresinde sabahın genç güneşi Khepri, öğlenin zirvesi Ra, akşamın yaşlı güneşi Atum'dur. Piramit Metinleri ve Amduat'ta gece boyunca Duat'tan geçen güneşin şafakta yeniden doğan hâli olarak anılır; skarabe muskaları bu yüzden kalbin üzerine konularak yeniden doğuşu ve korumayı mühürlerdi."
+    ],
+    "kancalar": [
+      "Çöl ufkunda şafak üç gündür sökmüyor; bir tapınak kâhini, dev bir altın skarabe mührünün çalındığını ve güneşin doğu kapısında sıkıştığını söylüyor.",
+      "Kum fırtınasının açtığı eski bir lahitte, ölülerin kalbi üzerine konmuş skarabe muskaları sabah ışığında kendi kendine kanatlanıp uyanmaya başladı.",
+      "Ra'nın gece teknesine saldıran gölgeleri durdurmak için oyuncuların şafaktan önce Khepri'nin güneş küresini koruyan tapınağa ulaşması gerekiyor."
+    ],
+    "kaynak": "Piramit Metinleri; Amduat; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Khepri",
+    "istatistik": {
+      "tur": "Büyük göksel varlık (şafak ve yeniden doğuş), yasal iyi",
+      "zs": "19 (altın kitin zırhı)",
+      "cp": "247 (26d10 + 104)",
+      "hiz": "12 m, uçma 24 m",
+      "yetenek": {
+        "guc": 22,
+        "cev": 16,
+        "day": 19,
+        "zek": 18,
+        "bil": 22,
+        "kar": 22
+      },
+      "satirlar": [
+        [
+          "Kurtarma Zarları",
+          "DAY +10, BİL +12, KAR +12"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "ateş, ışıldayan"
+        ],
+        [
+          "Duyular",
+          "Gerçek görüş 36 m, Pasif Algı 16"
+        ],
+        [
+          "Zorluk",
+          "16 (15.000 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Şafak Yenilenmesi",
+          "Khepri her turunun başında gün ışığındaysa 15 CP yeniler; nekrotik hasar alırsa o tur bu özellik çalışmaz."
+        ],
+        [
+          "Kendi Kendine Doğan",
+          "Khepri'nin 9 m içindeki ölümsüz yaratıklar saldırı zarlarında dezavantajlıdır ve şafak ışığı büyülü karanlığı dağıtır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Khepri iki Güneş Asası saldırısı yapar."
+        ],
+        [
+          "Güneş Asası",
+          "Yakın dövüş: +11 isabet, 3 m. İsabet: 17 (2d10 + 6) ezme + 14 (4d6) ışıldayan hasar."
+        ],
+        [
+          "Şafak Küresi (5–6)",
+          "Khepri 36 m içindeki bir noktaya parlayan güneş küresi yuvarlar; 6 m yarıçapta ZD 20 ÇEV kurtarması, başarısızsa 54 (12d8) ışıldayan ve ateş hasarı ve 1 tur kör, başarılıda yarısı."
+        ]
+      ]
+    }
   }
 ]
