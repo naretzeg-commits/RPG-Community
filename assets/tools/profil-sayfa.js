@@ -76,10 +76,19 @@ function profilCiz(user) {
         .map((id) => rolSozluk[id])
         .filter((r) => r && !/[\u2063\u2002\u2003\u2800]{2,}|^[─━═\-_\s]+$/.test(r.ad))
         .sort((a, b) => (b.sira || 0) - (a.sira || 0));
+      const RUTBE = ['Pleb', 'Adventurer', 'Gladiator', 'Guardian', 'Knight', 'Noble', 'Wizard', 'Wiseman', 'Elder'];
+      let rutbe = -1;
+      eslesen.forEach((r) => {
+        const i = RUTBE.findIndex((x) => r.ad.trim().toLowerCase().startsWith(x.toLowerCase() + ' ') || r.ad.trim().toLowerCase() === x.toLowerCase());
+        if (i > rutbe && (i !== 6 || /🧙‍♂️/.test(r.ad))) rutbe = i;
+      });
+      const rutbeHtml = rutbe >= 0
+        ? `<p class="t-small" style="margin:8px 0 0;"><b>Discord Rütbesi:</b> ${esc(RUTBE[rutbe])} <span class="muted">(${rutbe + 1}/${RUTBE.length})</span></p><div style="height:6px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:4px;overflow:hidden;"><div style="height:100%;width:${Math.round(((rutbe + 1) / RUTBE.length) * 100)}%;background:#e4002b;"></div></div><p class="t-small muted" style="margin:4px 0 0;">Rütbe, sunucudaki Arcane seviye rolünden gelir; tam seviye sayın için Arcane sıralamasına bak.</p>`
+        : '';
       const rozetHtml = eslesen.length
         ? eslesen.map((r) => `<span class="pr-chip" style="border-color:${esc(r.renk || '#5865F2')};color:${esc(r.renk || '#f1efec')};font-weight:700;">${esc(r.ad)}</span>`).join('')
         : `<span class="pr-chip">✓ Doğrulanmış Sunucu Üyesi (${(du.roller || []).length} Discord rolü)</span>`;
-      dk.innerHTML = `<p style="margin:0;font-size:14px;"><b>${esc(du.nick || ad)}</b>${katilim ? ` <span class="t-small muted">· ${esc(katilim)}</span>` : ''}</p><div class="pr-chipler" style="margin-top:8px;">${rozetHtml}<a class="pr-chip" href="${ARCANE_URL}" target="_blank" rel="noopener">Arcane XP Sıralamamı Gör ↗</a></div>${baglaBtnler}`;
+      dk.innerHTML = `<p style="margin:0;font-size:14px;"><b>${esc(du.nick || ad)}</b>${katilim ? ` <span class="t-small muted">· ${esc(katilim)}</span>` : ''}</p><div class="pr-chipler" style="margin-top:8px;">${rozetHtml}<a class="pr-chip" href="${ARCANE_URL}" target="_blank" rel="noopener">Arcane XP Sıralamamı Gör ↗</a></div>${rutbeHtml}${baglaBtnler}`;
     } else if (du && du.uye === false) {
       dk.innerHTML = `<p class="t-small muted" style="margin:0;">Discord hesabın henüz RPG Community sunucusunda görünmüyor. <a class="link" href="https://discord.gg/W9HGQgy" rel="noopener">Sunucuya katıl</a> ve tekrar bağla.</p>${baglaBtnler}`;
     } else {
