@@ -207,6 +207,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
             <li><a class="link" href="../araclar/ara/">Sitede Ara (595+ kayıt)</a></li>
             <li><a class="link" href="../hakkinda/">Hakkında</a></li>
             <li><a class="link" href="../efsaneler/">Anadolu efsane haritası</a></li>
+<li><a class="link" href="../misir-mitleri/">Mısır mitleri</a></li>
             <li><a class="link" href="../gizlilik/">Gizlilik ve Açık Lisanslar</a></li>
           </ul>
           <h2>14 Mitoloji Kategorisi</h2>
@@ -744,11 +745,37 @@ const hbHtml = kabuk({
 }).replace('<script type="module" src="../assets/system.js">', `${hbScript}<script type="module" src="../assets/system.js">`);
 writeFileSync('homebrew/index.html', hbHtml);
 
+// 2g. misir-mitleri/index.html (Mısır mitleri: kaynaklı, doğrulama etiketli)
+{
+  mkdirSync('misir-mitleri', { recursive: true });
+  const M = JSON.parse(readFileSync('data/misir-mitleri.json', 'utf8'));
+  const X = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const renk = { dogru: '#4ade80', nuans: '#fbbf24', duzeltme: '#f87171', yorum: '#a6a29d' };
+  const madde = (m) => `<details class="rehber-detay"><summary>${X(m.baslik)} <span class="t-small" style="color:${renk[m.durum]};font-weight:700;">· ${X(M.durumlar[m.durum])}</span></summary><div class="rehber-detay__ic prose"><p>${X(m.metin)}</p><p class="t-small muted">Kaynak: ${X(m.kaynak)}</p></div></details>`;
+  const bolum = (b) => `<section class="section" id="${X(b.id)}" aria-labelledby="${X(b.id)}-h"><div class="wrap"><div class="section-head"><h2 id="${X(b.id)}-h">${X(b.baslik)}</h2></div><p class="t-lead">${X(b.ozet)}</p><div class="rehber-akordeon">${b.maddeler.map(madde).join('')}</div></div></section>`;
+  const say = (d) => M.bolumler.flatMap((b) => b.maddeler).filter((m) => m.durum === d).length;
+  const govde = `  <section class="section page-top" aria-labelledby="h"><div class="wrap prose">
+    <h1 id="h">Mısır mitleri</h1>
+    <p class="t-lead">${X(M.aciklama)}</p>
+    <p class="t-small muted">${M.bolumler.flatMap((b) => b.maddeler).length} madde: ${say('dogru')} doğrulandı, ${say('nuans')} nüanslı, ${say('duzeltme')} düzeltme, ${say('yorum')} yorum. Antik metinlerin tarihleri ve çevirileri tartışmalıdır; ayrıntılı alıntı için Mısırbilim kaynaklarına bakın.</p>
+    <div class="btn-row"><a class="btn btn--primary" href="#nomlar">Kültler</a><a class="btn btn--secondary" href="#ra-hathor">Ra ve Hathor</a><a class="btn btn--secondary" href="#bilgelik">Antik bilgelik</a><a class="btn btn--secondary" href="../bestiyer/mitoloji/misir/">Mısır bestiyeri</a></div>
+  </div></section>
+  ${M.bolumler.map(bolum).join('\n  ')}
+  <section class="section" aria-labelledby="masa-h"><div class="wrap prose"><h2 id="masa-h">Masada kullanmak için fikirler</h2><p class="t-small muted">Bunlar tarihsel kayıt değil, bu mitlerden türetilmiş oyun önerileridir.</p><ul>${M.masaOnerileri.map((s) => `<li>${X(s)}</li>`).join('')}</ul></div></section>`;
+  writeFileSync('misir-mitleri/index.html', kabuk({
+    baslik: 'Mısır mitleri: kültler, Ra ve Hathor, antik bilgelik | RPG Community',
+    aciklama: 'Eski Mısır mitleri: Heliopolis ve Hermopolis yaratılışı, Min kültü, Ra\'nın Gözü, Hathor ve Sekhmet, kırmızı bira, Uzak Tanrıça. Her madde kaynak ve doğrulama etiketli.',
+    og: 'Mısır mitleri',
+    govde,
+    kok: '../',
+  }));
+}
+
 // 3. robots.txt
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 // 4. sitemap.xml
-const KOKLER = ['index.html', 'araclar', 'bestiyer', 'duyurular', 'homebrew', 'rp-arsivi', 'kulliyat', 'kulupler', 'gizlilik', 'hakkinda', 'efsaneler', 'site-haritasi'];
+const KOKLER = ['index.html', 'araclar', 'bestiyer', 'duyurular', 'homebrew', 'rp-arsivi', 'kulliyat', 'kulupler', 'gizlilik', 'hakkinda', 'efsaneler', 'misir-mitleri', 'site-haritasi'];
 function topla(yol, sonuc = []) {
   const st = statSync(yol);
   if (st.isFile() && yol.endsWith('.html')) sonuc.push(yol);

@@ -1,0 +1,224 @@
+{
+  "aciklama": "Eski Mısır inanç anlatıları: kült merkezleri, yaratılış teolojileri, Ra'nın Gözü ve Hathor mitleri, ardından Mısır'dan Yunan'a uzanan ortak fikirler. Her madde kaynak metni ve güven düzeyiyle işaretlidir.",
+  "durumlar": {
+    "dogru": "Doğrulandı",
+    "nuans": "Nüanslı",
+    "duzeltme": "Düzeltme",
+    "yorum": "Yorum"
+  },
+  "bolumler": [
+    {
+      "id": "nomlar",
+      "baslik": "Nom'lar, kült merkezleri ve yaratılış teolojileri",
+      "ozet": "Mısır tek bir din değil, nom denen idari bölgelerin yerel kültlerinden örülmüş bir ağdır. Her merkez, evrenin kendi tanrısıyla başladığını anlatır.",
+      "maddeler": [
+        {
+          "baslik": "Nom'lar ve her merkezin kendi yaratıcısı",
+          "metin": "Mısır, Yukarı ve Aşağı Mısır'da kabaca 42 nom'a bölünürdü. Her nom'un kendi başkenti, kendi koruyucu tanrısı ve çoğu zaman kendi yaratılış öyküsü vardı. Heliopolis'te (Iunu) Atum ve Ra ile Dokuzlu (Ennead), Hermopolis'te (Khemenu) Sekizli (Ogdoad) ve Thoth, Memphis'te Ptah, Teb'de Amun, Esna'da Neith, Elephantine'de Khnum öne çıkar. Bunlar birbirini silmedi; zamanla birbirine eklendi (Amun-Ra, Ptah-Sokar-Osiris).",
+          "durum": "dogru",
+          "kaynak": "Piramit Metinleri (Heliopolis), Şabaka Taşı (Memphis), Geç Dönem Esna tapınak yazıtları"
+        },
+        {
+          "baslik": "Devlet desteği ve sonradan şekillenen mitler",
+          "metin": "Bir merkezin tanrısı, o merkezin iktidar kazanmasıyla öne geçerdi. Kral unvanına 'Ra'nın oğlu' eklenmesi (4. hanedan sonrası) ve Piramit Metinleri Heliopolis teolojisini devlet ideolojisi yaptı. 9.-10. hanedanda Herakleopolis, 11. hanedandan sonra Teb ve Amun, Akhenaton döneminde Aton, Ptolemaios döneminde Serapis aynı mekanizmayla yükseldi. Yani mit, siyasi gücün aynasıdır.",
+          "durum": "dogru",
+          "kaynak": "Genel Mısırbilim özetleri; Piramit Metinleri"
+        },
+        {
+          "baslik": "Hermopolis: Sekizli, yumurta ve ilk tepe",
+          "metin": "Hermopolis'in Sekizlisi dört çift tanrıdan oluşur: Nun-Naunet (ilk sular), Heh-Hauhet (sonsuzluk), Kek-Kauket (karanlık), Amun-Amaunet (gizlilik). Erkekler kurbağa, dişiler yılan başlı betimlenir. Güneşin, sulardan çıkan bir ilk tepeden, nilüferden ya da yumurtadan doğduğu anlatılır. Şehir aynı zamanda ibis ve babun biçimli Thoth'un kentidir; Yunanlar Thoth'u Hermes ile özdeşleştirdi, 'Hermopolis' adı buradan gelir.",
+          "durum": "dogru",
+          "kaynak": "Geç Dönem Hermopolis teolojisi, Ptolemaios tapınak metinleri"
+        },
+        {
+          "baslik": "Herakleopolis: elimizdeki az şey",
+          "metin": "Herakleopolis Magna (Henen-nesut), 9.-10. hanedanın (Birinci Ara Dönem) başkentidir. Baş tanrısı koç başlı Heryshef'tir ('gölü üzerinde olan'); sonradan Ra ve Osiris ile özdeşleşmiş, Yunanlar onu Herakles'le eşleyince şehre Herakleopolis denmiştir. Heliopolis ve Hermopolis gibi ayrıntılı bir yaratılış metni bu merkez için günümüze ulaşmamıştır. Elde olan, Heryshef'in kimliği ve şehrin siyasi önemidir.",
+          "durum": "nuans",
+          "kaynak": "Heryshef kayıtları; Herakleopolis Magna'nın tarihsel rolü"
+        },
+        {
+          "baslik": "Tanrıların cinsiyeti: Atum'un eli",
+          "metin": "Eski Mısır'da yaratıcı tanrı çoğu zaman tek başına yaratır ve hem eril hem dişil ilkeyi taşır. Atum, kendi kendine var olandır ('kheper djesef'). Piramit Metinleri'nde Atum, Heliopolis'te kendi eliyle Şu ve Tefnut'u var eder; 'Atum'un Eli' ise dişil bir ilke olarak anlaşılır ve Iusaaset, Nebethetepet ya da Hathor ile özdeşleşir. Nil'in taşkın tanrısı Hapi de kadınsı göğüs ve karınla gösterilen çift cinsiyetli bir biçimdir.",
+          "durum": "dogru",
+          "kaynak": "Piramit Metinleri 527 (Atum'un eli); Hapi betimleri"
+        },
+        {
+          "baslik": "El ve Göz sözcükleri dişil mi?",
+          "metin": "Evet. Mısırcada 'göz' (iret, ir.t) ve 'el' (djeret, ḏr.t) dilbilgisel olarak dişildir (-t eki). Bu yüzden 'Ra'nın Gözü' ve 'Atum'un Eli' dişil tanrıçalar olarak kişileştirilmiştir: Göz; Hathor, Sekhmet, Tefnut, Bastet, Mut ve alındaki kobra olarak; El; Hathor ve Iusaaset olarak. Bu, dilin mitin biçimini belirlemesine güzel bir örnektir.",
+          "durum": "dogru",
+          "kaynak": "Mısırca sözlük (ir.t, ḏr.t); Coffin Metinleri"
+        },
+        {
+          "baslik": "Hapşırma, tükürük ve gözyaşından yaratılış",
+          "metin": "Heliopolis anlatısının iki sürümü vardır. Piramit Metinleri Atum'un kendi tohumuyla Şu ve Tefnut'u var etmesini anlatır. Coffin Metinleri Büyü 80'de ise kelime oyunu devreye girer: Şu 'hapşırılarak', Tefnut 'tükürülerek' doğar. İnsanlar için de benzer bir oyun vardır: Ra 'gözyaşından' (remet) insanları (remetch) yaratır. Coffin Metinleri Büyü 1130'da Ra, tanrıları teriyle, insanları gözyaşıyla yarattığını söyler.",
+          "durum": "dogru",
+          "kaynak": "Piramit Metinleri 527; Coffin Metinleri Büyü 80 ve 1130"
+        },
+        {
+          "baslik": "Siyah ve yeşil: toprak, alüvyon ve Osiris",
+          "metin": "Mısırlılar ülkelerine Kemet, 'Kara (Toprak)' derdi; bu, Nil'in her yıl bıraktığı koyu alüvyondur. Çöl ise Deshret, 'Kızıl (Toprak)'tır. Siyah ve yeşil, yeniden doğuşun renkleridir. Osiris siyah ya da yeşil tenle gösterilir; yeşil bitkiyi, siyah verimli toprağı ve ölüm sonrası yeniden doğuşu anlatır. Anubis'in siyah rengi de mumyalama ve bu yeniden doğuşla ilişkilidir.",
+          "durum": "dogru",
+          "kaynak": "Kemet/Deshret terimleri; Osiris ikonografisi"
+        },
+        {
+          "baslik": "Eril toprak, dişil gök",
+          "metin": "Mısır, çoğu kültürün tersine toprağı eril (Geb), göğü dişil (Nut) görür. Nut her akşam güneşi yutar ve her sabah doğurur; yıldızlı bedeni tapınak ve lahit tavanlarında görünür. Bitkilerin Geb'in bedeninden yeşermesi, toprağın eril ve üretken yönünü gösterir.",
+          "durum": "dogru",
+          "kaynak": "Piramit Metinleri; Nut tavan betimleri (Dendera, Seti I mezarı)"
+        },
+        {
+          "baslik": "Nil'in batısı, ölüler ve Min kültü",
+          "metin": "Güneş batıda 'ölür' ve gece dünyasına iner; bu yüzden ölüler diyarı Amentet, 'Batı'dır. Nekropoller (Giza, Sakkara, Teb Nekropolü) hep Nil'in batı yakasındadır. Min ise Koptos (Qift) ve Akhmim (Panopolis) tanrısıdır: erekte (ithyphallic) betimlenir, kol kaldırmış, düz bir bedene sahiptir; sembolleri beyaz boğa ve marul, görevi bereket ve Doğu Çölü yollarının korunmasıdır. Hasat bayramında kral ilk başağı biçerdi.",
+          "durum": "dogru",
+          "kaynak": "Min bayramı kabartmaları (Medinet Habu); Koptos ve Akhmim kayıtları"
+        },
+        {
+          "baslik": "Koptos kolosları: Min'in en eski heykelleri",
+          "metin": "Koptos'ta Flinders Petrie 1894'te yaklaşık 4 metrelik üç dev kireçtaşı heykel buldu. Hanedan öncesi dönemden (M.Ö. 3300 civarı) kalan bu heykeller, erekte penisini tutan çıplak, sakallı erkek figürleridir ve Min'in bilinen en eski kült heykelleri sayılır. Parçaları Oxford'daki Ashmolean Müzesi'nde ve Kahire'dedir. Heykelleri Hathor'la doğrudan bağlayan bir kaynak bilinmemektedir.",
+          "durum": "nuans",
+          "kaynak": "Petrie, Koptos kazıları (1894); Ashmolean Müzesi kataloğu"
+        },
+        {
+          "baslik": "İnek figürü ve hanedan öncesi inançlar",
+          "metin": "Firavunlar ve yazıdan önce de boğa ile inek kutsaldı. Yukarı Mısır'da Bat adlı, inek kulaklı bir tanrıça tapılırdı; Narmer Paleti'nin üstündeki iki inek başlı yüz sıklıkla Bat (sonradan Hathor) olarak yorumlanır. Orta Krallık'ta Bat ve Hathor birleşmiştir. Yazı öncesi dönem için hiç metin yoktur; bu yorumlar buluntulara ve sonraki metinlerin geriye okunmasına dayanır.",
+          "durum": "nuans",
+          "kaynak": "Narmer Paleti; Bat/Hathor üzerine Mısırbilim literatürü"
+        },
+        {
+          "baslik": "Ptah: kalp ve dille yaratım",
+          "metin": "Memphis teolojisinde (Şabaka Taşı) Ptah dünyayı bir düşünceyle (kalp) ve sözle (dil) yaratır. Bu, yaratılışın bedenle (Atum) değil söz ve zihinle anlatıldığı ender sürümdür. Eklenmeye değer: Heliopolis'in bedensel yaratıcısıyla yan yana konunca fark net görünür.",
+          "durum": "dogru",
+          "kaynak": "Şabaka Taşı (Memphis teolojisi)"
+        }
+      ]
+    },
+    {
+      "id": "ra-hathor",
+      "baslik": "Ra, Hathor ve Gözün mitleri",
+      "ozet": "Gün döngüsü, yaşlanan tanrı ve öfkeli Göz. Bu sahne zinciri Mısır mitolojisinin en çok işlenen çekirdeğidir.",
+      "maddeler": [
+        {
+          "baslik": "Şu ve Tefnut'un aranışı, Gözün yerine konması",
+          "metin": "Şu ve Tefnut ilk çifttir. Onlar uzağa gidip geç kalınca Atum-Ra Gözünü, yani dişil Göz'ü, aramaya yollar. Göz geri döndüğünde yerinde başka bir göz bulur ve öfkelenir. Ra onu alnına kobra olarak (uraeus) yerleştirerek yatıştırır. Aranış sırasında Ra'nın gözyaşları insanlığa dönüşür. Ayrıntılar kaynaktan kaynağa değişir.",
+          "durum": "nuans",
+          "kaynak": "Coffin Metinleri Büyü 80 ve 1130; Roma dönemi Demotik 'Güneşin Gözü Efsanesi'"
+        },
+        {
+          "baslik": "Gözün farklı hâlleri",
+          "metin": "Göz bir tanrıça değil bir roldür: Hathor'da sevgi, müzik ve bira; Sekhmet'te aslan öfkesi; Bastet'te evcil kedi yatışmışlığı; Tefnut'ta nem ve kuraklık; Mut ve Wadjet'te koruyuculuk. Aynı Göz kızdığında Sekhmet, yatıştığında Hathor ya da Bastet olur. 'İsyankâr' Göz, kontrol dışına çıkan doğanın simgesidir.",
+          "durum": "dogru",
+          "kaynak": "Geç Dönem tapınak yazıtları"
+        },
+        {
+          "baslik": "Gün doğuşu ve batışı: Ra-Horakhty",
+          "metin": "Güneşin yaşam evreleri vardır: sabah genç Khepri (kutsal bok böceği), öğle Ra, akşam yaşlı Atum. Şahin başlı Ra-Horakhty ('Ufukların Horus'u') gün ışığını temsil eder. Ra gündüz Mandjet, gece Mesektet teknesiyle seyahat eder. Gece on iki saatlik yeraltı yolculuğunda yılan Apep (Apopis) tekneye saldırır; Set ve diğer tanrılar onu savuşturur. Şafakta Ra yeniden doğar.",
+          "durum": "dogru",
+          "kaynak": "Amduat; Kapılar Kitabı; Piramit Metinleri"
+        },
+        {
+          "baslik": "Ra ile Osiris'in gece birleşmesi",
+          "metin": "Yeraltı yolculuğunun zirvesinde Ra, Osiris'le birleşir: Nefertari mezarında 'Ra Osiris'te dinlenir, Osiris Ra'da dinlenir' yazar. Gündüz tanrısıyla ölüler tanrısı bir olur ve ertesi sabah yeniden doğuş bu birleşmeden çıkar.",
+          "durum": "dogru",
+          "kaynak": "Nefertari mezarı (QV66) yazıtları; Amduat"
+        },
+        {
+          "baslik": "Hathor: eş, kız, anne, kardeş",
+          "metin": "Hathor Ra'nın kızı ve Gözü, kimi metinlerde eşi, eski anlatılarda Horus'un annesi, sonraki anlatılarda Edfu Horus'unun eşidir. Bu bağlar çelişki değil, mitin katmanlarıdır. Dendera Hathor'u ile Edfu Horus'u her yıl 'Güzel Buluşma Bayramı'nda bir araya gelirdi. Dişil ilkenin hem doğuran hem sevilen hem de koruyan yönü bu çoklu akrabalıkla anlatılır.",
+          "durum": "dogru",
+          "kaynak": "Dendera ve Edfu tapınak yazıtları"
+        },
+        {
+          "baslik": "Hathor ve Bat, kraliyet desteği, çift yüz",
+          "metin": "Hathor'un ana kült merkezi Dendera'dır. Kral 'Hathor'un çocuğu' sayılır; Hatşepsut'un Deir el-Bahri'deki tapınağı Hathor'a ayrılmış bir kutsalı içerir. Hathor inek (kozmik inek) olarak görülür. İki yüzü vardır: sevgi, müzik, dans, doğum ve gazap. Gazap yüzü Sekhmet ile aynı Göz'dür; bu 'dual' yapı yaşam veren ve alan ilkenin tek bir tanrıçada birleşmesidir.",
+          "durum": "dogru",
+          "kaynak": "Dendera tapınağı; Deir el-Bahri Hathor kutsalı"
+        },
+        {
+          "baslik": "İnek Göğün Kitabı: yaşlanan Ra ve kırmızı bira",
+          "metin": "Ra yaşlanmıştır: kemikleri gümüş, eti altın, saçı lacivert taştandır. İnsanlar ona karşı komplo kurar. Ra Gözünü, Hathor'u, Sekhmet'e dönüştürüp insanları cezalandırmaya yollar; kan akar. Ra pişman olur: yedi bin testi bira yapılır, Elephantine'den getirilen kızıl okrla kan rengine boyanır ve tarlalara dökülür. Sekhmet bunu kan sanıp içer, sarhoş olur, uyur ve Hathor olarak uyanır. Ra da bir daha yeryüzüyle uğraşmamak için Nut'un (göğün ineği) sırtında göğe çekilir.",
+          "durum": "dogru",
+          "kaynak": "İnek Göğün Kitabı (Tutankhamon, I. Seti ve II. Ramses mezarları)"
+        },
+        {
+          "baslik": "Uzak Tanrıça: Hathor'un çöle çekilmesi",
+          "metin": "Başka bir anlatıda Göz (Tefnut ya da Hathor) öfkeyle Nubya veya Libya çölüne çekilir; Ra, Göz'den yoksun, zayıf kalır. Thoth ve Şu, fabller ve ikna ile onu geri getirir. Geri dönüş, Sirius'un (Sopdet) doğuşu ve Nil taşkınının başlamasıyla eşlenir; kutlamada sistrum, şarkı, dans ve bira vardır. Mısırlıların çıkarımı: öfkeli doğa ancak iyi karşılanırsa nimet olur.",
+          "durum": "dogru",
+          "kaynak": "Roma dönemi Demotik 'Güneşin Gözü Efsanesi'; Hathor bayramları"
+        },
+        {
+          "baslik": "Düzeltme: iki farklı mit karışmış",
+          "metin": "Arkadaşının anlatımında 'Ra'nın müritleri saygı göstermiyor, Hathor çöle gidiyor' ve 'kırmızı bira' tek akışta birleşiyor. Kaynaklarda bunlar ayrı iki mittir: kırmızı bira İnek Göğün Kitabı'nda insanların isyanını bastırır (Hathor çöle gitmez); çöle çekilen ve geri getirilen Göz ise Uzak Tanrıça anlatısındadır. Birleşik sürüm masa için güzel bir hikâye olur ama tek bir antik metin değildir.",
+          "durum": "duzeltme",
+          "kaynak": "İnek Göğün Kitabı ile Demotik 'Güneşin Gözü Efsanesi' karşılaştırması"
+        },
+        {
+          "baslik": "Düzeltme: Isis ve Osiris'in 'yapma penisi'",
+          "metin": "Mısır kaynaklarında Isis, ölü Osiris'in bedeniyle (çoğu kez uçurtma kuşu kılığında) birleşip Horus'a hamile kalır. 'Yapma penis' detayı Plutarkhos'un 'Isis ve Osiris' metnindeki (MS 1.-2. yüzyıl) anlatıdır: Osiris'in bulunamayan penisini balıkların yediğini, Isis'in onu bir kopyayla değiştirip kutsadığını söyler. Yani 'kendi kendine hamile kalma' değil, ölü bedenle birleşmedir; yapma uzuv da Yunanca bir kaynaktandır.",
+          "durum": "duzeltme",
+          "kaynak": "Piramit Metinleri ve Ptolemaios dönemi Osiris yazıtları; Plutarkhos, Isis ve Osiris (Moralia)"
+        },
+        {
+          "baslik": "Eklenebilir: Isis ve Ra'nın gizli adı",
+          "metin": "Torino Papirüsü'ndeki anlatıda Isis, yaşlanan Ra'nın tükürüğünden bir yılan yaratır; yılan Ra'yı sokar ve zehri yalnızca Ra'nın gizli adı çözebilir. Isis adı öğrenir ve güç kazanır. 'Söz ve isim güçtür' fikrinin en bilinen örneğidir.",
+          "durum": "dogru",
+          "kaynak": "Torino Papirüsü (Isis ve Ra'nın Adı)"
+        }
+      ]
+    },
+    {
+      "id": "bilgelik",
+      "baslik": "Antik bilgelik: Mısır'dan Yunan'a ortak fikirler",
+      "ozet": "Aşağıdaki ilkelerin her biri için Mısır karşılığı, paralel anlatı ve dikkat edilecek nokta.",
+      "maddeler": [
+        {
+          "baslik": "Yaşam varsa ölüm vardır",
+          "metin": "Mısır karşılığı: Hathor ve Sekhmet aynı Göz'dür; Nil taşkınının fazla ve az olması kıtlık ve ölüm, ölçülü olması bolluk getirir (Nilometre bu yüzden yapılmıştır). Paralel: Kali'nin kafatası kolyesi (Hindu), Ares ile Afrodit'in aşkı (Odysseia, VIII. kitap; bu birlikten Harmonia doğar).",
+          "durum": "dogru",
+          "kaynak": "Nil taşkın kayıtları; Homeros, Odysseia VIII"
+        },
+        {
+          "baslik": "Dünya döngüseldir",
+          "metin": "Mısırlılar iki tür zaman bilirdi: Neheh (döngüsel, güneş ve mevsimler) ve Djet (değişmez, ölüm sonrası). Üç mevsim vardı: Akhet (taşkın), Peret (çıkış), Shemu (hasat). Ra'nın gündüz ve gece tekneleri bu döngünün sahnesidir; ay döngüsü Thoth ve Khonsu ile ilişkilidir.",
+          "durum": "dogru",
+          "kaynak": "Neheh/Djet kavramları; Mısır takvimi"
+        },
+        {
+          "baslik": "Yukarıdaki aşağıdakine benzer",
+          "metin": "'Yukarıda olan aşağıda olana benzer' Hermetizmin ilkesidir ve Zümrüt Levha'da geçer. Dikkat: Zümrüt Levha Mısır kaynaklı değildir; bilinen en eski biçimi 8.-9. yüzyıl Arapça metinlerdedir (Kitab Sirr al-Khaliqa). Bağ Mısır'a Thoth-Hermes özdeşliğiyle (Hermopolis) kurulur. Mısır'da buna yakın gerçek fikir tapınağın bir kozmos modeli olmasıdır: tavan Nut'un yıldızlı bedeni, zemin ilk tepe.",
+          "durum": "nuans",
+          "kaynak": "Zümrüt Levha (Kitab Sirr al-Khaliqa); Mısır tapınak kozmolojisi"
+        },
+        {
+          "baslik": "Toprağa vermeden alamazsın",
+          "metin": "Mısır'da karşılığı karşılıklılıktır: kral Maat'ı tanrılara sunar, tanrılar bereketi verir. Min bayramında kral ilk başağı biçerdi; Renenutet hasat tanrıçasıdır. Kurban ve ilk ürün adağı bu ilişkiyi görünür kılar.",
+          "durum": "dogru",
+          "kaynak": "Min bayramı kabartmaları; Maat kavramı"
+        },
+        {
+          "baslik": "Evren tezatlıklardan oluşur",
+          "metin": "Mısır'da karşıtlar çatışan değil tamamlayan çiftlerdir: Tawy ('İki Toprak'), Kemet ile Deshret, Horus ile Set'in birleşmesi (sema-tawy). Yunan paraleli: Platon'un Şölen diyalogunda Aristofanes'in anlattığı, yuvarlak ve çift cinsiyetli ilk insanlar; Zeus onları ikiye böler. Dikkat: Bu, Aristofanes'in şakacı söylevidir, Yunan dininin resmi öğretisi değildir.",
+          "durum": "nuans",
+          "kaynak": "Platon, Şölen 189c-193d; Mısır ikilik terimleri"
+        },
+        {
+          "baslik": "En temel zıtlık kadın-erkek midir? Ritmik ve telli çalgılar?",
+          "metin": "Zıtlıkları (doğa-kültür vb.) kadın-erkek ekseninde okumak yapısalcı bir yorumdur (Lévi-Strauss) ve evrensel kabul görmez. Vurmalı çalgılar ile telli çalgıları dişil ve eril diye ayırmak ise bir yorumdur; Mısır kaynaklarında sistrum Hathor'la ilişkilidir ama bu ayrım için kaynak bulunamadı.",
+          "durum": "yorum",
+          "kaynak": "Yapısalcı antropoloji; Hathor sistrum betimleri"
+        },
+        {
+          "baslik": "Karşıtların tek bir uyumun parçası olması",
+          "metin": "Mısır'ın en açık örneği Atum'dur: adı 'tamamlanmış, bütün' anlamıyla ilişkilidir; tek başına erkek ve dişi ilkeyi birlikte taşır, sonra ikiye ayrılıp çoğalır. Osiris ve Isis birlikteliği de ölüm ile doğumun tek döngüsünde birleştiğini gösterir.",
+          "durum": "dogru",
+          "kaynak": "Piramit Metinleri; Heliopolis teolojisi"
+        }
+      ]
+    }
+  ],
+  "masaOnerileri": [
+    "Uzak Tanrıça: Oyuncular, öfkeyle çöle çekilmiş bir Göz'ü fabl, müzik ve bira ile ikna etmeye çalışır.",
+    "Kırmızı bira: Bir kıtlık köyünde 'kan gibi' görünen bir nehir; Sekhmet'in öfkesi mi, kimyasal bir olay mı?",
+    "Batı yakası: Ölüleri Nil'in batısına taşıyan bir kervan ve yolda Apep'in gece saldırısı.",
+    "Ra'nın gizli adı: Yaşlanan bir tanrının adını kimin bilebileceği üzerine bir entrika."
+  ]
+}

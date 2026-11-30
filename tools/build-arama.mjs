@@ -33,6 +33,7 @@ const ARACLAR = [
   { ad: '5 odalı zindan ve harabe tasarımcısı', url: '../bes-oda/', ozet: 'Klasik 5 oda yapısıyla tek oturumluk zindan planla; A4 ve .md.' },
   { ad: 'Senaryonu gönder: topluluk senaryo rafı', url: '../senaryo-gonder/', ozet: 'Oynattığın macerayı yazarının adıyla ve CC BY 4.0 ile yayınlat.' },
   { ad: 'Masa günlüğü: oynadığın oturumu anlat', url: '../masa-gunlugu/', ozet: 'Gerçek bir oturumun neyin işe yaradığını ve yaramadığını yaz.' },
+  { ad: 'Mısır mitleri', url: '../../misir-mitleri/', ozet: 'Heliopolis ve Hermopolis yaratılışı, Min, Ra\'nın Gözü, Hathor ve Sekhmet; kaynaklı ve doğrulama etiketli.' },
   { ad: 'Anadolu efsane haritası', url: '../../efsaneler/', ozet: 'İl il kaynaklı Anadolu efsaneleri: Şahmeran, Kızkalesi, Akdamar, Ferhat ile Şirin.' },
   { ad: 'Anadolu Yolu: efsanelerle kampanya rotası', url: '../../efsaneler/yol/', ozet: 'İki il seç, aradaki yolda efsanesi olan durakları rota olarak çıkar; GM için kampanya iskeleti.' },
   { ad: 'Masa Çantam', url: '../canta/', ozet: 'Bestiyerden varlık ve efsane topla, tek A4 kitapçığı olarak yazdır.' },
