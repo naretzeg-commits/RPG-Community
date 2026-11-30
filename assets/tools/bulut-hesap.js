@@ -429,7 +429,6 @@ function modalCiz() {
         <button type="button" class="bh-oauth bh-oauth--google" data-bh-giris="google">${GOOGLE_SVG} Google (Gmail) ile Devam Et</button>
       </div>
       <div class="bh-islem"><a href="${esc(kok)}profil/">Giriş yapmadan yerel profilime bak</a></div>
-      <p class="t-small muted" style="margin:0;">Şifre saklanmaz (OAuth2 + PKCE). Google ekranında bulut altyapı adresi (<code>supabase.co</code>) görünür; verilerin yalnızca sana açıktır (PostgreSQL RLS).</p>
       <p class="bh-durum" id="bh-durum" role="status"></p>`;
     return;
   }
