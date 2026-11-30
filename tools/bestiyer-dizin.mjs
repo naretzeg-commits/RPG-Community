@@ -17,7 +17,7 @@ export const MITOLOJI_OZET = {
   'Yunan': 'Antik Yunan destanlarının labirent, ada ve dağ varlıkları: Minotor, Medusa, Khimaira, Siren ve Hidra.',
   'İskandinav': 'Kuzey diyarlarının buz, orman ve mezar höyüğü efsaneleri.',
   'Slav': 'Kuzey ve Doğu Avrupa orman, nehir ve ocak ruhları.',
-  'Mısır': 'Nil vadisi, Duat yeraltı nehri, çöl tapınakları ve kadim Mısır tanrıları: Ra, Horus, Osiris, Isis, Set, Nephthys, Geb, Nut, Şu, Tefnut, Hathor, Bastet, Khepri, Heryshef, Min, Apep, Anubis, Sekhmet, Sobek, Thoth ve Sfenks.',
+  'Mısır': 'Nil vadisi, Duat yeraltı nehri, çöl tapınakları ve kadim Mısır tanrıları: Ra, Horus, Osiris, Isis, Set, Nephthys, Geb, Nut, Şu, Tefnut, Hathor, Bastet, Amun, Mut, Khonsu, Khnum, Neith, Wadjet, Serqet, Khepri, Heryshef, Min, Apep, Anubis, Sekhmet, Sobek, Thoth ve Sfenks.',
   'Japon (Yokai)': 'Japon halk anlatılarından şekil değiştirenler, dağ ruhları ve kış efsaneleri.',
   'Kelt': 'İrlanda, İskoçya ve Britanya kıyılarının peri, göl ve gece anlatıları.',
   'Pers': 'Şehname ve Antik Pers destanlarının zirve kuşları, devleri ve koruyucuları.',
@@ -62,7 +62,7 @@ ${cekirdek(v)}
 ${yetenek(v)}
 ${(v.istatistik.ozellikler ?? []).slice(0, 2).map(([a, m]) => `<p><b>${esc(a)}.</b> ${esc(m)}</p>`).join('')}
 </div>`;
-  const satir = (v) => `<li data-ad="${esc(v.ad.toLocaleLowerCase('tr'))}" data-ozet="${esc(v.ozet.toLocaleLowerCase('tr'))}" data-zorluk="${zNum(v)}" data-mitoloji="${esc(v.mitoloji || 'Türk')}" data-cevre="${esc(v.cevre || 'Bozkır')}"><span class="rows__name"><a href="${v.slug}/">${esc(v.ad)}</a></span><p>${esc(v.ozet)}</p><span class="rows__value">Zorluk ${zorluk(v.istatistik)}</span></li>`;
+  const satir = (v) => `<li data-ad="${esc(v.ad.toLocaleLowerCase('tr'))}" data-zorluk="${zNum(v)}" data-mitoloji="${esc(v.mitoloji || 'Türk')}" data-cevre="${esc(v.cevre || 'Bozkır')}"><span class="rows__name"><a href="${v.slug}/">${esc(v.ad)}</a></span><p>${esc(v.ozet)}</p><span class="rows__value">Zorluk ${zorluk(v.istatistik)}</span></li>`;
 
   const mitolojiler = [...new Set(varliklar.map((v) => v.mitoloji || 'Türk'))];
   const cevreler = [...new Set(varliklar.map((v) => v.cevre || 'Bozkır'))].sort((a, b) => a.localeCompare(b, 'tr'));

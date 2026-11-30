@@ -363,7 +363,7 @@ function suz() {
   for (const b of bolumler) {
     let g = 0;
     for (const li of b.querySelectorAll('.rows > li')) {
-      const metin = katla(li.dataset.ad + ' ' + li.dataset.ozet + ' ' + (li.dataset.mitoloji || '') + ' ' + (li.dataset.cevre || ''));
+      const metin = katla(li.dataset.ad + ' ' + (li.querySelector('p')?.textContent || '') + ' ' + (li.dataset.mitoloji || '') + ' ' + (li.dataset.cevre || ''));
       const n = Number(li.dataset.zorluk) || 0;
       const mOk = m === 'hepsi' || li.dataset.mitoloji === m;
       const cOk = c === 'hepsi' || li.dataset.cevre === c;
