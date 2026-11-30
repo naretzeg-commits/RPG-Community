@@ -595,8 +595,9 @@ function yazdirStil() {
   const st = document.createElement('style');
   st.id = 'rpgc-print-css';
   st.textContent = `@media print{
-@page{size:A4;margin:12mm}
-:root,html,body{--paper:#fff!important;--surface:#fff!important;--surface-2:#f4f4f4!important;--ink:#111!important;--ink-2:#222!important;--muted:#444!important;--line:#bbb!important;--line-2:#888!important;background:#fff!important;color:#111!important;font-size:10.5pt!important;line-height:1.45!important}
+@page{size:A4;margin:0}
+:root,html,body{--paper:#fff!important;--surface:#fff!important;--surface-2:#f4f4f4!important;--ink:#111!important;--ink-2:#222!important;--muted:#444!important;--line:#bbb!important;--line-2:#888!important;background:#fff!important;color:#111!important;font-size:10pt!important;line-height:1.45!important}
+body{padding:12mm 14mm!important}
 *{box-shadow:none!important;text-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 header.nav,footer.closing,.actionbar,.skip-link,.nav__drawer,.erisim-fab,.canta-fab,.bh-nav-btn,.bh-modal,.hz-tepsi,.hz-hp,.rapor-araclar,.btn-row,button:not(.hz-zar),form,.cn-eylem,.cn-sil,[data-canta-ekle],.canta-ekle,.k-filtre,.b-ara,.detay-foto,.form__status,[role="status"],.sb-meta,.rozet-satir,.devam-serit,[aria-label="Sıradaki adım önerileri"],main>section.page-top:has(.canta-izgara) .section-head,main>section.page-top:has(.rapor:not(:empty)) .section-head{display:none!important}
 button.hz-zar{display:inline!important;background:none!important;border:none!important;padding:0!important;margin:0!important;font:inherit!important;color:#111!important}
@@ -608,7 +609,8 @@ main>section:has(.rapor:not(:empty)) .grid,main>section:has(.statblock) .grid{di
 main>section .wrap{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
 main>section [class*="span-"],main>section [class*="start-"]{width:100%!important;max-width:none!important;grid-column:auto!important;margin:0!important}
 .rapor:empty{display:none!important}
-.rapor,.statblock,.kk-kagit,.canta-blok{display:block!important;width:100%!important;max-width:none!important;background:#fff!important;color:#111!important;border:1.5px solid #222!important;border-radius:0!important;padding:12px 16px!important;margin:0 0 6mm!important}
+.rapor{display:block!important;width:100%!important;max-width:none!important;background:#fff!important;color:#111!important;border:none!important;border-radius:0!important;padding:0!important;margin:0!important}
+.statblock,.kk-kagit,.canta-blok{display:block!important;width:100%!important;max-width:none!important;background:#fff!important;color:#111!important;border:1.5px solid #222!important;border-radius:0!important;padding:12px 16px!important;margin:0 0 6mm!important}
 .rapor::before,.kk-kagit::before{content:none!important;display:none!important}
 .rapor *,.statblock *,.kk-kagit *,.canta-blok *,.prose *{color:#111!important;border-color:#999!important}
 .rapor a,.statblock a,.canta-blok a,.prose a{color:#111!important;text-decoration:none!important}
@@ -617,7 +619,8 @@ main>section [class*="span-"],main>section [class*="start-"]{width:100%!importan
 table{width:100%!important;border-collapse:collapse!important}
 th,td{border:1px solid #bbb!important;padding:4px 6px!important;background:#fff!important}
 h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;color:#111!important}
-.statblock,.canta-blok,.yol-durak,tr,figure{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:3;widows:3}
+.statblock,.canta-blok,.yol-durak,.rapor>div,.rapor>section,.rapor>article,.rapor>dl,tr,figure{break-inside:avoid;page-break-inside:avoid}
 img{max-width:100%!important;max-height:75mm!important;width:auto!important;height:auto!important;object-fit:contain!important}
 }`;
   document.head.appendChild(st);
