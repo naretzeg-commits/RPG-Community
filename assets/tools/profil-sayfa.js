@@ -66,7 +66,10 @@ function profilCiz(user) {
       if (du.katilim) {
         try { katilim = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long' }).format(new Date(du.katilim)) + ' tarihinden beri üye'; } catch {}
       }
-      const eslesen = (du.roller || []).map((id) => rolSozluk[id]).filter(Boolean);
+      const eslesen = (du.roller || [])
+        .map((id) => rolSozluk[id])
+        .filter((r) => r && !/[\u2063\u2002\u2003\u2800]{2,}|^[─━═\-_\s]+$/.test(r.ad))
+        .sort((a, b) => (b.sira || 0) - (a.sira || 0));
       const rozetHtml = eslesen.length
         ? eslesen.map((r) => `<span class="pr-chip" style="border-color:${esc(r.renk || '#5865F2')};color:${esc(r.renk || '#f1efec')};font-weight:700;">${esc(r.ad)}</span>`).join('')
         : `<span class="pr-chip">✓ Doğrulanmış Sunucu Üyesi (${(du.roller || []).length} Discord rolü)</span>`;
