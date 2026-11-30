@@ -9295,5 +9295,153 @@
         ]
       ]
     }
+  },
+  {
+    "slug": "heryshef",
+    "ad": "Heryshef",
+    "mitoloji": "Mısır",
+    "cevre": "Bataklık ve Sulak",
+    "ozet": "Herakleopolis'in koç başlı yaratıcı ve savaş tanrısı; adı \"gölü üzerinde olan\" anlamına gelir, Ra ve Osiris ile özdeşleşmiş, Yunanlarca Herakles ile eşlenmiştir.",
+    "hikaye": [
+      "Heryshef (Harsaphes), Orta Mısır'daki Herakleopolis Magna'nın (Henen-nesut) baş tanrısıdır. Koç başlı betimlenir; adı \"gölü üzerinde olan\" anlamına gelir ve kutsal ilk göle gönderme yapar. Şehir, Birinci Ara Dönem'de (9.-10. hanedan) Mısır'ın başkentiydi; Heryshef böylece bir yerel tanrıdan krallık koruyucusuna yükseldi.",
+      "Zamanla Ra ve Osiris ile özdeşleşti. Yunanlar onu Herakles ile eşleyince şehre \"Herakleopolis\" adı verildi. Bu merkez için Heliopolis ya da Hermopolis gibi ayrıntılı bir yaratılış metni günümüze ulaşmadı; Heryshef'e dair elimizdekiler kimliği, ikonografisi ve şehrin siyasi önemidir."
+    ],
+    "kancalar": [
+      "Herakleopolis'in kutsal gölünde eski bir koç heykeli ortaya çıktı; şehrin soyluları onu kimin sahipleneceği konusunda kavga ediyor.",
+      "İki rakip vali, Heryshef'in \"gerçek\" rahibi olduklarını iddia ediyor ve oyunculardan hakemlik yapmalarını istiyor.",
+      "Gölün suyu geceleri çekiliyor; dibinde kırık bir tapınak ve hâlâ yanan bir adak ateşi görülüyor."
+    ],
+    "kaynak": "Heryshef kayıtları ve Herakleopolis Magna'nın tarihsel rolü; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Heryshaf",
+    "istatistik": {
+      "tur": "Büyük göksel varlık (yaratıcı ve savaş), yasal tarafsız",
+      "zs": "17 (kutsal koç postu)",
+      "cp": "178 (21d10 + 63)",
+      "hiz": "12 m, yüzme 18 m",
+      "yetenek": {
+        "guc": 22,
+        "cev": 12,
+        "day": 17,
+        "zek": 12,
+        "bil": 18,
+        "kar": 18
+      },
+      "satirlar": [
+        [
+          "Kurtarma Zarları",
+          "GÜÇ +10, DAY +8, BİL +8"
+        ],
+        [
+          "Hasar Direnci",
+          "ezme, kesici (büyülü olmayan)"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 14"
+        ],
+        [
+          "Zorluk",
+          "11 (7.200 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Göl Efendisi",
+          "Heryshef sudayken ve su içinde menzilli saldırılar ona dezavantajlıdır."
+        ],
+        [
+          "Koç Hamlesi",
+          "Heryshef bir hedefe 6 m veya daha fazla koştuktan sonra Boynuz Vuruşu yaparsa, hedef ZD 18 GÜÇ kurtarmasını başaramazsa yere düşer."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Heryshef bir Boynuz Vuruşu ve bir Uas Asası saldırısı yapar."
+        ],
+        [
+          "Boynuz Vuruşu",
+          "Yakın dövüş: +10 isabet, 1,5 m. İsabet: 20 (3d8 + 6) ezme hasarı."
+        ],
+        [
+          "Uas Asası",
+          "Yakın dövüş: +10 isabet, 3 m. İsabet: 14 (2d8 + 5) kesici hasar."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "min",
+    "ad": "Min",
+    "mitoloji": "Mısır",
+    "cevre": "Çöl ve Vaha",
+    "ozet": "Bereket, erkeklik ve çöl yollarının Koptos ve Akhmim tanrısı; beyaz boğa ve marulla ilişkilidir, hasat bayramında kral ilk başağı ona biçer.",
+    "hikaye": [
+      "Min, Koptos (Qift) ve Akhmim'in (Panopolis) tanrısıdır. Mumya biçimli, tek kolu kaldırmış, elinde kırbaçla; yüksek iki tüylü bir taç taşıyan, erekte (ithyphallic) bir figür olarak betimlenir. Beyaz boğa ve marul ona kutsaldır. Koptos, Nil'i Kızıldeniz kıyısına bağlayan Wadi Hammamat yolunun başındaydı; bu yüzden Min Doğu Çölü'ne giden seferlerin ve kervanların koruyucusudur.",
+      "Koptos'ta Flinders Petrie'nin 1894'te bulduğu, yaklaşık M.Ö. 3300'e tarihlenen dev kireçtaşı heykeller, Min'in bilinen en eski kült heykelleri sayılır. Min bayramında kral, ilk başağı biçerek bereketi onaylardı."
+    ],
+    "kancalar": [
+      "Wadi Hammamat'a giden bir kervan, yolda Min'in boğa başlı bir yol işaretinin yerinden oynadığını fark ediyor.",
+      "Koptos'ta hasat bayramının kral temsilcisi ilk başağı biçmeden öldü; törensiz ürün toplanamıyor.",
+      "Bir marul bahçesi bir gecede kızıla döndü; Akhmim rahipleri bunu bereket mi, uyarı mı sayacağına karar veremiyor."
+    ],
+    "kaynak": "Min bayramı kabartmaları (Medinet Habu); Koptos kolosları (Petrie, 1894); Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Min_(god)",
+    "istatistik": {
+      "tur": "Orta göksel varlık (bereket ve yol), yasal iyi",
+      "zs": "16 (bereket zırhı)",
+      "cp": "135 (18d8 + 54)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 18,
+        "cev": 14,
+        "day": 17,
+        "zek": 12,
+        "bil": 18,
+        "kar": 20
+      },
+      "satirlar": [
+        [
+          "Kurtarma Zarları",
+          "DAY +7, BİL +7, KAR +8"
+        ],
+        [
+          "Hasar Direnci",
+          "nekrotik, zehir"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 14"
+        ],
+        [
+          "Zorluk",
+          "8 (3.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Kervan Koruyucusu",
+          "Min'in 18 m içindeki müttefikler çöl ve yol koşullarından kaynaklanan hasara ve yorgunluğa karşı avantaj kazanır."
+        ],
+        [
+          "İlk Başak",
+          "Min her gün şafakta bir yaratığı seçer; o yaratık 1 gün boyunca 10 geçici CP ve bir zar başarısızlığında yeniden atış hakkı kazanır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Min iki Kırbaç saldırısı yapar."
+        ],
+        [
+          "Kırbaç",
+          "Yakın dövüş: +8 isabet, 3 m. İsabet: 14 (2d8 + 4) ezme hasarı."
+        ],
+        [
+          "Bereket Dokunuşu (3/gün)",
+          "Min dokunduğu yaratığın 22 (5d8) CP'sini iyileştirir ve 1 saat boyunca zehir ve yorgunluk etkilerinden korur."
+        ]
+      ]
+    }
   }
 ]

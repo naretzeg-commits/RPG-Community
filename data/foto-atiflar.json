@@ -2150,5 +2150,23 @@
     "lisansUrl": "https://www.deviantart.com/yliade/art/Isis-~-Egyptian-Gods-756611986",
     "kaynak": "https://www.deviantart.com/yliade/art/Isis-~-Egyptian-Gods-756611986",
     "boyut": 72288
+  },
+  {
+    "dosya": "img/varlik/heryshef.jpg",
+    "ad": "Heryshef (Harsaphes)",
+    "yazar": "E. A. Wallis Budge, The Gods of the Egyptians (1904)",
+    "lisans": "Kamu Malı",
+    "lisansUrl": "https://commons.wikimedia.org/wiki/File:Harsaphes.png",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Harsaphes.png",
+    "boyut": 98742
+  },
+  {
+    "dosya": "img/varlik/min.jpg",
+    "ad": "Min",
+    "yazar": "Jeff Dahl",
+    "lisans": "CC BY-SA",
+    "lisansUrl": "https://commons.wikimedia.org/wiki/File:Min.svg",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Min.svg",
+    "boyut": 57289
   }
 ]
