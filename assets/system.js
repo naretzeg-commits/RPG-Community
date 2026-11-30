@@ -598,7 +598,10 @@ function yazdirStil() {
 @page{size:A4;margin:12mm}
 :root,html,body{--paper:#fff!important;--surface:#fff!important;--surface-2:#f4f4f4!important;--ink:#111!important;--ink-2:#222!important;--muted:#444!important;--line:#bbb!important;--line-2:#888!important;background:#fff!important;color:#111!important;font-size:10.5pt!important;line-height:1.45!important}
 *{box-shadow:none!important;text-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-header.nav,footer.closing,.actionbar,.skip-link,.nav__drawer,.erisim-fab,.canta-fab,.bh-nav-btn,.bh-modal,.hz-tepsi,.hz-hp,.rapor-araclar,.btn-row,button,form,.cn-eylem,.cn-sil,[data-canta-ekle],.canta-ekle,.k-filtre,.b-ara,.detay-foto,.form__status,.devam-serit,[aria-label="Sıradaki adım önerileri"],main>section.page-top:has(.canta-izgara) .section-head,main>section.page-top:has(.rapor:not(:empty)) .section-head{display:none!important}
+header.nav,footer.closing,.actionbar,.skip-link,.nav__drawer,.erisim-fab,.canta-fab,.bh-nav-btn,.bh-modal,.hz-tepsi,.hz-hp,.rapor-araclar,.btn-row,button:not(.hz-zar),form,.cn-eylem,.cn-sil,[data-canta-ekle],.canta-ekle,.k-filtre,.b-ara,.detay-foto,.form__status,[role="status"],.sb-meta,.rozet-satir,.devam-serit,[aria-label="Sıradaki adım önerileri"],main>section.page-top:has(.canta-izgara) .section-head,main>section.page-top:has(.rapor:not(:empty)) .section-head{display:none!important}
+button.hz-zar{display:inline!important;background:none!important;border:none!important;padding:0!important;margin:0!important;font:inherit!important;color:#111!important}
+.ozet-serit{background:#f3f3f3!important;border:1px solid #999!important;color:#111!important;border-radius:4px!important}
+.ozet-serit *{background:transparent!important;color:#111!important}
 main:not(:has(.rapor:not(:empty))):not(:has(.statblock))>section{display:block!important;padding:0 0 6mm!important;height:auto!important;min-height:0!important}
 main>section:has(.rapor:not(:empty)),main>section:has(.statblock){display:block!important;padding:0!important;height:auto!important;min-height:0!important}
 main>section:has(.rapor:not(:empty)) .grid,main>section:has(.statblock) .grid{display:block!important}

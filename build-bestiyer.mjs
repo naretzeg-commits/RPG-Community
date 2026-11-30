@@ -84,8 +84,6 @@ const statMetin = (v) => {
     ...i.satirlar.map(([a, m]) => `${a}: ${m}`),
     ...blok('Özellikler', i.ozellikler),
     ...blok('Eylemler', i.eylemler),
-    '',
-    'Not: Homebrew, dengelenmedi.',
   ].join('\n');
 };
 
@@ -163,7 +161,6 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
           <p><a class="link" href="${R}bestiyer/">Tüm varlıklar</a> · <a class="link" href="${R}bestiyer/mitoloji/${mitolojiSlug(v.mitoloji || 'Türk')}/">${esc(v.mitoloji || 'Türk')}</a></p>
           <h1 id="h">${esc(v.ad)}: ${esc(v.mitoloji || 'Türk')} mitolojisi</h1>
           <p class="t-lead">${esc(v.ozet)}</p>
-          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="${R}hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
           ${(() => {
   const ms = mitolojiSlug(v.mitoloji || 'Türk');
   const d = `img/varlik/${v.slug}.jpg`;
@@ -192,7 +189,7 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
             <a class="btn btn--secondary" href="${R}araclar/karsilasma/?ekle=${esc(v.slug)}">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: ${esc(v.mitoloji || 'Türk')} · Çevre: ${esc(v.cevre || 'Bozkır')} · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted sb-meta">Köken: ${esc(v.mitoloji || 'Türk')} · Çevre: ${esc(v.cevre || 'Bozkır')}</p>
         </div>
       </div>
     </div>

@@ -116,8 +116,6 @@ const hakkindaGovde = `  <section class="section page-top" aria-labelledby="h">
             <li><span class="rows__name">Açık lisans</span><p>Oyun kuralı içeriği yalnızca açık lisanslı SRD ve benzeri kaynaklardan gelir. Atıflar <a href="../gizlilik/">Gizlilik ve lisanslar</a> sayfasında.</p><span class="rows__value">Kural</span></li>
             <li><span class="rows__name">Özgün metin</span><p>Mitoloji varlıklarının hikâyeleri ve macera kancaları bu site için yazıldı.</p><span class="rows__value">Kural</span></li>
             <li><span class="rows__name">Kişisel veri yok</span><p>Kulüp haritasında yalnızca kulübün herkese açık bilgisi var. Üye adı, telefon ya da adres tutmuyoruz.</p><span class="rows__value">Kural</span></li>
-            <li><span class="rows__name">Nasıl hazırlandı</span><p>Bestiyer metinleri, araçlar ve macera çevirileri yapay zekâ yardımıyla hazırlandı; folklor okuyucusu doğrulamadı. Yanlış gördüğün yeri bize yaz.</p><span class="rows__value">Açıklık</span></li>
-            <li><span class="rows__name">Dengelenmedi</span><p>Bestiyerdeki istatistikler oyun testinden geçmedi; masana göre ayarlayabilirsin.</p><span class="rows__value">Açıklık</span></li>
           </ul>
         </div>
       </details>

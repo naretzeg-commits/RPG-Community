@@ -82,7 +82,7 @@ const hazineGovde = `  <section class="section page-top" aria-labelledby="h">
               <p class="field__error" id="f-can-hata" hidden>Can puanını sayıyla yaz, örneğin 45.</p></div>
             <div class="btn-row"><button class="btn btn--primary" type="submit">Hazine üret</button></div>
           </form>
-          <p class="t-small muted">Sandık CR 1-4 için, ganimet üç kademeye göre ayarlanır: 45 can puanından, 90 can puanından başlayarak. Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Sandık CR 1-4 için, ganimet üç kademeye göre ayarlanır: 45 can puanından, 90 can puanından başlayarak.</p>
         </div>
         <div class="span-6 start-7"><div id="hazine-kart" aria-live="polite"></div></div>
       </div>
