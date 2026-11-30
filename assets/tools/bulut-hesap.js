@@ -343,61 +343,247 @@ export function girisModaliAc() {
   modal.classList.add('acik');
 }
 
-export function oyuncuKartiPngIndir() {
+export async function oyuncuKartiPngIndir() {
   const meta = kullanici?.user_metadata || {};
-  const ad = meta.full_name || meta.name || meta.preferred_username || 'RPG Oyuncusu';
+  const du = discordUyeOku();
+  const ad = du?.nick || meta.full_name || meta.name || meta.preferred_username || 'RPG Oyuncusu';
   const pr = profilOku();
   const st = istatistikTopla();
   const sv = seviyeHesapla(st);
   const acikRozet = rozetlerHesapla(st).filter((r) => r.acik).map((r) => r.ad);
 
+  // Discord rolleri + avatarı paralel yükle (CORS / ağ hatasında zarifçe düşer)
+  const kok = kokBul();
+  const [rolListe, avatarImg] = await Promise.all([
+    du?.uye && du.roller?.length
+      ? fetch(kok + 'data/discord-roller.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
+          if (!d?.roller) return [];
+          return du.roller
+            .map((id) => d.roller[id])
+            .filter((r) => r && !/[\u2063\u2002\u2003\u2800]{2,}|^[─━═\-_\s]+$/.test(r.ad))
+            .sort((a, b) => (b.sira || 0) - (a.sira || 0))
+            .slice(0, 5);
+        }).catch(() => [])
+      : Promise.resolve([]),
+    /^https:\/\//.test(meta.avatar_url || '')
+      ? new Promise((res) => {
+          const im = new Image();
+          im.crossOrigin = 'anonymous';
+          const t = setTimeout(() => res(null), 2500);
+          im.onload = () => { clearTimeout(t); res(im); };
+          im.onerror = () => { clearTimeout(t); res(null); };
+          im.src = meta.avatar_url;
+        })
+      : Promise.resolve(null),
+  ]);
+
+  const W = 1200, H = 630;
   const c = document.createElement('canvas');
-  c.width = 900; c.height = 500;
+  c.width = W; c.height = H;
   const x = c.getContext('2d');
-  const grd = x.createLinearGradient(0, 0, 900, 500);
-  grd.addColorStop(0, '#141416'); grd.addColorStop(1, '#261116');
-  x.fillStyle = grd; x.fillRect(0, 0, 900, 500);
-  x.fillStyle = '#e4002b'; x.fillRect(0, 0, 900, 8);
-  x.strokeStyle = 'rgba(255,255,255,0.14)'; x.lineWidth = 2; x.strokeRect(20, 24, 860, 452);
+  const rRect = (rx, ry, rw, rh, rr) => {
+    x.beginPath();
+    x.moveTo(rx + rr, ry);
+    x.arcTo(rx + rw, ry, rx + rw, ry + rh, rr);
+    x.arcTo(rx + rw, ry + rh, rx, ry + rh, rr);
+    x.arcTo(rx, ry + rh, rx, ry, rr);
+    x.arcTo(rx, ry, rx + rw, ry, rr);
+    x.closePath();
+  };
 
-  x.fillStyle = '#e4002b'; x.font = '700 15px system-ui, sans-serif';
-  x.fillText(`RPG COMMUNITY · SEVİYE ${sv.seviye} ${sv.unvan.toUpperCase()} (${sv.xp} XP)`, 48, 66);
-  x.fillStyle = '#f1efec'; x.font = '800 38px system-ui, sans-serif';
-  x.fillText(ad.slice(0, 26), 48, 118);
-  x.fillStyle = '#a6a29d'; x.font = '500 20px system-ui, sans-serif';
-  x.fillText(`${pr.rol}  ·  Favori: ${pr.sistem}`, 48, 152);
-  if (pr.not) {
-    x.fillStyle = '#d4d0cb'; x.font = 'italic 17px system-ui, sans-serif';
-    x.fillText('"' + pr.not.slice(0, 68) + '"', 48, 188);
-  }
+  // 1. Zengin katmanlı arka plan + atmosferik parıltılar
+  const bg = x.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0d0d11'); bg.addColorStop(0.55, '#191016'); bg.addColorStop(1, '#260b14');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
 
-  const kutular = [
-    ['Karakter', st.karakter], ['Büyü Kitabı', st.buyu], ['Masa Çantam', st.canta],
-    ['Oynanan RPG', st.oynanan], ['Bestiyer Deste', st.deste], ['Favori Araç', st.fav],
-  ];
-  kutular.forEach(([etiket, deger], i) => {
-    const col = i % 3, row = Math.floor(i / 3);
-    const bx = 48 + col * 274, by = 222 + row * 84;
-    x.fillStyle = 'rgba(255,255,255,0.05)';
-    x.fillRect(bx, by, 256, 68);
-    x.strokeStyle = 'rgba(255,255,255,0.12)';
-    x.strokeRect(bx, by, 256, 68);
-    x.fillStyle = '#f1efec'; x.font = '800 26px monospace';
-    x.fillText(String(deger), bx + 16, by + 34);
-    x.fillStyle = '#a6a29d'; x.font = '500 13px system-ui, sans-serif';
-    x.fillText(etiket, bx + 16, by + 55);
+  const glow1 = x.createRadialGradient(170, 150, 20, 170, 150, 380);
+  glow1.addColorStop(0, 'rgba(228,0,43,0.28)'); glow1.addColorStop(1, 'rgba(228,0,43,0)');
+  x.fillStyle = glow1; x.fillRect(0, 0, W, H);
+
+  const glow2 = x.createRadialGradient(1040, 520, 30, 1040, 520, 420);
+  glow2.addColorStop(0, 'rgba(212,163,75,0.20)'); glow2.addColorStop(1, 'rgba(212,163,75,0)');
+  x.fillStyle = glow2; x.fillRect(0, 0, W, H);
+
+  // İnce nokta ızgara dokusu
+  x.fillStyle = 'rgba(255,255,255,0.035)';
+  for (let gx = 40; gx < W; gx += 32) for (let gy = 40; gy < H; gy += 32) x.fillRect(gx, gy, 1.5, 1.5);
+
+  // Sağ arka planda stilize d20 ikosahedron filigranı
+  x.save();
+  x.translate(1030, 185);
+  x.strokeStyle = 'rgba(212,163,75,0.14)';
+  x.lineWidth = 2;
+  const R = 148;
+  const pts = Array.from({ length: 6 }, (_, i) => {
+    const a = -Math.PI / 2 + (i * Math.PI) / 3;
+    return [Math.cos(a) * R, Math.sin(a) * R];
+  });
+  x.beginPath(); pts.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.closePath(); x.stroke();
+  const inR = R * 0.56;
+  const ipts = [0, 2, 4].map((k) => { const a = -Math.PI / 2 + (k * Math.PI) / 3; return [Math.cos(a) * inR, Math.sin(a) * inR]; });
+  x.beginPath(); ipts.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.closePath(); x.stroke();
+  pts.forEach(([px, py], i) => {
+    const [ix, iy] = ipts[Math.floor(i / 2) % 3];
+    const [ix2, iy2] = ipts[(Math.floor((i + 1) / 2)) % 3];
+    x.beginPath(); x.moveTo(px, py); x.lineTo(ix, iy); x.moveTo(px, py); x.lineTo(ix2, iy2); x.stroke();
+  });
+  x.fillStyle = 'rgba(212,163,75,0.16)';
+  x.font = '800 44px system-ui, sans-serif';
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText('20', 0, 6);
+  x.restore();
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+
+  // 2. Çift altın/kızıl kart çerçevesi + köşe süsleri
+  const topBar = x.createLinearGradient(0, 0, W, 0);
+  topBar.addColorStop(0, '#e4002b'); topBar.addColorStop(0.5, '#d4a34b'); topBar.addColorStop(1, '#e4002b');
+  x.fillStyle = topBar; x.fillRect(0, 0, W, 7);
+
+  x.strokeStyle = 'rgba(212,163,75,0.45)'; x.lineWidth = 2;
+  rRect(24, 24, W - 48, H - 48, 18); x.stroke();
+  x.strokeStyle = 'rgba(255,255,255,0.08)'; x.lineWidth = 1;
+  rRect(34, 34, W - 68, H - 68, 12); x.stroke();
+
+  // Köşe elmasları
+  [[34, 34], [W - 34, 34], [34, H - 34], [W - 34, H - 34]].forEach(([dx, dy]) => {
+    x.fillStyle = '#d4a34b';
+    x.beginPath(); x.moveTo(dx, dy - 7); x.lineTo(dx + 7, dy); x.lineTo(dx, dy + 7); x.lineTo(dx - 7, dy); x.closePath(); x.fill();
   });
 
-  x.fillStyle = '#4ade80'; x.font = '600 14px system-ui, sans-serif';
-  x.fillText('Rozetler: ' + (acikRozet.length ? acikRozet.slice(0, 5).join(' · ') : 'Yeni Başlayan'), 48, 434);
-  x.fillStyle = '#a6a29d'; x.font = '500 13px monospace';
-  x.fillText('naretzeg-commits.github.io/RPG-Community/profil/', 475, 434);
+  // 3. Dairesel Avatar + XP Halkası + Seviye Arması
+  const ax = 148, ay = 160, ar = 74;
+  x.beginPath(); x.arc(ax, ay, ar + 11, 0, Math.PI * 2);
+  x.strokeStyle = 'rgba(255,255,255,0.12)'; x.lineWidth = 7; x.stroke();
+  const xpArc = x.createLinearGradient(ax - ar, ay - ar, ax + ar, ay + ar);
+  xpArc.addColorStop(0, '#e4002b'); xpArc.addColorStop(1, '#f5c451');
+  x.beginPath();
+  x.arc(ax, ay, ar + 11, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * Math.max(8, sv.yuzde)) / 100);
+  x.strokeStyle = xpArc; x.lineWidth = 7; x.lineCap = 'round'; x.stroke();
+  x.lineCap = 'butt';
+
+  x.save();
+  x.beginPath(); x.arc(ax, ay, ar, 0, Math.PI * 2); x.closePath(); x.clip();
+  if (avatarImg) {
+    x.drawImage(avatarImg, ax - ar, ay - ar, ar * 2, ar * 2);
+  } else {
+    const avBg = x.createLinearGradient(ax - ar, ay - ar, ax + ar, ay + ar);
+    avBg.addColorStop(0, '#3a111d'); avBg.addColorStop(1, '#1a1a22');
+    x.fillStyle = avBg; x.fillRect(ax - ar, ay - ar, ar * 2, ar * 2);
+    x.fillStyle = '#f5c451'; x.font = '800 64px system-ui, sans-serif';
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(ad.trim().charAt(0).toUpperCase() || 'R', ax, ay + 4);
+  }
+  x.restore();
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+
+  // Seviye arması (avatarın alt kenarında)
+  rRect(ax - 44, ay + ar - 14, 88, 28, 14);
+  x.fillStyle = '#e4002b'; x.fill();
+  x.strokeStyle = '#f5c451'; x.lineWidth = 2; x.stroke();
+  x.fillStyle = '#fff'; x.font = '800 14px system-ui, sans-serif';
+  x.textAlign = 'center'; x.fillText(`SV ${sv.seviye}`, ax, ay + ar + 5);
+  x.textAlign = 'left';
+
+  // 4. Kimlik Bloğu + XP Çubuğu
+  const tx = 262;
+  x.fillStyle = '#f5c451'; x.font = '700 14px system-ui, sans-serif';
+  x.fillText(`RPG COMMUNITY  ·  ${sv.unvan.toUpperCase()}  ·  ${sv.xp} XP`, tx, 98);
+
+  x.fillStyle = '#f6f4f0'; x.font = '800 44px system-ui, sans-serif';
+  x.fillText(ad.slice(0, 24), tx, 148);
+
+  // Rol & Favori Sistem rozet hapları
+  let pillX = tx;
+  const drawPill = (label, bgCol, brdCol, txtCol, py) => {
+    x.font = '700 14px system-ui, sans-serif';
+    const pw = Math.min(220, x.measureText(label).width + 26);
+    rRect(pillX, py, pw, 28, 14);
+    x.fillStyle = bgCol; x.fill();
+    x.strokeStyle = brdCol; x.lineWidth = 1.4; x.stroke();
+    x.fillStyle = txtCol; x.fillText(label.slice(0, 24), pillX + 13, py + 19);
+    pillX += pw + 10;
+  };
+  drawPill(pr.rol, 'rgba(228,0,43,0.18)', 'rgba(228,0,43,0.7)', '#ffb4c2', 164);
+  drawPill(pr.sistem, 'rgba(212,163,75,0.16)', 'rgba(212,163,75,0.65)', '#f5d98e', 164);
+  if (du?.uye) drawPill('✓ Discord Üyesi', 'rgba(88,101,242,0.22)', '#5865F2', '#c9d0ff', 164);
+
+  if (pr.not) {
+    x.fillStyle = '#cfc9c2'; x.font = 'italic 17px system-ui, sans-serif';
+    x.fillText('“' + pr.not.slice(0, 66) + '”', tx, 224);
+  }
+
+  // XP İlerleme Çubuğu
+  const barY = pr.not ? 240 : 214;
+  rRect(tx, barY, 540, 10, 5);
+  x.fillStyle = 'rgba(255,255,255,0.10)'; x.fill();
+  rRect(tx, barY, Math.max(14, Math.round(540 * (sv.yuzde / 100))), 10, 5);
+  x.fillStyle = xpArc; x.fill();
+
+  // Discord Sunucu Rolleri (varsa kendi renkleriyle!)
+  if (rolListe.length) {
+    let rx = 64;
+    const ry = 276;
+    x.fillStyle = '#a6a29d'; x.font = '700 12px system-ui, sans-serif';
+    x.fillText('DİSCORD ROLLERİ', rx, ry - 8);
+    for (const r of rolListe) {
+      const col = r.renk && /^#[0-9a-f]{6}$/i.test(r.renk) ? r.renk : '#9aa4ff';
+      x.font = '700 13px system-ui, sans-serif';
+      const lbl = r.ad.slice(0, 22);
+      const rw = x.measureText(lbl).width + 24;
+      if (rx + rw > W - 64) break;
+      rRect(rx, ry, rw, 28, 14);
+      x.fillStyle = 'rgba(255,255,255,0.06)'; x.fill();
+      x.strokeStyle = col; x.lineWidth = 1.6; x.stroke();
+      x.fillStyle = col; x.fillText(lbl, rx + 12, ry + 19);
+      rx += rw + 10;
+    }
+  }
+
+  // 5. 6 Cam-Efektli İstatistik Kartı
+  const statTop = rolListe.length ? 326 : 292;
+  const kutular = [
+    ['Karakter', st.karakter, '#e4002b'], ['Büyü Kitabı', st.buyu, '#a855f7'], ['Masa Çantam', st.canta, '#f59e0b'],
+    ['Oynanan RPG', st.oynanan, '#38bdf8'], ['Bestiyer Deste', st.deste, '#4ade80'], ['Favori Araç', st.fav, '#f472b6'],
+  ];
+  kutular.forEach(([etiket, deger, aks], i) => {
+    const col = i % 3, row = Math.floor(i / 3);
+    const bx = 64 + col * 364, by = statTop + row * 92;
+    rRect(bx, by, 344, 78, 12);
+    x.fillStyle = 'rgba(255,255,255,0.05)'; x.fill();
+    x.strokeStyle = 'rgba(255,255,255,0.12)'; x.lineWidth = 1.2; x.stroke();
+    rRect(bx, by, 6, 78, 3);
+    x.fillStyle = aks; x.fill();
+    x.fillStyle = '#f6f4f0'; x.font = '800 32px monospace';
+    x.fillText(String(deger), bx + 24, by + 40);
+    x.fillStyle = '#b4afa9'; x.font = '600 14px system-ui, sans-serif';
+    x.fillText(etiket.toUpperCase(), bx + 24, by + 63);
+  });
+
+  // 6. Alt Şerit: Kazanılan Rozet Hapları + Marka Adresi
+  const altY = H - 72;
+  let bx2 = 64;
+  const gosterRozet = acikRozet.length ? acikRozet.slice(0, 5) : ['Yeni Başlayan'];
+  for (const rAd of gosterRozet) {
+    const lbl = '✦ ' + rAd;
+    x.font = '700 13px system-ui, sans-serif';
+    const rw = x.measureText(lbl).width + 22;
+    if (bx2 + rw > 840) break;
+    rRect(bx2, altY, rw, 26, 13);
+    x.fillStyle = 'rgba(74,222,128,0.13)'; x.fill();
+    x.strokeStyle = 'rgba(74,222,128,0.5)'; x.lineWidth = 1.2; x.stroke();
+    x.fillStyle = '#86efac'; x.fillText(lbl, bx2 + 11, altY + 18);
+    bx2 += rw + 8;
+  }
+  x.fillStyle = '#a6a29d'; x.font = '600 13px monospace';
+  x.textAlign = 'right';
+  x.fillText('naretzeg-commits.github.io/RPG-Community', W - 64, altY + 18);
+  x.textAlign = 'left';
 
   const a = document.createElement('a');
   a.href = c.toDataURL('image/png');
   a.download = 'rpg-oyuncu-karti.png';
   a.click();
-  durumYaz('✓ Oyuncu kartın PNG olarak indirildi.');
+  durumYaz('✓ Koleksiyonluk oyuncu kartın PNG (1200×630) olarak indirildi.');
 }
 
 function navGuncelle() {

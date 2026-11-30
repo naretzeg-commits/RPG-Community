@@ -119,9 +119,10 @@ $('pr-giris-btn')?.addEventListener('click', () => {
   if ($('pr-giris-btn').dataset.mod === 'cikis') cikisYap();
   else girisModaliAc();
 });
-$('pr-png-btn')?.addEventListener('click', () => {
-  oyuncuKartiPngIndir();
-  $('pr-durum').textContent = '✓ Oyuncu kartın PNG olarak indirildi.';
+$('pr-png-btn')?.addEventListener('click', async () => {
+  $('pr-durum').textContent = 'Oyuncu kartı hazırlanıyor...';
+  await oyuncuKartiPngIndir();
+  $('pr-durum').textContent = '✓ Koleksiyonluk oyuncu kartın PNG (1200×630) olarak indirildi.';
 });
 $('pr-discord-kopya')?.addEventListener('click', async () => {
   try {
