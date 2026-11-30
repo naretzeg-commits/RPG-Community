@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -43,7 +46,6 @@
 <link rel="modulepreload" href="../../assets/moments/moments.js">
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
-
 
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/jotun/">
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -81,7 +82,8 @@
           <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/iskandinav/">İskandinav</a></p>
           <h1 id="h">Buz Jötunn&#39;u (Ayaz Devi): İskandinav mitolojisi</h1>
           <p class="t-lead">İskandinav mitolojisinde Jotunheim&#39;ın buzullarında yaşayan, kadim ve güçlü ayaz devi.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--iskandinav" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/jotun.jpg" alt="Buz Jötunn&#39;u (Ayaz Devi) illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Buz Jötunn&#39;u (Ayaz Devi) (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:The_King_of_the_Frost-Giants.jpg" target="_blank" rel="noopener">George Pearson / W. J. Wiegand</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>8</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>15</dd></div>
@@ -91,14 +93,24 @@
           <p>İskandinav mitolojisinde Jötunnlar (özellikle Hrimthursar / Ayaz Devleri), tanrılarla hem savaşan hem de zaman zaman evlilik ve bilgelik alışverişi yapan kadim devlerdir. Sıradan kaba canavarlar değil, kendi kaleleri ve gelenekleri olan bir halktır.</p>
           <p>Soğuğa bağışık bedenleri ve dev baltalarıyla kuzey geçitlerinin hâkimidirler.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Buz Jötunn&#39;u (Ayaz Devi)</h2>
 <p class="statblock__type">Devasa dev, tarafsız kötü</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>15 (yamalı zırh)</dd></div><div><dt>Can puanı</dt><dd>138 (12d12 + 60)</dd></div><div><dt>Hız</dt><dd>12 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>23</dd></div><div><dt>ÇEV</dt><dd>9</dd></div><div><dt>DAY</dt><dd>21</dd></div><div><dt>ZEK</dt><dd>9</dd></div><div><dt>BİL</dt><dd>10</dd></div><div><dt>KAR</dt><dd>12</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>15 (yamalı zırh)</dd></div><div><dt>Can puanı</dt><dd>138 (<button type="button" class="hz-chip" data-hz-zar="12d12+60" data-hz-ad="Buz Jötunn&#39;u (Ayaz Devi) · Can Zarı">12d12 + 60</button>)</dd></div><div><dt>Hız</dt><dd>12 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="138">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 138/138</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Buz Jötunn&#39;u (Ayaz Devi) · İnisiyatif">İnisiyatif -1</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+6" data-hz-ad="Buz Jötunn&#39;u (Ayaz Devi) · GÜÇ Testi">23</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Buz Jötunn&#39;u (Ayaz Devi) · ÇEV Testi">9</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+5" data-hz-ad="Buz Jötunn&#39;u (Ayaz Devi) · DAY Testi">21</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Buz Jötunn&#39;u (Ayaz Devi) · ZEK Testi">9</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+0" data-hz-ad="Buz Jötunn&#39;u (Ayaz Devi) · BİL Testi">10</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Buz Jötunn&#39;u (Ayaz Devi) · KAR Testi">12</button></dd></div></dl>
 <p><b>Duyular.</b> Karanlık görüş 18 m, Pasif Algı 10</p><p><b>Zorluk.</b> 8 (3.900 TP)</p>
 <h3>Özellikler</h3><p><b>Soğuk Bağışıklığı.</b> Soğuk hasarına tamamen bağışıktır.</p>
-<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Ayaz Devi iki dev balta saldırısı yapar.</p><p><b>Dev Balta.</b> Yakın dövüş: isabet +9, 3 m. İsabet: 25 (3d12 + 6) kesici hasar.</p><p><b>Buz Kayası Fırlat.</b> Menzilli: isabet +9, 18/72 m. İsabet: 28 (4d10 + 6) ezici hasar.</p>
+<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Ayaz Devi iki dev balta saldırısı yapar.</p><p><b>Dev Balta.</b> Yakın dövüş: isabet +9, 3 m. İsabet: 25 (<button type="button" class="hz-chip" data-hz-zar="3d12+6" data-hz-ad="Buz Jötunn&#39;u (Ayaz Devi) · Dev Balta">3d12 + 6</button>) kesici hasar.</p><p><b>Buz Kayası Fırlat.</b> Menzilli: isabet +9, 18/72 m. İsabet: 28 (<button type="button" class="hz-chip" data-hz-zar="4d10+6" data-hz-ad="Buz Jötunn&#39;u (Ayaz Devi) · Buz Kayası Fırlat">4d10 + 6</button>) ezici hasar.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -118,45 +130,37 @@
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Buzul geçidini tutan bir Ayaz Devi, geçiş için bir bilgelik yarışması öneriyor.</li><li>Kış erken bastırdı; dağdaki Jötunn kalesinden yükselen boynuz sesleri duyuluyor.</li><li>Bir Jötunn&#39;un kayıp kalkanı kasaba meydanında sergileniyor ve sahibi onu geri almaya geliyor.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Buzul geçidini tutan bir Ayaz Devi, geçiş için bir bilgelik yarışması öneriyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Kış erken bastırdı; dağdaki Jötunn kalesinden yükselen boynuz sesleri duyuluyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Bir Jötunn&#39;un kayıp kalkanı kasaba meydanında sergileniyor ve sahibi onu geri almaya geliyor.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Nesir Edda ve Poetik Edda. <a class="link" href="https://en.wikipedia.org/wiki/J%C3%B6tunn" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../div-i-sefid/">Ak Dev (Div-i Sefid)</a></span><p>Şehname&#39;de Mazenderan mağaralarına hükmeden, kör edici fırtına büyüleri bilen devasa beyaz dev.</p><span class="rows__value">Zorluk 8</span></li><li><span class="rows__name"><a href="../baba-yaga/">Baba Yaga (Orman Cadısı)</a></span><p>Slav masallarında tavuk ayaklı kulübede yaşayan, hem tehlikeli hem de bilge yaşlı cadı.</p><span class="rows__value">Zorluk 8</span></li><li><span class="rows__name"><a href="../sfenks/">Büyük Sfenks</a></span><p>Mısır çöl tapınaklarını koruyan, aslan gövdeli, insan başlı ve kadim bilmeceler soran bekçi.</p><span class="rows__value">Zorluk 8</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../valkyrie/">Önceki: Valkür</a>
-            <a class="btn btn--secondary" href="../leshy/">Sonraki: Leşiy (Orman Beyi)</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../div-i-sefid/"><span class="benzer-kart__zorluk">Zorluk 8</span><b>Ak Dev (Div-i Sefid)</b><span class="benzer-kart__ozet">Şehname&#39;de Mazenderan mağaralarına hükmeden, kör edici fırtına büyüleri bilen devasa beyaz dev.</span></a></li><li><a class="benzer-kart" href="../baba-yaga/"><span class="benzer-kart__zorluk">Zorluk 8</span><b>Baba Yaga (Orman Cadısı)</b><span class="benzer-kart__ozet">Slav masallarında tavuk ayaklı kulübede yaşayan, hem tehlikeli hem de bilge yaşlı cadı.</span></a></li><li><a class="benzer-kart" href="../sfenks/"><span class="benzer-kart__zorluk">Zorluk 8</span><b>Büyük Sfenks</b><span class="benzer-kart__ozet">Mısır çöl tapınaklarını koruyan, aslan gövdeli, insan başlı ve kadim bilmeceler soran bekçi.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../valkyrie/">Önceki: Valkür</a>
+        <a class="btn btn--secondary" href="../leshy/">Sonraki: Leşiy (Orman Beyi)</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -168,6 +172,32 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Buz Jötunn'u (Ayaz Devi) (Devasa dev, tarafsız kötü)\nZS: 15 (yamalı zırh) · CP: 138 (12d12 + 60) · Hız: 12 m\nGÜÇ 23 | ÇEV 9 | DAY 21 | ZEK 9 | BİL 10 | KAR 12\nDuyular: Karanlık görüş 18 m, Pasif Algı 10\nZorluk: 8 (3.900 TP)\n\nÖzellikler\n- Soğuk Bağışıklığı: Soğuk hasarına tamamen bağışıktır.\n\nEylemler\n- Çoklu Saldırı: Ayaz Devi iki dev balta saldırısı yapar.\n- Dev Balta: Yakın dövüş: isabet +9, 3 m. İsabet: 25 (3d12 + 6) kesici hasar.\n- Buz Kayası Fırlat: Menzilli: isabet +9, 18/72 m. İsabet: 28 (4d10 + 6) ezici hasar.\n\nNot: Homebrew, dengelenmedi.";

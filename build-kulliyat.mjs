@@ -2,8 +2,18 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { dalArma } from './tools/svg-armalar.mjs';
+import { kapakSvg, kapakYolu } from './assets/tools/kulliyat.js';
 
 const veri = JSON.parse(readFileSync('data/kulliyat.json', 'utf8'));
+const fotoAtif = new Map(JSON.parse(readFileSync('data/foto-atiflar.json', 'utf8')).map((f) => [f.dosya, f]));
+const TEMA_FOTO = {
+  Fantezi: 'img/foto/tema-fantezi-k.jpg',
+  'Karanlık Fantezi': 'img/foto/tema-karanlik-k.jpg',
+  'Korku ve Gizem': 'img/foto/tema-korku-k.jpg',
+  'Bilimkurgu ve Siberpunk': 'img/foto/tema-bilimkurgu-k.jpg',
+  Tarihsel: 'img/foto/tema-tarihsel-k.jpg',
+  Evrensel: 'img/foto/tema-evrensel-k.jpg',
+};
 assert.ok(veri.length >= 40, `en az 40 RPG külliyat kaydı olmalı, şu an ${veri.length}`);
 
 const npc = readFileSync('araclar/npc/index.html', 'utf8');
@@ -44,7 +54,6 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
             <a class="btn btn--secondary" href="dijital/">${dalArma('Bilgisayar ve Konsol RPG')}Dijital RPG</a>
             <a class="btn btn--secondary" href="yazili-rp/">${dalArma('Yazılı RP')}Yazılı RP</a>
             <a class="btn btn--secondary" href="solo-larp/">${dalArma('Solo RPG ve LARP')}Solo &amp; LARP</a>
-            <a class="btn btn--secondary" href="#gecis">CRPG → Masaüstü</a>
           </nav>
         </div>
         <div class="span-5 start-8">
@@ -68,20 +77,23 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="section-head"><h2 id="dallar-h">Nereden başlamak istersin?</h2></div>
       <ul class="secenek-izgara">
-        <li><a class="secenek secenek--dal" href="masaustu/">${dalArma('Masaüstü FRP')}<b>Masaüstü FRP</b><span>${veri.filter((x) => x.dal === 'Masaüstü FRP').length} oyun, arkadaşlarla masada</span></a></li>
-        <li><a class="secenek secenek--dal" href="dijital/">${dalArma('Bilgisayar ve Konsol RPG')}<b>Dijital RPG</b><span>${veri.filter((x) => x.dal === 'Bilgisayar ve Konsol RPG').length} oyun, tek başına</span></a></li>
-        <li><a class="secenek secenek--dal" href="yazili-rp/">${dalArma('Yazılı RP')}<b>Yazılı RP</b><span>${veri.filter((x) => x.dal === 'Yazılı RP').length} tür, Discord ve forum</span></a></li>
-        <li><a class="secenek secenek--dal" href="solo-larp/">${dalArma('Solo RPG ve LARP')}<b>Solo ve LARP</b><span>${veri.filter((x) => x.dal === 'Solo RPG ve LARP').length} yapım, yalnız ya da canlı</span></a></li>
+        <li><a class="secenek secenek--dal secenek--foto" href="masaustu/"><img class="dal-foto" src="../img/foto/dal-masaustu-k.jpg" alt="Masaüstü FRP çokgen zarlar" width="640" height="360" loading="lazy"><b>Masaüstü FRP</b><span>${veri.filter((x) => x.dal === 'Masaüstü FRP').length} oyun, arkadaşlarla masada</span></a></li>
+        <li><a class="secenek secenek--dal secenek--foto" href="dijital/"><img class="dal-foto" src="../img/foto/dal-dijital-k.jpg" alt="Bilgisayar ve Konsol RPG" width="640" height="360" loading="lazy"><b>Dijital RPG</b><span>${veri.filter((x) => x.dal === 'Bilgisayar ve Konsol RPG').length} oyun, tek başına</span></a></li>
+        <li><a class="secenek secenek--dal secenek--foto" href="yazili-rp/"><img class="dal-foto" src="../img/foto/dal-yazili-k.jpg" alt="Yazılı RP defter ve kalem" width="640" height="360" loading="lazy"><b>Yazılı RP</b><span>${veri.filter((x) => x.dal === 'Yazılı RP').length} tür, Discord ve forum</span></a></li>
+        <li><a class="secenek secenek--dal secenek--foto" href="solo-larp/"><img class="dal-foto" src="../img/foto/dal-solo-k.jpg" alt="Solo RPG harita ve pusula" width="640" height="360" loading="lazy"><b>Solo ve LARP</b><span>${veri.filter((x) => x.dal === 'Solo RPG ve LARP').length} yapım, yalnız ya da canlı</span></a></li>
       </ul>
     </div>
   </section>
 
-  <section class="section" id="oner" aria-labelledby="oner-h">
+  <section class="section" id="araclar-kul" aria-labelledby="araclar-kul-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 prose">
-          <h2 id="oner-h">Bana RPG öner. <span class="muted">4 soruda 3 oyun.</span></h2>
-          <form id="oner-form" class="form" novalidate>
+      <div class="section-head"><h2 id="araclar-kul-h">Hangi oyunu oynasam? <span class="muted">İki küçük araç, tıkla ve aç.</span></h2></div>
+      <div class="arac-kartlar">
+        <details class="arac-kart" id="oner">
+          <summary><span class="arac-kart__ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span><span class="arac-kart__metin"><b>Bana RPG öner</b><span>4 soruda sana uyan 3 oyun</span></span><span class="arac-kart__git">Başla</span></summary>
+          <div class="arac-kart__icerik arac-kart__icerik--iki">
+            <div>
+              <form id="oner-form" class="form" novalidate>
             <div class="field field--full"><label for="on-ortam">Nasıl oynamak istiyorsun?</label>
               <select id="on-ortam">
                 <option value="Masaüstü FRP">Masaüstü FRP (arkadaşlarla / Discord'da)</option>
@@ -102,21 +114,17 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
             <div class="field"><label for="on-ucretsiz">Ücretsiz / açık lisans önceliği</label>
               <select id="on-ucretsiz"><option value="evet">Evet, ücretsiz başlansın</option><option value="fark-etmez">Fark etmez</option></select></div>
           </form>
-        </div>
-        <div class="span-7">
-          <h3>Senin için en uygun 3 öneri</h3>
-          <ul class="kul-grid" id="oner-sonuc" style="margin-top: var(--s-3);" aria-live="polite"></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="kiyasla" aria-labelledby="kiyasla-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="kiyasla-h">İki RPG'yi yan yana kıyasla. <span class="muted">Masaüstü FRP ve dijital oyunlar ayrı ayrı.</span></h2>
-      </div>
-      <form id="kiyas-form" class="form" novalidate>
+            </div>
+            <div>
+              <h3>Senin için en uygun 3 öneri</h3>
+              <ul class="kul-grid" id="oner-sonuc" style="margin-top: var(--s-3);" aria-live="polite"></ul>
+            </div>
+          </div>
+        </details>
+        <details class="arac-kart" id="kiyasla">
+          <summary><span class="arac-kart__ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></svg></span><span class="arac-kart__metin"><b>İki RPG'yi kıyasla</b><span>Masaüstü FRP ve dijital oyunlar ayrı ayrı</span></span><span class="arac-kart__git">Başla</span></summary>
+          <div class="arac-kart__icerik">
+            <form id="kiyas-form" class="form" novalidate>
         <div class="field field--full"><label for="ky-tur">Karşılaştırma kategorisi</label>
           <select id="ky-tur">
             <option value="Masaüstü FRP">Masaüstü FRP Sistemleri</option>
@@ -128,7 +136,10 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
         <div class="field"><label for="ky-a">1. Yapım</label><select id="ky-a"></select></div>
         <div class="field"><label for="ky-b">2. Yapım</label><select id="ky-b"></select></div>
       </form>
-      <div id="ky-sonuc" style="margin-top: var(--s-4);" aria-live="polite"></div>
+            <div id="ky-sonuc" style="margin-top: var(--s-4);" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -137,53 +148,32 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
       <div class="section-head">
         <h2 id="liste-h">Tam RPG külliyatı. <span class="muted">Ara, süz ve kendi RPG profilini işaretle.</span></h2>
       </div>
-      <div class="ui ui-panel" id="profil-bar" style="margin-bottom: var(--s-4); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: 12px;">
-        <p id="profil-ozet" style="margin:0;">Oynadıkların: 0/${veri.length} · İstek listen: 0</p>
-        <div class="btn-row">
+      <style>
+        #profil-bar { padding: 14px 18px; border-radius: 12px; margin-bottom: var(--s-4); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+        #profil-bar .btn { padding: 9px 16px; font-size: 13px; min-height: 38px; }
+        #kul-form { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; align-items: end; }
+        #kul-form .field--full { grid-column: 1 / -1; }
+        @media (max-width: 860px) { #kul-form { grid-template-columns: 1fr; } }
+      </style>
+      <div class="ui ui-panel" id="profil-bar">
+        <p id="profil-ozet" style="margin:0;font-weight:600;">Oynadıkların: 0/${veri.length} · İstek listen: 0</p>
+        <div class="btn-row" style="gap:8px;">
           <button type="button" class="btn btn--primary" id="profil-png">RPG Profil Kartımı PNG İndir</button>
           <button type="button" class="btn btn--secondary" id="profil-sifirla">İşaretleri temizle</button>
         </div>
       </div>
       <p class="form__status" role="status" id="profil-durum"></p>
-      <div class="btn-row" id="kl-dal-hap" role="tablist" aria-label="RPG dalı hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
+      <div class="btn-row" id="kl-dal-hap" role="group" aria-label="RPG dalı hızlı filtresi" style="margin-bottom: var(--s-4);"></div>
       <form id="kul-form" class="form" novalidate>
         <div class="field"><label for="kl-ara">Oyun veya anahtar sözcük ara</label>
           <input id="kl-ara" type="search" autocomplete="off" placeholder="Örn. Baldur's Gate, korku, d6, Osmanlı, solo"></div>
-        <div class="field"><label for="kl-dal">RPG dalı</label><select id="kl-dal"></select></div>
+        <div class="field" hidden><label for="kl-dal">RPG dalı</label><select id="kl-dal"></select></div>
         <div class="field"><label for="kl-tema">Tema</label><select id="kl-tema"></select></div>
         <div class="field"><label for="kl-zorluk">Öğrenme eğrisi</label><select id="kl-zorluk"></select></div>
         <div class="field field--full"><label for="kl-acik"><input type="checkbox" id="kl-acik"> Yalnızca ücretsiz / açık lisanslı sistem ve türler</label></div>
       </form>
       <p class="t-small muted" id="kl-sayac" style="margin-top: var(--s-4);" aria-live="polite"></p>
-      <ul class="kul-grid" id="kl-liste" style="margin-top: var(--s-3);"></ul>
-    </div>
-  </section>
-
-  <section class="section" id="gecis" aria-labelledby="gecis-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="gecis-h">Bilgisayar RPG'sinden masaüstüne geçiş. <span class="muted">Baldur's Gate 3, Skyrim veya Witcher oynadıysan zaten hazırsın.</span></h2>
-      </div>
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h3>BG3 ve CRPG'lerden masaüstüne 3 fark</h3>
-          <ul>
-            <li><b>1. Sınırsız seçenek:</b> Bilgisayarda diyalog kutusunda 4 seçenek vardır; masaüstünde aklına gelen her şeyi (avizeyi kesmek, muhafızla pazarlık etmek) deneyebilirsin.</li>
-            <li><b>2. Bilgisayar yerine GM:</b> Hesaplamayı oyun motoru değil Oyun Yöneticisi (GM) ve fiziksel zarlar yürütür; kuralları ezberlemen gerekmez.</li>
-            <li><b>3. Ortak hikâye:</b> Tek kahraman değil, 3–5 kişilik bir ekip olarak birbirinize alan açarak oynarsınız.</li>
-          </ul>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h3>İlk masana 3 adımda otur</h3>
-          <p>Ücretsiz Türkçe araçlarla bugün başlayabilirsin:</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="../araclar/ilk-oyun/">10 Dk İnteraktif İlk Oyun</a>
-            <a class="btn btn--secondary" href="../araclar/baslangic/">İlk oyun başlangıç kiti</a>
-            <a class="btn btn--secondary" href="../kulupler/">İlindeki FRP kulübünü bul</a>
-            <a class="btn btn--secondary" href="../araclar/siniflar/">12 SRD sınıfına bak</a>
-          </div>
-        </div>
-      </div>
+      <ul class="kul-grid" id="kl-liste" aria-live="polite"></ul>
     </div>
   </section>`;
 
@@ -205,8 +195,10 @@ function guncelleProfilBar() {
 }
 
 $('kl-dal').innerHTML = DALLAR.map((x) => '<option value="' + x + '">' + x + '</option>').join('');
+$('kl-dal').value = 'Masaüstü FRP';
 if ($('kl-dal-hap')) {
-  $('kl-dal-hap').innerHTML = DALLAR.map((x, i) => '<button type="button" class="btn ' + (i === 0 ? 'btn--primary' : 'btn--secondary') + '" data-kl-dal="' + x + '" aria-selected="' + (i === 0 ? 'true' : 'false') + '">' + x + '</button>').join('');
+  const say = (d) => d === 'Tümü' ? veri.length : veri.filter((x) => x.dal === d).length;
+  $('kl-dal-hap').innerHTML = DALLAR.map((x) => '<button type="button" class="btn ' + (x === 'Masaüstü FRP' ? 'btn--primary' : 'btn--secondary') + '" data-kl-dal="' + x + '" aria-pressed="' + (x === 'Masaüstü FRP' ? 'true' : 'false') + '">' + x + ' (' + say(x) + ')</button>').join('');
   $('kl-dal-hap').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-kl-dal]');
     if (!b) return;
@@ -251,7 +243,7 @@ function klDalHapGuncelle() {
   for (const b of document.querySelectorAll('#kl-dal-hap button[data-kl-dal]')) {
     const sec = b.dataset.klDal === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
 
@@ -315,7 +307,21 @@ $('oner-form').addEventListener('change', cizOner);
 $('oner-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); cizOner(); });
 $('kul-form').addEventListener('input', cizListe);
 $('kul-form').addEventListener('change', cizListe);
-$('kul-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); cizListe(); });
+$('kul-form').addEventListener('submit', (e) => {
+  e.preventDefault(); e.stopImmediatePropagation();
+  if ($('kl-ara').value.trim()) $('kl-dal').value = 'Tümü';
+  cizListe();
+  const ilk = $('kl-liste')?.querySelector('a[href]');
+  const kartlar = $('kl-liste')?.querySelectorAll('.kul-kart') || [];
+  if (kartlar.length === 1 && ilk) { location.href = ilk.getAttribute('href'); return; }
+  $('kl-liste')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+$('kl-ara').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    $('kul-form').dispatchEvent(new Event('submit', { cancelable: true }));
+  }
+});
 
 $('ky-tur').addEventListener('change', doldurKiyas);
 $('ky-a').addEventListener('change', cizKiyas);
@@ -333,10 +339,10 @@ writeFileSync('kulliyat/index.html', `${head}<main id="top">\n${govde}\n${foot}$
 
 // ---- 4 Dal Alt Sayfası: kulliyat/<slug>/index.html
 const DAL_SAYFALARI = [
-  { slug: 'masaustu', dal: 'Masaüstü FRP', ozet: 'Masa başında veya Discord sesli odalarında zar, kural ve ortak hayal gücüyle oynanan kült masaüstü FRP sistemleri.' },
-  { slug: 'dijital', dal: 'Bilgisayar ve Konsol RPG', ozet: 'CRPG, ARPG ve JRPG tarihine damga vurmuş kült bilgisayar ve konsol rol yapma oyunları.' },
-  { slug: 'yazili-rp', dal: 'Yazılı RP', ozet: 'Discord, Telegram, Facebook ve forumlarda eşzamansız metinle oynanan ülke ve edebi rol yapma türleri.' },
-  { slug: 'solo-larp', dal: 'Solo RPG ve LARP', ozet: 'Tek başına (GM olmadan) oynanan solo RPG sistemleri ve canlı rol yapma (LARP) ekolleri.' },
+  { slug: 'masaustu', dal: 'Masaüstü FRP', foto: 'dal-masaustu-k.jpg', ozet: 'Masa başında veya Discord sesli odalarında zar, kural ve ortak hayal gücüyle oynanan kült masaüstü FRP sistemleri.' },
+  { slug: 'dijital', dal: 'Bilgisayar ve Konsol RPG', foto: 'dal-dijital-k.jpg', ozet: 'CRPG, ARPG ve JRPG tarihine damga vurmuş kült bilgisayar ve konsol rol yapma oyunları.' },
+  { slug: 'yazili-rp', dal: 'Yazılı RP', foto: 'dal-yazili-k.jpg', ozet: 'Discord, Telegram, Facebook ve forumlarda eşzamansız metinle oynanan ülke ve edebi rol yapma türleri.' },
+  { slug: 'solo-larp', dal: 'Solo RPG ve LARP', foto: 'dal-solo-k.jpg', ozet: 'Tek başına (GM olmadan) oynanan solo RPG sistemleri ve canlı rol yapma (LARP) ekolleri.' },
 ];
 
 for (const d of DAL_SAYFALARI) {
@@ -356,16 +362,16 @@ for (const d of DAL_SAYFALARI) {
     .replace(/<li><a href="[^"]*">Araçlar<\/a><\/li>/, '<li><a href="../../araclar/">Araçlar</a></li>');
   const g2 = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <div class="section-head">
-        <p><a class="link" href="../">Tüm RPG Külliyatı (${veri.length} yapım)</a></p>
-        <h1 id="h">${dalArma(d.dal)}${esc(d.dal)} (${liste.length} yapım)</h1>
-        <p class="t-lead">${esc(d.ozet)}</p>
+      <div class="dal-kapak-banner">
+        <img src="../../img/foto/${d.foto}" alt="${esc(d.dal)}" width="640" height="360" loading="eager">
+        <div class="dal-kapak-banner__ic">
+          <p><a class="link" href="../">Tüm RPG Külliyatı (${veri.length})</a></p>
+          <h1 id="h">${dalArma(d.dal)}${esc(d.dal)} <span class="muted">(${liste.length})</span></h1>
+          <p class="t-small muted">${esc(d.ozet)}</p>
+        </div>
       </div>
-      <ul class="rows">
-        ${liste.map((x) => {
-          const araclar = (x.araclar || []).map(([ad, u]) => `<a class="link" href="${esc(u.replace(/^\.\.\//, '../../'))}">${esc(ad)}</a>`).join(' · ');
-          return `<li><span class="rows__name"><a href="../${esc(x.id)}/">${esc(x.ad)}</a> <span class="muted">(${esc(x.yil)})</span></span><p>${esc(x.ozet)}<br><span class="muted">${esc(x.tema)} · ${esc(x.zorluk)}${x.acikLisans ? ' · Ücretsiz / Açık Lisans' : ''}</span>${araclar ? `<br><b>İlgili site araçları:</b> ${araclar}` : ''}</p><span class="rows__value">${esc(x.zorluk)}</span></li>`;
-        }).join('\n        ')}
+      <ul class="kul-grid" style="margin-top: var(--s-5);">
+        ${liste.map((x) => `<li class="kul-kart"><a class="kul-kart-bag" href="../${esc(x.id)}/">${kapakSvg(x, '../../')}<div class="kul-govde"><h2>${esc(x.ad)}</h2><p class="t-small muted" style="margin:0;">${esc(x.tema)} · ${esc(x.zorluk)}${x.acikLisans ? ' · Ücretsiz' : ''}</p></div></a></li>`).join('\n        ')}
       </ul>
       <div style="margin-top: var(--s-6);">
         <h2>Diğer RPG dalları</h2>
@@ -399,6 +405,38 @@ const OZEL_NOTLAR = {
     neden: ['Üç Eylem Ekonomisi ve ±10 kritik kuralıyla her turda anlamlı taktiksel kararlar sunar.', 'ORC açık lisansı sayesinde tüm sınıflar, büyüler ve yaratıklar yasal olarak ücretsizdir.'],
     ipucu: '1. seviyeden başla ve 3. eylemini saldırmak yerine kalkan kaldırma, konum alma veya müttefikine destek için kullan.',
   },
+  'vampire-v5': {
+    neden: ['Savaş yerine şehir içi siyaset, entrika ve insanlığını koruma ikilemini merkeze alır.', 'Kırmızı Açlık Zarları (Hunger Dice) her önemli atışta içindeki canavarın kontrolü ele geçirme gerilimini yaşatır.', 'Gotik-punk gece atmosferiyle hikâye anlatıcılığına odaklanan en kült sistemdir.'],
+    ipucu: 'İlk gecede klan politikasına boğulma; tek bir gece görevi, 1–2 Açlık Zarı ve net bir Maskeli Balo ikilemiyle başla.',
+  },
+  'call-of-cthulhu': {
+    neden: ['d100 altında kal beceri sistemi sayesinde yeni oyuncular zarın mantığını 1 dakikada anlar.', 'Kahramanların güçlenip canavar avladığı değil, kırılgan dedektiflerin gizem çözdüğü ve Akıl Sağlığı kaybettiği benzersiz bir gerilim sunar.'],
+    ipucu: 'Savaş bu oyunda son çaredir; ipuçlarını birleştir, kütüphaneye git ve Akıl Sağlığı testlerinden çekinme.',
+  },
+  tyov: {
+    neden: ['Grup beklemeden tek başına, yalnızca bir defter ve zarla yüzyıllar süren unutulmaz bir vampir günlüğü yazmanı sağlar.', 'Yeni anılar kazandıkça eski anılarını silmek zorunda kalmak oyuna gerçek bir hüzün ve derinlik katar.'],
+    ipucu: 'Her oturumda 3–4 kayıt yazıp bırak; kısa, çarpıcı günlük cümleleri uzun paragraflardan daha etkili olur.',
+  },
+  'ironsworn': {
+    neden: ['Oyun yöneticisi olmadan tek başına (solo) veya arkadaşla eşli (co-op) oynanabilen ücretsiz CC BY 4.0 karanlık fantezi sistemi.', 'Demir Yeminler ve kâhin tabloları hikâyeyi hiç tıkatmadan sürpriz yönlere taşır.'],
+    ipucu: 'Sitedeki Solo FRP & Yemin Defteri aracını açıp tek bir yeminle 20 dakikalık ilk sahneyi hemen deneyebilirsin.',
+  },
+  'blades-in-the-dark': {
+    neden: ['Saatlerce soygun planlamak yerine doğrudan aksiyona girer; ihtiyaç anında Geriye Dönüş (Flashback) ile planı sahne içinde kurarsın.', 'İlerleme Saatleri mekaniği gerilimi masadaki herkes için görünür kılar.'],
+    ipucu: 'İlk soygunu 15 dakikada başlat; "bunu önceden hazırlamıştım" diyerek geriye dönüş yapmaktan çekinme.',
+  },
+  'skyrim': {
+    neden: ['Ana görevi tamamen bırakıp kendi yolunu çizebildiğin, mod topluluğuyla yıllardır yaşayan en özgür açık dünya RPG.', 'Keşif duygusu ve müzikleriyle yeni oyuncuları fantezi türüne bağlayan temel taşlardan biridir.'],
+    ipucu: 'İlk saatte haritadaki işaretlere takılma; yolda gördüğün bir mağaraya ya da kasabaya sapmak oyunun asıl büyüsüdür.',
+  },
+  'fallout-new-vegas': {
+    neden: ['Her görevin diplomasi, gizlilik, bilim veya çatışma gibi bambaşka yollarla çözülebildiği modern CRPG zirvesi.', 'Fraksiyonlar arası gri ahlaki seçimler oyunun sonunu tamamen değiştirir.'],
+    ipucu: 'Yüksek Konuşma (Speech) veya Bilim becerisi açmak savaşmadan çözülen harika diyalogların kapısını açar.',
+  },
+  'elden-ring': {
+    neden: ['Elinden tutup harita doldurmak yerine merak duygunu ödüllendiren devasa, karanlık fantezi açık dünyası.', 'Zorlandığın bir düşmanı bırakıp başka bölgeyi keşfederek güçlenip dönme özgürlüğü sunar.'],
+    ipucu: 'İlk büyük düşmanda takılırsan güneydeki Ağlayan Yarımada bölgesini keşfedip seviye ve ekipman topla.',
+  },
   'witcher-3': {
     neden: ['Slav folklorundan beslenen canavar kontratları ve gri ahlaki seçimleriyle öne çıkar.', 'Yan görevlerin kalitesi çoğu oyunun ana hikâyesiyle yarışır.'],
     ipucu: 'Kontratlara gitmeden önce yaratığın zayıflıklarını bestiyerden okumak hem atmosferi hem savaş keyfini katlar.',
@@ -407,21 +445,29 @@ const OZEL_NOTLAR = {
 
 function detayNotu(x) {
   if (OZEL_NOTLAR[x.id]) return OZEL_NOTLAR[x.id];
-  const neden = [
-    `${x.dal} alanında ${x.tema.toLocaleLowerCase('tr')} atmosferini en güçlü temsil eden yapımlardan biridir.`,
-    x.acikLisans
-      ? 'Ücretsiz / açık lisans erişimi sayesinde maliyetsiz biçimde denemeye ve toplulukla paylaşmaya uygundur.'
-      : `${x.yil} döneminden bu yana türün tasarım dilini ve oyuncu beklentilerini şekillendiren kalıcı bir etkiye sahiptir.`,
-    `Öğrenme eğrisi "${x.zorluk}" düzeyindedir; ${x.zorluk === 'Başlangıç' ? 'yeni oyuncular için rahat bir giriş sunar.' : x.zorluk === 'Orta' ? 'hem yeni hem deneyimli oyuncular için dengeli bir derinlik sunar.' : 'sistem ve taktik derinliğini seven oyunculara uzun soluklu alan açar.'}`,
-  ];
-  const ipucu = x.dal === 'Masaüstü FRP'
-    ? 'İlk oturumu 2–3 saatlik tek oturumluk (one-shot) bir senaryo ve 0. oturum güvenlik konuşmasıyla açmak grubu hızla ısıtır.'
+  const kimler = x.dal === 'Masaüstü FRP'
+    ? 'Arkadaş grubuyla veya Discord sesli odasında ortak hikâye kurmayı sevenler.'
     : x.dal === 'Yazılı RP'
-      ? 'Başlamadan önce net tur süresi (24–48 saat) ve kısa bir evren/kural kitapçığı belirlemek oyunun tıkanmasını önler.'
+      ? 'Kendi temposunda yazarak karakter veya devlet yönetmeyi sevenler.'
       : x.dal === 'Solo RPG ve LARP'
-        ? 'Kısa 20–30 dakikalık sahnelerle başlamak ve her sahnede tek bir somut soru/hedef koymak akışı kolaylaştırır.'
-        : 'İlk oynayışta rehberlere boğulmadan kendi karakter kararlarına sadık kalmak rol yapma keyfini en üstte tutar.';
-  return { neden, ipucu };
+        ? 'Grup beklemeden tek başına günlük tutarak ya da canlı sahneyle rol yapmak isteyenler.'
+        : 'Tek başına derin hikâye, seçim özgürlüğü ve karakter gelişimi arayan oyuncular.';
+  const egr = x.zorluk === 'Başlangıç'
+    ? 'Kural yükü hafif; ilk akşamdan rahatça öğrenip oynayabilirsin.'
+    : x.zorluk === 'Orta'
+      ? 'Dengeli kural yapısı; birkaç oturumda sisteme tamamen ısınırsın.'
+      : 'Derin mekanikler ve uzun soluklu taktiksel planlama sunar.';
+  const erisim = x.acikLisans
+    ? 'Temel kuralları ücretsiz ve açık lisanslı; hiçbir şey satın almadan deneyebilirsin.'
+    : `${x.yil} çıkışlı ticari yapım; ${x.tema.toLocaleLowerCase('tr')} atmosferini sevenler için öne çıkar.`;
+  const ipucu = x.dal === 'Masaüstü FRP'
+    ? 'İlk oturumu 2–3 saatlik tek oturumluk (one-shot) bir senaryo ve hazır karakterlerle aç; kuralları oynarken öğren.'
+    : x.dal === 'Yazılı RP'
+      ? 'Başlamadan önce 24–48 saatlik net tur süresi ve kısa bir kural özeti koymak oyunun akmasını sağlar.'
+      : x.dal === 'Solo RPG ve LARP'
+        ? '20 dakikalık kısa bir sahneyle başla; her sahnede tek bir somut soru sor ve cevabı günlüğüne yaz.'
+        : 'İlk oynayışta rehberlere boğulma; karakterinin doğasına göre karar ver, yanlış seçim bile iyi hikâye çıkarır.';
+  return { neden: [kimler, egr, erisim], ipucu };
 }
 
 const dalSlugMap = new Map(DAL_SAYFALARI.map((d) => [d.dal, d.slug]));
@@ -451,46 +497,55 @@ for (let i = 0; i < veri.length; i++) {
   const f3 = alt
     .replace(/<li><a href="[^"]*kulliyat\/">Külliyat<\/a><\/li>/, '<li><a href="../">Külliyat</a></li>')
     .replace(/<li><a href="[^"]*">Araçlar<\/a><\/li>/, '<li><a href="../../araclar/">Araçlar</a></li>');
+  const temaDosya = kapakYolu(x) || TEMA_FOTO[x.tema] || 'img/foto/tema-evrensel-k.jpg';
+  const temaAtif = fotoAtif.get(temaDosya);
   const g3 = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-7 prose">
-          <p><a class="link" href="../">RPG Külliyatı</a> · <a class="link" href="../${dSlug}/">${esc(x.dal)}</a></p>
+      <div class="detay-hero">
+        <img class="detay-hero__img" src="../../${temaDosya}" alt="${esc(x.tema)} atmosferi" width="800" height="450" loading="eager">
+        <div class="detay-hero__ic">
+          <p class="t-small"><a class="link" href="../">RPG Külliyatı</a> · <a class="link" href="../${dSlug}/">${esc(x.dal)}</a></p>
           <h1 id="h">${esc(x.ad)}</h1>
           <p class="t-lead">${esc(x.ozet)}</p>
-          <div class="btn-row" style="margin-top: var(--s-4);">
-            <button type="button" class="btn btn--secondary" id="kl-oynadim">Oynadım</button>
-            <button type="button" class="btn btn--secondary" id="kl-listem">Listeme ekle</button>
-            <button type="button" class="btn btn--secondary" id="kl-png">Öneri kartı PNG indir</button>
+          <div class="detay-etiketler">
+            <span>${esc(x.yil)}</span>
+            <span>${esc(x.tema)}</span>
+            <span>${esc(x.zorluk)}</span>
+            <span>${x.acikLisans ? 'Ücretsiz / Açık Lisans' : 'Ticari'}</span>
           </div>
-          <p class="form__status" role="status" id="kl-durum"></p>
-          <h2>Neden öne çıkıyor?</h2>
-          <ul>${not.neden.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
-          <h2>İlk kez başlayana not</h2>
-          <p>${esc(not.ipucu)}</p>
-          ${aracBtn ? `<h2>Bu oyunla uyumlu site araçları</h2><div class="btn-row" style="margin-top: var(--s-3);">${aracBtn}</div>` : ''}
-          <nav class="btn-row" aria-label="Diğer RPG yapımları" style="margin-top: var(--s-6);">
-            <a class="btn btn--secondary" href="../${esc(onceki.id)}/">Önceki: ${esc(onceki.ad)}</a>
-            <a class="btn btn--secondary" href="../${esc(sonraki.id)}/">Sonraki: ${esc(sonraki.ad)}</a>
+        </div>
+      </div>
+      <div class="detay-bar">
+        <div class="btn-row">
+          <button type="button" class="btn btn--secondary" id="kl-oynadim">Oynadım</button>
+          <button type="button" class="btn btn--secondary" id="kl-listem">Listeme ekle</button>
+          <button type="button" class="btn btn--secondary" id="kl-png">PNG Kart</button>
+          <a class="btn btn--secondary" href="../#kiyasla">Kıyasla</a>
+        </div>
+        ${temaAtif ? `<span class="t-small muted">Fotoğraf: ${esc(temaAtif.yazar)}, <a class="link" href="${esc(temaAtif.kaynak)}" rel="noopener">${esc(temaAtif.lisans)}</a></span>` : ''}
+      </div>
+      <p class="form__status" role="status" id="kl-durum"></p>
+      <div class="grid grid--top" style="margin-top: var(--s-5);">
+        <div class="span-7 stack-4">
+          <div class="detay-bolum">
+            <h2 class="detay-alt-baslik">Nasıl bir deneyim?</h2>
+            <ul class="detay-madde">${not.neden.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+          </div>
+          <div class="detay-bolum">
+            <h2 class="detay-alt-baslik">Nasıl başlarsın?</h2>
+            <p style="margin:0;">${esc(not.ipucu)}</p>
+            ${aracBtn ? `<div class="btn-row" style="margin-top: var(--s-3);">${aracBtn}</div>` : ''}
+          </div>
+          <nav class="btn-row" aria-label="Diğer RPG yapımları" style="margin-top: var(--s-2);">
+            <a class="btn btn--secondary" href="../${esc(onceki.id)}/">← ${esc(onceki.ad)}</a>
+            <a class="btn btn--secondary" href="../${esc(sonraki.id)}/">${esc(sonraki.ad)} →</a>
           </nav>
         </div>
         <div class="span-5 start-8">
-          <div class="ui ui-panel statblock">
-            <h2 class="statblock__name">${esc(x.ad)}</h2>
-            <p class="statblock__type">${esc(x.dal)} · ${esc(x.tema)}</p>
-            <dl class="statblock__core">
-              <div><dt>Çıkış / Dönem</dt><dd>${esc(x.yil)}</dd></div>
-              <div><dt>Öğrenme Eğrisi</dt><dd>${esc(x.zorluk)}</dd></div>
-              <div><dt>Açık Lisans</dt><dd>${x.acikLisans ? 'Evet' : 'Ticari'}</dd></div>
-            </dl>
-            <p class="t-small muted">Başka bir oyunla kıyaslamak için <a class="link" href="../#kiyasla">Yan yana kıyasla</a> aracını açabilirsin.</p>
-          </div>
-          <div style="margin-top: var(--s-6);">
-            <h2>Benzer RPG'ler</h2>
-            <ul class="rows" style="margin-top: var(--s-3);">
-              ${benzerler.map((b) => `<li><span class="rows__name"><a href="../${esc(b.id)}/">${esc(b.ad)}</a></span><p>${esc(b.ozet)}</p><span class="rows__value">${esc(b.zorluk)}</span></li>`).join('\n              ')}
-            </ul>
-          </div>
+          <h2 class="detay-alt-baslik">Benzer RPG'ler</h2>
+          <ul class="varlik-grid varlik-grid--tek" style="margin-top: var(--s-2);">
+            ${benzerler.map((b) => `<li><a class="varlik-kart" href="../${esc(b.id)}/"><span class="varlik-kart__ust"><b>${esc(b.ad)}</b><span class="varlik-kart__rozet">${esc(b.zorluk)}</span></span><span class="t-small muted">${esc(b.tema)} · ${esc(b.yil)}</span></a></li>`).join('\n            ')}
+          </ul>
         </div>
       </div>
     </div>
@@ -563,10 +618,20 @@ const ft = alt
   .replace(/<li><a href="[^"]*">Araçlar<\/a><\/li>/, '<li><a href="../../araclar/">Araçlar</a></li>');
 const gt = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <div class="section-head">
-        <p><a class="link" href="../">RPG Külliyatı (${veri.length} yapım)</a></p>
-        <h1 id="h">RPG Tarihi Zaman Çizelgesi (1974–2025)</h1>
-        <p class="t-lead">Masaüstü FRP'nin 1974'teki doğuşundan izometrik CRPG'lere, Türkiye'den Mount &amp; Blade'e ve günümüzün açık lisanslı sistemlerine kadar 18 dönüm noktası.</p>
+      <div class="detay-hero" style="margin-bottom: var(--s-4);">
+        <img class="detay-hero__img" src="../../img/foto/tarihce-arsiv.jpg" alt="Orta çağ el yazması, RPG tarihi zaman çizelgesi" width="800" height="450" loading="eager">
+        <div class="detay-hero__ic">
+          <p class="t-small"><a class="link" href="../">RPG Külliyatı (${veri.length} yapım)</a></p>
+          <h1 id="h">RPG Tarihi (1974–2025)</h1>
+          <p class="t-lead">Masaüstü FRP'nin doğuşundan izometrik CRPG'lere ve açık lisans çağına 18 dönüm noktası.</p>
+        </div>
+      </div>
+      <div class="btn-row sis-gecis" id="th-donem-hap" role="group" aria-label="Dönem filtresi" style="margin-bottom: var(--s-4);">
+        <button type="button" class="btn btn--primary" data-donem="tumu" aria-pressed="true">Tümü (18)</button>
+        <button type="button" class="btn btn--secondary" data-donem="70-89" aria-pressed="false">1974–1989</button>
+        <button type="button" class="btn btn--secondary" data-donem="90-99" aria-pressed="false">1990–1999</button>
+        <button type="button" class="btn btn--secondary" data-donem="00-14" aria-pressed="false">2000–2014</button>
+        <button type="button" class="btn btn--secondary" data-donem="15+" aria-pressed="false">2015+</button>
       </div>
       <ol class="zaman-cizelgesi">
         ${TARIHCE.map((t) => {
@@ -593,5 +658,30 @@ const gt = `  <section class="section page-top" aria-labelledby="h">
   </section>`;
 
 mkdirSync('kulliyat/tarihce', { recursive: true });
-writeFileSync('kulliyat/tarihce/index.html', `${ht}<main id="top">\n${gt}\n${ft}${son}`);
+const tarihScript = `<script type="module">
+const hap = document.getElementById('th-donem-hap');
+const ogeler = [...document.querySelectorAll('.zaman-oge')];
+function donem(yilStr) {
+  const y = parseInt(yilStr, 10) || 2020;
+  if (y < 1990) return '70-89';
+  if (y < 2000) return '90-99';
+  if (y < 2015) return '00-14';
+  return '15+';
+}
+hap?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-donem]');
+  if (!b) return;
+  const d = b.dataset.donem;
+  for (const x of hap.querySelectorAll('button')) {
+    const ok = x === b;
+    x.className = 'btn ' + (ok ? 'btn--primary' : 'btn--secondary');
+    x.setAttribute('aria-pressed', ok ? 'true' : 'false');
+  }
+  for (const o of ogeler) {
+    const y = o.querySelector('.zaman-yil')?.textContent || '';
+    o.hidden = d !== 'tumu' && donem(y) !== d;
+  }
+});
+</script>\n`;
+writeFileSync('kulliyat/tarihce/index.html', `${ht}<main id="top">\n${gt}\n${ft}${tarihScript}${son}`);
 console.log(`kulliyat/index.html + 4 dal + tarihce + ${veri.length} detay sayfası`);

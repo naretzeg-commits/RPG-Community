@@ -99,7 +99,7 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
           <h1 id="h">FRP kulüpleri haritası</h1>
           <p class="t-lead">Türkiye'deki FRP kulüplerini il il bul. Bir il seç, oradaki kulüpleri gör. Kulübün haritada yoksa ekle.</p>
         </div>
-        <div class="span-8">
+        <div class="span-8" style="position:sticky;top:88px;">
           <svg class="tr-harita" id="tr-harita" viewBox="${harita.viewBox}" role="group" aria-label="Türkiye il haritası. Bir il seç.">
 ${yollar}
           </svg>
@@ -132,22 +132,18 @@ ${yollar}
   </section>
   <section class="section" id="kur" aria-labelledby="kur-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 prose">
-          <h2 id="kur-h">Şehrinde veya kampüste kulüp mü kuracaksın?</h2>
-          <p>İlinde henüz FRP kulübü yoksa sıfırdan küçük bir masa kurup büyütebilirsin. Aşağıdaki beş adım, sitedeki ücretsiz araçlarla doğrudan çalışır.</p>
-          <p class="t-small muted">Üniversite kulübü kuruyorsan resmi başvuru koşulları okuldan okula değişir; kendi üniversitenin SKS biriminin güncel yönergesine bak.</p>
-        </div>
-        <div class="span-7">
+      <details class="rehber-detay">
+        <summary id="kur-h">Şehrinde veya kampüste FRP kulübü mü kuracaksın? (5 adımlı rehber)</summary>
+        <div class="rehber-detay__ic">
           <ul class="rows">
-            <li><span class="rows__name">1. İlk masayı topla</span><p>3–4 meraklı kişi ve halka açık sakin bir mekân (kafe, gençlik merkezi, kampüs salonu) ilk buluşma için yeterli.</p><span class="rows__value">Hafta 1</span></li>
-            <li><span class="rows__name">2. Hazır karakterle başla</span><p>İlk akşamı 2–3 saatlik kısa bir maceraya ayır; güvenlik araçları ve hazır karakterler için <a class="link" href="../araclar/baslangic/">başlangıç kitini</a> kullan.</p><span class="rows__value">İlk oyun</span></li>
-            <li><span class="rows__name">3. Düzenli duyuru çıkar</span><p>Buluşmaları en az bir hafta önceden paylaş; <a class="link" href="../araclar/duyuru/">duyuru ve afiş üretici</a> ile tek seferde görsel ve metin hazırla.</p><span class="rows__value">Her hafta</span></li>
-            <li><span class="rows__name">4. Etkinlikleri kaydet</span><p>Üye adı toplamadan sadece tarih, yer ve katılımcı sayısını <a class="link" href="../araclar/defter/">etkinlik defterine</a> yaz; dönem sonu raporun hazır olsun.</p><span class="rows__value">Dönem boyu</span></li>
-            <li><span class="rows__name">5. Haritaya ekle</span><p>Kulübün düzenli buluşmaya başlayınca aşağıdaki <a class="link" href="#ekle">başvuru formuyla</a> haritaya eklet, şehrindeki oyuncular seni bulsun.</p><span class="rows__value">Yayında</span></li>
+            <li><span class="rows__name">1. İlk masayı topla</span><p>3–4 meraklı kişi ve halka açık sakin bir mekân (kafe, gençlik merkezi, kampüs salonu) yeterli.</p><span class="rows__value">Hafta 1</span></li>
+            <li><span class="rows__name">2. Hazır karakterle başla</span><p>Güvenlik araçları ve hazır karakterler için <a class="link" href="../araclar/baslangic/">başlangıç kitini</a> kullan.</p><span class="rows__value">İlk oyun</span></li>
+            <li><span class="rows__name">3. Düzenli duyuru çıkar</span><p><a class="link" href="../araclar/duyuru/">Duyuru ve afiş üretici</a> ile tek seferde görsel ve metin hazırla.</p><span class="rows__value">Her hafta</span></li>
+            <li><span class="rows__name">4. Etkinlikleri kaydet</span><p><a class="link" href="../araclar/defter/">Etkinlik defterine</a> yaz; dönem sonu raporun hazır olsun.</p><span class="rows__value">Dönem boyu</span></li>
+            <li><span class="rows__name">5. Haritaya ekle</span><p>Aşağıdaki <a class="link" href="#ekle">başvuru formuyla</a> haritaya eklet, şehrindeki oyuncular seni bulsun.</p><span class="rows__value">Yayında</span></li>
           </ul>
         </div>
-      </div>
+      </details>
     </div>
   </section>
   <section class="section" id="ekle" aria-labelledby="ekle-h">

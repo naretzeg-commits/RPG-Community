@@ -22,7 +22,24 @@ function yaz(v = {}) {
   if (v.notlar !== undefined) $('on-not').value = v.notlar;
 }
 
+function kisiHapGuncelle() {
+  const v = String($('on-kisi').value);
+  for (const b of document.querySelectorAll('#on-kisi-hap button[data-on-kisi]')) {
+    const sec = b.dataset.onKisi === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
+  }
+}
+$('on-kisi-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-on-kisi]');
+  if (!b) return;
+  $('on-kisi').value = b.dataset.onKisi;
+  ciz();
+});
+$('on-yazdir')?.addEventListener('click', () => window.print());
+
 function ciz() {
+  kisiHapGuncelle();
   const v = oku();
   const b = ganimetBol(v);
   $('on-ozet').innerHTML = `

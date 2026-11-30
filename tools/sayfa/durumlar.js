@@ -7,7 +7,7 @@ function hapGuncelle() {
   for (const b of document.querySelectorAll('#dr-hap button[data-dr]')) {
     const sec = b.dataset.dr.toLowerCase() === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
 

@@ -3,11 +3,38 @@ import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-akt
 
 const $ = (id) => document.getElementById(id);
 $('ks-olcek').innerHTML = YERLESIM_OLCEKLERI.map((o) => `<option value="${o}">${o}</option>`).join('');
+if ($('ks-olcek-hap')) {
+  $('ks-olcek-hap').innerHTML = YERLESIM_OLCEKLERI.map((o, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-ks-olcek="${o}" aria-pressed="${i === 0 ? 'true' : 'false'}">${o}</button>`).join('');
+  $('ks-olcek-hap').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-ks-olcek]');
+    if (!b) return;
+    $('ks-olcek').value = b.dataset.ksOlcek;
+    uret();
+  });
+}
+
+function kasabaFoto(olcek) {
+  const s = String(olcek || '').toLowerCase();
+  if (s.includes('liman') || s.includes('kıyı')) return '../../img/foto/kizkalesi-k.jpg';
+  if (s.includes('kale') || s.includes('sınır')) return '../../img/foto/sumela-k.jpg';
+  if (s.includes('köy')) return '../../img/foto/kapadokya-k.jpg';
+  return '../../img/foto/akdamar-k.jpg';
+}
 
 let son = null;
+function hapGuncelle() {
+  const v = $('ks-olcek').value;
+  for (const b of document.querySelectorAll('#ks-olcek-hap button[data-ks-olcek]')) {
+    const sec = b.dataset.ksOlcek === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
+  }
+}
 function uret() {
+  hapGuncelle();
   son = kasabaUret({ olcek: $('ks-olcek').value });
-  $('ks-kart').innerHTML = kasabaHtml(son);
+  const img = `<img class="gv-kart__img io-giris-anim" src="${kasabaFoto(son.olcek)}" alt="${son.olcek} yerleşim atmosferi (Wikimedia Commons)" width="640" height="200" loading="lazy">`;
+  $('ks-kart').innerHTML = img + kasabaHtml(son);
 }
 
 $('kasaba-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); uret(); });

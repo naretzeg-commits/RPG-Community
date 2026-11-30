@@ -43,7 +43,7 @@ function ciz() {
     ? dusmanlar.map((d, i) => `<li>
         <span class="rows__name">${d.slug ? `<a href="../../bestiyer/${esc(d.slug)}/">${esc(d.ad)}</a>` : esc(d.ad)} × ${d.adet}</span>
         <p>Zorluk ${esc(d.cr)} · ${(CR_TP[d.cr] * d.adet).toLocaleString('tr-TR')} ham TP</p>
-        <span class="rows__value"><button type="button" class="btn btn--secondary btn--sm" data-sil="${i}">Çıkar</button></span>
+        <span class="rows__value" style="display:inline-flex;gap:6px;align-items:center;"><button type="button" class="btn btn--secondary btn--sm" data-deg="${i}:-1" aria-label="-1 ${esc(d.ad)}">-1</button><button type="button" class="btn btn--secondary btn--sm" data-deg="${i}:1" aria-label="+1 ${esc(d.ad)}">+1</button><button type="button" class="btn btn--secondary btn--sm" data-sil="${i}">Çıkar</button></span>
       </li>`).join('')
     : '<li><span class="rows__name muted">Henüz düşman eklenmedi.</span></li>';
 }
@@ -73,13 +73,40 @@ $('k-c-ekle').addEventListener('click', () => {
   const cr = $('k-cr').value;
   ekle(`Zorluk ${cr} varlık`, cr, Math.max(1, Number($('k-adet').value) || 1));
 });
-$('k-temizle').addEventListener('click', () => { dusmanlar = []; ciz(); });
+$('k-temizle').addEventListener('click', () => { dusmanlar = []; if ($('k-inis-kutu')) $('k-inis-kutu').hidden = true; ciz(); });
+$('k-inis')?.addEventListener('click', () => {
+  const kutu = $('k-inis-kutu');
+  if (!kutu) return;
+  if (!dusmanlar.length) { $('k-durum').textContent = 'Önce karşılaşmaya düşman ekle.'; return; }
+  const r20 = () => 1 + Math.floor((crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32) * 20);
+  const sira = dusmanlar.map((d) => ({ ad: d.ad, adet: d.adet, cr: d.cr, zar: r20() })).sort((a, b) => b.zar - a.zar);
+  kutu.hidden = false;
+  kutu.innerHTML = `<h3 style="margin:0 0 8px;font-size:1rem;">Düşman İnisiyatif Sırası (1d20)</h3><ol style="margin:0;padding-left:1.25rem;display:grid;gap:4px;">${sira.map((x) => `<li><b>${x.zar}</b> — ${esc(x.ad)}${x.adet > 1 ? ` (×${x.adet})` : ''} <span class="muted">· Zorluk ${esc(x.cr)}</span></li>`).join('')}</ol>`;
+  $('k-durum').textContent = sira.length + ' düşman grubu için inisiyatif atıldı.';
+});
+$('k-kopya')?.addEventListener('click', async () => {
+  if (!dusmanlar.length) { $('k-durum').textContent = 'Önce karşılaşmaya düşman ekle.'; return; }
+  const r = hesapla({ oyuncuSayisi: $('k-oyuncu').value, seviye: $('k-seviye').value, dusmanlar });
+  const metin = `**Karşılaşma: ${r.derece}** (${r.oyuncuSayisi} oyuncu · Sv ${r.seviye})\n` + dusmanlar.map((d) => `- ${d.ad} ×${d.adet} (CR ${d.cr})`).join('\n') + `\nToplam: ${r.hamTp} ham TP / Kişi başı ${r.kisiBasiTp} TP`;
+  try { await navigator.clipboard.writeText(metin); $('k-durum').textContent = 'Karşılaşma özeti Discord biçiminde kopyalandı.'; }
+  catch { $('k-durum').textContent = 'Pano izni yok.'; }
+});
 $('k-paylas')?.addEventListener('click', async () => {
   const url = linkKodla({ o: $('k-oyuncu').value, s: $('k-seviye').value, d: dusmanlar.map((x) => ({ ad: x.ad, cr: x.cr, adet: x.adet, slug: x.slug || '' })) });
   try { await navigator.clipboard.writeText(url); $('k-durum').textContent = 'Karşılaşma bağlantısı panoya kopyalandı.'; }
   catch { $('k-durum').textContent = 'Pano izni yok.'; }
 });
 $('k-liste').addEventListener('click', (e) => {
+  const deg = e.target.closest('button[data-deg]');
+  if (deg) {
+    const [idx, d] = deg.dataset.deg.split(':').map(Number);
+    if (dusmanlar[idx]) {
+      dusmanlar[idx].adet += d;
+      if (dusmanlar[idx].adet <= 0) dusmanlar.splice(idx, 1);
+      ciz();
+    }
+    return;
+  }
   const b = e.target.closest('button[data-sil]');
   if (!b) return;
   dusmanlar.splice(Number(b.dataset.sil), 1);

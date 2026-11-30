@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chaneque: Maya ve Aztek mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Chaneque: Aztek mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Mezoamerika ormanlarını ve pınarları koruyan, izinsiz giren yolcuların yönünü şaşırtan küçük doğa ruhu.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chaneque: Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/chaneque/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/chaneque/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Chaneque: Maya ve Aztek mitolojisi","description":"Mezoamerika ormanlarını ve pınarları koruyan, izinsiz giren yolcuların yönünü şaşırtan küçük doğa ruhu.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/chaneque/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Chaneque: Maya ve Aztek mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/chaneque/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Chaneque: Aztek mitolojisi","description":"Mezoamerika ormanlarını ve pınarları koruyan, izinsiz giren yolcuların yönünü şaşırtan küçük doğa ruhu.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/chaneque/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Chaneque: Aztek mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/chaneque/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,10 +79,11 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/maya-ve-aztek/">Maya ve Aztek</a></p>
-          <h1 id="h">Chaneque: Maya ve Aztek mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/aztek/">Aztek</a></p>
+          <h1 id="h">Chaneque: Aztek mitolojisi</h1>
           <p class="t-lead">Mezoamerika ormanlarını ve pınarları koruyan, izinsiz giren yolcuların yönünü şaşırtan küçük doğa ruhu.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--maya-ve-aztek" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/chaneque.jpg" alt="Chaneque illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Chaneque (Art by <a class="link" href="https://www.deviantart.com/hofspirit/art/GoblinSilenceX2NewCover03-1340939523" target="_blank" rel="noopener">HofSpirit</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>1</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>14</dd></div>
@@ -90,14 +92,24 @@
           </dl>
           <p>Chaneque&#39;ler ormana saygı gösterenlere zararsızdır; ancak ağaç kesen ya da hayvanlara zarar verenlerin patikalarını karıştırıp onları saatlerce aynı yerde döndürürler. Halk inanışına göre giysiyi ters giymek büyüyü bozar.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Chaneque</h2>
 <p class="statblock__type">Küçük boy peri, tarafsız</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14</dd></div><div><dt>Can puanı</dt><dd>27 (6d6+6)</dd></div><div><dt>Hız</dt><dd>9 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>8</dd></div><div><dt>ÇEV</dt><dd>16</dd></div><div><dt>DAY</dt><dd>12</dd></div><div><dt>ZEK</dt><dd>12</dd></div><div><dt>BİL</dt><dd>15</dd></div><div><dt>KAR</dt><dd>14</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14</dd></div><div><dt>Can puanı</dt><dd>27 (<button type="button" class="hz-chip" data-hz-zar="6d6+6" data-hz-ad="Chaneque · Can Zarı">6d6+6</button>)</dd></div><div><dt>Hız</dt><dd>9 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="27">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 27/27</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Chaneque · İnisiyatif">İnisiyatif +3</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Chaneque · GÜÇ Testi">8</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Chaneque · ÇEV Testi">16</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Chaneque · DAY Testi">12</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Chaneque · ZEK Testi">12</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Chaneque · BİL Testi">15</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Chaneque · KAR Testi">14</button></dd></div></dl>
 <p><b>Zorluk.</b> 1 (200 TP)</p><p><b>Diller.</b> Bölge dilleri ve kadim fısıltılar</p>
 <h3>Özellikler</h3><p><b>Orman Maskesi.</b> Ağaçlık veya çalılıkta tek eylemle gizlenebilir ve Gizlilik testlerinde avantajlıdır.</p>
-<h3>Eylemler</h3><p><b>Çakıl Sapanı.</b> Menzilli silah saldırısı (9/27 m): +5 isabet, 5 (1d4+3) ezici hasar.</p><p><b>Yön Şaşırtma (2/Gün).</b> 9 m içindeki hedef ZD 12 Bilgelik kurtarması atar; başarısızlıkta 1 tur boyunca rastgele bir yöne hareket eder.</p>
+<h3>Eylemler</h3><p><b>Çakıl Sapanı.</b> Menzilli silah saldırısı (9/27 m): <button type="button" class="hz-chip" data-hz-zar="+5" data-hz-ad="Chaneque · Çakıl Sapanı · İsabet">+5</button> isabet, 5 (<button type="button" class="hz-chip" data-hz-zar="1d4+3" data-hz-ad="Chaneque · Çakıl Sapanı">1d4+3</button>) ezici hasar.</p><p><b>Yön Şaşırtma (2/Gün).</b> 9 m içindeki hedef ZD 12 Bilgelik kurtarması atar; başarısızlıkta 1 tur boyunca rastgele bir yöne hareket eder.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -105,57 +117,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;chaneque&quot;,&quot;ad&quot;:&quot;Chaneque&quot;,&quot;url&quot;:&quot;bestiyer/chaneque/&quot;,&quot;satirlar&quot;:[&quot;Maya ve Aztek mitolojisi&quot;,&quot;Zorluk 1&quot;,&quot;ZS 14, CP 27, Hız 9 m&quot;],&quot;ozet&quot;:&quot;Mezoamerika ormanlarını ve pınarları koruyan, izinsiz giren yolcuların yönünü şaşırtan küçük doğa ruhu.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;chaneque&quot;,&quot;ad&quot;:&quot;Chaneque&quot;,&quot;url&quot;:&quot;bestiyer/chaneque/&quot;,&quot;satirlar&quot;:[&quot;Aztek mitolojisi&quot;,&quot;Zorluk 1&quot;,&quot;ZS 14, CP 27, Hız 9 m&quot;],&quot;ozet&quot;:&quot;Mezoamerika ormanlarını ve pınarları koruyan, izinsiz giren yolcuların yönünü şaşırtan küçük doğa ruhu.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=chaneque">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Maya ve Aztek · Çevre: Orman · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Aztek · Çevre: Orman · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Grup ormanda ne kadar yürürse yürüsün hep aynı yosunlu taşın önüne çıkmaktadır.</li><li>Bir oduncu, baltasını orman ruhuna iade edip özür dilemek için oyuncuların eşlik etmesini ister.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Grup ormanda ne kadar yürürse yürüsün hep aynı yosunlu taşın önüne çıkmaktadır.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir oduncu, baltasını orman ruhuna iade edip özür dilemek için oyuncuların eşlik etmesini ister.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Aztek ve Meksika orman folkloru; istatistikler SRD uyumlu özgün uyarlamadır. <a class="link" href="https://en.wikipedia.org/wiki/Chaneque" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../karakurt/">Ak Yılan</a></span><p>Anadolu halk inançlarında evin veya hazinenin koruyucusu sayılan, öldürülmesi uğursuz ak yılan.</p><span class="rows__value">Zorluk 1</span></li><li><span class="rows__name"><a href="../cor/">Çor</a></span><p>Türk halk inançlarında yıkıntılarda ve kavşaklarda dolaşan, kılık değiştirebilen huzursuz ruh.</p><span class="rows__value">Zorluk 1</span></li><li><span class="rows__name"><a href="../domovoy/">Domovoy</a></span><p>Slav halk inançlarında ocağın altında yaşayan, evi ve evcil hayvanları koruyan sakallı ev ruhu.</p><span class="rows__value">Zorluk 1</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../cipactli/">Önceki: Cipactli Yavrusu</a>
-            <a class="btn btn--secondary" href="../quetzalcoatl-elcisi/">Sonraki: Tüylü Yılan Elçisi</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../karakurt/"><span class="benzer-kart__zorluk">Zorluk 1</span><b>Ak Yılan</b><span class="benzer-kart__ozet">Anadolu halk inançlarında evin veya hazinenin koruyucusu sayılan, öldürülmesi uğursuz ak yılan.</span></a></li><li><a class="benzer-kart" href="../alux/"><span class="benzer-kart__zorluk">Zorluk 1</span><b>Alux</b><span class="benzer-kart__ozet">Yucatán Maya ormanlarının ve mısır tarlalarının diz boyunda, kilden yapılmış görünmez doğa koruyucusu.</span></a></li><li><a class="benzer-kart" href="../cor/"><span class="benzer-kart__zorluk">Zorluk 1</span><b>Çor</b><span class="benzer-kart__ozet">Türk halk inançlarında yıkıntılarda ve kavşaklarda dolaşan, kılık değiştirebilen huzursuz ruh.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../cipactli/">Önceki: Cipactli Yavrusu</a>
+        <a class="btn btn--secondary" href="../quetzalcoatl-elcisi/">Sonraki: Tüylü Yılan Elçisi</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -167,12 +171,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Chaneque (Küçük boy peri, tarafsız)\nZS: 14 · CP: 27 (6d6+6) · Hız: 9 m\nGÜÇ 8 | ÇEV 16 | DAY 12 | ZEK 12 | BİL 15 | KAR 14\nZorluk: 1 (200 TP)\nDiller: Bölge dilleri ve kadim fısıltılar\n\nÖzellikler\n- Orman Maskesi: Ağaçlık veya çalılıkta tek eylemle gizlenebilir ve Gizlilik testlerinde avantajlıdır.\n\nEylemler\n- Çakıl Sapanı: Menzilli silah saldırısı (9/27 m): +5 isabet, 5 (1d4+3) ezici hasar.\n- Yön Şaşırtma (2/Gün): 9 m içindeki hedef ZD 12 Bilgelik kurtarması atar; başarısızlıkta 1 tur boyunca rastgele bir yöne hareket eder.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Chaneque";
   const slug = "chaneque";
-  const alt = "Maya ve Aztek · Orman · Zorluk 1";
+  const alt = "Aztek · Orman · Zorluk 1";
   const ozet = "Mezoamerika ormanlarını ve pınarları koruyan, izinsiz giren yolcuların yönünü şaşırtan küçük doğa ruhu.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

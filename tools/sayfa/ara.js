@@ -3,7 +3,7 @@ import { TURLER, siteAra, esc } from '../../assets/tools/arama.js';
 const $ = (id) => document.getElementById(id);
 $('sa-tur').innerHTML = TURLER.map((t) => `<option value="${t}">${t}</option>`).join('');
 if ($('sa-tur-hap')) {
-  $('sa-tur-hap').innerHTML = TURLER.map((t, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-sa-tur="${esc(t)}" aria-selected="${i === 0 ? 'true' : 'false'}">${esc(t)}</button>`).join('');
+  $('sa-tur-hap').innerHTML = TURLER.map((t, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-sa-tur="${esc(t)}" aria-pressed="${i === 0 ? 'true' : 'false'}">${esc(t)}</button>`).join('');
 }
 
 function hapGuncelle() {
@@ -11,7 +11,7 @@ function hapGuncelle() {
   for (const b of document.querySelectorAll('#sa-tur-hap button[data-sa-tur]')) {
     const sec = b.dataset.saTur === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
 

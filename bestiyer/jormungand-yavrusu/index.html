@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -43,7 +46,6 @@
 <link rel="modulepreload" href="../../assets/moments/moments.js">
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
-
 
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/jormungand-yavrusu/">
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -81,24 +82,35 @@
           <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/iskandinav/">İskandinav</a></p>
           <h1 id="h">Lindworm (İskandinav Ejderi): İskandinav mitolojisi</h1>
           <p class="t-lead">İskandinav folklorunda kanatsız, iki ön ayaklı, hazine ve dağ geçidi bekleyen dev yılan ejder.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--iskandinav" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/jormungand-yavrusu.jpg" alt="Lindworm (İskandinav Ejderi) illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Lindworm (İskandinav Ejderi) (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Thor_and_J%C3%B6rmungandr_by_Fr%C3%B8lich.jpg" target="_blank" rel="noopener">Lorenz Frølich</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>7</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>16</dd></div>
             <div><dt>Can puanı</dt><dd>138</dd></div>
-            <div><dt>Hız</dt><dd>12 m, tırmanma 9 m</dd></div>
+            <div><dt>Hız</dt><dd>12 m</dd></div>
           </dl>
           <p>İskandinav ve Cermen efsanelerinde Lindworm, kanatsız ama son derece uzun gövdeli, ön ayakları pençeli dev bir yılan ejderdir. Orman derinliklerinde ve altın yığınlarının üzerinde yatar.</p>
           <p>Zehirli nefesi ve kalın pullarıyla ünlüdür.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Lindworm (İskandinav Ejderi)</h2>
 <p class="statblock__type">Devasa ejderha, tarafsız kötü</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>16 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>138 (12d12 + 60)</dd></div><div><dt>Hız</dt><dd>12 m, tırmanma 9 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>21</dd></div><div><dt>ÇEV</dt><dd>12</dd></div><div><dt>DAY</dt><dd>20</dd></div><div><dt>ZEK</dt><dd>8</dd></div><div><dt>BİL</dt><dd>12</dd></div><div><dt>KAR</dt><dd>10</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>16 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>138 (<button type="button" class="hz-chip" data-hz-zar="12d12+60" data-hz-ad="Lindworm (İskandinav Ejderi) · Can Zarı">12d12 + 60</button>)</dd></div><div><dt>Hız</dt><dd>12 m, tırmanma 9 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="138">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 138/138</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Lindworm (İskandinav Ejderi) · İnisiyatif">İnisiyatif +1</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+5" data-hz-ad="Lindworm (İskandinav Ejderi) · GÜÇ Testi">21</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Lindworm (İskandinav Ejderi) · ÇEV Testi">12</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+5" data-hz-ad="Lindworm (İskandinav Ejderi) · DAY Testi">20</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Lindworm (İskandinav Ejderi) · ZEK Testi">8</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Lindworm (İskandinav Ejderi) · BİL Testi">12</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+0" data-hz-ad="Lindworm (İskandinav Ejderi) · KAR Testi">10</button></dd></div></dl>
 <p><b>Duyular.</b> Karanlık görüş 18 m, Pasif Algı 11</p><p><b>Zorluk.</b> 7 (2.900 TP)</p>
 <h3>Özellikler</h3><p><b>Zehir Bağışıklığı.</b> Zehir hasarına ve zehirlenmiş durumuna bağışıktır.</p>
-<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Lindworm bir ısırık ve bir kuyruk saldırısı yapar.</p><p><b>Isırık.</b> Yakın dövüş: isabet +8, 3 m. İsabet: 16 (2d10 + 5) delici ve 7 (2d6) zehir hasarı.</p><p><b>Zehir Bulutu (5–6).</b> 9 m koni, ZD 15 Dayanıklılık: 31 (7d8) zehir hasarı (başarılıda yarısı).</p>
+<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Lindworm bir ısırık ve bir kuyruk saldırısı yapar.</p><p><b>Isırık.</b> Yakın dövüş: isabet +8, 3 m. İsabet: 16 (<button type="button" class="hz-chip" data-hz-zar="2d10+5" data-hz-ad="Lindworm (İskandinav Ejderi) · Isırık">2d10 + 5</button>) delici ve 7 (<button type="button" class="hz-chip" data-hz-zar="2d6" data-hz-ad="Lindworm (İskandinav Ejderi) · Isırık">2d6</button>) zehir hasarı.</p><p><b>Zehir Bulutu (5–6).</b> 9 m koni, ZD 15 Dayanıklılık: 31 (<button type="button" class="hz-chip" data-hz-zar="7d8" data-hz-ad="Lindworm (İskandinav Ejderi) · Zehir Bulutu (5–6)">7d8</button>) zehir hasarı (başarılıda yarısı).</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -118,45 +130,37 @@
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Kuzey madenindeki altın damarı bulundu ama derinlerde pullu bir dev uyandı.</li><li>Bir prensin üzerindeki lanet onu gece yarısı dev bir Lindworm&#39;a çeviriyor.</li><li>Limana inen dağ yolunu zehirli duman yayan bir Lindworm kesti.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Kuzey madenindeki altın damarı bulundu ama derinlerde pullu bir dev uyandı.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir prensin üzerindeki lanet onu gece yarısı dev bir Lindworm&#39;a çeviriyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Limana inen dağ yolunu zehirli duman yayan bir Lindworm kesti.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> İskandinav ve Cermen folkloru. <a class="link" href="https://en.wikipedia.org/wiki/Lindworm" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../abra/">Abra</a></span><p>Altay mitolojisinde yeraltı denizlerinde yaşayan dev timsah benzeri su canavarı.</p><span class="rows__value">Zorluk 7</span></li><li><span class="rows__name"><a href="../bay-terek/">Bay Terek (Kutsal Kayın)</a></span><p>Altay ağaç kültünden esinlenen, rüya ile yol gösteren dev ağaç ruhu.</p><span class="rows__value">Zorluk 7</span></li><li><span class="rows__name"><a href="../cipactli/">Cipactli Yavrusu</a></span><p>Aztek yaratılış mitindeki ilksel timsah-canavar Cipactli&#39;nin izini taşıyan, her ekleminde aç ağızlar bulunan zırhlı bataklık devi.</p><span class="rows__value">Zorluk 7</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../draugr/">Önceki: Draugr</a>
-            <a class="btn btn--secondary" href="../huldra/">Sonraki: Huldra</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../abra/"><span class="benzer-kart__zorluk">Zorluk 7</span><b>Abra</b><span class="benzer-kart__ozet">Altay mitolojisinde yeraltı denizlerinde yaşayan dev timsah benzeri su canavarı.</span></a></li><li><a class="benzer-kart" href="../bay-terek/"><span class="benzer-kart__zorluk">Zorluk 7</span><b>Bay Terek (Kutsal Kayın)</b><span class="benzer-kart__ozet">Altay ağaç kültünden esinlenen, rüya ile yol gösteren dev ağaç ruhu.</span></a></li><li><a class="benzer-kart" href="../cipactli/"><span class="benzer-kart__zorluk">Zorluk 7</span><b>Cipactli Yavrusu</b><span class="benzer-kart__ozet">Aztek yaratılış mitindeki ilksel timsah-canavar Cipactli&#39;nin izini taşıyan, her ekleminde aç ağızlar bulunan zırhlı bataklık devi.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../draugr/">Önceki: Draugr</a>
+        <a class="btn btn--secondary" href="../huldra/">Sonraki: Huldra</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -168,6 +172,32 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Lindworm (İskandinav Ejderi) (Devasa ejderha, tarafsız kötü)\nZS: 16 (doğal zırh) · CP: 138 (12d12 + 60) · Hız: 12 m, tırmanma 9 m\nGÜÇ 21 | ÇEV 12 | DAY 20 | ZEK 8 | BİL 12 | KAR 10\nDuyular: Karanlık görüş 18 m, Pasif Algı 11\nZorluk: 7 (2.900 TP)\n\nÖzellikler\n- Zehir Bağışıklığı: Zehir hasarına ve zehirlenmiş durumuna bağışıktır.\n\nEylemler\n- Çoklu Saldırı: Lindworm bir ısırık ve bir kuyruk saldırısı yapar.\n- Isırık: Yakın dövüş: isabet +8, 3 m. İsabet: 16 (2d10 + 5) delici ve 7 (2d6) zehir hasarı.\n- Zehir Bulutu (5–6): 9 m koni, ZD 15 Dayanıklılık: 31 (7d8) zehir hasarı (başarılıda yarısı).\n\nNot: Homebrew, dengelenmedi.";

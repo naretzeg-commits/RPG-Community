@@ -3,9 +3,27 @@ import { mdIndir, kartPngIndir } from '../../assets/tools/disa-aktar.js';
 
 const $ = (id) => document.getElementById(id);
 $('kr-tur').innerHTML = KRIZ_TURLERI.map((t) => `<option value="${t}">${t}</option>`).join('');
+if ($('kr-tur-hap')) {
+  $('kr-tur-hap').innerHTML = KRIZ_TURLERI.map((t, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-kr-tur="${t}" aria-pressed="${i === 0 ? 'true' : 'false'}">${t}</button>`).join('');
+  $('kr-tur-hap').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-kr-tur]');
+    if (!b) return;
+    $('kr-tur').value = b.dataset.krTur;
+    uret();
+  });
+}
 
 let son = null;
+function hapGuncelle() {
+  const v = $('kr-tur').value;
+  for (const b of document.querySelectorAll('#kr-tur-hap button[data-kr-tur]')) {
+    const sec = b.dataset.krTur === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
+  }
+}
 function uret() {
+  hapGuncelle();
   son = krizUret({ tur: $('kr-tur').value, ulke: $('kr-ulke').value });
   $('kr-kart').innerHTML = krizHtml(son);
 }

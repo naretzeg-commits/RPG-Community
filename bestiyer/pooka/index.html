@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -43,7 +46,6 @@
 <link rel="modulepreload" href="../../assets/moments/moments.js">
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
-
 
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/pooka/">
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -81,7 +82,8 @@
           <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/kelt/">Kelt</a></p>
           <h1 id="h">Pooka: Kelt mitolojisi</h1>
           <p class="t-lead">Kelt kırsalında keçi, tavşan ya da kara tazı biçimine giren, iyi niyetle yaramazlık arasında gidip gelen düzenbaz ruh.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--kelt" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/pooka.jpg" alt="Pooka illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Pooka (Art by <a class="link" href="https://www.deviantart.com/jesterofevil/art/Myths-and-Folklore-15-196703347" target="_blank" rel="noopener">JesterofEvil</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>2</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>14</dd></div>
@@ -91,14 +93,24 @@
           <p>Pooka (Púca) kimi zaman kayıp yolcuları eve ulaştırır, kimi zaman da kibirli kişileri gece boyu çamurlu tarlalarda gezdirir. Hasat sonunda tarlada bırakılan küçük bir pay onu dost tutar.</p>
           <p>Oyunculara bilmeceler soran, beklenmedik ipuçları veren renkli bir orman rehberidir.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Pooka</h2>
 <p class="statblock__type">Küçük boy peri (şekil değiştiren), kaotik tarafsız</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14</dd></div><div><dt>Can puanı</dt><dd>36 (8d6+8)</dd></div><div><dt>Hız</dt><dd>12 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>10</dd></div><div><dt>ÇEV</dt><dd>18</dd></div><div><dt>DAY</dt><dd>12</dd></div><div><dt>ZEK</dt><dd>13</dd></div><div><dt>BİL</dt><dd>14</dd></div><div><dt>KAR</dt><dd>16</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14</dd></div><div><dt>Can puanı</dt><dd>36 (<button type="button" class="hz-chip" data-hz-zar="8d6+8" data-hz-ad="Pooka · Can Zarı">8d6+8</button>)</dd></div><div><dt>Hız</dt><dd>12 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="36">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 36/36</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Pooka · İnisiyatif">İnisiyatif +4</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+0" data-hz-ad="Pooka · GÜÇ Testi">10</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Pooka · ÇEV Testi">18</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Pooka · DAY Testi">12</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Pooka · ZEK Testi">13</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Pooka · BİL Testi">14</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Pooka · KAR Testi">16</button></dd></div></dl>
 <p><b>Zorluk.</b> 2 (450 TP)</p><p><b>Diller.</b> Bölge dilleri ve kadim fısıltılar</p>
 <h3>Özellikler</h3><p><b>Şekil Değiştirme.</b> 1 eylemle kara tavşan, dağ keçisi veya tazı biçimine geçer.</p><p><b>Çevik Kaçış.</b> Fırsat saldırısı tetiklemeden ek eylemle Çekilme veya Saklanma yapabilir.</p>
-<h3>Eylemler</h3><p><b>Boynuz / Isırık.</b> Yakın silah saldırısı: +6 isabet, 8 (1d8+4) delici hasar.</p><p><b>Şaşırtıcı Kahkaha (2/Gün).</b> 9 m içindeki hedef ZD 13 Bilgelik kurtarmasını geçemezse 1 tur tepki alamaz ve dezavantajlı saldırır.</p>
+<h3>Eylemler</h3><p><b>Boynuz / Isırık.</b> Yakın silah saldırısı: <button type="button" class="hz-chip" data-hz-zar="+6" data-hz-ad="Pooka · Boynuz / Isırık · İsabet">+6</button> isabet, 8 (<button type="button" class="hz-chip" data-hz-zar="1d8+4" data-hz-ad="Pooka · Boynuz / Isırık">1d8+4</button>) delici hasar.</p><p><b>Şaşırtıcı Kahkaha (2/Gün).</b> 9 m içindeki hedef ZD 13 Bilgelik kurtarmasını geçemezse 1 tur tepki alamaz ve dezavantajlı saldırır.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -118,45 +130,37 @@
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Kamp sabahında grubun çizmeleri ağaç dallarına asılmış, yanına da gizli bir geçit haritası çizilmiştir.</li><li>Köylüler hasat payını unutunca değirmen çarkı tersine dönmeye başlar.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Kamp sabahında grubun çizmeleri ağaç dallarına asılmış, yanına da gizli bir geçit haritası çizilmiştir.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Köylüler hasat payını unutunca değirmen çarkı tersine dönmeye başlar.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> İrlanda ve Galler halk anlatıları (Púca); istatistikler SRD uyumlu özgün uyarlamadır. <a class="link" href="https://en.wikipedia.org/wiki/P%C3%BAca" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../carsamba-karisi/">Çarşamba Karısı</a></span><p>Anadolu ve Karadeniz folklorunda Çarşamba geceleri yarım bırakılan işlere kızan gece varlığı.</p><span class="rows__value">Zorluk 2</span></li><li><span class="rows__name"><a href="../itbarak/">İtbarak</a></span><p>Oğuz Kağan Destanı&#39;nda geçen, köpek başlı ve insan gövdeli kuzey savaşçısı.</p><span class="rows__value">Zorluk 2</span></li><li><span class="rows__name"><a href="../kamos/">Kamos</a></span><p>Anadolu ve Türk halk inançlarında uyuyanların göğsüne çöküp nefesini daraltan kâbus ruhu.</p><span class="rows__value">Zorluk 2</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../selkie/">Önceki: Selkie</a>
-            <a class="btn btn--secondary" href="../manticore/">Sonraki: Mantikor (Martikhora)</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../carsamba-karisi/"><span class="benzer-kart__zorluk">Zorluk 2</span><b>Çarşamba Karısı</b><span class="benzer-kart__ozet">Anadolu ve Karadeniz folklorunda Çarşamba geceleri yarım bırakılan işlere kızan gece varlığı.</span></a></li><li><a class="benzer-kart" href="../itbarak/"><span class="benzer-kart__zorluk">Zorluk 2</span><b>İtbarak</b><span class="benzer-kart__ozet">Oğuz Kağan Destanı&#39;nda geçen, köpek başlı ve insan gövdeli kuzey savaşçısı.</span></a></li><li><a class="benzer-kart" href="../kamos/"><span class="benzer-kart__zorluk">Zorluk 2</span><b>Kamos</b><span class="benzer-kart__ozet">Anadolu ve Türk halk inançlarında uyuyanların göğsüne çöküp nefesini daraltan kâbus ruhu.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../selkie/">Önceki: Selkie</a>
+        <a class="btn btn--secondary" href="../manticore/">Sonraki: Mantikor (Martikhora)</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -168,6 +172,32 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Pooka (Küçük boy peri (şekil değiştiren), kaotik tarafsız)\nZS: 14 · CP: 36 (8d6+8) · Hız: 12 m\nGÜÇ 10 | ÇEV 18 | DAY 12 | ZEK 13 | BİL 14 | KAR 16\nZorluk: 2 (450 TP)\nDiller: Bölge dilleri ve kadim fısıltılar\n\nÖzellikler\n- Şekil Değiştirme: 1 eylemle kara tavşan, dağ keçisi veya tazı biçimine geçer.\n- Çevik Kaçış: Fırsat saldırısı tetiklemeden ek eylemle Çekilme veya Saklanma yapabilir.\n\nEylemler\n- Boynuz / Isırık: Yakın silah saldırısı: +6 isabet, 8 (1d8+4) delici hasar.\n- Şaşırtıcı Kahkaha (2/Gün): 9 m içindeki hedef ZD 13 Bilgelik kurtarmasını geçemezse 1 tur tepki alamaz ve dezavantajlı saldırır.\n\nNot: Homebrew, dengelenmedi.";

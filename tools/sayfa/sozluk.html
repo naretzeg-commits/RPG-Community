@@ -1,18 +1,32 @@
+  <style>
+    .soz-kart { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--p-accent, #e4002b) 35%, rgba(255,255,255,.12)); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 90%, transparent); margin-bottom: var(--s-4); }
+    .soz-kart__ic { flex: 1 1 280px; }
+    .soz-kart__ic b { font-size: 18px; }
+    #s-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 780px) { #s-liste { grid-template-columns: 1fr; } }
+    #s-liste > li { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line, rgba(255,255,255,.1)); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 88%, transparent); }
+    #s-liste .rows__value { order: -1; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.07); color: var(--p-muted, #a6a29d); }
+    #s-liste > li > p { margin: 0; font-size: 13.5px; line-height: 1.48; color: var(--p-muted, #a6a29d); }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="section-head">
         <h1 id="h">İngilizce–Türkçe D&amp;D (SRD) terimler sözlüğü</h1>
         <p class="t-lead">İngilizce kural kitaplarında veya karakter kâğıtlarında geçen temel terimlerin Türkçe karşılıkları. Bestiyer ve üreticilerle aynı sözlüğü kullanır.</p>
       </div>
-      <div class="btn-row" id="s-kat-hap" role="tablist" aria-label="Sözlük kategorisi hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
+      <div class="soz-kart" id="s-flash" aria-live="polite">
+        <div class="soz-kart__ic" id="s-flash-ic"></div>
+        <button type="button" class="btn btn--secondary" id="s-flash-yeni">Rastgele terim çek</button>
+      </div>
+      <div class="btn-row" id="s-kat-hap" role="group" aria-label="Sözlük kategorisi hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
       <form id="sozluk-form" class="form" novalidate>
-        <div class="field"><label for="s-ara">İngilizce veya Türkçe terim ara</label>
+        <div class="field field--full"><label for="s-ara">İngilizce veya Türkçe terim ara</label>
           <input id="s-ara" name="ara" type="search" autocomplete="off" placeholder="Örn. AC, Stealth, kurtarma, dinlenme"></div>
-        <div class="field"><label for="s-kat">Kategori</label>
+        <div class="field" hidden><label for="s-kat">Kategori</label>
           <select id="s-kat" name="kat"></select></div>
       </form>
       <p id="s-sayac" class="t-small muted" aria-live="polite" style="margin-top: var(--s-4);"></p>
-      <ul id="s-liste" class="rows" style="margin-top: var(--s-4);"></ul>
+      <ul id="s-liste" class="rows" style="margin-top: var(--s-3);"></ul>
       <p class="t-small muted" style="margin-top: var(--s-6);">Birim dönüşümü: 5 ft = 1,5 m (1 kare) · 30 ft = 9 m · 60 ft = 18 m. Büyü ve özel eşya adları uluslararası masalarda karışmaması için genellikle İngilizce bırakılır; burada yalnızca SRD kural terimleri yer alır.</p>
     </div>
   </section>

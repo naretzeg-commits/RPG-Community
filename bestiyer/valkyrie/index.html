@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -43,7 +46,6 @@
 <link rel="modulepreload" href="../../assets/moments/moments.js">
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
-
 
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/valkyrie/">
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -81,24 +82,35 @@
           <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/iskandinav/">İskandinav</a></p>
           <h1 id="h">Valkür: İskandinav mitolojisi</h1>
           <p class="t-lead">İskandinav mitolojisinde savaş meydanında cesur düşenleri seçen, kanatlı savaşçı göksel varlık.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--iskandinav" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/valkyrie.jpg" alt="Valkür illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Valkür (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Valkyrie_by_Arbo.jpg" target="_blank" rel="noopener">Peter Nicolai Arbo</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>7</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>18</dd></div>
             <div><dt>Can puanı</dt><dd>112</dd></div>
-            <div><dt>Hız</dt><dd>9 m, uçuş 18 m</dd></div>
+            <div><dt>Hız</dt><dd>9 m</dd></div>
           </dl>
           <p>Eski İskandinav mitolojisinde Valkürler (&quot;düşenleri seçenler&quot;), savaş alanlarının üzerinde süzülüp en yiğit savaşçıları Valhalla&#39;ya götüren zırhlı göksel savaşçılardır.</p>
           <p>Parlak mızrakları ve korkusuz duruşlarıyla savaşın kaderini gözlerler.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Valkür</h2>
 <p class="statblock__type">Orta boy göksel varlık, yasal tarafsız</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>18 (plaka zırh)</dd></div><div><dt>Can puanı</dt><dd>112 (15d8 + 45)</dd></div><div><dt>Hız</dt><dd>9 m, uçuş 18 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>18</dd></div><div><dt>ÇEV</dt><dd>16</dd></div><div><dt>DAY</dt><dd>16</dd></div><div><dt>ZEK</dt><dd>13</dd></div><div><dt>BİL</dt><dd>17</dd></div><div><dt>KAR</dt><dd>18</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>18 (plaka zırh)</dd></div><div><dt>Can puanı</dt><dd>112 (<button type="button" class="hz-chip" data-hz-zar="15d8+45" data-hz-ad="Valkür · Can Zarı">15d8 + 45</button>)</dd></div><div><dt>Hız</dt><dd>9 m, uçuş 18 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="112">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 112/112</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Valkür · İnisiyatif">İnisiyatif +3</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Valkür · GÜÇ Testi">18</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Valkür · ÇEV Testi">16</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Valkür · DAY Testi">16</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Valkür · ZEK Testi">13</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Valkür · BİL Testi">17</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Valkür · KAR Testi">18</button></dd></div></dl>
 <p><b>Duyular.</b> Karanlık görüş 18 m, Pasif Algı 13</p><p><b>Zorluk.</b> 7 (2.900 TP)</p>
 <h3>Özellikler</h3><p><b>Yiğitlik Halesi.</b> 9 m içindeki müttefikler korkmuş durumuna bağışıktır.</p>
-<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Valkür iki ışıldayan mızrak saldırısı yapar.</p><p><b>Işıldayan Mızrak.</b> Yakın dövüş: isabet +7, 3 m. İsabet: 10 (1d10 + 4) delici ve 9 (2d8) ışıldayan hasar.</p>
+<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Valkür iki ışıldayan mızrak saldırısı yapar.</p><p><b>Işıldayan Mızrak.</b> Yakın dövüş: isabet +7, 3 m. İsabet: 10 (<button type="button" class="hz-chip" data-hz-zar="1d10+4" data-hz-ad="Valkür · Işıldayan Mızrak">1d10 + 4</button>) delici ve 9 (<button type="button" class="hz-chip" data-hz-zar="2d8" data-hz-ad="Valkür · Işıldayan Mızrak">2d8</button>) ışıldayan hasar.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -118,45 +130,37 @@
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Büyük bir çarpışma öncesi gökyüzünde zırhlı bir figür belirip oyuncuların cesaretini sınıyor.</li><li>Bir kahramanın ruhu lanetli bir kılıca hapsolmuş; Valkür kılıcın kırılmasını istiyor.</li><li>Düşmüş bir şehrin savunmasında Valkür yalnızca onurlu savaşanlara yardım ediyor.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Büyük bir çarpışma öncesi gökyüzünde zırhlı bir figür belirip oyuncuların cesaretini sınıyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir kahramanın ruhu lanetli bir kılıca hapsolmuş; Valkür kılıcın kırılmasını istiyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Düşmüş bir şehrin savunmasında Valkür yalnızca onurlu savaşanlara yardım ediyor.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Poetik Edda ve Nesir Edda (Snorri Sturluson). <a class="link" href="https://en.wikipedia.org/wiki/Valkyrie" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../abra/">Abra</a></span><p>Altay mitolojisinde yeraltı denizlerinde yaşayan dev timsah benzeri su canavarı.</p><span class="rows__value">Zorluk 7</span></li><li><span class="rows__name"><a href="../bay-terek/">Bay Terek (Kutsal Kayın)</a></span><p>Altay ağaç kültünden esinlenen, rüya ile yol gösteren dev ağaç ruhu.</p><span class="rows__value">Zorluk 7</span></li><li><span class="rows__name"><a href="../cipactli/">Cipactli Yavrusu</a></span><p>Aztek yaratılış mitindeki ilksel timsah-canavar Cipactli&#39;nin izini taşıyan, her ekleminde aç ağızlar bulunan zırhlı bataklık devi.</p><span class="rows__value">Zorluk 7</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../huldra/">Önceki: Huldra</a>
-            <a class="btn btn--secondary" href="../jotun/">Sonraki: Buz Jötunn&#39;u (Ayaz Devi)</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../abra/"><span class="benzer-kart__zorluk">Zorluk 7</span><b>Abra</b><span class="benzer-kart__ozet">Altay mitolojisinde yeraltı denizlerinde yaşayan dev timsah benzeri su canavarı.</span></a></li><li><a class="benzer-kart" href="../bay-terek/"><span class="benzer-kart__zorluk">Zorluk 7</span><b>Bay Terek (Kutsal Kayın)</b><span class="benzer-kart__ozet">Altay ağaç kültünden esinlenen, rüya ile yol gösteren dev ağaç ruhu.</span></a></li><li><a class="benzer-kart" href="../cipactli/"><span class="benzer-kart__zorluk">Zorluk 7</span><b>Cipactli Yavrusu</b><span class="benzer-kart__ozet">Aztek yaratılış mitindeki ilksel timsah-canavar Cipactli&#39;nin izini taşıyan, her ekleminde aç ağızlar bulunan zırhlı bataklık devi.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../huldra/">Önceki: Huldra</a>
+        <a class="btn btn--secondary" href="../jotun/">Sonraki: Buz Jötunn&#39;u (Ayaz Devi)</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -168,6 +172,32 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Valkür (Orta boy göksel varlık, yasal tarafsız)\nZS: 18 (plaka zırh) · CP: 112 (15d8 + 45) · Hız: 9 m, uçuş 18 m\nGÜÇ 18 | ÇEV 16 | DAY 16 | ZEK 13 | BİL 17 | KAR 18\nDuyular: Karanlık görüş 18 m, Pasif Algı 13\nZorluk: 7 (2.900 TP)\n\nÖzellikler\n- Yiğitlik Halesi: 9 m içindeki müttefikler korkmuş durumuna bağışıktır.\n\nEylemler\n- Çoklu Saldırı: Valkür iki ışıldayan mızrak saldırısı yapar.\n- Işıldayan Mızrak: Yakın dövüş: isabet +7, 3 m. İsabet: 10 (1d10 + 4) delici ve 9 (2d8) ışıldayan hasar.\n\nNot: Homebrew, dengelenmedi.";

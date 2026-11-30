@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Evren (Türk ejderhası): Türk ve Anadolu mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Evren (Türk ejderhası): Türk mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Dev bir yılan biçimindeki Türk ejderi: suların, mağaraların ve gizli hazinelerin bekçisi.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evren (Türk ejderhası): Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/evren/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/evren/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Evren (Türk ejderhası): Türk ve Anadolu mitolojisi","description":"Dev bir yılan biçimindeki Türk ejderi: suların, mağaraların ve gizli hazinelerin bekçisi.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/evren/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Evren (Türk ejderhası): Türk ve Anadolu mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/evren/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Evren (Türk ejderhası): Türk mitolojisi","description":"Dev bir yılan biçimindeki Türk ejderi: suların, mağaraların ve gizli hazinelerin bekçisi.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/evren/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Evren (Türk ejderhası): Türk mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/evren/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,28 +79,39 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu</a></p>
-          <h1 id="h">Evren (Türk ejderhası): Türk ve Anadolu mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk/">Türk</a></p>
+          <h1 id="h">Evren (Türk ejderhası): Türk mitolojisi</h1>
           <p class="t-lead">Dev bir yılan biçimindeki Türk ejderi: suların, mağaraların ve gizli hazinelerin bekçisi.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--turk-ve-anadolu" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/evren.jpg" alt="Evren (Türk ejderhası) illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Evren (Türk ejderhası) (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Seljuks_of_Anatolia,_horseman_relief,_Konya_Palace,_13th_century.jpg" target="_blank" rel="noopener">Francesco Bini</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>11</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>17</dd></div>
             <div><dt>Can puanı</dt><dd>189</dd></div>
-            <div><dt>Hız</dt><dd>12 m, tırmanma 9 m, yüzme 12 m</dd></div>
+            <div><dt>Hız</dt><dd>12 m</dd></div>
           </dl>
           <p>Türk anlatılarındaki ejderha çoğu zaman Batı&#39;daki kanatlı ve kertenkele biçimli ejderhalara benzemez. Daha çok dev bir yılan olarak düşünülür. Türk halklarının dilinde Evren, Ebren, Evreğen ya da Bükre gibi adlarla anılır.</p>
           <p>Ejderha motifi Dede Korkut hikâyelerinde, Oğuz Kağan anlatılarında ve Türk toplumlarının inançlarında geniş yer tutar. Bazı anlatılarda kanatlıdır ve korkunç bir görünümü vardır, bazılarında ise yalnızca devasa bir yılandır.</p>
           <p>Evren çoğu zaman bir şeyin bekçisidir: bir pınarın, bir geçidin, bir mağaranın ya da gizli bir hazinenin. Onu öldüren kahraman yalnızca bir canavarı yok etmez, kapattığı yolu da açmış olur.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Evren (Türk ejderhası)</h2>
 <p class="statblock__type">Devasa ejder, tarafsız kötü</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>17 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>189 (18d12 + 72)</dd></div><div><dt>Hız</dt><dd>12 m, tırmanma 9 m, yüzme 12 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>23</dd></div><div><dt>ÇEV</dt><dd>12</dd></div><div><dt>DAY</dt><dd>19</dd></div><div><dt>ZEK</dt><dd>14</dd></div><div><dt>BİL</dt><dd>13</dd></div><div><dt>KAR</dt><dd>15</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>17 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>189 (<button type="button" class="hz-chip" data-hz-zar="18d12+72" data-hz-ad="Evren (Türk ejderhası) · Can Zarı">18d12 + 72</button>)</dd></div><div><dt>Hız</dt><dd>12 m, tırmanma 9 m, yüzme 12 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="189">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 189/189</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Evren (Türk ejderhası) · İnisiyatif">İnisiyatif +1</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+6" data-hz-ad="Evren (Türk ejderhası) · GÜÇ Testi">23</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Evren (Türk ejderhası) · ÇEV Testi">12</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Evren (Türk ejderhası) · DAY Testi">19</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Evren (Türk ejderhası) · ZEK Testi">14</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Evren (Türk ejderhası) · BİL Testi">13</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Evren (Türk ejderhası) · KAR Testi">15</button></dd></div></dl>
 <p><b>Kurtarma.</b> Çev +5, Day +8, Bil +5</p><p><b>Hasar bağışıklığı.</b> Ateş</p><p><b>Duyular.</b> Kör görüş 18 m, karanlık görüş 36 m, Pasif Algı 15</p><p><b>Diller.</b> Ejder dili, Ortak dil</p><p><b>Zorluk.</b> 11 (7.200 TP)</p>
 <h3>Özellikler</h3><p><b>Bekçi.</b> Koruduğu yerin (pınar, mağara, hazine) 1 km yakınına giren her yaratığı hisseder.</p><p><b>Amfibik.</b> Hem havada hem suda nefes alabilir.</p><p><b>Kanatlı Evren (isteğe bağlı).</b> Bazı anlatılarda Evren kanatlıdır. Masanda böyle istersen 24 m uçma hızı ekle ve Zorluğu 12 say.</p>
-<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Evren bir kez ısırır ve bir kez sarma saldırısı yapar.</p><p><b>Isırık.</b> Yakın dövüş silah saldırısı: isabet +10, erişim 3 m, tek hedef. İsabet: 17 (2d10 + 6) delici hasar.</p><p><b>Sarma.</b> Yakın dövüş silah saldırısı: isabet +10, erişim 4,5 m, tek hedef. İsabet: 15 (2d8 + 6) ezici hasar ve hedef tutulur (kaçış ZD 18). Tutulan hedef her turunun başında 15 (2d8 + 6) ezici hasar alır.</p><p><b>Ateş Soluğu (5–6 ile yenilenir).</b> 18 m&#39;lik koni. Konideki her yaratık ZD 17 Çeviklik kurtarması yapar. Başarısız olan 45 (13d6) ateş hasarı, başarılı olan bunun yarısını alır.</p>
+<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Evren bir kez ısırır ve bir kez sarma saldırısı yapar.</p><p><b>Isırık.</b> Yakın dövüş silah saldırısı: isabet +10, erişim 3 m, tek hedef. İsabet: 17 (<button type="button" class="hz-chip" data-hz-zar="2d10+6" data-hz-ad="Evren (Türk ejderhası) · Isırık">2d10 + 6</button>) delici hasar.</p><p><b>Sarma.</b> Yakın dövüş silah saldırısı: isabet +10, erişim 4,5 m, tek hedef. İsabet: 15 (<button type="button" class="hz-chip" data-hz-zar="2d8+6" data-hz-ad="Evren (Türk ejderhası) · Sarma">2d8 + 6</button>) ezici hasar ve hedef tutulur (kaçış ZD 18). Tutulan hedef her turunun başında 15 (<button type="button" class="hz-chip" data-hz-zar="2d8+6" data-hz-ad="Evren (Türk ejderhası) · Sarma">2d8 + 6</button>) ezici hasar alır.</p><p><b>Ateş Soluğu (5–6 ile yenilenir).</b> 18 m&#39;lik koni. Konideki her yaratık ZD 17 Çeviklik kurtarması yapar. Başarısız olan 45 (<button type="button" class="hz-chip" data-hz-zar="13d6" data-hz-ad="Evren (Türk ejderhası) · Ateş Soluğu (5–6 ile yenilenir)">13d6</button>) ateş hasarı, başarılı olan bunun yarısını alır.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -107,57 +119,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;evren&quot;,&quot;ad&quot;:&quot;Evren (Türk ejderhası)&quot;,&quot;url&quot;:&quot;bestiyer/evren/&quot;,&quot;satirlar&quot;:[&quot;Türk ve Anadolu mitolojisi&quot;,&quot;Zorluk 11&quot;,&quot;ZS 17, CP 189, Hız 12 m, tırmanma 9 m, yüzme 12 m&quot;],&quot;ozet&quot;:&quot;Dev bir yılan biçimindeki Türk ejderi: suların, mağaraların ve gizli hazinelerin bekçisi.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;evren&quot;,&quot;ad&quot;:&quot;Evren (Türk ejderhası)&quot;,&quot;url&quot;:&quot;bestiyer/evren/&quot;,&quot;satirlar&quot;:[&quot;Türk mitolojisi&quot;,&quot;Zorluk 11&quot;,&quot;ZS 17, CP 189, Hız 12 m, tırmanma 9 m, yüzme 12 m&quot;],&quot;ozet&quot;:&quot;Dev bir yılan biçimindeki Türk ejderi: suların, mağaraların ve gizli hazinelerin bekçisi.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=evren">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Türk ve Anadolu · Çevre: Yeraltı ve Harabe · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Türk · Çevre: Yeraltı ve Harabe · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Bir vadinin tek pınarı kurudu. Köylüler pınarın kaynağında bir şeyin &quot;uyandığını&quot; söylüyor.</li><li>Bir harita, bir mağaradaki hazineyi gösteriyor. Haritanın kenarına sonradan biri eklemiş: &quot;Evren uyuyor, uyandırma.&quot;</li><li>Bir kahraman Evren&#39;i öldürdüğü için kutlanıyor. Ama ejderin ölümünden sonra nehir taşmaya başladı. Evren bir canavar mıydı, yoksa bir set mi?</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Bir vadinin tek pınarı kurudu. Köylüler pınarın kaynağında bir şeyin &quot;uyandığını&quot; söylüyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir harita, bir mağaradaki hazineyi gösteriyor. Haritanın kenarına sonradan biri eklemiş: &quot;Evren uyuyor, uyandırma.&quot;</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Bir kahraman Evren&#39;i öldürdüğü için kutlanıyor. Ama ejderin ölümünden sonra nehir taşmaya başladı. Evren bir canavar mıydı, yoksa bir set mi?</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> H. Duman, &quot;Türk Mitolojisinde Ejderha&quot;, DergiPark. <a class="link" href="https://dergipark.org.tr/en/download/article-file/784315" rel="noopener">Kaynağa git</a></p>
           
           
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../tepegoz/">Tepegöz</a></span><p>Dede Korkut&#39;un tek gözlü devi: oka ve kılıca karşı yenilmez, Oğuz&#39;dan her gün haraç ister.</p><span class="rows__value">Zorluk 11</span></li><li><span class="rows__name"><a href="../sangal/">Sangal</a></span><p>Türk mitolojisinde Bükrek&#39;in ezeli rakibi olan, kötülüğü ve yıkımı temsil eden dev ejderha.</p><span class="rows__value">Zorluk 10</span></li><li><span class="rows__name"><a href="../simurg/">Simurg</a></span><p>Elburz dağlarının zirvesinde yaşayan, otuz kuşun bilgeliğini ve şifa gücünü taşıyan dev efsanevi kuş.</p><span class="rows__value">Zorluk 10</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../yelbegen/">Önceki: Yelbegen</a>
-            <a class="btn btn--secondary" href="../gulyabani/">Sonraki: Gulyabani</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../tepegoz/"><span class="benzer-kart__zorluk">Zorluk 11</span><b>Tepegöz</b><span class="benzer-kart__ozet">Dede Korkut&#39;un tek gözlü devi: oka ve kılıca karşı yenilmez, Oğuz&#39;dan her gün haraç ister.</span></a></li><li><a class="benzer-kart" href="../nammu/"><span class="benzer-kart__zorluk">Zorluk 12</span><b>Nammu</b><span class="benzer-kart__ozet">Sümer mitolojisinde Tiamat&#39;ın öncülü sayılan ilksel tatlı su tanrıçası ve tanrıların anası; adına koruyucu büyüler ve şifa ritüelleri yapılır.</span></a></li><li><a class="benzer-kart" href="../sangal/"><span class="benzer-kart__zorluk">Zorluk 10</span><b>Sangal</b><span class="benzer-kart__ozet">Türk mitolojisinde Bükrek&#39;in ezeli rakibi olan, kötülüğü ve yıkımı temsil eden dev ejderha.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../yelbegen/">Önceki: Yelbegen</a>
+        <a class="btn btn--secondary" href="../gulyabani/">Sonraki: Gulyabani</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -169,12 +173,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Evren (Türk ejderhası) (Devasa ejder, tarafsız kötü)\nZS: 17 (doğal zırh) · CP: 189 (18d12 + 72) · Hız: 12 m, tırmanma 9 m, yüzme 12 m\nGÜÇ 23 | ÇEV 12 | DAY 19 | ZEK 14 | BİL 13 | KAR 15\nKurtarma: Çev +5, Day +8, Bil +5\nHasar bağışıklığı: Ateş\nDuyular: Kör görüş 18 m, karanlık görüş 36 m, Pasif Algı 15\nDiller: Ejder dili, Ortak dil\nZorluk: 11 (7.200 TP)\n\nÖzellikler\n- Bekçi: Koruduğu yerin (pınar, mağara, hazine) 1 km yakınına giren her yaratığı hisseder.\n- Amfibik: Hem havada hem suda nefes alabilir.\n- Kanatlı Evren (isteğe bağlı): Bazı anlatılarda Evren kanatlıdır. Masanda böyle istersen 24 m uçma hızı ekle ve Zorluğu 12 say.\n\nEylemler\n- Çoklu Saldırı: Evren bir kez ısırır ve bir kez sarma saldırısı yapar.\n- Isırık: Yakın dövüş silah saldırısı: isabet +10, erişim 3 m, tek hedef. İsabet: 17 (2d10 + 6) delici hasar.\n- Sarma: Yakın dövüş silah saldırısı: isabet +10, erişim 4,5 m, tek hedef. İsabet: 15 (2d8 + 6) ezici hasar ve hedef tutulur (kaçış ZD 18). Tutulan hedef her turunun başında 15 (2d8 + 6) ezici hasar alır.\n- Ateş Soluğu (5–6 ile yenilenir): 18 m'lik koni. Konideki her yaratık ZD 17 Çeviklik kurtarması yapar. Başarısız olan 45 (13d6) ateş hasarı, başarılı olan bunun yarısını alır.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Evren (Türk ejderhası)";
   const slug = "evren";
-  const alt = "Türk ve Anadolu · Yeraltı ve Harabe · Zorluk 11";
+  const alt = "Türk · Yeraltı ve Harabe · Zorluk 11";
   const ozet = "Dev bir yılan biçimindeki Türk ejderi: suların, mağaraların ve gizli hazinelerin bekçisi.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

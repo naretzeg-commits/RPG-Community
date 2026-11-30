@@ -1,15 +1,22 @@
+  <style>
+    #es-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 780px) { #es-liste { grid-template-columns: 1fr; } }
+    #es-liste > li { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line, rgba(255,255,255,.1)); border-top: 3px solid var(--es-renk, #94a3b8); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 88%, transparent); }
+    #es-liste .rows__value { order: -1; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--es-renk, #94a3b8) 16%, transparent); color: var(--p-ink, #f1efec); }
+    #es-liste > li > p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--p-muted, #a6a29d); }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="section-head">
         <p><a class="link" href="../">Tüm araçlar</a></p>
         <h1 id="h">D&amp;D 5e SRD 36 büyülü eşya rehberi</h1>
-        <p class="t-lead">Enderliğe, uyum (attunement) gereksinimine ve anahtar sözcüğe göre SRD 5.1 büyülü eşyalarını hızla süz.</p>
+        <p class="t-lead">Enderliğe, uyum (attunement) gereksinimine ve anahtar sözcüğe göre SRD 5.1 büyülü eşyalarını hızla süz; etki zarlarına tıklayıp anında zar at.</p>
       </div>
-      <div class="btn-row" id="es-end-hap" role="tablist" aria-label="Enderlik hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
+      <div class="btn-row" id="es-end-hap" role="group" aria-label="Enderlik hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
       <form id="esya-form" class="form" novalidate>
-        <div class="field"><label for="es-ara">Eşya veya etki ara</label>
+        <div class="field field--full"><label for="es-ara">Eşya veya etki ara</label>
           <input id="es-ara" type="search" autocomplete="off" placeholder="Örn. iksir, uçma, +1, yüzük"></div>
-        <div class="field"><label for="es-end">Enderlik</label>
+        <div class="field" hidden><label for="es-end">Enderlik</label>
           <select id="es-end"></select></div>
         <div class="field field--full"><label for="es-uyum"><input type="checkbox" id="es-uyum"> Yalnızca uyum (attunement) gerektirmeyenler</label></div>
       </form>

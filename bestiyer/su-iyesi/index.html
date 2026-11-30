@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Su İyesi: Türk ve Anadolu mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Su İyesi: Türk mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Pınarların, ırmakların ve göllerin sahibi olan ruh: saygı görürse korur, görmezse alır.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Su İyesi: Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/su-iyesi/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/su-iyesi/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Su İyesi: Türk ve Anadolu mitolojisi","description":"Pınarların, ırmakların ve göllerin sahibi olan ruh: saygı görürse korur, görmezse alır.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/su-iyesi/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Su İyesi: Türk ve Anadolu mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/su-iyesi/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Su İyesi: Türk mitolojisi","description":"Pınarların, ırmakların ve göllerin sahibi olan ruh: saygı görürse korur, görmezse alır.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/su-iyesi/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Su İyesi: Türk mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/su-iyesi/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,28 +79,39 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu</a></p>
-          <h1 id="h">Su İyesi: Türk ve Anadolu mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk/">Türk</a></p>
+          <h1 id="h">Su İyesi: Türk mitolojisi</h1>
           <p class="t-lead">Pınarların, ırmakların ve göllerin sahibi olan ruh: saygı görürse korur, görmezse alır.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--turk-ve-anadolu" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/su-iyesi.jpg" alt="Su İyesi illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Su İyesi (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Fotoreproductie_van_Ondine,_RP-F-F00710-CW.jpg" target="_blank" rel="noopener">Rijksmuseum</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>5</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>14</dd></div>
             <div><dt>Can puanı</dt><dd>90</dd></div>
-            <div><dt>Hız</dt><dd>9 m, yüzme 18 m</dd></div>
+            <div><dt>Hız</dt><dd>9 m</dd></div>
           </dl>
           <p>Eski Türk inancında doğadaki her şeyin bir iyesi, yani sahibi ve koruyucusu vardır. Dağın iyesi dağı, ormanın iyesi ormanı, ocağın iyesi evi korur. Su iyesi de pınarların, ırmakların ve göllerin sahibidir.</p>
           <p>Su iyeleri farklı Türk halklarında farklı adlarla ve biçimlerle anılır, ama hepsinde ortak bir fikir vardır: Su sahipsiz değildir. Ondan izinsiz almak, onu kirletmek ya da ona saygısızlık etmek, suyun sahibini öfkelendirir.</p>
           <p>Bu yüzden suya yaklaşan kişi selam verir, suya bir şey atmaz, kirletmez. Saygı gösterene su iyesi bereket ve şifa verir. Saygısızlık edeni ise kimi anlatıda hastalıkla, kimi anlatıda suyun derinliklerine çekerek cezalandırır.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Su İyesi</h2>
 <p class="statblock__type">Orta boy peri (doğa ruhu), tarafsız</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14</dd></div><div><dt>Can puanı</dt><dd>90 (12d8 + 36)</dd></div><div><dt>Hız</dt><dd>9 m, yüzme 18 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>14</dd></div><div><dt>ÇEV</dt><dd>16</dd></div><div><dt>DAY</dt><dd>16</dd></div><div><dt>ZEK</dt><dd>12</dd></div><div><dt>BİL</dt><dd>18</dd></div><div><dt>KAR</dt><dd>15</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14</dd></div><div><dt>Can puanı</dt><dd>90 (<button type="button" class="hz-chip" data-hz-zar="12d8+36" data-hz-ad="Su İyesi · Can Zarı">12d8 + 36</button>)</dd></div><div><dt>Hız</dt><dd>9 m, yüzme 18 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="90">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 90/90</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Su İyesi · İnisiyatif">İnisiyatif +3</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Su İyesi · GÜÇ Testi">14</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Su İyesi · ÇEV Testi">16</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Su İyesi · DAY Testi">16</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Su İyesi · ZEK Testi">12</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Su İyesi · BİL Testi">18</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Su İyesi · KAR Testi">15</button></dd></div></dl>
 <p><b>Kurtarma.</b> Bil +7</p><p><b>Beceriler.</b> İçgörü +7, Gizlilik +6</p><p><b>Hasar direnci.</b> Ateş, ezici, delici ve kesici (büyülü olmayan saldırılardan)</p><p><b>Duyular.</b> Kör görüş 18 m (suyun içinde), Pasif Algı 14</p><p><b>Diller.</b> Ortak dil, Su dili</p><p><b>Zorluk.</b> 5 (1.800 TP)</p>
 <h3>Özellikler</h3><p><b>Suyun Sahibi.</b> Kendi suyunun içinde ya da 9 m yakınında olan her şeyi bilir. Suyu kirleten ya da izinsiz su alan kişiyi tanır.</p><p><b>Saygıya Saygı.</b> Suya selam veren, izin isteyen ya da armağan bırakan yaratıklara önce saldırmaz.</p><p><b>Su Biçimi.</b> Suyun içindeyken bir eylemle görünmez olur ve suya karışır.</p>
-<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Su iyesi iki kez su kamçısıyla saldırır.</p><p><b>Su Kamçısı.</b> Yakın dövüş silah saldırısı: isabet +6, erişim 3 m, tek hedef. İsabet: 12 (2d8 + 3) ezici hasar.</p><p><b>Girdap (5–6 ile yenilenir).</b> Kendi suyunun içinde, 3 m yarıçaplı alan. Alandaki her yaratık ZD 14 Güç kurtarması yapar. Başarısız olan 13 (3d8) ezici hasar alır, kısıtlanır ve nefes alamaz. Kısıtlanan yaratık her turunun sonunda kurtarmayı tekrarlayabilir.</p>
+<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Su iyesi iki kez su kamçısıyla saldırır.</p><p><b>Su Kamçısı.</b> Yakın dövüş silah saldırısı: isabet +6, erişim 3 m, tek hedef. İsabet: 12 (<button type="button" class="hz-chip" data-hz-zar="2d8+3" data-hz-ad="Su İyesi · Su Kamçısı">2d8 + 3</button>) ezici hasar.</p><p><b>Girdap (5–6 ile yenilenir).</b> Kendi suyunun içinde, 3 m yarıçaplı alan. Alandaki her yaratık ZD 14 Güç kurtarması yapar. Başarısız olan 13 (<button type="button" class="hz-chip" data-hz-zar="3d8" data-hz-ad="Su İyesi · Girdap (5–6 ile yenilenir)">3d8</button>) ezici hasar alır, kısıtlanır ve nefes alamaz. Kısıtlanan yaratık her turunun sonunda kurtarmayı tekrarlayabilir.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -107,57 +119,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;su-iyesi&quot;,&quot;ad&quot;:&quot;Su İyesi&quot;,&quot;url&quot;:&quot;bestiyer/su-iyesi/&quot;,&quot;satirlar&quot;:[&quot;Türk ve Anadolu mitolojisi&quot;,&quot;Zorluk 5&quot;,&quot;ZS 14, CP 90, Hız 9 m, yüzme 18 m&quot;],&quot;ozet&quot;:&quot;Pınarların, ırmakların ve göllerin sahibi olan ruh: saygı görürse korur, görmezse alır.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;su-iyesi&quot;,&quot;ad&quot;:&quot;Su İyesi&quot;,&quot;url&quot;:&quot;bestiyer/su-iyesi/&quot;,&quot;satirlar&quot;:[&quot;Türk mitolojisi&quot;,&quot;Zorluk 5&quot;,&quot;ZS 14, CP 90, Hız 9 m, yüzme 18 m&quot;],&quot;ozet&quot;:&quot;Pınarların, ırmakların ve göllerin sahibi olan ruh: saygı görürse korur, görmezse alır.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=su-iyesi">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Türk ve Anadolu · Çevre: Deniz ve Su · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Türk · Çevre: Deniz ve Su · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Bir değirmenci ırmağı setle kesti. O günden beri değirmenin çarkı geceleri kendi kendine tersine dönüyor.</li><li>Bir köyün çocukları dere kenarında yaşlı bir kadınla konuşuyor. Kadını köydeki hiçbir yetişkin görmüyor.</li><li>Bir paralı asker birliği, düşman köyün pınarını zehirledi. Şimdi pınarın sahibi de intikam peşinde, ama zehri kimin attığını bilmiyor.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Bir değirmenci ırmağı setle kesti. O günden beri değirmenin çarkı geceleri kendi kendine tersine dönüyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir köyün çocukları dere kenarında yaşlı bir kadınla konuşuyor. Kadını köydeki hiçbir yetişkin görmüyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Bir paralı asker birliği, düşman köyün pınarını zehirledi. Şimdi pınarın sahibi de intikam peşinde, ama zehri kimin attığını bilmiyor.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Eski Türk iye inancı. Millî Folklor Dergisi, &quot;Türk Dünyası Masallarında Su Kültü&quot;. <a class="link" href="https://www.millifolklordergisi.com/PdfViewer.aspx?Sayi=93&amp;Sayfa=132" rel="noopener">Kaynağa git</a></p>
           
           
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../bozkurt/">Bozkurt (Asena)</a></span><p>Türkleri Ergenekon&#39;dan çıkaran kurt: yol gösterici, koruyucu ve ata.</p><span class="rows__value">Zorluk 5</span></li><li><span class="rows__name"><a href="../camazotz/">Camazotz (Gece Yarasası)</a></span><p>Maya Popol Vuh destanında yeraltı Xibalba mağaralarında yaşayan, jilet gibi keskin kanatlı dev yarasa ruhu.</p><span class="rows__value">Zorluk 5</span></li><li><span class="rows__name"><a href="../cin/">Cin</a></span><p>Yıkıntılarda, mezarlıklarda ve ıssız yerlerde dolaşan, insana görünmeyen varlık.</p><span class="rows__value">Zorluk 5</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../umaci/">Önceki: Umacı</a>
-            <a class="btn btn--secondary" href="../sureli/">Sonraki: Şüreli (Şürale)</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../balam/"><span class="benzer-kart__zorluk">Zorluk 5</span><b>Balam (Jaguar Ruhu)</b><span class="benzer-kart__ozet">Maya köylerini ve kutsal orman sınırlarını dört ana yönden koruyan, geceleri gölge gibi süzülen kutsal jaguar ruhu.</span></a></li><li><a class="benzer-kart" href="../bozkurt/"><span class="benzer-kart__zorluk">Zorluk 5</span><b>Bozkurt (Asena)</b><span class="benzer-kart__ozet">Türkleri Ergenekon&#39;dan çıkaran kurt: yol gösterici, koruyucu ve ata.</span></a></li><li><a class="benzer-kart" href="../camazotz/"><span class="benzer-kart__zorluk">Zorluk 5</span><b>Camazotz (Gece Yarasası)</b><span class="benzer-kart__ozet">Maya Popol Vuh destanında yeraltı Xibalba mağaralarında yaşayan, jilet gibi keskin kanatlı dev yarasa ruhu.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../umaci/">Önceki: Umacı</a>
+        <a class="btn btn--secondary" href="../sureli/">Sonraki: Şüreli (Şürale)</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -169,12 +173,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Su İyesi (Orta boy peri (doğa ruhu), tarafsız)\nZS: 14 · CP: 90 (12d8 + 36) · Hız: 9 m, yüzme 18 m\nGÜÇ 14 | ÇEV 16 | DAY 16 | ZEK 12 | BİL 18 | KAR 15\nKurtarma: Bil +7\nBeceriler: İçgörü +7, Gizlilik +6\nHasar direnci: Ateş, ezici, delici ve kesici (büyülü olmayan saldırılardan)\nDuyular: Kör görüş 18 m (suyun içinde), Pasif Algı 14\nDiller: Ortak dil, Su dili\nZorluk: 5 (1.800 TP)\n\nÖzellikler\n- Suyun Sahibi: Kendi suyunun içinde ya da 9 m yakınında olan her şeyi bilir. Suyu kirleten ya da izinsiz su alan kişiyi tanır.\n- Saygıya Saygı: Suya selam veren, izin isteyen ya da armağan bırakan yaratıklara önce saldırmaz.\n- Su Biçimi: Suyun içindeyken bir eylemle görünmez olur ve suya karışır.\n\nEylemler\n- Çoklu Saldırı: Su iyesi iki kez su kamçısıyla saldırır.\n- Su Kamçısı: Yakın dövüş silah saldırısı: isabet +6, erişim 3 m, tek hedef. İsabet: 12 (2d8 + 3) ezici hasar.\n- Girdap (5–6 ile yenilenir): Kendi suyunun içinde, 3 m yarıçaplı alan. Alandaki her yaratık ZD 14 Güç kurtarması yapar. Başarısız olan 13 (3d8) ezici hasar alır, kısıtlanır ve nefes alamaz. Kısıtlanan yaratık her turunun sonunda kurtarmayı tekrarlayabilir.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Su İyesi";
   const slug = "su-iyesi";
-  const alt = "Türk ve Anadolu · Deniz ve Su · Zorluk 5";
+  const alt = "Türk · Deniz ve Su · Zorluk 5";
   const ozet = "Pınarların, ırmakların ve göllerin sahibi olan ruh: saygı görürse korur, görmezse alır.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

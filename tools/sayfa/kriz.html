@@ -2,9 +2,16 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 prose">
-          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../rp-masasi/">RP Masası</a></p>
+          <nav class="btn-row sis-gecis" aria-label="Yazılı RP araçları" style="margin-bottom: var(--s-3);">
+            <a class="btn btn--secondary" href="../rp-masasi/">RP Masası</a>
+            <a class="btn btn--primary" href="./" aria-current="page">Kriz Üretici</a>
+            <a class="btn btn--secondary" href="../iliski/">İlişki Matrisi</a>
+            <a class="btn btn--secondary" href="../soyagaci/">Soy Ağacı</a>
+            <a class="btn btn--secondary" href="../../rp-arsivi/">RP Arşivi</a>
+          </nav>
           <h1 id="h">Ülke RP turluk kriz ve olay üretici</h1>
           <p class="t-lead">Yazılı RP turlarını tekdüzelikten çıkar: kıtlık, sınır çatışması, saray entrikası veya doğal afet olayını A/B/C karar seçenekleriyle üret, tek tıkla Discord/Telegram'a yapıştır.</p>
+          <div class="btn-row" id="kr-tur-hap" role="group" aria-label="Kriz kategorisi hızlı seçimi" style="margin-bottom: var(--s-3);"></div>
           <form id="kriz-form" class="form" novalidate>
             <div class="field field--full"><label for="kr-ulke">Etkilenen ülke veya hanedan</label>
               <input id="kr-ulke" type="text" maxlength="60" value="Doğu Beyliği"></div>

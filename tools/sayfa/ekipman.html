@@ -1,15 +1,22 @@
+  <style>
+    #ek-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 780px) { #ek-liste { grid-template-columns: 1fr; } }
+    #ek-liste > li { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line, rgba(255,255,255,.1)); border-top: 2px solid color-mix(in srgb, var(--p-accent, #e4002b) 45%, transparent); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 88%, transparent); }
+    #ek-liste .rows__value { order: -1; align-self: flex-start; font-size: 12px; font-weight: 700; font-family: var(--font-mono, monospace); padding: 2px 8px; border-radius: 999px; background: rgba(245,158,11,.14); color: #fbbf24; }
+    #ek-liste > li > p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--p-muted, #a6a29d); }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="section-head">
         <p><a class="link" href="../">Tüm araçlar</a></p>
         <h1 id="h">D&amp;D 5e SRD ekipman, silah ve zırh rehberi</h1>
-        <p class="t-lead">50 temel SRD silahı, zırhı ve macera eşyası. Fiyat (ap: altın, gp: gümüş, bp: bakır), ağırlık ve özelliklere göre anında ara.</p>
+        <p class="t-lead">50 temel SRD silahı, zırhı ve macera eşyası. Fiyat (ap: altın, gp: gümüş, bp: bakır), ağırlık ve özelliklere göre ara; silah hasar zarlarına tıklayıp anında zar at.</p>
       </div>
-      <div class="btn-row" id="ek-kat-hap" role="tablist" aria-label="Ekipman kategorisi hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
+      <div class="btn-row" id="ek-kat-hap" role="group" aria-label="Ekipman kategorisi hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
       <form id="ekipman-form" class="form" novalidate>
-        <div class="field"><label for="ek-ara">Eşya veya özellik ara</label>
+        <div class="field field--full"><label for="ek-ara">Eşya veya özellik ara</label>
           <input id="ek-ara" type="search" autocomplete="off" placeholder="Örn. uzun kılıç, gizlilik, fener, iksir"></div>
-        <div class="field"><label for="ek-kat">Kategori</label>
+        <div class="field" hidden><label for="ek-kat">Kategori</label>
           <select id="ek-kat"></select></div>
       </form>
       <p class="t-small muted" id="ek-sayac" style="margin-top: var(--s-4);" aria-live="polite"></p>

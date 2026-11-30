@@ -50,94 +50,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/gm-ekrani/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -159,10 +71,9 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../">Araçlar</a></div>
     </nav>
-    <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
+    <div class="nav__actions"><a class="btn btn--primary btn--discord" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
@@ -181,15 +92,26 @@
   </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
+      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sahne/kayip-muhur.jpg" alt="3 panelli yatay A4 Türkçe GM ekranı (SRD 5.1) | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://www.deviantart.com/linuxwelcomehome/art/Castle-of-Shadows-%7C-Dark-Fantasy-Wallpaper-1353126511" target="_blank" rel="noopener">Linuxwelcomehome (DeviantArt)</a></figcaption></figure>
       <div class="section-head rapor-araclar">
-        <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../durumlar/">14 Durum kartı</a></p>
+        <nav class="btn-row sis-gecis rapor-araclar" aria-label="GM araçları" style="margin-bottom: var(--s-3);">
+          <a class="btn btn--secondary" href="../calisma-masasi/">Çalışma Masası</a>
+          <a class="btn btn--secondary" href="../oturum/">Oturum Kâğıdı</a>
+          <a class="btn btn--primary" href="./" aria-current="page">GM Ekranı</a>
+          <a class="btn btn--secondary" href="../ambiyans/">Ambiyans</a>
+          <a class="btn btn--secondary" href="../zar/">Zar Atıcı</a>
+        </nav>
         <h1 id="h">3 panelli yatay A4 Türkçe GM ekranı</h1>
         <p class="t-lead">D&amp;D 5e SRD 5.1 (CC BY 4.0) kurallarının en sık bakılan tabloları tek yatay A4 sayfasında. Yazdır, üç parçaya katla ve masaya dik.</p>
-        <div class="btn-row" style="margin-top: var(--s-4);">
+        <div class="btn-row" style="margin-top: var(--s-4); align-items: center;">
           <button class="btn btn--primary" type="button" onclick="window.print()">Yatay A4 GM ekranını yazdır</button>
+          <button class="btn btn--secondary" type="button" data-hz-zar="1d20" data-hz-ad="GM Hızlı d20">d20 At</button>
+          <button class="btn btn--secondary" type="button" data-hz-zar="1d100" data-hz-ad="GM Yüzdelik d100">d100 At</button>
+          <label for="gm-ara" class="sr-only">GM ekranında kural ara</label>
+          <input id="gm-ara" type="search" autocomplete="off" placeholder="Kural ara (örn. siper, felç, düşme, ışık)..." style="max-width:300px;min-height:42px;">
         </div>
       </div>
-      <article class="rapor" style="margin-top: var(--s-5);">
+      <article class="rapor" id="gm-rapor" style="margin-top: var(--s-5);">
         <h2 style="font-size:1.1rem; margin-bottom:.6rem;">Türkçe SRD 5.1 GM Ekranı — 3 Panel</h2>
         <div class="gm-paneller">
           <div class="gm-panel">
@@ -198,7 +120,7 @@
               <li><b>Zorluk Derecesi (ZD):</b> Çok kolay 5 · Kolay 10 · Orta 15 · Zor 20 · Çok zor 25 · İmkânsız 30</li>
               <li><b>Siper:</b> Yarım siper +2 ZS/ÇEV · Üç çeyrek siper +5 ZS/ÇEV · Tam siper hedeflenemez</li>
               <li><b>Savaş eylemleri:</b> Saldırı, Büyü, Depar (2× hız), Çekilme (fırsat saldırısı yok), Kaçınma (saldırılar dezavantaj), Yardım (müttefike avantaj), Saklan, Hazırla, Ara, Nesne Kullan</li>
-              <li><b>Düşme hasarı:</b> Her 3 m için 1d6 ezici (en fazla 20d6) ve yere serilir</li>
+              <li><b>Düşme hasarı:</b> Her 3 m için <button type="button" class="hz-chip" data-hz-zar="1d6" data-hz-ad="Düşme Hasarı (3 m)">1d6</button> ezici (en fazla <button type="button" class="hz-chip" data-hz-zar="20d6" data-hz-ad="Azami Düşme Hasarı">20d6</button>) ve yere serilir</li>
               <li><b>Nefes tutma:</b> 1 + DAY düzenleyicisi dakika (en az 30 sn)</li>
             </ul>
           </div>
@@ -220,7 +142,7 @@
               <li><b>Yolculuk hızı:</b> Hızlı 48 km/gün (-5 Pasif Algı) · Normal 36 km/gün · Yavaş 27 km/gün (gizlenebilir)</li>
               <li><b>Işık kaynakları:</b> Meşale 6/12 m (1 sa) · Kapaklı fener 9/18 m (6 sa) · Mum 1,5/3 m (1 sa)</li>
               <li><b>Konaklama / Yemek:</b> Mütevazı 5 gp/gün · Rahat 2 ap/gün · Zengin 4 ap/gün</li>
-              <li><b>Temel iksir:</b> İyileştirme İksiri 50 ap (2d4+2 CP)</li>
+              <li><b>Temel iksir:</b> İyileştirme İksiri 50 ap (<button type="button" class="hz-chip" data-hz-zar="2d4+2" data-hz-ad="İyileştirme İksiri">2d4+2</button> CP)</li>
               <li><b>Seviye başı uzmanlık:</b> Sv 1–4 (+2) · Sv 5–8 (+3) · Sv 9–12 (+4) · Sv 13–16 (+5) · Sv 17–20 (+6)</li>
             </ul>
           </div>
@@ -228,26 +150,29 @@
       </article>
     </div>
   </section>
+  <script type="module">
+    import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+    hizliZarBagla(document);
+    const ara = document.getElementById('gm-ara');
+    const maddeler = [...document.querySelectorAll('#gm-rapor li')];
+    const katla = (s) => String(s || '').replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı:'i', İ:'i', ş:'s', Ş:'s', ğ:'g', Ğ:'g', ü:'u', Ü:'u', ö:'o', Ö:'o', ç:'c', Ç:'c' }[c])).toLowerCase().trim();
+    ara?.addEventListener('input', () => {
+      const q = katla(ara.value);
+      for (const li of maddeler) li.hidden = !!q && !katla(li.textContent).includes(q);
+    });
+  </script>
 </main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>

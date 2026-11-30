@@ -2,15 +2,24 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 prose">
-          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../oturum/">Oturum kâğıdı</a></p>
+          <nav class="btn-row sis-gecis rapor-araclar" aria-label="GM araçları" style="margin-bottom: var(--s-3);">
+            <a class="btn btn--primary" href="./" aria-current="page">Çalışma Masası</a>
+            <a class="btn btn--secondary" href="../oturum/">Oturum Kâğıdı</a>
+            <a class="btn btn--secondary" href="../gm-ekrani/">GM Ekranı</a>
+            <a class="btn btn--secondary" href="../ambiyans/">Ambiyans</a>
+            <a class="btn btn--secondary" href="../zar/">Zar Atıcı</a>
+          </nav>
           <h1 id="h">Tek ekranda GM çalışma masası</h1>
           <p class="t-lead">Sekme sekme gezmeden tek ekranda oturum hazırla: sol panelden NPC, dükkân, kasaba, yolculuk, ilan panosu veya kanca üretip anında sağdaki kampanya dosyana ekle.</p>
           <form id="cm-form" class="form" novalidate>
             <div class="field field--full"><label for="cm-baslik">Oturum / dosya başlığı</label>
               <input id="cm-baslik" type="text" maxlength="80" value="Yeni Oturum Çalışma Dosyası"></div>
           </form>
-          <div class="btn-row" style="margin-top: var(--s-4);">
-            <button class="btn btn--primary" type="button" data-ekle="kanca">+ Macera kancası</button>
+          <div class="btn-row" style="margin-top: var(--s-3);">
+            <button class="btn btn--primary" type="button" id="cm-hepsi">Tek Tıkla Tam Oturum Doldur (5 Blok)</button>
+          </div>
+          <div class="btn-row sis-gecis" style="margin-top: var(--s-3);">
+            <button class="btn btn--secondary" type="button" data-ekle="kanca">+ Macera kancası</button>
             <button class="btn btn--secondary" type="button" data-ekle="npc">+ NPC</button>
             <button class="btn btn--secondary" type="button" data-ekle="kasaba">+ Kasaba</button>
             <button class="btn btn--secondary" type="button" data-ekle="dukkan">+ Dükkân / Han</button>

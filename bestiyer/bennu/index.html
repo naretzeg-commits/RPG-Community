@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -43,7 +46,6 @@
 <link rel="modulepreload" href="../../assets/moments/moments.js">
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
-
 
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/bennu/">
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -81,24 +82,35 @@
           <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/misir/">Mısır</a></p>
           <h1 id="h">Bennu (Mısır Anka Kuşu): Mısır mitolojisi</h1>
           <p class="t-lead">Antik Mısır mitolojisinde güneşin, yeniden doğuşun ve Nil taşkınlarının kutsal balıkçıl kuşu.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--misir" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/bennu.jpg" alt="Bennu (Mısır Anka Kuşu) illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Bennu (Mısır Anka Kuşu) (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Benu.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>6</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>15</dd></div>
             <div><dt>Can puanı</dt><dd>102</dd></div>
-            <div><dt>Hız</dt><dd>6 m, uçuş 24 m</dd></div>
+            <div><dt>Hız</dt><dd>6 m</dd></div>
           </dl>
           <p>Yunan Phoenix efsanesinin de ilham kaynağı olan Bennu, Antik Mısır&#39;da Heliopolis güneş tapınağıyla özdeşleşen kutsal balıkçıl kuşudur. Kendi küllerinden ve güneş ışığından yeniden doğduğuna inanılır.</p>
           <p>Tüylerinin altın ve kızıl ışık saçtığı, kurak topraklara yaşam getirdiği anlatılır.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Bennu (Mısır Anka Kuşu)</h2>
 <p class="statblock__type">Büyük göksel varlık, tarafsız iyi</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>15</dd></div><div><dt>Can puanı</dt><dd>102 (12d10 + 36)</dd></div><div><dt>Hız</dt><dd>6 m, uçuş 24 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>14</dd></div><div><dt>ÇEV</dt><dd>18</dd></div><div><dt>DAY</dt><dd>16</dd></div><div><dt>ZEK</dt><dd>14</dd></div><div><dt>BİL</dt><dd>18</dd></div><div><dt>KAR</dt><dd>17</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>15</dd></div><div><dt>Can puanı</dt><dd>102 (<button type="button" class="hz-chip" data-hz-zar="12d10+36" data-hz-ad="Bennu (Mısır Anka Kuşu) · Can Zarı">12d10 + 36</button>)</dd></div><div><dt>Hız</dt><dd>6 m, uçuş 24 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="102">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 102/102</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Bennu (Mısır Anka Kuşu) · İnisiyatif">İnisiyatif +4</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Bennu (Mısır Anka Kuşu) · GÜÇ Testi">14</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Bennu (Mısır Anka Kuşu) · ÇEV Testi">18</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Bennu (Mısır Anka Kuşu) · DAY Testi">16</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Bennu (Mısır Anka Kuşu) · ZEK Testi">14</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Bennu (Mısır Anka Kuşu) · BİL Testi">18</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Bennu (Mısır Anka Kuşu) · KAR Testi">17</button></dd></div></dl>
 <p><b>Duyular.</b> Karanlık görüş 18 m, Pasif Algı 14</p><p><b>Zorluk.</b> 6 (2.300 TP)</p>
-<h3>Özellikler</h3><p><b>Güneş Alevi.</b> Ateş ve ışıldayan hasara bağışıktır.</p><p><b>Yeniden Doğuş.</b> 0 CP&#39;ye indiğinde 3 m çevresine 18 (4d8) ateş hasarı (ZD 14 Çeviklik) saçarak küle döner ve ertesi şafakta yeniden doğar.</p>
-<h3>Eylemler</h3><p><b>Işıldayan Pençe.</b> Yakın dövüş: isabet +7, 1,5 m. İsabet: 11 (2d6 + 4) kesici ve 7 (2d6) ışıldayan hasar.</p><p><b>Şifa Kanadı (günde 1 kez).</b> 6 m içindeki müttefiklere 14 (3d8) can puanı yeniler.</p>
+<h3>Özellikler</h3><p><b>Güneş Alevi.</b> Ateş ve ışıldayan hasara bağışıktır.</p><p><b>Yeniden Doğuş.</b> 0 CP&#39;ye indiğinde 3 m çevresine 18 (<button type="button" class="hz-chip" data-hz-zar="4d8" data-hz-ad="Bennu (Mısır Anka Kuşu) · Yeniden Doğuş">4d8</button>) ateş hasarı (ZD 14 Çeviklik) saçarak küle döner ve ertesi şafakta yeniden doğar.</p>
+<h3>Eylemler</h3><p><b>Işıldayan Pençe.</b> Yakın dövüş: isabet +7, 1,5 m. İsabet: 11 (<button type="button" class="hz-chip" data-hz-zar="2d6+4" data-hz-ad="Bennu (Mısır Anka Kuşu) · Işıldayan Pençe">2d6 + 4</button>) kesici ve 7 (<button type="button" class="hz-chip" data-hz-zar="2d6" data-hz-ad="Bennu (Mısır Anka Kuşu) · Işıldayan Pençe">2d6</button>) ışıldayan hasar.</p><p><b>Şifa Kanadı (günde 1 kez).</b> 6 m içindeki müttefiklere 14 (<button type="button" class="hz-chip" data-hz-zar="3d8" data-hz-ad="Bennu (Mısır Anka Kuşu) · Şifa Kanadı (günde 1 kez)">3d8</button>) can puanı yeniler.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -118,45 +130,37 @@
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Çölde kuruyan bir vahanın üstünde altın ışıklı dev bir kuş süzülüyor.</li><li>Bennu&#39;nun tek bir tüyü büyük bir salgını durdurabilir ama tüy yalnızca gönüllü verilir.</li><li>Karanlık bir tarikat Bennu&#39;nun yeniden doğuş yuvasını ele geçirmeye çalışıyor.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Çölde kuruyan bir vahanın üstünde altın ışıklı dev bir kuş süzülüyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bennu&#39;nun tek bir tüyü büyük bir salgını durdurabilir ama tüy yalnızca gönüllü verilir.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Karanlık bir tarikat Bennu&#39;nun yeniden doğuş yuvasını ele geçirmeye çalışıyor.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Antik Mısır mitolojisi; Herodotos, Tarihler. <a class="link" href="https://en.wikipedia.org/wiki/Bennu" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../ammut/">Ammut (Ruh Yiyici)</a></span><p>Mısır yeraltı yargısında kalbi tüyten ağır gelenleri yutan; timsah, aslan ve su aygırı karışımı varlık.</p><span class="rows__value">Zorluk 6</span></li><li><span class="rows__name"><a href="../anzu/">Anzu</a></span><p>Sümer ve Akad mitolojisinde aslan başlı dev fırtına kuşu; Kader Tabletleri&#39;ni çalan gök canavarı.</p><span class="rows__value">Zorluk 6</span></li><li><span class="rows__name"><a href="../dag-iyesi/">Dağ İyesi</a></span><p>Altay ve Anadolu dağ kültünde geçitleri ve yaban hayatını koruyan kadim dağ ruhu.</p><span class="rows__value">Zorluk 6</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../usabti-muhafiz/">Önceki: Uşabti Muhafızı</a>
-            <a class="btn btn--secondary" href="../kitsune/">Sonraki: Kitsune (Dokuz Kuyruklu Tilki)</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../ammut/"><span class="benzer-kart__zorluk">Zorluk 6</span><b>Ammut (Ruh Yiyici)</b><span class="benzer-kart__ozet">Mısır yeraltı yargısında kalbi tüyten ağır gelenleri yutan; timsah, aslan ve su aygırı karışımı varlık.</span></a></li><li><a class="benzer-kart" href="../anzu/"><span class="benzer-kart__zorluk">Zorluk 6</span><b>Anzu</b><span class="benzer-kart__ozet">Sümer ve Akad mitolojisinde aslan başlı dev fırtına kuşu; Kader Tabletleri&#39;ni çalan gök canavarı.</span></a></li><li><a class="benzer-kart" href="../dag-iyesi/"><span class="benzer-kart__zorluk">Zorluk 6</span><b>Dağ İyesi</b><span class="benzer-kart__ozet">Altay ve Anadolu dağ kültünde geçitleri ve yaban hayatını koruyan kadim dağ ruhu.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../usabti-muhafiz/">Önceki: Uşabti Muhafızı</a>
+        <a class="btn btn--secondary" href="../kitsune/">Sonraki: Kitsune (Dokuz Kuyruklu Tilki)</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -168,6 +172,32 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Bennu (Mısır Anka Kuşu) (Büyük göksel varlık, tarafsız iyi)\nZS: 15 · CP: 102 (12d10 + 36) · Hız: 6 m, uçuş 24 m\nGÜÇ 14 | ÇEV 18 | DAY 16 | ZEK 14 | BİL 18 | KAR 17\nDuyular: Karanlık görüş 18 m, Pasif Algı 14\nZorluk: 6 (2.300 TP)\n\nÖzellikler\n- Güneş Alevi: Ateş ve ışıldayan hasara bağışıktır.\n- Yeniden Doğuş: 0 CP'ye indiğinde 3 m çevresine 18 (4d8) ateş hasarı (ZD 14 Çeviklik) saçarak küle döner ve ertesi şafakta yeniden doğar.\n\nEylemler\n- Işıldayan Pençe: Yakın dövüş: isabet +7, 1,5 m. İsabet: 11 (2d6 + 4) kesici ve 7 (2d6) ışıldayan hasar.\n- Şifa Kanadı (günde 1 kez): 6 m içindeki müttefiklere 14 (3d8) can puanı yeniler.\n\nNot: Homebrew, dengelenmedi.";

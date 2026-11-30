@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tüylü Yılan Elçisi: Maya ve Aztek mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Tüylü Yılan Elçisi: Aztek mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Bilgelik, rüzgâr ve şafak sembolü Tüylü Yılan&#39;ın (Quetzalcoatl / Kukulkan) mesajlarını taşıyan kanatlı göksel yılan.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tüylü Yılan Elçisi: Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/quetzalcoatl-elcisi/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/quetzalcoatl-elcisi/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Tüylü Yılan Elçisi: Maya ve Aztek mitolojisi","description":"Bilgelik, rüzgâr ve şafak sembolü Tüylü Yılan'ın (Quetzalcoatl / Kukulkan) mesajlarını taşıyan kanatlı göksel yılan.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/quetzalcoatl-elcisi/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Tüylü Yılan Elçisi: Maya ve Aztek mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/quetzalcoatl-elcisi/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Tüylü Yılan Elçisi: Aztek mitolojisi","description":"Bilgelik, rüzgâr ve şafak sembolü Tüylü Yılan'ın (Quetzalcoatl / Kukulkan) mesajlarını taşıyan kanatlı göksel yılan.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/quetzalcoatl-elcisi/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Tüylü Yılan Elçisi: Aztek mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/quetzalcoatl-elcisi/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,26 +79,37 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/maya-ve-aztek/">Maya ve Aztek</a></p>
-          <h1 id="h">Tüylü Yılan Elçisi: Maya ve Aztek mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/aztek/">Aztek</a></p>
+          <h1 id="h">Tüylü Yılan Elçisi: Aztek mitolojisi</h1>
           <p class="t-lead">Bilgelik, rüzgâr ve şafak sembolü Tüylü Yılan&#39;ın (Quetzalcoatl / Kukulkan) mesajlarını taşıyan kanatlı göksel yılan.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--maya-ve-aztek" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/quetzalcoatl-elcisi.jpg" alt="Tüylü Yılan Elçisi illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Tüylü Yılan Elçisi (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Quetzalcoatl_Ehecatl.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>6</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>16</dd></div>
             <div><dt>Can puanı</dt><dd>97</dd></div>
-            <div><dt>Hız</dt><dd>9 m, uçma 24 m</dd></div>
+            <div><dt>Hız</dt><dd>9 m</dd></div>
           </dl>
           <p>Mezoamerika tapınaklarında rüzgâr ve bilgi getiren Tüylü Yılan&#39;ın bu göksel elçisi, zümrüt yeşili tüyleriyle dağ tapınaklarının üstünde süzülür ve adil yeminlere tanıklık eder.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Tüylü Yılan Elçisi</h2>
 <p class="statblock__type">Büyük boy göksel, yasal iyi</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>16 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>97 (13d10+26)</dd></div><div><dt>Hız</dt><dd>9 m, uçma 24 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>16</dd></div><div><dt>ÇEV</dt><dd>18</dd></div><div><dt>DAY</dt><dd>15</dd></div><div><dt>ZEK</dt><dd>16</dd></div><div><dt>BİL</dt><dd>18</dd></div><div><dt>KAR</dt><dd>18</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>16 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>97 (<button type="button" class="hz-chip" data-hz-zar="13d10+26" data-hz-ad="Tüylü Yılan Elçisi · Can Zarı">13d10+26</button>)</dd></div><div><dt>Hız</dt><dd>9 m, uçma 24 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="97">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 97/97</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Tüylü Yılan Elçisi · İnisiyatif">İnisiyatif +4</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Tüylü Yılan Elçisi · GÜÇ Testi">16</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Tüylü Yılan Elçisi · ÇEV Testi">18</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Tüylü Yılan Elçisi · DAY Testi">15</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Tüylü Yılan Elçisi · ZEK Testi">16</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Tüylü Yılan Elçisi · BİL Testi">18</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Tüylü Yılan Elçisi · KAR Testi">18</button></dd></div></dl>
 <p><b>Zorluk.</b> 6 (2.300 TP)</p><p><b>Diller.</b> Bölge dilleri ve kadim fısıltılar</p>
 <h3>Özellikler</h3><p><b>Yalanı Sezer.</b> Kendisine bilerek söylenen yalanları anında fark eder.</p><p><b>Rüzgâr Koruması.</b> Menzilli sıradan ok/taş saldırıları ona karşı dezavantajlıdır.</p>
-<h3>Eylemler</h3><p><b>Şafak Nefesi (Yenilenme 5–6).</b> 9 m konide parlak ışık ve rüzgâr: ZD 15 Dayanıklılık kurtarması, başarısızlıkta 22 (5d8) ışınım hasarı ve 4,5 m itilme.</p><p><b>Kuyruk Sarması.</b> Yakın silah saldırısı: +7 isabet, 12 (2d6+5) ezici hasar.</p>
+<h3>Eylemler</h3><p><b>Şafak Nefesi (Yenilenme 5–6).</b> 9 m konide parlak ışık ve rüzgâr: ZD 15 Dayanıklılık kurtarması, başarısızlıkta 22 (<button type="button" class="hz-chip" data-hz-zar="5d8" data-hz-ad="Tüylü Yılan Elçisi · Şafak Nefesi (Yenilenme 5–6)">5d8</button>) ışınım hasarı ve 4,5 m itilme.</p><p><b>Kuyruk Sarması.</b> Yakın silah saldırısı: <button type="button" class="hz-chip" data-hz-zar="+7" data-hz-ad="Tüylü Yılan Elçisi · Kuyruk Sarması · İsabet">+7</button> isabet, 12 (<button type="button" class="hz-chip" data-hz-zar="2d6+5" data-hz-ad="Tüylü Yılan Elçisi · Kuyruk Sarması">2d6+5</button>) ezici hasar.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -105,57 +117,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;quetzalcoatl-elcisi&quot;,&quot;ad&quot;:&quot;Tüylü Yılan Elçisi&quot;,&quot;url&quot;:&quot;bestiyer/quetzalcoatl-elcisi/&quot;,&quot;satirlar&quot;:[&quot;Maya ve Aztek mitolojisi&quot;,&quot;Zorluk 6&quot;,&quot;ZS 16, CP 97, Hız 9 m, uçma 24 m&quot;],&quot;ozet&quot;:&quot;Bilgelik, rüzgâr ve şafak sembolü Tüylü Yılan&#39;ın (Quetzalcoatl / Kukulkan) mesajlarını taşıyan kanatlı göksel yılan.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;quetzalcoatl-elcisi&quot;,&quot;ad&quot;:&quot;Tüylü Yılan Elçisi&quot;,&quot;url&quot;:&quot;bestiyer/quetzalcoatl-elcisi/&quot;,&quot;satirlar&quot;:[&quot;Aztek mitolojisi&quot;,&quot;Zorluk 6&quot;,&quot;ZS 16, CP 97, Hız 9 m, uçma 24 m&quot;],&quot;ozet&quot;:&quot;Bilgelik, rüzgâr ve şafak sembolü Tüylü Yılan&#39;ın (Quetzalcoatl / Kukulkan) mesajlarını taşıyan kanatlı göksel yılan.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=quetzalcoatl-elcisi">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Maya ve Aztek · Çevre: Dağ · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Aztek · Çevre: Dağ · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Güneş tutulması gününde eski basamaklı tapınağın tepesinde zümrüt tüylü bir gölge belirir.</li><li>İki rakip kabile arasındaki barış antlaşması, Tüylü Yılan Elçisi&#39;nin huzurunda imzalanacaktır.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Güneş tutulması gününde eski basamaklı tapınağın tepesinde zümrüt tüylü bir gölge belirir.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>İki rakip kabile arasındaki barış antlaşması, Tüylü Yılan Elçisi&#39;nin huzurunda imzalanacaktır.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Maya (Kukulkan) ve Aztek (Quetzalcoatl) mitolojisi; istatistikler SRD uyumlu özgün uyarlamadır. <a class="link" href="https://en.wikipedia.org/wiki/Quetzalc%C5%8D%C4%81tl" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../ammut/">Ammut (Ruh Yiyici)</a></span><p>Mısır yeraltı yargısında kalbi tüyten ağır gelenleri yutan; timsah, aslan ve su aygırı karışımı varlık.</p><span class="rows__value">Zorluk 6</span></li><li><span class="rows__name"><a href="../anzu/">Anzu</a></span><p>Sümer ve Akad mitolojisinde aslan başlı dev fırtına kuşu; Kader Tabletleri&#39;ni çalan gök canavarı.</p><span class="rows__value">Zorluk 6</span></li><li><span class="rows__name"><a href="../bennu/">Bennu (Mısır Anka Kuşu)</a></span><p>Antik Mısır mitolojisinde güneşin, yeniden doğuşun ve Nil taşkınlarının kutsal balıkçıl kuşu.</p><span class="rows__value">Zorluk 6</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../chaneque/">Önceki: Chaneque</a>
-            <a class="btn btn--secondary" href="../tepegoz/">Sonraki: Tepegöz</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../ammut/"><span class="benzer-kart__zorluk">Zorluk 6</span><b>Ammut (Ruh Yiyici)</b><span class="benzer-kart__ozet">Mısır yeraltı yargısında kalbi tüyten ağır gelenleri yutan; timsah, aslan ve su aygırı karışımı varlık.</span></a></li><li><a class="benzer-kart" href="../anzu/"><span class="benzer-kart__zorluk">Zorluk 6</span><b>Anzu</b><span class="benzer-kart__ozet">Sümer ve Akad mitolojisinde aslan başlı dev fırtına kuşu; Kader Tabletleri&#39;ni çalan gök canavarı.</span></a></li><li><a class="benzer-kart" href="../bennu/"><span class="benzer-kart__zorluk">Zorluk 6</span><b>Bennu (Mısır Anka Kuşu)</b><span class="benzer-kart__ozet">Antik Mısır mitolojisinde güneşin, yeniden doğuşun ve Nil taşkınlarının kutsal balıkçıl kuşu.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../chaneque/">Önceki: Chaneque</a>
+        <a class="btn btn--secondary" href="../jorogumo/">Sonraki: Jorogumo (Örümcek Kadın)</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -167,12 +171,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Tüylü Yılan Elçisi (Büyük boy göksel, yasal iyi)\nZS: 16 (doğal zırh) · CP: 97 (13d10+26) · Hız: 9 m, uçma 24 m\nGÜÇ 16 | ÇEV 18 | DAY 15 | ZEK 16 | BİL 18 | KAR 18\nZorluk: 6 (2.300 TP)\nDiller: Bölge dilleri ve kadim fısıltılar\n\nÖzellikler\n- Yalanı Sezer: Kendisine bilerek söylenen yalanları anında fark eder.\n- Rüzgâr Koruması: Menzilli sıradan ok/taş saldırıları ona karşı dezavantajlıdır.\n\nEylemler\n- Şafak Nefesi (Yenilenme 5–6): 9 m konide parlak ışık ve rüzgâr: ZD 15 Dayanıklılık kurtarması, başarısızlıkta 22 (5d8) ışınım hasarı ve 4,5 m itilme.\n- Kuyruk Sarması: Yakın silah saldırısı: +7 isabet, 12 (2d6+5) ezici hasar.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Tüylü Yılan Elçisi";
   const slug = "quetzalcoatl-elcisi";
-  const alt = "Maya ve Aztek · Dağ · Zorluk 6";
+  const alt = "Aztek · Dağ · Zorluk 6";
   const ozet = "Bilgelik, rüzgâr ve şafak sembolü Tüylü Yılan'ın (Quetzalcoatl / Kukulkan) mesajlarını taşıyan kanatlı göksel yılan.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

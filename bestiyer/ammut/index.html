@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -43,7 +46,6 @@
 <link rel="modulepreload" href="../../assets/moments/moments.js">
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
-
 
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/ammut/">
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -81,7 +82,8 @@
           <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/misir/">Mısır</a></p>
           <h1 id="h">Ammut (Ruh Yiyici): Mısır mitolojisi</h1>
           <p class="t-lead">Mısır yeraltı yargısında kalbi tüyten ağır gelenleri yutan; timsah, aslan ve su aygırı karışımı varlık.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--misir" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/ammut.jpg" alt="Ammut (Ruh Yiyici) illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Ammut (Ruh Yiyici) (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Ammit_BD.jpg" target="_blank" rel="noopener">BD_Weighing_of_the_Heart.jpg: Photographed by the British Museum; original artist unknown</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>6</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>16</dd></div>
@@ -91,14 +93,24 @@
           <p>Antik Mısır Ölüler Kitabı&#39;nda Ammut, yargı salonunda terazinin yanında bekleyen; başı timsah, ön gövdesi aslan, arka gövdesi su aygırı biçimli korkunç varlıktır. Adaletsiz ve ağır kalpleri yutarak ikinci ölümü getirir.</p>
           <p>Bir tanrı değil, adalet terazisinin ürkütücü infazcısıdır.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Ammut (Ruh Yiyici)</h2>
 <p class="statblock__type">Büyük iblis / canavar, yasal tarafsız</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>16 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>119 (14d10 + 42)</dd></div><div><dt>Hız</dt><dd>12 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>20</dd></div><div><dt>ÇEV</dt><dd>12</dd></div><div><dt>DAY</dt><dd>17</dd></div><div><dt>ZEK</dt><dd>8</dd></div><div><dt>BİL</dt><dd>15</dd></div><div><dt>KAR</dt><dd>11</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>16 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>119 (<button type="button" class="hz-chip" data-hz-zar="14d10+42" data-hz-ad="Ammut (Ruh Yiyici) · Can Zarı">14d10 + 42</button>)</dd></div><div><dt>Hız</dt><dd>12 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="119">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 119/119</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Ammut (Ruh Yiyici) · İnisiyatif">İnisiyatif +1</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+5" data-hz-ad="Ammut (Ruh Yiyici) · GÜÇ Testi">20</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Ammut (Ruh Yiyici) · ÇEV Testi">12</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Ammut (Ruh Yiyici) · DAY Testi">17</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Ammut (Ruh Yiyici) · ZEK Testi">8</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Ammut (Ruh Yiyici) · BİL Testi">15</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+0" data-hz-ad="Ammut (Ruh Yiyici) · KAR Testi">11</button></dd></div></dl>
 <p><b>Duyular.</b> Karanlık görüş 18 m, Pasif Algı 12</p><p><b>Zorluk.</b> 6 (2.300 TP)</p>
 <h3>Özellikler</h3><p><b>Suçluyu Sezer.</b> Yakınındaki yalan ve ağır suç niyetlerini sezer.</p>
-<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Ammut bir timsah ısırığı ve bir pençe saldırısı yapar.</p><p><b>Timsah Isırığı.</b> Yakın dövüş: isabet +8, 1,5 m. İsabet: 18 (2d12 + 5) delici hasar ve hedef kavranır (ZD 15).</p>
+<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Ammut bir timsah ısırığı ve bir pençe saldırısı yapar.</p><p><b>Timsah Isırığı.</b> Yakın dövüş: isabet +8, 1,5 m. İsabet: 18 (<button type="button" class="hz-chip" data-hz-zar="2d12+5" data-hz-ad="Ammut (Ruh Yiyici) · Timsah Isırığı">2d12 + 5</button>) delici hasar ve hedef kavranır (ZD 15).</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -118,45 +130,37 @@
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Eski bir yeraltı yargı salonunun mührü kırıldı; Ammut adaletsiz bir tiranın peşine düştü.</li><li>Oyuncular tapınaktan çıkmak için kendi vicdanlarını sınayan bir terazi odasından geçmek zorunda.</li><li>Bir nekromanser Ammut&#39;u çağırmaya çalışıyor; ayin tamamlanmadan durdurulmalı.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Eski bir yeraltı yargı salonunun mührü kırıldı; Ammut adaletsiz bir tiranın peşine düştü.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Oyuncular tapınaktan çıkmak için kendi vicdanlarını sınayan bir terazi odasından geçmek zorunda.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Bir nekromanser Ammut&#39;u çağırmaya çalışıyor; ayin tamamlanmadan durdurulmalı.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Antik Mısır Ölüler Kitabı (Book of the Dead). <a class="link" href="https://en.wikipedia.org/wiki/Ammit" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../anzu/">Anzu</a></span><p>Sümer ve Akad mitolojisinde aslan başlı dev fırtına kuşu; Kader Tabletleri&#39;ni çalan gök canavarı.</p><span class="rows__value">Zorluk 6</span></li><li><span class="rows__name"><a href="../bennu/">Bennu (Mısır Anka Kuşu)</a></span><p>Antik Mısır mitolojisinde güneşin, yeniden doğuşun ve Nil taşkınlarının kutsal balıkçıl kuşu.</p><span class="rows__value">Zorluk 6</span></li><li><span class="rows__name"><a href="../dag-iyesi/">Dağ İyesi</a></span><p>Altay ve Anadolu dağ kültünde geçitleri ve yaban hayatını koruyan kadim dağ ruhu.</p><span class="rows__value">Zorluk 6</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../sfenks/">Önceki: Büyük Sfenks</a>
-            <a class="btn btn--secondary" href="../serpopard/">Sonraki: Serpopard</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../anzu/"><span class="benzer-kart__zorluk">Zorluk 6</span><b>Anzu</b><span class="benzer-kart__ozet">Sümer ve Akad mitolojisinde aslan başlı dev fırtına kuşu; Kader Tabletleri&#39;ni çalan gök canavarı.</span></a></li><li><a class="benzer-kart" href="../bennu/"><span class="benzer-kart__zorluk">Zorluk 6</span><b>Bennu (Mısır Anka Kuşu)</b><span class="benzer-kart__ozet">Antik Mısır mitolojisinde güneşin, yeniden doğuşun ve Nil taşkınlarının kutsal balıkçıl kuşu.</span></a></li><li><a class="benzer-kart" href="../dag-iyesi/"><span class="benzer-kart__zorluk">Zorluk 6</span><b>Dağ İyesi</b><span class="benzer-kart__ozet">Altay ve Anadolu dağ kültünde geçitleri ve yaban hayatını koruyan kadim dağ ruhu.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../sfenks/">Önceki: Büyük Sfenks</a>
+        <a class="btn btn--secondary" href="../serpopard/">Sonraki: Serpopard</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -168,6 +172,32 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Ammut (Ruh Yiyici) (Büyük iblis / canavar, yasal tarafsız)\nZS: 16 (doğal zırh) · CP: 119 (14d10 + 42) · Hız: 12 m\nGÜÇ 20 | ÇEV 12 | DAY 17 | ZEK 8 | BİL 15 | KAR 11\nDuyular: Karanlık görüş 18 m, Pasif Algı 12\nZorluk: 6 (2.300 TP)\n\nÖzellikler\n- Suçluyu Sezer: Yakınındaki yalan ve ağır suç niyetlerini sezer.\n\nEylemler\n- Çoklu Saldırı: Ammut bir timsah ısırığı ve bir pençe saldırısı yapar.\n- Timsah Isırığı: Yakın dövüş: isabet +8, 1,5 m. İsabet: 18 (2d12 + 5) delici hasar ve hedef kavranır (ZD 15).\n\nNot: Homebrew, dengelenmedi.";

@@ -50,94 +50,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/ekipman/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -159,26 +71,33 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../">Araçlar</a></div>
     </nav>
-    <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
+    <div class="nav__actions"><a class="btn btn--primary btn--discord" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 <main id="top">
+  <style>
+    #ek-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 780px) { #ek-liste { grid-template-columns: 1fr; } }
+    #ek-liste > li { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line, rgba(255,255,255,.1)); border-top: 2px solid color-mix(in srgb, var(--p-accent, #e4002b) 45%, transparent); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 88%, transparent); }
+    #ek-liste .rows__value { order: -1; align-self: flex-start; font-size: 12px; font-weight: 700; font-family: var(--font-mono, monospace); padding: 2px 8px; border-radius: 999px; background: rgba(245,158,11,.14); color: #fbbf24; }
+    #ek-liste > li > p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--p-muted, #a6a29d); }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
+      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sahne/pf2e-kopru.jpg" alt="D&amp;D 5e SRD ekipman, silah ve zırh rehberi | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Carl_Blechen_-_Bau_der_Teufelsbr%C3%BCcke_(1833).jpg" target="_blank" rel="noopener">Carl Blechen</a></figcaption></figure>
       <div class="section-head">
         <p><a class="link" href="../">Tüm araçlar</a></p>
         <h1 id="h">D&amp;D 5e SRD ekipman, silah ve zırh rehberi</h1>
-        <p class="t-lead">50 temel SRD silahı, zırhı ve macera eşyası. Fiyat (ap: altın, gp: gümüş, bp: bakır), ağırlık ve özelliklere göre anında ara.</p>
+        <p class="t-lead">50 temel SRD silahı, zırhı ve macera eşyası. Fiyat (ap: altın, gp: gümüş, bp: bakır), ağırlık ve özelliklere göre ara; silah hasar zarlarına tıklayıp anında zar at.</p>
       </div>
-      <div class="btn-row" id="ek-kat-hap" role="tablist" aria-label="Ekipman kategorisi hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
+      <div class="btn-row" id="ek-kat-hap" role="group" aria-label="Ekipman kategorisi hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
       <form id="ekipman-form" class="form" novalidate>
-        <div class="field"><label for="ek-ara">Eşya veya özellik ara</label>
+        <div class="field field--full"><label for="ek-ara">Eşya veya özellik ara</label>
           <input id="ek-ara" type="search" autocomplete="off" placeholder="Örn. uzun kılıç, gizlilik, fener, iksir"></div>
-        <div class="field"><label for="ek-kat">Kategori</label>
+        <div class="field" hidden><label for="ek-kat">Kategori</label>
           <select id="ek-kat"></select></div>
       </form>
       <p class="t-small muted" id="ek-sayac" style="margin-top: var(--s-4);" aria-live="polite"></p>
@@ -187,25 +106,17 @@
     </div>
   </section>
 </main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -213,11 +124,13 @@
 </footer>
 <script type="module">
 import { KATEGORILER, ekipmanSuz, ekipmanSatirHtml } from '../../assets/tools/ekipman.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
 
 const $ = (id) => document.getElementById(id);
+hizliZarBagla($('ek-liste'));
 $('ek-kat').innerHTML = KATEGORILER.map((k) => `<option value="${k}">${k}</option>`).join('');
 if ($('ek-kat-hap')) {
-  $('ek-kat-hap').innerHTML = KATEGORILER.map((k, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-ek-kat="${k}" aria-selected="${i === 0 ? 'true' : 'false'}">${k}</button>`).join('');
+  $('ek-kat-hap').innerHTML = KATEGORILER.map((k, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-ek-kat="${k}" aria-pressed="${i === 0 ? 'true' : 'false'}">${k}</button>`).join('');
 }
 
 function hapGuncelle() {
@@ -225,16 +138,18 @@ function hapGuncelle() {
   for (const b of document.querySelectorAll('#ek-kat-hap button[data-ek-kat]')) {
     const sec = b.dataset.ekKat === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
+
+const zarlaHtml = (html, ad) => html.replace(/\b(\d+d(?:4|6|8|10|12|20)(?:\s*[+-]\s*\d+)?)\b/gi, (_, z) => `<button type="button" class="hz-chip" data-hz-zar="${z.replace(/\s+/g, '')}" data-hz-ad="${ad}">${z}</button>`);
 
 function ciz() {
   hapGuncelle();
   const liste = ekipmanSuz({ kat: $('ek-kat').value, ara: $('ek-ara').value });
   $('ek-sayac').textContent = `${liste.length} eşya gösteriliyor.`;
   $('ek-liste').innerHTML = liste.length
-    ? liste.map(ekipmanSatirHtml).join('')
+    ? liste.map((e) => zarlaHtml(ekipmanSatirHtml(e), e.ad)).join('')
     : '<li><span class="rows__name">Eşleşme yok</span><p>Farklı bir anahtar sözcük veya kategori dene.</p><span class="rows__value">0</span></li>';
 }
 

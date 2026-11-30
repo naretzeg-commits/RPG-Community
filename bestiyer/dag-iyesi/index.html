@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dağ İyesi: Türk ve Anadolu mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Dağ İyesi: Türk mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Altay ve Anadolu dağ kültünde geçitleri ve yaban hayatını koruyan kadim dağ ruhu.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dağ İyesi: Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/dag-iyesi/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/dag-iyesi/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Dağ İyesi: Türk ve Anadolu mitolojisi","description":"Altay ve Anadolu dağ kültünde geçitleri ve yaban hayatını koruyan kadim dağ ruhu.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/dag-iyesi/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Dağ İyesi: Türk ve Anadolu mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/dag-iyesi/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Dağ İyesi: Türk mitolojisi","description":"Altay ve Anadolu dağ kültünde geçitleri ve yaban hayatını koruyan kadim dağ ruhu.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/dag-iyesi/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Dağ İyesi: Türk mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/dag-iyesi/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,27 +79,38 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu</a></p>
-          <h1 id="h">Dağ İyesi: Türk ve Anadolu mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk/">Türk</a></p>
+          <h1 id="h">Dağ İyesi: Türk mitolojisi</h1>
           <p class="t-lead">Altay ve Anadolu dağ kültünde geçitleri ve yaban hayatını koruyan kadim dağ ruhu.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--turk-ve-anadolu" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/dag-iyesi.jpg" alt="Dağ İyesi illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Dağ İyesi (Art by <a class="link" href="https://www.deviantart.com/imagifyart/art/Stone-Titan-Sunset-1382594286" target="_blank" rel="noopener">imagifyart</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>6</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>17</dd></div>
             <div><dt>Can puanı</dt><dd>126</dd></div>
-            <div><dt>Hız</dt><dd>9 m, kazma 9 m</dd></div>
+            <div><dt>Hız</dt><dd>9 m</dd></div>
           </dl>
           <p>Türk topluluklarında yüksek dağlar kutsal sayılır ve her büyük dağın bir koruyucu sahibi (Dağ İyesi) olduğuna inanılır. Avcılar dağa çıkarken sessiz yürür, yüksek sesle konuşmaz ve gereğinden fazla avlanmazlardı.</p>
           <p>Anlatılarda Dağ İyesi kimi zaman ak sakallı dev bir yaşlı, kimi zaman kayayla bütünleşmiş bir gölge biçiminde görünür. Dağa saygı gösterenlere geçit açar, taşkınlık yapanların yolunu sisle ve kaya düşmesiyle keser.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Dağ İyesi</h2>
 <p class="statblock__type">Büyük element (koruyucu ruh), yasal tarafsız</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>17 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>126 (12d10 + 60)</dd></div><div><dt>Hız</dt><dd>9 m, kazma 9 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>20</dd></div><div><dt>ÇEV</dt><dd>8</dd></div><div><dt>DAY</dt><dd>20</dd></div><div><dt>ZEK</dt><dd>11</dd></div><div><dt>BİL</dt><dd>15</dd></div><div><dt>KAR</dt><dd>12</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>17 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>126 (<button type="button" class="hz-chip" data-hz-zar="12d10+60" data-hz-ad="Dağ İyesi · Can Zarı">12d10 + 60</button>)</dd></div><div><dt>Hız</dt><dd>9 m, kazma 9 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="126">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 126/126</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Dağ İyesi · İnisiyatif">İnisiyatif -1</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+5" data-hz-ad="Dağ İyesi · GÜÇ Testi">20</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Dağ İyesi · ÇEV Testi">8</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+5" data-hz-ad="Dağ İyesi · DAY Testi">20</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+0" data-hz-ad="Dağ İyesi · ZEK Testi">11</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Dağ İyesi · BİL Testi">15</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Dağ İyesi · KAR Testi">12</button></dd></div></dl>
 <p><b>Hasar direnci.</b> Büyüsüz silahlardan ezici, delici, kesici</p><p><b>Durum bağışıklığı.</b> Zehirlenmiş, taşlaşmış, felç</p><p><b>Duyular.</b> Sarsıntı duyusu 18 m, karanlık görüş 18 m, Pasif Algı 12</p><p><b>Zorluk.</b> 6 (2.300 TP)</p>
 <h3>Özellikler</h3><p><b>Kaya Geçişi.</b> Dağ İyesi işlenmemiş taş ve toprağın içinden iz bırakmadan geçebilir.</p>
-<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Dağ İyesi iki yumruk darbesi yapar.</p><p><b>Taş Yumruk.</b> Yakın dövüş silah saldırısı: isabet +8, erişim 3 m, tek hedef. İsabet: 14 (2d8 + 5) ezici hasar.</p><p><b>Kaya Düşürme (5–6 ile yenilenir).</b> 18 m içindeki 3 m yarıçaplı alana taş yağar; alandaki her canlı ZD 15 Çeviklik kurtarması yapar, başarısızsa 21 (6d6) ezici hasar alır (başarılıda yarısı).</p>
+<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Dağ İyesi iki yumruk darbesi yapar.</p><p><b>Taş Yumruk.</b> Yakın dövüş silah saldırısı: isabet +8, erişim 3 m, tek hedef. İsabet: 14 (<button type="button" class="hz-chip" data-hz-zar="2d8+5" data-hz-ad="Dağ İyesi · Taş Yumruk">2d8 + 5</button>) ezici hasar.</p><p><b>Kaya Düşürme (5–6 ile yenilenir).</b> 18 m içindeki 3 m yarıçaplı alana taş yağar; alandaki her canlı ZD 15 Çeviklik kurtarması yapar, başarısızsa 21 (<button type="button" class="hz-chip" data-hz-zar="6d6" data-hz-ad="Dağ İyesi · Kaya Düşürme (5–6 ile yenilenir)">6d6</button>) ezici hasar alır (başarılıda yarısı).</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -106,57 +118,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;dag-iyesi&quot;,&quot;ad&quot;:&quot;Dağ İyesi&quot;,&quot;url&quot;:&quot;bestiyer/dag-iyesi/&quot;,&quot;satirlar&quot;:[&quot;Türk ve Anadolu mitolojisi&quot;,&quot;Zorluk 6&quot;,&quot;ZS 17, CP 126, Hız 9 m, kazma 9 m&quot;],&quot;ozet&quot;:&quot;Altay ve Anadolu dağ kültünde geçitleri ve yaban hayatını koruyan kadim dağ ruhu.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;dag-iyesi&quot;,&quot;ad&quot;:&quot;Dağ İyesi&quot;,&quot;url&quot;:&quot;bestiyer/dag-iyesi/&quot;,&quot;satirlar&quot;:[&quot;Türk mitolojisi&quot;,&quot;Zorluk 6&quot;,&quot;ZS 17, CP 126, Hız 9 m, kazma 9 m&quot;],&quot;ozet&quot;:&quot;Altay ve Anadolu dağ kültünde geçitleri ve yaban hayatını koruyan kadim dağ ruhu.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=dag-iyesi">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Türk ve Anadolu · Çevre: Deniz ve Su · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Türk · Çevre: Deniz ve Su · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Dağ geçidinde açılan yeni maden ocağından sonra her sabah aynı noktaya kaya düşüyor; işçiler çalışmayı bıraktı.</li><li>Tipide kaybolan bir grup yolcu, taş gibi hareketsiz duran dev bir figürün gösterdiği patikayla kurtuluyor.</li><li>Bölgedeki kaçak avcıları durdurmak için Dağ İyesi&#39;nin güvenini kazanmak gerekiyor.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Dağ geçidinde açılan yeni maden ocağından sonra her sabah aynı noktaya kaya düşüyor; işçiler çalışmayı bıraktı.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Tipide kaybolan bir grup yolcu, taş gibi hareketsiz duran dev bir figürün gösterdiği patikayla kurtuluyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Bölgedeki kaçak avcıları durdurmak için Dağ İyesi&#39;nin güvenini kazanmak gerekiyor.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Abdülkadir İnan, Tarihte ve Bugün Şamanizm; Altay dağ kültü. <a class="link" href="https://tr.wikipedia.org/wiki/%C4%B0ye" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../ammut/">Ammut (Ruh Yiyici)</a></span><p>Mısır yeraltı yargısında kalbi tüyten ağır gelenleri yutan; timsah, aslan ve su aygırı karışımı varlık.</p><span class="rows__value">Zorluk 6</span></li><li><span class="rows__name"><a href="../anzu/">Anzu</a></span><p>Sümer ve Akad mitolojisinde aslan başlı dev fırtına kuşu; Kader Tabletleri&#39;ni çalan gök canavarı.</p><span class="rows__value">Zorluk 6</span></li><li><span class="rows__name"><a href="../bennu/">Bennu (Mısır Anka Kuşu)</a></span><p>Antik Mısır mitolojisinde güneşin, yeniden doğuşun ve Nil taşkınlarının kutsal balıkçıl kuşu.</p><span class="rows__value">Zorluk 6</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../yel-iyesi/">Önceki: Yel İyesi</a>
-            <a class="btn btn--secondary" href="../carsamba-karisi/">Sonraki: Çarşamba Karısı</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../ammut/"><span class="benzer-kart__zorluk">Zorluk 6</span><b>Ammut (Ruh Yiyici)</b><span class="benzer-kart__ozet">Mısır yeraltı yargısında kalbi tüyten ağır gelenleri yutan; timsah, aslan ve su aygırı karışımı varlık.</span></a></li><li><a class="benzer-kart" href="../anzu/"><span class="benzer-kart__zorluk">Zorluk 6</span><b>Anzu</b><span class="benzer-kart__ozet">Sümer ve Akad mitolojisinde aslan başlı dev fırtına kuşu; Kader Tabletleri&#39;ni çalan gök canavarı.</span></a></li><li><a class="benzer-kart" href="../bennu/"><span class="benzer-kart__zorluk">Zorluk 6</span><b>Bennu (Mısır Anka Kuşu)</b><span class="benzer-kart__ozet">Antik Mısır mitolojisinde güneşin, yeniden doğuşun ve Nil taşkınlarının kutsal balıkçıl kuşu.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../yel-iyesi/">Önceki: Yel İyesi</a>
+        <a class="btn btn--secondary" href="../carsamba-karisi/">Sonraki: Çarşamba Karısı</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -168,12 +172,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Dağ İyesi (Büyük element (koruyucu ruh), yasal tarafsız)\nZS: 17 (doğal zırh) · CP: 126 (12d10 + 60) · Hız: 9 m, kazma 9 m\nGÜÇ 20 | ÇEV 8 | DAY 20 | ZEK 11 | BİL 15 | KAR 12\nHasar direnci: Büyüsüz silahlardan ezici, delici, kesici\nDurum bağışıklığı: Zehirlenmiş, taşlaşmış, felç\nDuyular: Sarsıntı duyusu 18 m, karanlık görüş 18 m, Pasif Algı 12\nZorluk: 6 (2.300 TP)\n\nÖzellikler\n- Kaya Geçişi: Dağ İyesi işlenmemiş taş ve toprağın içinden iz bırakmadan geçebilir.\n\nEylemler\n- Çoklu Saldırı: Dağ İyesi iki yumruk darbesi yapar.\n- Taş Yumruk: Yakın dövüş silah saldırısı: isabet +8, erişim 3 m, tek hedef. İsabet: 14 (2d8 + 5) ezici hasar.\n- Kaya Düşürme (5–6 ile yenilenir): 18 m içindeki 3 m yarıçaplı alana taş yağar; alandaki her canlı ZD 15 Çeviklik kurtarması yapar, başarısızsa 21 (6d6) ezici hasar alır (başarılıda yarısı).\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Dağ İyesi";
   const slug = "dag-iyesi";
-  const alt = "Türk ve Anadolu · Deniz ve Su · Zorluk 6";
+  const alt = "Türk · Deniz ve Su · Zorluk 6";
   const ozet = "Altay ve Anadolu dağ kültünde geçitleri ve yaban hayatını koruyan kadim dağ ruhu.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

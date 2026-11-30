@@ -8,14 +8,23 @@ $('am-katmanlar').innerHTML = KATMANLAR.map((k) => `<div class="field field--ful
 $('am-hazir').innerHTML = HAZIR.map((h, i) => `<button type="button" class="btn btn--secondary" data-h="${i}">${esc(h.ad)}</button>`).join('');
 
 const deger = (id) => Number($('am-' + id).value) / 100;
-function uygula(id) {
+function uygula(id, elle = false) {
   const v = Number($('am-' + id).value);
   $('am-' + id + '-o').textContent = String(v);
   $('am-' + id).closest('.am-satir')?.classList.toggle('am-satir--aktif', v > 0);
+  if (elle) {
+    for (const btn of $('am-hazir').querySelectorAll('[data-h]')) btn.className = 'btn btn--secondary';
+    if ($('am-aktif-ad')) $('am-aktif-ad').textContent = 'Ortam: Özel karışım';
+  }
   if (motor) motor.ayarla(id, deger(id));
 }
-for (const k of KATMANLAR) $('am-' + k.id).addEventListener('input', () => uygula(k.id));
-$('am-genel').addEventListener('input', () => { if (motor) motor.ana(Number($('am-genel').value) / 100); });
+for (const k of KATMANLAR) $('am-' + k.id).addEventListener('input', () => uygula(k.id, true));
+$('am-genel').addEventListener('input', () => {
+  const v = Number($('am-genel').value);
+  if ($('am-genel-o')) $('am-genel-o').textContent = String(v);
+  $('am-genel').closest('.am-satir')?.classList.toggle('am-satir--aktif', v > 0);
+  if (motor) motor.ana(v / 100);
+});
 
 $('am-hazir').addEventListener('click', (e) => {
   const b = e.target.closest('[data-h]');

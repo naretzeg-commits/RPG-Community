@@ -11,11 +11,11 @@ export const SRD_SEVIYE_SINIFLAR = [
   { ad: 'Druid', zar: 'd8', ortCan: 5, coklu: 'Bilgelik 13', altSinif: 2, ekstraSaldiri: null, buyu: 'Tam büyücü (1–9. sv)', asi: [4, 8, 12, 16, 19] },
   { ad: 'Savaşçı (Fighter)', zar: 'd10', ortCan: 6, coklu: 'Güç 13 veya Çeviklik 13', altSinif: 3, ekstraSaldiri: 5, buyu: 'Yok (SRD Şampiyon)', asi: [4, 6, 8, 12, 14, 16, 19] },
   { ad: 'Keşiş (Monk)', zar: 'd8', ortCan: 5, coklu: 'Çeviklik 13 ve Bilgelik 13', altSinif: 3, ekstraSaldiri: 5, buyu: 'Yok (Ki puanı)', asi: [4, 8, 12, 16, 19] },
-  { ad: 'Şövalye (Paladin)', zar: 'd10', ortCan: 6, coklu: 'Güç 13 ve Karizma 13', altSinif: 3, ekstraSaldiri: 5, buyu: 'Yarım büyücü (2. sv\'den)', asi: [4, 8, 12, 16, 19] },
+  { ad: 'Paladin', zar: 'd10', ortCan: 6, coklu: 'Güç 13 ve Karizma 13', altSinif: 3, ekstraSaldiri: 5, buyu: 'Yarım büyücü (2. sv\'den)', asi: [4, 8, 12, 16, 19] },
   { ad: 'Korucu (Ranger)', zar: 'd10', ortCan: 6, coklu: 'Çeviklik 13 ve Bilgelik 13', altSinif: 3, ekstraSaldiri: 5, buyu: 'Yarım büyücü (2. sv\'den)', asi: [4, 8, 12, 16, 19] },
   { ad: 'Düzenbaz (Rogue)', zar: 'd8', ortCan: 5, coklu: 'Çeviklik 13', altSinif: 3, ekstraSaldiri: null, buyu: 'Yok (Sinsi Saldırı artar)', asi: [4, 8, 10, 12, 16, 19] },
-  { ad: 'Efsuncu (Sorcerer)', zar: 'd6', ortCan: 4, coklu: 'Karizma 13', altSinif: 1, ekstraSaldiri: null, buyu: 'Tam büyücü (1–9. sv)', asi: [4, 8, 12, 16, 19] },
-  { ad: 'Antlaşmacı (Warlock)', zar: 'd8', ortCan: 5, coklu: 'Karizma 13', altSinif: 1, ekstraSaldiri: null, buyu: 'Antlaşma Büyüsü (kısa dinlenmede yenilenir)', asi: [4, 8, 12, 16, 19] },
+  { ad: 'Sihirbaz (Sorcerer)', zar: 'd6', ortCan: 4, coklu: 'Karizma 13', altSinif: 1, ekstraSaldiri: null, buyu: 'Tam büyücü (1–9. sv)', asi: [4, 8, 12, 16, 19] },
+  { ad: 'Büyübağlı (Warlock)', zar: 'd8', ortCan: 5, coklu: 'Karizma 13', altSinif: 1, ekstraSaldiri: null, buyu: 'Antlaşma Büyüsü (kısa dinlenmede yenilenir)', asi: [4, 8, 12, 16, 19] },
   { ad: 'Büyücü (Wizard)', zar: 'd6', ortCan: 4, coklu: 'Zekâ 13', altSinif: 2, ekstraSaldiri: null, buyu: 'Tam büyücü (1–9. sv)', asi: [4, 8, 12, 16, 19] },
 ];
 

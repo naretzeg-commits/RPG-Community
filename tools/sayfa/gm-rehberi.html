@@ -1,3 +1,10 @@
+  <style>
+    .rehber-kartlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 780px) { .rehber-kartlar { grid-template-columns: 1fr; } }
+    .rehber-kartlar > li { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line, rgba(255,255,255,.1)); border-top: 3px solid var(--p-accent, #e4002b); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 88%, transparent); }
+    .rehber-kartlar .rows__value { order: -1; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--p-accent, #e4002b) 16%, transparent); color: var(--p-ink, #f1efec); }
+    .rehber-kartlar > li > p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--p-muted, #a6a29d); }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="section-head">
@@ -23,7 +30,7 @@
           <text x="492" y="84" font-size="12" opacity="0.78">Kurala takılma, hikâyeyi sürdür</text>
         </g>
       </svg>
-      <ul class="rows">
+      <ul class="rows rehber-kartlar">
         <li><span class="rows__name">1. Hikâye değil, durum hazırla</span><p>Oyuncuların ne yapacağını tahmin etmeye çalışma. Kimin ne istediğini ve müdahale edilmezse ne olacağını yaz; gerisi masada doğar.</p><span class="rows__value">Hazırlık</span></li>
         <li><span class="rows__name">2. İlk 15 dakikada zar attır</span><p>Uzun dünya tarihi monologları yerine oyuncuları hemen bir kararın veya ufak bir tehlikenin ortasına bırak.</p><span class="rows__value">Ritim</span></li>
         <li><span class="rows__name">3. Kurala takılınca akışı seç</span><p>Bir kuralı bilmiyorsan 10 saniyede makul bir karar ver, oyuna devam et; kitaba oturum sonrasında bakarsın.</p><span class="rows__value">Akış</span></li>

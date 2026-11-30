@@ -3,11 +3,38 @@ import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-akt
 
 const $ = (id) => document.getElementById(id);
 $('dk-tur').innerHTML = DUKKAN_TURLERI.map((t) => `<option value="${t}">${t}</option>`).join('');
+if ($('dk-tur-hap')) {
+  $('dk-tur-hap').innerHTML = DUKKAN_TURLERI.map((t, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-dk-tur="${t}" aria-pressed="${i === 0 ? 'true' : 'false'}">${t}</button>`).join('');
+  $('dk-tur-hap').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-dk-tur]');
+    if (!b) return;
+    $('dk-tur').value = b.dataset.dkTur;
+    uret();
+  });
+}
+
+function dukkanFoto(tur) {
+  const s = String(tur || '').toLowerCase();
+  if (s.includes('demir') || s.includes('silah')) return '../../img/pd/savasci.jpg';
+  if (s.includes('simya') || s.includes('büyü') || s.includes('iksir')) return '../../img/pd/buyucu.jpg';
+  if (s.includes('han') || s.includes('meyhane') || s.includes('taverna')) return '../../img/portre/hanci.jpg';
+  return '../../img/hazine-ganimet.jpg';
+}
 
 let son = null;
+function hapGuncelle() {
+  const v = $('dk-tur').value;
+  for (const b of document.querySelectorAll('#dk-tur-hap button[data-dk-tur]')) {
+    const sec = b.dataset.dkTur === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
+  }
+}
 function uret() {
+  hapGuncelle();
   son = dukkanUret({ tur: $('dk-tur').value });
-  $('dk-kart').innerHTML = dukkanHtml(son);
+  const img = `<img class="gv-kart__img io-giris-anim" src="${dukkanFoto(son.tur)}" alt="${son.tur} klasik kamu malı illüstrasyonu" width="640" height="200" loading="lazy">`;
+  $('dk-kart').innerHTML = img + dukkanHtml(son);
 }
 
 $('dukkan-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); uret(); });

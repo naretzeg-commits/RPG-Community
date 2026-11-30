@@ -79,22 +79,27 @@ const bestiyerVikipedi = bestiyerVeri.filter((x) => /wikipedia.org/.test(x.kayna
 const bestiyerUyarili = bestiyerVeri.filter((x) => x.kaynakUyari).length;
 const hakkindaGovde = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h1 id="h">Hakkında: RPG Community nedir?</h1>
-          <p class="t-lead">RPG Community, Türkçe FRP ve RPG meraklılarının Discord sunucusu. Bu site o topluluğun açık, ücretsiz ve kayıt gerektirmeyen yüzü: yeni oyuncunun ilk masasını bulması, oyun yöneticisinin hazırlığını kısaltması ve kulüplerin birbirini bulması için.</p>
-          <p>Sunucuda masaüstü FRP, dijital RPG ve yazılı RP oynayan yaklaşık 2.400 üye var. Site bu üyelerin en çok sorduğu şeyleri tek yerde toplar.</p>
-          <div class="btn-row">
+      <div class="detay-hero" style="margin-bottom: var(--s-5);">
+        <img class="detay-hero__img" src="../img/foto/hakkinda-kamp.jpg" alt="Nemrut Dağı günbatımı, RPG Community hakkında" width="640" height="480" loading="eager">
+        <div class="detay-hero__ic">
+          <h1 id="h">RPG Community nedir?</h1>
+          <p class="t-lead">2.400+ üyeli Türkçe FRP ve RPG topluluğunun açık, ücretsiz ve kayıt gerektirmeyen yüzü.</p>
+          <div class="btn-row" style="margin-top: var(--s-3);">
             <a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a>
             <a class="btn btn--secondary" href="../araclar/baslangic/">İlk oyun başlangıç kiti</a>
           </div>
+        </div>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6 prose">
+          <p>Sunucuda masaüstü FRP, dijital RPG ve yazılı RP oynayan yaklaşık 2.400 üye var. Site bu üyelerin en çok sorduğu şeyleri ve hazırlık araçlarını tek yerde toplar.</p>
         </div>
         <div class="span-6 start-7">
           <div class="ui ui-panel statblock">
             <p class="statblock__name">Kısaca bu site</p>
             <p class="statblock__type">Neyi yapıyor, neyi yapmıyor</p>
             <p><b>Yapıyor.</b> Türk mitolojisi bestiyeri, D&amp;D 5e araçları, kulüp haritası, kulüpler için duyuru ve etkinlik defteri, Discord oyun ilanları.</p>
-            <p><b>Yapmıyor.</b> Oyun oynatmıyor, hesap istemiyor, reklam göstermiyor, izleme çerezi kullanmıyor.</p>
+            <p><b>Yapmıyor.</b> Hesap istemiyor, reklam göstermiyor, izleme çerezi kullanmıyor.</p>
             <p><b>Veri.</b> Araçlara yazdıkların yalnızca tarayıcında kalır, bize ulaşmaz.</p>
           </div>
         </div>
@@ -103,14 +108,19 @@ const hakkindaGovde = `  <section class="section page-top" aria-labelledby="h">
   </section>
   <section class="section" id="icerik-ilkeleri" aria-labelledby="ilke-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="ilke-h">İçerik ilkelerimiz. <span class="muted">Sana güvenmen için söz verdiklerimiz.</span></h2></div>
-      <ul class="rows">
-        <li><span class="rows__name">Kaynak göstermek</span><p>Kulüp ve efsane kayıtlarında herkese açık kaynak bağlantısı var. Bestiyerde 100 varlıktan ${bestiyerBaglantili} tanesinde kaynak bağlantısı var (${bestiyerVikipedi} tanesi yalnızca konunun genel tanımı için Vikipedi maddesine gider), kalanında yalnızca kaynak künyesi yazıyor ve bunu varlık sayfasında belirtiyoruz. ${bestiyerUyarili} varlığın adı ya da anlatısı güvenilir bir kaynakta doğrulanamadı, bu sayfalarda açık bir kaynak uyarısı var. Kaynağı doğrulayamadığımız kulüp ve efsane bilgisini eklemiyoruz.</p><span class="rows__value">Kural</span></li>
-        <li><span class="rows__name">Açık lisans</span><p>Oyun kuralı içeriği yalnızca açık lisanslı SRD ve benzeri kaynaklardan gelir. Atıflar <a href="../gizlilik/">Gizlilik ve lisanslar</a> sayfasında.</p><span class="rows__value">Kural</span></li>
-        <li><span class="rows__name">Özgün metin</span><p>Mitoloji varlıklarının hikâyeleri ve macera kancaları bu site için yazıldı. Başkasının çevirisini kopyalamıyoruz, kaynağına bağlantı veriyoruz.</p><span class="rows__value">Kural</span></li>
-        <li><span class="rows__name">Kişisel veri yok</span><p>Kulüp haritasında yalnızca kulübün herkese açık bilgisi var. Üye adı, telefon ya da adres tutmuyoruz.</p><span class="rows__value">Kural</span></li>
-        <li><span class="rows__name">Dengelenmedi</span><p>Bestiyerdeki istatistikler oyun testinden geçmedi. Masana göre ayarlamak sana kalıyor, bunu sayfalarda söylüyoruz.</p><span class="rows__value">Açıklık</span></li>
-      </ul>
+      <details class="rehber-detay">
+        <summary id="ilke-h">İçerik ilkelerimiz (Kaynak, açık lisans ve hazırlama şeffaflığı)</summary>
+        <div class="rehber-detay__ic">
+          <ul class="rows">
+            <li><span class="rows__name">Kaynak göstermek</span><p>Kulüp ve efsane kayıtlarında herkese açık kaynak bağlantısı var. Bestiyerde ${bestiyerVeri.length} varlıktan ${bestiyerBaglantili} tanesinde kaynak bağlantısı var (${bestiyerVikipedi} tanesi genel tanım için Vikipedi maddesine gider). ${bestiyerUyarili} varlıkta açık kaynak uyarısı bulunur.</p><span class="rows__value">Kural</span></li>
+            <li><span class="rows__name">Açık lisans</span><p>Oyun kuralı içeriği yalnızca açık lisanslı SRD ve benzeri kaynaklardan gelir. Atıflar <a href="../gizlilik/">Gizlilik ve lisanslar</a> sayfasında.</p><span class="rows__value">Kural</span></li>
+            <li><span class="rows__name">Özgün metin</span><p>Mitoloji varlıklarının hikâyeleri ve macera kancaları bu site için yazıldı.</p><span class="rows__value">Kural</span></li>
+            <li><span class="rows__name">Kişisel veri yok</span><p>Kulüp haritasında yalnızca kulübün herkese açık bilgisi var. Üye adı, telefon ya da adres tutmuyoruz.</p><span class="rows__value">Kural</span></li>
+            <li><span class="rows__name">Nasıl hazırlandı</span><p>Bestiyer metinleri, araçlar ve macera çevirileri yapay zekâ yardımıyla hazırlandı; folklor okuyucusu doğrulamadı. Yanlış gördüğün yeri bize yaz.</p><span class="rows__value">Açıklık</span></li>
+            <li><span class="rows__name">Dengelenmedi</span><p>Bestiyerdeki istatistikler oyun testinden geçmedi; masana göre ayarlayabilirsin.</p><span class="rows__value">Açıklık</span></li>
+          </ul>
+        </div>
+      </details>
     </div>
   </section>
   <section class="section" id="ulasin" aria-labelledby="ulas-h">
@@ -128,7 +138,7 @@ const hakkindaGovde = `  <section class="section page-top" aria-labelledby="h">
         <div class="span-6 start-7 prose">
           <h2>Sitede neler var?</h2>
           <ul>
-            <li><a class="link" href="../bestiyer/">Mitoloji bestiyeri</a>: 100 varlık, D&amp;D 5e istatistikleriyle</li>
+            <li><a class="link" href="../bestiyer/">Mitoloji bestiyeri</a>: ${bestiyerVeri.length} varlık, D&amp;D 5e istatistikleriyle</li>
             <li><a class="link" href="../araclar/">Araçlar</a>: karakter, zar, harita, hazine, NPC ve daha fazlası</li>
             <li><a class="link" href="../kulliyat/">Külliyat</a>: kült RPG'lere Türkçe giriş</li>
             <li><a class="link" href="../kulupler/">Kulüpler</a>: Türkiye FRP kulüpleri haritası</li>
@@ -179,7 +189,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
     <div class="wrap">
       <div class="section-head">
         <h1 id="h">Site haritası ve tam dizin</h1>
-        <p class="t-lead">100 mitoloji varlığı (11 kategori), 61 RPG Külliyatı yapımı (4 dal + tarihçe), 57 ücretsiz araç ve Türkiye FRP kulüpleri tek sayfada.</p>
+        <p class="t-lead">${bestiyerVeri.length} mitoloji varlığı (11 kategori), 61 RPG Külliyatı yapımı (4 dal + tarihçe), 57 ücretsiz araç ve Türkiye FRP kulüpleri tek sayfada.</p>
       </div>
       <div class="grid grid--top">
         <div class="span-6 prose">
@@ -189,7 +199,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
             <li><a class="link" href="../duyurular/">Canlı Discord Oyun Duyuruları (#oyun-duyurusu)</a></li>
             <li><a class="link" href="../rp-arsivi/">Yazılı RP Arşivi ve Vitrini (Discord / Telegram / Facebook)</a></li>
             <li><a class="link" href="../homebrew/">Topluluk Homebrew Vitrini (Kategorili)</a></li>
-            <li><a class="link" href="../bestiyer/">Dünya ve Türk Mitolojisi Bestiyeri (100 varlık)</a></li>
+            <li><a class="link" href="../bestiyer/">Dünya ve Türk Mitolojisi Bestiyeri (${bestiyerVeri.length} varlık)</a></li>
             <li><a class="link" href="../kulliyat/">RPG Külliyatı (60 yapım + 4 dal)</a></li>
             <li><a class="link" href="../kulliyat/tarihce/">RPG Tarihi Zaman Çizelgesi (1974–2025)</a></li>
             <li><a class="link" href="../kulupler/">Türkiye FRP Kulüpleri Haritası</a></li>
@@ -199,19 +209,21 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
             <li><a class="link" href="../efsaneler/">Anadolu efsane haritası</a></li>
             <li><a class="link" href="../gizlilik/">Gizlilik ve Açık Lisanslar</a></li>
           </ul>
-          <h2>11 Mitoloji Kategorisi</h2>
+          <h2>14 Mitoloji Kategorisi</h2>
           <ul>
-            <li><a class="link" href="../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu (50)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/turk/">Türk Mitolojisi (50)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/anadolu/">Anadolu (5)</a></li>
             <li><a class="link" href="../bestiyer/mitoloji/mezopotamya/">Mezopotamya (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/yunan-ve-ege/">Yunan ve Ege (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/yunan/">Yunan Mitolojisi (5)</a></li>
             <li><a class="link" href="../bestiyer/mitoloji/iskandinav/">İskandinav (5)</a></li>
             <li><a class="link" href="../bestiyer/mitoloji/slav/">Slav (5)</a></li>
             <li><a class="link" href="../bestiyer/mitoloji/misir/">Mısır (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/japon-yokai/">Japon / Yokai (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/japon-yokai/">Japon / Yokai (10)</a></li>
             <li><a class="link" href="../bestiyer/mitoloji/kelt/">Kelt (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/pers-ve-iran/">Pers ve İran (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/afrika/">Afrika (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/maya-ve-aztek/">Maya ve Aztek (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/pers/">Pers Mitolojisi (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/afrika/">Afrika Mitolojisi (10)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/maya/">Maya Mitolojisi (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/aztek/">Aztek Mitolojisi (5)</a></li>
           </ul>
         </div>
         <div class="span-6 start-7 prose">
@@ -243,7 +255,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
 
 writeFileSync('site-haritasi/index.html', kabuk({
   baslik: 'Site haritası ve tam dizin | RPG Community',
-  aciklama: 'RPG Community tam dizini: 11 mitoloji kategorisi, 4 RPG Külliyatı dalı, 57 ücretsiz araç, kulüpler ve klavye kısayolları.',
+  aciklama: 'RPG Community tam dizini: 14 mitoloji kategorisi, 4 RPG Külliyatı dalı, 57 ücretsiz araç, kulüpler ve klavye kısayolları.',
   og: 'Site haritası',
   govde: siteHaritasiGovde,
   kok: '../',
@@ -251,23 +263,37 @@ writeFileSync('site-haritasi/index.html', kabuk({
 
 // 2c. duyurular/index.html (Canlı Discord #oyun-duyurusu ilan akışı)
 mkdirSync('duyurular', { recursive: true });
-const duyurularGovde = `  <section class="section page-top" aria-labelledby="h">
+const duyurularGovde = `  <style>
+    html.acik-tema .dc{background:#fff;border-color:rgba(20,20,20,.14);color:#18181b}
+    html.acik-tema .dc__bas{background:#f3f0e8;border-color:rgba(20,20,20,.1)}
+    html.acik-tema .dc__mesaj{border-color:rgba(20,20,20,.08)}
+    html.acik-tema .dc__govde a{color:#b91c1c}
+    .dc__alt-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+    .dc__mesaj .dc__dugme{margin-top:0;font-size:12px;padding:5px 12px;min-height:32px}
+    #dy-haplar{min-height:96px;align-content:flex-start}
+    #dy-liste{min-height:460px}
+    @media(min-width:720px){#dy-haplar{min-height:52px}}
+  </style>
+  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <div class="section-head">
-        <p><a class="link" href="../index.html">Ana sayfa</a></p>
-        <h1 id="h">Canlı Discord oyun duyuruları</h1>
-        <p class="t-lead">RPG Community Discord sunucusundaki <code>#oyun-duyurusu</code> kanalından her 30 dakikada bir otomatik çekilen güncel masa ve one-shot ilanları.</p>
-        <div class="btn-row" style="margin-top: var(--s-3);">
-          <a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl ve masaya başvur</a>
-          <a class="btn btn--secondary" href="../araclar/senaryolar/">Hazır Senaryo</a>
+      <div class="detay-hero" style="margin-bottom: var(--s-4);">
+        <img class="detay-hero__img" src="../img/foto/duyuru-masa.jpg" alt="Masaüstü FRP zarları, canlı oyun duyuruları" width="640" height="360" loading="eager">
+        <div class="detay-hero__ic">
+          <p class="t-small"><a class="link" href="../index.html">Ana sayfa</a></p>
+          <h1 id="h">Canlı Discord oyun duyuruları</h1>
+          <p class="t-lead">Sunucudaki <code>#oyun-duyurusu</code> kanalından otomatik çekilen güncel masa ve one-shot ilanları.</p>
+          <div class="btn-row" style="margin-top: var(--s-3);">
+            <a class="btn btn--primary btn--discord" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl ve başvur</a>
+            <a class="btn btn--secondary" href="../araclar/senaryolar/">Hazır Senaryo</a>
+          </div>
         </div>
       </div>
-      <div class="btn-row" id="dy-haplar" role="tablist" aria-label="Sistem hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
+      <div class="btn-row" id="dy-haplar" role="group" aria-label="Sistem hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
       <form id="dy-form" class="form" style="margin-bottom: var(--s-4);" novalidate>
-        <div class="field"><label for="dy-sistem">Sistem</label>
+        <div class="field" hidden><label for="dy-sistem">Sistem</label>
           <select id="dy-sistem"><option value="Tümü">Tümü</option></select></div>
-        <div class="field"><label for="dy-ara">İlanlarda ara</label>
-          <input id="dy-ara" type="search" autocomplete="off" placeholder="Örn. D&amp;D, Shadowdark, one-shot, cumartesi, text rp"></div>
+        <div class="field field--full"><label for="dy-ara">İlanlarda ara</label>
+          <input id="dy-ara" type="search" autocomplete="off" placeholder="Örn. D&amp;D, Shadowdark, one-shot, text rp"></div>
       </form>
       <p class="t-small muted" id="dy-durum" style="margin-bottom: var(--s-3);" aria-live="polite">İlanlar yükleniyor...</p>
       <div class="dc" role="region" aria-label="Discord #oyun-duyurusu kanalı"><div class="dc__bas"><span class="dc__hash" aria-hidden="true">#</span><b>oyun-duyurusu</b><span class="dc__alt">Açık masalar ve one-shot ilanları</span></div><ul class="dc__liste" id="dy-liste" aria-live="polite"></ul></div>
@@ -297,7 +323,7 @@ function ciz() {
         const url = /^https:\\/\\/discord\\.(com|gg)\\//.test(m.url || '') ? m.url : 'https://discord.gg/W9HGQgy';
         const rozet = [m.sistem, m.format].filter(Boolean).join(' · ');
         const ad = String(m.yazar || 'Üye');
-        return '<li class="dc__mesaj"><span class="dc__avatar" aria-hidden="true">' + esc(ad.trim().charAt(0).toUpperCase() || '?') + '</span><div class="dc__govde"><p class="dc__ust"><b>' + esc(ad) + '</b><time>' + esc(t) + '</time></p><p><a href="' + esc(url) + '" rel="noopener"><b>' + esc(m.baslik) + '</b></a></p><p>' + esc(m.ozet) + '</p>' + (rozet ? '<p class="dc__etiket">' + esc(rozet) + '</p>' : '') + '</div></li>';
+        return '<li class="dc__mesaj"><span class="dc__avatar" aria-hidden="true">' + esc(ad.trim().charAt(0).toUpperCase() || '?') + '</span><div class="dc__govde"><p class="dc__ust"><b>' + esc(ad) + '</b><time>' + esc(t) + '</time></p><p><a href="' + esc(url) + '" rel="noopener"><b>' + esc(m.baslik) + '</b></a></p><p>' + esc(m.ozet) + '</p><div class="dc__alt-bar">' + (rozet ? '<span class="dc__etiket">' + esc(rozet) + '</span>' : '<span></span>') + '<a class="dc__dugme" href="' + esc(url) + '" rel="noopener">Discord\\'da Başvur</a></div></div></li>';
       }).join('')
     : '<li class="dc__mesaj"><span class="dc__avatar" aria-hidden="true">R</span><div class="dc__govde"><p class="dc__ust"><b>RPG Community</b><span class="dc__bot">SUNUCU</span></p><p>Eşleşen ilan yok. Filtreyi temizle ya da Discord sunucusuna göz at.</p><a class="dc__dugme" href="https://discord.gg/W9HGQgy" rel="noopener">Kanalı Discord üzerinde aç</a></div></li>';
 }
@@ -308,7 +334,8 @@ fetch('../data/duyurular.json').then((r) => r.ok ? r.json() : null).then((d) => 
   const sistemler = ['Tümü', ...new Set(mesajlar.map((m) => m.sistem || 'Genel FRP'))];
   $('dy-sistem').innerHTML = sistemler.map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
   if ($('dy-haplar')) {
-    $('dy-haplar').innerHTML = sistemler.map((s, i) => '<button type="button" class="btn ' + (i === 0 ? 'btn--primary' : 'btn--secondary') + '" data-dy-sis="' + esc(s) + '" aria-selected="' + (i === 0 ? 'true' : 'false') + '">' + esc(s) + '</button>').join('');
+    const say = (s) => s === 'Tümü' ? mesajlar.length : mesajlar.filter((m) => (m.sistem || 'Genel FRP') === s).length;
+    $('dy-haplar').innerHTML = sistemler.map((s, i) => '<button type="button" class="btn ' + (i === 0 ? 'btn--primary' : 'btn--secondary') + '" data-dy-sis="' + esc(s) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + esc(s) + ' (' + say(s) + ')</button>').join('');
   }
   ciz();
 }).catch(() => { $('dy-durum').textContent = 'İlanlar şu an okunamadı; doğrudan Discord sunucumuza göz atabilirsin.'; });
@@ -318,7 +345,7 @@ function dyHapGuncelle() {
   for (const b of document.querySelectorAll('#dy-haplar button[data-dy-sis]')) {
     const sec = b.dataset.dySis === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
 $('dy-haplar')?.addEventListener('click', (e) => {
@@ -388,24 +415,17 @@ writeFileSync('duyurular/index.html', dyHtml);
   </section>
   <section class="section" id="liste" aria-labelledby="liste-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="liste-h">İl il efsaneler. <span class="muted">Kaynaklarıyla.</span></h2></div>
-      <div class="ui ui-panel" style="margin-bottom: var(--s-5);"><p><b>FRP masasında efsane nasıl kullanılır?</b></p><ol><li>Kaynaktaki özeti oku, sonra kendi sözlerinle masaya anlat. Ayrıntı uydurma.</li><li>Efsaneyi <b>mekân</b> (grubun uğraması gereken yer), <b>söylenti</b> (köylülerin farklı anlatımları) ya da <b>bedel</b> (geçmek için ödenen küçük bir şey) olarak kullan.</li><li>İnanç geleneğine ait anlatılarda (kartta uyarısı olanlar) inanç sahiplerine saygılı kal.</li><li>Birden fazla il bir kampanyada birleşsin istersen <a class="link" href="yol/">Anadolu Yolu</a> iki il arasındaki efsanelerden masa soruları olan bir rota çıkarır.</li><li>Bir efsanenin varlık gibi oynanabilen hâli varsa kartta <b>Bestiyer</b> bağlantısı var: istatistiği orada.</li></ol></div>
+      <div class="section-head"><h2 id="liste-h">İl il efsaneler. <span class="muted">Haritadan ya da listeden bir il aç.</span></h2></div>
+      <details class="rehber-detay" style="margin-bottom: var(--s-4);"><summary>FRP masasında efsane nasıl kullanılır? (5 kısa ipucu)</summary><div class="rehber-detay__ic prose"><ol><li>Kaynaktaki özeti oku, sonra kendi sözlerinle masaya anlat. Ayrıntı uydurma.</li><li>Efsaneyi <b>mekân</b> (grubun uğraması gereken yer), <b>söylenti</b> (köylülerin farklı anlatımları) ya da <b>bedel</b> (geçmek için ödenen küçük bir şey) olarak kullan.</li><li>İnanç geleneğine ait anlatılarda (kartta uyarısı olanlar) inanç sahiplerine saygılı kal.</li><li>Birden fazla il bir kampanyada birleşsin istersen <a class="link" href="yol/">Anadolu Yolu</a> iki il arasındaki efsanelerden masa soruları olan bir rota çıkarır.</li><li>Bir efsanenin varlık gibi oynanabilen hâli varsa kartta <b>Bestiyer</b> bağlantısı var: istatistiği orada.</li></ol></div></details>
       <div class="efsane-duzen">
-        <div>${iller.map((p) => `<div class="il-blok" id="il-${p}"><h2 class="t-h3">${E(ilAd.get(p))}</h2>${kulupBag(p)}${gruplu.get(p).map(kart).join('')}</div>`).join('')}</div>
+        <div class="rehber-akordeon">${iller.map((p, idx) => `<details class="rehber-detay il-blok" id="il-${p}"${idx === 0 ? ' open' : ''}><summary><span>${E(ilAd.get(p))} <span class="muted">(${gruplu.get(p).length} efsane)</span></span></summary><div class="rehber-detay__ic">${kulupBag(p)}${gruplu.get(p).map(kart).join('')}</div></details>`).join('')}</div>
         <aside class="efsane-yan" aria-hidden="true"><svg class="tr-harita" id="efsane-yan-harita" viewBox="${harita.viewBox}">${harita.iller.map((i) => `<path data-p="${i.plaka}" class="${gruplu.has(i.plaka) ? 'var' : ''}" d="${i.d}"/>`).join('')}</svg></aside>
       </div>
     </div>
   </section>
   <section class="section" id="gonder" aria-labelledby="gonder-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="gonder-h">İlinden bir efsane var mı?</h2>
-          <p>Bildiğin bir yerel efsaneyi, herkese açık bir kaynağıyla birlikte öner: kültür portalı, müze ya da belediye sayfası, yayımlanmış bir derleme. Kaynağı olmayan anlatıları ekleyemiyoruz, çünkü haritanın güveni kaynaklarından geliyor.</p>
-          <p>Gerekenler: il, yer, efsanenin kısa özeti ve kaynak bağlantısı. Gönderdiğin metni özetleyip yeniden yazarız, kaynağı kartta göstereriz.</p>
-          <p><a class="btn btn--primary" href="mailto:rpgcommunitytr@gmail.com?subject=Efsane%20%C3%B6nerisi&body=%C4%B0l%3A%0AYer%3A%0AEfsane%20(k%C4%B1saca)%3A%0AKaynak%20ba%C4%9Flant%C4%B1s%C4%B1%3A">E-postayla öner</a></p>
-        </div>
-      </div>
+      <details class="rehber-detay"><summary>İlinden bir efsane mi var? Haritaya öner</summary><div class="rehber-detay__ic prose"><p>Bildiğin bir yerel efsaneyi, herkese açık bir kaynağıyla birlikte öner: kültür portalı, müze ya da belediye sayfası, yayımlanmış bir derleme. Gerekenler: il, yer, kısa özet ve kaynak bağlantısı.</p><p><a class="btn btn--primary" href="mailto:rpgcommunitytr@gmail.com?subject=Efsane%20%C3%B6nerisi&body=%C4%B0l%3A%0AYer%3A%0AEfsane%20(k%C4%B1saca)%3A%0AKaynak%20ba%C4%9Flant%C4%B1s%C4%B1%3A">E-postayla öner</a></p></div></details>
     </div>
   </section>`;
   const efsaneBetik = `<script type="module">
@@ -417,6 +437,19 @@ const gozlem = new IntersectionObserver((kayitlar) => {
   }
 }, { rootMargin: '-35% 0px -55% 0px' });
 document.querySelectorAll('.il-blok').forEach((b) => gozlem.observe(b));
+function acHedef() {
+  const id = location.hash.slice(1);
+  if (!id) return;
+  const el = document.getElementById(id);
+  const det = el?.closest('details.il-blok') || (el?.matches('details.il-blok') ? el : null);
+  if (det) { det.open = true; setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40); }
+}
+window.addEventListener('hashchange', acHedef);
+document.querySelectorAll('.tr-harita a[href^="#il-"]').forEach((a) => a.addEventListener('click', () => {
+  const det = document.getElementById(a.getAttribute('href').slice(1));
+  if (det) det.open = true;
+}));
+acHedef();
 </script>\n`;
   writeFileSync('efsaneler/index.html', kabuk({
     baslik: 'Anadolu efsane haritası: il il kaynaklı efsaneler | RPG Community',
@@ -445,32 +478,35 @@ document.querySelectorAll('.il-blok').forEach((b) => gozlem.observe(b));
 mkdirSync('rp-arsivi', { recursive: true });
 const rpArsivGovde = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <div class="section-head">
-        <p><a class="link" href="../index.html">Ana sayfa</a> · <a class="link" href="../araclar/rp-masasi/">RP Masası</a></p>
-        <h1 id="h">Yazılı RP Arşivi ve Vitrini</h1>
-        <p class="t-lead">Discord, Telegram ve Facebook'ta oynanmış veya süren Türkçe yazılı RP evrenlerinin arşivi. Kendi tamamladığın veya yönettiğin RP'yi vitrine ekleyip hatırasını ve evren özetini kalıcı kılabilirsin.</p>
-        <div class="btn-row" style="margin-top: var(--s-3);">
-          <a class="btn btn--primary" href="https://github.com/naretzeg-commits/RPG-Community/issues/new?template=rp-arsiv-ekle.yml" rel="noopener">Oynanmış RP'ni Arşive Ekle</a>
-          <a class="btn btn--secondary" href="../araclar/rp-masasi/">RP Masası aracını aç</a>
-          <a class="btn btn--secondary" href="../araclar/evren/">Evren kitapçığı hazırla</a>
+      <div class="detay-hero" style="margin-bottom: var(--s-4);">
+        <img class="detay-hero__img" src="../img/foto/rp-arsiv.jpg" alt="Tarihi kütüphane, Yazılı RP Arşivi" width="640" height="360" loading="eager">
+        <div class="detay-hero__ic">
+          <p class="t-small"><a class="link" href="../index.html">Ana sayfa</a> · <a class="link" href="../araclar/rp-masasi/">RP Masası</a></p>
+          <h1 id="h">Yazılı RP Arşivi ve Vitrini</h1>
+          <p class="t-lead">Discord, Telegram ve Facebook'ta oynanmış veya süren Türkçe yazılı RP evrenleri.</p>
+          <div class="btn-row" style="margin-top: var(--s-3);">
+            <a class="btn btn--primary" href="https://github.com/naretzeg-commits/RPG-Community/issues/new?template=rp-arsiv-ekle.yml" rel="noopener">Oynanmış RP'ni Ekle</a>
+            <a class="btn btn--secondary" href="../araclar/rp-masasi/">RP Masası</a>
+            <a class="btn btn--secondary" href="../araclar/evren/">Evren Kitapçığı</a>
+          </div>
         </div>
       </div>
-      <div class="btn-row" id="rpa-haplar" role="tablist" aria-label="Platform filtresi" style="margin-bottom: var(--s-3);">
-        <button type="button" class="btn btn--primary" data-rpa-plat="Tümü" aria-selected="true">Tümü</button>
-        <button type="button" class="btn btn--secondary" data-rpa-plat="Discord" aria-selected="false">Discord</button>
-        <button type="button" class="btn btn--secondary" data-rpa-plat="Telegram" aria-selected="false">Telegram</button>
-        <button type="button" class="btn btn--secondary" data-rpa-plat="Facebook" aria-selected="false">Facebook</button>
+      <div class="btn-row" id="rpa-haplar" role="group" aria-label="Platform filtresi" style="margin-bottom: var(--s-3);">
+        <button type="button" class="btn btn--primary" data-rpa-plat="Tümü" aria-pressed="true">Tümü</button>
+        <button type="button" class="btn btn--secondary" data-rpa-plat="Discord" aria-pressed="false">Discord</button>
+        <button type="button" class="btn btn--secondary" data-rpa-plat="Telegram" aria-pressed="false">Telegram</button>
+        <button type="button" class="btn btn--secondary" data-rpa-plat="Facebook" aria-pressed="false">Facebook</button>
       </div>
       <form id="rpa-form" class="form" style="margin-bottom: var(--s-4);" novalidate>
-        <div class="field"><label for="rpa-plat">Platform</label>
+        <div class="field" hidden><label for="rpa-plat">Platform</label>
           <select id="rpa-plat"><option value="Tümü">Tümü</option><option value="Discord">Discord</option><option value="Telegram">Telegram</option><option value="Facebook">Facebook</option></select></div>
+        <div class="field"><label for="rpa-ara">Arşivde ara</label>
+          <input id="rpa-ara" type="search" autocomplete="off" placeholder="Örn. Osmanlı, Forgotten Realms, Discord"></div>
         <div class="field"><label for="rpa-tur">RP Türü</label>
           <select id="rpa-tur"><option value="Tümü">Tümü</option><option value="Ülke RP">Ülke RP</option><option value="Edebi Karakter RP">Edebi Karakter RP</option><option value="Sandbox &amp; Evren RP">Sandbox &amp; Evren RP</option></select></div>
-        <div class="field field--full"><label for="rpa-ara">Arşivde ara</label>
-          <input id="rpa-ara" type="search" autocomplete="off" placeholder="Örn. Osmanlı, Forgotten Realms, Telegram, Discord"></div>
       </form>
       <p class="t-small muted" id="rpa-durum" style="margin-bottom: var(--s-3);" aria-live="polite"></p>
-      <ul class="rows" id="rpa-liste" aria-live="polite"></ul>
+      <ul class="varlik-grid" id="rpa-liste" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));" aria-live="polite"></ul>
     </div>
   </section>`;
 const rpArsivScript = `<script type="module">
@@ -489,15 +525,18 @@ function ciz() {
     if (q && !katla([x.ad, x.ozet, x.platform, x.tur, x.yonetici, x.donem].join(' ')).includes(q)) return false;
     return true;
   });
-  $('rpa-durum').textContent = sonuc.length + ' arşiv kaydı gösteriliyor. Yeni Facebook/Telegram/Discord RP kaydı eklemek için yukarıdaki düğmeyi kullanabilirsin.';
-  $('rpa-liste').innerHTML = sonuc.length
+  $('rpa-durum').textContent = sonuc.length + ' arşiv kaydı gösteriliyor.';
+  const ekleKart = '<li><a class="varlik-kart" style="border-style:dashed;opacity:.88;" href="https://github.com/naretzeg-commits/RPG-Community/issues/new?template=rp-arsiv-ekle.yml" rel="noopener"><span class="varlik-kart__ust"><b>+ Kendi Yazılı RP’ni Arşive Ekle</b><span class="varlik-kart__rozet">Açık Çağrı</span></span><span class="t-small muted">Discord · Telegram · Facebook</span><span class="t-small" style="opacity:.85;">Süren ya da tamamlanmış Türkçe yazılı RP evrenini topluluk arşivine ekle, yeni oyuncular seni bulsun.</span></a></li>';
+  $('rpa-liste').innerHTML = (sonuc.length
     ? sonuc.map((x) => {
-        const adHtml = x.url && /^https?:\\/\\//.test(x.url)
-          ? '<a href="' + esc(x.url) + '" rel="noopener">' + esc(x.ad) + '</a>'
-          : esc(x.ad);
-        return '<li><span class="rows__name">' + adHtml + '</span><p>' + esc(x.ozet) + '<br><span class="muted">' + esc(x.platform) + ' · ' + esc(x.tur) + ' · Yönetici: ' + esc(x.yonetici) + ' · ' + esc(x.donem) + '</span></p><span class="rows__value">' + esc(x.durum || 'Arşiv') + '</span></li>';
+        const tag = x.url && /^https?:\\/\\//.test(x.url)
+          ? '<a class="varlik-kart" href="' + esc(x.url) + '" rel="noopener">'
+          : '<div class="varlik-kart">';
+        const end = x.url && /^https?:\\/\\//.test(x.url) ? '</a>' : '</div>';
+        const aktif = x.durum === 'Aktif';
+        return '<li>' + tag + '<span class="varlik-kart__ust"><b>' + esc(x.ad) + '</b><span class="varlik-kart__rozet" style="' + (aktif ? 'background:rgba(34,197,94,.2);color:#86efac;' : '') + '">' + esc(x.durum || 'Arşiv') + '</span></span><span class="t-small muted">' + esc(x.platform) + ' · ' + esc(x.tur) + ' · ' + esc(x.donem) + (x.yonetici ? ' · GM: ' + esc(x.yonetici) : '') + '</span><span class="t-small" style="opacity:.88;">' + esc(x.ozet) + '</span>' + end + '</li>';
       }).join('')
-    : '<li><span class="rows__name">Bu filtrede henüz kayıt yok</span><p>Kendi Facebook, Telegram veya Discord RP geçmişini yukarıdaki düğmeden ekleyerek arşivi başlatabilirsin.</p><span class="rows__value">0</span></li>';
+    : '<li><div class="varlik-kart"><b>Bu filtrede henüz kayıt yok</b><span class="t-small muted">Farklı bir platform seç ya da kendi RP kaydını ekle.</span></div></li>') + (sonuc.length < 3 ? ekleKart : '');
 }
 
 fetch('../data/rp-arsivi.json').then((r) => r.ok ? r.json() : []).then((d) => { liste = Array.isArray(d) ? d : []; ciz(); }).catch(() => ciz());
@@ -506,7 +545,7 @@ function rpaHapGuncelle() {
   for (const b of document.querySelectorAll('#rpa-haplar button[data-rpa-plat]')) {
     const sec = b.dataset.rpaPlat === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
 $('rpa-haplar')?.addEventListener('click', (e) => {
@@ -535,6 +574,7 @@ writeFileSync('rp-arsivi/index.html', rpaHtml);
 mkdirSync('homebrew', { recursive: true });
 const hbGovde = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
+      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../img/sahne/kayip-muhur.jpg" alt="Topluluk Homebrew Vitrini illüstrasyonu" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://www.deviantart.com/linuxwelcomehome/art/Castle-of-Shadows-%7C-Dark-Fantasy-Wallpaper-1353126511" target="_blank" rel="noopener">Linuxwelcomehome</a></figcaption></figure>
       <div class="section-head">
         <p><a class="link" href="../index.html">Ana sayfa</a> · <a class="link" href="../araclar/yaratik-yap/">Homebrew yaratık tasarla</a></p>
         <h1 id="h">Topluluk Homebrew Vitrini</h1>
@@ -545,17 +585,17 @@ const hbGovde = `  <section class="section page-top" aria-labelledby="h">
           <a class="btn btn--secondary" href="../araclar/senaryo-gonder/">Macera / senaryo gönder</a>
         </div>
       </div>
-      <div class="btn-row" id="hb-haplar" role="tablist" aria-label="Kategori filtresi" style="margin-bottom: var(--s-3);">
-        <button type="button" class="btn btn--primary" data-hb-kat="Tümü" aria-selected="true">Tümü</button>
-        <button type="button" class="btn btn--secondary" data-hb-kat="Yaratık / Canavar" aria-selected="false">Yaratık</button>
-        <button type="button" class="btn btn--secondary" data-hb-kat="Büyülü Eşya" aria-selected="false">Büyülü Eşya</button>
-        <button type="button" class="btn btn--secondary" data-hb-kat="Büyü" aria-selected="false">Büyü</button>
-        <button type="button" class="btn btn--secondary" data-hb-kat="Alt Sınıf / Tür" aria-selected="false">Alt Sınıf</button>
-        <button type="button" class="btn btn--secondary" data-hb-kat="Kural / Mekanik" aria-selected="false">Kural</button>
-        <button type="button" class="btn btn--secondary" data-hb-kat="Macera / Mekân" aria-selected="false">Macera</button>
+      <div class="btn-row" id="hb-haplar" role="group" aria-label="Kategori filtresi" style="margin-bottom: var(--s-3);">
+        <button type="button" class="btn btn--primary" data-hb-kat="Tümü" aria-pressed="true">Tümü</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Yaratık / Canavar" aria-pressed="false">Yaratık</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Büyülü Eşya" aria-pressed="false">Büyülü Eşya</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Büyü" aria-pressed="false">Büyü</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Alt Sınıf / Tür" aria-pressed="false">Alt Sınıf</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Kural / Mekanik" aria-pressed="false">Kural</button>
+        <button type="button" class="btn btn--secondary" data-hb-kat="Macera / Mekân" aria-pressed="false">Macera</button>
       </div>
       <form id="hb-form" class="form" style="margin-bottom: var(--s-4);" novalidate>
-        <div class="field"><label for="hb-kat">Kategori</label>
+        <div class="field" hidden><label for="hb-kat">Kategori</label>
           <select id="hb-kat">
             <option value="Tümü">Tümü</option>
             <option value="Yaratık / Canavar">Yaratık / Canavar</option>
@@ -565,7 +605,7 @@ const hbGovde = `  <section class="section page-top" aria-labelledby="h">
             <option value="Kural / Mekanik">Kural / Mekanik</option>
             <option value="Macera / Mekân">Macera / Mekân</option>
           </select></div>
-        <div class="field"><label for="hb-ara">Homebrew içinde ara</label>
+        <div class="field field--full"><label for="hb-ara">Homebrew içinde ara</label>
           <input id="hb-ara" type="search" autocomplete="off" placeholder="Örn. yaratık, kılıç, büyü, yolculuk, Cairn"></div>
       </form>
       <p class="t-small muted" id="hb-durum" style="margin-bottom: var(--s-3);" aria-live="polite"></p>
@@ -599,7 +639,7 @@ function hbHapGuncelle() {
   for (const b of document.querySelectorAll('#hb-haplar button[data-hb-kat]')) {
     const sec = b.dataset.hbKat === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
 $('hb-haplar')?.addEventListener('click', (e) => {

@@ -1,88 +1,199 @@
+  <style>
+    .vn-sen-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:var(--s-4)}
+    .vn-sen-kart{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:92px;padding:10px 12px;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.12);background:#121216;color:#fff;text-align:left;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+    .vn-sen-kart:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45)}
+    .vn-sen-kart.secili{border-color:var(--p-accent);box-shadow:0 0 0 1px var(--p-accent),0 8px 24px rgba(228,0,43,.28)}
+    .vn-sen-kart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52;transition:transform .35s ease,opacity .2s ease}
+    .vn-sen-kart:hover img,.vn-sen-kart.secili img{transform:scale(1.06);opacity:.72}
+    .vn-sen-kart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,14,.15) 0%,rgba(10,10,14,.92) 95%)}
+    .vn-sen-kart__ic{position:relative;z-index:2;display:grid;gap:3px}
+    .vn-sen-kart__sis{font:700 10px/1 var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:#facc15}
+    .vn-sen-kart__ad{font:700 13px/1.2 var(--font-sans,sans-serif)}
+    .vn-parcacik{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+    .vn-canta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+    .vn-esya{padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(14,14,18,.78);color:#fff;font:600 12px/1 var(--font-sans,sans-serif);cursor:pointer;backdrop-filter:blur(6px);transition:border-color .15s,transform .15s,background .15s}
+    .vn-esya:hover{border-color:#facc15;transform:translateY(-1px);background:rgba(30,30,38,.9)}
+    .vn-bonus-rozet{padding:4px 10px;border-radius:999px;background:#facc15;color:#111;font:700 11px/1 var(--font-mono,monospace)}
+    .vn-stat-serit{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+    .vn-stat-hap{padding:3px 8px;border-radius:6px;background:rgba(12,12,16,.76);border:1px solid rgba(255,255,255,.15);color:#e4e4e7;font:600 11px/1.2 var(--font-mono,monospace);transition:border-color .15s,background .15s,color .15s}
+    .vn-stat-hap.vurgu{border-color:#facc15;background:rgba(250,204,21,.22);color:#fef08a}
+    .vn-yol{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .vn-yol-nokta{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.35)}
+    .vn-yol-nokta.gecti{background:#22c55e;border-color:#22c55e}
+    .vn-yol-nokta.aktif{background:#facc15;border-color:#fff;box-shadow:0 0 8px rgba(250,204,21,.8)}
+    .vn-yol-cizgi{width:14px;height:2px;background:rgba(255,255,255,.2)}
+    .vn-npc-portre.konusuyor img{animation:vnKonus 1.4s ease-in-out infinite}
+    @keyframes vnKonus{0%,100%{box-shadow:0 0 12px rgba(228,0,43,.4)}50%{box-shadow:0 0 24px rgba(250,204,21,.75)}}
+    .vn-sars{animation:vnSars .42s cubic-bezier(.36,.07,.19,.97) both}
+    @keyframes vnSars{10%,90%{transform:translate3d(-3px,0,0)}20%,80%{transform:translate3d(4px,0,0)}30%,50%,70%{transform:translate3d(-5px,0,0)}40%,60%{transform:translate3d(5px,0,0)}}
+    .vn-zar-don{animation:vnZarDon .12s linear infinite}
+    @keyframes vnZarDon{0%{transform:rotate(-8deg) scale(1.04)}50%{transform:rotate(8deg) scale(.96)}100%{transform:rotate(-8deg) scale(1.04)}}
+    .ai-hizli-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--s-2)}
+    .ai-hizli-btn{padding:5px 11px;border-radius:999px;border:1px solid var(--line,rgba(241,239,236,.18));background:var(--p-bg);color:var(--p-ink);font:500 12px/1.2 var(--font-sans,sans-serif);cursor:pointer;transition:border-color .15s,background .15s}
+    .ai-hizli-btn:hover{border-color:var(--p-accent);background:color-mix(in srgb,var(--p-accent) 14%,var(--p-bg))}
+    .ai-balon{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line,rgba(241,239,236,.14));background:var(--p-bg);animation:ioGiris .22s ease both}
+    .ai-balon--sen{background:color-mix(in srgb,var(--p-accent) 12%,var(--p-bg));border-color:color-mix(in srgb,var(--p-accent) 38%,transparent)}
+    .ai-balon__av{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.2)}
+    .ai-preset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .ai-preset{padding:9px 12px;border-radius:10px;border:1px solid var(--line,rgba(241,239,236,.16));background:var(--p-bg);color:var(--p-ink);text-align:left;cursor:pointer;display:grid;gap:2px;transition:border-color .15s,transform .15s}
+    .ai-preset:hover{border-color:var(--p-accent);transform:translateY(-1px)}
+    .ai-preset b{font-size:13px}.ai-preset span{font-size:11px;opacity:.72}
+    html.az-hareket .vn-npc-portre.konusuyor img,html.az-hareket .vn-sars,html.az-hareket .vn-zar-don{animation:none}
+    @media (max-width:900px){.vn-sen-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:639px){.ai-preset-grid{grid-template-columns:1fr}.vn-sen-kart{min-height:76px;padding:8px 10px}}
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <div class="section-head">
-        <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../frp-nedir/">FRP Nedir?</a></p>
-        <h1 id="h">10 Dakikalık İlk FRP Deneyimi</h1>
-        <p class="t-lead">Okuyarak değil, oynayarak öğren: kahramanını seç, sahneyi gör, d20 at ve her adımda FRP mantığını yaşayarak keşfet.</p>
-        <div class="btn-row" style="margin-top: var(--s-3);" role="tablist" aria-label="Simülasyon modu">
-          <button type="button" class="btn btn--primary" id="io-mod-hazir" role="tab" aria-selected="true">Görsel İnteraktif One-Shot (0 Kurulum)</button>
-          <button type="button" class="btn btn--secondary" id="io-mod-ai" role="tab" aria-selected="false">Serbest Metin AI GM (İsteğe Bağlı)</button>
-          <button type="button" class="btn btn--secondary" id="io-ses-btn" aria-pressed="true">Zar sesi: Açık</button>
+      <div class="detay-hero" style="margin-bottom: var(--s-4);">
+        <img class="detay-hero__img" src="../../img/foto/ilk-oyun-kapak.jpg" alt="Çok sistemli interaktif RPG oyun alanı" width="640" height="360" loading="eager">
+        <div class="detay-hero__ic">
+          <p class="t-small"><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../frp-nedir/">FRP Nedir?</a></p>
+          <h1 id="h">5 Sistemli Oynanabilir RPG &amp; Tam Hafızalı AI GM</h1>
+          <p class="t-lead">D&amp;D 5e, Pathfinder 2e, Fate, Kozmik Korku (d100) ve Vampire (d10): 8 hazır senaryoyu hemen oyna ya da kendi AI anahtarını bağlayıp tam hafızalı sınırsız maceraya dal.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:var(--s-3);">
+            <div class="btn-row" role="tablist" aria-label="Oyun modu">
+              <button type="button" class="btn btn--primary" id="io-mod-hazir" role="tab" aria-selected="true">5 Sistemli İnteraktif Oyun (8 Senaryo)</button>
+              <button type="button" class="btn btn--secondary" id="io-mod-ai" role="tab" aria-selected="false">Tam Hafızalı AI Roleplay (BYOK)</button>
+            </div>
+            <button type="button" class="btn btn--secondary" id="io-ses-btn" aria-pressed="true">Zar sesi: Açık</button>
+          </div>
         </div>
       </div>
 
       <div id="io-panel-hazir">
-        <p class="t-small muted" id="io-ilerleme" style="margin:0 0 8px;" aria-live="polite"></p>
-        <div class="btn-row" id="io-senaryo-bar" style="margin-bottom: var(--s-3);" role="group" aria-label="Mini senaryo seçimi">
-          <button type="button" class="btn btn--primary" data-senaryo="kis-hani">1. Kış Gecesi Hanı (Korku)</button>
-          <button type="button" class="btn btn--secondary" data-senaryo="kayip-muhur">2. Kayıp Mühür (Gizem)</button>
-          <button type="button" class="btn btn--secondary" data-senaryo="kizkalesi">3. Kızkalesi'nin Sisi (Efsane)</button>
-          <button type="button" class="btn btn--secondary" data-senaryo="bozkir">4. Bozkır Kervanı (Destan)</button>
+        <p class="t-small muted" id="io-ilerleme" style="margin:0 0 10px;" aria-live="polite"></p>
+        <div class="vn-sen-grid" id="io-senaryo-bar" role="group" aria-label="Senaryo seçimi">
+          <button type="button" class="vn-sen-kart secili" data-senaryo="kis-hani"><img src="../../img/sahne/kis-hani.jpg" alt="" width="320" height="180" loading="lazy"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Korku</span><span class="vn-sen-kart__ad">Kış Gecesi Hanı</span></span></button>
+          <button type="button" class="vn-sen-kart" data-senaryo="kayip-muhur"><img src="../../img/sahne/kayip-muhur.jpg" alt="" width="320" height="180" loading="lazy"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Gizem</span><span class="vn-sen-kart__ad">Kayıp Mühür</span></span></button>
+          <button type="button" class="vn-sen-kart" data-senaryo="kizkalesi"><img src="../../img/sahne/kizkalesi.jpg" alt="" width="320" height="180" loading="lazy"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Efsane</span><span class="vn-sen-kart__ad">Kızkalesi'nin Sisi</span></span></button>
+          <button type="button" class="vn-sen-kart" data-senaryo="bozkir"><img src="../../img/sahne/bozkir.jpg" alt="" width="320" height="180" loading="lazy"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Destan</span><span class="vn-sen-kart__ad">Bozkır Kervanı</span></span></button>
+          <button type="button" class="vn-sen-kart" data-senaryo="pf2e-kopru"><img src="../../img/sahne/pf2e-kopru.jpg" alt="" width="320" height="180" loading="lazy"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">Pathfinder 2e · Taktik</span><span class="vn-sen-kart__ad">Demir Köprü</span></span></button>
+          <button type="button" class="vn-sen-kart" data-senaryo="fate-galata"><img src="../../img/sahne/fate-galata.jpg" alt="" width="320" height="180" loading="lazy"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">Fate · Aksiyon</span><span class="vn-sen-kart__ad">Galata'nın Saati</span></span></button>
+          <button type="button" class="vn-sen-kart" data-senaryo="cthulhu-fener"><img src="../../img/sahne/cthulhu-fener.jpg" alt="" width="320" height="180" loading="lazy"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">Korku d100 · 1926</span><span class="vn-sen-kart__ad">1926 Sisli Fener</span></span></button>
+          <button type="button" class="vn-sen-kart" data-senaryo="vampire-beyoglu"><img src="../../img/sahne/vampire-beyoglu.jpg" alt="" width="320" height="180" loading="lazy"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">Vampire d10 · Noir</span><span class="vn-sen-kart__ad">Beyoğlu'nun Sisi</span></span></button>
         </div>
-        <ol class="io-adimlar" id="io-adimlar" aria-label="Macera ilerleyişi">
-          <li data-adim="0" class="aktif">0. Rol Seç</li>
-          <li data-adim="1">1. Yol Hanı</li>
-          <li data-adim="2">2. Karanlık Kiler</li>
-          <li data-adim="3">3. Taş Köprü</li>
-          <li data-adim="4">Final</li>
-        </ol>
-        <div class="grid grid--top">
-          <div class="span-4">
-            <div class="ui ui-panel statblock" id="io-karakter-kutu">
-              <img class="io-yan-portre" id="io-rol-img" src="../../img/portre/savasci.jpg" alt="Seçili kahraman portresi" width="320" height="220" hidden>
-              <h2 class="statblock__name" id="io-rol-ad">Kahramanını Seç</h2>
-              <p class="statblock__type" id="io-rol-unvan">1. Seviye · Başlangıç</p>
-              <div class="io-hp-kutu" id="io-hp-kutu" hidden>
-                <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Can Puanı (CP)</span><b id="io-cp">12 / 12</b></div>
-                <div class="io-hp-iz"><div class="io-hp-dolgu" id="io-hp-dolgu" style="width:100%;"></div></div>
-              </div>
-              <div class="io-stat-rozetler" id="io-stat-rozetler"></div>
-              <p class="t-small muted" id="io-rol-ozet">Sağdan 4 kahramandan birine tıkla, macera hemen başlasın.</p>
-              <div class="btn-row" style="margin-top: var(--s-2);">
-                <button type="button" class="btn btn--secondary" id="io-sifirla" hidden>Baştan oyna</button>
-              </div>
-            </div>
-          </div>
 
-          <div class="span-8 start-5">
-            <div class="ui ui-panel io-sahne-kart" id="io-sahne-kutu" aria-live="polite"></div>
+        <details class="rehber-detay" style="margin-bottom: var(--s-4);">
+          <summary>10 Saniyede Görerek Öğren: 5 Sistemin Zar Mekaniğini Dene</summary>
+          <div class="rehber-detay__ic">
+            <div class="btn-row sis-gecis" id="io-mikro-bar">
+              <button type="button" class="btn btn--secondary" data-mikro="5e">D&amp;D 5e (d20)</button>
+              <button type="button" class="btn btn--secondary" data-mikro="pf2e">Pathfinder 2e (±10)</button>
+              <button type="button" class="btn btn--secondary" data-mikro="fate">Fate (4dF)</button>
+              <button type="button" class="btn btn--secondary" data-mikro="d100">Korku (d100)</button>
+              <button type="button" class="btn btn--secondary" data-mikro="vampire">Vampire (d10 + Açlık)</button>
+            </div>
+            <p class="t-small" id="io-mikro-sonuc" style="margin:0;" aria-live="polite">Bir sisteme tıkla ve o sistemin zarının nasıl çalıştığını anında gör.</p>
           </div>
-        </div>
+        </details>
+
+        <ol class="io-adimlar" id="io-adimlar" aria-label="Macera ilerleyişi" style="display:none;"></ol>
+        <div class="vn-cerceve" id="io-sahne-kutu" aria-live="polite"></div>
       </div>
 
       <div id="io-panel-ai" hidden>
-        <div class="grid grid--top">
-          <div class="span-5 prose">
-            <h2>Serbest Metin AI GM Modu</h2>
-            <p>Kendi cümlelerinle 10 dakikalık serbest bir FRP denemesi yapmak istersen iki güvenli bağlantı yolu desteklenir:</p>
-            <ul>
-              <li><b>1. Topluluk Cloudflare Worker'ı:</b> <code>workers/ai-gm-worker.js</code> dosyasını ücretsiz Cloudflare Workers'a yükleyip URL'yi aşağıya girebilirsin.</li>
-              <li><b>2. Kendi Ücretsiz Gemini Anahtarın:</b> Anahtarın hiçbir yere gönderilmez, yalnızca bu tarayıcı sekmesinde (<code>sessionStorage</code>) tutulur.</li>
-            </ul>
-            <form id="ai-ayar-form" class="form" novalidate>
-              <div class="field field--full"><label for="ai-worker">Cloudflare Worker URL (varsa)</label>
-                <input id="ai-worker" type="url" autocomplete="off" placeholder="https://rpg-ai-gm.<kullanici>.workers.dev"></div>
-              <div class="field field--full"><label for="ai-key">Veya kendi Gemini API anahtarın (isteğe bağlı)</label>
-                <input id="ai-key" type="password" autocomplete="off" placeholder="AIza..."></div>
-              <div class="btn-row"><button type="submit" class="btn btn--primary">AI GM Oturumunu Başlat</button></div>
-            </form>
-            <p class="form__status" role="status" id="ai-durum"></p>
-          </div>
-          <div class="span-7">
-            <div class="ui ui-panel" style="padding: var(--s-4);">
-              <div id="ai-log" style="display:grid; gap:12px; max-height:420px; overflow-y:auto; margin-bottom:var(--s-4);" aria-live="polite">
-                <p class="muted" style="margin:0;">Soldan Worker URL'si veya kendi Gemini anahtarını girip <b>AI GM Oturumunu Başlat</b>'a bas.</p>
+        <details class="rehber-detay" id="ai-kurulum-detay" open style="max-width:860px;margin:0 auto var(--s-4);">
+          <summary>AI Sağlayıcı &amp; Macera Kurulumu (Gemini / Groq Ücretsiz)</summary>
+          <div class="rehber-detay__ic" style="display:grid;gap:var(--s-4);">
+            <div>
+              <p class="t-small muted" style="margin:0 0 8px;font-weight:600;">Hızlı Başlangıç Şablonu (Tek Tıkla Doldur)</p>
+              <div class="ai-preset-grid" id="ai-preset-bar">
+                <button type="button" class="ai-preset" data-preset="han"><b>Kış Gecesi Hanı (D&amp;D 5e)</b><span>Tipi altında kayıp yolcular ve kilerdeki gölge</span></button>
+                <button type="button" class="ai-preset" data-preset="beyoglu"><b>Beyoğlu Gecesi (Vampire d10)</b><span>02:30, yağmurlu ara sokak ve Maskeli Balo krizi</span></button>
+                <button type="button" class="ai-preset" data-preset="fener"><b>1926 Sisli Fener (Korku d100)</b><span>Karadeniz fırtınasında susmuş deniz feneri</span></button>
+                <button type="button" class="ai-preset" data-preset="ulke"><b>1914 Diplomasi (Ülke RP)</b><span>Devlet yönetimi, gizli ittifaklar ve kriz masası</span></button>
               </div>
-              <form id="ai-sohbet-form" class="form" novalidate>
-                <div class="field field--full"><label for="ai-mesaj">Karakterin ne yapıyor?</label>
-                  <input id="ai-mesaj" type="text" autocomplete="off" placeholder="Örn. Hancıya yaklaşıp kilerdeki sesleri soruyorum..."></div>
-                <div class="btn-row">
-                  <button type="submit" class="btn btn--primary" id="ai-gonder">Hamleyi gönder</button>
-                  <button type="button" class="btn btn--secondary" id="ai-d20">d20 At ve Ekle</button>
-                </div>
-              </form>
+            </div>
+            <div>
+              <p class="t-small muted" style="margin:0 0 8px;font-weight:600;">1. Oyun Sistemi</p>
+              <div class="btn-row sis-gecis" id="ai-sis-hap" role="tablist" aria-label="AI oyun sistemi">
+                <button type="button" class="btn btn--primary" data-ai-sis="5e" aria-selected="true">D&amp;D 5e</button>
+                <button type="button" class="btn btn--secondary" data-ai-sis="pf2e" aria-selected="false">Pathfinder 2e</button>
+                <button type="button" class="btn btn--secondary" data-ai-sis="fate" aria-selected="false">Fate</button>
+                <button type="button" class="btn btn--secondary" data-ai-sis="d100" aria-selected="false">Korku d100</button>
+                <button type="button" class="btn btn--secondary" data-ai-sis="vampire" aria-selected="false">Vampire d10</button>
+                <button type="button" class="btn btn--secondary" data-ai-sis="ulke" aria-selected="false">Ülke RP</button>
+              </div>
+              <select id="ai-sistem" hidden aria-label="Oyun Sistemi">
+                <option value="5e">D&amp;D 5e (SRD · d20)</option>
+                <option value="pf2e">Pathfinder 2e (ORC · 3 Eylem &amp; ±10)</option>
+                <option value="fate">Fate Condensed (4dF &amp; Yönler)</option>
+                <option value="d100">Kozmik Korku (d100 &amp; Akıl Sağlığı)</option>
+                <option value="vampire">Vampire: The Masquerade (d10 + Açlık)</option>
+                <option value="ulke">Yazılı Ülke RP (Devlet &amp; Diplomasi)</option>
+              </select>
+            </div>
+            <div>
+              <p class="t-small muted" style="margin:0 0 8px;font-weight:600;">2. AI Sağlayıcı Seç</p>
+              <div class="btn-row sis-gecis" id="ai-sag-hap" role="tablist" aria-label="AI sağlayıcı">
+                <button type="button" class="btn ai-marka secili" data-ai-sag="gemini" aria-selected="true" style="--ai-bg:linear-gradient(135deg,#4285f4,#9b72cb);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/></svg>Gemini (Ücretsiz)</button>
+                <button type="button" class="btn ai-marka" data-ai-sag="groq" aria-selected="false" style="--ai-bg:#f55036;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Groq (Ücretsiz)</button>
+                <button type="button" class="btn ai-marka" data-ai-sag="grok" aria-selected="false" style="--ai-bg:#18181b;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 20L20 4M5 5l6 6M13 13l6 6"/></svg>Grok (xAI)</button>
+                <button type="button" class="btn ai-marka" data-ai-sag="openrouter" aria-selected="false" style="--ai-bg:#6366f1;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 11L16.5 7M7.5 13l9 4"/></svg>OpenRouter</button>
+                <button type="button" class="btn ai-marka" data-ai-sag="worker" aria-selected="false" style="--ai-bg:#475569;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6.5 19h11a4 4 0 00.5-7.97A5.5 5.5 0 007.2 9.2 3.5 3.5 0 006.5 19z"/></svg>Özel Proxy</button>
+              </div>
+              <select id="ai-saglayici" hidden aria-label="AI Sağlayıcı">
+                <option value="gemini">Google Gemini Flash (Ücretsiz · 1M Token)</option>
+                <option value="groq">Groq — Llama 3.3 70B (Ücretsiz · Hızlı)</option>
+                <option value="grok">Grok — xAI (grok-3-mini)</option>
+                <option value="openrouter">OpenRouter (Claude / DeepSeek / Çoklu)</option>
+                <option value="worker">Özel Cloudflare Worker Proxy</option>
+              </select>
+            </div>
+            <form id="ai-ayar-form" class="form" novalidate>
+              <div class="field field--full" id="ai-key-alan">
+                <label for="ai-key">API Anahtarın · <a class="link" id="ai-key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ücretsiz anahtar al (10 sn)</a></label>
+                <input id="ai-key" type="password" autocomplete="off" placeholder="AIza... (aistudio.google.com)">
+              </div>
+              <div class="field field--full" id="ai-worker-alan" hidden>
+                <label for="ai-worker">Cloudflare Worker URL</label>
+                <input id="ai-worker" type="url" autocomplete="off" placeholder="https://rpg-ai-gm.<kullanici>.workers.dev">
+              </div>
+              <input type="checkbox" id="ai-bestiyer-ek" checked hidden>
+              <div class="btn-row">
+                <button type="submit" class="btn btn--primary">Maceraya Başla</button>
+                <button type="button" class="btn btn--secondary" id="ai-paket-kopyala">Anahtarsız Kopyala (ChatGPT/Gemini)</button>
+              </div>
+            </form>
+            <p class="form__status" role="status" id="ai-durum" style="margin:0;"></p>
+          </div>
+        </details>
+
+        <div class="ui ui-panel" id="ai-sahne-wrap" style="max-width:860px;margin:0 auto;padding:var(--s-4);">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:var(--s-3);padding-bottom:var(--s-2);border-bottom:1px solid var(--line,rgba(241,239,236,.12));">
+            <span class="t-small muted" id="ai-tur-sayac">Tam Hafıza Aktif · 0 tur</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn--secondary" id="ai-tts-btn" aria-pressed="false" style="min-height:34px;padding:0 12px;font-size:13px;">Sesli: Kapalı</button>
+              <button type="button" class="btn btn--secondary" id="ai-md-indir" style="min-height:34px;padding:0 12px;font-size:13px;">.md İndir</button>
+              <button type="button" class="btn btn--secondary" id="ai-json-indir" style="min-height:34px;padding:0 12px;font-size:13px;">JSON</button>
             </div>
           </div>
+          <details class="rehber-detay" style="margin-bottom:var(--s-3);">
+            <summary>Karakter &amp; Dünya Defteri (AI Asla Unutmaz)</summary>
+            <div class="rehber-detay__ic form">
+              <div class="field"><label for="df-karakter">Karakter</label><input id="df-karakter" type="text" value="Kaya — Gezgin Savaşçı"></div>
+              <div class="field"><label for="df-durum">Durum</label><input id="df-durum" type="text" value="CP 12/12 · Açlık 1 · Akıl Sağlığı 65"></div>
+              <div class="field field--full"><label for="df-envanter">Envanter</label><input id="df-envanter" type="text" value="Kılıç, meşale, 15 altın, eski mühür"></div>
+              <div class="field field--full"><label for="df-notlar">NPC'ler &amp; Görevler</label><textarea id="df-notlar" rows="2" placeholder="Tanışılan NPC'ler, verilen sözler..."></textarea></div>
+            </div>
+          </details>
+          <div id="ai-log" style="display:grid; gap:10px; max-height:440px; overflow-y:auto; margin-bottom:var(--s-3); padding-right:4px;" aria-live="polite">
+            <p class="muted" style="margin:0;">Yukarıdan bir hızlı şablon veya sistem seçip <b>Maceraya Başla</b> düğmesine bas.</p>
+          </div>
+          <div class="ai-hizli-bar" id="ai-hizli-bar" aria-label="Hızlı hamle önerileri">
+            <button type="button" class="ai-hizli-btn" data-hizli="Etrafı dikkatle inceliyor, gizli bir ipucu ya da tehlike arıyorum.">Etrafı incele</button>
+            <button type="button" class="ai-hizli-btn" data-hizli="Karşımdaki kişiyle konuşup niyetini anlamaya çalışıyorum.">NPC ile konuş</button>
+            <button type="button" class="ai-hizli-btn" data-hizli="Gölgelerin arasına çekilip sessizce yaklaşıyorum.">Gizlice yaklaş</button>
+            <button type="button" class="ai-hizli-btn" data-hizli="Silahıma ya da yeteneğime davranıp kararlı bir hamle yapıyorum.">Kararlı hamle yap</button>
+          </div>
+          <form id="ai-sohbet-form" class="form" novalidate>
+            <div class="field field--full"><label for="ai-mesaj">Karakterin ne yapıyor?</label>
+              <input id="ai-mesaj" type="text" autocomplete="off" placeholder="Örn. Hancıya yaklaşıp kilerdeki sesleri soruyorum..."></div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn--primary" id="ai-gonder">Hamleyi Gönder</button>
+              <button type="button" class="btn btn--secondary" id="ai-d20">Sistem Zarı At</button>
+            </div>
+          </form>
         </div>
       </div>
     </div>

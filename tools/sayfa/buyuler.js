@@ -1,7 +1,9 @@
 import { SINIFLAR, BUYULER, suz, buyuSatirHtml, buyuKitabiHtml } from '../../assets/tools/buyuler.js';
 import { ekle } from '../../assets/tools/canta.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
 
 const $ = (id) => document.getElementById(id);
+hizliZarBagla(document);
 const DEPO = 'rpgcommunity-buyu-kitabi-v1';
 $('bu-sinif').innerHTML = SINIFLAR.map((s) => `<option value="${s}">${s}</option>`).join('');
 const urlSinif = new URLSearchParams(location.search).get('sinif');
@@ -12,7 +14,7 @@ function sevHapGuncelle() {
   for (const b of document.querySelectorAll('#bu-sev-hap button[data-bu-sev]')) {
     const sec = b.dataset.buSev === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
 $('bu-sev-hap')?.addEventListener('click', (e) => {
@@ -52,6 +54,13 @@ $('bu-liste').addEventListener('click', (e) => {
   ciz();
 });
 $('bu-yazdir').addEventListener('click', () => window.print());
+$('bu-kopyala')?.addEventListener('click', async () => {
+  const secilenler = BUYULER.filter((b) => secili.includes(b.en)).sort((a, b) => a.sev - b.sev || a.tr.localeCompare(b.tr, 'tr'));
+  if (!secilenler.length) { $('bu-sayac').textContent = 'Önce kitabına büyü ekle.'; return; }
+  const metin = '**Büyü Kitabım (' + secilenler.length + ' büyü)**\n' + secilenler.map((b) => `- **${b.tr}** (${b.en}, ${b.sev === 0 ? 'Küçük' : b.sev + '. sv'}${b.odak ? ', Odak' : ''}${b.rituel ? ', Ritüel' : ''}): ${b.ozet}`).join('\n');
+  try { await navigator.clipboard.writeText(metin); $('bu-sayac').textContent = secilenler.length + ' büyü Discord biçiminde kopyalandı.'; }
+  catch { $('bu-sayac').textContent = 'Pano izni yok.'; }
+});
 $('bu-temizle').addEventListener('click', () => { secili = []; sakla(); ciz(); });
 $('buyu-form').addEventListener('input', ciz);
 $('buyu-form').addEventListener('change', () => { sevHapGuncelle(); ciz(); });

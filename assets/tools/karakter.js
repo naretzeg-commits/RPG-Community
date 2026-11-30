@@ -52,15 +52,15 @@ export const SINIFLAR = [
     ozellikler: ['Dövüş Stili', 'İkinci Nefes (Second Wind)'], zirh: 'Tüm zırhlar ve kalkanlar' },
   { id: 'kesis', ad: 'Keşiş (Monk)', zar: 8, kurtarma: ['GÜÇ', 'ÇEV'], sec: [2, ['Acrobatics', 'Athletics', 'History', 'Insight', 'Religion', 'Stealth']], oneri: ['ÇEV', 'BİL', 'DAY', 'GÜÇ', 'ZEK', 'KAR'], zirhsiz: 'BİL',
     ozellikler: ['Zırhsız Savunma (ZS = 10 + ÇEV + BİL)', 'Dövüş Sanatları'], zirh: 'Yok' },
-  { id: 'sovalye', ad: 'Şövalye (Paladin)', zar: 10, kurtarma: ['BİL', 'KAR'], sec: [2, ['Athletics', 'Insight', 'Intimidation', 'Medicine', 'Persuasion', 'Religion']], oneri: ['GÜÇ', 'KAR', 'DAY', 'BİL', 'ÇEV', 'ZEK'], buyuGec: 2,
+  { id: 'sovalye', ad: 'Paladin', zar: 10, kurtarma: ['BİL', 'KAR'], sec: [2, ['Athletics', 'Insight', 'Intimidation', 'Medicine', 'Persuasion', 'Religion']], oneri: ['GÜÇ', 'KAR', 'DAY', 'BİL', 'ÇEV', 'ZEK'], buyuGec: 2,
     ozellikler: ['İlahi His', 'Şifa Eli (Lay on Hands)'], zirh: 'Tüm zırhlar ve kalkanlar' },
   { id: 'korucu', ad: 'Korucu (Ranger)', zar: 10, kurtarma: ['GÜÇ', 'ÇEV'], sec: [3, ['Animal Handling', 'Athletics', 'Insight', 'Investigation', 'Nature', 'Perception', 'Stealth', 'Survival']], oneri: ['ÇEV', 'BİL', 'DAY', 'GÜÇ', 'ZEK', 'KAR'], buyuGec: 2,
     ozellikler: ['Gözde Düşman', 'Doğa Kâşifi'], zirh: 'Hafif, orta zırh, kalkan' },
   { id: 'duzenbaz', ad: 'Düzenbaz (Rogue)', zar: 8, kurtarma: ['ÇEV', 'ZEK'], sec: [4, ['Acrobatics', 'Athletics', 'Deception', 'Insight', 'Intimidation', 'Investigation', 'Perception', 'Performance', 'Persuasion', 'Sleight of Hand', 'Stealth']], oneri: ['ÇEV', 'ZEK', 'DAY', 'KAR', 'BİL', 'GÜÇ'],
     ozellikler: ['Uzmanlık (2 beceride çifte bonus)', 'Gizli Saldırı (1d6)', 'Hırsız Argosu'], zirh: 'Hafif zırh' },
-  { id: 'efsuncu', ad: 'Efsuncu (Sorcerer)', zar: 6, kurtarma: ['DAY', 'KAR'], sec: [2, ['Arcana', 'Deception', 'Insight', 'Intimidation', 'Persuasion', 'Religion']], oneri: ['KAR', 'DAY', 'ÇEV', 'BİL', 'ZEK', 'GÜÇ'], buyu: { yetenek: 'KAR', hile: 4, bilinen: 2, yuva: 2 },
+  { id: 'efsuncu', ad: 'Sihirbaz (Sorcerer)', zar: 6, kurtarma: ['DAY', 'KAR'], sec: [2, ['Arcana', 'Deception', 'Insight', 'Intimidation', 'Persuasion', 'Religion']], oneri: ['KAR', 'DAY', 'ÇEV', 'BİL', 'ZEK', 'GÜÇ'], buyu: { yetenek: 'KAR', hile: 4, bilinen: 2, yuva: 2 },
     ozellikler: ['Büyü Yapma', 'Büyücülük Kökeni (1. seviyede seçilir)'], zirh: 'Yok' },
-  { id: 'antlasmaci', ad: 'Antlaşmacı (Warlock)', zar: 8, kurtarma: ['BİL', 'KAR'], sec: [2, ['Arcana', 'Deception', 'History', 'Intimidation', 'Investigation', 'Nature', 'Religion']], oneri: ['KAR', 'DAY', 'ÇEV', 'BİL', 'ZEK', 'GÜÇ'], buyu: { yetenek: 'KAR', hile: 2, bilinen: 2, yuva: 1 },
+  { id: 'antlasmaci', ad: 'Büyübağlı (Warlock)', zar: 8, kurtarma: ['BİL', 'KAR'], sec: [2, ['Arcana', 'Deception', 'History', 'Intimidation', 'Investigation', 'Nature', 'Religion']], oneri: ['KAR', 'DAY', 'ÇEV', 'BİL', 'ZEK', 'GÜÇ'], buyu: { yetenek: 'KAR', hile: 2, bilinen: 2, yuva: 1 },
     ozellikler: ['Öte Dünya Hamisi (seçilir)', 'Antlaşma Büyüsü'], zirh: 'Hafif zırh' },
   { id: 'buyucu', ad: 'Büyücü (Wizard)', zar: 6, kurtarma: ['ZEK', 'BİL'], sec: [2, ['Arcana', 'History', 'Insight', 'Investigation', 'Medicine', 'Religion']], oneri: ['ZEK', 'DAY', 'ÇEV', 'BİL', 'KAR', 'GÜÇ'], buyu: { yetenek: 'ZEK', hile: 3, buyuKitabi: 6, hazirla: true, yuva: 2 },
     ozellikler: ['Büyü Yapma', 'Büyü Kitabı', 'Arkana Toparlanma'], zirh: 'Yok' },
@@ -185,19 +185,21 @@ export function karakterMetni(k) {
 
 const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export function karakterHtml(k) {
+  const ad = k.ad || 'Adsız karakter';
+  const zarBtn = (ifade, etiket, gorunum) => `<button type="button" class="hz-chip" data-hz-zar="${e(ifade)}" data-hz-ad="${e(ad + ' · ' + etiket)}">${gorunum}</button>`;
   const uyari = k.uyarilar.length ? `<div class="kk-uyari" role="alert"><b>Tamamlanacaklar</b><ul>${k.uyarilar.map((u) => `<li>${e(u)}</li>`).join('')}</ul></div>` : '';
-  const yet = `<dl class="statblock__abil">${YETENEKLER.map((y) => `<div><dt>${y}</dt><dd>${k.puan[y]} (${isaret(k.modlar[y])})</dd></div>`).join('')}</dl>`;
-  const buyu = k.buyu ? `<p><b>Büyü.</b> Büyü yeteneği ${k.buyu.yetenek}, kurtarma ZD ${k.buyu.zd}, saldırı ${isaret(k.buyu.saldiri)}. ${k.buyu.hile} hileli büyü (cantrip), 1. seviye ${k.buyu.yuva} büyü yuvası${k.buyu.bilinen ? `, ${k.buyu.bilinen} bilinen büyü` : ''}${k.buyu.buyuKitabi ? `, büyü kitabında ${k.buyu.buyuKitabi} büyü` : ''}${k.buyu.hazirla ? `, her gün ${k.buyu.hazirla} büyü hazırlarsın` : ''}.</p>` : (k.sinif.buyuGec ? `<p><b>Büyü.</b> ${k.sinif.ad} ${k.sinif.buyuGec}. seviyede büyü kazanır.</p>` : '');
+  const yet = `<dl class="statblock__abil">${YETENEKLER.map((y) => `<div><dt>${y}</dt><dd>${zarBtn('1d20' + isaret(k.modlar[y]), y + ' Testi', `${k.puan[y]} (${isaret(k.modlar[y])})`)}</dd></div>`).join('')}</dl>`;
+  const buyu = k.buyu ? `<p><b>Büyü.</b> Büyü yeteneği ${k.buyu.yetenek}, kurtarma ZD ${k.buyu.zd}, saldırı ${zarBtn('1d20' + isaret(k.buyu.saldiri), 'Büyü Saldırısı', isaret(k.buyu.saldiri))}. ${k.buyu.hile} hileli büyü (cantrip), 1. seviye ${k.buyu.yuva} büyü yuvası${k.buyu.bilinen ? `, ${k.buyu.bilinen} bilinen büyü` : ''}${k.buyu.buyuKitabi ? `, büyü kitabında ${k.buyu.buyuKitabi} büyü` : ''}${k.buyu.hazirla ? `, her gün ${k.buyu.hazirla} büyü hazırlarsın` : ''}.</p>` : (k.sinif.buyuGec ? `<p><b>Büyü.</b> ${k.sinif.ad} ${k.sinif.buyuGec}. seviyede büyü kazanır.</p>` : '');
   const sec = k.buyu?.secili;
   const buyuListesi = sec ? `<p><b>Hileli büyüler.</b> ${sec.hile.map((b) => `${e(b.tr)} (${e(b.en)})`).join(', ')}.</p><p><b>1. seviye büyüler.</b> ${sec.seviye1.map((b) => `${e(b.tr)} (${e(b.en)})`).join(', ')}.</p>` : (k.buyu && !k.buyu.secimVar ? `<p class="t-small muted">Bu sınıfın büyü listesi sitedeki rehberde tam değil. Büyülerini <a href="../buyuler/">büyü rehberinden</a> seç.</p>` : '');
   return `${uyari}<article class="ui ui-panel statblock kk-kagit">
-<p class="statblock__name">${e(k.ad || 'Adsız karakter')}</p>
+<p class="statblock__name">${e(ad)}</p>
 <p class="statblock__type">${e(k.irk.ad)} · ${e(k.sinif.ad)} · 1. seviye · ${e(k.gecmis)}</p>
 <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>${k.zs}</dd></div><div><dt>Can puanı</dt><dd>${k.cp}</dd></div><div><dt>Hız</dt><dd>${hiz(k.hiz)}</dd></div></dl>
 ${yet}
-<p><b>İnisiyatif.</b> ${isaret(k.inisiyatif)} · <b>Uzmanlık bonusu.</b> +${k.uzmanlik} · <b>Pasif Algı.</b> ${10 + k.algi}${k.karanlik ? ` · <b>Karanlık görüş.</b> ${k.karanlik} m` : ''}</p>
-<p><b>Kurtarma zarları.</b> ${k.kurtarma.filter((x) => x.usta).map((x) => `${x.yetenek} ${isaret(x.bonus)}`).join(', ')}</p>
-<p><b>Beceriler.</b> ${k.beceriler.filter((b) => b.usta).map((b) => `${e(b.ad)} ${isaret(b.bonus)}`).join(', ') || 'Seçilmedi'}</p>
+<p><b>İnisiyatif.</b> ${zarBtn('1d20' + isaret(k.inisiyatif), 'İnisiyatif', isaret(k.inisiyatif))} · <b>Uzmanlık bonusu.</b> +${k.uzmanlik} · <b>Pasif Algı.</b> ${10 + k.algi}${k.karanlik ? ` · <b>Karanlık görüş.</b> ${k.karanlik} m` : ''}</p>
+<p><b>Kurtarma zarları.</b> ${k.kurtarma.filter((x) => x.usta).map((x) => zarBtn('1d20' + isaret(x.bonus), x.yetenek + ' Kurtarma', `${x.yetenek} ${isaret(x.bonus)}`)).join(' ')}</p>
+<p><b>Beceriler.</b> ${k.beceriler.filter((b) => b.usta).map((b) => zarBtn('1d20' + isaret(b.bonus), b.ad, `${e(b.ad)} ${isaret(b.bonus)}`)).join(' ') || 'Seçilmedi'}</p>
 <p><b>Diller.</b> ${e(k.diller.join(', '))}</p>
 <p><b>Eğitimler.</b> Zırh: ${e(k.zirhEgitimi)}.</p>
 <p><b>Irk özellikleri.</b> ${e(k.irk.ozellikler.join('; '))}.</p>

@@ -50,94 +50,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/sozluk/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -159,52 +71,58 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../">Araçlar</a></div>
     </nav>
-    <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
+    <div class="nav__actions"><a class="btn btn--primary btn--discord" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 <main id="top">
+  <style>
+    .soz-kart { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--p-accent, #e4002b) 35%, rgba(255,255,255,.12)); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 90%, transparent); margin-bottom: var(--s-4); }
+    .soz-kart__ic { flex: 1 1 280px; }
+    .soz-kart__ic b { font-size: 18px; }
+    #s-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 780px) { #s-liste { grid-template-columns: 1fr; } }
+    #s-liste > li { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line, rgba(255,255,255,.1)); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 88%, transparent); }
+    #s-liste .rows__value { order: -1; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.07); color: var(--p-muted, #a6a29d); }
+    #s-liste > li > p { margin: 0; font-size: 13.5px; line-height: 1.48; color: var(--p-muted, #a6a29d); }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
+      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sahne/bozkir.jpg" alt="İngilizce–Türkçe D&amp;D (SRD) terimler sözlüğü | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Bierstadt_Albert_Sunset_in_the_Rockies.jpg" target="_blank" rel="noopener">Albert Bierstadt</a></figcaption></figure>
       <div class="section-head">
         <h1 id="h">İngilizce–Türkçe D&amp;D (SRD) terimler sözlüğü</h1>
         <p class="t-lead">İngilizce kural kitaplarında veya karakter kâğıtlarında geçen temel terimlerin Türkçe karşılıkları. Bestiyer ve üreticilerle aynı sözlüğü kullanır.</p>
       </div>
-      <div class="btn-row" id="s-kat-hap" role="tablist" aria-label="Sözlük kategorisi hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
+      <div class="soz-kart" id="s-flash" aria-live="polite">
+        <div class="soz-kart__ic" id="s-flash-ic"></div>
+        <button type="button" class="btn btn--secondary" id="s-flash-yeni">Rastgele terim çek</button>
+      </div>
+      <div class="btn-row" id="s-kat-hap" role="group" aria-label="Sözlük kategorisi hızlı filtresi" style="margin-bottom: var(--s-3);"></div>
       <form id="sozluk-form" class="form" novalidate>
-        <div class="field"><label for="s-ara">İngilizce veya Türkçe terim ara</label>
+        <div class="field field--full"><label for="s-ara">İngilizce veya Türkçe terim ara</label>
           <input id="s-ara" name="ara" type="search" autocomplete="off" placeholder="Örn. AC, Stealth, kurtarma, dinlenme"></div>
-        <div class="field"><label for="s-kat">Kategori</label>
+        <div class="field" hidden><label for="s-kat">Kategori</label>
           <select id="s-kat" name="kat"></select></div>
       </form>
       <p id="s-sayac" class="t-small muted" aria-live="polite" style="margin-top: var(--s-4);"></p>
-      <ul id="s-liste" class="rows" style="margin-top: var(--s-4);"></ul>
+      <ul id="s-liste" class="rows" style="margin-top: var(--s-3);"></ul>
       <p class="t-small muted" style="margin-top: var(--s-6);">Birim dönüşümü: 5 ft = 1,5 m (1 kare) · 30 ft = 9 m · 60 ft = 18 m. Büyü ve özel eşya adları uluslararası masalarda karışmaması için genellikle İngilizce bırakılır; burada yalnızca SRD kural terimleri yer alır.</p>
     </div>
   </section>
 </main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -214,18 +132,28 @@
 import { KATEGORILER, ara, satirHtml } from '../../assets/tools/sozluk.js';
 
 const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 $('s-kat').innerHTML = KATEGORILER.map((k) => `<option value="${k}">${k}</option>`).join('');
 if ($('s-kat-hap')) {
-  $('s-kat-hap').innerHTML = KATEGORILER.map((k, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-s-kat="${k}" aria-selected="${i === 0 ? 'true' : 'false'}">${k}</button>`).join('');
+  $('s-kat-hap').innerHTML = KATEGORILER.map((k, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-s-kat="${k}" aria-pressed="${i === 0 ? 'true' : 'false'}">${k}</button>`).join('');
 }
+
+function flashCiz() {
+  const havuz = ara('', 'Tümü');
+  if (!havuz.length || !$('s-flash-ic')) return;
+  const t = havuz[Math.floor(Math.random() * havuz.length)];
+  $('s-flash-ic').innerHTML = `<span class="t-small muted" style="display:block;margin-bottom:2px;">Hızlı Terim Kartı · ${esc(t.kat)}</span><b>${esc(t.tr)}</b> <span class="muted">(${esc(t.en)})</span><p style="margin:4px 0 0;font-size:14px;">${esc(t.aciklama)}</p>`;
+}
+$('s-flash-yeni')?.addEventListener('click', flashCiz);
+flashCiz();
 
 function hapGuncelle() {
   const v = $('s-kat').value;
   for (const b of document.querySelectorAll('#s-kat-hap button[data-s-kat]')) {
     const sec = b.dataset.sKat === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
 

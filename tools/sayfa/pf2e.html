@@ -1,3 +1,28 @@
+  <style>
+    .pf-sim { border: 1px solid color-mix(in srgb, var(--p-accent, #e4002b) 35%, rgba(255,255,255,.14)); border-radius: 16px; padding: 20px; background: color-mix(in srgb, var(--p-surface, #18181b) 92%, transparent); margin-top: var(--s-4); }
+    .pf-sim__adimlar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pf-sim__sahne { min-height: 210px; padding: 16px; border-radius: 12px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 14px; }
+    .pf-elmaslar { display: flex; gap: 12px; align-items: center; }
+    .pf-elmas { width: 32px; height: 32px; transform: rotate(45deg); border-radius: 5px; border: 2px solid rgba(255,255,255,.25); background: rgba(255,255,255,.05); transition: all .25s cubic-bezier(.2,.9,.3,1); }
+    .pf-elmas.dolu { background: var(--p-accent, #e4002b); border-color: #ff6b81; box-shadow: 0 0 18px rgba(228,0,43,.55); transform: rotate(45deg) scale(1.1); }
+    .pf-derece-bar { position: relative; display: grid; grid-template-columns: 20% 35% 30% 15%; height: 28px; border-radius: 999px; overflow: visible; margin: 16px 0 8px; }
+    .pf-derece-bar > span { display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; }
+    .pf-derece-bar > span:first-child { background: #991b1b; border-radius: 999px 0 0 999px; }
+    .pf-derece-bar > span:nth-child(2) { background: #b45309; }
+    .pf-derece-bar > span:nth-child(3) { background: #15803d; }
+    .pf-derece-bar > span:nth-child(4) { background: #0284c7; border-radius: 0 999px 999px 0; }
+    .pf-pin { position: absolute; top: -8px; width: 16px; height: 44px; border-radius: 8px; background: #fff; box-shadow: 0 0 16px #fff; transform: translateX(-50%); transition: left .45s cubic-bezier(.2,.9,.3,1); pointer-events: none; }
+    .pf-arena { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 460px; }
+    .pf-kare { padding: 14px 10px; border-radius: 10px; border: 1px dashed rgba(255,255,255,.2); text-align: center; font-weight: 700; font-size: 13px; transition: all .3s ease; }
+    .pf-kare.kahraman { border-style: solid; border-color: #22c55e; background: rgba(34,197,94,.14); }
+    .pf-kare.dusman { border-style: solid; border-color: #e4002b; background: rgba(228,0,43,.16); }
+    .pf-kare.kusatma { border-color: #38bdf8; background: rgba(56,189,248,.18); transform: scale(1.04); }
+    .pf-log { padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,.04); border-left: 3px solid var(--p-accent, #e4002b); font-size: 14px; line-height: 1.45; }
+    .pf-terim-kart { cursor: pointer; transition: border-color .15s, background .15s; }
+    .pf-terim-kart:hover { border-color: color-mix(in srgb, var(--p-accent, #e4002b) 45%, rgba(255,255,255,.2)); }
+    .pf-terim-ornek { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.04); border-left: 3px solid #38bdf8; font-size: 13.5px; line-height: 1.5; animation: pfAc .2s ease; }
+    @keyframes pfAc { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="section-head">
@@ -8,34 +33,25 @@
           <a class="btn btn--secondary" href="../fate/">Fate Condensed</a>
           <a class="btn btn--secondary" href="../solo/">Solo (Ironsworn)</a>
         </nav>
-        <h1 id="h">Pathfinder 2e Türkçe başlangıç rehberi</h1>
-        <p class="t-lead">ORC lisanslı Pathfinder 2e (Remaster) sistemine 5 dakikada geç: üç eylem ekonomisi, dört başarı derecesi ve 30 temel terimin Türkçe karşılığı.</p>
+        <h1 id="h">Pathfinder 2e İnteraktif Öğrenme Simülasyonu</h1>
+        <p class="t-lead">Okuyarak değil, oynayarak öğren: 4 interaktif adımda üç eylem ekonomisi, Çoklu Saldırı Cezası, ±10 kritik kuralı ve kuşatma taktiğini bizzat dene.</p>
       </div>
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2>D&amp;D 5e'den geçenler için 3 temel fark</h2>
-          <ul class="rows">
-            <li><span class="rows__name">Üç Eylem Ekonomisi</span><p>Eylem / ek eylem / hareket ayrımı yok. Turunda 3 eylemin var: yürümek 1, saldırmak 1, kalkan kaldırmak 1, çoğu büyü 2 eylem harcar.</p><span class="rows__value">3 eylem</span></li>
-            <li><span class="rows__name">±10 Kritik Kuralı</span><p>Zorluk Derecesini 10 veya daha fazla aşarsan kritik başarı, 10 veya daha fazla altında kalırsan kritik başarısızlık olur. Bu yüzden +1 bonuslar çok değerlidir.</p><span class="rows__value">4 derece</span></li>
-            <li><span class="rows__name">Resmî Ücretsiz Kurallar</span><p>Tüm sınıflar, büyüler, eşyalar ve yaratıklar Paizo'nun resmî ortağı Archives of Nethys üzerinde tamamen ücretsiz ve yasaldır.</p><span class="rows__value">ORC</span></li>
-          </ul>
+
+      <div class="pf-sim" id="pf-sim" aria-label="Pathfinder 2e adım adım öğrenme simülasyonu">
+        <div class="pf-sim__adimlar" role="group" aria-label="Simülasyon adımları">
+          <button type="button" class="btn btn--primary" data-pf-adim="1" aria-pressed="true">1. Üç Eylem (◆◆◆)</button>
+          <button type="button" class="btn btn--secondary" data-pf-adim="2" aria-pressed="false">2. Çoklu Saldırı (MAP)</button>
+          <button type="button" class="btn btn--secondary" data-pf-adim="3" aria-pressed="false">3. ±10 Kritik Çubuğu</button>
+          <button type="button" class="btn btn--secondary" data-pf-adim="4" aria-pressed="false">4. Kuşatma (Off-Guard)</button>
         </div>
-        <div class="span-6 start-7 prose">
-          <h2>İlk oturum ipuçları</h2>
-          <ul>
-            <li><b>Üçüncü eylemle saldırma:</b> -10 Çoklu Saldırı Cezası yüzünden 3. saldırı genelde boşa gider. Bunun yerine geri çekil, kalkan kaldır, Demoralize et veya müttefikine Yardım et.</li>
-            <li><b>Savaş sonrası iyileşme:</b> Karşılaşmalar grubun tam canla başladığı varsayımına göre dengelenir. Tıp (Medicine) becerisiyle 10 dakikalık molalarda yaraları sar.</li>
-            <li><b>1. seviyeden başla:</b> PF2e karakterleri 1. seviyede bile çok seçeneklidir; yüksek seviyeden başlamak yeni oyuncuları yorar.</li>
-          </ul>
-          <p class="t-small muted">Diğer açık sistemler için <a class="link" href="../sistemler/">Sistemler</a>, <a class="link" href="../fate/">Fate Condensed</a> ve <a class="link" href="../cairn/">Cairn</a> sayfalarına göz at.</p>
-        </div>
+        <div class="pf-sim__sahne" id="pf-sim-sahne" aria-live="polite"></div>
       </div>
     </div>
   </section>
   <section class="section" id="pf2e-sozluk" aria-labelledby="pf2e-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="pf2e-h">30 temel Pathfinder 2e terimi. <span class="muted">Türkçe – İngilizce hızlı arama.</span></h2>
+        <h2 id="pf2e-h">30 temel Pathfinder 2e terimi. <span class="muted">Masa örneğini görmek için herhangi bir terime tıkla.</span></h2>
       </div>
       <form id="pf2e-form" class="form" novalidate>
         <div class="field field--full"><label for="pf-ara">Terim ara (Türkçe veya İngilizce)</label>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kızıl Yılkı (Ateş Atı): Türk ve Anadolu mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Kızıl Yılkı (Ateş Atı): Türk mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Türk destanlarında kıvılcım saçarak koşan, yalnızca cesur binicileri kabul eden efsanevi binek.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kızıl Yılkı (Ateş Atı): Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/kizil-yilki/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/kizil-yilki/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Kızıl Yılkı (Ateş Atı): Türk ve Anadolu mitolojisi","description":"Türk destanlarında kıvılcım saçarak koşan, yalnızca cesur binicileri kabul eden efsanevi binek.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/kizil-yilki/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Kızıl Yılkı (Ateş Atı): Türk ve Anadolu mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/kizil-yilki/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Kızıl Yılkı (Ateş Atı): Türk mitolojisi","description":"Türk destanlarında kıvılcım saçarak koşan, yalnızca cesur binicileri kabul eden efsanevi binek.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/kizil-yilki/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Kızıl Yılkı (Ateş Atı): Türk mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/kizil-yilki/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,10 +79,11 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu</a></p>
-          <h1 id="h">Kızıl Yılkı (Ateş Atı): Türk ve Anadolu mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk/">Türk</a></p>
+          <h1 id="h">Kızıl Yılkı (Ateş Atı): Türk mitolojisi</h1>
           <p class="t-lead">Türk destanlarında kıvılcım saçarak koşan, yalnızca cesur binicileri kabul eden efsanevi binek.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--turk-ve-anadolu" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/kizil-yilki.jpg" alt="Kızıl Yılkı (Ateş Atı) illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Kızıl Yılkı (Ateş Atı) (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Marc-red_and_blue_horses.jpg" target="_blank" rel="noopener">Franz Marc</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>3</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>14</dd></div>
@@ -91,14 +93,24 @@
           <p>Tulpar geleneğine paralel olarak Türk destanlarında ayaklarından kıvılcım saçan, alev yeleli yılkı atları anlatılır. Sıradan dizginle zapt edilemezler; ancak korkusuz ve dürüst bir biniciye boyun eğerler.</p>
           <p>Gece bozkırda koşarken uzaktan sönen bir yıldız gibi göründükleri söylenir.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Kızıl Yılkı (Ateş Atı)</h2>
 <p class="statblock__type">Büyük element (binek), kaotik iyi</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14</dd></div><div><dt>Can puanı</dt><dd>68 (8d10 + 24)</dd></div><div><dt>Hız</dt><dd>18 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>18</dd></div><div><dt>ÇEV</dt><dd>16</dd></div><div><dt>DAY</dt><dd>16</dd></div><div><dt>ZEK</dt><dd>8</dd></div><div><dt>BİL</dt><dd>14</dd></div><div><dt>KAR</dt><dd>12</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14</dd></div><div><dt>Can puanı</dt><dd>68 (<button type="button" class="hz-chip" data-hz-zar="8d10+24" data-hz-ad="Kızıl Yılkı (Ateş Atı) · Can Zarı">8d10 + 24</button>)</dd></div><div><dt>Hız</dt><dd>18 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="68">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 68/68</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Kızıl Yılkı (Ateş Atı) · İnisiyatif">İnisiyatif +3</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Kızıl Yılkı (Ateş Atı) · GÜÇ Testi">18</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Kızıl Yılkı (Ateş Atı) · ÇEV Testi">16</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Kızıl Yılkı (Ateş Atı) · DAY Testi">16</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Kızıl Yılkı (Ateş Atı) · ZEK Testi">8</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Kızıl Yılkı (Ateş Atı) · BİL Testi">14</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Kızıl Yılkı (Ateş Atı) · KAR Testi">12</button></dd></div></dl>
 <p><b>Duyular.</b> Karanlık görüş 18 m, Pasif Algı 12</p><p><b>Zorluk.</b> 3 (700 TP)</p>
-<h3>Özellikler</h3><p><b>Kıvılcım Koşusu.</b> Ateş hasarına bağışıktır ve 6 m düz koşu sonrası toynak saldırısı +7 (2d6) ateş hasarı verir.</p>
-<h3>Eylemler</h3><p><b>Alevli Toynak.</b> Yakın dövüş: isabet +6, 1,5 m. İsabet: 11 (2d6 + 4) ezici ve 3 (1d6) ateş hasarı.</p>
+<h3>Özellikler</h3><p><b>Kıvılcım Koşusu.</b> Ateş hasarına bağışıktır ve 6 m düz koşu sonrası toynak saldırısı +7 (<button type="button" class="hz-chip" data-hz-zar="2d6" data-hz-ad="Kızıl Yılkı (Ateş Atı) · Kıvılcım Koşusu">2d6</button>) ateş hasarı verir.</p>
+<h3>Eylemler</h3><p><b>Alevli Toynak.</b> Yakın dövüş: isabet +6, 1,5 m. İsabet: 11 (<button type="button" class="hz-chip" data-hz-zar="2d6+4" data-hz-ad="Kızıl Yılkı (Ateş Atı) · Alevli Toynak">2d6 + 4</button>) ezici ve 3 (<button type="button" class="hz-chip" data-hz-zar="1d6" data-hz-ad="Kızıl Yılkı (Ateş Atı) · Alevli Toynak">1d6</button>) ateş hasarı.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -106,57 +118,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;kizil-yilki&quot;,&quot;ad&quot;:&quot;Kızıl Yılkı (Ateş Atı)&quot;,&quot;url&quot;:&quot;bestiyer/kizil-yilki/&quot;,&quot;satirlar&quot;:[&quot;Türk ve Anadolu mitolojisi&quot;,&quot;Zorluk 3&quot;,&quot;ZS 14, CP 68, Hız 18 m&quot;],&quot;ozet&quot;:&quot;Türk destanlarında kıvılcım saçarak koşan, yalnızca cesur binicileri kabul eden efsanevi binek.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;kizil-yilki&quot;,&quot;ad&quot;:&quot;Kızıl Yılkı (Ateş Atı)&quot;,&quot;url&quot;:&quot;bestiyer/kizil-yilki/&quot;,&quot;satirlar&quot;:[&quot;Türk mitolojisi&quot;,&quot;Zorluk 3&quot;,&quot;ZS 14, CP 68, Hız 18 m&quot;],&quot;ozet&quot;:&quot;Türk destanlarında kıvılcım saçarak koşan, yalnızca cesur binicileri kabul eden efsanevi binek.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=kizil-yilki">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Türk ve Anadolu · Çevre: Bozkır · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Türk · Çevre: Bozkır · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Yaylada gece koşan alev yeleli bir at görüldü; üç beyin adamları onu yakalamak için yarışıyor.</li><li>Kızıl Yılkı&#39;yı zapt etmek değil, onu kovalayan kaçakçılardan korumak gerekiyor.</li><li>Acil bir haberi başkente sabaha kadar yetiştirmek için tek çare Kızıl Yılkı&#39;nın güvenini kazanmak.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Yaylada gece koşan alev yeleli bir at görüldü; üç beyin adamları onu yakalamak için yarışıyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Kızıl Yılkı&#39;yı zapt etmek değil, onu kovalayan kaçakçılardan korumak gerekiyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Acil bir haberi başkente sabaha kadar yetiştirmek için tek çare Kızıl Yılkı&#39;nın güvenini kazanmak.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Bahaeddin Ögel, Türk Mitolojisi; Türk destanlarında at kültü.</p>
           <p class="efsane__saygi"><b>Kaynak uyarısı.</b> Bu varlığın adını ve anlatısını güvenilir bir kaynakta doğrulayamadık. Masada özgün bir yaratım olarak ele al, folklor bilgisi olarak aktarma.</p>
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Yukarıdaki satır, konunun dayandığı derlemeleri gösterir; ilgili sayfa ya da madde tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../adaro/">Adaro (Gökkuşağı Savaşçısı)</a></span><p>Güneş ışığının ve deniz serpintisinin buluştuğu yerde beliren, hızlı ve mızraklı kıyı ruhu.</p><span class="rows__value">Zorluk 3</span></li><li><span class="rows__name"><a href="../ahuizotl/">Ahuizotl</a></span><p>Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.</p><span class="rows__value">Zorluk 3</span></li><li><span class="rows__name"><a href="../alageyik/">Alageyik</a></span><p>Türk destanlarında ve Anadolu türkülerinde avcıyı sarp kayalıklara çeken gizemli kutsal geyik.</p><span class="rows__value">Zorluk 3</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../tepegol/">Önceki: Demirkıynak</a>
-            <a class="btn btn--secondary" href="../karakurt/">Sonraki: Ak Yılan</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../adaro/"><span class="benzer-kart__zorluk">Zorluk 3</span><b>Adaro (Gökkuşağı Savaşçısı)</b><span class="benzer-kart__ozet">Güneş ışığının ve deniz serpintisinin buluştuğu yerde beliren, hızlı ve mızraklı kıyı ruhu.</span></a></li><li><a class="benzer-kart" href="../ahuizotl/"><span class="benzer-kart__zorluk">Zorluk 3</span><b>Ahuizotl</b><span class="benzer-kart__ozet">Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.</span></a></li><li><a class="benzer-kart" href="../alageyik/"><span class="benzer-kart__zorluk">Zorluk 3</span><b>Alageyik</b><span class="benzer-kart__ozet">Türk destanlarında ve Anadolu türkülerinde avcıyı sarp kayalıklara çeken gizemli kutsal geyik.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../tepegol/">Önceki: Demirkıynak</a>
+        <a class="btn btn--secondary" href="../karakurt/">Sonraki: Ak Yılan</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -168,12 +172,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Kızıl Yılkı (Ateş Atı) (Büyük element (binek), kaotik iyi)\nZS: 14 · CP: 68 (8d10 + 24) · Hız: 18 m\nGÜÇ 18 | ÇEV 16 | DAY 16 | ZEK 8 | BİL 14 | KAR 12\nDuyular: Karanlık görüş 18 m, Pasif Algı 12\nZorluk: 3 (700 TP)\n\nÖzellikler\n- Kıvılcım Koşusu: Ateş hasarına bağışıktır ve 6 m düz koşu sonrası toynak saldırısı +7 (2d6) ateş hasarı verir.\n\nEylemler\n- Alevli Toynak: Yakın dövüş: isabet +6, 1,5 m. İsabet: 11 (2d6 + 4) ezici ve 3 (1d6) ateş hasarı.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Kızıl Yılkı (Ateş Atı)";
   const slug = "kizil-yilki";
-  const alt = "Türk ve Anadolu · Bozkır · Zorluk 3";
+  const alt = "Türk · Bozkır · Zorluk 3";
   const ozet = "Türk destanlarında kıvılcım saçarak koşan, yalnızca cesur binicileri kabul eden efsanevi binek.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

@@ -3,11 +3,38 @@ import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-akt
 
 const $ = (id) => document.getElementById(id);
 $('kn-ton').innerHTML = TONLAR.map((t) => `<option value="${t}">${t}</option>`).join('');
+if ($('kn-ton-hap')) {
+  $('kn-ton-hap').innerHTML = TONLAR.map((t, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-kn-ton="${t}" aria-pressed="${i === 0 ? 'true' : 'false'}">${t}</button>`).join('');
+  $('kn-ton-hap').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-kn-ton]');
+    if (!b) return;
+    $('kn-ton').value = b.dataset.knTon;
+    uret();
+  });
+}
+
+function tonFoto(ton) {
+  const s = String(ton || '').toLowerCase();
+  if (s.includes('karan') || s.includes('korku') || s.includes('gerilim')) return '../../img/pd/kara-buyucu.jpg';
+  if (s.includes('gizem') || s.includes('entrika') || s.includes('dedektif')) return '../../img/pd/duzenbaz.jpg';
+  if (s.includes('destan') || s.includes('epik') || s.includes('kahraman')) return '../../img/pd/ejderha.jpg';
+  return '../../img/pd/paladin.jpg';
+}
 
 let son = null;
+function hapGuncelle() {
+  const v = $('kn-ton').value;
+  for (const b of document.querySelectorAll('#kn-ton-hap button[data-kn-ton]')) {
+    const sec = b.dataset.knTon === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
+  }
+}
 function uret() {
+  hapGuncelle();
   son = kancaUret({ ton: $('kn-ton').value });
-  $('kn-kart').innerHTML = kancaHtml(son);
+  const img = `<img class="gv-kart__img io-giris-anim" src="${tonFoto(son.ton)}" alt="${son.ton} macera atmosferi (kamu malı illüstrasyon)" width="640" height="200" loading="lazy">`;
+  $('kn-kart').innerHTML = img + kancaHtml(son);
 }
 
 $('kanca-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); uret(); });

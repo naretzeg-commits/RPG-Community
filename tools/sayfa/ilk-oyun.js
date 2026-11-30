@@ -1,26 +1,53 @@
-import { ROLLER_DEMO, SENARYOLAR_DEMO, YETENEK_AD, zarCoz } from '../../assets/tools/ilk-oyun.js';
-import { kartPngIndir } from '../../assets/tools/disa-aktar.js';
+import { ROLLER_DEMO, SENARYOLAR_DEMO, YETENEK_AD } from '../../assets/tools/ilk-oyun.js';
+import { SISTEMLER, sistemZarAt, sistemZarCoz } from '../../assets/tools/sistem-motoru.js';
+import { AI_SAGLAYICILAR, sistemTalimatiKur, kopyalaPaketiKur, aiYanitAl, hikayeMarkdownKur } from '../../assets/tools/ai-rp-motoru.js';
+import { kartPngIndir, mdIndir } from '../../assets/tools/disa-aktar.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const d20At = () => Math.floor((crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32) * 20) + 1;
+const azHareketMi = () => document.documentElement.classList.contains('az-hareket') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let sesAcik = true;
+let sesCtx = null;
+function sesBaglami() {
+  if (!sesAcik) return null;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!sesCtx) sesCtx = new AC();
+    if (sesCtx.state === 'suspended') sesCtx.resume().catch(() => {});
+    return sesCtx;
+  } catch { return null; }
+}
+function daktiloSesi() {
+  const ctx = sesBaglami();
+  if (!ctx) return;
+  try {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(240 + Math.random() * 90, ctx.currentTime);
+    g.gain.setValueAtTime(0.018, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 0.028);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(ctx.currentTime); o.stop(ctx.currentTime + 0.03);
+  } catch {}
+}
 function zarSesiCal(kritik = false) {
   if (!sesAcik) return;
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     const ctx = new AC();
-    [0, 0.06, 0.13].forEach((t, i) => {
+    [0, 0.07, 0.15, 0.24].forEach((t, i) => {
       const o = ctx.createOscillator();
       const g = ctx.createGain();
-      o.type = kritik && i === 2 ? 'triangle' : 'square';
-      o.frequency.setValueAtTime(kritik && i === 2 ? 660 : 180 + i * 75, ctx.currentTime + t);
-      g.gain.setValueAtTime(0.06, ctx.currentTime + t);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + (kritik && i === 2 ? 0.25 : 0.05));
+      o.type = kritik && i === 3 ? 'triangle' : 'square';
+      o.frequency.setValueAtTime(kritik && i === 3 ? 680 : 170 + i * 65, ctx.currentTime + t);
+      g.gain.setValueAtTime(0.055, ctx.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + (kritik && i === 3 ? 0.28 : 0.055));
       o.connect(g); g.connect(ctx.destination);
-      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.26);
+      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.3);
     });
   } catch {}
 }
@@ -41,12 +68,156 @@ function modSec(ai) {
 $('io-mod-hazir').addEventListener('click', () => modSec(false));
 $('io-mod-ai').addEventListener('click', () => modSec(true));
 
+$('io-mikro-bar')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-mikro]');
+  if (!b) return;
+  const sid = b.dataset.mikro;
+  const sis = SISTEMLER[sid];
+  const atis = sistemZarAt(sid, 5, 2);
+  zarSesiCal(atis.vahsiKritik || atis.deger === 20);
+  $('io-mikro-sonuc').innerHTML = `<b>${esc(sis.ad)}:</b> <code>${esc(atis.etiket)}</code> — ${esc(sis.kuralOzet)}`;
+});
+
+// Sahneye & sisteme göre NPC / Anlatıcı portresi
+function konusanBul(senId, sId, sisId) {
+  if (sId === 'son') return { ad: 'Oyun Yöneticisi (Anlatıcı)', rol: 'Final', img: '../../img/portre/npc-anlatici.jpg' };
+  if (sisId === 'vampire') {
+    if (sId === 'giris') return { ad: 'Gece Muhbiri', rol: 'Beyoğlu · 02:30', img: '../../img/portre/vamp-nosferatu.jpg' };
+    if (sId === 'ikilem') return { ad: 'Ölümlü Gazeteci', rol: 'VIP Arka Oda', img: '../../img/portre/vamp-toreador.jpg' };
+    if (sId === 'sokak') return { ad: 'Yağmurlu Sokak', rol: 'Taksim Çıkmazı', img: '../../img/portre/vamp-brujah.jpg' };
+    return { ad: 'Klan Rakibi', rol: 'Şafak Öncesi', img: '../../img/portre/vamp-tremere.jpg' };
+  }
+  if (sisId === 'd100') {
+    if (sId === 'giris') return { ad: 'Anlatıcı', rol: '1926 · Karadeniz', img: '../../img/portre/npc-anlatici.jpg' };
+    return { ad: 'Fenerin Fısıltısı', rol: 'Bilinmeyen', img: '../../img/pd/kara-buyucu.jpg' };
+  }
+  if (sisId === 'pf2e') return { ad: sId === 'catisma' ? 'Pusu Lideri' : 'Kervan Rehberi', rol: 'Demir Köprü', img: sId === 'catisma' ? '../../img/pd/barbar.jpg' : '../../img/pd/korucu.jpg' };
+  if (sisId === 'fate') return { ad: sId === 'giris' ? 'Antik Saatçi' : 'Pelerinli Hırsız', rol: 'Galata', img: sId === 'giris' ? '../../img/portre/npc-hanci.jpg' : '../../img/pd/duzenbaz.jpg' };
+  if (senId === 'kis-hani') {
+    if (sId === 'giris') return { ad: 'Hancı', rol: 'Kış Gecesi Hanı', img: '../../img/portre/npc-hanci.jpg' };
+    if (sId === 'kiler') return { ad: 'Umacı (Gölge)', rol: 'Karanlık Kiler', img: '../../img/pd/kara-buyucu.jpg' };
+    if (sId === 'orman') return { ad: 'Oyun Yöneticisi', rol: 'Donmuş Orman', img: '../../img/portre/npc-anlatici.jpg' };
+    return { ad: 'Karakoncolos', rol: 'Taş Köprü', img: '../../img/pd/ejderha.jpg' };
+  }
+  return { ad: 'Oyun Yöneticisi (Anlatıcı)', rol: 'Sahne', img: '../../img/portre/npc-anlatici.jpg' };
+}
+
+// Sisteme uygun rol adları (Vampire'da "Savaşçı" yerine gotik roller, CoC'de dedektif rolleri!)
+function sistemRolleri(sisId) {
+  if (sisId === 'vampire') {
+    const adlar = [
+      { ad: 'Brujah İsyancı', unvan: 'Gece Kavgacısı · Art by WandererOfBaator', img: '../../img/portre/vamp-brujah.jpg' },
+      { ad: 'Nosferatu Gölge', unvan: 'Bilgi Avcısı · Art by DirkH', img: '../../img/portre/vamp-nosferatu.jpg' },
+      { ad: 'Tremere Okültist', unvan: 'Kan Büyücüsü · Art by LeksaArt', img: '../../img/portre/vamp-tremere.jpg' },
+      { ad: 'Toreador Diplomat', unvan: 'Salon Büyücüsü · Art by WandererOfBaator', img: '../../img/portre/vamp-toreador.jpg' },
+    ];
+    return ROLLER_DEMO.map((r, i) => ({ ...r, ad: adlar[i].ad, unvan: adlar[i].unvan, gorsel: adlar[i].img }));
+  }
+  if (sisId === 'd100') {
+    const adlar = [
+      { ad: 'Eski Denizci', unvan: 'Dayanıklı & Cesur · Art by Lencarol', img: '../../img/portre/coc-denizci.jpg' },
+      { ad: 'Özel Dedektif', unvan: 'Gözlemci & Çevik · Art by konkapo00', img: '../../img/portre/coc-dedektif.jpg' },
+      { ad: 'Tarih Profesörü', unvan: 'Arşivci & Bilgin · Art by ThresholdArts', img: '../../img/portre/coc-profesor.jpg' },
+      { ad: 'Gazeteci', unvan: 'Sorgulayıcı · Art by haselnusskrokant', img: '../../img/portre/coc-gazeteci.jpg' },
+    ];
+    return ROLLER_DEMO.map((r, i) => ({ ...r, ad: adlar[i].ad, unvan: adlar[i].unvan, gorsel: adlar[i].img }));
+  }
+  return ROLLER_DEMO;
+}
+
+const SANATCI_ATIF = {
+  'kis-hani': ['Adriaen van Ostade', 'https://commons.wikimedia.org/wiki/File:Adriaen_van_Ostade_015.jpg'],
+  'kayip-muhur': ['Linuxwelcomehome (DeviantArt)', 'https://www.deviantart.com/linuxwelcomehome/art/Castle-of-Shadows-%7C-Dark-Fantasy-Wallpaper-1353126511'],
+  kizkalesi: ['Arnold Böcklin', 'https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Die_Toteninsel_V_(Museum_der_bildenden_K%C3%BCnste_Leipzig).jpg'],
+  bozkir: ['Albert Bierstadt', 'https://commons.wikimedia.org/wiki/File:Bierstadt_Albert_Sunset_in_the_Rockies.jpg'],
+  'pf2e-kopru': ['Carl Blechen', 'https://commons.wikimedia.org/wiki/File:Carl_Blechen_-_Bau_der_Teufelsbr%C3%BCcke_(1833).jpg'],
+  'fate-galata': ['NuancedReality (DeviantArt)', 'https://www.deviantart.com/nuancedreality/art/The-Clockwork-Citadel-1276718073'],
+  'cthulhu-fener': ['James Wilson Carmichael', 'https://commons.wikimedia.org/wiki/File:The_Irwin_Lighthouse,_Storm_Raging_by_John_Wilson_Carmichael.jpg'],
+  'vampire-beyoglu': ['John Atkinson Grimshaw', 'https://commons.wikimedia.org/wiki/File:John_Atkinson_Grimshaw_-_Liverpool_Quay_by_Moonlight_(1887).jpg'],
+};
+
+const KESIF_NOKTALARI = {
+  'kis-hani': [
+    { id: 'ocak', x: 24, y: 32, ad: '🔥 Ocakbaşı', not: 'Külde yanmamış bir demir tılsım buldun — Umacı ateşten çekinir!', esya: '🔥 Demir Tılsım (+2)' },
+    { id: 'kapi', x: 72, y: 36, ad: '🗝️ Kiler Kapağı', not: 'Tahtanın altında eski bir han krokisi kazılı; kaçış yolunu gördün.', esya: '🗝️ Kiler Krokisi (+2)' },
+  ],
+  'kayip-muhur': [
+    { id: 'mum', x: 26, y: 34, ad: '🕯️ Balmumu İzi', not: 'Kırmızı mühür balmumunda kırık bir kule simgesi var!', esya: '🕯️ Mühür İzi (+2)' },
+    { id: 'defter', x: 70, y: 30, ad: '📜 Lonca Defteri', not: 'Gece nöbetinin değişim saatini öğrendin — tam gece yarısı.', esya: '📜 Nöbet Çizelgesi (+2)' },
+  ],
+  kizkalesi: [
+    { id: 'cipa', x: 25, y: 38, ad: '⚓ Batık Çıpa', not: 'Yosunların arasında gümüş bir denizci pusulası parlıyor.', esya: '🧭 Gümüş Pusula (+2)' },
+    { id: 'fener', x: 74, y: 30, ad: '🔦 Kırık Fener', not: 'Yağ haznesi hâlâ dolu; sis içinde yönünü bulmanı kolaylaştırır.', esya: '🔦 Fener Yağı (+2)' },
+  ],
+  bozkir: [
+    { id: 'nal', x: 28, y: 38, ad: '🐴 Nal İzleri', not: 'Taze at izleri doğu geçidine değil, gizli kanyon patikasına dönüyor.', esya: '🧭 Gizli Patika (+2)' },
+    { id: 'ocak2', x: 70, y: 32, ad: '🔥 Sönmüş Ocak', not: 'Kervan başının bıraktığı şifreli deri haritayı buldun.', esya: '🗺️ Deri Harita (+2)' },
+  ],
+  'pf2e-kopru': [
+    { id: 'siper', x: 26, y: 34, ad: '⚔️ Pusu Siperi', not: 'Okçuların kör noktasını fark ettin — köprü ayağının gölgesi güvenli!', esya: '🛡️ Taktik Siper (+2)' },
+    { id: 'makara', x: 72, y: 32, ad: '⛓️ Halat Makarası', not: 'Eski vinç halatı hâlâ sağlam; tek hamlede yükü bırakabilirsin.', esya: '⛓️ Vinç Halatı (+2)' },
+  ],
+  'fate-galata': [
+    { id: 'cark', x: 28, y: 30, ad: '⚙️ Pirinç Çark', not: 'Saat kulesinin gizli bakım kapağını açan anahtar çark elinde!', esya: '⚙️ Anahtar Çark (+2)' },
+    { id: 'durbun', x: 74, y: 34, ad: '🔭 Çatı Dürbünü', not: 'Pelerinli figürün çatıdaki bir sonraki sıçrama noktasını gördün.', esya: '🔭 Gözlem Avantajı (+2)' },
+  ],
+  'cthulhu-fener': [
+    { id: 'gunluk', x: 24, y: 34, ad: '📓 Bekçi Günlüğü', not: 'Son sayfada tek bir uyarı: "Işık sönerse aşağıdan gelen sese bakma!"', esya: '📓 Bekçi Notu (+2)' },
+    { id: 'lamba', x: 72, y: 32, ad: '🕯️ Gaz Lambası', not: 'Yedek fitil ve kibrit — karanlık mahzende akıl sağlığını korur.', esya: '🕯️ Gaz Lambası (+2)' },
+  ],
+  'vampire-beyoglu': [
+    { id: 'flas', x: 26, y: 34, ad: '📷 Flaş Kapsülü', not: 'Gazetecinin ikinci bir yedek hafıza kartı taşıdığını fark ettin!', esya: '📷 Yedek Kart İzi (+2)' },
+    { id: 'mendil', x: 72, y: 36, ad: '🩸 Kanlı Mendil', not: 'Üzerindeki arma, kulübün gizli arka çıkışının şifresini veriyor.', esya: '🩸 Klan Arması (+2)' },
+  ],
+};
+
 let senaryoId = 'kis-hani';
 let rol = null;
 let cp = 0;
 let sahneId = 'rol';
 let bekleyenSonraki = null;
+let bekleyenSecim = null;
 let atisSayisi = 0;
+let basariSayisi = 0;
+let bayraklar = new Set();
+let secimIzleri = [];
+let kesifler = new Set();
+let canta = [];
+let aktifBonus = 0;
+let gunluk = [];
+let gunlukAcik = false;
+let daktiloTimer = null;
+
+function kesifSesi() {
+  const ctx = sesBaglami();
+  if (!ctx) return;
+  try {
+    [520, 740].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f, ctx.currentTime + i * 0.08);
+      g.gain.setValueAtTime(0.04, ctx.currentTime + i * 0.08);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.16);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + i * 0.08); o.stop(ctx.currentTime + i * 0.08 + 0.18);
+    });
+  } catch {}
+}
+
+function sonHesapla(sisId) {
+  const oran = atisSayisi ? basariSayisi / atisSayisi : 1;
+  const karanlik = bayraklar.has('kanDoktu') || cp <= Math.ceil((rol?.cp || 10) * 0.45) || oran < 0.4;
+  const altin = !karanlik && (oran >= 0.75 || bayraklar.has('tilsimBuldu') || bayraklar.has('izSilindi') || bayraklar.has('cirakGuvende'));
+  if (sisId === 'vampire') {
+    if (karanlik) return { tip: 'Karanlık Son · Canavar Uyandı', unvan: 'Kanlı Şafak', yazi: 'Maskeli Balo bu gece kıl payı ayakta kaldı ama içindeki Açlık artık fısıldamıyor — haykırıyor. Şehirde adını duyanlar sokağını değiştirecek.' };
+    if (bayraklar.has('prensBorcu')) return { tip: "Siyasi Son · Prens'in Borçlusu", unvan: 'Saray Piyonu', yazi: "Fotoğraflar yok edildi ve şafak güvenle geldi. Ama Prens'e verdiğin kan borcu bir sonraki gecede seni çok daha tehlikeli bir masaya çağıracak." };
+    if (altin) return { tip: 'Altın Son · Kusursuz Maskeli Balo', unvan: 'Gecenin Efendisi', yazi: 'Ne bir damla gereksiz kan, ne tek bir iz! Gazeteci güvende, kart elinde ve Beyoğlu gecesi tamamen senin kontrolünde.' };
+    return { tip: 'Gölge Son · Sessiz Kurtuluş', unvan: 'Gece Yürüyeni', yazi: 'Zorlu bir geceyi atlatıp şafaktan önce sığınağına ulaştın. Sırların şimdilik güvende.' };
+  }
+  if (karanlik) return { tip: 'Karanlık Son · Ağır Bedel', unvan: 'Yaralı Kurtulan', yazi: 'Hayatta kaldın ama bu gece izini bıraktı. Verilen kararların bedeli bir sonraki macerada karşına yeniden çıkacak.' };
+  if (altin) return { tip: 'Altın Son · Efsanevi Zafer', unvan: 'Şafak Kahramanı', yazi: 'Keskin kararların ve cesaretinle tüm tehlikeyi en az kayıpla aştın! Masada adın uzun süre anlatılacak.' };
+  return { tip: 'Gölge Son · Bedelli Zafer', unvan: 'Kurnaz Gezgin', yazi: 'Her şey planladığın gibi gitmese de kıvrak kararlarınla işi bitirmeyi başardın. Gerçek bir FRP macerası tam olarak böyle yaşanır!' };
+}
 
 const TAMAM_DEPO = 'rpgcommunity-ilk-oyun-tamam-v1';
 let tamamlanan = new Set();
@@ -61,26 +232,68 @@ function ilerlemeGuncelle() {
   const el = $('io-ilerleme');
   if (el) {
     el.textContent = adet === toplam
-      ? `Tebrikler! ${adet} / ${toplam} mini maceranın tamamını bitirdin.`
-      : `Tamamlanan maceralar: ${adet} / ${toplam}`;
+      ? `Tebrikler! ${adet} / ${toplam} senaryonun tamamını bitirdin.`
+      : `Tamamlanan senaryolar: ${adet} / ${toplam} (5 sistem)`;
   }
   for (const b of document.querySelectorAll('button[data-senaryo]')) {
     const id = b.dataset.senaryo;
-    const temel = b.dataset.etiket || b.textContent.replace(/^✓\s*/, '');
+    const adEl = b.querySelector('.vn-sen-kart__ad') || b;
+    const temel = b.dataset.etiket || adEl.textContent.replace(/^✓\s*/, '');
     b.dataset.etiket = temel;
-    b.textContent = tamamlanan.has(id) ? `✓ ${temel}` : temel;
+    adEl.textContent = tamamlanan.has(id) ? `✓ ${temel}` : temel;
   }
 }
 
-function aktifSenaryo() {
-  return SENARYOLAR_DEMO[senaryoId] || SENARYOLAR_DEMO['kis-hani'];
-}
+function aktifSenaryo() { return SENARYOLAR_DEMO[senaryoId] || SENARYOLAR_DEMO['kis-hani']; }
+function aktifSistem() { return SISTEMLER[aktifSenaryo().sistem || '5e'] || SISTEMLER['5e']; }
 
-function adimGuncelle(no) {
-  const adimlar = aktifSenaryo().adimlar;
-  $('io-adimlar').innerHTML = adimlar
-    .map((ad, i) => `<li data-adim="${i}" class="${i < no ? 'tamam' : i === no ? 'aktif' : ''}">${esc(ad)}</li>`)
-    .join('');
+let parcacikRaf = null;
+function parcacikDurdur() { if (parcacikRaf) { cancelAnimationFrame(parcacikRaf); parcacikRaf = null; } }
+function parcacikBaslat(canvas, tur) {
+  parcacikDurdur();
+  if (!canvas || azHareketMi()) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const W = (canvas.width = canvas.clientWidth || 900);
+  const H = (canvas.height = canvas.clientHeight || 540);
+  const n = tur === 'yagmur' ? 65 : tur === 'kar' ? 48 : 34;
+  const pts = Array.from({ length: n }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: tur === 'yagmur' ? 1.2 : 1.2 + Math.random() * 2.2,
+    vy: tur === 'yagmur' ? 9 + Math.random() * 5 : tur === 'mesale' ? -(0.6 + Math.random() * 1.4) : 0.4 + Math.random() * 1.1,
+    vx: tur === 'yagmur' ? -2.2 : (Math.random() - 0.5) * 0.7,
+    a: 0.25 + Math.random() * 0.55,
+    ph: Math.random() * 6.28,
+  }));
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      p.ph += 0.03;
+      p.x += p.vx + (tur === 'kar' ? Math.sin(p.ph) * 0.45 : 0);
+      p.y += p.vy;
+      if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      if (p.x < -10) p.x = W + 10;
+      if (p.x > W + 10) p.x = -10;
+      if (tur === 'yagmur') {
+        ctx.strokeStyle = `rgba(186,230,253,${p.a * 0.55})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 4, p.y + 14); ctx.stroke();
+      } else if (tur === 'mesale') {
+        ctx.fillStyle = `rgba(251,146,60,${p.a})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fill();
+      } else if (tur === 'kar') {
+        ctx.fillStyle = `rgba(241,245,249,${p.a * 0.85})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fill();
+      } else {
+        ctx.fillStyle = `rgba(250,204,21,${p.a * 0.45})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fill();
+      }
+    }
+    parcacikRaf = requestAnimationFrame(frame);
+  }
+  parcacikRaf = requestAnimationFrame(frame);
 }
 
 document.addEventListener('click', (e) => {
@@ -88,133 +301,381 @@ document.addEventListener('click', (e) => {
   if (!sb) return;
   senaryoId = sb.dataset.senaryo;
   for (const b of document.querySelectorAll('button[data-senaryo]')) {
-    b.className = 'btn ' + (b.dataset.senaryo === senaryoId ? 'btn--primary' : 'btn--secondary');
+    b.classList.toggle('secili', b.dataset.senaryo === senaryoId);
   }
   cizRolSecimi();
 });
 
-function d20Svg(deger, kritik, felaket) {
-  const dolgu = kritik ? '#991b1b' : felaket ? '#18181b' : '#7f1d1d';
-  const kenar = kritik ? '#facc15' : felaket ? '#a1a1aa' : '#ef4444';
-  return `<svg class="zar-svg io-d20-svg" viewBox="0 0 100 100" width="76" height="76" aria-hidden="true">
+function zarGorselHtml(r) {
+  if (r.sistem === 'fate' && Array.isArray(r.zarlar)) {
+    return `<div class="vn-zar-grup">${r.zarlar.map((v, i) => {
+      const sym = v > 0 ? '+' : v < 0 ? '−' : '0';
+      const bg = v > 0 ? '#0284c7' : v < 0 ? '#991b1b' : '#27272a';
+      return `<span class="vn-kup vn-kup--at" style="background:${bg};animation-delay:${i * 70}ms;">${sym}</span>`;
+    }).join('')}</div>`;
+  }
+  if (r.sistem === 'vampire' && Array.isArray(r.normaller)) {
+    const kutu = (n, aclik, i) => `<span class="vn-kup vn-kup--at ${aclik ? 'vn-kup--aclik' : ''} ${n >= 6 ? 'vn-kup--basari' : ''}" style="animation-delay:${i * 55}ms;">${n}</span>`;
+    return `<div class="vn-zar-grup" title="Kırmızı zarlar: Açlık Zarları">${r.normaller.map((n, i) => kutu(n, false, i)).join('')}${r.acliklar.map((n, i) => kutu(n, true, r.normaller.length + i)).join('')}</div>`;
+  }
+  const deger = r.d20 ?? r.toplam;
+  const dolgu = r.kritik ? '#b91c1c' : r.felaket ? '#18181b' : '#7f1d1d';
+  const kenar = r.kritik ? '#facc15' : r.felaket ? '#a1a1aa' : '#ef4444';
+  return `<svg class="vn-d20-at ${r.kritik ? 'vn-d20--kritik' : ''}" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true">
     <polygon points="50,5 89,27 89,73 50,95 11,73 11,27" fill="${dolgu}" stroke="${kenar}" stroke-width="3.5" stroke-linejoin="round"/>
     <polygon points="50,18 78,68 22,68" fill="none" stroke="${kenar}" stroke-width="1.5" opacity="0.5"/>
-    <text x="50" y="59" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,monospace" font-size="30" font-weight="700">${deger}</text>
+    <text x="50" y="60" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,monospace" font-size="${r.sistem === 'd100' ? '26' : '32'}" font-weight="700">${deger}</text>
   </svg>`;
 }
 
-function guncelleKart() {
-  if (!rol) {
-    $('io-rol-img').hidden = true;
-    $('io-hp-kutu').hidden = true;
-    $('io-rol-ad').textContent = 'Kahramanını Seç';
-    $('io-rol-unvan').textContent = '1. Seviye · Başlangıç';
-    $('io-stat-rozetler').innerHTML = '';
-    $('io-rol-ozet').textContent = 'Sağdan 4 kahramandan birine tıkla, macera hemen başlasın.';
-    $('io-sifirla').hidden = true;
-    return;
-  }
-  $('io-rol-img').src = rol.gorsel;
-  $('io-rol-img').alt = `${rol.ad} portresi`;
-  $('io-rol-img').hidden = false;
-  $('io-hp-kutu').hidden = false;
-  $('io-rol-ad').textContent = rol.ad;
-  $('io-rol-unvan').textContent = rol.unvan;
-  $('io-cp').textContent = `${cp} / ${rol.cp}`;
-  $('io-hp-dolgu').style.width = `${Math.max(8, Math.round((cp / rol.cp) * 100))}%`;
-  $('io-stat-rozetler').innerHTML = Object.entries(rol.bonus)
-    .map(([k, v]) => `<span class="io-rozet">${esc(YETENEK_AD[k])} <b>${v >= 0 ? '+' + v : v}</b></span>`)
-    .join('');
-  $('io-rol-ozet').textContent = rol.ozet;
-  $('io-sifirla').hidden = false;
+function daktiloYaz(el, tamMetin) {
+  if (daktiloTimer) { clearInterval(daktiloTimer); daktiloTimer = null; }
+  if (!el) return;
+  const portre = $('vn-npc-portre');
+  if (azHareketMi()) { el.textContent = tamMetin; portre?.classList.remove('konusuyor'); return; }
+  el.textContent = '';
+  portre?.classList.add('konusuyor');
+  let i = 0;
+  daktiloTimer = setInterval(() => {
+    i += 3;
+    if (i >= tamMetin.length) {
+      el.textContent = tamMetin;
+      clearInterval(daktiloTimer);
+      daktiloTimer = null;
+      portre?.classList.remove('konusuyor');
+    } else {
+      el.textContent = tamMetin.slice(0, i);
+      if (i % 6 === 0) daktiloSesi();
+    }
+  }, 18);
+  el.addEventListener('click', () => {
+    if (daktiloTimer) { clearInterval(daktiloTimer); daktiloTimer = null; el.textContent = tamMetin; portre?.classList.remove('konusuyor'); }
+  }, { once: true });
 }
 
 function cizRolSecimi() {
-  rol = null; cp = 0; sahneId = 'rol'; bekleyenSonraki = null; atisSayisi = 0;
-  adimGuncelle(0);
-  guncelleKart();
-  $('io-sahne-kutu').innerHTML = `<div class="io-sahne-ic">
-    <h2 style="margin:0 0 6px;">Kahramanını Seç ve Başla</h2>
-    <p class="t-small muted" style="margin:0 0 var(--s-4);">Her karakterin güçlü olduğu yetenekler farklıdır; birine tıkla ve ilk sahneye gir:</p>
-    <div class="io-rol-izgara">
-      ${ROLLER_DEMO.map((r) => {
-        const gucluler = Object.entries(r.bonus).sort((a, b) => b[1] - a[1]).slice(0, 2)
-          .map(([k, v]) => `${YETENEK_AD[k]} +${v}`).join(' · ');
-        return `<button type="button" class="io-rol-kart" data-rol="${esc(r.id)}">
-          <img src="${esc(r.gorsel)}" alt="${esc(r.ad)} portresi" width="240" height="160">
-          <div class="io-rol-kart__govde">
-            <b>${esc(r.ad)}</b>
-            <span class="t-small muted">${esc(r.unvan)} · ${r.cp} CP</span>
-            <span class="io-rozet">${esc(gucluler)}</span>
-          </div>
-        </button>`;
-      }).join('')}
+  if (daktiloTimer) { clearInterval(daktiloTimer); daktiloTimer = null; }
+  rol = null; cp = 0; sahneId = 'rol'; bekleyenSonraki = null; bekleyenSecim = null;
+  atisSayisi = 0; basariSayisi = 0; bayraklar = new Set(); secimIzleri = [];
+  kesifler = new Set(); aktifBonus = 0; gunluk = []; gunlukAcik = false;
+  canta = [
+    { id: 'iksir', ad: 'Toparlan (+4)', tip: 'sifa', deger: 4 },
+    { id: 'odak', ad: 'Odaklan (+3 Zar)', tip: 'bonus', deger: 3 },
+  ];
+  const sis = aktifSistem();
+  const sen = aktifSenaryo();
+  const roller = sistemRolleri(sis.id);
+  const kapak = sen.sahneler.giris.gorsel;
+  const sanatci = SANATCI_ATIF[senaryoId] || '';
+  $('io-sahne-kutu').innerHTML = `<div class="vn-sahne vn-sahne--secim io-atm--${esc(sen.sahneler.giris.atmosfer || 'kar')}">
+    <img class="vn-arka io-ken-burns" src="${esc(kapak)}" alt="${esc(sen.ad)}" width="960" height="540">
+    <canvas class="vn-parcacik" id="vn-parcacik" aria-hidden="true"></canvas>
+    <div class="io-atmosfer" aria-hidden="true"></div>
+    <div class="vn-karartma" aria-hidden="true"></div>
+    <div class="vn-katman">
+      <div class="vn-ust-bar">
+        <span class="vn-sistem-hap" style="--sis-renk:${sis.renk};">${esc(sis.ad)}</span>
+        <span class="t-small" style="opacity:.85;">${sanatci ? `Art by <a href="${esc(sanatci[1])}" target="_blank" rel="noopener" style="color:#facc15;text-decoration:underline;">${esc(sanatci[0])}</a>` : 'Karakterini seç ve sahneye gir'}</span>
+      </div>
+      <div style="margin:auto 0;">
+        <h2 style="margin:0 0 6px;font-size:clamp(1.4rem,3vw,2rem);color:#fff;">${esc(sen.ad)}</h2>
+        <p style="margin:0 0 var(--s-4);color:rgba(241,239,236,.85);max-width:56ch;">${esc(sis.kuralOzet)}</p>
+        <div class="vn-rol-grid">
+          ${roller.map((r) => `<button type="button" class="vn-rol-kart" data-rol="${esc(r.id)}">
+            <img src="${esc(r.gorsel)}" alt="${esc(r.ad)} portresi" width="220" height="220">
+            <div class="vn-rol-kart__alt">
+              <b>${esc(r.ad)}</b>
+              <span>${esc(r.unvan)}</span>
+            </div>
+          </button>`).join('')}
+        </div>
+      </div>
     </div>
   </div>`;
+  parcacikBaslat($('vn-parcacik'), sen.sahneler.giris.atmosfer || 'kar');
+}
+
+function cantaHtml() {
+  const incelendi = kesifler.has(senaryoId + ':' + sahneId);
+  const kesifBtn = sahneId === 'giris' && !incelendi
+    ? `<button type="button" class="vn-esya" data-kesif-tara="1">Çevreyi İncele</button>`
+    : '';
+  const statlar = rol ? `<div class="vn-stat-serit" id="vn-stat-serit">${Object.entries(rol.bonus || {}).map(([k, v]) =>
+    `<span class="vn-stat-hap" data-stat="${esc(k)}">${esc((YETENEK_AD[k] || k).slice(0, 3).toUpperCase())} ${v >= 0 ? '+' : ''}${v}</span>`
+  ).join('')}</div>` : '';
+  return `<div class="vn-canta" id="vn-canta">${kesifBtn}${canta.map((e) =>
+    `<button type="button" class="vn-esya ${e.tip === 'bonus' && aktifBonus === e.deger ? 'aktif' : ''}" data-esya="${esc(e.id)}">${esc(e.ad)}</button>`
+  ).join('')}${aktifBonus ? `<span class="vn-bonus-rozet">+${aktifBonus} Hazır</span>` : ''}${statlar}</div>`;
 }
 
 function cizSahne(id) {
   sahneId = id;
   bekleyenSonraki = null;
-  const s = aktifSenaryo().sahneler[id];
+  bekleyenSecim = null;
+  const sen = aktifSenaryo();
+  const s = sen.sahneler[id];
   if (!s) return;
-  adimGuncelle(s.adimNo || 1);
+  const sis = aktifSistem();
   const bitis = id === 'son';
   if (bitis && !tamamlanan.has(senaryoId)) {
     tamamlanan.add(senaryoId);
     try { localStorage.setItem(TAMAM_DEPO, JSON.stringify([...tamamlanan])); } catch {}
     ilerlemeGuncelle();
   }
-  $('io-sahne-kutu').innerHTML = `<div class="io-sahne-ust io-atm--${esc(s.atmosfer || 'kar')}">
-      <img class="io-sahne-gorsel io-ken-burns" src="${esc(s.gorsel)}" alt="${esc(s.gorselAlt || s.baslik)}" width="720" height="260">
-      <div class="io-atmosfer" aria-hidden="true"></div>
-      <div class="io-sahne-etiket">
-        <h2>${esc(s.baslik)}</h2>
+  const konusan = konusanBul(senaryoId, id, sis.id);
+  const pct = Math.max(8, Math.round((cp / rol.cp) * 100));
+  const sanatci = id === 'giris' ? (SANATCI_ATIF[senaryoId] || '') : '';
+  const topAdim = Math.max(4, sen.adimlar.length - 1);
+  const mevcutAdim = bitis ? topAdim : (s.adimNo || 1);
+  const yolHtml = `<div class="vn-yol" aria-label="Sahne ilerleyişi">${Array.from({ length: topAdim }, (_, i) => {
+    const n = i + 1;
+    const cls = n < mevcutAdim ? 'gecti' : n === mevcutAdim ? 'aktif' : '';
+    return `<span class="vn-yol-nokta ${cls}"></span>${n < topAdim ? '<span class="vn-yol-cizgi"></span>' : ''}`;
+  }).join('')}</div>`;
+
+  $('io-sahne-kutu').innerHTML = `<div class="vn-sahne io-atm--${esc(s.atmosfer || 'kar')}" id="vn-sahne-kok">
+    <img class="vn-arka io-ken-burns" src="${esc(s.gorsel)}" alt="${esc(s.gorselAlt || s.baslik)}" width="960" height="540">
+    <canvas class="vn-parcacik" id="vn-parcacik" aria-hidden="true"></canvas>
+    <div class="io-atmosfer" aria-hidden="true"></div>
+    <div class="vn-karartma" aria-hidden="true"></div>
+    <div class="vn-katman">
+      <div class="vn-ust-bar">
+        <div class="vn-oyuncu-hud" id="io-hp-kutu">
+          <img class="vn-avatar" src="${esc(rol.gorsel)}" alt="${esc(rol.ad)}" width="44" height="44">
+          <div class="vn-oyuncu-hud__bilgi">
+            <b>${esc(rol.ad)}</b>
+            <div class="vn-bar-satir"><span>${esc(sis.kaynakAd)}</span><b id="io-hp-yazi">${cp}/${rol.cp}</b></div>
+            <div class="io-hp-iz"><div class="io-hp-dolgu" id="io-hp-dolgu" style="width:${pct}%;"></div></div>
+          </div>
+        </div>
+        <div class="vn-sag-hud">
+          ${yolHtml}
+          <span class="vn-sistem-hap" style="--sis-renk:${sis.renk};">${esc(sis.kisa)} · ${mevcutAdim}/${topAdim}</span>
+          <button type="button" class="vn-mini-btn" id="io-gunluk-btn">Günlük (${gunluk.length})</button>
+          <button type="button" class="vn-mini-btn" id="io-tekrar">Baştan</button>
+        </div>
+      </div>
+      ${cantaHtml()}
+
+      <div class="vn-alt-alan">
+        ${sanatci ? `<p class="t-small" style="margin:0;text-align:right;opacity:.78;font-size:11px;color:#fff;">Art by <a href="${esc(sanatci[1])}" target="_blank" rel="noopener" style="color:#facc15;text-decoration:underline;">${esc(sanatci[0])}</a></p>` : ''}
+        <div class="vn-diyalog io-giris-anim">
+          <div class="vn-npc-portre" id="vn-npc-portre">
+            <img src="${esc(konusan.img)}" alt="${esc(konusan.ad)}" width="84" height="84">
+          </div>
+          <div class="vn-diyalog__metin">
+            <p class="vn-konusan"><b>${esc(konusan.ad)}</b> <span>${esc(konusan.rol)}</span></p>
+            <p class="vn-yazi" id="vn-diyalog-yazi" title="Tamamını görmek için tıkla"></p>
+          </div>
+        </div>
+
+        ${bitis ? (() => { const sn = sonHesapla(sis.id); return `<div class="vn-final-bar">
+          <div style="margin-bottom:var(--s-3);padding:12px 14px;border-radius:10px;background:rgba(14,14,18,.88);border:1px solid var(--p-accent);color:#fff;">
+            <p class="t-small" style="margin:0 0 4px;color:#facc15;font-weight:700;text-transform:uppercase;letter-spacing:.06em;">${esc(sn.tip)} · Unvan: ${esc(sn.unvan)}</p>
+            <p style="margin:0;font-size:14px;line-height:1.5;">${esc(sn.yazi)}</p>
+            ${secimIzleri.length ? `<p class="t-small muted" style="margin:8px 0 0;">Kararlarının İzleri: ${esc(secimIzleri.join(' · '))}</p>` : ''}
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" id="io-sertifika">Macera Kartı PNG İndir</button>
+            <button type="button" class="btn btn--secondary" id="io-sonraki-senaryo">Sıradaki Senaryo</button>
+            <button type="button" class="btn btn--secondary" id="io-ai-gec">AI Roleplay'de Devam Et</button>
+            <button type="button" class="btn btn--secondary" id="io-tekrar">Farklı Son İçin Tekrar Oyna</button>
+          </div>
+        </div>`; })() : `<div class="vn-secimler">
+          ${s.secenekler.map((o, idx) => `<button type="button" class="vn-secim" data-secim="${esc(o.id)}" data-yetenek="${esc(o.yetenek || '')}">
+            <span class="vn-secim__no">${idx + 1}</span>
+            <span class="vn-secim__yazi">${esc(o.etiket.replace(/\s*\([^)]+\)\s*$/, ''))}</span>
+            <span class="vn-secim__etiket">${esc(YETENEK_AD[o.yetenek] || '')}</span>
+          </button>`).join('')}
+        </div>`}
       </div>
     </div>
-    <div class="io-sahne-ic io-giris-anim">
-      <p style="font-size:1.05rem;line-height:1.6;margin:0 0 var(--s-3);">${esc(s.metin)}</p>
-      <p class="io-ipucu"><b>FRP Mantığı:</b> ${esc(s.gmGiris)}</p>
-      ${bitis ? `<div class="io-stat-rozetler" style="margin-top:var(--s-3);">
-        <span class="io-rozet">Kahraman: <b>${esc(rol.ad)}</b></span>
-        <span class="io-rozet">Kalan Can: <b>${cp}/${rol.cp} CP</b></span>
-        <span class="io-rozet">Atılan d20: <b>${atisSayisi}</b></span>
+    <div class="vn-zar-katman" id="vn-zar-katman" hidden></div>
+    <div class="vn-zar-katman" id="vn-gunluk-katman" hidden></div>
+  </div>`;
+
+  parcacikBaslat($('vn-parcacik'), s.atmosfer || 'kar');
+  daktiloYaz($('vn-diyalog-yazi'), s.metin);
+}
+
+$('io-sahne-kutu').addEventListener('mouseover', (e) => {
+  const b = e.target.closest('button[data-yetenek]');
+  if (!b) return;
+  for (const h of document.querySelectorAll('#vn-stat-serit .vn-stat-hap')) {
+    h.classList.toggle('vurgu', h.dataset.stat === b.dataset.yetenek);
+  }
+});
+$('io-sahne-kutu').addEventListener('mouseout', (e) => {
+  if (!e.target.closest('button[data-yetenek]')) return;
+  for (const h of document.querySelectorAll('#vn-stat-serit .vn-stat-hap')) h.classList.remove('vurgu');
+});
+
+function zarMasasiAc(secim) {
+  bekleyenSecim = secim;
+  const katman = $('vn-zar-katman');
+  const yetAd = YETENEK_AD[secim.yetenek] || 'Yetenek';
+  const rolBon = rol.bonus[secim.yetenek] ?? 0;
+  const topBon = rolBon + aktifBonus;
+  katman.hidden = false;
+  katman.innerHTML = `<div class="vn-zar-kart">
+    <p class="t-small" style="margin:0;color:#facc15;font-weight:700;letter-spacing:.06em;text-transform:uppercase;">${esc(yetAd)} Sınaması</p>
+    <p class="vn-zar-durum" style="font-size:1.1rem;">${esc(secim.etiket.replace(/\s*\([^)]+\)\s*$/, ''))}</p>
+    <p class="vn-zar-ozet">Karakter: ${rolBon >= 0 ? '+' : ''}${rolBon}${aktifBonus ? ` · Eşya Bonusu: +${aktifBonus}` : ''} → Toplam ${topBon >= 0 ? '+' : ''}${topBon}</p>
+    <div class="btn-row" style="justify-content:center;margin-top:var(--s-2);">
+      <button type="button" class="btn btn--primary" id="io-zar-at">Zarı Fırlat (Space)</button>
+      <button type="button" class="btn btn--secondary" id="io-zar-iptal">Geri Dön</button>
+    </div>
+  </div>`;
+  $('io-zar-at')?.focus();
+}
+
+function zarCozVeGoster() {
+  if (!bekleyenSecim || !rol) return;
+  const secim = bekleyenSecim;
+  bekleyenSecim = null;
+  const sisId = aktifSistem().id;
+  const ek = aktifBonus;
+  aktifBonus = 0;
+  const sanalRol = ek ? { ...rol, bonus: { ...rol.bonus, [secim.yetenek]: (rol.bonus[secim.yetenek] ?? 0) + ek } } : rol;
+  const hamZar = sistemZarAt(sisId, Math.max(3, 4 + Math.max(0, sanalRol.bonus[secim.yetenek] ?? 0)), 2);
+  const r = sistemZarCoz(sisId, sanalRol, secim, hamZar);
+
+  const bitir = () => {
+    atisSayisi++;
+    if (r.basarili) basariSayisi++;
+    if (r.bayrak && r.basarili) bayraklar.add(r.bayrak);
+    if (r.etki) secimIzleri.push(r.etki + (r.basarili ? ' ✓' : ' (Bedelli)'));
+    gunluk.push(`${secim.etiket.replace(/\s*\([^)]+\)\s*$/, '')} → ${r.ozet} (${r.basarili ? 'Başarılı' : 'Bedelli'})`);
+    zarSesiCal(r.kritik);
+    cp = Math.max(1, cp - r.hasar);
+    bekleyenSonraki = r.sonraki;
+
+    const hpDolgu = $('io-hp-dolgu');
+    if (hpDolgu) hpDolgu.style.width = `${Math.max(8, Math.round((cp / rol.cp) * 100))}%`;
+    if ($('io-hp-yazi')) $('io-hp-yazi').textContent = `${cp}/${rol.cp}`;
+    if (r.hasar > 0) {
+      const kok = $('vn-sahne-kok');
+      kok?.classList.remove('io-hp-darbe', 'vn-sars');
+      void kok?.offsetWidth;
+      kok?.classList.add('io-hp-darbe', 'vn-sars');
+    }
+
+    const katman = $('vn-zar-katman');
+    const durum = r.kritik ? 'Kritik Başarı!' : r.felaket ? 'Karanlık Dönemeç!' : r.basarili ? 'Başarılı!' : 'Bedelli İlerleme';
+    katman.hidden = false;
+    katman.innerHTML = `<div class="vn-zar-kart ${r.basarili ? 'vn-zar-kart--basari' : 'vn-zar-kart--bedel'}">
+      <div class="vn-zar-sahne">${zarGorselHtml(r)}</div>
+      <p class="vn-zar-durum">${esc(durum)}</p>
+      <p class="vn-zar-ozet">${esc(r.ozet)}${ek ? ` (+${ek} Eşya)` : ''}</p>
+      <p class="vn-zar-metin">${esc(r.sonucMetin)}</p>
+      <p class="t-small muted" style="margin:0;">${esc(r.gmDers)}</p>
+      <div class="btn-row" style="justify-content:center;margin-top:var(--s-3);">
+        <button type="button" class="btn btn--primary" id="io-devam">${r.sonraki === 'son' ? 'Finali Gör' : 'Devam Et (Space)'}</button>
       </div>
-      <div class="btn-row" style="margin-top:var(--s-4);">
-        <button type="button" class="btn btn--primary" id="io-sertifika">İlk FRP Sertifikası PNG İndir</button>
-        <button type="button" class="btn btn--secondary" id="io-sonraki-senaryo">Sıradaki Senaryoyu Oyna →</button>
-        <a class="btn btn--secondary" href="../karakter/?sinif=${esc(rol.id)}">Kendi ${esc(rol.ad)} Karakterini Kur</a>
-        <a class="btn btn--secondary" href="../../duyurular/">Açık Discord Masaları</a>
-        <button type="button" class="btn btn--secondary" id="io-tekrar">Tekrar Oyna</button>
-      </div>` : `<div class="io-secimler">
-        ${s.secenekler.map((o) => {
-          const b = rol.bonus[o.yetenek] ?? 0;
-          const bStr = b >= 0 ? `+${b}` : String(b);
-          const sans = Math.min(95, Math.max(5, (21 - (o.zd - b)) * 5));
-          return `<button type="button" class="io-secim-kart" data-secim="${esc(o.id)}">
-            <span class="io-secim-kart__baslik">${esc(o.etiket.replace(/\s*\([^)]+\)\s*$/, ''))}</span>
-            <span class="io-secim-kart__alt">
-              <span class="io-rozet">${esc(YETENEK_AD[o.yetenek])} ${bStr}</span>
-              <span class="io-rozet">ZD ${o.zd}</span>
-              <span class="io-rozet io-rozet--sans">%${sans} başarı şansı</span>
-            </span>
-          </button>`;
-        }).join('')}
-      </div>`}
-      <div id="io-zar-sonuc"></div>
     </div>`;
+    $('io-devam')?.focus();
+  };
+
+  if (azHareketMi()) { bitir(); return; }
+  const katman = $('vn-zar-katman');
+  katman.hidden = false;
+  katman.innerHTML = `<div class="vn-zar-kart">
+    <div class="vn-zar-sahne"><svg class="vn-zar-don" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><polygon points="50,5 89,27 89,73 50,95 11,73 11,27" fill="#7f1d1d" stroke="#facc15" stroke-width="3.5" stroke-linejoin="round"/><text id="vn-zar-sayi" x="50" y="60" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-size="30" font-weight="700">?</text></svg></div>
+    <p class="vn-zar-durum">Zar yuvarlanıyor...</p>
+  </div>`;
+  let adim = 0;
+  const maxD = sisId === 'd100' ? 100 : sisId === 'vampire' ? 10 : 20;
+  const t = setInterval(() => {
+    adim++;
+    if ($('vn-zar-sayi')) $('vn-zar-sayi').textContent = String(1 + Math.floor(Math.random() * maxD));
+    daktiloSesi();
+    if (adim >= 8) { clearInterval(t); bitir(); }
+  }, 62);
 }
 
 $('io-sahne-kutu').addEventListener('click', (e) => {
   const rb = e.target.closest('button[data-rol]');
   if (rb) {
-    rol = ROLLER_DEMO.find((x) => x.id === rb.dataset.rol);
+    const roller = sistemRolleri(aktifSistem().id);
+    rol = roller.find((x) => x.id === rb.dataset.rol);
     cp = rol.cp;
-    guncelleKart();
+    gunluk = [`${aktifSenaryo().ad} — ${rol.ad} olarak sahneye girdin.`];
     cizSahne('giris');
     return;
   }
+  const kt = e.target.closest('button[data-kesif-tara]');
+  if (kt && rol) {
+    const anahtar = senaryoId + ':' + sahneId;
+    if (kesifler.has(anahtar)) return;
+    kesifler.add(anahtar);
+    const liste = KESIF_NOKTALARI[senaryoId] || [];
+    const n = liste[Math.floor(Math.random() * liste.length)];
+    kesifSesi();
+    if (n) {
+      const temizEsya = n.esya.replace(/^[^\wÇĞİÖŞÜçğıöşü]+/u, '');
+      canta.push({ id: 'k-' + n.id, ad: temizEsya, tip: 'bonus', deger: 2 });
+      gunluk.push(`Gözlem: ${n.not}`);
+      const dy = $('vn-diyalog-yazi');
+      if (dy) {
+        if (daktiloTimer) { clearInterval(daktiloTimer); daktiloTimer = null; }
+        dy.textContent = `${aktifSenaryo().sahneler[sahneId].metin} — [Gözlem: ${n.not}]`;
+      }
+    }
+    const c = $('vn-canta');
+    if (c) c.outerHTML = cantaHtml();
+    const gb = $('io-gunluk-btn');
+    if (gb) gb.textContent = `Günlük (${gunluk.length})`;
+    return;
+  }
+  const eb = e.target.closest('button[data-esya]');
+  if (eb && rol) {
+    const idx = canta.findIndex((x) => x.id === eb.dataset.esya);
+    if (idx < 0) return;
+    const esya = canta[idx];
+    kesifSesi();
+    if (esya.tip === 'sifa') {
+      cp = Math.min(rol.cp, cp + esya.deger);
+      canta.splice(idx, 1);
+      gunluk.push(`Eşya kullanıldı: ${esya.ad} (Can: ${cp}/${rol.cp})`);
+      if ($('io-hp-dolgu')) $('io-hp-dolgu').style.width = `${Math.max(8, Math.round((cp / rol.cp) * 100))}%`;
+      if ($('io-hp-yazi')) $('io-hp-yazi').textContent = `${cp}/${rol.cp}`;
+    } else {
+      aktifBonus += esya.deger;
+      canta.splice(idx, 1);
+      gunluk.push(`Avantaj hazırlandı: ${esya.ad}`);
+    }
+    const c = $('vn-canta');
+    if (c) c.outerHTML = cantaHtml();
+    return;
+  }
+  if (e.target.id === 'io-gunluk-btn') {
+    const gk = $('vn-gunluk-katman');
+    if (!gk) return;
+    gunlukAcik = !gunlukAcik;
+    gk.hidden = !gunlukAcik;
+    if (gunlukAcik) {
+      gk.innerHTML = `<div class="vn-zar-kart" style="text-align:left;">
+        <p class="vn-zar-durum" style="margin:0 0 8px;">📜 Macera Günlüğü</p>
+        <ul style="margin:0;padding-left:1.2em;display:grid;gap:6px;max-height:240px;overflow-y:auto;font-size:14px;">
+          ${gunluk.map((g) => `<li>${esc(g)}</li>`).join('')}
+        </ul>
+        <div class="btn-row" style="justify-content:flex-end;margin-top:var(--s-3);">
+          <button type="button" class="btn btn--primary" id="io-gunluk-kapat">Kapat</button>
+        </div>
+      </div>`;
+    }
+    return;
+  }
+  if (e.target.id === 'io-gunluk-kapat') { gunlukAcik = false; if ($('vn-gunluk-katman')) $('vn-gunluk-katman').hidden = true; return; }
+  if (e.target.id === 'io-zar-iptal') { bekleyenSecim = null; if ($('vn-zar-katman')) $('vn-zar-katman').hidden = true; return; }
+  if (e.target.id === 'io-zar-at') { zarCozVeGoster(); return; }
   if (e.target.id === 'io-tekrar') { cizRolSecimi(); return; }
+  if (e.target.id === 'io-ai-gec') {
+    $('ai-sistem').value = aktifSistem().id;
+    if (rol) $('df-karakter').value = `${rol.ad} (${aktifSistem().kisa})`;
+    modSec(true);
+    return;
+  }
   if (e.target.id === 'io-sonraki-senaryo') {
     const anahtarlar = Object.keys(SENARYOLAR_DEMO);
     const idx = anahtarlar.indexOf(senaryoId);
@@ -227,154 +688,284 @@ $('io-sahne-kutu').addEventListener('click', (e) => {
   }
   if (e.target.id === 'io-sertifika' && rol) {
     kartPngIndir({
-      baslik: 'RPG Community — İlk FRP Maceramı Tamamladım!',
-      alt: `${aktifSenaryo().ad} · Kahraman: ${rol.ad} (${cp}/${rol.cp} CP)`,
+      baslik: `RPG Community — ${aktifSenaryo().ad}`,
+      alt: `Sistem: ${aktifSistem().ad} · Kahraman: ${rol.ad} (${cp}/${rol.cp}) · ${atisSayisi} Zar`,
       satirlar: [
-        'd20 + Yetenek Bonusu, Zorluk Derecesi (ZD) ve yaratıcı rol yapma mantığını oynayarak tamamladı.',
-        'Sıradaki adım: Discord sunucumuzdaki yeni başlayan masalarına katıl!',
+        'Bu geceki interaktif macerayı başarıyla tamamladı!',
+        'Sen de ücretsiz dene: naretzeg-commits.github.io/RPG-Community',
       ],
-      dosyaAdi: 'ilk-frp-sertifikam.png',
+      dosyaAdi: `${senaryoId}-macera-kartim.png`,
     });
     return;
   }
   if (e.target.id === 'io-devam' && bekleyenSonraki) { cizSahne(bekleyenSonraki); return; }
+
   const sb = e.target.closest('button[data-secim]');
-  if (!sb || !rol || bekleyenSonraki) return;
+  if (!sb || !rol || bekleyenSonraki || bekleyenSecim) return;
   const s = aktifSenaryo().sahneler[sahneId];
   const secim = s?.secenekler.find((x) => x.id === sb.dataset.secim);
   if (!secim) return;
+  zarMasasiAc(secim);
+});
 
-  const r = zarCoz(rol, secim, d20At());
-  atisSayisi++;
-  zarSesiCal(r.kritik);
-  cp = Math.max(1, cp - r.hasar);
-  bekleyenSonraki = r.sonraki;
-  guncelleKart();
-  if (r.hasar > 0) {
-    const k = $('io-hp-kutu');
-    k.classList.remove('io-hp-darbe');
-    void k.offsetWidth;
-    k.classList.add('io-hp-darbe');
+document.addEventListener('keydown', (e) => {
+  if ($('io-panel-hazir')?.hidden) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
+  if (e.key === ' ' || e.key === 'Enter') {
+    if (bekleyenSecim) { e.preventDefault(); zarCozVeGoster(); return; }
+    if (bekleyenSonraki) { e.preventDefault(); cizSahne(bekleyenSonraki); return; }
   }
-
-  // Seçenekleri kilitle, zar sonucunu ve "Sonraki Sahneye Geç" düğmesini görsel kutuda göster
-  for (const b of $('io-sahne-kutu').querySelectorAll('button[data-secim]')) {
-    b.disabled = true;
-    if (b === sb) b.classList.add('io-secim-kart--secili');
-  }
-  const bStr = r.bonus >= 0 ? `+${r.bonus}` : String(r.bonus);
-  const durum = r.kritik ? 'Kritik Başarı (Doğal 20)!' : r.basarili ? 'Başarılı!' : 'Zorlandı (Bedelli İlerleme)';
-  $('io-zar-sonuc').innerHTML = `<div class="io-sonuc-kart ${r.basarili ? 'io-sonuc-kart--basari' : 'io-sonuc-kart--bedel'}">
-    <div class="io-sonuc-ust">
-      <div class="zar-3d-oge" id="io-d20-yuva">${d20Svg(r.d20, r.kritik, r.felaket)}</div>
-      <div>
-        <p class="t-small muted" style="margin:0;">${esc(r.yetenekAd)} Testi · ZD ${r.zd}</p>
-        <p style="margin:2px 0;font-size:1.15rem;"><b>d20 (${r.d20}) ${bStr} = ${r.toplam}</b> — ${esc(durum)}</p>
-        <p style="margin:4px 0 0;">${esc(r.sonucMetin)}</p>
-      </div>
-    </div>
-    <p class="io-ipucu" style="margin:var(--s-3) 0 0;"><b>GM Kutusu:</b> ${esc(r.gmDers)}</p>
-    <div class="btn-row" style="margin-top:var(--s-3);">
-      <button type="button" class="btn btn--primary" id="io-devam">${r.sonraki === 'son' ? 'Finali Gör →' : 'Sonraki Sahneye Geç →'}</button>
-    </div>
-  </div>`;
-  const azHareket = document.documentElement.classList.contains('az-hareket') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const txtEl = $('io-d20-yuva')?.querySelector('text');
-  if (txtEl && !azHareket) {
-    let adim = 0;
-    const t = setInterval(() => {
-      adim++;
-      if (adim >= 6) { clearInterval(t); txtEl.textContent = String(r.d20); return; }
-      txtEl.textContent = String(((r.d20 + adim * 5) % 20) + 1);
-    }, 40);
+  if (['1', '2', '3'].includes(e.key) && rol && !bekleyenSecim && !bekleyenSonraki) {
+    const btns = document.querySelectorAll('#io-sahne-kutu button[data-secim]');
+    const hedef = btns[Number(e.key) - 1];
+    if (hedef) { e.preventDefault(); hedef.click(); }
   }
 });
 
-$('io-sifirla').addEventListener('click', cizRolSecimi);
 ilerlemeGuncelle();
 cizRolSecimi();
 
-// Mod 2: Serbest Metin AI GM (Cloudflare Worker veya tarayıcı içi Gemini API anahtarı)
-const AI_SISTEM = 'Sen yeni başlayanlara Türkçe masaüstü FRP (D&D 5e SRD) mantığını 10 dakikalık kısa bir macerayla öğreten samimi bir Oyun Yöneticisisin (GM). Yanıtların en fazla 4-5 kısa cümle olsun. Her yanıtın sonunda oyuncuya 2-3 örnek seçenek ver ve gerektiğinde tek bir d20 testi (ör. "İkna ZD 11") iste. Her hamleden sonra 1 cümlelik "[FRP İpucu: ...]" ekle.';
-let gecmis = [];
-let aiAyar = { worker: '', key: '' };
+// ---- Mod 2: Tam Hafızalı BYOK AI Roleplay GM (Gemini 1M / Groq / OpenAI / OpenRouter / Worker)
+const AI_DEPO = 'rpgcommunity-ai-rp-v2';
+const KEY_DEPO = 'rpgcommunity-ai-key-v2';
+let aiGecmis = [];
+let ttsAcik = false;
+let bestiyerOzet = '';
 
-function logEkle(kim, metin) {
-  const log = $('ai-log');
-  if (gecmis.length <= 1 && log.querySelector('.muted')) log.innerHTML = '';
-  const div = document.createElement('div');
-  div.style.cssText = 'padding:10px 12px;border-radius:8px;background:var(--p-bg);border:1px solid var(--line,rgba(241,239,236,.16));';
-  div.innerHTML = `<p class="t-small muted" style="margin:0 0 4px;"><b>${esc(kim)}</b></p><p style="margin:0;white-space:pre-wrap;">${esc(metin)}</p>`;
-  log.appendChild(div);
-  log.scrollTop = log.scrollHeight;
+fetch('../../data/gunun-varliklari.json').then((r) => (r.ok ? r.json() : [])).then((d) => {
+  if (Array.isArray(d) && d.length) {
+    bestiyerOzet = d.slice(0, 20).map((v) => `${v.ad} (${v.mitoloji}, CR ${v.zorluk}): ${v.ozet}`).join('\n');
+  }
+}).catch(() => {});
+
+function defterOku() {
+  return {
+    karakter: $('df-karakter')?.value.trim() || 'İsimsiz Gezgin',
+    durum: $('df-durum')?.value.trim() || 'CP 12/12',
+    envanter: $('df-envanter')?.value.trim() || '',
+    notlar: $('df-notlar')?.value.trim() || '',
+  };
 }
 
-async function aiCagir(kullaniciMetni) {
-  gecmis.push({ role: 'user', parts: [{ text: kullaniciMetni }] });
-  logEkle('Sen', kullaniciMetni);
-  $('ai-gonder').disabled = true;
-  $('ai-durum').textContent = 'GM düşünüyor...';
+function aiKaydet() {
   try {
-    let yanitMetin = '';
-    if (aiAyar.worker) {
-      const r = await fetch(aiAyar.worker, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ gecmis }),
-      });
-      const d = await r.json();
-      if (!r.ok) throw new Error(d.hata || 'Worker yanıt vermedi.');
-      yanitMetin = d.yanit || '';
-    } else {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(aiAyar.key)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: AI_SISTEM }] },
-          contents: gecmis,
-        }),
-      });
-      const d = await r.json();
-      if (!r.ok) throw new Error(d.error?.message || 'Gemini API hatası.');
-      yanitMetin = d.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    localStorage.setItem(AI_DEPO, JSON.stringify({
+      sistem: $('ai-sistem').value,
+      saglayici: $('ai-saglayici').value,
+      defter: defterOku(),
+      gecmis: aiGecmis,
+    }));
+  } catch {}
+}
+
+function aiGuncelleSayac() {
+  const tur = Math.ceil(aiGecmis.length / 2);
+  if ($('ai-tur-sayac')) $('ai-tur-sayac').textContent = `Tam Hafıza Aktif · ${tur} tur (${aiGecmis.length} mesaj)`;
+}
+
+function aiLogCiz() {
+  const log = $('ai-log');
+  if (!aiGecmis.length) {
+    log.innerHTML = '<p class="muted" style="margin:0;">Yukarıdan bir hızlı şablon veya sistem seçip <b>Maceraya Başla</b> düğmesine bas (veya <b>Anahtarsız Kopyala</b> ile kendi ChatGPT/Gemini sohbetine aktar).</p>';
+    aiGuncelleSayac();
+    return;
+  }
+  log.innerHTML = aiGecmis.map((m) => {
+    const sen = m.rol === 'user';
+    const av = sen ? '../../img/portre/savasci.jpg' : '../../img/portre/npc-anlatici.jpg';
+    return `<div class="ai-balon ${sen ? 'ai-balon--sen' : ''}">
+      <img class="ai-balon__av" src="${av}" alt="" width="36" height="36">
+      <div><p class="t-small muted" style="margin:0 0 4px;"><b>${sen ? esc(defterOku().karakter.split('—')[0].trim() || 'Sen') : 'Oyun Yöneticisi (AI GM)'}</b></p><p style="margin:0;white-space:pre-wrap;line-height:1.58;">${esc(m.metin)}</p></div>
+    </div>`;
+  }).join('');
+  log.scrollTop = log.scrollHeight;
+  aiGuncelleSayac();
+}
+
+const AI_PRESETLER = {
+  han: { sis: '5e', kar: 'Kaya — Gezgin Savaşçı', dur: 'CP 12/12 · Zırh 15', env: 'Uzun kılıç, meşale, 15 altın, eski mühür', not: 'Kış fırtınasında yol hanına sığındın; kilerden garip tırmalama sesleri geliyor.' },
+  beyoglu: { sis: 'vampire', kar: 'Selin — Toreador Diplomat', dur: 'İnsanlık 7 · Açlık 2', env: 'Şifreli telefon, VIP kulüp kartı, gümüş çakmak', not: 'Saat 02:30, Beyoğlu. Bir gazeteci Maskeli Balo\'yu bozacak fotoğrafı çekti.' },
+  fener: { sis: 'd100', kar: 'Orhan — 1926 Özel Dedektif', dur: 'CP 11/11 · Akıl Sağlığı 65', env: 'Gaz lambası, not defteri, altıpatlar', not: '1926 sonbaharı, Karadeniz. Fırtınada sönen fenerin bekçisi üç gündür kayıp.' },
+  ulke: { sis: 'ulke', kar: 'Başvekil — Anadolu Konseyi', dur: 'Hazine: Orta · Ordu: Hazır', env: 'Devlet mührü, gizli telgraf şifresi', not: '1914 yazı. Sınırda gerilim yükselirken iki büyük güçten aynı gece gizli elçi geldi.' },
+};
+$('ai-preset-bar')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-preset]');
+  if (!b) return;
+  const p = AI_PRESETLER[b.dataset.preset];
+  if (!p) return;
+  $('ai-sistem').value = p.sis;
+  $('df-karakter').value = p.kar;
+  $('df-durum').value = p.dur;
+  $('df-envanter').value = p.env;
+  $('df-notlar').value = p.not;
+  saglayiciUiGuncelle();
+  $('ai-durum').textContent = `Şablon yüklendi: ${b.querySelector('b')?.textContent}. Maceraya Başla'ya bas!`;
+});
+$('ai-hizli-bar')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-hizli]');
+  if (!b || !$('ai-mesaj')) return;
+  $('ai-mesaj').value = b.dataset.hizli;
+  $('ai-mesaj').focus();
+});
+
+function sesliOku(metin) {
+  if (!ttsAcik || !('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(metin);
+    u.lang = 'tr-TR';
+    speechSynthesis.speak(u);
+  } catch {}
+}
+
+const KEY_LINKLER = {
+  gemini: ['https://aistudio.google.com/apikey', 'Ücretsiz anahtar al (10 sn)'],
+  groq: ['https://console.groq.com/keys', 'Ücretsiz anahtar al (10 sn)'],
+  grok: ['https://console.x.ai/', 'xAI anahtarı al (API kredisi gerekir)'],
+  openrouter: ['https://openrouter.ai/keys', 'OpenRouter anahtarı al'],
+};
+function saglayiciUiGuncelle() {
+  const s = $('ai-saglayici').value;
+  $('ai-worker-alan').hidden = s !== 'worker';
+  $('ai-key-alan').hidden = s === 'worker';
+  if (AI_SAGLAYICILAR[s]) $('ai-key').placeholder = AI_SAGLAYICILAR[s].keyIpucu;
+  if ($('ai-key-link') && KEY_LINKLER[s]) {
+    $('ai-key-link').href = KEY_LINKLER[s][0];
+    $('ai-key-link').textContent = KEY_LINKLER[s][1];
+  }
+  for (const b of document.querySelectorAll('#ai-sag-hap button[data-ai-sag]')) {
+    const ok = b.dataset.aiSag === s;
+    b.classList.toggle('secili', ok);
+    b.setAttribute('aria-selected', ok ? 'true' : 'false');
+  }
+  const sis = $('ai-sistem').value;
+  for (const b of document.querySelectorAll('#ai-sis-hap button[data-ai-sis]')) {
+    const ok = b.dataset.aiSis === sis;
+    b.className = 'btn ' + (ok ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-selected', ok ? 'true' : 'false');
+  }
+}
+$('ai-sag-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-ai-sag]'); if (!b) return;
+  $('ai-saglayici').value = b.dataset.aiSag;
+  saglayiciUiGuncelle();
+});
+$('ai-sis-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-ai-sis]'); if (!b) return;
+  $('ai-sistem').value = b.dataset.aiSis;
+  saglayiciUiGuncelle();
+});
+$('ai-saglayici')?.addEventListener('change', saglayiciUiGuncelle);
+
+try {
+  const k = JSON.parse(localStorage.getItem(KEY_DEPO) || '{}');
+  if (k.key) $('ai-key').value = k.key;
+  if (k.worker) $('ai-worker').value = k.worker;
+  const saved = JSON.parse(localStorage.getItem(AI_DEPO) || 'null');
+  if (saved) {
+    if (saved.sistem) $('ai-sistem').value = saved.sistem;
+    if (saved.saglayici && AI_SAGLAYICILAR[saved.saglayici]) $('ai-saglayici').value = saved.saglayici;
+    if (saved.defter) {
+      $('df-karakter').value = saved.defter.karakter || '';
+      $('df-durum').value = saved.defter.durum || '';
+      $('df-envanter').value = saved.defter.envanter || '';
+      $('df-notlar').value = saved.defter.notlar || '';
     }
-    if (!yanitMetin) throw new Error('Boş yanıt döndü.');
-    gecmis.push({ role: 'model', parts: [{ text: yanitMetin }] });
-    logEkle('Oyun Yöneticisi (AI GM)', yanitMetin);
+    if (Array.isArray(saved.gecmis)) aiGecmis = saved.gecmis;
+  }
+} catch {}
+saglayiciUiGuncelle();
+aiLogCiz();
+
+const urlKar = new URLSearchParams(location.search).get('karakter');
+if (urlKar) {
+  $('df-karakter').value = urlKar;
+  modSec(true);
+}
+
+async function aiGonder(metin) {
+  const saglayici = $('ai-saglayici').value;
+  const anahtar = $('ai-key').value.trim();
+  const workerUrl = $('ai-worker').value.trim();
+  try { localStorage.setItem(KEY_DEPO, JSON.stringify({ key: anahtar, worker: workerUrl })); } catch {}
+  aiGecmis.push({ rol: 'user', metin });
+  aiLogCiz();
+  $('ai-gonder').disabled = true;
+  $('ai-durum').textContent = 'AI GM sahneyi yazıyor...';
+  try {
+    const sistemTalimati = sistemTalimatiKur({
+      sistemId: $('ai-sistem').value,
+      defter: defterOku(),
+      bestiyerBaglam: $('ai-bestiyer-ek').checked ? bestiyerOzet : '',
+    });
+    const yanit = await aiYanitAl({ saglayici, anahtar, workerUrl, sistemTalimati, gecmis: aiGecmis });
+    aiGecmis.push({ rol: 'assistant', metin: yanit });
+    aiKaydet();
+    aiLogCiz();
+    sesliOku(yanit);
     $('ai-durum').textContent = 'Sıra sende.';
   } catch (err) {
+    aiGecmis.pop();
+    aiLogCiz();
     $('ai-durum').textContent = `Hata: ${err.message}`;
   } finally {
     $('ai-gonder').disabled = false;
   }
 }
 
-$('ai-ayar-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  e.stopImmediatePropagation();
-  const w = $('ai-worker').value.trim();
-  const k = $('ai-key').value.trim();
-  if (!w && !k) { $('ai-durum').textContent = 'Önce bir Cloudflare Worker URL\'si veya kendi Gemini API anahtarını gir.'; return; }
-  aiAyar = { worker: w, key: k };
-  try { if (k) sessionStorage.setItem('rpg-gemini-key', k); } catch {}
-  gecmis = [];
-  $('ai-log').innerHTML = '';
-  aiCagir('Merhaba GM! FRP\'ye yeni başlıyorum. Bana 10 dakikalık kısa, Anadolu/fantezi temalı bir başlangıç sahnesi açar mısın?');
+$('ai-ayar-form')?.addEventListener('submit', (e) => {
+  e.preventDefault(); e.stopImmediatePropagation();
+  aiGecmis = [];
+  aiKaydet();
+  const sis = $('ai-sistem').options[$('ai-sistem').selectedIndex]?.text || 'FRP';
+  aiGonder(`Merhaba GM! ${sis} sistemiyle yeni bir macera başlatmak istiyorum. Karakterim: ${defterOku().karakter}. Bana atmosferik bir açılış sahnesi ve 3 seçenek sun.`);
 });
 
-$('ai-sohbet-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  e.stopImmediatePropagation();
-  if (!aiAyar.worker && !aiAyar.key) { $('ai-durum').textContent = 'Önce soldan oturumu başlat.'; return; }
+$('ai-sohbet-form')?.addEventListener('submit', (e) => {
+  e.preventDefault(); e.stopImmediatePropagation();
   const m = $('ai-mesaj').value.trim();
   if (!m) return;
   $('ai-mesaj').value = '';
-  aiCagir(m);
+  aiGonder(m);
 });
 
-$('ai-d20').addEventListener('click', () => {
-  const z = d20At();
+$('ai-d20')?.addEventListener('click', () => {
+  const sid = $('ai-sistem').value === 'ulke' ? '5e' : $('ai-sistem').value;
+  const z = sistemZarAt(sid, 5, 2);
+  zarSesiCal(z.vahsiKritik || z.deger === 20);
   const me = $('ai-mesaj');
-  me.value = (me.value.trim() ? me.value.trim() + ' ' : '') + `[d20 zarım: ${z}]`;
+  me.value = (me.value.trim() ? me.value.trim() + ' ' : '') + `[Gerçek zar (${sid}): ${z.etiket}]`;
   me.focus();
+});
+
+$('ai-paket-kopyala')?.addEventListener('click', async () => {
+  const paket = kopyalaPaketiKur({ sistemId: $('ai-sistem').value, defter: defterOku(), gecmis: aiGecmis });
+  try {
+    await navigator.clipboard.writeText(paket);
+    $('ai-durum').textContent = 'Oyun paketi panoya kopyalandı! ChatGPT, Claude veya Gemini sohbetine yapıştırıp oynayabilirsin.';
+  } catch {
+    $('ai-durum').textContent = 'Pano izni yok.';
+  }
+});
+
+$('ai-tts-btn')?.addEventListener('click', () => {
+  ttsAcik = !ttsAcik;
+  if (!ttsAcik && 'speechSynthesis' in window) speechSynthesis.cancel();
+  $('ai-tts-btn').textContent = ttsAcik ? 'Sesli Okuma: Açık' : 'Sesli Okuma: Kapalı';
+  $('ai-tts-btn').setAttribute('aria-pressed', ttsAcik ? 'true' : 'false');
+});
+
+$('ai-md-indir')?.addEventListener('click', () => {
+  mdIndir('ai-rp-gunlugum.md', hikayeMarkdownKur({ sistemId: $('ai-sistem').value, defter: defterOku(), gecmis: aiGecmis }));
+  $('ai-durum').textContent = 'ai-rp-gunlugum.md indirildi.';
+});
+
+$('ai-json-indir')?.addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({ sistem: $('ai-sistem').value, defter: defterOku(), gecmis: aiGecmis }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ai-rp-yedek.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $('ai-durum').textContent = 'ai-rp-yedek.json indirildi.';
 });

@@ -5,6 +5,7 @@
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">Kurgusal takvim ve kronoloji üretici</h1>
           <p class="t-lead">Oyun evrenin için 12 aylık takvim, bayram günleri ve kronoloji belgesi çıkar; kopyala veya A4 yazdır.</p>
+          <div class="btn-row" id="tk-tema-hap" role="group" aria-label="Takvim teması hızlı seçimi" style="margin-bottom: var(--s-3);"></div>
           <form id="takvim-form" class="form" novalidate>
             <div class="field field--full"><label for="tk-evren">Evren adı</label>
               <input id="tk-evren" type="text" maxlength="70" value="Kızılbozkır Beylikleri"></div>
@@ -24,6 +25,7 @@
           <div id="tk-kart" aria-live="polite"></div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--primary" type="button" id="tk-kopyala">Takvimi kopyala</button>
+            <button class="btn btn--secondary" type="button" id="tk-md">.md indir</button>
             <button class="btn btn--secondary" type="button" id="tk-yazdir">A4 yazdır</button>
           </div>
           <p class="form__status" role="status" id="tk-durum"></p>

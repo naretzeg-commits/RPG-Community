@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -43,7 +46,6 @@
 <link rel="modulepreload" href="../../assets/moments/moments.js">
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
-
 
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/yuki-onna/">
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -81,24 +82,35 @@
           <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/japon-yokai/">Japon (Yokai)</a></p>
           <h1 id="h">Yuki-Onna (Kar Kadını): Japon (Yokai) mitolojisi</h1>
           <p class="t-lead">Japon kış anlatılarında tipide kaybolan yolculara görünen, buz gibi nefesli kar ruhu.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--japon-yokai" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/yuki-onna.jpg" alt="Yuki-Onna (Kar Kadını) illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Yuki-Onna (Kar Kadını) (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Suushi_Yuki-onna.jpg" target="_blank" rel="noopener">Sawaki Suushi (佐脇嵩之)</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>5</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>14</dd></div>
             <div><dt>Can puanı</dt><dd>82</dd></div>
-            <div><dt>Hız</dt><dd>9 m, süzülme</dd></div>
+            <div><dt>Hız</dt><dd>9 m</dd></div>
           </dl>
           <p>Yuki-Onna (&quot;Kar Kadını&quot;), Japon folklorunda şiddetli kar fırtınalarında beyaz kimono içinde, karda ayak izi bırakmadan süzülen soğuk ve gizemli bir ruhtur.</p>
           <p>Kimi anlatılarda donmuş yolcuların canını alır, kimi anlatılarda ise verdiği sırrı saklaması şartıyla bir yolcuyu bağışlar.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Yuki-Onna (Kar Kadını)</h2>
 <p class="statblock__type">Orta boy peri / ölümsüz, tarafsız</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14</dd></div><div><dt>Can puanı</dt><dd>82 (11d8 + 33)</dd></div><div><dt>Hız</dt><dd>9 m, süzülme</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>10</dd></div><div><dt>ÇEV</dt><dd>16</dd></div><div><dt>DAY</dt><dd>16</dd></div><div><dt>ZEK</dt><dd>13</dd></div><div><dt>BİL</dt><dd>15</dd></div><div><dt>KAR</dt><dd>17</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14</dd></div><div><dt>Can puanı</dt><dd>82 (<button type="button" class="hz-chip" data-hz-zar="11d8+33" data-hz-ad="Yuki-Onna (Kar Kadını) · Can Zarı">11d8 + 33</button>)</dd></div><div><dt>Hız</dt><dd>9 m, süzülme</dd></div></dl>
+<div class="hz-hp" data-hz-hp="82">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 82/82</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Yuki-Onna (Kar Kadını) · İnisiyatif">İnisiyatif +3</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+0" data-hz-ad="Yuki-Onna (Kar Kadını) · GÜÇ Testi">10</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Yuki-Onna (Kar Kadını) · ÇEV Testi">16</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Yuki-Onna (Kar Kadını) · DAY Testi">16</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Yuki-Onna (Kar Kadını) · ZEK Testi">13</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Yuki-Onna (Kar Kadını) · BİL Testi">15</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Yuki-Onna (Kar Kadını) · KAR Testi">17</button></dd></div></dl>
 <p><b>Duyular.</b> Karanlık görüş 18 m, Pasif Algı 12</p><p><b>Zorluk.</b> 5 (1.800 TP)</p>
 <h3>Özellikler</h3><p><b>Kar Üstünde İz Bırakmaz.</b> Karlı arazide yavaşlamaz ve soğuk hasarına bağışıktır. Ateş hasarına zaafı vardır.</p>
-<h3>Eylemler</h3><p><b>Buz Dokunuşu.</b> Yakın dövüş: isabet +6, 1,5 m. İsabet: 14 (3d6 + 3) soğuk hasarı.</p><p><b>Dondurucu Nefes (5–6).</b> 9 m koni, ZD 14 Dayanıklılık: 27 (6d8) soğuk hasarı ve hız 1 tur yarılanır.</p>
+<h3>Eylemler</h3><p><b>Buz Dokunuşu.</b> Yakın dövüş: isabet +6, 1,5 m. İsabet: 14 (<button type="button" class="hz-chip" data-hz-zar="3d6+3" data-hz-ad="Yuki-Onna (Kar Kadını) · Buz Dokunuşu">3d6 + 3</button>) soğuk hasarı.</p><p><b>Dondurucu Nefes (5–6).</b> 9 m koni, ZD 14 Dayanıklılık: 27 (<button type="button" class="hz-chip" data-hz-zar="6d8" data-hz-ad="Yuki-Onna (Kar Kadını) · Dondurucu Nefes (5–6)">6d8</button>) soğuk hasarı ve hız 1 tur yarılanır.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -118,45 +130,37 @@
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Kar geçidinde donmak üzere olan bir tüccar, beyaz giysili bir yabancının kendisini bağışladığını ama sırrını kimseye söylememesi gerektiğini fısıldıyor.</li><li>Köyde bahar gelmesine rağmen tek bir evin etrafındaki kar hiç erimiyor.</li><li>Tipi ortasında yolunu kaybeden oyuncular, karda iz bırakmayan bir figürle karşılaşıyor.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Kar geçidinde donmak üzere olan bir tüccar, beyaz giysili bir yabancının kendisini bağışladığını ama sırrını kimseye söylememesi gerektiğini fısıldıyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Köyde bahar gelmesine rağmen tek bir evin etrafındaki kar hiç erimiyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Tipi ortasında yolunu kaybeden oyuncular, karda iz bırakmayan bir figürle karşılaşıyor.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Japon folkloru; Lafcadio Hearn, Kwaidan (Japon hayalet anlatıları). <a class="link" href="https://en.wikipedia.org/wiki/Yuki-onna" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../bozkurt/">Bozkurt (Asena)</a></span><p>Türkleri Ergenekon&#39;dan çıkaran kurt: yol gösterici, koruyucu ve ata.</p><span class="rows__value">Zorluk 5</span></li><li><span class="rows__name"><a href="../camazotz/">Camazotz (Gece Yarasası)</a></span><p>Maya Popol Vuh destanında yeraltı Xibalba mağaralarında yaşayan, jilet gibi keskin kanatlı dev yarasa ruhu.</p><span class="rows__value">Zorluk 5</span></li><li><span class="rows__name"><a href="../cin/">Cin</a></span><p>Yıkıntılarda, mezarlıklarda ve ıssız yerlerde dolaşan, insana görünmeyen varlık.</p><span class="rows__value">Zorluk 5</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../oni/">Önceki: Oni</a>
-            <a class="btn btn--secondary" href="../banshee/">Sonraki: Banshee</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../balam/"><span class="benzer-kart__zorluk">Zorluk 5</span><b>Balam (Jaguar Ruhu)</b><span class="benzer-kart__ozet">Maya köylerini ve kutsal orman sınırlarını dört ana yönden koruyan, geceleri gölge gibi süzülen kutsal jaguar ruhu.</span></a></li><li><a class="benzer-kart" href="../bozkurt/"><span class="benzer-kart__zorluk">Zorluk 5</span><b>Bozkurt (Asena)</b><span class="benzer-kart__ozet">Türkleri Ergenekon&#39;dan çıkaran kurt: yol gösterici, koruyucu ve ata.</span></a></li><li><a class="benzer-kart" href="../camazotz/"><span class="benzer-kart__zorluk">Zorluk 5</span><b>Camazotz (Gece Yarasası)</b><span class="benzer-kart__ozet">Maya Popol Vuh destanında yeraltı Xibalba mağaralarında yaşayan, jilet gibi keskin kanatlı dev yarasa ruhu.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../oni/">Önceki: Oni</a>
+        <a class="btn btn--secondary" href="../banshee/">Sonraki: Banshee</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -168,6 +172,32 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Yuki-Onna (Kar Kadını) (Orta boy peri / ölümsüz, tarafsız)\nZS: 14 · CP: 82 (11d8 + 33) · Hız: 9 m, süzülme\nGÜÇ 10 | ÇEV 16 | DAY 16 | ZEK 13 | BİL 15 | KAR 17\nDuyular: Karanlık görüş 18 m, Pasif Algı 12\nZorluk: 5 (1.800 TP)\n\nÖzellikler\n- Kar Üstünde İz Bırakmaz: Karlı arazide yavaşlamaz ve soğuk hasarına bağışıktır. Ateş hasarına zaafı vardır.\n\nEylemler\n- Buz Dokunuşu: Yakın dövüş: isabet +6, 1,5 m. İsabet: 14 (3d6 + 3) soğuk hasarı.\n- Dondurucu Nefes (5–6): 9 m koni, ZD 14 Dayanıklılık: 27 (6d8) soğuk hasarı ve hız 1 tur yarılanır.\n\nNot: Homebrew, dengelenmedi.";

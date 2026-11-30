@@ -1,3 +1,5 @@
+import { bulutHesapBaslat } from "./bulut-hesap.js";
+import "./kisalt.js";
 // Site geneli hızlı arama (Ctrl+K + Enter ile /araclar/ara/), güneş/ay tema geçişi, sağ alt erişilebilirlik düğmesi ve Discord rozeti.
 
 const scriptEl = document.currentScript || document.querySelector('script[data-hizli-ara]');
@@ -72,13 +74,13 @@ function modalKur() {
       <input id="ha-girdi" type="search" autocomplete="off" placeholder="Örn. hazine, Tepegöz, Ateş Topu, Pathfinder...">
       <button type="submit" class="btn btn--primary" style="flex:none;">Ara</button>
     </form>
-    <div class="ha-kat-row" id="ha-kat-row" role="tablist" aria-label="Kategori filtresi">
-      <button type="button" class="btn btn--primary" data-ha-kat="Tümü" aria-selected="true">Tümü</button>
-      <button type="button" class="btn btn--secondary" data-ha-kat="Araç" aria-selected="false">Araç</button>
-      <button type="button" class="btn btn--secondary" data-ha-kat="Bestiyer" aria-selected="false">Bestiyer</button>
-      <button type="button" class="btn btn--secondary" data-ha-kat="Büyü" aria-selected="false">Büyü</button>
-      <button type="button" class="btn btn--secondary" data-ha-kat="Külliyat" aria-selected="false">Külliyat</button>
-      <button type="button" class="btn btn--secondary" data-ha-kat="Efsane" aria-selected="false">Efsane</button>
+    <div class="ha-kat-row" id="ha-kat-row" role="group" aria-label="Kategori filtresi">
+      <button type="button" class="btn btn--primary" data-ha-kat="Tümü" aria-pressed="true">Tümü</button>
+      <button type="button" class="btn btn--secondary" data-ha-kat="Araç" aria-pressed="false">Araç</button>
+      <button type="button" class="btn btn--secondary" data-ha-kat="Bestiyer" aria-pressed="false">Bestiyer</button>
+      <button type="button" class="btn btn--secondary" data-ha-kat="Büyü" aria-pressed="false">Büyü</button>
+      <button type="button" class="btn btn--secondary" data-ha-kat="Külliyat" aria-pressed="false">Külliyat</button>
+      <button type="button" class="btn btn--secondary" data-ha-kat="Efsane" aria-pressed="false">Efsane</button>
     </div>
     <p class="t-small muted" id="ha-durum" style="margin: .5rem 0;"></p>
     <ul class="rows ha-liste" id="ha-liste"></ul>
@@ -138,7 +140,7 @@ function modalKur() {
     for (const btn of katRow.querySelectorAll('button[data-ha-kat]')) {
       const sec = btn.dataset.haKat === aktifKat;
       btn.className = `btn ${sec ? 'btn--primary' : 'btn--secondary'}`;
-      btn.setAttribute('aria-selected', sec ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', sec ? 'true' : 'false');
     }
     ara();
     girdi.focus();
@@ -344,3 +346,79 @@ if (!document.getElementById('erisim-fab')) {
   fab.addEventListener('click', erisimAc);
   document.body.appendChild(fab);
 }
+
+// 9. Anlık Mikro-Geri Bildirim (Toast) + İlk Masa Yolculuğu (Endowed Progress)
+let toastEl = null;
+let toastZaman = null;
+function rpgToast(metin) {
+  if (!metin) return;
+  if (!toastEl) {
+    toastEl = document.createElement('div');
+    toastEl.id = 'rpg-toast';
+    toastEl.className = 'rpg-toast';
+    toastEl.setAttribute('role', 'status');
+    toastEl.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toastEl);
+  }
+  toastEl.textContent = metin;
+  toastEl.classList.add('acik');
+  clearTimeout(toastZaman);
+  toastZaman = setTimeout(() => toastEl?.classList.remove('acik'), 2400);
+}
+window.rpgToast = rpgToast;
+
+// Kopyalama çağrılarına hafif toast geri bildirimi
+try {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    const ozgun = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = async (t) => {
+      await ozgun(t);
+      rpgToast('✓ Panoya kopyalandı');
+    };
+  }
+} catch {}
+
+// 10. "Sıradaki adım" akıllı akış çubuğu (çıkmaz sokak bırakmayan içerik döngüsü)
+(() => {
+  const main = document.querySelector('main');
+  if (!main || document.getElementById('siradaki-adim')) return;
+  const p = location.pathname;
+  const altArac = /\/araclar\/[a-z0-9-]+\//i.test(p);
+  const altBestiyer = /\/bestiyer\/(?!mitoloji\/)[a-z0-9-]+\//i.test(p);
+  const altKulliyat = /\/kulliyat\/(?!masaustu\/|dijital\/|yazili-rp\/|solo-larp\/|tarihce\/)[a-z0-9-]+\//i.test(p);
+  const efsaneSayfa = /\/efsaneler\/$/i.test(p);
+  if (!altArac && !altBestiyer && !altKulliyat && !efsaneSayfa) return;
+
+  let oneriler;
+  if (p.includes('/araclar/karakter/')) {
+    oneriler = [['araclar/buyuler/', '144 SRD Büyü'], ['araclar/gecmis/', 'Karakter Geçmişi Kur'], ['araclar/zar/', '3D Zar Atıcı']];
+  } else if (p.includes('/araclar/ilk-oyun/')) {
+    oneriler = [['araclar/karakter/', 'Kendi Karakterini Kur'], ['araclar/siniflar/', '12 SRD Sınıfı'], ['duyurular/', 'Açık Discord Masaları']];
+  } else if (p.includes('/araclar/zar/')) {
+    oneriler = [['araclar/ilk-oyun/', '10 Dk İlk FRP Oyunu'], ['araclar/karakter/', 'Karakter Oluştur'], ['araclar/calisma-masasi/', 'GM Çalışma Masası']];
+  } else if (p.includes('/araclar/siniflar/')) {
+    oneriler = [['araclar/karakter/', 'Karakter Oluştur'], ['araclar/buyuler/', '144 SRD Büyü'], ['araclar/seviye/', '1–20. Seviye Tablosu']];
+  } else if (altBestiyer) {
+    oneriler = [['araclar/karsilasma/', 'Karşılaşma Hesapla'], ['araclar/bes-oda/', '5 Odalı Zindan Kur'], ['araclar/canta/', 'Masa Çantam']];
+  } else if (altKulliyat) {
+    oneriler = [['araclar/ilk-oyun/', '10 Dk Masaüstü FRP Dene'], ['araclar/siniflar/', '12 SRD Sınıfı'], ['araclar/karakter/', 'Karakter Oluştur']];
+  } else if (efsaneSayfa) {
+    oneriler = [['efsaneler/yol/', 'Anadolu Yolu Rotası'], ['araclar/yolculuk/', 'Yolculuk Olayları'], ['bestiyer/', '135 Varlıklı Bestiyer']];
+  } else {
+    oneriler = [['araclar/ilk-oyun/', '10 Dk İlk FRP Oyunu'], ['araclar/calisma-masasi/', 'GM Çalışma Masası'], ['araclar/zar/', '3D Zar Atıcı']];
+  }
+
+  const sec = document.createElement('section');
+  sec.id = 'siradaki-adim';
+  sec.className = 'section siradaki-adim rapor-araclar';
+  sec.setAttribute('aria-label', 'Sıradaki adım önerileri');
+  sec.innerHTML = `<div class="wrap"><div class="siradaki-adim__ic">
+    <span class="devam-serit__etiket">Sıradaki adım</span>
+    <nav class="btn-row sis-gecis" aria-label="İlgili araçlar">
+      ${oneriler.map(([u, ad], i) => `<a class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" href="${esc(kok + u)}">${esc(ad)}</a>`).join('')}
+    </nav>
+  </div></div>`;
+  main.appendChild(sec);
+})();
+
+bulutHesapBaslat();

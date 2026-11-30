@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RPG Community: Türkçe FRP ve RPG topluluğu</title>
+<title>Türk RPG Topluluğu | RPG Community</title>
 <meta name="description" content="2.400 üyeli Türkçe Discord sunucusu: FRP ağırlıklı, genel RPG oyunlarına da açık. Katıl, masa bul, Türk mitolojisi varlıklarına göz at.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RPG Community: Türkçe FRP ve RPG topluluğu">
+<meta property="og:title" content="Türk RPG Topluluğu | RPG Community">
 <meta property="og:description" content="2.400 üyeli Türkçe Discord sunucusu: FRP ağırlıklı, genel RPG oyunlarına da açık.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -48,6 +48,7 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
 <style>
+#hero .btn-row { margin-top: var(--s-7, 2.5rem); }
   .nav__logo img, .footer-logo img { display: block; width: 64px; height: 64px; margin-block: -8px; border-radius: 10px; }
   main { overflow-x: clip; }
   main > .section { height: auto !important; min-height: 0 !important; padding-block: var(--s-7) !important; }
@@ -103,9 +104,9 @@
   .slayt-alt p { margin: 0; font-size: 14px; color: #d6d3ce; }
   .slayt-alt a { color: #ffffff; text-decoration: underline; font-weight: 500; }
   .slayt-kontrol { position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 2; }
-  .slayt-noktalar { display: flex; gap: 6px; }
-  .slayt-nokta { width: 10px; height: 10px; border-radius: 999px; border: 0; padding: 0; background: rgba(255,255,255,.35); cursor: pointer; }
-  .slayt-nokta[aria-current="true"] { width: 24px; background: #ffffff; }
+  .slayt-noktalar { display: flex; gap: 0; }
+  .slayt-nokta { box-sizing: border-box; width: 24px; height: 24px; border-radius: 999px; border: 0; padding: 7px; background: rgba(255,255,255,.35); background-clip: content-box; cursor: pointer; }
+  .slayt-nokta[aria-current="true"] { width: 38px; background: #ffffff; background-clip: content-box; }
   .slayt-oklar { display: flex; gap: 6px; }
   .slayt-ok { min-width: 34px; min-height: 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(16,16,16,.72); color: #ffffff; font: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
   .slayt-ok:hover, .slayt-ok:focus-visible { background: #e4002b; border-color: #e4002b; }
@@ -171,6 +172,8 @@
 .vitrin-kart .muted { font-size: 14px; }
 .gv-kart { display: grid; gap: var(--s-2); padding: var(--s-5); background: var(--p-surface); border: 1px solid var(--line, rgba(241,239,236,.14)); border-radius: var(--r-lg); color: inherit; text-decoration: none; }
 .gv-kart__img { width: 100%; height: 200px; object-fit: cover; border-radius: var(--r-md); display: block; margin-bottom: var(--s-2); }
+.rpg-toast { position: fixed; left: 50%; bottom: 24px; z-index: 95; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; padding: 10px 18px; border-radius: 999px; background: #18181b; color: #f1efec; border: 1px solid var(--p-accent); font-size: 14px; font-weight: 600; box-shadow: 0 10px 28px rgba(0,0,0,.45); transition: opacity .22s ease, transform .22s ease; }
+.rpg-toast.acik { opacity: 1; transform: translate(-50%, 0); }
 .gv-kart:hover { border-color: var(--p-accent); }
 .gv-kart h3 { margin: 0; font-size: 1.4rem; }
 .gv-kart p { margin: 0; }
@@ -247,6 +250,37 @@
 @keyframes d20-donus { 0% { transform: rotate(0) scale(1); } 60% { transform: rotate(540deg) scale(1.25); } 100% { transform: rotate(720deg) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .d20.at { animation: none; } }
 .d20-sonuc { position: absolute; top: 94px; right: 10px; z-index: 3; max-width: 180px; text-align: right; font-size: 13px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+
+/* Faz 1: Yatay Split Mod Kartları + Temiz 4:3 Vitrin + Mantıklı Animasyonlar */
+.mod-liste { display: grid; gap: var(--s-4); margin-top: var(--s-4); }
+.mod-kart { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); min-height: 210px; border-radius: var(--r-lg); overflow: hidden; background: var(--p-surface); border: 1px solid var(--line, rgba(241,239,236,.14)); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+.mod-kart:hover { transform: translateY(-3px); border-color: var(--mod-renk, var(--p-accent)); box-shadow: 0 12px 32px rgba(0,0,0,.35); }
+.mod-kart__sol { position: relative; z-index: 2; padding: var(--s-5); display: grid; gap: 10px; align-content: center; }
+.mod-kart__etiket { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mod-renk, var(--p-accent)); margin: 0; }
+.mod-kart__sol h3 { margin: 0; font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.15; }
+.mod-kart__sol p { margin: 0; font-size: 15px; color: var(--p-muted); max-width: 44ch; }
+.mod-kart__sag { position: relative; min-height: 180px; overflow: hidden; }
+.mod-kart__sag img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.mod-kart:hover .mod-kart__sag img { transform: scale(1.05); }
+.mod-kart__sag::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--p-surface) 0%, transparent 45%); pointer-events: none; }
+.mod-kart--frp { --mod-renk: #e4002b; }
+.mod-kart--yazili { --mod-renk: #a855f7; }
+.mod-kart--solo { --mod-renk: #f59e0b; }
+.vitrin-temiz { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.vitrin-temiz__kart { display: flex; flex-direction: column; height: 100%; border-radius: var(--r-lg); overflow: hidden; background: var(--p-surface); border: 1px solid var(--line, rgba(241,239,236,.14)); color: inherit; text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+.vitrin-temiz__kart:hover { transform: translateY(-3px); border-color: var(--p-accent); }
+.vitrin-temiz__img { overflow: hidden; aspect-ratio: 4 / 3; background: #141414; }
+.vitrin-temiz__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.vitrin-temiz__kart:hover .vitrin-temiz__img img { transform: scale(1.04); }
+.vitrin-temiz__govde { padding: var(--s-4); display: grid; gap: 4px; }
+.vitrin-temiz__govde b { font-size: 1.1rem; line-height: 1.25; }
+.vitrin-temiz__govde span { font-size: 14px; color: var(--p-muted); }
+@keyframes kartGiris { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.mod-kart, .vitrin-temiz__kart { animation: kartGiris .45s ease both; }
+.mod-kart:nth-child(2), .vitrin-temiz li:nth-child(2) .vitrin-temiz__kart { animation-delay: .08s; }
+.mod-kart:nth-child(3), .vitrin-temiz li:nth-child(3) .vitrin-temiz__kart { animation-delay: .16s; }
+@media (prefers-reduced-motion: reduce) { .mod-kart, .vitrin-temiz__kart { animation: none !important; } .mod-kart:hover .mod-kart__sag img, .vitrin-temiz__kart:hover .vitrin-temiz__img img { transform: none; } }
+@media (max-width: 767px) { .mod-kart { grid-template-columns: 1fr; } .mod-kart__sag { min-height: 150px; order: -1; } .mod-kart__sag::before { background: linear-gradient(0deg, var(--p-surface) 0%, transparent 55%); } .vitrin-temiz { grid-template-columns: 1fr; } }
 </style>
 
 
@@ -308,41 +342,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -364,15 +363,14 @@
     <a class="nav__logo" href="#top" aria-label="RPG Community, ana sayfa"><img src="img/logo-96.png" alt="" width="48" height="48"></a>
     <nav class="nav__links" aria-label="Ana menü">
       <div class="nav__item"><a class="nav__link" href="#topluluk">Topluluk</a></div>
-      <div class="nav__item"><a class="nav__link" href="#bestiyer">Bestiyer</a></div>
+      <div class="nav__item"><a class="nav__link" href="bestiyer/">Bestiyer</a></div>
       <div class="nav__item"><a class="nav__link" href="kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a>
+      <a class="btn btn--primary btn--discord" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -385,25 +383,18 @@
     <div class="wrap">
       <div class="grid grid--top hero-split">
         <div class="span-6 prose">
-          <h1 id="hero-h">Türkçe FRP ve RPG topluluğu</h1>
-          <p class="t-lead">2.400 üyeli Türkçe Discord topluluğu. Masa bul, oyun öğren, araçları kullan.</p>
+          <h1 id="hero-h">Türk RPG Topluluğu</h1>
           <div class="btn-row">
             <a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a>
-            <a class="btn btn--secondary" href="#hizli-baslangic">Hızlı Başlangıç</a>
+            <a class="btn btn--secondary" href="araclar/ilk-oyun/">FRP Dene</a>
             <a class="btn btn--secondary" href="#duyurular">Oyun İlanları</a>
           </div>
-          <ul class="guven" aria-label="Site ilkeleri">
-            <li>Ücretsiz, kayıt gerekmez</li>
-            <li>Açık lisanslı SRD içeriği</li>
-            <li>Verilerin tarayıcında kalır</li>
-            <li><a class="link" href="hakkinda/">Biz kimiz?</a></li>
-          </ul>
         </div>
         <div class="span-6 start-7">
           <div class="hero-slayt" id="hero-slayt" role="region" aria-roledescription="slayt vitrini" aria-label="RPG Community öne çıkanlar">
             <div class="slayt-kart aktif">
-              <button type="button" class="d20" id="d20" aria-label="d20 at">20</button><p class="d20-sonuc" id="d20-sonuc" role="status" aria-live="polite"></p>
-              <img src="img/logo-hero.jpg" alt="RPG Community logosu: kırmızı yirmi yüzlü zar" width="1200" height="1200" fetchpriority="high">
+              <button type="button" class="d20" id="d20" aria-label="20, d20 at">20</button><p class="d20-sonuc" id="d20-sonuc" role="status" aria-live="polite"></p>
+              <img src="img/sahne/kayip-muhur.jpg" alt="Ay ışığında karanlık fantezi şatosu (Art by Linuxwelcomehome)" width="1192" height="670" fetchpriority="high">
               <div class="slayt-alt">
                 <p class="slayt-etiket">TOPLULUK · 2.400+ ÜYE</p>
                 <h2>Her hafta yeni FRP ve Yazılı RP masaları</h2>
@@ -411,19 +402,19 @@
               </div>
             </div>
             <div class="slayt-kart">
-              <img src="img/foto/kizkalesi-k.jpg" alt="Mersin Kızkalesi deniz ortasındaki kale (Wikimedia Commons)" width="640" height="480" loading="lazy">
+              <img src="img/sahne/vampire-beyoglu.jpg" alt="Beyoğlu gecesi yağmurlu sokak illüstrasyonu (Art by John Atkinson Grimshaw)" width="1200" height="800" loading="lazy">
               <div class="slayt-alt">
-                <p class="slayt-etiket">YENİ BAŞLAYANLARA · 10 DAKİKA</p>
-                <h2>Oynayarak FRP Öğren (4 İnteraktif Senaryo)</h2>
-                <p>Kış Gecesi Hanı, Kayıp Mühür ve Kızkalesi'nin Sisi — <a href="araclar/ilk-oyun/">Hemen oyna</a></p>
+                <p class="slayt-etiket">FRP DENE · 5 SİSTEM &amp; AI GM</p>
+                <h2>Oynayarak FRP Öğren (8 İnteraktif Senaryo)</h2>
+                <p>D&amp;D 5e, PF2e, Fate, d100 ve Vampire — <a href="araclar/ilk-oyun/">Hemen oyna</a></p>
               </div>
             </div>
             <div class="slayt-kart">
-              <img src="img/pd/ejderha.jpg" alt="Arthur Rackham kamu malı ejderha illüstrasyonu: Sigurd ve Fafnir" width="520" height="390" loading="lazy">
+              <img src="img/varlik/illuyanka.jpg" alt="Fırtına ejderhası İlluyanka illüstrasyonu (Art by ExclusiveStudioVault)" width="1197" height="668" loading="lazy">
               <div class="slayt-alt">
-                <p class="slayt-etiket">BESTİYER · 100 VARLIK</p>
+                <p class="slayt-etiket">BESTİYER · 135 VARLIK</p>
                 <h2>Türk ve Dünya Mitolojisi Bestiyeri</h2>
-                <p>11 mitoloji, 6 çevre ve D&amp;D 5e istatistik blokları — <a href="bestiyer/">Bestiyeri keşfet</a></p>
+                <p>14 mitoloji, 6 çevre ve D&amp;D 5e istatistik blokları — <a href="bestiyer/">Bestiyeri keşfet</a></p>
               </div>
             </div>
             <div class="slayt-kart">
@@ -435,7 +426,7 @@
               </div>
             </div>
             <div class="slayt-kart">
-              <img src="img/pd/paladin.jpg" alt="Howard Pyle kamu malı şövalye illüstrasyonu" width="520" height="390" loading="lazy">
+              <img src="img/sahne/fate-galata.jpg" alt="Ay ışığında saat kulesi illüstrasyonu (Art by NuancedReality)" width="600" height="338" loading="lazy">
               <div class="slayt-alt">
                 <p class="slayt-etiket">YAZILI RP VİTRİNİ</p>
                 <h2>Discord, Telegram ve Facebook RP Arşivi</h2>
@@ -443,7 +434,7 @@
               </div>
             </div>
             <div class="slayt-kontrol">
-              <div class="slayt-noktalar" role="tablist" aria-label="Slayt seç">
+              <div class="slayt-noktalar" role="group" aria-label="Slayt seç">
                 <button type="button" class="slayt-nokta" data-slayt="0" aria-label="1. slayt: Topluluk" aria-current="true"></button>
                 <button type="button" class="slayt-nokta" data-slayt="1" aria-label="2. slayt: 10 Dakikalık İlk FRP Deneyimi"></button>
                 <button type="button" class="slayt-nokta" data-slayt="2" aria-label="3. slayt: Bestiyer"></button>
@@ -464,19 +455,60 @@
   <section class="section" id="topluluk" aria-labelledby="hizli-baslangic">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="hizli-baslangic">Ne yapmak istiyorsun?</h2>
+        <h2 id="hizli-baslangic">Nasıl oynamak istersin?</h2>
       </div>
-      <ul class="secenek-izgara">
-        <li><a class="secenek" href="araclar/ilk-oyun/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg><b>FRP'ye yeni başlıyorum</b><span>10 dk görsel simülasyonda dene</span></a></li>
-        <li><a class="secenek" href="duyurular/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg><b>Masa arıyorum</b><span>Açık ilanlara bak</span></a></li>
-        <li><a class="secenek" href="araclar/karakter/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><b>Karakter yapacağım</b><span>Dakikalar içinde hazır</span></a></li>
-        <li><a class="secenek" href="araclar/calisma-masasi/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z M8 8h8M8 12h8"/></svg><b>Oyun yöneteceğim</b><span>Senaryo ve araçlar</span></a></li>
-        <li><a class="secenek" href="kulupler/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11a7 7 0 10-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><b>Kulüp arıyorum</b><span>Haritada bul</span></a></li>
-        <li><a class="secenek" href="araclar/rp-masasi/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M14 6l4 4"/></svg><b>Yazılı RP oynuyorum</b><span>RP araçları ve arşiv</span></a></li>
+      <div class="mod-liste">
+        <article class="mod-kart mod-kart--frp">
+          <div class="mod-kart__sol">
+            <p class="mod-kart__etiket">MASAÜSTÜ FRP</p>
+            <h3>Arkadaşlarla masada veya Discord'da</h3>
+            <p>Hazır karakterler, savaş haritaları, 144 büyü ve ilk oturum kitiyle dakikalar içinde masaya otur.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="araclar/baslangic/">Başlangıç Kiti</a>
+              <a class="btn btn--secondary" href="araclar/karakter/">Karakter Yap</a>
+              <a class="btn btn--secondary" href="araclar/harita/">Harita &amp; Zar</a>
+            </div>
+          </div>
+          <div class="mod-kart__sag"><img src="img/foto/dal-masaustu-k.jpg" alt="Masaüstü FRP çokgen zarlar" width="640" height="360" loading="lazy"></div>
+        </article>
+        <article class="mod-kart mod-kart--yazili">
+          <div class="mod-kart__sol">
+            <p class="mod-kart__etiket">YAZILI RP · TEXT RP</p>
+            <h3>Devlet yönetimi ve edebi rol yapma</h3>
+            <p>Discord, Telegram ve forumlar için RP Masası, zaman çizelgesi, ilişki ağı ve oynanmış evren arşivi.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="araclar/rp-masasi/">RP Masası'nı Aç</a>
+              <a class="btn btn--secondary" href="rp-arsivi/">RP Arşivi</a>
+            </div>
+          </div>
+          <div class="mod-kart__sag"><img src="img/foto/dal-yazili-k.jpg" alt="Yazılı RP defter ve kalem" width="640" height="360" loading="lazy"></div>
+        </article>
+        <article class="mod-kart mod-kart--solo">
+          <div class="mod-kart__sol">
+            <p class="mod-kart__etiket">SOLO &amp; İNTERAKTİF OYUN</p>
+            <h3>5 sistemde zar atarak oyna ve öğren</h3>
+            <p>Grup beklemeden tarayıcıda 8 görsel senaryoyu dene veya kendi AI GM'ini bağlayıp sınırsız oyna.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="araclar/ilk-oyun/">Hemen Oyna</a>
+              <a class="btn btn--secondary" href="araclar/solo/">Solo Defter</a>
+            </div>
+          </div>
+          <div class="mod-kart__sag"><img src="img/foto/dal-solo-k.jpg" alt="Solo RPG harita ve pusula" width="640" height="360" loading="lazy"></div>
+        </article>
+      </div>
+
+      <div class="section-head" style="margin-top: var(--s-7);">
+        <h2>Keşfet. <span class="muted">Hazırlık yok, doğrudan aç.</span></h2>
+      </div>
+      <ul class="vitrin-temiz">
+        <li><a class="vitrin-temiz__kart" href="bestiyer/"><div class="vitrin-temiz__img"><img src="img/foto/mit-turk-ve-anadolu-k.jpg" alt="Kapadokya peribacaları, Türk ve Anadolu mitolojisi bestiyeri" width="640" height="480" loading="lazy"></div><div class="vitrin-temiz__govde"><b>135 Varlıklı Bestiyer</b><span>14 mitoloji · D&amp;D 5e istatistikleri</span></div></a></li>
+        <li><a class="vitrin-temiz__kart" href="kulliyat/"><div class="vitrin-temiz__img"><img src="img/foto/tema-fantezi-k.jpg" alt="Sisli şato, 61 kült RPG külliyatı" width="800" height="450" loading="lazy"></div><div class="vitrin-temiz__govde"><b>61 Kült RPG Külliyatı</b><span>Masaüstü, dijital, yazılı ve solo</span></div></a></li>
+        <li><a class="vitrin-temiz__kart" href="kulupler/"><div class="vitrin-temiz__img"><img src="img/foto/hakkinda-kamp.jpg" alt="Nemrut Dağı günbatımı, Türkiye FRP kulüpleri" width="640" height="480" loading="lazy"></div><div class="vitrin-temiz__govde"><b>Türkiye Kulüp Haritası</b><span>İl il FRP kulüpleri ve etkinlikler</span></div></a></li>
       </ul>
+
       <div class="stats-serit" data-moment="counter-rolls">
         <div class="stat"><p class="t-stat">2.400</p><p class="t-small muted">Discord üyesi</p></div>
-        <div class="stat"><p class="t-stat">100</p><p class="t-small muted"><a class="link" href="bestiyer/">mitoloji varlığı</a></p></div>
+        <div class="stat"><p class="t-stat">105</p><p class="t-small muted"><a class="link" href="bestiyer/">mitoloji varlığı</a></p></div>
         <div class="stat"><p class="t-stat">61</p><p class="t-small muted"><a class="link" href="kulliyat/">kült RPG külliyatı</a></p></div>
         <div class="stat"><p class="t-stat">57</p><p class="t-small muted"><a class="link" href="araclar/">ücretsiz araç</a></p></div>
       </div>
@@ -499,30 +531,7 @@
 
   <div class="motif-ayrac motif-ayrac--yildiz" aria-hidden="true"></div>
 
-  <section class="section" id="yenilikler" aria-labelledby="yenilik-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="yenilik-h">Yeni eklenenler.</h2></div>
-      <ul class="yenilik-izgara">
-        <li><a class="yenilik" href="araclar/ilk-oyun/"><span class="yenilik__rozet">Yeni</span><b>10 dk ilk FRP oyunu</b><span>4 interaktif senaryo, ses, animasyon &amp; sertifika</span></a></li>
-        <li><a class="yenilik" href="araclar/zar/"><span class="yenilik__rozet">Yeni</span><b>3D Çokgen Zar Atıcı</b><span>d4–d20 gerçek şekiller, 8d6 &amp; zar sesi</span></a></li>
-        <li><a class="yenilik" href="efsaneler/"><span class="yenilik__rozet">Yeni</span><b>Anadolu efsane haritası</b><span>19 efsane, 16 il, hepsi kaynaklı</span></a></li>
-        <li><a class="yenilik" href="efsaneler/yol/"><span class="yenilik__rozet">Yeni</span><b>Anadolu Yolu</b><span>Efsanelerle kampanya rotası çiz</span></a></li>
-        <li><a class="yenilik" href="homebrew/"><span class="yenilik__rozet">Yeni</span><b>Topluluk Homebrew Vitrini</b><span>Kategorili yaratık, eşya, büyü ve kurallar</span></a></li>
-        <li><a class="yenilik" href="araclar/karakter/"><span class="yenilik__rozet">Yeni</span><b>Karakter oluşturucu</b><span>Ekipman, büyü ve zırh sınıfı otomatik</span></a></li>
-      </ul>
-    </div>
-  </section>
 
-  <section class="section" id="ilk-masa" aria-labelledby="ilk-masa-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="ilk-masa-h">İlk masan, üç adımda. <span class="muted">Hazırlık gerekmez.</span></h2></div>
-      <ol class="adimlar">
-        <li class="hizli-kart"><span class="adim-no" aria-hidden="true">1</span><h3>Oyunu öğren</h3><p class="t-small muted">FRP'nin ne olduğunu ve bir masada neler olduğunu iki dakikada oku.</p><a class="btn btn--secondary" href="araclar/frp-nedir/">FRP nedir?</a></li>
-        <li class="hizli-kart"><span class="adim-no" aria-hidden="true">2</span><h3>Bir macera seç</h3><p class="t-small muted">Hazır senaryolardan biriyle ilk akşamını planla.</p><a class="btn btn--secondary" href="araclar/senaryolar/">Hazır senaryolar</a></li>
-        <li class="hizli-kart"><span class="adim-no" aria-hidden="true">3</span><h3>Masaya otur</h3><p class="t-small muted">Discord'daki açık masalara bak, uygun olana başvur.</p><a class="btn btn--secondary" href="duyurular/">Açık masalar</a></li>
-      </ol>
-    </div>
-  </section>
 
   <section class="section" id="duyurular" aria-labelledby="duyurular-h">
     <div class="wrap">
@@ -545,138 +554,6 @@
 
   <div class="motif-ayrac" aria-hidden="true"></div>
 
-  <section class="section" id="kulupler-onizleme" aria-labelledby="kulup-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kulup-h">Türkiye'de FRP kulüpleri. <span class="muted">İl il harita.</span></h2>
-          <p class="t-lead"><b id="kulup-say">17</b> kulüp, <b id="kulup-il">5</b> ilde. Her kayıt kamuya açık bir kaynakla doğrulandı.</p>
-          <p class="t-small muted">Üniversite kulübü, kafe ya da dernek: kendi ilini bul, yeni oyuncu kabul eden kulüplere bak. Listede yoksan başvur.</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="kulupler/">Haritayı aç</a>
-            <a class="btn btn--secondary" href="kulupler/#ekle">Kulübünü ekle</a>
-          </div>
-        </div>
-        <div class="span-6 start-7"><svg class="mini-harita" id="mini-harita" viewBox="0 0 1000 422" role="img" aria-label="Türkiye haritası; kulübü olan iller vurgulu"></svg></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="anadolu" aria-labelledby="anadolu-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="anadolu-h">Anadolu'nun efsaneleri.</h2></div>
-      <ul class="foto-bant">
-        <li><a class="foto-karo" href="efsaneler/#il-33"><img src="img/foto/kizkalesi-k.jpg" alt="Kızkalesi deniz kalesi, Mersin" width="1280" height="720" loading="lazy"><span>Kızkalesi<small>Mersin</small></span></a></li>
-        <li><a class="foto-karo" href="efsaneler/#il-65"><img src="img/foto/akdamar-k.jpg" alt="Van Gölü'nde Akdamar Adası" width="1280" height="720" loading="lazy"><span>Akdamar<small>Van</small></span></a></li>
-        <li><a class="foto-karo" href="efsaneler/#il-61"><img src="img/foto/sumela-k.jpg" alt="Sümela Manastırı, Trabzon" width="1280" height="720" loading="lazy"><span>Sümela<small>Trabzon</small></span></a></li>
-        <li><a class="foto-karo" href="araclar/yolculuk/"><img src="img/foto/kapadokya-k.jpg" alt="Kapadokya peribacaları" width="1280" height="720" loading="lazy"><span>Kapadokya<small>Yolculuk olayları üretici</small></span></a></li>
-        <li><a class="foto-karo" href="efsaneler/#il-20"><img src="img/foto/pamukkale-k.jpg" alt="Pamukkale travertenleri, Denizli" width="1280" height="720" loading="lazy"><span>Pamukkale<small>Denizli</small></span></a></li>
-      </ul>
-      <div class="btn-row" style="margin-top: var(--s-4);"><a class="btn btn--secondary" href="efsaneler/">Efsane haritasını aç</a></div>
-      <p class="t-small muted">Fotoğraflar Wikimedia Commons'tan, serbest lisanslı. Sahipleri <a class="link" href="gizlilik/">Gizlilik ve lisanslar</a> sayfasında.</p>
-    </div>
-  </section>
-
-  <section class="section" id="gunun-varligi" aria-labelledby="gv-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="gv-h">Günün varlığı. <span class="muted">Her gün başka bir kayıt.</span></h2>
-          <p class="t-small muted">Bestiyerdeki 100 varlıktan biri tarihe göre seçilir. Masana al ya da bir karşılaşmaya koy.</p>
-          <div class="btn-row">
-            <button type="button" class="btn btn--primary" id="gv-rastgele">Rastgele varlık çek</button>
-            <a class="btn btn--secondary" href="bestiyer/">Tüm varlıklar</a>
-            <a class="btn btn--secondary" href="efsaneler/">Anadolu efsane haritası</a>
-          </div>
-        </div>
-        <div class="span-6 start-7" id="gv-kart" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="motif-ayrac motif-ayrac--lale" aria-hidden="true"></div>
-
-  <section class="section" id="bestiyer" aria-labelledby="bestiyer-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="bestiyer-h">Mitoloji bestiyeri. <span class="muted">Oka tıkla, D&amp;D 5e istatistiklerini aç.</span></h2>
-      </div>
-      <div class="bestiyer-akordeon">
-        <details>
-          <summary><span><b>Tepegöz</b> <span class="muted">— Tek gözlü dev; ok ve kılıç işlemez · Zorluk 11</span></span></summary>
-          <div class="ak-ic">
-            <div class="statblock">
-              <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>15</dd></div><div><dt>Can puanı</dt><dd>200</dd></div><div><dt>Hız</dt><dd>12 m</dd></div></dl>
-              <dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>25</dd></div><div><dt>ÇEV</dt><dd>9</dd></div><div><dt>DAY</dt><dd>22</dd></div><div><dt>ZEK</dt><dd>7</dd></div><div><dt>BİL</dt><dd>12</dd></div><div><dt>KAR</dt><dd>9</dd></div></dl>
-              <p><b>Peri Yüzüğü.</b> Silahlardan gelen hasara bağışık; yüzük çıkarılırsa bağışıklık biter. <b>Tek Göz.</b> Göze tek seferde 20 hasar gelirse kalıcı kör olur.</p>
-            </div>
-            <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/tepegoz/">Tepegöz tam sayfası</a></div>
-          </div>
-        </details>
-        <details>
-          <summary><span><b>Şahmeran</b> <span class="muted">— Yılanların şahı, yalanı sezer · Zorluk 8</span></span></summary>
-          <div class="ak-ic">
-            <div class="statblock">
-              <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>15</dd></div><div><dt>Can puanı</dt><dd>127</dd></div><div><dt>Hız</dt><dd>9 m</dd></div></dl>
-              <dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>16</dd></div><div><dt>ÇEV</dt><dd>16</dd></div><div><dt>DAY</dt><dd>16</dd></div><div><dt>ZEK</dt><dd>18</dd></div><div><dt>BİL</dt><dd>20</dd></div><div><dt>KAR</dt><dd>18</dd></div></dl>
-              <p><b>Yalanı Sezer.</b> Bilerek yalan söyleyeni anlar. <b>Büyüleyici Bakış.</b> ZD 16 Bilgelik; başarısızlık 1 dakika büyüler.</p>
-            </div>
-            <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/sahmeran/">Şahmeran tam sayfası</a></div>
-          </div>
-        </details>
-        <details>
-          <summary><span><b>Su İyesi</b> <span class="muted">— Pınarın sahibi; saygıya saygıyla karşılık verir · Zorluk 5</span></span></summary>
-          <div class="ak-ic">
-            <p>Tatlı su kaynaklarının koruyucu ruhu.</p>
-            <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/su-iyesi/">Su İyesi tam sayfası</a></div>
-          </div>
-        </details>
-        <details>
-          <summary><span><b>Tulpar</b> <span class="muted">— Rüzgârdan hızlı kanatlı at; yalnızca batırı taşır · Zorluk 3</span></span></summary>
-          <div class="ak-ic">
-            <p>Türk destanlarının kanatlı binek atı; yoldaşını seçer ve gökyüzünde sıçrayarak savaş alanını aşar.</p>
-            <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/tulpar/">Tulpar tam sayfası</a></div>
-          </div>
-        </details>
-        <details>
-          <summary><span><b>Karakoncolos</b> <span class="muted">— Zemheri gecesi adınla seslenir · Zorluk 2</span></span></summary>
-          <div class="ak-ic">
-            <p>Kış gecelerinde yolcuyu kapıya çağırıp bilmece soran kurnaz yaratık.</p>
-            <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/karakoncolos/">Karakoncolos tam sayfası</a></div>
-          </div>
-        </details>
-        <details>
-          <summary><span><b>Umacı</b> <span class="muted">— Karanlıkta bekleyen öcü · Zorluk 1</span></span></summary>
-          <div class="ak-ic">
-            <p>1. seviye gruplar için ideal başlangıç yaratığı; ateş ve ışık karşısında geri çekilir.</p>
-            <div class="btn-row"><a class="btn btn--secondary" href="bestiyer/umaci/">Umacı tam sayfası</a></div>
-          </div>
-        </details>
-      </div>
-      <div class="btn-row" style="margin-top: var(--s-5);">
-        <a class="btn btn--primary" href="bestiyer/">100 Varlığın Tamamını Gör</a>
-        <a class="btn btn--secondary" href="bestiyer/#mitolojiler">11 Mitoloji Kategorisi</a>
-        <a class="btn btn--secondary" href="kulliyat/">61 RPG Külliyatı</a>
-      </div>
-    </div>
-  </section>
-  <div class="motif-ayrac motif-ayrac--yildiz" aria-hidden="true"></div>
-
-  <section class="section" id="araclar-vitrin" aria-labelledby="av-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="av-h">Masan için araçlar. <span class="muted">Kayıt yok, tarayıcıda çalışır.</span></h2></div>
-      <div class="vitrin">
-        <a class="vitrin-kart" href="araclar/harita/"><img src="img/harita-zindan.jpg" alt="Üretilmiş zindan haritası" width="1400" height="900" loading="lazy"><span><b>Harita üretici</b><span class="muted">Zindan ve han haritası, PNG olarak indir.</span></span></a>
-        <a class="vitrin-kart" href="araclar/hazine/"><img src="img/hazine-sandik.jpg" alt="Hazine sandığı" width="1400" height="900" loading="lazy"><span><b>Hazine üretici</b><span class="muted">Ganimeti tek tıkla çıkar.</span></span></a>
-        <a class="vitrin-kart" href="araclar/duyuru/"><img src="img/afis-ornek.jpg" alt="Örnek oyun afişi" width="720" height="900" loading="lazy"><span><b>Afiş üretici</b><span class="muted">Etkinlik için afiş ve takvim dosyası.</span></span></a>
-        <a class="vitrin-kart" href="araclar/npc/"><img src="img/portre/hanci.jpg" alt="Hancı portresi" width="400" height="500" loading="lazy"><span><b>NPC üretici</b><span class="muted">İsim, kişilik ve kanca bir arada.</span></span></a>
-      </div>
-      <div class="btn-row" style="margin-top: var(--s-4);"><a class="btn btn--primary" href="araclar/karakter/">Karakter oluştur</a> <a class="btn btn--secondary" href="araclar/zar/">Zar at</a> <a class="btn btn--secondary" href="araclar/sunucu-rp/">GTA/FiveM RP rehberi</a> <a class="btn btn--secondary" href="araclar/">57 aracın tamamı</a></div>
-    </div>
-  </section>
-
-  <div class="motif-ayrac" aria-hidden="true"></div>
-
   <section class="section" id="sss" aria-labelledby="sss-h">
     <div class="wrap">
       <div class="section-head"><h2 id="sss-h">Sık sorulanlar.</h2></div>
@@ -692,25 +569,17 @@
 
 </main>
 
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="#top" aria-label="RPG Community, başa dön"><img src="img/logo-96.png" alt="" width="48" height="48"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="#topluluk">Topluluk</a></li><li><a href="#bestiyer">Bestiyer</a></li><li><a href="kulliyat/">Külliyat</a></li><li><a href="kulupler/">Kulüpler</a></li><li><a href="duyurular/">Duyurular</a></li><li><a href="rp-arsivi/">RP Arşivi</a></li><li><a href="araclar/">Araçlar</a></li><li><a href="araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="araclar/ara/">Sitede Ara</a></li><li><a href="site-haritasi/">Site Haritası</a></li><li><a href="efsaneler/">Efsane Haritası</a></li><li><a href="hakkinda/">Hakkında</a></li><li><a href="gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="#topluluk">Topluluk</a></li><li><a href="bestiyer/">Bestiyer</a></li><li><a href="kulliyat/">Külliyat</a></li><li><a href="kulupler/">Kulüpler</a></li><li><a href="duyurular/">Duyurular</a></li><li><a href="rp-arsivi/">RP Arşivi</a></li><li><a href="araclar/">Araçlar</a></li><li><a href="araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="araclar/ara/">Sitede Ara</a></li><li><a href="site-haritasi/">Site Haritası</a></li><li><a href="efsaneler/">Efsane Haritası</a></li><li><a href="hakkinda/">Hakkında</a></li><li><a href="gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
       </div>
     </div>
   </div>
@@ -745,42 +614,6 @@ fetch('data/duyurular.json').then((r) => r.ok ? r.json() : null).then((d) => {
   }).join('');
 }).catch(() => {});
 
-// Kulüp haritası önizlemesi
-Promise.all([fetch('data/turkiye-iller.json').then((r) => r.json()), fetch('data/kulupler.json').then((r) => r.json())]).then(([iller, kulupler]) => {
-  const svg = document.getElementById('mini-harita');
-  if (!svg) return;
-  const varOlan = new Set(kulupler.map((k) => k.il));
-  svg.setAttribute('viewBox', iller.viewBox);
-  svg.innerHTML = iller.iller.map((i) => '<path class="' + (varOlan.has(i.plaka) ? 'var' : '') + '" d="' + i.d + '"/>').join('');
-  document.getElementById('kulup-say').textContent = kulupler.length;
-  document.getElementById('kulup-il').textContent = varOlan.size;
-}).catch(() => {});
-
-// Günün varlığı + Rastgele varlık çek
-fetch('data/gunun-varliklari.json').then((r) => r.json()).then((l) => {
-  const kutu = document.getElementById('gv-kart');
-  if (!kutu || !l.length) return;
-  const mSlug = (s) => String(s || 'turk-ve-anadolu').toLocaleLowerCase('tr').replace(/[ıİ]/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/â/g, 'a').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  let aktif = Math.floor(Date.now() / 86400000) % l.length;
-  function goster(i) {
-    const v = l[i];
-    const foto = 'img/foto/mit-' + mSlug(v.mitoloji) + '-k.jpg';
-    kutu.innerHTML = '<a class="gv-kart io-giris-anim" href="bestiyer/' + esc(v.slug) + '/">'
-      + '<img class="gv-kart__img" src="' + esc(foto) + '" alt="' + esc(v.mitoloji) + ' atmosferi" width="640" height="360" loading="lazy">'
-      + '<h3>' + esc(v.ad) + '</h3>'
-      + '<p class="t-small muted">' + esc(v.mitoloji) + ' · ' + esc(v.tur) + '</p>'
-      + '<p>' + esc(v.ozet) + '</p>'
-      + '<dl class="gv-say"><div><dt>Zırh sınıfı</dt><dd>' + esc(v.zs) + '</dd></div><div><dt>Can puanı</dt><dd>' + esc(v.cp) + '</dd></div><div><dt>Zorluk</dt><dd>' + esc(v.zorluk) + '</dd></div></dl></a>';
-  }
-  goster(aktif);
-  document.getElementById('gv-rastgele')?.addEventListener('click', () => {
-    let yeni = Math.floor(Math.random() * l.length);
-    if (l.length > 1 && yeni === aktif) yeni = (yeni + 1) % l.length;
-    aktif = yeni;
-    goster(aktif);
-  });
-}).catch(() => {});
-
 // Hero d20: tıkla, zar at
 (() => {
   const dugme = document.getElementById('d20'), sonuc = document.getElementById('d20-sonuc');
@@ -788,7 +621,7 @@ fetch('data/gunun-varliklari.json').then((r) => r.json()).then((l) => {
   dugme.addEventListener('click', () => {
     const n = 1 + Math.floor(crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32 * 20);
     dugme.classList.remove('at'); void dugme.offsetWidth; dugme.classList.add('at');
-    setTimeout(() => { dugme.textContent = n; sonuc.textContent = n === 20 ? 'Kritik başarı! Masada böyle başlar.' : n === 1 ? 'Kritik hata. Bir daha dene.' : n >= 15 ? 'Güzel atış.' : n >= 8 ? 'Fena değil.' : 'Zar bugün senden yana değil.'; }, 380);
+    setTimeout(() => { dugme.textContent = n; dugme.setAttribute('aria-label', n + ', d20 at'); sonuc.textContent = n === 20 ? 'Kritik başarı! Masada böyle başlar.' : n === 1 ? 'Kritik hata. Bir daha dene.' : n >= 15 ? 'Güzel atış.' : n >= 8 ? 'Fena değil.' : 'Zar bugün senden yana değil.'; }, 380);
   });
 })();
 

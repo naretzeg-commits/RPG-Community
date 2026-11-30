@@ -3,8 +3,27 @@ import { mdIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
 
 const $ = (id) => document.getElementById(id);
 $('bo-tema').innerHTML = ZINDAN_TEMALARI.map((t) => `<option value="${t}">${t}</option>`).join('');
+if ($('bo-tema-hap')) {
+  $('bo-tema-hap').innerHTML = ZINDAN_TEMALARI.map((t, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-bo-tema="${t}" aria-pressed="${i === 0 ? 'true' : 'false'}">${t}</button>`).join('');
+  $('bo-tema-hap').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-bo-tema]');
+    if (!b) return;
+    $('bo-tema').value = b.dataset.boTema;
+    yukle(b.dataset.boTema);
+  });
+}
+
+function hapGuncelle() {
+  const v = $('bo-tema').value;
+  for (const b of document.querySelectorAll('#bo-tema-hap button[data-bo-tema]')) {
+    const sec = b.dataset.boTema === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
+  }
+}
 
 function yukle(tema) {
+  hapGuncelle();
   const z = besOdaUret(tema);
   $('bo-ad').value = z.ad;
   $('bo-1').value = z.oda1;

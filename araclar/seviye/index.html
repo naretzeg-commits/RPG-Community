@@ -50,94 +50,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/seviye/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -159,21 +71,22 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../">Araçlar</a></div>
     </nav>
-    <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
+    <div class="nav__actions"><a class="btn btn--primary btn--discord" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 <main id="top">
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
+      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sahne/kayip-muhur.jpg" alt="D&amp;D 5e SRD seviye atlama ve çoklu sınıf rehberi | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://www.deviantart.com/linuxwelcomehome/art/Castle-of-Shadows-%7C-Dark-Fantasy-Wallpaper-1353126511" target="_blank" rel="noopener">Linuxwelcomehome (DeviantArt)</a></figcaption></figure>
       <div class="grid grid--top">
         <div class="span-5 prose">
           <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../siniflar/">12 Temel Sınıf</a></p>
           <h1 id="h">D&amp;D 5e SRD seviye atlama ve çoklu sınıf rehberi</h1>
           <p class="t-lead">Yeni seviyeye geçince neleri güncellemeyi unutma? 12 SRD sınıfında 1–20. seviye uzmanlık bonusu, can zarı, Yetenek Artışı ve çoklu sınıf şartları.</p>
+          <div class="btn-row" id="sv-sinif-hap" role="group" aria-label="Sınıf hızlı seçimi" style="margin-bottom: var(--s-3);"></div>
           <form id="seviye-form" class="form" novalidate>
             <div class="field field--full"><label for="sv-sinif">Sınıf</label><select id="sv-sinif"></select></div>
             <div class="field field--full"><label for="sv-sev">Geçtiğin seviye (1–20)</label><input id="sv-sev" type="number" min="1" max="20" value="3"></div>
@@ -189,25 +102,17 @@
     </div>
   </section>
 </main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -218,10 +123,44 @@ import { SRD_SEVIYE_SINIFLAR, seviyeOzeti, seviyeHtml } from '../../assets/tools
 
 const $ = (id) => document.getElementById(id);
 $('sv-sinif').innerHTML = SRD_SEVIYE_SINIFLAR.map((c) => `<option value="${c.ad}">${c.ad}</option>`).join('');
+const urlSinif = new URLSearchParams(location.search).get('sinif');
+if (urlSinif) {
+  const eslesen = SRD_SEVIYE_SINIFLAR.find((c) => c.ad === urlSinif || c.ad.startsWith(urlSinif + ' '));
+  if (eslesen) $('sv-sinif').value = eslesen.ad;
+}
+
+if ($('sv-sinif-hap')) {
+  $('sv-sinif-hap').innerHTML = SRD_SEVIYE_SINIFLAR.map((c, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-sv-sinif="${c.ad}" aria-pressed="${i === 0 ? 'true' : 'false'}">${c.ad}</button>`).join('');
+  $('sv-sinif-hap').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-sv-sinif]');
+    if (!b) return;
+    $('sv-sinif').value = b.dataset.svSinif;
+    ciz();
+  });
+}
+
+const SV_GORSEL = {
+  Barbar: 'barbar.jpg', Ozan: 'ozan.jpg', Rahip: 'rahip.jpg', Druid: 'druid.jpg',
+  Savaşçı: 'savasci.jpg', Keşiş: 'kesis.jpg', Paladin: 'paladin.jpg', Korucu: 'korucu.jpg',
+  Düzenbaz: 'duzenbaz.jpg', Sihirbaz: 'efsuncu.jpg', Büyübağlı: 'kara-buyucu.jpg', Büyücü: 'buyucu.jpg',
+};
+
+function hapGuncelle() {
+  const v = $('sv-sinif').value;
+  for (const b of document.querySelectorAll('#sv-sinif-hap button[data-sv-sinif]')) {
+    const sec = b.dataset.svSinif === v;
+    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
+  }
+}
 
 function ciz() {
+  hapGuncelle();
   const o = seviyeOzeti($('sv-sinif').value, $('sv-sev').value);
-  $('sv-kart').innerHTML = seviyeHtml(o);
+  const temelAd = $('sv-sinif').value.split(' ')[0];
+  const pd = SV_GORSEL[temelAd];
+  const img = pd ? `<div class="kk-portre-kutu"><img class="sinif-gorsel sinif-gorsel--detay io-giris-anim" src="../../img/pd/${pd}" alt="${$('sv-sinif').value} klasik kamu malı illüstrasyonu" width="520" height="210"></div>` : '';
+  $('sv-kart').innerHTML = img + seviyeHtml(o);
 }
 
 $('seviye-form').addEventListener('input', ciz);

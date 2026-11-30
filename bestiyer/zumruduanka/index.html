@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zümrüdüanka (Simurg): Türk ve Anadolu mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Zümrüdüanka (Simurg): Türk mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Kaf Dağı&#39;nda yuva yapan zümrüt tüylü kuşlar şahı: kahramanların yardımcısı, şifa otlarının bilicisi.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zümrüdüanka (Simurg): Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/zumruduanka/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/zumruduanka/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Zümrüdüanka (Simurg): Türk ve Anadolu mitolojisi","description":"Kaf Dağı'nda yuva yapan zümrüt tüylü kuşlar şahı: kahramanların yardımcısı, şifa otlarının bilicisi.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/zumruduanka/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Zümrüdüanka (Simurg): Türk ve Anadolu mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/zumruduanka/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Zümrüdüanka (Simurg): Türk mitolojisi","description":"Kaf Dağı'nda yuva yapan zümrüt tüylü kuşlar şahı: kahramanların yardımcısı, şifa otlarının bilicisi.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/zumruduanka/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Zümrüdüanka (Simurg): Türk mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/zumruduanka/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,28 +79,39 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu</a></p>
-          <h1 id="h">Zümrüdüanka (Simurg): Türk ve Anadolu mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk/">Türk</a></p>
+          <h1 id="h">Zümrüdüanka (Simurg): Türk mitolojisi</h1>
           <p class="t-lead">Kaf Dağı&#39;nda yuva yapan zümrüt tüylü kuşlar şahı: kahramanların yardımcısı, şifa otlarının bilicisi.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--turk-ve-anadolu" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/zumruduanka.jpg" alt="Zümrüdüanka (Simurg) illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Zümrüdüanka (Simurg) (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:%27Zal_and_the_Simurgh%27,_ink_and_opaque_watercolor_painting_from_Iran,_16th_century,_Honolulu_Academy_of_Arts.JPG" target="_blank" rel="noopener">Unknown authorUnknown author</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>10</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>17</dd></div>
             <div><dt>Can puanı</dt><dd>207</dd></div>
-            <div><dt>Hız</dt><dd>6 m, uçma 36 m</dd></div>
+            <div><dt>Hız</dt><dd>6 m</dd></div>
           </dl>
           <p>Araplar ona anka, İranlılar simurg, Türkler zümrüdüanka der. Anlatılarda Kaf Dağı&#39;nın tepesinde, bulutlara dayanan yamaçların üstünde yuva yapan, tüyleri zümrüt gibi parlayan dev bir kuştur. Kanatlarının gökyüzünü örtecek kadar büyük olduğu söylenir.</p>
           <p>Kuşların hükümdarı sayılır ve bilgi ağacının dallarında yaşadığı anlatılır. Bir halk anlatısında dünyanın bütün kuşları yardım dilemek için Kaf Dağı&#39;na yola çıkar, ama yalnızca otuz kuş varabilir. Simurg adının “otuz kuş” anlamına geldiği yorumu bu anlatıdan gelir.</p>
           <p>Türkmen ve Azerbaycan masallarında zümrüdüanka, yolculuğa çıkan kahramanın yardımcısıdır, ejderhalarla ve devlerle dolu engelleri aşmasına yardım eder. Bir fal-name minyatüründe Hipokrat&#39;ı şifalı otlar bulması için Kaf Dağı&#39;na taşırken görülür. Kaynaklar anka ile simurg&#39;u kimi zaman aynı kuş, kimi zaman ayrı varlıklar olarak ele alır.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Zümrüdüanka (Simurg)</h2>
 <p class="statblock__type">Devasa canavar (kutsal kuş), yasal iyi</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>17 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>207 (18d12 + 90)</dd></div><div><dt>Hız</dt><dd>6 m, uçma 36 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>24</dd></div><div><dt>ÇEV</dt><dd>14</dd></div><div><dt>DAY</dt><dd>20</dd></div><div><dt>ZEK</dt><dd>16</dd></div><div><dt>BİL</dt><dd>20</dd></div><div><dt>KAR</dt><dd>18</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>17 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>207 (<button type="button" class="hz-chip" data-hz-zar="18d12+90" data-hz-ad="Zümrüdüanka (Simurg) · Can Zarı">18d12 + 90</button>)</dd></div><div><dt>Hız</dt><dd>6 m, uçma 36 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="207">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 207/207</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Zümrüdüanka (Simurg) · İnisiyatif">İnisiyatif +2</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+7" data-hz-ad="Zümrüdüanka (Simurg) · GÜÇ Testi">24</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Zümrüdüanka (Simurg) · ÇEV Testi">14</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+5" data-hz-ad="Zümrüdüanka (Simurg) · DAY Testi">20</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Zümrüdüanka (Simurg) · ZEK Testi">16</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+5" data-hz-ad="Zümrüdüanka (Simurg) · BİL Testi">20</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Zümrüdüanka (Simurg) · KAR Testi">18</button></dd></div></dl>
 <p><b>Kurtarma.</b> Day +10, Bil +10</p><p><b>Beceriler.</b> Algı +10, İçgörü +10</p><p><b>Hasar bağışıklığı.</b> Ateş</p><p><b>Duyular.</b> Karanlık görüş 36 m, Pasif Algı 20</p><p><b>Diller.</b> Gök dili, bütün kuşların dili</p><p><b>Zorluk.</b> 10 (5.900 TP)</p>
 <h3>Özellikler</h3><p><b>Kuşların Şahı.</b> 1 km içindeki kuşlarla konuşur ve onları çağırabilir.</p><p><b>Kanat Gölgesi.</b> Uçarken 18 m içindeki müttefikleri ZS +1 ve kurtarma zarlarında +1 kazanır.</p><p><b>Şifa Otu.</b> Günde bir kez dokunduğu bir yaratığın bir hastalığını ya da zehirlenmesini sona erdirir.</p>
-<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Zümrüdüanka bir kez gagalar ve bir kez pençeyle vurur.</p><p><b>Gaga.</b> Yakın dövüş silah saldırısı: isabet +11, erişim 3 m, tek hedef. İsabet: 22 (2d10 + 7) delici hasar.</p><p><b>Pençe.</b> Yakın dövüş silah saldırısı: isabet +11, erişim 3 m, tek hedef. İsabet: 16 (2d8 + 7) kesici hasar.</p><p><b>Zümrüt Rüzgârı (5–6 ile yenilenir).</b> 18 m&#39;lik koni. Konideki her yaratık ZD 18 Çeviklik kurtarması yapar. Başarısız olan 36 (8d8) kuvvet hasarı alır ve yere düşer. Başarılı olan yarısını alır.</p>
+<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Zümrüdüanka bir kez gagalar ve bir kez pençeyle vurur.</p><p><b>Gaga.</b> Yakın dövüş silah saldırısı: isabet +11, erişim 3 m, tek hedef. İsabet: 22 (<button type="button" class="hz-chip" data-hz-zar="2d10+7" data-hz-ad="Zümrüdüanka (Simurg) · Gaga">2d10 + 7</button>) delici hasar.</p><p><b>Pençe.</b> Yakın dövüş silah saldırısı: isabet +11, erişim 3 m, tek hedef. İsabet: 16 (<button type="button" class="hz-chip" data-hz-zar="2d8+7" data-hz-ad="Zümrüdüanka (Simurg) · Pençe">2d8 + 7</button>) kesici hasar.</p><p><b>Zümrüt Rüzgârı (5–6 ile yenilenir).</b> 18 m&#39;lik koni. Konideki her yaratık ZD 18 Çeviklik kurtarması yapar. Başarısız olan 36 (<button type="button" class="hz-chip" data-hz-zar="8d8" data-hz-ad="Zümrüdüanka (Simurg) · Zümrüt Rüzgârı (5–6 ile yenilenir)">8d8</button>) kuvvet hasarı alır ve yere düşer. Başarılı olan yarısını alır.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -107,57 +119,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;zumruduanka&quot;,&quot;ad&quot;:&quot;Zümrüdüanka (Simurg)&quot;,&quot;url&quot;:&quot;bestiyer/zumruduanka/&quot;,&quot;satirlar&quot;:[&quot;Türk ve Anadolu mitolojisi&quot;,&quot;Zorluk 10&quot;,&quot;ZS 17, CP 207, Hız 6 m, uçma 36 m&quot;],&quot;ozet&quot;:&quot;Kaf Dağı&#39;nda yuva yapan zümrüt tüylü kuşlar şahı: kahramanların yardımcısı, şifa otlarının bilicisi.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;zumruduanka&quot;,&quot;ad&quot;:&quot;Zümrüdüanka (Simurg)&quot;,&quot;url&quot;:&quot;bestiyer/zumruduanka/&quot;,&quot;satirlar&quot;:[&quot;Türk mitolojisi&quot;,&quot;Zorluk 10&quot;,&quot;ZS 17, CP 207, Hız 6 m, uçma 36 m&quot;],&quot;ozet&quot;:&quot;Kaf Dağı&#39;nda yuva yapan zümrüt tüylü kuşlar şahı: kahramanların yardımcısı, şifa otlarının bilicisi.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=zumruduanka">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Türk ve Anadolu · Çevre: Dağ · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Türk · Çevre: Dağ · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Hasta bir hükümdarın hekimi, Kaf Dağı&#39;nın eteğinde biten bir otu getirebilecek birini arıyor. Yolun yarısı, kuşların bile geçmeye cesaret edemediği bir karanlık.</li><li>Bir köyün üstünde her gece dev bir gölge uçuyor ve sabaha doğru zümrüt rengi tek bir tüy bırakıyor. Tüyü toplayanlar rüyalarında bir dağ görüyor.</li><li>Otuz kuşluk bir sürü, yardım isteyecekleri varlığı bulamadı. Oyuncular yol göstermeli ama vardıklarında karşılarında bir ayna bulacaklar.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Hasta bir hükümdarın hekimi, Kaf Dağı&#39;nın eteğinde biten bir otu getirebilecek birini arıyor. Yolun yarısı, kuşların bile geçmeye cesaret edemediği bir karanlık.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir köyün üstünde her gece dev bir gölge uçuyor ve sabaha doğru zümrüt rengi tek bir tüy bırakıyor. Tüyü toplayanlar rüyalarında bir dağ görüyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Otuz kuşluk bir sürü, yardım isteyecekleri varlığı bulamadı. Oyuncular yol göstermeli ama vardıklarında karşılarında bir ayna bulacaklar.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> TDV İslâm Ansiklopedisi, “Zümrüdüanka” ve “Anka” maddeleri. Türkmen ve Azerbaycan masalları üzerine DergiPark çalışmaları. <a class="link" href="https://islamansiklopedisi.org.tr/zumruduanka" rel="noopener">Kaynağa git</a></p>
           
           
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../sangal/">Sangal</a></span><p>Türk mitolojisinde Bükrek&#39;in ezeli rakibi olan, kötülüğü ve yıkımı temsil eden dev ejderha.</p><span class="rows__value">Zorluk 10</span></li><li><span class="rows__name"><a href="../simurg/">Simurg</a></span><p>Elburz dağlarının zirvesinde yaşayan, otuz kuşun bilgeliğini ve şifa gücünü taşıyan dev efsanevi kuş.</p><span class="rows__value">Zorluk 10</span></li><li><span class="rows__name"><a href="../yelbegen/">Yelbegen</a></span><p>Altay anlatılarının çok başlı, insan yiyen devi: her başı ayrı bir açlık.</p><span class="rows__value">Zorluk 10</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../sureli/">Önceki: Şüreli (Şürale)</a>
-            <a class="btn btn--secondary" href="../huma/">Sonraki: Hüma Kuşu</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../sangal/"><span class="benzer-kart__zorluk">Zorluk 10</span><b>Sangal</b><span class="benzer-kart__ozet">Türk mitolojisinde Bükrek&#39;in ezeli rakibi olan, kötülüğü ve yıkımı temsil eden dev ejderha.</span></a></li><li><a class="benzer-kart" href="../simurg/"><span class="benzer-kart__zorluk">Zorluk 10</span><b>Simurg</b><span class="benzer-kart__ozet">Elburz dağlarının zirvesinde yaşayan, otuz kuşun bilgeliğini ve şifa gücünü taşıyan dev efsanevi kuş.</span></a></li><li><a class="benzer-kart" href="../ullikummi/"><span class="benzer-kart__zorluk">Zorluk 10</span><b>Ullikummi</b><span class="benzer-kart__ozet">Tanrı Kumarbi&#39;nin diorit kayadan doğurduğu, deniz tabanında büyüyüp göklere ulaşan sağır ve kör Hitit taş devi.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../sureli/">Önceki: Şüreli (Şürale)</a>
+        <a class="btn btn--secondary" href="../huma/">Sonraki: Hüma Kuşu</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -169,12 +173,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Zümrüdüanka (Simurg) (Devasa canavar (kutsal kuş), yasal iyi)\nZS: 17 (doğal zırh) · CP: 207 (18d12 + 90) · Hız: 6 m, uçma 36 m\nGÜÇ 24 | ÇEV 14 | DAY 20 | ZEK 16 | BİL 20 | KAR 18\nKurtarma: Day +10, Bil +10\nBeceriler: Algı +10, İçgörü +10\nHasar bağışıklığı: Ateş\nDuyular: Karanlık görüş 36 m, Pasif Algı 20\nDiller: Gök dili, bütün kuşların dili\nZorluk: 10 (5.900 TP)\n\nÖzellikler\n- Kuşların Şahı: 1 km içindeki kuşlarla konuşur ve onları çağırabilir.\n- Kanat Gölgesi: Uçarken 18 m içindeki müttefikleri ZS +1 ve kurtarma zarlarında +1 kazanır.\n- Şifa Otu: Günde bir kez dokunduğu bir yaratığın bir hastalığını ya da zehirlenmesini sona erdirir.\n\nEylemler\n- Çoklu Saldırı: Zümrüdüanka bir kez gagalar ve bir kez pençeyle vurur.\n- Gaga: Yakın dövüş silah saldırısı: isabet +11, erişim 3 m, tek hedef. İsabet: 22 (2d10 + 7) delici hasar.\n- Pençe: Yakın dövüş silah saldırısı: isabet +11, erişim 3 m, tek hedef. İsabet: 16 (2d8 + 7) kesici hasar.\n- Zümrüt Rüzgârı (5–6 ile yenilenir): 18 m'lik koni. Konideki her yaratık ZD 18 Çeviklik kurtarması yapar. Başarısız olan 36 (8d8) kuvvet hasarı alır ve yere düşer. Başarılı olan yarısını alır.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Zümrüdüanka (Simurg)";
   const slug = "zumruduanka";
-  const alt = "Türk ve Anadolu · Dağ · Zorluk 10";
+  const alt = "Türk · Dağ · Zorluk 10";
   const ozet = "Kaf Dağı'nda yuva yapan zümrüt tüylü kuşlar şahı: kahramanların yardımcısı, şifa otlarının bilicisi.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

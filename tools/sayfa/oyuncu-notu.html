@@ -5,6 +5,12 @@
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">Oyuncu oturum notu ve ganimet bölüştürücü</h1>
           <p class="t-lead">Grup hazinesini (altın, gümüş, bakır) oyuncu sayısına kusursuz böl; çantanı ve oturum notlarını tarayıcında sakla.</p>
+          <div class="btn-row" id="on-kisi-hap" role="group" aria-label="Oyuncu sayısı hızlı seçimi" style="margin-bottom: var(--s-3);">
+            <button type="button" class="btn btn--secondary" data-on-kisi="3" aria-pressed="false">3 kişi</button>
+            <button type="button" class="btn btn--primary" data-on-kisi="4" aria-pressed="true">4 kişi</button>
+            <button type="button" class="btn btn--secondary" data-on-kisi="5" aria-pressed="false">5 kişi</button>
+            <button type="button" class="btn btn--secondary" data-on-kisi="6" aria-pressed="false">6 kişi</button>
+          </div>
           <form id="oyuncu-form" class="form" novalidate>
             <div class="field field--full"><label for="on-kar">Karakter adı</label><input id="on-kar" type="text" maxlength="60" value="Selim"></div>
             <div class="field"><label for="on-ap">Altın (ap)</label><input id="on-ap" type="number" min="0" value="125"></div>
@@ -20,6 +26,8 @@
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--primary" type="button" id="on-kopyala">Notu kopyala</button>
             <button class="btn btn--secondary" type="button" id="on-md">.md indir</button>
+            <button class="btn btn--secondary" type="button" id="on-yazdir">A4 yazdır</button>
+            <a class="btn btn--secondary" href="../hazine/">Hazine üretici</a>
           </div>
           <p class="form__status" role="status" id="on-durum"></p>
         </div>

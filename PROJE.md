@@ -133,7 +133,7 @@ Discord davet bağlantısı birçok dosyada **düz metin** olarak geçiyor; değ
 
 - Fotoğraf küçük sürümleri `img/foto/*-k.jpg` (640 px, PowerShell System.Drawing ile üretildi); kartlarda bunlar, büyük başlık görsellerinde tam boy kullanılır. Telefon taraması (390 px): 253 sayfada yatay taşma yok.
 
-- Karakter oluşturucu: başlangıç ekipmanı (SRD, zırh sınıfı zırh ve kalkana göre) ve büyü seçimi (`assets/tools/karakter-ekipman.js`). Büyü seçimi yalnızca sitedeki büyü rehberinde yeterli listesi olan sınıflarda (Ozan, Rahip, Efsuncu, Büyücü). Druid ve Antlaşmacı için `data` yetersiz: `assets/tools/buyuler.js` SRD büyüleri doğrulanarak genişletilirse otomatik açılır.
+- Karakter oluşturucu: başlangıç ekipmanı (SRD, zırh sınıfı zırh ve kalkana göre) ve büyü seçimi (`assets/tools/karakter-ekipman.js`). Büyü seçimi yalnızca sitedeki büyü rehberinde yeterli listesi olan sınıflarda (Ozan, Rahip, Sihirbaz, Büyücü). Druid ve Büyübağlı için `data` yetersiz: `assets/tools/buyuler.js` SRD büyüleri doğrulanarak genişletilirse otomatik açılır.
 
 - Büyü rehberi 144 büyüye çıktı: Druid ve Büyübağlı (Warlock) için SRD 5.1 hile ve 1. seviye büyüleri dnd5eapi.co ile doğrulanarak eklendi (Türkçe ad ve özetler elle yazıldı, gözden geçirilmeli). Karakter oluşturucuda 6 büyücü sınıfının hepsi artık büyü seçebiliyor.
 

@@ -3,8 +3,8 @@ import { zarAt, sonucMetni } from '../../assets/tools/zar.js';
 const $ = (id) => document.getElementById(id);
 const gecmis = [];
 let son = null;
-const HIZLI = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', '2d20', 'd100', '2d6+1d4', '8d6', 'd20 avantaj', 'd20 dezavantaj', '4d6k3'];
-$('zr-hizli').innerHTML = HIZLI.map((h) => `<button type="button" class="btn btn--secondary" data-z="${h}">${h}</button>`).join('');
+const TEMEL_ZARLAR = [4, 6, 8, 10, 12, 20, 100];
+const HAZIR_IFADELER = ['2d20', 'd20 avantaj', 'd20 dezavantaj', '4d6k3', '2d6+1d4', '8d6'];
 
 const DEPO_3D = 'rpgcommunity-zar-3d-v1';
 const DEPO_SES = 'rpgcommunity-zar-ses-v1';
@@ -40,7 +40,7 @@ function zarSesiCal(kritik = false) {
 
 function guncelle3d() {
   tepsi.hidden = !cb3d.checked;
-  if (cb3d.checked && son) tepsiCiz(son);
+  if (cb3d.checked && son) tepsiCiz(son, false);
 }
 cb3d.addEventListener('change', () => {
   try { localStorage.setItem(DEPO_3D, cb3d.checked ? '1' : '0'); } catch {}
@@ -57,7 +57,7 @@ const ZAR_RENK = {
   100: ['#3f3f46', '#facc15'],
 };
 
-function zarSvg(yuz, deger) {
+function zarSvg(yuz, deger, boyut = 84) {
   const [dolgu, kenar] = ZAR_RENK[yuz] || ['#27272a', '#e4002b'];
   const y = String(deger);
   const fz = y.length >= 3 ? 22 : y.length === 2 ? 28 : 32;
@@ -82,18 +82,30 @@ function zarSvg(yuz, deger) {
     sekil = `<polygon points="50,6 92,36 76,88 24,88 8,36" fill="${dolgu}" stroke="${kenar}" stroke-width="3.5" stroke-linejoin="round"/>
       <polygon points="50,22 76,41 66,74 34,74 24,41" fill="none" stroke="${kenar}" stroke-width="1.4" opacity="0.45"/>`;
   } else {
-    // d20 ikosahedron (ve diğer özel yüzler)
     sekil = `<polygon points="50,5 89,27 89,73 50,95 11,73 11,27" fill="${dolgu}" stroke="${kenar}" stroke-width="3.5" stroke-linejoin="round"/>
       <polygon points="50,18 78,68 22,68" fill="none" stroke="${kenar}" stroke-width="1.5" opacity="0.5"/>
       <path d="M50,5 L50,18 M89,27 L78,68 M89,73 L78,68 M11,27 L22,68 M11,73 L22,68 M50,95 L22,68 M50,95 L78,68" stroke="${kenar}" stroke-width="1.2" opacity="0.35"/>`;
   }
-  return `<svg class="zar-svg" viewBox="0 0 100 100" width="84" height="84" aria-hidden="true">
+  return `<svg class="zar-svg" viewBox="0 0 100 100" width="${boyut}" height="${boyut}" aria-hidden="true">
     ${sekil}
     <text x="50" y="${ty}" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,monospace" font-size="${fz}" font-weight="700">${y}</text>
   </svg>`;
 }
 
-function tepsiCiz(s) {
+// Çokyüzlü renkli hızlı zar tepsisi + hazır kombinasyonlar
+$('zr-hizli').innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;width:100%;margin-bottom:8px;">
+  ${TEMEL_ZARLAR.map((y) => {
+    const [d, k] = ZAR_RENK[y];
+    return `<button type="button" class="btn btn--secondary" data-z="d${y}" style="flex-direction:column;gap:4px;padding:8px 6px;height:auto;border-color:${k}55;background:${d}33;">${zarSvg(y, y, 36)}<span style="font:700 12px/1 var(--font-mono,monospace);">d${y}</span></button>`;
+  }).join('')}
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;width:100%;">
+  ${HAZIR_IFADELER.map((h) => `<button type="button" class="btn btn--secondary" data-z="${h}" style="min-height:36px;padding:0 12px;font-size:13px;">${h}</button>`).join('')}
+</div>`;
+
+const azHareketMi = () => document.documentElement.classList.contains('az-hareket') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function tepsiCiz(s, anim = true) {
   if (!cb3d.checked) { tepsi.hidden = true; return; }
   const ogeler = [];
   for (const p of s.parcalar) {
@@ -118,19 +130,35 @@ function tepsiCiz(s) {
       + (!o.tutuldu ? ' zar-3d-oge--elenen' : '')
       + (o.kritik ? ' zar-3d-oge--kritik' : '')
       + (o.felaket ? ' zar-3d-oge--felaket' : '');
-    return `<div class="${sinif}" style="animation-delay:${i * 45}ms" data-yuz="d${o.yuz}">
+    return `<div class="${sinif}" style="animation-delay:${i * 40}ms" data-yuz="d${o.yuz}" data-hedef="${o.v}" data-max="${o.yuz}">
       ${zarSvg(o.yuz, o.v)}
       <span class="zar-etiket">d${o.yuz}${!o.tutuldu ? ' (elendi)' : ''}</span>
     </div>`;
   }).join('') + (fazla > 0 ? `<div class="zar-3d-fazla">+${fazla} zar</div>` : '');
+
+  if (anim && !azHareketMi()) {
+    let adim = 0;
+    const t = setInterval(() => {
+      adim++;
+      for (const el of tepsi.querySelectorAll('.zar-3d-oge')) {
+        const txt = el.querySelector('text');
+        if (!txt) continue;
+        const max = Number(el.dataset.max) || 20;
+        txt.textContent = adim >= 6 ? el.dataset.hedef : String(1 + Math.floor(Math.random() * max));
+      }
+      if (adim >= 6) clearInterval(t);
+    }, 48);
+  }
 }
 
 function sonuclariCiz() {
   if (son) {
-    const ek = son.kritik === 'kritik' ? ' <b class="zr-k">Kritik!</b>' : son.kritik === 'felaket' ? ' <b class="zr-k">Felaket!</b>' : '';
+    const ek = son.kritik === 'kritik' ? ' <b class="zr-k" style="color:#facc15;">Kritik!</b>' : son.kritik === 'felaket' ? ' <b class="zr-k" style="color:#ef4444;">Felaket!</b>' : '';
     $('zr-sonuc').innerHTML = `<p class="zr-toplam">${son.toplam}${ek}</p><p class="muted">${son.ifade}</p><p class="t-small">${sonucMetni(son).replace(/^🎲 [^=]+= \d+\s*/, '')}</p>`;
   }
-  $('zr-gecmis').innerHTML = gecmis.map((g) => `<li>${g.ifade}: <b>${g.toplam}</b></li>`).join('');
+  $('zr-gecmis').innerHTML = gecmis.length
+    ? gecmis.map((g) => `<li><button type="button" data-tekrar="${g.ifade}" style="background:none;border:0;color:inherit;font:inherit;padding:2px 0;cursor:pointer;text-align:left;">${g.ifade}: <b>${g.toplam}</b> <span class="t-small muted">(tekrar at)</span></button></li>`).join('')
+    : '';
 }
 
 function at(ifade) {
@@ -141,7 +169,7 @@ function at(ifade) {
   gecmis.unshift(son);
   gecmis.length = Math.min(gecmis.length, 15);
   zarSesiCal(son.kritik === 'kritik');
-  tepsiCiz(son);
+  tepsiCiz(son, true);
   sonuclariCiz();
 }
 
@@ -149,6 +177,10 @@ $('zr-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmed
 $('zr-hizli').addEventListener('click', (e) => {
   const b = e.target.closest('[data-z]');
   if (b) { $('zr-ifade').value = b.dataset.z; at(b.dataset.z); }
+});
+$('zr-gecmis').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tekrar]');
+  if (b) { $('zr-ifade').value = b.dataset.tekrar; at(b.dataset.tekrar); }
 });
 $('zr-kopya').addEventListener('click', async () => {
   if (!son) { $('zr-durum').textContent = 'Önce bir zar at.'; return; }
@@ -158,8 +190,8 @@ $('zr-kopya').addEventListener('click', async () => {
 $('zr-temizle').addEventListener('click', () => {
   gecmis.length = 0; son = null;
   tepsi.innerHTML = '';
-  $('zr-sonuc').innerHTML = '<p class="muted">Henüz zar atılmadı.</p>';
-  sonuclariCiz();
-  $('zr-durum').textContent = 'Geçmiş temizlendi.';
+  $('zr-sonuc').innerHTML = '<p class="muted">Geçmiş temizlendi.</p>';
+  $('zr-gecmis').innerHTML = '';
+  $('zr-durum').textContent = '';
 });
 guncelle3d();

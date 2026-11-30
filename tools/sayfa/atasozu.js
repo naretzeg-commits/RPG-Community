@@ -16,8 +16,19 @@ $('as-form').addEventListener('input', listele);
 $('as-form').addEventListener('change', listele);
 $('as-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
 
-$('as-cek').addEventListener('click', () => {
-  const a = rastgeleSoz(suz($('as-tema').value, $('as-ara').value).length ? suz($('as-tema').value, $('as-ara').value) : undefined, rng);
-  $('as-kart').innerHTML = `<p class="as-soz">${esc(a.metin)}</p><p class="muted">${esc(a.anlam)} <span class="as-tema">${esc(a.tema)}</span></p><p class="yol-soru"><b>Masa sorusu.</b> ${esc(rastgeleSoru(rng))}</p>`;
+let sonSoz = null;
+function sozCek() {
+  const havuz = suz($('as-tema').value, $('as-ara').value);
+  const a = rastgeleSoz(havuz.length ? havuz : undefined, rng);
+  const soru = rastgeleSoru(rng);
+  sonSoz = `${a.metin}\nAnlamı: ${a.anlam} (${a.tema})\nMasa sorusu: ${soru}`;
+  $('as-kart').innerHTML = `<div class="io-giris-anim"><p class="as-soz">${esc(a.metin)}</p><p class="muted">${esc(a.anlam)} <span class="as-tema">${esc(a.tema)}</span></p><p class="yol-soru"><b>Masa sorusu.</b> ${esc(soru)}</p></div>`;
+}
+$('as-cek').addEventListener('click', sozCek);
+$('as-kopyala')?.addEventListener('click', async () => {
+  if (!sonSoz) return;
+  try { await navigator.clipboard.writeText(sonSoz); $('as-durum').textContent = 'Atasözü ve masa sorusu panoya kopyalandı.'; }
+  catch { $('as-durum').textContent = 'Pano izni yok.'; }
 });
 listele();
+sozCek();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tepegöz: Türk ve Anadolu mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Tepegöz: Türk mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Dede Korkut&#39;un tek gözlü devi: oka ve kılıca karşı yenilmez, Oğuz&#39;dan her gün haraç ister.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tepegöz: Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/tepegoz/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/tepegoz/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Tepegöz: Türk ve Anadolu mitolojisi","description":"Dede Korkut'un tek gözlü devi: oka ve kılıca karşı yenilmez, Oğuz'dan her gün haraç ister.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/tepegoz/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Tepegöz: Türk ve Anadolu mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/tepegoz/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Tepegöz: Türk mitolojisi","description":"Dede Korkut'un tek gözlü devi: oka ve kılıca karşı yenilmez, Oğuz'dan her gün haraç ister.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/tepegoz/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Tepegöz: Türk mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/tepegoz/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,10 +79,11 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu</a></p>
-          <h1 id="h">Tepegöz: Türk ve Anadolu mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk/">Türk</a></p>
+          <h1 id="h">Tepegöz: Türk mitolojisi</h1>
           <p class="t-lead">Dede Korkut&#39;un tek gözlü devi: oka ve kılıca karşı yenilmez, Oğuz&#39;dan her gün haraç ister.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--turk-ve-anadolu" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/tepegoz.jpg" alt="Tepegöz illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Tepegöz (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Redon.cyclops.jpg" target="_blank" rel="noopener">Odilon Redon</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>11</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>15</dd></div>
@@ -92,14 +94,24 @@
           <p>Büyüdükçe Tepegöz&#39;ün açlığı da büyür. Önce insanları kaçırır, sonra Oğuz beylerinin ordularını dağıtır. Sonunda Oğuz halkı canını kurtarmak için onunla bir anlaşma yapar ve her gün ona insan ve koyun vermeye razı olur. Bu haraç, obanın her evine sıra sıra acı getirir.</p>
           <p>Devi alt eden Aruz Koca&#39;nın oğlu Basat&#39;tır. Basat, Tepegöz&#39;ün tek gözünü kızgın bir şişle kör eder, mağaradan koç postuna bürünerek kaçar. Sonunda devi, ona işleyen tek silahla, yani Tepegöz&#39;ün kendi kılıcıyla öldürür.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Tepegöz</h2>
 <p class="statblock__type">İri cüsseli dev, kaotik kötü</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>15 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>200 (16d12 + 96)</dd></div><div><dt>Hız</dt><dd>12 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>25</dd></div><div><dt>ÇEV</dt><dd>9</dd></div><div><dt>DAY</dt><dd>22</dd></div><div><dt>ZEK</dt><dd>7</dd></div><div><dt>BİL</dt><dd>12</dd></div><div><dt>KAR</dt><dd>9</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>15 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>200 (<button type="button" class="hz-chip" data-hz-zar="16d12+96" data-hz-ad="Tepegöz · Can Zarı">16d12 + 96</button>)</dd></div><div><dt>Hız</dt><dd>12 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="200">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 200/200</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Tepegöz · İnisiyatif">İnisiyatif -1</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+7" data-hz-ad="Tepegöz · GÜÇ Testi">25</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Tepegöz · ÇEV Testi">9</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+6" data-hz-ad="Tepegöz · DAY Testi">22</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-2" data-hz-ad="Tepegöz · ZEK Testi">7</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Tepegöz · BİL Testi">12</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Tepegöz · KAR Testi">9</button></dd></div></dl>
 <p><b>Kurtarma.</b> Day +10, Güç +11</p><p><b>Hasar bağışıklığı.</b> Silahlardan gelen delici ve kesici hasar (Tepegöz&#39;ün kendi kılıcı hariç)</p><p><b>Duyular.</b> Pasif Algı 11</p><p><b>Diller.</b> Oğuzca anlar, az konuşur</p><p><b>Zorluk.</b> 11 (7.200 TP)</p>
 <h3>Özellikler</h3><p><b>Peri Yüzüğü.</b> Bağışıklığı parmağındaki yüzükten gelir. Yüzük çıkarılırsa ya da parmağı kesilirse bu bağışıklık sona erer.</p><p><b>Tek Göz.</b> Gözüne nişan alan saldırılar −5 cezayla yapılır. Göze tek seferde 20 ya da daha fazla hasar gelirse Tepegöz kalıcı olarak kör olur.</p><p><b>Kör Öfke.</b> Kör olduğunda 9 m içindeki yaratıkları sesle bulur. Ama kendi mağarasının dışında yolunu kaybeder.</p>
-<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Tepegöz iki kez yumruk atar.</p><p><b>Yumruk.</b> Yakın dövüş silah saldırısı: isabet +11, erişim 3 m, tek hedef. İsabet: 20 (3d8 + 7) ezici hasar.</p><p><b>Kaya Fırlat.</b> Menzilli silah saldırısı: isabet +11, menzil 18/72 m, tek hedef. İsabet: 29 (4d10 + 7) ezici hasar. Hedef Orta boy ya da daha küçükse yere düşer.</p>
+<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Tepegöz iki kez yumruk atar.</p><p><b>Yumruk.</b> Yakın dövüş silah saldırısı: isabet +11, erişim 3 m, tek hedef. İsabet: 20 (<button type="button" class="hz-chip" data-hz-zar="3d8+7" data-hz-ad="Tepegöz · Yumruk">3d8 + 7</button>) ezici hasar.</p><p><b>Kaya Fırlat.</b> Menzilli silah saldırısı: isabet +11, menzil 18/72 m, tek hedef. İsabet: 29 (<button type="button" class="hz-chip" data-hz-zar="4d10+7" data-hz-ad="Tepegöz · Kaya Fırlat">4d10 + 7</button>) ezici hasar. Hedef Orta boy ya da daha küçükse yere düşer.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -107,57 +119,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;tepegoz&quot;,&quot;ad&quot;:&quot;Tepegöz&quot;,&quot;url&quot;:&quot;bestiyer/tepegoz/&quot;,&quot;satirlar&quot;:[&quot;Türk ve Anadolu mitolojisi&quot;,&quot;Zorluk 11&quot;,&quot;ZS 15, CP 200, Hız 12 m&quot;],&quot;ozet&quot;:&quot;Dede Korkut&#39;un tek gözlü devi: oka ve kılıca karşı yenilmez, Oğuz&#39;dan her gün haraç ister.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;tepegoz&quot;,&quot;ad&quot;:&quot;Tepegöz&quot;,&quot;url&quot;:&quot;bestiyer/tepegoz/&quot;,&quot;satirlar&quot;:[&quot;Türk mitolojisi&quot;,&quot;Zorluk 11&quot;,&quot;ZS 15, CP 200, Hız 12 m&quot;],&quot;ozet&quot;:&quot;Dede Korkut&#39;un tek gözlü devi: oka ve kılıca karşı yenilmez, Oğuz&#39;dan her gün haraç ister.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=tepegoz">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Türk ve Anadolu · Çevre: Dağ · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Türk · Çevre: Dağ · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Bir köy, kimseye açıklayamadığı bir anlaşma yüzünden her yeni ayda iki genci dağa yolluyor. Oyuncular bu ayın kurbanları arasında.</li><li>Bir tüccar, &quot;kılıç işlemez bir devin kılıcı&quot; diye pas tutmuş dev bir kılıç satıyor. Sahte mi, yoksa bir şeyin anahtarı mı?</li><li>Tepegöz&#39;ün yüzüğü bir mezardan çalındı. Artık bir insan parmağında ve sahibi yenilmez hale geldi.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Bir köy, kimseye açıklayamadığı bir anlaşma yüzünden her yeni ayda iki genci dağa yolluyor. Oyuncular bu ayın kurbanları arasında.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir tüccar, &quot;kılıç işlemez bir devin kılıcı&quot; diye pas tutmuş dev bir kılıç satıyor. Sahte mi, yoksa bir şeyin anahtarı mı?</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Tepegöz&#39;ün yüzüğü bir mezardan çalındı. Artık bir insan parmağında ve sahibi yenilmez hale geldi.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Dede Korkut Kitabı, &quot;Basat&#39;ın Tepegöz&#39;ü Öldürdüğü Boy&quot;. <a class="link" href="https://tr.wikipedia.org/wiki/Tepeg%C3%B6z" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../evren/">Evren (Türk ejderhası)</a></span><p>Dev bir yılan biçimindeki Türk ejderi: suların, mağaraların ve gizli hazinelerin bekçisi.</p><span class="rows__value">Zorluk 11</span></li><li><span class="rows__name"><a href="../sangal/">Sangal</a></span><p>Türk mitolojisinde Bükrek&#39;in ezeli rakibi olan, kötülüğü ve yıkımı temsil eden dev ejderha.</p><span class="rows__value">Zorluk 10</span></li><li><span class="rows__name"><a href="../simurg/">Simurg</a></span><p>Elburz dağlarının zirvesinde yaşayan, otuz kuşun bilgeliğini ve şifa gücünü taşıyan dev efsanevi kuş.</p><span class="rows__value">Zorluk 10</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../quetzalcoatl-elcisi/">Önceki: Tüylü Yılan Elçisi</a>
-            <a class="btn btn--secondary" href="../sahmeran/">Sonraki: Şahmeran</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../evren/"><span class="benzer-kart__zorluk">Zorluk 11</span><b>Evren (Türk ejderhası)</b><span class="benzer-kart__ozet">Dev bir yılan biçimindeki Türk ejderi: suların, mağaraların ve gizli hazinelerin bekçisi.</span></a></li><li><a class="benzer-kart" href="../nammu/"><span class="benzer-kart__zorluk">Zorluk 12</span><b>Nammu</b><span class="benzer-kart__ozet">Sümer mitolojisinde Tiamat&#39;ın öncülü sayılan ilksel tatlı su tanrıçası ve tanrıların anası; adına koruyucu büyüler ve şifa ritüelleri yapılır.</span></a></li><li><a class="benzer-kart" href="../sangal/"><span class="benzer-kart__zorluk">Zorluk 10</span><b>Sangal</b><span class="benzer-kart__ozet">Türk mitolojisinde Bükrek&#39;in ezeli rakibi olan, kötülüğü ve yıkımı temsil eden dev ejderha.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../thoth/">Önceki: Thoth</a>
+        <a class="btn btn--secondary" href="../sahmeran/">Sonraki: Şahmeran</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -169,12 +173,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Tepegöz (İri cüsseli dev, kaotik kötü)\nZS: 15 (doğal zırh) · CP: 200 (16d12 + 96) · Hız: 12 m\nGÜÇ 25 | ÇEV 9 | DAY 22 | ZEK 7 | BİL 12 | KAR 9\nKurtarma: Day +10, Güç +11\nHasar bağışıklığı: Silahlardan gelen delici ve kesici hasar (Tepegöz'ün kendi kılıcı hariç)\nDuyular: Pasif Algı 11\nDiller: Oğuzca anlar, az konuşur\nZorluk: 11 (7.200 TP)\n\nÖzellikler\n- Peri Yüzüğü: Bağışıklığı parmağındaki yüzükten gelir. Yüzük çıkarılırsa ya da parmağı kesilirse bu bağışıklık sona erer.\n- Tek Göz: Gözüne nişan alan saldırılar −5 cezayla yapılır. Göze tek seferde 20 ya da daha fazla hasar gelirse Tepegöz kalıcı olarak kör olur.\n- Kör Öfke: Kör olduğunda 9 m içindeki yaratıkları sesle bulur. Ama kendi mağarasının dışında yolunu kaybeder.\n\nEylemler\n- Çoklu Saldırı: Tepegöz iki kez yumruk atar.\n- Yumruk: Yakın dövüş silah saldırısı: isabet +11, erişim 3 m, tek hedef. İsabet: 20 (3d8 + 7) ezici hasar.\n- Kaya Fırlat: Menzilli silah saldırısı: isabet +11, menzil 18/72 m, tek hedef. İsabet: 29 (4d10 + 7) ezici hasar. Hedef Orta boy ya da daha küçükse yere düşer.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Tepegöz";
   const slug = "tepegoz";
-  const alt = "Türk ve Anadolu · Dağ · Zorluk 11";
+  const alt = "Türk · Dağ · Zorluk 11";
   const ozet = "Dede Korkut'un tek gözlü devi: oka ve kılıca karşı yenilmez, Oğuz'dan her gün haraç ister.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

@@ -5,6 +5,11 @@
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">Kampanya görev ve tehdit saatleri</h1>
           <p class="t-lead">Uzun kampanyalarda kötülerin planlarını, yaklaşan felaketleri veya lonca itibarını 4, 6 ya da 8 dilimli görsel saatlerle takip et.</p>
+          <div class="btn-row" id="km-dilim-hap" role="group" aria-label="Saat dilimi hızlı seçimi" style="margin-bottom: var(--s-3);">
+            <button type="button" class="btn btn--secondary" data-km-dilim="4" aria-pressed="false">4 dilim (Hızlı)</button>
+            <button type="button" class="btn btn--primary" data-km-dilim="6" aria-pressed="true">6 dilim (Orta)</button>
+            <button type="button" class="btn btn--secondary" data-km-dilim="8" aria-pressed="false">8 dilim (Uzun)</button>
+          </div>
           <form id="kamp-form" class="form" novalidate>
             <div class="field field--full"><label for="km-ad">Saat veya görev adı</label>
               <input id="km-ad" type="text" maxlength="80" placeholder="Örn. Sınır Kalesinin Kuşatması" required></div>

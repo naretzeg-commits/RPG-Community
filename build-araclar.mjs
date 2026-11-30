@@ -1,10 +1,41 @@
 // Kullanım: node build-araclar.mjs  →  araclar/npc/index.html'in kabuğundan (head, menü, alt bilgi) araclar/ ve araclar/hazine/ üretir.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { generateDnd5eNpc } from './assets/tools/npc.js';
 import { generateBalanced5eChestLoot, COIN_NAMES } from './assets/tools/loot.js';
 import { terimle } from './assets/tools/terimler.js';
 import { SINIFLAR as SRD_SINIFLAR } from './assets/tools/siniflar.js';
 import { BUYULER as SRD_BUYULER } from './assets/tools/buyuler.js';
+
+const daAtif = new Map(JSON.parse(readFileSync('data/foto-atiflar.json', 'utf8')).map((f) => [f.dosya, f]));
+const SAYFA_DA_HAVUZ = [
+  'img/sahne/kayip-muhur.jpg',
+  'img/sahne/fate-galata.jpg',
+  'img/sahne/kis-hani.jpg',
+  'img/sahne/kizkalesi.jpg',
+  'img/sahne/bozkir.jpg',
+  'img/sahne/pf2e-kopru.jpg',
+  'img/sahne/cthulhu-fener.jpg',
+  'img/sahne/vampire-beyoglu.jpg',
+];
+function kapakSec(baslik) {
+  let h = 0;
+  for (let i = 0; i < baslik.length; i++) h = (h * 31 + baslik.charCodeAt(i)) >>> 0;
+  for (let k = 0; k < SAYFA_DA_HAVUZ.length; k++) {
+    const d = SAYFA_DA_HAVUZ[(h + k) % SAYFA_DA_HAVUZ.length];
+    if (existsSync(d) && daAtif.has(d)) return d;
+  }
+  return SAYFA_DA_HAVUZ[0];
+}
+function gorselBannerEkle(govde, baslik, yol) {
+  if (/<img\b/i.test(govde)) return govde;
+  const d = kapakSec(baslik);
+  const f = daAtif.get(d);
+  if (!f) return govde;
+  const prefix = yol || '../../';
+  const temizAd = baslik.replace(/ — .*$/, '').replace(/["<>]/g, '');
+  const fig = `\n      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="${prefix}${d}" alt="${temizAd}" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="${f.kaynak}" target="_blank" rel="noopener">${f.yazar}</a></figcaption></figure>`;
+  return govde.replace(/<div class="wrap">/, `<div class="wrap">${fig}`);
+}
 
 const npc = readFileSync('araclar/npc/index.html', 'utf8');
 const bas = npc.slice(0, npc.indexOf('<main id="top">'));
@@ -12,6 +43,7 @@ const alt = npc.slice(npc.indexOf('</main>'), npc.indexOf('<script type="module"
 const son = npc.slice(npc.indexOf('<script type="module" src="../../assets/system.js">'));
 
 const kabuk = ({ baslik, aciklama, og, govde, script = '', yol }) => {
+  const g = gorselBannerEkle(govde, baslik, yol);
   let b = bas
     .replace(/<title>.*?<\/title>/, `<title>${baslik}</title>`)
     .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${aciklama}">`)
@@ -26,7 +58,7 @@ const kabuk = ({ baslik, aciklama, og, govde, script = '', yol }) => {
     const k = (x) => x.replaceAll('../../', '../../../');
     b = k(b); a = k(a); s = k(s);
   }
-  return `${b}<main id="top">\n${govde}\n${a}${script}${s}`;
+  return `${b}<main id="top">\n${g}\n${a}${script}${s}`;
 };
 
 // menüdeki Araçlar bağlantısı her sayfada araclar/ dizinine gider
@@ -121,7 +153,20 @@ const haritaGovde = `  <section class="section page-top" aria-labelledby="h">
             <p class="form__status" role="status" id="durum"></p>
           </form>
         </div>
-        <div class="span-6 start-7"><div id="harita-kart" aria-live="polite"></div></div>
+        <div class="span-6 start-7">
+          <div class="btn-row sis-gecis" style="margin-bottom: var(--s-2);" aria-label="Mini-VTT Token ve Sis araçları">
+            <button type="button" class="btn btn--secondary" id="vtt-ekle-oyuncu">+ Oyuncu Token</button>
+            <button type="button" class="btn btn--secondary" id="vtt-ekle-dusman">+ Düşman Token</button>
+            <button type="button" class="btn btn--secondary" id="vtt-sis">Savaş Sisi: Kapalı</button>
+            <button type="button" class="btn btn--secondary" id="vtt-temizle">Temizle</button>
+          </div>
+          <div id="vtt-sahne" style="position:relative;overflow:hidden;border-radius:var(--r-lg);user-select:none;touch-action:none;">
+            <div id="harita-kart" aria-live="polite"></div>
+            <div id="vtt-sis-katman" hidden title="Sisi açmak veya kapatmak için sol kenarı sürükle" style="position:absolute;inset:0 0 0 50%;background:rgba(10,10,12,.88);backdrop-filter:blur(6px);pointer-events:none;border-left:2px dashed var(--p-accent);"></div>
+            <div id="vtt-tokenler" style="position:absolute;inset:0;pointer-events:none;"></div>
+          </div>
+          <p class="t-small muted" style="margin-top:6px;">İpucu: Eklediğin tokenları harita üzerinde fare veya parmakla sürükleyebilirsin.</p>
+        </div>
       </div>
     </div>
   </section>`;
@@ -163,6 +208,43 @@ async function uret() {
 }
 $('harita-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); uret(); });
 uret();
+
+// Mini-VTT: Sürükle-Bırak Token & Savaş Sisi (Pointer Events)
+let vttSayac = 0;
+const vttKutu = $('vtt-tokenler');
+const vttSahne = $('vtt-sahne');
+function tokenEkle(tur) {
+  vttSayac++;
+  const el = document.createElement('div');
+  const renk = tur === 'oyuncu' ? '#2563eb' : '#e4002b';
+  el.textContent = (tur === 'oyuncu' ? 'O' : 'D') + vttSayac;
+  el.style.cssText = 'position:absolute;left:' + (18 + (vttSayac * 7) % 60) + '%;top:' + (22 + (vttSayac * 9) % 50) + '%;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;background:' + renk + ';border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.6);cursor:grab;pointer-events:auto;transform:translate(-50%,-50%);';
+  el.setAttribute('title', 'Sürükle (çift tıkla: sil)');
+  el.addEventListener('dblclick', () => el.remove());
+  el.addEventListener('pointerdown', (ev) => {
+    el.setPointerCapture(ev.pointerId);
+    el.style.cursor = 'grabbing';
+    const move = (m) => {
+      const r = vttSahne.getBoundingClientRect();
+      const x = Math.min(96, Math.max(4, ((m.clientX - r.left) / r.width) * 100));
+      const y = Math.min(96, Math.max(4, ((m.clientY - r.top) / r.height) * 100));
+      el.style.left = x + '%';
+      el.style.top = y + '%';
+    };
+    const up = () => { el.style.cursor = 'grab'; el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); };
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerup', up);
+  });
+  vttKutu.appendChild(el);
+}
+$('vtt-ekle-oyuncu')?.addEventListener('click', () => tokenEkle('oyuncu'));
+$('vtt-ekle-dusman')?.addEventListener('click', () => tokenEkle('dusman'));
+$('vtt-temizle')?.addEventListener('click', () => { vttKutu.innerHTML = ''; vttSayac = 0; const kat = $('vtt-sis-katman'); if (kat) { kat.hidden = true; $('vtt-sis').textContent = 'Savaş Sisi: Kapalı'; } });
+$('vtt-sis')?.addEventListener('click', () => {
+  const kat = $('vtt-sis-katman');
+  kat.hidden = !kat.hidden;
+  $('vtt-sis').textContent = kat.hidden ? 'Savaş Sisi: Kapalı' : 'Savaş Sisi: Açık';
+});
 </script>
 `;
 mkdirSync('araclar/harita', { recursive: true });
@@ -379,7 +461,7 @@ const YENI_ARACLAR = [
   { slug: 'tasvir', baslik: '5 duyu sahne tasvir üretici ve atmosfer rehberi | RPG Community', aciklama: '8 farklı mekân için masada doğrudan okunabilecek görme, ses ve koku odaklı Türkçe sahne tasvirleri ve atmosfer önerileri.', og: '5 Duyu Sahne Tasvir Üretici', js: true },
   { slug: 'senaryolar', baslik: 'Hazır Türkçe macera ve senaryo kütüphanesi (Cairn CAS-2) | RPG Community', aciklama: 'Açık lisanslı (CC BY-SA 4.0) Cairn macerası Kan Olm&#39;larının Yükselişi&#39;nin Türkçe çevirisi ve 6 doğrulanmış açık kaynak macera arşivi. A4 yazdır, oturuma aktar veya .md indir.', og: 'Hazır Türkçe Macera Kütüphanesi', js: true },
   { slug: 'kulup-kurma', baslik: 'Üniversitede veya şehrinde FRP kulübü kurma rehberi | RPG Community', aciklama: 'Sıfır bütçeyle üniversite FRP kulübü kurma adımları, ilk tanışma etkinliği akışı ve ücretsiz A4 başlangıç araçları.', og: 'FRP Kulübü Kurma Rehberi', js: false },
-  { slug: 'ilk-oyun', baslik: '10 Dakikalık İlk FRP Deneyimi (İnteraktif Simülasyon + AI GM) | RPG Community', aciklama: 'FRP hiç oynamadıysan 10 dakikalık interaktif mini one-shot oynayarak d20, ZD ve rol yapma mantığını öğren; isteğe bağlı AI GM modu.', og: '10 Dakikalık İlk FRP Deneyimi', js: true },
+  { slug: 'ilk-oyun', baslik: 'FRP Dene: 5 Sistemli Oynanabilir RPG & AI GM | RPG Community', aciklama: 'FRP hiç oynamadıysan 10 dakikalık interaktif mini one-shot oynayarak d20, ZD ve rol yapma mantığını öğren; isteğe bağlı AI GM modu.', og: '10 Dakikalık İlk FRP Deneyimi', js: true },
 ];
 
 for (const a of YENI_ARACLAR) {
@@ -419,7 +501,7 @@ for (let i = 0; i < SRD_SINIFLAR.length; i++) {
           <div class="btn-row" style="margin-top: var(--s-4);">
             <a class="btn btn--primary" href="../../karakter/?sinif=${snEsc(s.karakterId)}">${snEsc(s.tr)} karakteri oluştur</a>
             <a class="btn btn--secondary" href="../../buyuler/">SRD büyü listesi</a>
-            <a class="btn btn--secondary" href="../../seviye/">1–20. seviye tablosu</a>
+            <a class="btn btn--secondary" href="../../seviye/?sinif=${encodeURIComponent(s.tr)}">1–20. seviye tablosu</a>
           </div>
           <h2>1–3. seviye temel özellikleri</h2>
           <ul>${(s.ozellikler || []).map((m) => `<li>${snEsc(m)}</li>`).join('')}</ul>
@@ -517,15 +599,15 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
   <section class="section" id="populer" aria-labelledby="populer-h">
     <div class="wrap">
       <div class="section-head"><h2 id="populer-h">En çok kullanılan 8 araç. <span class="muted">Tek tıkla başla.</span></h2></div>
-      <ul class="secenek-izgara">
-        <li><a class="secenek" href="ilk-oyun/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><b>10 Dk İlk Oyun</b><span>Oynayarak FRP öğren</span></a></li>
-        <li><a class="secenek" href="karakter/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><b>Karakter oluştur</b><span>1. seviye, A4 çıktı</span></a></li>
-        <li><a class="secenek" href="zar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z M12 2v20 M3 7l9 5 9-5"/></svg><b>3D Zar at</b><span>d4–d100, çoklu zar</span></a></li>
-        <li><a class="secenek" href="harita/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg><b>Harita üret</b><span>Zindan ve han PNG</span></a></li>
-        <li><a class="secenek" href="npc/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21v-4a6 6 0 0112 0v4z"/></svg><b>NPC üret</b><span>Portre, sır, kanca</span></a></li>
-        <li><a class="secenek" href="hazine/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v9H4z M4 10a8 5 0 0116 0 M12 13v3"/></svg><b>Hazine üret</b><span>Sandık ve ganimet</span></a></li>
-        <li><a class="secenek" href="senaryolar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z M8 8h8M8 12h8"/></svg><b>Hazır senaryo</b><span>Açık lisanslı macera</span></a></li>
-        <li><a class="secenek" href="rp-masasi/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z M8 9h8"/></svg><b>RP Masası</b><span>Discord/Telegram RP</span></a></li>
+      <ul class="secenek-izgara" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr));">
+        <li><a class="secenek secenek--foto" href="ilk-oyun/"><img class="dal-foto" src="../img/sahne/kayip-muhur.jpg" alt="FRP Dene interaktif oyun" width="640" height="360" loading="lazy"><b>FRP Dene</b><span>5 sistem, 8 senaryo + AI GM</span></a></li>
+        <li><a class="secenek secenek--foto" href="karakter/"><img class="dal-foto" src="../img/portre/rahip.jpg" alt="Karakter oluşturucu illüstrasyonu" width="520" height="320" loading="lazy" style="object-position:center 18%;"><b>Karakter oluştur</b><span>1. seviye, 12 sınıf portresi</span></a></li>
+        <li><a class="secenek secenek--foto" href="zar/"><img class="dal-foto" src="../img/foto/dal-masaustu-k.jpg" alt="3D çokgen zar atıcı" width="640" height="360" loading="lazy"><b>3D Zar at</b><span>d4–d100, çoklu zar &amp; ses</span></a></li>
+        <li><a class="secenek secenek--foto" href="harita/"><img class="dal-foto" src="../img/harita-zindan.jpg" alt="Zindan harita üretici" width="640" height="360" loading="lazy"><b>Harita üret</b><span>Zindan ve han PNG</span></a></li>
+        <li><a class="secenek secenek--foto" href="npc/"><img class="dal-foto" src="../img/portre/hanci.jpg" alt="NPC üretici portresi" width="640" height="360" loading="lazy" style="object-position:center 18%;"><b>NPC üret</b><span>Portre, sır, kanca</span></a></li>
+        <li><a class="secenek secenek--foto" href="hazine/"><img class="dal-foto" src="../img/hazine-sandik.jpg" alt="Hazine üretici illüstrasyonu" width="640" height="360" loading="lazy"><b>Hazine üret</b><span>Sandık ve ganimet</span></a></li>
+        <li><a class="secenek secenek--foto" href="senaryolar/"><img class="dal-foto" src="../img/sahne/fate-galata.jpg" alt="Hazır senaryo çizimi" width="640" height="360" loading="lazy"><b>Hazır senaryo</b><span>Açık lisanslı macera</span></a></li>
+        <li><a class="secenek secenek--foto" href="rp-masasi/"><img class="dal-foto" src="../img/sahne/vampire-beyoglu.jpg" alt="Yazılı RP Masası" width="640" height="360" loading="lazy"><b>RP Masası</b><span>Discord/Telegram RP</span></a></li>
       </ul>
     </div>
   </section>
@@ -534,25 +616,35 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
       <div class="section-head">
         <h2 id="katalog-h">Kategoriye göre tüm araçlar. <span class="muted">Sekme seç veya ara.</span></h2>
       </div>
-      <div class="ui ui-panel" id="arac-secici" style="margin-bottom: var(--s-4);">
-        <p style="margin: 0 0 var(--s-3);"><b>Hangi aracı açayım?</b> <span class="muted">Rolünü ve ihtiyacını seç, en uygun 3 aracı anında gör.</span></p>
-        <form id="secici-form" class="form" novalidate>
-          <div class="field"><label for="sc-rol">Rolüm</label>
-            <select id="sc-rol">
-              <option value="gm">Oyun Yöneticisi (GM)</option>
-              <option value="oyuncu">Oyuncu / Yeni Başlayan</option>
-              <option value="yazili">Yazılı RP Yöneticisi</option>
-              <option value="kulup">Kulüp / Topluluk Yöneticisi</option>
-            </select></div>
-          <div class="field"><label for="sc-hedef">Şu an ne yapıyorum?</label>
-            <select id="sc-hedef">
-              <option value="hizli">Bu akşam oyun var, hızlı hazırlık</option>
-              <option value="baslangic">İlk kez başlıyorum / öğreniyorum</option>
-              <option value="cikti">A4 çıktı veya görsel hazırlıyorum</option>
-              <option value="evren">Evren, hikâye veya kampanya kuruyorum</option>
-            </select></div>
-        </form>
-        <div class="btn-row" id="sc-sonuc" style="margin-top: var(--s-3);" aria-live="polite"></div>
+      <details class="ui ui-panel" id="arac-secici" style="margin-bottom: var(--s-4);">
+        <summary style="cursor:pointer;font-weight:600;">Kararsız mısın? 2 soruda sana en uygun 3 aracı seçelim</summary>
+        <div style="margin-top: var(--s-3);">
+          <form id="secici-form" class="form" novalidate>
+            <div class="field"><label for="sc-rol">Rolüm</label>
+              <select id="sc-rol">
+                <option value="gm">Oyun Yöneticisi (GM)</option>
+                <option value="oyuncu">Oyuncu / Yeni Başlayan</option>
+                <option value="yazili">Yazılı RP Yöneticisi</option>
+                <option value="kulup">Kulüp / Topluluk Yöneticisi</option>
+              </select></div>
+            <div class="field"><label for="sc-hedef">Şu an ne yapıyorum?</label>
+              <select id="sc-hedef">
+                <option value="hizli">Bu akşam oyun var, hızlı hazırlık</option>
+                <option value="baslangic">İlk kez başlıyorum / öğreniyorum</option>
+                <option value="cikti">A4 çıktı veya görsel hazırlıyorum</option>
+                <option value="evren">Evren, hikâye veya kampanya kuruyorum</option>
+              </select></div>
+          </form>
+          <div class="btn-row" id="sc-sonuc" style="margin-top: var(--s-3);" aria-live="polite"></div>
+        </div>
+      </details>
+      <div class="arac-vitrin" aria-label="En çok kullanılan 6 araç">
+        <a class="arac-vitrin__kart" href="ilk-oyun/" style="--v-renk:#e4002b"><span class="arac-vitrin__etiket">Başla · İnteraktif</span><b>10 Dk İlk FRP Deneyimi</b><span>5 sistemde oynayarak öğren + AI GM</span></a>
+        <a class="arac-vitrin__kart" href="karakter/" style="--v-renk:#22c55e"><span class="arac-vitrin__etiket">Oyuncu · D&amp;D 5e</span><b>Karakter Oluşturucu</b><span>Tek tıkla zar atılabilir 1. sv kâğıt</span></a>
+        <a class="arac-vitrin__kart" href="zar/" style="--v-renk:#f59e0b"><span class="arac-vitrin__etiket">Masa · Hızlı</span><b>Zar Atıcı</b><span>d20, avantaj/dezavantaj ve 4d6k3</span></a>
+        <a class="arac-vitrin__kart" href="buyuler/" style="--v-renk:#a855f7"><span class="arac-vitrin__etiket">Büyü · 144 SRD</span><b>Büyü Hızlı Başvuru</b><span>Tıklanabilir hasar zarları + büyü kitabı</span></a>
+        <a class="arac-vitrin__kart" href="karsilasma/" style="--v-renk:#38bdf8"><span class="arac-vitrin__etiket">GM · Denge</span><b>Karşılaşma Hesaplayıcı</b><span>135 varlık, TP dengesi ve inisiyatif</span></a>
+        <a class="arac-vitrin__kart" href="harita/" style="--v-renk:#14b8a6"><span class="arac-vitrin__etiket">GM · VTT</span><b>Harita &amp; Mini-VTT</b><span>Zindan/han üret, sis ve piyon yönet</span></a>
       </div>
       <form id="katalog-suz-form" class="form" style="margin-bottom: var(--s-3);" novalidate>
         <div class="field field--full"><label for="kat-ara">Tüm araçlar içinde anında ara</label>
@@ -573,6 +665,36 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
         <p class="t-small muted" style="margin-bottom: var(--s-2);">Son kullandığın araçlar (tarayıcı belleğinden):</p>
         <div class="btn-row" id="son-araclar-liste"></div>
       </div>
+      <style>
+                .arac-vitrin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: var(--s-5); }
+        @media (max-width: 900px) { .arac-vitrin { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .arac-vitrin { grid-template-columns: 1fr; } }
+        .arac-vitrin__kart { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 14px; text-decoration: none; border: 1px solid color-mix(in srgb, var(--v-renk, #e4002b) 42%, rgba(255,255,255,.12)); background: linear-gradient(145deg, color-mix(in srgb, var(--v-renk, #e4002b) 14%, var(--p-surface, #1a1a1a)), var(--p-surface, #1a1a1a)); color: var(--p-ink, #f1efec); transition: transform .15s ease, border-color .15s ease; }
+        .arac-vitrin__kart:hover { transform: translateY(-2px); border-color: var(--v-renk, #e4002b); }
+        .arac-vitrin__etiket { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--v-renk, #e4002b); }
+        .arac-vitrin__kart b { font-size: 16px; line-height: 1.25; }
+        .arac-vitrin__kart span:last-child { font-size: 13px; color: var(--p-muted, #a6a29d); }
+        .kat-daha-btn { margin-top: 14px; }
+        #katalog .rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        @media (max-width: 980px) { #katalog .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 620px) { #katalog .rows { grid-template-columns: 1fr; } }
+        #katalog .rows > li { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 16px 16px 14px; border-radius: 14px; border: 1px solid var(--line, rgba(255,255,255,.11)); border-top: 3px solid var(--kat-renk, #e4002b); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 90%, transparent); transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+        #katalog .rows > li:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--kat-renk, #e4002b) 55%, rgba(255,255,255,.2)); box-shadow: 0 10px 24px rgba(0,0,0,.28); }
+        #katalog [data-kat-panel="baslangic"] { --kat-renk: #e4002b; }
+        #katalog [data-kat-panel="gm"] { --kat-renk: #f59e0b; }
+        #katalog [data-kat-panel="yazili"] { --kat-renk: #38bdf8; }
+        #katalog [data-kat-panel="kulup"] { --kat-renk: #22c55e; }
+        #katalog .rows__ikon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: 0 0 auto; background: color-mix(in srgb, var(--kat-renk, #e4002b) 16%, transparent); color: var(--kat-renk, #e4002b); }
+        #katalog .rows__value { order: -1; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--kat-renk, #e4002b) 14%, transparent); color: var(--p-ink, #f1efec); }
+        #katalog .rows__name { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; line-height: 1.3; font-weight: 700; padding-right: 28px; }
+        #katalog .rows__name a { color: var(--p-ink, #f1efec); text-decoration: none; }
+        #katalog .rows__name a:hover { color: var(--kat-renk, #e4002b); }
+        #katalog .rows > li > p { margin: 0; font-size: 13.5px; line-height: 1.48; color: var(--p-muted, #a6a29d); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        #katalog .fav-btn { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; padding: 0; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--p-muted, #a6a29d); display: grid; place-items: center; cursor: pointer; opacity: .55; transition: opacity .15s, background .15s, color .15s; }
+        #katalog .rows > li:hover .fav-btn, #katalog .fav-btn:focus-visible, #katalog .fav-btn--aktif { opacity: 1; }
+        #katalog .fav-btn:hover { background: rgba(255,255,255,.08); color: var(--p-ink, #f1efec); }
+        #katalog .fav-btn--aktif { color: var(--kat-renk, #e4002b); background: color-mix(in srgb, var(--kat-renk, #e4002b) 16%, transparent); border-color: color-mix(in srgb, var(--kat-renk, #e4002b) 45%, transparent); }
+      </style>
       <div class="kat-paneller">
         <div data-kat-panel="gm" hidden>
           <h3>Masa hazırlığı (GM)</h3>
@@ -580,7 +702,7 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
             <li><span class="rows__name"><a href="senaryolar/">Hazır Türkçe macera ve senaryo kütüphanesi</a></span><p>Cairn için açık lisanslı dört macera (İkiz Göller&#39;de Dert, Kan Olm&#39;larının Yükselişi, Tegny Ormanı Şöleni, Lockwood Konağı) Türkçe çeviriyle; A4 ve .md.</p><span class="rows__value">4 macera</span></li>
             <li><span class="rows__name"><a href="senaryo-gonder/">Senaryonu gönder: topluluk rafı</a></span><p>Oynattığın macerayı adınla ve CC BY 4.0 ile yayınlat.</p><span class="rows__value">Topluluk</span></li>
             <li><span class="rows__name"><a href="masa-gunlugu/">Masa günlüğü</a></span><p>Gerçek bir oturumu anlat: ne işe yaradı, ne yaramadı.</p><span class="rows__value">Topluluk</span></li>
-            <li><span class="rows__name"><a href="karsilasma/">Karşılaşma zorluğu hesaplayıcı</a></span><p>SRD TP eşikleri, 100 bestiyer varlığı ve rastgele dengeli önerici.</p><span class="rows__value">D&amp;D 5e</span></li>
+            <li><span class="rows__name"><a href="karsilasma/">Karşılaşma zorluğu hesaplayıcı</a></span><p>SRD TP eşikleri, 135 bestiyer varlığı ve rastgele dengeli önerici.</p><span class="rows__value">D&amp;D 5e</span></li>
             <li><span class="rows__name"><a href="oturum/">GM oturum hazırlık kâğıdı</a></span><p>6 bloklu oturum planı, tarayıcıda kayıt ve yazdırma.</p><span class="rows__value">Hazırlık</span></li>
             <li><span class="rows__name"><a href="calisma-masasi/">Tek ekranda GM çalışma masası</a></span><p>NPC, dükkân, kasaba, kanca ve yolculuğu tek A4/.md dosyasında topla.</p><span class="rows__value">Kokpit</span></li>
             <li><span class="rows__name"><a href="canta/">Masa Çantam</a></span><p>Varlık ve efsane topla, tek A4 kitapçığı yazdır.</p><span class="rows__value">Çanta</span></li>
@@ -681,12 +803,22 @@ const favKutu = document.getElementById('favori-araclar');
 const favListe = document.getElementById('favori-araclar-liste');
 
 function kaydetFav() { try { localStorage.setItem(FAV_DEPO, JSON.stringify(favlar)); } catch {} }
+const PIN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
+const ARAC_IKON = (href) => {
+  if (/zar/.test(href)) return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="12"/><line x1="22" y1="8.5" x2="12" y2="12"/><line x1="2" y1="8.5" x2="12" y2="12"/></svg>';
+  if (/harita|bolge|kasaba|yolculuk/.test(href)) return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>';
+  if (/ambiyans/.test(href)) return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+  if (/karakter|siniflar|npc|gecmis|seviye/.test(href)) return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+  if (/buyu|esyalar|hazine|ekipman/.test(href)) return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>';
+  if (/ilk-oyun|pf2e|fate|cairn|solo|sistemler/.test(href)) return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+  return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+};
 function cizFav() {
   const set = new Set(favlar.map((x) => x.href));
   for (const b of document.querySelectorAll('#katalog button[data-fav-href]')) {
     const varMi = set.has(b.dataset.favHref);
     b.setAttribute('aria-pressed', varMi ? 'true' : 'false');
-    b.textContent = varMi ? 'Sabitlendi' : 'Sabitle';
+    b.title = varMi ? 'Sabitlendi (kaldırmak için tıkla)' : 'Favorilere sabitle';
     b.className = 'fav-btn' + (varMi ? ' fav-btn--aktif' : '');
   }
   if (!favlar.length) { favKutu.hidden = true; favListe.innerHTML = ''; return; }
@@ -699,14 +831,19 @@ for (const li of document.querySelectorAll('#katalog .rows > li')) {
   if (!a) continue;
   const href = a.getAttribute('href') || '';
   const ad = a.textContent.trim();
+  const ikon = document.createElement('span');
+  ikon.className = 'rows__ikon';
+  ikon.setAttribute('aria-hidden', 'true');
+  ikon.innerHTML = ARAC_IKON(href);
+  li.querySelector('.rows__name')?.prepend(ikon);
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'fav-btn';
   btn.dataset.favHref = href;
   btn.dataset.favAd = ad;
   btn.setAttribute('aria-label', ad + ' aracını favorilere sabitle');
-  btn.textContent = 'Sabitle';
-  li.querySelector('.rows__name')?.appendChild(btn);
+  btn.innerHTML = PIN_SVG;
+  li.appendChild(btn);
 }
 
 document.getElementById('katalog')?.addEventListener('click', (e) => {
@@ -759,6 +896,8 @@ const katAra = document.getElementById('kat-ara');
 const katForm = document.getElementById('katalog-suz-form');
 const katla = (s) => String(s || '').replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı:'i', İ:'i', ş:'s', Ş:'s', ğ:'g', Ğ:'g', ü:'u', Ü:'u', ö:'o', Ö:'o', ç:'c', Ç:'c' }[c])).toLowerCase().trim();
 let aktifKat = 'baslangic';
+const katAcik = new Set();
+const ILK_LIMIT = 6;
 
 function uygulaKat() {
   const q = katla(katAra?.value || '');
@@ -771,11 +910,32 @@ function uygulaKat() {
     const k = p.dataset.katPanel;
     const gorunur = !!q || aktifKat === 'tumu' || k === aktifKat;
     p.hidden = !gorunur;
+    const lis = [...p.querySelectorAll('.rows > li')];
     let eslesen = 0;
-    for (const li of p.querySelectorAll('.rows > li')) {
+    const tamGoster = !!q || aktifKat === 'tumu' || katAcik.has(k);
+    for (const li of lis) {
       const ok = !q || katla(li.textContent).includes(q);
-      li.hidden = !ok;
-      if (ok) eslesen++;
+      if (ok) {
+        eslesen++;
+        li.hidden = !tamGoster && eslesen > ILK_LIMIT;
+      } else {
+        li.hidden = true;
+      }
+    }
+    let dahaBtn = p.querySelector('.kat-daha-btn');
+    const gizli = Math.max(0, eslesen - ILK_LIMIT);
+    if (!tamGoster && gizli > 0 && gorunur) {
+      if (!dahaBtn) {
+        dahaBtn = document.createElement('button');
+        dahaBtn.type = 'button';
+        dahaBtn.className = 'btn btn--secondary kat-daha-btn';
+        dahaBtn.addEventListener('click', () => { katAcik.add(k); uygulaKat(); });
+        p.appendChild(dahaBtn);
+      }
+      dahaBtn.hidden = false;
+      dahaBtn.textContent = 'Bu kategorideki diğer ' + gizli + ' aracı göster';
+    } else if (dahaBtn) {
+      dahaBtn.hidden = true;
     }
     if (q && eslesen === 0) p.hidden = true;
   }

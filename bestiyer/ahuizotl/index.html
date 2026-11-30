@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ahuizotl: Maya ve Aztek mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Ahuizotl: Aztek mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ahuizotl: Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/ahuizotl/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/ahuizotl/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Ahuizotl: Maya ve Aztek mitolojisi","description":"Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/ahuizotl/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Ahuizotl: Maya ve Aztek mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/ahuizotl/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Ahuizotl: Aztek mitolojisi","description":"Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/ahuizotl/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Ahuizotl: Aztek mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/ahuizotl/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,26 +79,37 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/maya-ve-aztek/">Maya ve Aztek</a></p>
-          <h1 id="h">Ahuizotl: Maya ve Aztek mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/aztek/">Aztek</a></p>
+          <h1 id="h">Ahuizotl: Aztek mitolojisi</h1>
           <p class="t-lead">Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--maya-ve-aztek" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/ahuizotl.jpg" alt="Ahuizotl illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Ahuizotl (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:AhuitzotlGlyphHarvard.jpg" target="_blank" rel="noopener">Infrogmation, New Orleans</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>3</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>14</dd></div>
             <div><dt>Can puanı</dt><dd>65</dd></div>
-            <div><dt>Hız</dt><dd>9 m, yüzme 15 m</dd></div>
+            <div><dt>Hız</dt><dd>9 m</dd></div>
           </dl>
           <p>Meksika Vadisi anlatılarında Ahuizotl, su samuru ile tazıyı andıran, su geçirmez tüylü ve kuyruğunun ucunda kavrayıcı bir eli olan kurnaz bir göl bekçisidir.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Ahuizotl</h2>
 <p class="statblock__type">Orta boy canavar, tarafsız kötü</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>65 (10d8+20)</dd></div><div><dt>Hız</dt><dd>9 m, yüzme 15 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>16</dd></div><div><dt>ÇEV</dt><dd>16</dd></div><div><dt>DAY</dt><dd>14</dd></div><div><dt>ZEK</dt><dd>10</dd></div><div><dt>BİL</dt><dd>14</dd></div><div><dt>KAR</dt><dd>13</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>65 (<button type="button" class="hz-chip" data-hz-zar="10d8+20" data-hz-ad="Ahuizotl · Can Zarı">10d8+20</button>)</dd></div><div><dt>Hız</dt><dd>9 m, yüzme 15 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="65">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 65/65</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Ahuizotl · İnisiyatif">İnisiyatif +3</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Ahuizotl · GÜÇ Testi">16</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Ahuizotl · ÇEV Testi">16</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Ahuizotl · DAY Testi">14</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+0" data-hz-ad="Ahuizotl · ZEK Testi">10</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Ahuizotl · BİL Testi">14</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Ahuizotl · KAR Testi">13</button></dd></div></dl>
 <p><b>Zorluk.</b> 3 (700 TP)</p><p><b>Diller.</b> Bölge dilleri ve kadim fısıltılar</p>
 <h3>Özellikler</h3><p><b>Ses Taklidi.</b> Duyduğu insan seslerini ve ağlama sesini taklit edebilir (ZD 14 Sezgi ile anlaşılır).</p><p><b>Amfibi.</b> Hem havada hem suda nefes alır.</p>
-<h3>Eylemler</h3><p><b>Kuyruk Eli.</b> Yakın silah saldırısı (3 m erim): +5 isabet, 10 (2d6+3) ezici hasar ve hedef yakalanır (ZD 13 Güç ile kurtulur).</p><p><b>Isırık.</b> Yakın silah saldırısı: +5 isabet, 8 (1d10+3) delici hasar.</p>
+<h3>Eylemler</h3><p><b>Kuyruk Eli.</b> Yakın silah saldırısı (3 m erim): <button type="button" class="hz-chip" data-hz-zar="+5" data-hz-ad="Ahuizotl · Kuyruk Eli · İsabet">+5</button> isabet, 10 (<button type="button" class="hz-chip" data-hz-zar="2d6+3" data-hz-ad="Ahuizotl · Kuyruk Eli">2d6+3</button>) ezici hasar ve hedef yakalanır (ZD 13 Güç ile kurtulur).</p><p><b>Isırık.</b> Yakın silah saldırısı: <button type="button" class="hz-chip" data-hz-zar="+5" data-hz-ad="Ahuizotl · Isırık · İsabet">+5</button> isabet, 8 (<button type="button" class="hz-chip" data-hz-zar="1d10+3" data-hz-ad="Ahuizotl · Isırık">1d10+3</button>) delici hasar.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -105,57 +117,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;ahuizotl&quot;,&quot;ad&quot;:&quot;Ahuizotl&quot;,&quot;url&quot;:&quot;bestiyer/ahuizotl/&quot;,&quot;satirlar&quot;:[&quot;Maya ve Aztek mitolojisi&quot;,&quot;Zorluk 3&quot;,&quot;ZS 14, CP 65, Hız 9 m, yüzme 15 m&quot;],&quot;ozet&quot;:&quot;Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;ahuizotl&quot;,&quot;ad&quot;:&quot;Ahuizotl&quot;,&quot;url&quot;:&quot;bestiyer/ahuizotl/&quot;,&quot;satirlar&quot;:[&quot;Aztek mitolojisi&quot;,&quot;Zorluk 3&quot;,&quot;ZS 14, CP 65, Hız 9 m, yüzme 15 m&quot;],&quot;ozet&quot;:&quot;Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=ahuizotl">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Maya ve Aztek · Çevre: Deniz ve Su · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Aztek · Çevre: Deniz ve Su · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Sazlıkların arasından yardım isteyen bir ses gelir ama yaklaşınca yalnızca derin su dalgaları görünür.</li><li>Balıkçılar gölün güney koyuna ağ atmayı bırakmıştır; eski bir adak taşı kaybolmuştur.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Sazlıkların arasından yardım isteyen bir ses gelir ama yaklaşınca yalnızca derin su dalgaları görünür.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Balıkçılar gölün güney koyuna ağ atmayı bırakmıştır; eski bir adak taşı kaybolmuştur.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Aztek mitolojisi (Florentine Codex); istatistikler SRD uyumlu özgün uyarlamadır. <a class="link" href="https://en.wikipedia.org/wiki/Ahuizotl" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../adaro/">Adaro (Gökkuşağı Savaşçısı)</a></span><p>Güneş ışığının ve deniz serpintisinin buluştuğu yerde beliren, hızlı ve mızraklı kıyı ruhu.</p><span class="rows__value">Zorluk 3</span></li><li><span class="rows__name"><a href="../alageyik/">Alageyik</a></span><p>Türk destanlarında ve Anadolu türkülerinde avcıyı sarp kayalıklara çeken gizemli kutsal geyik.</p><span class="rows__value">Zorluk 3</span></li><li><span class="rows__name"><a href="../anansi/">Anansi&#39;nin Elçisi</a></span><p>Batı Afrika Akan anlatılarındaki bilge örümcek düzenbaz Anansi&#39;nin hikâyelerini ve bilmecelerini taşıyan kurnaz ruh.</p><span class="rows__value">Zorluk 3</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../camazotz/">Önceki: Camazotz (Gece Yarasası)</a>
-            <a class="btn btn--secondary" href="../cipactli/">Sonraki: Cipactli Yavrusu</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../adaro/"><span class="benzer-kart__zorluk">Zorluk 3</span><b>Adaro (Gökkuşağı Savaşçısı)</b><span class="benzer-kart__ozet">Güneş ışığının ve deniz serpintisinin buluştuğu yerde beliren, hızlı ve mızraklı kıyı ruhu.</span></a></li><li><a class="benzer-kart" href="../alageyik/"><span class="benzer-kart__zorluk">Zorluk 3</span><b>Alageyik</b><span class="benzer-kart__ozet">Türk destanlarında ve Anadolu türkülerinde avcıyı sarp kayalıklara çeken gizemli kutsal geyik.</span></a></li><li><a class="benzer-kart" href="../telkhin/"><span class="benzer-kart__zorluk">Zorluk 3</span><b>Anadolu Demircisi (Telkhin)</b><span class="benzer-kart__ozet">Batı Anadolu kıyıları ve adalarında yaşayan, efsanevi silahlar döven ve fırtına çağıran kadim deniz demircisi.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../camazotz/">Önceki: Camazotz (Gece Yarasası)</a>
+        <a class="btn btn--secondary" href="../cipactli/">Sonraki: Cipactli Yavrusu</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -167,12 +171,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Ahuizotl (Orta boy canavar, tarafsız kötü)\nZS: 14 (doğal zırh) · CP: 65 (10d8+20) · Hız: 9 m, yüzme 15 m\nGÜÇ 16 | ÇEV 16 | DAY 14 | ZEK 10 | BİL 14 | KAR 13\nZorluk: 3 (700 TP)\nDiller: Bölge dilleri ve kadim fısıltılar\n\nÖzellikler\n- Ses Taklidi: Duyduğu insan seslerini ve ağlama sesini taklit edebilir (ZD 14 Sezgi ile anlaşılır).\n- Amfibi: Hem havada hem suda nefes alır.\n\nEylemler\n- Kuyruk Eli: Yakın silah saldırısı (3 m erim): +5 isabet, 10 (2d6+3) ezici hasar ve hedef yakalanır (ZD 13 Güç ile kurtulur).\n- Isırık: Yakın silah saldırısı: +5 isabet, 8 (1d10+3) delici hasar.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Ahuizotl";
   const slug = "ahuizotl";
-  const alt = "Maya ve Aztek · Deniz ve Su · Zorluk 3";
+  const alt = "Aztek · Deniz ve Su · Zorluk 3";
   const ozet = "Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

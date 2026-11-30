@@ -1,18 +1,28 @@
 import { KATEGORILER, ara, satirHtml } from '../../assets/tools/sozluk.js';
 
 const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 $('s-kat').innerHTML = KATEGORILER.map((k) => `<option value="${k}">${k}</option>`).join('');
 if ($('s-kat-hap')) {
-  $('s-kat-hap').innerHTML = KATEGORILER.map((k, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-s-kat="${k}" aria-selected="${i === 0 ? 'true' : 'false'}">${k}</button>`).join('');
+  $('s-kat-hap').innerHTML = KATEGORILER.map((k, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-s-kat="${k}" aria-pressed="${i === 0 ? 'true' : 'false'}">${k}</button>`).join('');
 }
+
+function flashCiz() {
+  const havuz = ara('', 'Tümü');
+  if (!havuz.length || !$('s-flash-ic')) return;
+  const t = havuz[Math.floor(Math.random() * havuz.length)];
+  $('s-flash-ic').innerHTML = `<span class="t-small muted" style="display:block;margin-bottom:2px;">Hızlı Terim Kartı · ${esc(t.kat)}</span><b>${esc(t.tr)}</b> <span class="muted">(${esc(t.en)})</span><p style="margin:4px 0 0;font-size:14px;">${esc(t.aciklama)}</p>`;
+}
+$('s-flash-yeni')?.addEventListener('click', flashCiz);
+flashCiz();
 
 function hapGuncelle() {
   const v = $('s-kat').value;
   for (const b of document.querySelectorAll('#s-kat-hap button[data-s-kat]')) {
     const sec = b.dataset.sKat === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
 

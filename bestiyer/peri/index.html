@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Peri: Türk ve Anadolu mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Peri: Türk mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Güzelliğiyle tanınan, hem sevilen hem korkulan cin soyu.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Peri: Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/peri/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/peri/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Peri: Türk ve Anadolu mitolojisi","description":"Güzelliğiyle tanınan, hem sevilen hem korkulan cin soyu.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/peri/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Peri: Türk ve Anadolu mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/peri/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Peri: Türk mitolojisi","description":"Güzelliğiyle tanınan, hem sevilen hem korkulan cin soyu.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/peri/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Peri: Türk mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/peri/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,28 +79,39 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu</a></p>
-          <h1 id="h">Peri: Türk ve Anadolu mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk/">Türk</a></p>
+          <h1 id="h">Peri: Türk mitolojisi</h1>
           <p class="t-lead">Güzelliğiyle tanınan, hem sevilen hem korkulan cin soyu.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--turk-ve-anadolu" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/peri.jpg" alt="Peri illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Peri (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:An_airborne_peri_with_a_rosary_(6124504583).jpg" target="_blank" rel="noopener">thesandiegomuseumofartcollection</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>3</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>15</dd></div>
             <div><dt>Can puanı</dt><dd>49</dd></div>
-            <div><dt>Hız</dt><dd>9 m, uçma 12 m</dd></div>
+            <div><dt>Hız</dt><dd>9 m</dd></div>
           </dl>
           <p>Türk halk anlatılarında peri, cinlerin güzel ve zararsız sayılan türüdür. Güzelliğin simgesi hâline gelmiştir: “peri yüzlü” bir benzetmedir. Fars kültüründeki peri ile Arap kültüründeki cin kavramının Türkler arasında birleştiği düşünülür.</p>
           <p>Peri her zaman zararsız değildir. Eski Türklerde görünmez ve zararlı bir varlık olarak da düşünülürdü. Kaşgarlı Mahmud, çocukları periden ve nazardan korumak için tütsü yakılıp çocuğun yüzüne üflendiğini kaydeder. Anadolu masallarındaki perilerin hemen hepsi kadındır ve iyi ya da kötü olabilirler.</p>
           <p>Dede Korkut hikâyelerinde Tepegöz&#39;ün annesi bir peri kızıdır: Sarı Çoban&#39;la birleşmesinden doğan çocuk bir devdir. Perinin kızının anası da periydi. Peri ile evlilik hem lütuf hem felâkettir.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Peri</h2>
 <p class="statblock__type">Orta peri, kaotik tarafsız</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>15</dd></div><div><dt>Can puanı</dt><dd>49 (9d8 + 9)</dd></div><div><dt>Hız</dt><dd>9 m, uçma 12 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>8</dd></div><div><dt>ÇEV</dt><dd>18</dd></div><div><dt>DAY</dt><dd>12</dd></div><div><dt>ZEK</dt><dd>14</dd></div><div><dt>BİL</dt><dd>14</dd></div><div><dt>KAR</dt><dd>20</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>15</dd></div><div><dt>Can puanı</dt><dd>49 (<button type="button" class="hz-chip" data-hz-zar="9d8+9" data-hz-ad="Peri · Can Zarı">9d8 + 9</button>)</dd></div><div><dt>Hız</dt><dd>9 m, uçma 12 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="49">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 49/49</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Peri · İnisiyatif">İnisiyatif +4</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Peri · GÜÇ Testi">8</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Peri · ÇEV Testi">18</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Peri · DAY Testi">12</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Peri · ZEK Testi">14</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Peri · BİL Testi">14</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+5" data-hz-ad="Peri · KAR Testi">20</button></dd></div></dl>
 <p><b>Kurtarma.</b> Çev +7, Kar +8</p><p><b>Beceriler.</b> Aldatma +8, İkna +8, Sahne +8</p><p><b>Duyular.</b> Karanlık görüş 18 m, Pasif Algı 12</p><p><b>Diller.</b> Ortak dil, Gök dili, Orman dili</p><p><b>Zorluk.</b> 3 (700 TP)</p>
 <h3>Özellikler</h3><p><b>Güzelliğin Yükü.</b> Perinin bir yaratığa saldırması için ona saldırmak isteyen yaratık önce ZD 14 Bilgelik kurtarması yapmalıdır. Başarısız olan başka bir hedef seçmek zorundadır.</p><p><b>Görünmez Doğa.</b> Bir eylemle görünmez olur. Saldırınca ya da büyü yapınca görünür hale gelir.</p><p><b>Tütsüden Rahatsız.</b> 3 m içinde tütsü yanıyorsa saldırı zarlarına dezavantajla atar.</p>
-<h3>Eylemler</h3><p><b>Ay Işığı Dokunuşu.</b> Yakın dövüş silah saldırısı: isabet +7, erişim 1,5 m, tek hedef. İsabet: 11 (2d6 + 4) ışıldayan hasar.</p><p><b>Büyüleyici Şarkı (5–6 ile yenilenir).</b> Şarkıyı duyabilen 9 m içindeki bir yaratık ZD 15 Bilgelik kurtarması yapar. Başarısız olursa 1 dakika büyülenir. Hasar alırsa etki biter.</p>
+<h3>Eylemler</h3><p><b>Ay Işığı Dokunuşu.</b> Yakın dövüş silah saldırısı: isabet +7, erişim 1,5 m, tek hedef. İsabet: 11 (<button type="button" class="hz-chip" data-hz-zar="2d6+4" data-hz-ad="Peri · Ay Işığı Dokunuşu">2d6 + 4</button>) ışıldayan hasar.</p><p><b>Büyüleyici Şarkı (5–6 ile yenilenir).</b> Şarkıyı duyabilen 9 m içindeki bir yaratık ZD 15 Bilgelik kurtarması yapar. Başarısız olursa 1 dakika büyülenir. Hasar alırsa etki biter.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -107,57 +119,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;peri&quot;,&quot;ad&quot;:&quot;Peri&quot;,&quot;url&quot;:&quot;bestiyer/peri/&quot;,&quot;satirlar&quot;:[&quot;Türk ve Anadolu mitolojisi&quot;,&quot;Zorluk 3&quot;,&quot;ZS 15, CP 49, Hız 9 m, uçma 12 m&quot;],&quot;ozet&quot;:&quot;Güzelliğiyle tanınan, hem sevilen hem korkulan cin soyu.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;peri&quot;,&quot;ad&quot;:&quot;Peri&quot;,&quot;url&quot;:&quot;bestiyer/peri/&quot;,&quot;satirlar&quot;:[&quot;Türk mitolojisi&quot;,&quot;Zorluk 3&quot;,&quot;ZS 15, CP 49, Hız 9 m, uçma 12 m&quot;],&quot;ozet&quot;:&quot;Güzelliğiyle tanınan, hem sevilen hem korkulan cin soyu.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=peri">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Türk ve Anadolu · Çevre: Dağ · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Türk · Çevre: Dağ · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Bir çoban pınarın başında gördüğü kadınla evlenmek istiyor. Köy ileri geliyor: “O peridir, ama hangi türden?”</li><li>Bir çocuğun yastığının altında tütsü kokusu var. Birileri çocuğu bir şeyden koruyor ama çocuğun annesi bunu yapmadığını söylüyor.</li><li>Peri oyunculardan evlerine bir misafir gibi girmelerini istiyor. Kapıyı açarsanız bir daha kapı olmayacak.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Bir çoban pınarın başında gördüğü kadınla evlenmek istiyor. Köy ileri geliyor: “O peridir, ama hangi türden?”</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir çocuğun yastığının altında tütsü kokusu var. Birileri çocuğu bir şeyden koruyor ama çocuğun annesi bunu yapmadığını söylüyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Peri oyunculardan evlerine bir misafir gibi girmelerini istiyor. Kapıyı açarsanız bir daha kapı olmayacak.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> TDV İslâm Ansiklopedisi, “Peri” maddesi; Dede Korkut hikâyeleri; Anadolu masallarında peri üzerine DergiPark çalışmaları. <a class="link" href="https://islamansiklopedisi.org.tr/peri" rel="noopener">Kaynağa git</a></p>
           
           
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../adaro/">Adaro (Gökkuşağı Savaşçısı)</a></span><p>Güneş ışığının ve deniz serpintisinin buluştuğu yerde beliren, hızlı ve mızraklı kıyı ruhu.</p><span class="rows__value">Zorluk 3</span></li><li><span class="rows__name"><a href="../ahuizotl/">Ahuizotl</a></span><p>Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.</p><span class="rows__value">Zorluk 3</span></li><li><span class="rows__name"><a href="../alageyik/">Alageyik</a></span><p>Türk destanlarında ve Anadolu türkülerinde avcıyı sarp kayalıklara çeken gizemli kutsal geyik.</p><span class="rows__value">Zorluk 3</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../ocak-iyesi/">Önceki: Ocak İyesi</a>
-            <a class="btn btn--secondary" href="../cin/">Sonraki: Cin</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../adaro/"><span class="benzer-kart__zorluk">Zorluk 3</span><b>Adaro (Gökkuşağı Savaşçısı)</b><span class="benzer-kart__ozet">Güneş ışığının ve deniz serpintisinin buluştuğu yerde beliren, hızlı ve mızraklı kıyı ruhu.</span></a></li><li><a class="benzer-kart" href="../ahuizotl/"><span class="benzer-kart__zorluk">Zorluk 3</span><b>Ahuizotl</b><span class="benzer-kart__ozet">Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.</span></a></li><li><a class="benzer-kart" href="../alageyik/"><span class="benzer-kart__zorluk">Zorluk 3</span><b>Alageyik</b><span class="benzer-kart__ozet">Türk destanlarında ve Anadolu türkülerinde avcıyı sarp kayalıklara çeken gizemli kutsal geyik.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../ocak-iyesi/">Önceki: Ocak İyesi</a>
+        <a class="btn btn--secondary" href="../cin/">Sonraki: Cin</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -169,12 +173,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Peri (Orta peri, kaotik tarafsız)\nZS: 15 · CP: 49 (9d8 + 9) · Hız: 9 m, uçma 12 m\nGÜÇ 8 | ÇEV 18 | DAY 12 | ZEK 14 | BİL 14 | KAR 20\nKurtarma: Çev +7, Kar +8\nBeceriler: Aldatma +8, İkna +8, Sahne +8\nDuyular: Karanlık görüş 18 m, Pasif Algı 12\nDiller: Ortak dil, Gök dili, Orman dili\nZorluk: 3 (700 TP)\n\nÖzellikler\n- Güzelliğin Yükü: Perinin bir yaratığa saldırması için ona saldırmak isteyen yaratık önce ZD 14 Bilgelik kurtarması yapmalıdır. Başarısız olan başka bir hedef seçmek zorundadır.\n- Görünmez Doğa: Bir eylemle görünmez olur. Saldırınca ya da büyü yapınca görünür hale gelir.\n- Tütsüden Rahatsız: 3 m içinde tütsü yanıyorsa saldırı zarlarına dezavantajla atar.\n\nEylemler\n- Ay Işığı Dokunuşu: Yakın dövüş silah saldırısı: isabet +7, erişim 1,5 m, tek hedef. İsabet: 11 (2d6 + 4) ışıldayan hasar.\n- Büyüleyici Şarkı (5–6 ile yenilenir): Şarkıyı duyabilen 9 m içindeki bir yaratık ZD 15 Bilgelik kurtarması yapar. Başarısız olursa 1 dakika büyülenir. Hasar alırsa etki biter.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Peri";
   const slug = "peri";
-  const alt = "Türk ve Anadolu · Dağ · Zorluk 3";
+  const alt = "Türk · Dağ · Zorluk 3";
   const ozet = "Güzelliğiyle tanınan, hem sevilen hem korkulan cin soyu.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

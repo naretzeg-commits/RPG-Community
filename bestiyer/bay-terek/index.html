@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bay Terek (Kutsal Kayın): Türk ve Anadolu mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Bay Terek (Kutsal Kayın): Türk mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Altay ağaç kültünden esinlenen, rüya ile yol gösteren dev ağaç ruhu.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bay Terek (Kutsal Kayın): Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/bay-terek/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/bay-terek/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Bay Terek (Kutsal Kayın): Türk ve Anadolu mitolojisi","description":"Altay ağaç kültünden esinlenen, rüya ile yol gösteren dev ağaç ruhu.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/bay-terek/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Bay Terek (Kutsal Kayın): Türk ve Anadolu mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/bay-terek/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Bay Terek (Kutsal Kayın): Türk mitolojisi","description":"Altay ağaç kültünden esinlenen, rüya ile yol gösteren dev ağaç ruhu.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/bay-terek/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Bay Terek (Kutsal Kayın): Türk mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/bay-terek/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,10 +79,11 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu</a></p>
-          <h1 id="h">Bay Terek (Kutsal Kayın): Türk ve Anadolu mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk/">Türk</a></p>
+          <h1 id="h">Bay Terek (Kutsal Kayın): Türk mitolojisi</h1>
           <p class="t-lead">Altay ağaç kültünden esinlenen, rüya ile yol gösteren dev ağaç ruhu.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--turk-ve-anadolu" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/bay-terek.jpg" alt="Bay Terek (Kutsal Kayın) illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Bay Terek (Kutsal Kayın) (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:The_Tree_of_Yggdrasil.jpg" target="_blank" rel="noopener">W. G. Collingwood (1854-1932)</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>7</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>16</dd></div>
@@ -92,14 +94,24 @@
           <p>Altay destanlarında “Kutsal Bay Terek” önemli bir yer tutar. Kozın Erkeş destanında kahraman, halkını nasıl kurtaracağını Bay Terek&#39;in altında uyurken rüyasında öğrenir. Destanlarda kutsal “budaklı bay terek” ile kutsal olmayan “ayrı bay terek” ayrılır. Ağaç aynı zamanda evrenin eksenidir: ruhların geçtiği bir kapıdır ve kamın ruhu gökyüzüne bir ağaç aracılığıyla yükselir.</p>
           <p>Not: Kaynaklarda “Ağaç Ana” adında sabit bir tanrı ya da varlık bulamadım. Bay Terek burada Altay ağaç kültünden esinlenerek oluşturulmuş bir oyun uyarlamasıdır, tek bir kaynaktaki bir yaratık değildir.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Bay Terek (Kutsal Kayın)</h2>
 <p class="statblock__type">Devasa bitki (kutsal ağaç), tarafsız iyi</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>16 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>168 (16d12 + 64)</dd></div><div><dt>Hız</dt><dd>6 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>23</dd></div><div><dt>ÇEV</dt><dd>6</dd></div><div><dt>DAY</dt><dd>19</dd></div><div><dt>ZEK</dt><dd>10</dd></div><div><dt>BİL</dt><dd>16</dd></div><div><dt>KAR</dt><dd>12</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>16 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>168 (<button type="button" class="hz-chip" data-hz-zar="16d12+64" data-hz-ad="Bay Terek (Kutsal Kayın) · Can Zarı">16d12 + 64</button>)</dd></div><div><dt>Hız</dt><dd>6 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="168">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 168/168</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20-2" data-hz-ad="Bay Terek (Kutsal Kayın) · İnisiyatif">İnisiyatif -2</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+6" data-hz-ad="Bay Terek (Kutsal Kayın) · GÜÇ Testi">23</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-2" data-hz-ad="Bay Terek (Kutsal Kayın) · ÇEV Testi">6</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Bay Terek (Kutsal Kayın) · DAY Testi">19</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+0" data-hz-ad="Bay Terek (Kutsal Kayın) · ZEK Testi">10</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Bay Terek (Kutsal Kayın) · BİL Testi">16</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Bay Terek (Kutsal Kayın) · KAR Testi">12</button></dd></div></dl>
 <p><b>Kurtarma.</b> Day +8, Bil +7</p><p><b>Hasar direnci.</b> Ezici, delici</p><p><b>Hasar zaafı.</b> Ateş</p><p><b>Duyular.</b> Kör görüş 18 m, Pasif Algı 13</p><p><b>Diller.</b> Orman dili, Gök dili</p><p><b>Zorluk.</b> 7 (2.900 TP)</p>
 <h3>Özellikler</h3><p><b>Sıradan Ağaç.</b> Hareketsizken sıradan bir kayın ağacından ayırt edilemez.</p><p><b>Rüya Öğüdü (günde bir kez).</b> Ağacın altında uzun dinlenme yapan bir yaratık, GM&#39;in yanıtladığı tek bir soruya dair ipucu dolu bir rüya görür.</p>
-<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Bay Terek iki kez dalıyla vurur.</p><p><b>Dal.</b> Yakın dövüş silah saldırısı: isabet +10, erişim 4,5 m, tek hedef. İsabet: 16 (3d6 + 6) ezici hasar.</p><p><b>Kök Dolaması (5–6 ile yenilenir).</b> 9 m içindeki bir yaratık ZD 17 Güç kurtarması yapar. Başarısız olursa kısıtlanır ve her turunun başında 9 (2d8) ezici hasar alır. Yaratık kaçış ZD 17 ile kurtulabilir.</p>
+<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Bay Terek iki kez dalıyla vurur.</p><p><b>Dal.</b> Yakın dövüş silah saldırısı: isabet +10, erişim 4,5 m, tek hedef. İsabet: 16 (<button type="button" class="hz-chip" data-hz-zar="3d6+6" data-hz-ad="Bay Terek (Kutsal Kayın) · Dal">3d6 + 6</button>) ezici hasar.</p><p><b>Kök Dolaması (5–6 ile yenilenir).</b> 9 m içindeki bir yaratık ZD 17 Güç kurtarması yapar. Başarısız olursa kısıtlanır ve her turunun başında 9 (<button type="button" class="hz-chip" data-hz-zar="2d8" data-hz-ad="Bay Terek (Kutsal Kayın) · Kök Dolaması (5–6 ile yenilenir)">2d8</button>) ezici hasar alır. Yaratık kaçış ZD 17 ile kurtulabilir.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -107,57 +119,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;bay-terek&quot;,&quot;ad&quot;:&quot;Bay Terek (Kutsal Kayın)&quot;,&quot;url&quot;:&quot;bestiyer/bay-terek/&quot;,&quot;satirlar&quot;:[&quot;Türk ve Anadolu mitolojisi&quot;,&quot;Zorluk 7&quot;,&quot;ZS 16, CP 168, Hız 6 m&quot;],&quot;ozet&quot;:&quot;Altay ağaç kültünden esinlenen, rüya ile yol gösteren dev ağaç ruhu.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;bay-terek&quot;,&quot;ad&quot;:&quot;Bay Terek (Kutsal Kayın)&quot;,&quot;url&quot;:&quot;bestiyer/bay-terek/&quot;,&quot;satirlar&quot;:[&quot;Türk mitolojisi&quot;,&quot;Zorluk 7&quot;,&quot;ZS 16, CP 168, Hız 6 m&quot;],&quot;ozet&quot;:&quot;Altay ağaç kültünden esinlenen, rüya ile yol gösteren dev ağaç ruhu.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=bay-terek">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Türk ve Anadolu · Çevre: Orman · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Türk · Çevre: Orman · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Dağ köyünün bütün çocukları aynı rüyayı görüyor: dev bir ağacın altında, ağaç bir soru soruyor. Soruyu bilen yok ve ağaç her gece yaklaşıyor.</li><li>Bir kam ölürken ruhunu bir ağaca bırakmak istiyor. Ağaç bulunamazsa ruh kaybolacak.</li><li>Orman yangınından sağ çıkan tek kayın, külleri arasında hâlâ yeşil. Etrafına kimse yaklaşamıyor çünkü yaklaşanlar kendi geçmişlerini görüyor.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Dağ köyünün bütün çocukları aynı rüyayı görüyor: dev bir ağacın altında, ağaç bir soru soruyor. Soruyu bilen yok ve ağaç her gece yaklaşıyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir kam ölürken ruhunu bir ağaca bırakmak istiyor. Ağaç bulunamazsa ruh kaybolacak.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Orman yangınından sağ çıkan tek kayın, külleri arasında hâlâ yeşil. Etrafına kimse yaklaşamıyor çünkü yaklaşanlar kendi geçmişlerini görüyor.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Altay Türklerinde ağaç kültü, Kozın Erkeş destanı; DergiPark çalışmaları (ağaç kültü ve iye inancı). <a class="link" href="https://dergipark.org.tr/en/download/article-file/543037" rel="noopener">Kaynağa git</a></p>
           
           
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../abra/">Abra</a></span><p>Altay mitolojisinde yeraltı denizlerinde yaşayan dev timsah benzeri su canavarı.</p><span class="rows__value">Zorluk 7</span></li><li><span class="rows__name"><a href="../cipactli/">Cipactli Yavrusu</a></span><p>Aztek yaratılış mitindeki ilksel timsah-canavar Cipactli&#39;nin izini taşıyan, her ekleminde aç ağızlar bulunan zırhlı bataklık devi.</p><span class="rows__value">Zorluk 7</span></li><li><span class="rows__name"><a href="../lamassu/">Lamassu</a></span><p>Asur ve Babil saray kapılarını koruyan, insan başlı, boğa gövdeli ve kartal kanatlı koruyucu varlık.</p><span class="rows__value">Zorluk 7</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../cin/">Önceki: Cin</a>
-            <a class="btn btn--secondary" href="../itbarak/">Sonraki: İtbarak</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../abra/"><span class="benzer-kart__zorluk">Zorluk 7</span><b>Abra</b><span class="benzer-kart__ozet">Altay mitolojisinde yeraltı denizlerinde yaşayan dev timsah benzeri su canavarı.</span></a></li><li><a class="benzer-kart" href="../cipactli/"><span class="benzer-kart__zorluk">Zorluk 7</span><b>Cipactli Yavrusu</b><span class="benzer-kart__ozet">Aztek yaratılış mitindeki ilksel timsah-canavar Cipactli&#39;nin izini taşıyan, her ekleminde aç ağızlar bulunan zırhlı bataklık devi.</span></a></li><li><a class="benzer-kart" href="../lamassu/"><span class="benzer-kart__zorluk">Zorluk 7</span><b>Lamassu</b><span class="benzer-kart__ozet">Asur ve Babil saray kapılarını koruyan, insan başlı, boğa gövdeli ve kartal kanatlı koruyucu varlık.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../cin/">Önceki: Cin</a>
+        <a class="btn btn--secondary" href="../itbarak/">Sonraki: İtbarak</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -169,12 +173,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Bay Terek (Kutsal Kayın) (Devasa bitki (kutsal ağaç), tarafsız iyi)\nZS: 16 (doğal zırh) · CP: 168 (16d12 + 64) · Hız: 6 m\nGÜÇ 23 | ÇEV 6 | DAY 19 | ZEK 10 | BİL 16 | KAR 12\nKurtarma: Day +8, Bil +7\nHasar direnci: Ezici, delici\nHasar zaafı: Ateş\nDuyular: Kör görüş 18 m, Pasif Algı 13\nDiller: Orman dili, Gök dili\nZorluk: 7 (2.900 TP)\n\nÖzellikler\n- Sıradan Ağaç: Hareketsizken sıradan bir kayın ağacından ayırt edilemez.\n- Rüya Öğüdü (günde bir kez): Ağacın altında uzun dinlenme yapan bir yaratık, GM'in yanıtladığı tek bir soruya dair ipucu dolu bir rüya görür.\n\nEylemler\n- Çoklu Saldırı: Bay Terek iki kez dalıyla vurur.\n- Dal: Yakın dövüş silah saldırısı: isabet +10, erişim 4,5 m, tek hedef. İsabet: 16 (3d6 + 6) ezici hasar.\n- Kök Dolaması (5–6 ile yenilenir): 9 m içindeki bir yaratık ZD 17 Güç kurtarması yapar. Başarısız olursa kısıtlanır ve her turunun başında 9 (2d8) ezici hasar alır. Yaratık kaçış ZD 17 ile kurtulabilir.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Bay Terek (Kutsal Kayın)";
   const slug = "bay-terek";
-  const alt = "Türk ve Anadolu · Orman · Zorluk 7";
+  const alt = "Türk · Orman · Zorluk 7";
   const ozet = "Altay ağaç kültünden esinlenen, rüya ile yol gösteren dev ağaç ruhu.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

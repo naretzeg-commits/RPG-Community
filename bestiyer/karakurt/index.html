@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ak Yılan: Türk ve Anadolu mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Ak Yılan: Türk mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Anadolu halk inançlarında evin veya hazinenin koruyucusu sayılan, öldürülmesi uğursuz ak yılan.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ak Yılan: Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/karakurt/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/karakurt/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Ak Yılan: Türk ve Anadolu mitolojisi","description":"Anadolu halk inançlarında evin veya hazinenin koruyucusu sayılan, öldürülmesi uğursuz ak yılan.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/karakurt/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Ak Yılan: Türk ve Anadolu mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/karakurt/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Ak Yılan: Türk mitolojisi","description":"Anadolu halk inançlarında evin veya hazinenin koruyucusu sayılan, öldürülmesi uğursuz ak yılan.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/karakurt/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Ak Yılan: Türk mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/karakurt/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,27 +79,38 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu</a></p>
-          <h1 id="h">Ak Yılan: Türk ve Anadolu mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk/">Türk</a></p>
+          <h1 id="h">Ak Yılan: Türk mitolojisi</h1>
           <p class="t-lead">Anadolu halk inançlarında evin veya hazinenin koruyucusu sayılan, öldürülmesi uğursuz ak yılan.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--turk-ve-anadolu" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/karakurt.jpg" alt="Ak Yılan illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Ak Yılan (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Sagar_manthan_(painting)_circa_1820.jpg" target="_blank" rel="noopener">Unknown authorUnknown author</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>1</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>13</dd></div>
             <div><dt>Can puanı</dt><dd>33</dd></div>
-            <div><dt>Hız</dt><dd>9 m, tırmanma 6 m</dd></div>
+            <div><dt>Hız</dt><dd>9 m</dd></div>
           </dl>
           <p>Anadolu&#39;nun pek çok yöresinde evin temelinde veya eski yapıların taşları arasında yaşayan &quot;Ak Yılan&quot; (ev yılanı), o yerin bereketini koruyan kutsal bir bekçi sayılır. Ona zarar verilmez, süt veya su bırakılır.</p>
           <p>Anlatılarda Ak Yılan&#39;ı koruyan ailelerin şifa ve talih bulduğu, onu öldürenlerin ise evlerinin dağıldığı aktarılır.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Ak Yılan</h2>
 <p class="statblock__type">Orta boy canavar (koruyucu), yasal iyi</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>13</dd></div><div><dt>Can puanı</dt><dd>33 (6d8 + 6)</dd></div><div><dt>Hız</dt><dd>9 m, tırmanma 6 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>12</dd></div><div><dt>ÇEV</dt><dd>16</dd></div><div><dt>DAY</dt><dd>13</dd></div><div><dt>ZEK</dt><dd>10</dd></div><div><dt>BİL</dt><dd>15</dd></div><div><dt>KAR</dt><dd>13</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>13</dd></div><div><dt>Can puanı</dt><dd>33 (<button type="button" class="hz-chip" data-hz-zar="6d8+6" data-hz-ad="Ak Yılan · Can Zarı">6d8 + 6</button>)</dd></div><div><dt>Hız</dt><dd>9 m, tırmanma 6 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="33">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 33/33</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Ak Yılan · İnisiyatif">İnisiyatif +3</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Ak Yılan · GÜÇ Testi">12</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Ak Yılan · ÇEV Testi">16</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Ak Yılan · DAY Testi">13</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+0" data-hz-ad="Ak Yılan · ZEK Testi">10</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Ak Yılan · BİL Testi">15</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Ak Yılan · KAR Testi">13</button></dd></div></dl>
 <p><b>Duyular.</b> Karanlık görüş 18 m, Pasif Algı 12</p><p><b>Zorluk.</b> 1 (200 TP)</p>
 <h3>Özellikler</h3><p><b>Koruyucu Bakış.</b> Kötü niyetli saldırganları sezer; şaşırtılamaz.</p>
-<h3>Eylemler</h3><p><b>Isırık.</b> Yakın dövüş: isabet +5, 1,5 m. İsabet: 6 (1d6 + 3) delici ve 4 (1d8) zehir hasarı.</p><p><b>Şifa Işıltısı (günde 1 kez).</b> Dokunulan bir canlıya 9 (2d8) can puanı yeniler.</p>
+<h3>Eylemler</h3><p><b>Isırık.</b> Yakın dövüş: isabet +5, 1,5 m. İsabet: 6 (<button type="button" class="hz-chip" data-hz-zar="1d6+3" data-hz-ad="Ak Yılan · Isırık">1d6 + 3</button>) delici ve 4 (<button type="button" class="hz-chip" data-hz-zar="1d8" data-hz-ad="Ak Yılan · Isırık">1d8</button>) zehir hasarı.</p><p><b>Şifa Işıltısı (günde 1 kez).</b> Dokunulan bir canlıya 9 (<button type="button" class="hz-chip" data-hz-zar="2d8" data-hz-ad="Ak Yılan · Şifa Işıltısı (günde 1 kez)">2d8</button>) can puanı yeniler.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -106,57 +118,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;karakurt&quot;,&quot;ad&quot;:&quot;Ak Yılan&quot;,&quot;url&quot;:&quot;bestiyer/karakurt/&quot;,&quot;satirlar&quot;:[&quot;Türk ve Anadolu mitolojisi&quot;,&quot;Zorluk 1&quot;,&quot;ZS 13, CP 33, Hız 9 m, tırmanma 6 m&quot;],&quot;ozet&quot;:&quot;Anadolu halk inançlarında evin veya hazinenin koruyucusu sayılan, öldürülmesi uğursuz ak yılan.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;karakurt&quot;,&quot;ad&quot;:&quot;Ak Yılan&quot;,&quot;url&quot;:&quot;bestiyer/karakurt/&quot;,&quot;satirlar&quot;:[&quot;Türk mitolojisi&quot;,&quot;Zorluk 1&quot;,&quot;ZS 13, CP 33, Hız 9 m, tırmanma 6 m&quot;],&quot;ozet&quot;:&quot;Anadolu halk inançlarında evin veya hazinenin koruyucusu sayılan, öldürülmesi uğursuz ak yılan.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=karakurt">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Türk ve Anadolu · Çevre: Deniz ve Su · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Türk · Çevre: Deniz ve Su · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Yeni alınan konağın mahzeninde devasa bir Ak Yılan bulundu; işçiler korkuyor ama yaşlı komşu dokunmayın diyor.</li><li>Hazine avcıları Ak Yılan&#39;ın beklediği eski türbeyi soymaya kalktı.</li><li>Zehirlenen bir çocuk için yalnızca Ak Yılan&#39;ın bıraktığı deri şifa verebilir.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Yeni alınan konağın mahzeninde devasa bir Ak Yılan bulundu; işçiler korkuyor ama yaşlı komşu dokunmayın diyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Hazine avcıları Ak Yılan&#39;ın beklediği eski türbeyi soymaya kalktı.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Zehirlenen bir çocuk için yalnızca Ak Yılan&#39;ın bıraktığı deri şifa verebilir.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Pertev Naili Boratav, 100 Soruda Türk Folkloru; Anadolu halk inançları.</p>
           <p class="efsane__saygi"><b>Kaynak uyarısı.</b> Bu varlığın adını ve anlatısını güvenilir bir kaynakta doğrulayamadık. Masada özgün bir yaratım olarak ele al, folklor bilgisi olarak aktarma.</p>
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Yukarıdaki satır, konunun dayandığı derlemeleri gösterir; ilgili sayfa ya da madde tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../chaneque/">Chaneque</a></span><p>Mezoamerika ormanlarını ve pınarları koruyan, izinsiz giren yolcuların yönünü şaşırtan küçük doğa ruhu.</p><span class="rows__value">Zorluk 1</span></li><li><span class="rows__name"><a href="../cor/">Çor</a></span><p>Türk halk inançlarında yıkıntılarda ve kavşaklarda dolaşan, kılık değiştirebilen huzursuz ruh.</p><span class="rows__value">Zorluk 1</span></li><li><span class="rows__name"><a href="../domovoy/">Domovoy</a></span><p>Slav halk inançlarında ocağın altında yaşayan, evi ve evcil hayvanları koruyan sakallı ev ruhu.</p><span class="rows__value">Zorluk 1</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../kizil-yilki/">Önceki: Kızıl Yılkı (Ateş Atı)</a>
-            <a class="btn btn--secondary" href="../lamassu/">Sonraki: Lamassu</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../alux/"><span class="benzer-kart__zorluk">Zorluk 1</span><b>Alux</b><span class="benzer-kart__ozet">Yucatán Maya ormanlarının ve mısır tarlalarının diz boyunda, kilden yapılmış görünmez doğa koruyucusu.</span></a></li><li><a class="benzer-kart" href="../chaneque/"><span class="benzer-kart__zorluk">Zorluk 1</span><b>Chaneque</b><span class="benzer-kart__ozet">Mezoamerika ormanlarını ve pınarları koruyan, izinsiz giren yolcuların yönünü şaşırtan küçük doğa ruhu.</span></a></li><li><a class="benzer-kart" href="../cor/"><span class="benzer-kart__zorluk">Zorluk 1</span><b>Çor</b><span class="benzer-kart__ozet">Türk halk inançlarında yıkıntılarda ve kavşaklarda dolaşan, kılık değiştirebilen huzursuz ruh.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../kizil-yilki/">Önceki: Kızıl Yılkı (Ateş Atı)</a>
+        <a class="btn btn--secondary" href="../lamassu/">Sonraki: Lamassu</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -168,12 +172,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Ak Yılan (Orta boy canavar (koruyucu), yasal iyi)\nZS: 13 · CP: 33 (6d8 + 6) · Hız: 9 m, tırmanma 6 m\nGÜÇ 12 | ÇEV 16 | DAY 13 | ZEK 10 | BİL 15 | KAR 13\nDuyular: Karanlık görüş 18 m, Pasif Algı 12\nZorluk: 1 (200 TP)\n\nÖzellikler\n- Koruyucu Bakış: Kötü niyetli saldırganları sezer; şaşırtılamaz.\n\nEylemler\n- Isırık: Yakın dövüş: isabet +5, 1,5 m. İsabet: 6 (1d6 + 3) delici ve 4 (1d8) zehir hasarı.\n- Şifa Işıltısı (günde 1 kez): Dokunulan bir canlıya 9 (2d8) can puanı yeniler.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Ak Yılan";
   const slug = "karakurt";
-  const alt = "Türk ve Anadolu · Deniz ve Su · Zorluk 1";
+  const alt = "Türk · Deniz ve Su · Zorluk 1";
   const ozet = "Anadolu halk inançlarında evin veya hazinenin koruyucusu sayılan, öldürülmesi uğursuz ak yılan.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

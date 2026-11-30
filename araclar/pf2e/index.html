@@ -50,100 +50,12 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/pf2e/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/araclar/pf2e/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Pathfinder 2e Türkçe başlangıç rehberi","description":"ORC lisanslı Pathfinder 2e (Remaster) üç eylem ekonomisi, dört başarı derecesi ve 30 temel terim.","url":"https://naretzeg-commits.github.io/RPG-Community/araclar/pf2e/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://naretzeg-commits.github.io/RPG-Community/araclar/"},{"@type":"ListItem","position":3,"name":"Pathfinder 2e Türkçe başlangıç rehberi","item":"https://naretzeg-commits.github.io/RPG-Community/araclar/pf2e/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Pathfinder 2e İnteraktif Öğrenme Simülasyonu","description":"ORC lisanslı Pathfinder 2e (Remaster) üç eylem ekonomisi, dört başarı derecesi ve 30 temel terim.","url":"https://naretzeg-commits.github.io/RPG-Community/araclar/pf2e/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://naretzeg-commits.github.io/RPG-Community/araclar/"},{"@type":"ListItem","position":3,"name":"Pathfinder 2e İnteraktif Öğrenme Simülasyonu","item":"https://naretzeg-commits.github.io/RPG-Community/araclar/pf2e/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -159,16 +71,41 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../">Araçlar</a></div>
     </nav>
-    <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
+    <div class="nav__actions"><a class="btn btn--primary btn--discord" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 <main id="top">
+  <style>
+    .pf-sim { border: 1px solid color-mix(in srgb, var(--p-accent, #e4002b) 35%, rgba(255,255,255,.14)); border-radius: 16px; padding: 20px; background: color-mix(in srgb, var(--p-surface, #18181b) 92%, transparent); margin-top: var(--s-4); }
+    .pf-sim__adimlar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pf-sim__sahne { min-height: 210px; padding: 16px; border-radius: 12px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 14px; }
+    .pf-elmaslar { display: flex; gap: 12px; align-items: center; }
+    .pf-elmas { width: 32px; height: 32px; transform: rotate(45deg); border-radius: 5px; border: 2px solid rgba(255,255,255,.25); background: rgba(255,255,255,.05); transition: all .25s cubic-bezier(.2,.9,.3,1); }
+    .pf-elmas.dolu { background: var(--p-accent, #e4002b); border-color: #ff6b81; box-shadow: 0 0 18px rgba(228,0,43,.55); transform: rotate(45deg) scale(1.1); }
+    .pf-derece-bar { position: relative; display: grid; grid-template-columns: 20% 35% 30% 15%; height: 28px; border-radius: 999px; overflow: visible; margin: 16px 0 8px; }
+    .pf-derece-bar > span { display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; }
+    .pf-derece-bar > span:first-child { background: #991b1b; border-radius: 999px 0 0 999px; }
+    .pf-derece-bar > span:nth-child(2) { background: #b45309; }
+    .pf-derece-bar > span:nth-child(3) { background: #15803d; }
+    .pf-derece-bar > span:nth-child(4) { background: #0284c7; border-radius: 0 999px 999px 0; }
+    .pf-pin { position: absolute; top: -8px; width: 16px; height: 44px; border-radius: 8px; background: #fff; box-shadow: 0 0 16px #fff; transform: translateX(-50%); transition: left .45s cubic-bezier(.2,.9,.3,1); pointer-events: none; }
+    .pf-arena { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 460px; }
+    .pf-kare { padding: 14px 10px; border-radius: 10px; border: 1px dashed rgba(255,255,255,.2); text-align: center; font-weight: 700; font-size: 13px; transition: all .3s ease; }
+    .pf-kare.kahraman { border-style: solid; border-color: #22c55e; background: rgba(34,197,94,.14); }
+    .pf-kare.dusman { border-style: solid; border-color: #e4002b; background: rgba(228,0,43,.16); }
+    .pf-kare.kusatma { border-color: #38bdf8; background: rgba(56,189,248,.18); transform: scale(1.04); }
+    .pf-log { padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,.04); border-left: 3px solid var(--p-accent, #e4002b); font-size: 14px; line-height: 1.45; }
+    .pf-terim-kart { cursor: pointer; transition: border-color .15s, background .15s; }
+    .pf-terim-kart:hover { border-color: color-mix(in srgb, var(--p-accent, #e4002b) 45%, rgba(255,255,255,.2)); }
+    .pf-terim-ornek { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.04); border-left: 3px solid #38bdf8; font-size: 13.5px; line-height: 1.5; animation: pfAc .2s ease; }
+    @keyframes pfAc { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
+      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sahne/kizkalesi.jpg" alt="Pathfinder 2e Türkçe başlangıç rehberi ve 30 terim | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Die_Toteninsel_V_(Museum_der_bildenden_K%C3%BCnste_Leipzig).jpg" target="_blank" rel="noopener">Arnold Böcklin</a></figcaption></figure>
       <div class="section-head">
         <nav class="btn-row sis-gecis" aria-label="Açık lisanslı FRP sistemleri" style="margin-bottom: var(--s-3);">
           <a class="btn btn--secondary" href="../baslangic/">D&amp;D 5e</a>
@@ -177,34 +114,25 @@
           <a class="btn btn--secondary" href="../fate/">Fate Condensed</a>
           <a class="btn btn--secondary" href="../solo/">Solo (Ironsworn)</a>
         </nav>
-        <h1 id="h">Pathfinder 2e Türkçe başlangıç rehberi</h1>
-        <p class="t-lead">ORC lisanslı Pathfinder 2e (Remaster) sistemine 5 dakikada geç: üç eylem ekonomisi, dört başarı derecesi ve 30 temel terimin Türkçe karşılığı.</p>
+        <h1 id="h">Pathfinder 2e İnteraktif Öğrenme Simülasyonu</h1>
+        <p class="t-lead">Okuyarak değil, oynayarak öğren: 4 interaktif adımda üç eylem ekonomisi, Çoklu Saldırı Cezası, ±10 kritik kuralı ve kuşatma taktiğini bizzat dene.</p>
       </div>
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2>D&amp;D 5e'den geçenler için 3 temel fark</h2>
-          <ul class="rows">
-            <li><span class="rows__name">Üç Eylem Ekonomisi</span><p>Eylem / ek eylem / hareket ayrımı yok. Turunda 3 eylemin var: yürümek 1, saldırmak 1, kalkan kaldırmak 1, çoğu büyü 2 eylem harcar.</p><span class="rows__value">3 eylem</span></li>
-            <li><span class="rows__name">±10 Kritik Kuralı</span><p>Zorluk Derecesini 10 veya daha fazla aşarsan kritik başarı, 10 veya daha fazla altında kalırsan kritik başarısızlık olur. Bu yüzden +1 bonuslar çok değerlidir.</p><span class="rows__value">4 derece</span></li>
-            <li><span class="rows__name">Resmî Ücretsiz Kurallar</span><p>Tüm sınıflar, büyüler, eşyalar ve yaratıklar Paizo'nun resmî ortağı Archives of Nethys üzerinde tamamen ücretsiz ve yasaldır.</p><span class="rows__value">ORC</span></li>
-          </ul>
+
+      <div class="pf-sim" id="pf-sim" aria-label="Pathfinder 2e adım adım öğrenme simülasyonu">
+        <div class="pf-sim__adimlar" role="group" aria-label="Simülasyon adımları">
+          <button type="button" class="btn btn--primary" data-pf-adim="1" aria-pressed="true">1. Üç Eylem (◆◆◆)</button>
+          <button type="button" class="btn btn--secondary" data-pf-adim="2" aria-pressed="false">2. Çoklu Saldırı (MAP)</button>
+          <button type="button" class="btn btn--secondary" data-pf-adim="3" aria-pressed="false">3. ±10 Kritik Çubuğu</button>
+          <button type="button" class="btn btn--secondary" data-pf-adim="4" aria-pressed="false">4. Kuşatma (Off-Guard)</button>
         </div>
-        <div class="span-6 start-7 prose">
-          <h2>İlk oturum ipuçları</h2>
-          <ul>
-            <li><b>Üçüncü eylemle saldırma:</b> -10 Çoklu Saldırı Cezası yüzünden 3. saldırı genelde boşa gider. Bunun yerine geri çekil, kalkan kaldır, Demoralize et veya müttefikine Yardım et.</li>
-            <li><b>Savaş sonrası iyileşme:</b> Karşılaşmalar grubun tam canla başladığı varsayımına göre dengelenir. Tıp (Medicine) becerisiyle 10 dakikalık molalarda yaraları sar.</li>
-            <li><b>1. seviyeden başla:</b> PF2e karakterleri 1. seviyede bile çok seçeneklidir; yüksek seviyeden başlamak yeni oyuncuları yorar.</li>
-          </ul>
-          <p class="t-small muted">Diğer açık sistemler için <a class="link" href="../sistemler/">Sistemler</a>, <a class="link" href="../fate/">Fate Condensed</a> ve <a class="link" href="../cairn/">Cairn</a> sayfalarına göz at.</p>
-        </div>
+        <div class="pf-sim__sahne" id="pf-sim-sahne" aria-live="polite"></div>
       </div>
     </div>
   </section>
   <section class="section" id="pf2e-sozluk" aria-labelledby="pf2e-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="pf2e-h">30 temel Pathfinder 2e terimi. <span class="muted">Türkçe – İngilizce hızlı arama.</span></h2>
+        <h2 id="pf2e-h">30 temel Pathfinder 2e terimi. <span class="muted">Masa örneğini görmek için herhangi bir terime tıkla.</span></h2>
       </div>
       <form id="pf2e-form" class="form" novalidate>
         <div class="field field--full"><label for="pf-ara">Terim ara (Türkçe veya İngilizce)</label>
@@ -215,43 +143,199 @@
     </div>
   </section>
 </main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
   </div>
 </footer>
 <script type="module">
-import { pf2eSuz, pf2eSatirHtml } from '../../assets/tools/pf2e.js';
+import { pf2eSuz, esc } from '../../assets/tools/pf2e.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
 
 const $ = (id) => document.getElementById(id);
+const r20 = () => 1 + Math.floor((crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32) * 20);
+hizliZarBagla(document);
 
+// ---- 4 Adımlı İnteraktif PF2e Öğrenme Simülasyonu ----
+const sahne = $('pf-sim-sahne');
+let adim = 1;
+let eylemKalan = 3;
+let eylemGecmis = [];
+let mapSayac = 0;
+let cevikSilah = false;
+let kritikBuff = 0;
+let kusatmaAktif = false;
+
+function adimCiz() {
+  for (const b of document.querySelectorAll('[data-pf-adim]')) {
+    const ok = Number(b.dataset.pfAdim) === adim;
+    b.className = 'btn ' + (ok ? 'btn--primary' : 'btn--secondary');
+    b.setAttribute('aria-pressed', ok ? 'true' : 'false');
+  }
+  if (adim === 1) {
+    const dolu = 3 - eylemKalan;
+    sahne.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div><b>Adım 1 · Üç Eylem Ekonomisi</b><p class="t-small muted" style="margin:4px 0 0;">Turunda toplam 3 eylem elmasın (◆◆◆) var. İstediğin sırayla harca!</p></div>
+        <div class="pf-elmaslar" aria-label="Kalan eylem: ${eylemKalan}/3">
+          ${[0, 1, 2].map((i) => `<span class="pf-elmas${i < dolu ? ' dolu' : ''}"></span>`).join('')}
+          <span class="t-small" style="margin-left:8px;font-weight:700;">Kalan: ${eylemKalan}/3 ◆</span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn--secondary" data-eylem="Yürü (7,5 m):1" ${eylemKalan < 1 ? 'disabled' : ''}>Yürü (◆)</button>
+        <button type="button" class="btn btn--secondary" data-eylem="Kılıç Saldırısı:1" ${eylemKalan < 1 ? 'disabled' : ''}>Saldır (◆)</button>
+        <button type="button" class="btn btn--secondary" data-eylem="Kalkan Kaldır (+2 ZS):1" ${eylemKalan < 1 ? 'disabled' : ''}>Kalkan Kaldır (◆)</button>
+        <button type="button" class="btn btn--secondary" data-eylem="Büyü Yap (Ateş Oku):2" ${eylemKalan < 2 ? 'disabled' : ''}>Büyü Yap (◆◆)</button>
+        <button type="button" class="btn btn--primary" data-eylem="reset">Yeni Tur ↺</button>
+      </div>
+      <div class="pf-log">${eylemGecmis.length ? '<b>Bu turdaki hamlelerin:</b> ' + eylemGecmis.join(' → ') + (eylemKalan === 0 ? ' — <b>Tur bitti!</b> Gördüğün gibi hareket, saldırı ve büyü aynı havuzu paylaşır.' : '') : 'Bir eyleme tıkla ve elmasların nasıl dolduğunu gör.'}</div>`;
+  } else if (adim === 2) {
+    const ceza = mapSayac === 0 ? 0 : mapSayac === 1 ? (cevikSilah ? -4 : -5) : (cevikSilah ? -8 : -10);
+    sahne.innerHTML = `
+      <div><b>Adım 2 · Çoklu Saldırı Cezası (MAP)</b><p class="t-small muted" style="margin:4px 0 0;">Hedef: Goblin (ZS 16). Temel saldırı bonusun +7. Aynı turda üst üste saldırmayı dene:</p></div>
+      <div class="btn-row">
+        <button type="button" class="btn ${!cevikSilah ? 'btn--primary' : 'btn--secondary'}" data-map-silah="normal">Uzun Kılıç (0 / -5 / -10)</button>
+        <button type="button" class="btn ${cevikSilah ? 'btn--primary' : 'btn--secondary'}" data-map-silah="cevik">Hançer · Çevik (0 / -4 / -8)</button>
+        <button type="button" class="btn btn--primary" data-map-at="1">${mapSayac + 1}. Saldırıyı At (d20 ${7 + ceza >= 0 ? '+' + (7 + ceza) : 7 + ceza})</button>
+        <button type="button" class="btn btn--secondary" data-map-reset="1">Turu Sıfırla</button>
+      </div>
+      <div class="pf-log" id="pf-map-log">1. saldırıda ceza yoktur (+7). 2. ve 3. saldırılarda ceza büyüdüğü için 3. eylemde kalkan kaldırmak veya hareket etmek genelde daha akıllıdır.</div>`;
+  } else if (adim === 3) {
+    sahne.innerHTML = `
+      <div><b>Adım 3 · ±10 Kritik Kuralı (4 Başarı Derecesi)</b><p class="t-small muted" style="margin:4px 0 0;">Hedef ZD 15 · Temel Bonus +6. +1 veya +2 ekip bonusu eklediğinde kritik aralığının nasıl büyüdüğünü gör:</p></div>
+      <div class="btn-row">
+        <button type="button" class="btn ${kritikBuff === 0 ? 'btn--primary' : 'btn--secondary'}" data-kb="0">Bonussuz (+6)</button>
+        <button type="button" class="btn ${kritikBuff === 1 ? 'btn--primary' : 'btn--secondary'}" data-kb="1">Ozan Şarkısı (+7)</button>
+        <button type="button" class="btn ${kritikBuff === 2 ? 'btn--primary' : 'btn--secondary'}" data-kb="2">Kuşatma + Şarkı (+8)</button>
+        <button type="button" class="btn btn--primary" data-k-at="1">d20 + ${6 + kritikBuff} At!</button>
+      </div>
+      <div class="pf-derece-bar" aria-label="4 Başarı Derecesi çubuğu">
+        <span>Kritik Hata (≤5)</span><span>Başarısız (6–14)</span><span>Başarı (15–24)</span><span>Kritik! (25+)</span>
+        <div class="pf-pin" id="pf-pin" style="left:50%;opacity:.35;"></div>
+      </div>
+      <div class="pf-log" id="pf-k-log">Zar at düğmesine bas: ZD 15'i 10 aşarsan (25+) Doğal 20 gelmese bile <b>Kritik Başarı</b> yaparsın!</div>`;
+  } else {
+    const zs = kusatmaAktif ? 14 : 16;
+    sahne.innerHTML = `
+      <div><b>Adım 4 · Kuşatma (Off-Guard) Taktiği</b><p class="t-small muted" style="margin:4px 0 0;">Düşmanı iki taraftan sıkıştırdığında <b>Savunmasız (Off-Guard)</b> olur ve Zırh Sınıfı 2 düşer!</p></div>
+      <div class="pf-arena">
+        <div class="pf-kare kahraman">Savaşçı<br><span class="t-small muted">Önde</span></div>
+        <div class="pf-kare dusman">Goblin<br><span class="t-small">ZS ${zs}${kusatmaAktif ? ' (-2!)' : ''}</span></div>
+        <div class="pf-kare ${kusatmaAktif ? 'kusatma' : ''}">${kusatmaAktif ? 'Düzenbaz<br><span class="t-small">Arkada · Kuşattı!</span>' : 'Boş Kare<br><span class="t-small muted">Kuşatma yok</span>'}</div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn--primary" data-kusat="1">${kusatmaAktif ? 'Kuşatmadan Çık' : 'Düzenbazla Kuşatmaya Geç (◆)'}</button>
+        <button type="button" class="btn btn--secondary" data-kusat-at="1">Goblin'e Saldır (d20+7 vs ZS ${zs})</button>
+      </div>
+      <div class="pf-log" id="pf-kusat-log">${kusatmaAktif ? 'Goblin artık <b>Savunmasız (ZS 14)</b>! Hem isabet şansın hem de Kritik (+10) şansın %10 arttı.' : 'Kuşatmaya geçerek Goblin\'in Zırh Sınıfını 16\'dan 14\'e düşür.'}</div>`;
+  }
+}
+
+$('pf-sim')?.addEventListener('click', (e) => {
+  const aBtn = e.target.closest('[data-pf-adim]');
+  if (aBtn) { adim = Number(aBtn.dataset.pfAdim); adimCiz(); return; }
+  const eBtn = e.target.closest('[data-eylem]');
+  if (eBtn) {
+    const v = eBtn.dataset.eylem;
+    if (v === 'reset') { eylemKalan = 3; eylemGecmis = []; }
+    else {
+      const [ad, bedel] = v.split(':');
+      const b = Number(bedel);
+      if (eylemKalan >= b) { eylemKalan -= b; eylemGecmis.push(`${ad} (${'◆'.repeat(b)})`); }
+    }
+    adimCiz(); return;
+  }
+  const ms = e.target.closest('[data-map-silah]');
+  if (ms) { cevikSilah = ms.dataset.mapSilah === 'cevik'; mapSayac = 0; adimCiz(); return; }
+  if (e.target.closest('[data-map-reset]')) { mapSayac = 0; adimCiz(); return; }
+  if (e.target.closest('[data-map-at]')) {
+    const ceza = mapSayac === 0 ? 0 : mapSayac === 1 ? (cevikSilah ? -4 : -5) : (cevikSilah ? -8 : -10);
+    const z = r20();
+    const top = z + 7 + ceza;
+    const sonuc = top >= 26 ? 'KRİTİK İSABET!' : top >= 16 ? 'İsabet!' : 'Iskaladı!';
+    mapSayac = Math.min(2, mapSayac + 1);
+    adimCiz();
+    const log = $('pf-map-log');
+    if (log) log.innerHTML = `<b>Saldırı sonucu:</b> d20(<b>${z}</b>) + 7 ${ceza < 0 ? ceza : ''} = <b>${top}</b> (vs ZS 16) → <b>${sonuc}</b>`;
+    return;
+  }
+  const kb = e.target.closest('[data-kb]');
+  if (kb) { kritikBuff = Number(kb.dataset.kb); adimCiz(); return; }
+  if (e.target.closest('[data-k-at]')) {
+    const z = r20();
+    const bonus = 6 + kritikBuff;
+    const top = z + bonus;
+    let deg = top >= 25 ? 3 : top >= 15 ? 2 : top > 5 ? 1 : 0;
+    let not = '';
+    if (z === 20 && deg < 3) { deg++; not = ' (Doğal 20 dereceyi 1 yükseltti!)'; }
+    if (z === 1 && deg > 0) { deg--; not = ' (Doğal 1 dereceyi 1 düşürdü!)'; }
+    const etiketler = ['Kritik Başarısızlık', 'Başarısızlık', 'Başarı', 'KRİTİK BAŞARI!'];
+    const sol = Math.max(4, Math.min(96, Math.round((top / 30) * 100)));
+    const pin = $('pf-pin');
+    if (pin) { pin.style.left = sol + '%'; pin.style.opacity = '1'; }
+    const log = $('pf-k-log');
+    if (log) log.innerHTML = `d20(<b>${z}</b>) + ${bonus} = <b>${top}</b> (vs ZD 15) → <b>${etiketler[deg]}</b>${not}`;
+    return;
+  }
+  if (e.target.closest('[data-kusat]')) { kusatmaAktif = !kusatmaAktif; adimCiz(); return; }
+  if (e.target.closest('[data-kusat-at]')) {
+    const zs = kusatmaAktif ? 14 : 16;
+    const z = r20();
+    const top = z + 7;
+    const sonuc = top >= zs + 10 ? 'KRİTİK BAŞARI!' : top >= zs ? 'İsabet!' : 'Iskaladı!';
+    const log = $('pf-kusat-log');
+    if (log) log.innerHTML = `d20(<b>${z}</b>) + 7 = <b>${top}</b> (vs ZS ${zs}) → <b>${sonuc}</b>${kusatmaAktif && top >= 14 && top < 16 ? ' — Kuşatma olmasaydı ıskalayacaktın!' : kusatmaAktif && top >= 24 && top < 26 ? ' — Kuşatma sayesinde KRİTİK oldu!' : ''}`;
+  }
+});
+adimCiz();
+
+// ---- Tıklanabilir Örnekli 30 Terim Listesi ----
+const ORNEK_U = (t) => {
+  const k = t.en.toLowerCase();
+  if (k.includes('three-action')) return 'Örnek: Turunda 1 eylemle düşmana yürü (◆), 1 eylemle saldır (◆), 3. eylemle kalkanını kaldır (◆).';
+  if (k.includes('multiple attack')) return 'Örnek: 1. kılıç darbesi +7, 2. darbe +2 (-5), 3. darbe -3 (-10) ile atılır.';
+  if (k.includes('four degrees') || k.includes('natural')) return 'Örnek: ZD 15 olan bir testte 25 atarsan Doğal 20 gelmese bile Kritik Başarı sayılır.';
+  if (k.includes('off-guard')) return 'Örnek: İki oyuncu bir orc\'u karşıt taraflardan kuşattığında orc Savunmasız olur ve ZS\'si 2 düşer.';
+  if (k.includes('hero point')) return 'Örnek: Kritik bir kurtarma zarında 2 attığında 1 Kahramanlık Puanı harcayıp zarı baştan atarsın.';
+  if (k.includes('medicine') || k.includes('treat')) return 'Örnek: Savaştan sonra 10 dakikalık molada Tıp testi (ZD 15) ile müttefikine 2d8 can iyileştirirsin.';
+  return `Masada kullanım: "${t.tr}" (${t.en}) kuralı devreye girdiğinde ${t.aciklama.charAt(0).toLowerCase() + t.aciklama.slice(1)}`;
+};
+
+let acikEn = null;
 function ciz() {
   const liste = pf2eSuz($('pf-ara').value);
-  $('pf-sayac').textContent = `${liste.length} terim gösteriliyor.`;
+  $('pf-sayac').textContent = `${liste.length} terim gösteriliyor. Detay ve masa örneği için herhangi birine tıkla.`;
   $('pf-liste').innerHTML = liste.length
-    ? liste.map(pf2eSatirHtml).join('')
+    ? liste.map((t) => {
+        const acik = acikEn === t.en;
+        return `<li class="pf-terim-kart" data-pf-terim="${esc(t.en)}">
+          <span class="rows__name">${esc(t.tr)}</span>
+          <p>${esc(t.aciklama)}${acik ? `<span class="pf-terim-ornek" style="display:block;"><b>Masa Örneği:</b> ${esc(ORNEK_U(t))} <button type="button" class="hz-chip" data-hz-zar="1d20+6" data-hz-ad="PF2e · ${esc(t.tr)}">Örnek d20+6 At</button></span>` : ''}</p>
+          <span class="rows__value">${esc(t.en)}</span>
+        </li>`;
+      }).join('')
     : '<li><span class="rows__name">Eşleşme yok</span><p>Farklı bir sözcükle tekrar ara.</p><span class="rows__value">0</span></li>';
 }
 
+$('pf-liste').addEventListener('click', (e) => {
+  if (e.target.closest('[data-hz-zar]')) return;
+  const li = e.target.closest('[data-pf-terim]');
+  if (!li) return;
+  acikEn = acikEn === li.dataset.pfTerim ? null : li.dataset.pfTerim;
+  ciz();
+});
 $('pf2e-form').addEventListener('input', ciz);
 $('pf2e-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
 ciz();

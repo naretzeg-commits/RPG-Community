@@ -9,7 +9,7 @@ function hapGuncelle() {
   for (const b of document.querySelectorAll('#i-tur-hap button[data-i-tur]')) {
     const sec = b.dataset.iTur === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
 function ciz() {

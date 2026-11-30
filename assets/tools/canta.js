@@ -72,7 +72,7 @@ function baslat() {
     const n = say();
     fab.hidden = n === 0 && !document.querySelector('[data-canta]');
     fab.innerHTML = `<span aria-hidden="true">🎒</span> Çanta <b>${n}</b>`;
-    fab.setAttribute('aria-label', `Masa çantası, ${n} kayıt`);
+    fab.setAttribute('aria-label', `Çanta ${n}, masa çantası kayıtları`);
   }
   function dugmeGuncelle(b) {
     let o; try { o = JSON.parse(b.dataset.canta); } catch { return; }

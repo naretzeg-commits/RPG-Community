@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bozkurt (Asena): Türk ve Anadolu mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Bozkurt (Asena): Türk mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Türkleri Ergenekon&#39;dan çıkaran kurt: yol gösterici, koruyucu ve ata.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bozkurt (Asena): Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/bozkurt/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/bozkurt/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Bozkurt (Asena): Türk ve Anadolu mitolojisi","description":"Türkleri Ergenekon'dan çıkaran kurt: yol gösterici, koruyucu ve ata.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/bozkurt/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Bozkurt (Asena): Türk ve Anadolu mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/bozkurt/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Bozkurt (Asena): Türk mitolojisi","description":"Türkleri Ergenekon'dan çıkaran kurt: yol gösterici, koruyucu ve ata.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/bozkurt/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Bozkurt (Asena): Türk mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/bozkurt/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,10 +79,11 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu</a></p>
-          <h1 id="h">Bozkurt (Asena): Türk ve Anadolu mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk/">Türk</a></p>
+          <h1 id="h">Bozkurt (Asena): Türk mitolojisi</h1>
           <p class="t-lead">Türkleri Ergenekon&#39;dan çıkaran kurt: yol gösterici, koruyucu ve ata.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--turk-ve-anadolu" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/bozkurt.jpg" alt="Bozkurt (Asena) illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Bozkurt (Asena) (Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:ZOO_Olomouc11_Canis_lupus_hudsonicus.JPG" target="_blank" rel="noopener">Tedmek</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>5</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>14</dd></div>
@@ -92,14 +94,24 @@
           <p>Göktürk anlatısında bir dişi kurt, bataklığa atılmış bir çocuğu kurtarır, emzirir ve büyütür. Aşina gibi bazı Türk hanedanlarının bu kurttan türediği söylenir. Ergenekon destanında ise dağlarla kuşatılmış küçük bir topluluk çıkış yolunu ararken kurt onlara yol gösterir.</p>
           <p>Bozkurt, bu anlatılarda en zor anda ortaya çıkan koruyucu ve kılavuzdur. Zamanla alp tipiyle de kaynaşmıştır. Not: Bozkurt ve Asena anlatıları 1930&#39;lardan bu yana siyasi anlamlar da yüklenmiş konulardır, burada yalnızca mitolojik yönüyle ele alınmıştır.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Bozkurt (Asena)</h2>
 <p class="statblock__type">Büyük canavar (ruh), tarafsız iyi</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>85 (10d10 + 30)</dd></div><div><dt>Hız</dt><dd>15 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>19</dd></div><div><dt>ÇEV</dt><dd>16</dd></div><div><dt>DAY</dt><dd>17</dd></div><div><dt>ZEK</dt><dd>8</dd></div><div><dt>BİL</dt><dd>16</dd></div><div><dt>KAR</dt><dd>14</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>85 (<button type="button" class="hz-chip" data-hz-zar="10d10+30" data-hz-ad="Bozkurt (Asena) · Can Zarı">10d10 + 30</button>)</dd></div><div><dt>Hız</dt><dd>15 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="85">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 85/85</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Bozkurt (Asena) · İnisiyatif">İnisiyatif +3</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Bozkurt (Asena) · GÜÇ Testi">19</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Bozkurt (Asena) · ÇEV Testi">16</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Bozkurt (Asena) · DAY Testi">17</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Bozkurt (Asena) · ZEK Testi">8</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Bozkurt (Asena) · BİL Testi">16</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Bozkurt (Asena) · KAR Testi">14</button></dd></div></dl>
 <p><b>Beceriler.</b> Algı +6, Gizlilik +5, Hayatta Kalma +6</p><p><b>Duyular.</b> Karanlık görüş 18 m, Pasif Algı 16</p><p><b>Diller.</b> Anlar ama konuşmaz</p><p><b>Zorluk.</b> 5 (1.800 TP)</p>
 <h3>Özellikler</h3><p><b>Keskin Koku.</b> Koku ile yapılan Algı zarlarında avantajla atar.</p><p><b>Sürü Taktiği.</b> Hedefin 1,5 m içinde bir müttefiki varsa saldırı zarlarında avantajla atar.</p><p><b>Yol Gösterici.</b> Bir yaratığı seçerse o yaratık 1 saat boyunca yolunu kaybetmez ve doğru yönü bilir.</p>
-<h3>Eylemler</h3><p><b>Isırık.</b> Yakın dövüş silah saldırısı: isabet +7, erişim 1,5 m, tek hedef. İsabet: 13 (2d8 + 4) delici hasar. Hedef ZD 14 Güç kurtarması yapar. Başarısız olursa yere düşer.</p><p><b>Uluma (günde 1).</b> Bozkurt ulur. 9 m içindeki müttefikleri 1 dakika boyunca korkmaya karşı bağışık olur ve 10 geçici can puanı kazanır.</p>
+<h3>Eylemler</h3><p><b>Isırık.</b> Yakın dövüş silah saldırısı: isabet +7, erişim 1,5 m, tek hedef. İsabet: 13 (<button type="button" class="hz-chip" data-hz-zar="2d8+4" data-hz-ad="Bozkurt (Asena) · Isırık">2d8 + 4</button>) delici hasar. Hedef ZD 14 Güç kurtarması yapar. Başarısız olursa yere düşer.</p><p><b>Uluma (günde 1).</b> Bozkurt ulur. 9 m içindeki müttefikleri 1 dakika boyunca korkmaya karşı bağışık olur ve 10 geçici can puanı kazanır.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -107,57 +119,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;bozkurt&quot;,&quot;ad&quot;:&quot;Bozkurt (Asena)&quot;,&quot;url&quot;:&quot;bestiyer/bozkurt/&quot;,&quot;satirlar&quot;:[&quot;Türk ve Anadolu mitolojisi&quot;,&quot;Zorluk 5&quot;,&quot;ZS 14, CP 85, Hız 15 m&quot;],&quot;ozet&quot;:&quot;Türkleri Ergenekon&#39;dan çıkaran kurt: yol gösterici, koruyucu ve ata.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;bozkurt&quot;,&quot;ad&quot;:&quot;Bozkurt (Asena)&quot;,&quot;url&quot;:&quot;bestiyer/bozkurt/&quot;,&quot;satirlar&quot;:[&quot;Türk mitolojisi&quot;,&quot;Zorluk 5&quot;,&quot;ZS 14, CP 85, Hız 15 m&quot;],&quot;ozet&quot;:&quot;Türkleri Ergenekon&#39;dan çıkaran kurt: yol gösterici, koruyucu ve ata.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=bozkurt">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Türk ve Anadolu · Çevre: Dağ · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Türk · Çevre: Dağ · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Karlı bir geçitte yolunu kaybeden kervanın başına, uzaktan sessizce eşlik eden iri bir gri kurt çıkıyor. Kurt her seferinde bir adım önde yürüyor.</li><li>Bir boyun soyu için efsane var: atası kurt tarafından büyütülmüş. Boyun yaşlısı oyunculardan, “kurdun borcunu” ödemelerini istiyor.</li><li>Çıkışı olmayan bir vadide mahsur kalan grubun önüne, daha önce hiç kimsenin görmediği bir patikadan bir kurt geliyor.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Karlı bir geçitte yolunu kaybeden kervanın başına, uzaktan sessizce eşlik eden iri bir gri kurt çıkıyor. Kurt her seferinde bir adım önde yürüyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir boyun soyu için efsane var: atası kurt tarafından büyütülmüş. Boyun yaşlısı oyunculardan, “kurdun borcunu” ödemelerini istiyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Çıkışı olmayan bir vadide mahsur kalan grubun önüne, daha önce hiç kimsenin görmediği bir patikadan bir kurt geliyor.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Ergenekon destanı ve Asena anlatıları; ikincil kaynak olarak Vikipedi (Asena, Ergenekon). <a class="link" href="https://en.wikipedia.org/wiki/Epic_of_Ergenekon" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../camazotz/">Camazotz (Gece Yarasası)</a></span><p>Maya Popol Vuh destanında yeraltı Xibalba mağaralarında yaşayan, jilet gibi keskin kanatlı dev yarasa ruhu.</p><span class="rows__value">Zorluk 5</span></li><li><span class="rows__name"><a href="../cin/">Cin</a></span><p>Yıkıntılarda, mezarlıklarda ve ıssız yerlerde dolaşan, insana görünmeyen varlık.</p><span class="rows__value">Zorluk 5</span></li><li><span class="rows__name"><a href="../tepegol/">Demirkıynak</a></span><p>Türk masallarında demir tırnaklı, zırhı bile yırtabilen korkunç orman canavarı.</p><span class="rows__value">Zorluk 5</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../huma/">Önceki: Hüma Kuşu</a>
-            <a class="btn btn--secondary" href="../yalmavuz/">Sonraki: Yalmavuz Kempir</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../balam/"><span class="benzer-kart__zorluk">Zorluk 5</span><b>Balam (Jaguar Ruhu)</b><span class="benzer-kart__ozet">Maya köylerini ve kutsal orman sınırlarını dört ana yönden koruyan, geceleri gölge gibi süzülen kutsal jaguar ruhu.</span></a></li><li><a class="benzer-kart" href="../camazotz/"><span class="benzer-kart__zorluk">Zorluk 5</span><b>Camazotz (Gece Yarasası)</b><span class="benzer-kart__ozet">Maya Popol Vuh destanında yeraltı Xibalba mağaralarında yaşayan, jilet gibi keskin kanatlı dev yarasa ruhu.</span></a></li><li><a class="benzer-kart" href="../cin/"><span class="benzer-kart__zorluk">Zorluk 5</span><b>Cin</b><span class="benzer-kart__ozet">Yıkıntılarda, mezarlıklarda ve ıssız yerlerde dolaşan, insana görünmeyen varlık.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../huma/">Önceki: Hüma Kuşu</a>
+        <a class="btn btn--secondary" href="../yalmavuz/">Sonraki: Yalmavuz Kempir</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -169,12 +173,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Bozkurt (Asena) (Büyük canavar (ruh), tarafsız iyi)\nZS: 14 (doğal zırh) · CP: 85 (10d10 + 30) · Hız: 15 m\nGÜÇ 19 | ÇEV 16 | DAY 17 | ZEK 8 | BİL 16 | KAR 14\nBeceriler: Algı +6, Gizlilik +5, Hayatta Kalma +6\nDuyular: Karanlık görüş 18 m, Pasif Algı 16\nDiller: Anlar ama konuşmaz\nZorluk: 5 (1.800 TP)\n\nÖzellikler\n- Keskin Koku: Koku ile yapılan Algı zarlarında avantajla atar.\n- Sürü Taktiği: Hedefin 1,5 m içinde bir müttefiki varsa saldırı zarlarında avantajla atar.\n- Yol Gösterici: Bir yaratığı seçerse o yaratık 1 saat boyunca yolunu kaybetmez ve doğru yönü bilir.\n\nEylemler\n- Isırık: Yakın dövüş silah saldırısı: isabet +7, erişim 1,5 m, tek hedef. İsabet: 13 (2d8 + 4) delici hasar. Hedef ZD 14 Güç kurtarması yapar. Başarısız olursa yere düşer.\n- Uluma (günde 1): Bozkurt ulur. 9 m içindeki müttefikleri 1 dakika boyunca korkmaya karşı bağışık olur ve 10 geçici can puanı kazanır.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Bozkurt (Asena)";
   const slug = "bozkurt";
-  const alt = "Türk ve Anadolu · Dağ · Zorluk 5";
+  const alt = "Türk · Dağ · Zorluk 5";
   const ozet = "Türkleri Ergenekon'dan çıkaran kurt: yol gösterici, koruyucu ve ata.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

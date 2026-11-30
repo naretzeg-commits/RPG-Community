@@ -4,11 +4,13 @@ import assert from 'node:assert/strict';
 import { dizinGovde, mitolojiSlug, MITOLOJI_OZET } from './tools/bestiyer-dizin.mjs';
 import { mitolojiArma } from './tools/svg-armalar.mjs';
 const fotoAtif = new Map(JSON.parse(readFileSync('data/foto-atiflar.json', 'utf8')).map((f) => [f.dosya, f]));
+const MIT_FOTO_ES = { turk: 'img/foto/mit-turk-ve-anadolu.jpg', anadolu: 'img/varlik/illuyanka.jpg', kenan: 'img/varlik/baal-hadad.jpg', yunan: 'img/foto/mit-yunan-ve-ege.jpg', pers: 'img/foto/mit-pers-ve-iran.jpg', maya: 'img/varlik/balam.jpg', aztek: 'img/foto/mit-maya-ve-aztek.jpg' };
 const mitolojiFoto = (m) => {
-  const dosya = `img/foto/mit-${mitolojiSlug(m)}.jpg`;
+  const s = mitolojiSlug(m);
+  const dosya = MIT_FOTO_ES[s] || `img/foto/mit-${s}.jpg`;
   const f = fotoAtif.get(dosya);
-  if (!f || !existsSync(dosya)) return `<span class="mit-bant mit-bant--ince mit-bant--${mitolojiSlug(m)}" aria-hidden="true"></span>`;
-  return `<span class="mit-bant mit-bant--ince mit-bant--${mitolojiSlug(m)}" aria-hidden="true"></span><figure class="mit-foto"><img src="../../../${dosya}" alt="${esc(m)} mitolojisini çağrıştıran yer" width="1280" height="720" loading="lazy"><figcaption class="t-small muted">Fotoğraf: ${esc(f.yazar)}, <a class="link" href="${esc(f.kaynak)}" rel="noopener">${esc(f.lisans)}</a></figcaption></figure>`;
+  if (!f || !existsSync(dosya)) return `<span class="mit-bant mit-bant--ince mit-bant--${s}" aria-hidden="true"></span>`;
+  return `<span class="mit-bant mit-bant--ince mit-bant--${s}" aria-hidden="true"></span><figure class="mit-foto"><img src="../../../${dosya}" alt="${esc(m)} mitolojisi illüstrasyonu" width="1280" height="720" loading="lazy"><figcaption class="t-small muted">Art by <a class="link" href="${esc(f.kaynak)}" target="_blank" rel="noopener">${esc(f.yazar)}</a></figcaption></figure>`;
 };
 
 const DISCORD = 'https://discord.gg/W9HGQgy';
@@ -35,16 +37,37 @@ const benzerler = (v) => {
 };
 const R = '../../'; // sayfalar bestiyer/<slug>/ içinde
 
-const kimlik = (a) => `<span class="statblock__row"><b>${esc(a[0])}.</b> ${esc(a[1])}</span>`;
+const modStr = (val) => {
+  const m = Math.floor(((Number(String(val).split(' ')[0]) || 10) - 10) / 2);
+  return m >= 0 ? '+' + m : String(m);
+};
+const zarla = (metin, ad) => esc(metin)
+  .replace(/\b(\d+d(?:4|6|8|10|12|20|100)(?:\s*[+-−]\s*\d+)?)\b/gi, (_, z) => `<button type="button" class="hz-chip" data-hz-zar="${z.replace(/\s+/g, '')}" data-hz-ad="${esc(ad)}">${z}</button>`)
+  .replace(/([+-]\d+)(\s+(?:isabet|saldırı))/gi, (_, m, ek) => `<button type="button" class="hz-chip" data-hz-zar="${m}" data-hz-ad="${esc(ad)} · İsabet">${m}</button>${ek}`);
 const statblock = (v) => {
   const i = v.istatistik;
-  const grup = (baslik, liste) => liste?.length ? `<h3>${baslik}</h3>${liste.map(([a, m]) => `<p><b>${esc(a)}.</b> ${esc(m)}</p>`).join('')}` : '';
-  return `<div class="ui ui-panel statblock">
+  const grup = (baslik, liste) => liste?.length ? `<h3>${baslik}</h3>${liste.map(([a, m]) => `<p><b>${esc(a)}.</b> ${zarla(m, `${v.ad} · ${a}`)}</p>`).join('')}` : '';
+  const baseHp = parseInt(i.cp, 10) || 10;
+  const cevMod = modStr(i.yetenek.cev);
+  return `<div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">${esc(v.ad)}</h2>
 <p class="statblock__type">${esc(i.tur)}</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>${esc(i.zs)}</dd></div><div><dt>Can puanı</dt><dd>${esc(i.cp)}</dd></div><div><dt>Hız</dt><dd>${esc(i.hiz)}</dd></div></dl>
-<dl class="statblock__abil">${Object.entries(ADLAR).map(([k, ad]) => `<div><dt>${ad}</dt><dd>${i.yetenek[k]}</dd></div>`).join('')}</dl>
-${i.satirlar.map(([a, m]) => `<p><b>${esc(a)}.</b> ${esc(m)}</p>`).join('')}
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>${esc(i.zs)}</dd></div><div><dt>Can puanı</dt><dd>${zarla(i.cp, `${v.ad} · Can Zarı`)}</dd></div><div><dt>Hız</dt><dd>${esc(i.hiz)}</dd></div></dl>
+<div class="hz-hp" data-hz-hp="${baseHp}">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP ${baseHp}/${baseHp}</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20${cevMod}" data-hz-ad="${esc(v.ad)} · İnisiyatif">İnisiyatif ${cevMod}</button>
+</div>
+<dl class="statblock__abil">${Object.entries(ADLAR).map(([k, ad]) => {
+  const m = modStr(i.yetenek[k]);
+  return `<div><dt>${ad}</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20${m}" data-hz-ad="${esc(v.ad)} · ${ad} Testi">${esc(i.yetenek[k])}</button></dd></div>`;
+}).join('')}</dl>
+${i.satirlar.map(([a, m]) => `<p><b>${esc(a)}.</b> ${zarla(m, `${v.ad} · ${a}`)}</p>`).join('')}
 ${grup('Özellikler', i.ozellikler)}
 ${grup('Eylemler', i.eylemler)}
 </div>`;
@@ -71,7 +94,7 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(v.ad)}: ${esc(v.mitoloji || 'Türk ve Anadolu')} mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>${esc(v.ad)}: ${esc(v.mitoloji || 'Türk')} mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="${esc(v.ozet)}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(v.ad)}: Türk mitolojisi varlığı">
@@ -103,6 +126,9 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="${R}page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -123,7 +149,6 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
       <div class="nav__item"><a class="nav__link" href="${R}kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="${R}kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="${R}duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="${R}rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="${R}araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="${DISCORD}" rel="noopener">Discord'a katıl</a></div>
@@ -135,15 +160,23 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="${R}bestiyer/">Tüm varlıklar</a> · <a class="link" href="${R}bestiyer/mitoloji/${mitolojiSlug(v.mitoloji || 'Türk ve Anadolu')}/">${esc(v.mitoloji || 'Türk ve Anadolu')}</a></p>
-          <h1 id="h">${esc(v.ad)}: ${esc(v.mitoloji || 'Türk ve Anadolu')} mitolojisi</h1>
+          <p><a class="link" href="${R}bestiyer/">Tüm varlıklar</a> · <a class="link" href="${R}bestiyer/mitoloji/${mitolojiSlug(v.mitoloji || 'Türk')}/">${esc(v.mitoloji || 'Türk')}</a></p>
+          <h1 id="h">${esc(v.ad)}: ${esc(v.mitoloji || 'Türk')} mitolojisi</h1>
           <p class="t-lead">${esc(v.ozet)}</p>
-          <span class="mit-bant mit-bant--ince mit-bant--${mitolojiSlug(v.mitoloji || 'Türk ve Anadolu')}" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="${R}hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          ${(() => {
+  const ms = mitolojiSlug(v.mitoloji || 'Türk');
+  const d = `img/varlik/${v.slug}.jpg`;
+  const f = fotoAtif.get(d);
+  return f && existsSync(d)
+    ? `<figure class="detay-foto detay-foto--varlik"><img src="${R}${d}" alt="${esc(v.ad)} illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">${esc(v.ad)} (Art by <a class="link" href="${esc(f.kaynak)}" target="_blank" rel="noopener">${esc(f.yazar)}</a>)</figcaption></figure>`
+    : `<span class="mit-bant mit-bant--ince mit-bant--${ms}" aria-hidden="true"></span>`;
+})()}
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>${zorluk(v.istatistik)}</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>${esc(v.istatistik.zs.split(' ')[0])}</dd></div>
             <div><dt>Can puanı</dt><dd>${esc(v.istatistik.cp.split(' ')[0])}</dd></div>
-            <div><dt>Hız</dt><dd>${esc(v.istatistik.hiz)}</dd></div>
+            <div><dt>Hız</dt><dd>${esc(v.istatistik.hiz.split(',')[0])}</dd></div>
           </dl>
           ${v.hikaye.map((p) => `<p>${esc(p)}</p>`).join('\n          ')}
         </div>
@@ -154,54 +187,46 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="${esc(JSON.stringify({ tur: 'Varlık', id: v.slug, ad: v.ad, url: `bestiyer/${v.slug}/`, satirlar: [`${v.mitoloji || 'Türk ve Anadolu'} mitolojisi`, `Zorluk ${zorluk(v.istatistik)}`, `ZS ${v.istatistik.zs.split(' ')[0]}, CP ${v.istatistik.cp.split(' ')[0]}, Hız ${v.istatistik.hiz}`], ozet: v.ozet }))}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="${esc(JSON.stringify({ tur: 'Varlık', id: v.slug, ad: v.ad, url: `bestiyer/${v.slug}/`, satirlar: [`${v.mitoloji || 'Türk'} mitolojisi`, `Zorluk ${zorluk(v.istatistik)}`, `ZS ${v.istatistik.zs.split(' ')[0]}, CP ${v.istatistik.cp.split(' ')[0]}, Hız ${v.istatistik.hiz}`], ozet: v.ozet }))}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="${R}araclar/karsilasma/?ekle=${esc(v.slug)}">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: ${esc(v.mitoloji || 'Türk ve Anadolu')} · Çevre: ${esc(v.cevre || 'Bozkır')} · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: ${esc(v.mitoloji || 'Türk')} · Çevre: ${esc(v.cevre || 'Bozkır')} · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul>${v.kancalar.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara">${v.kancalar.map((k, i) => `<li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">${i + 1}</span><p>${esc(k)}</p></li>`).join('')}</ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> ${esc(v.kaynak)}${v.kaynakUrl ? ` <a class="link" href="${esc(v.kaynakUrl)}" rel="noopener">Kaynağa git</a>` : ''}</p>
           ${v.kaynakUyari ? `<p class="efsane__saygi"><b>Kaynak uyarısı.</b> ${esc(v.kaynakUyari)}</p>` : ''}
           ${!v.kaynakUrl ? '<p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Yukarıdaki satır, konunun dayandığı derlemeleri gösterir; ilgili sayfa ya da madde tek tek doğrulanmadı.</p>' : /wikipedia.org/.test(v.kaynakUrl) ? '<p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>' : ''}
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows">${benzerler(v).map((b) => `<li><span class="rows__name"><a href="../${b.slug}/">${esc(b.ad)}</a></span><p>${esc(b.ozet)}</p><span class="rows__value">Zorluk ${zorluk(b.istatistik)}</span></li>`).join('')}</ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            ${onceki ? `<a class="btn btn--secondary" href="../${onceki.slug}/">Önceki: ${esc(onceki.ad)}</a>` : ''}
-            ${sonraki ? `<a class="btn btn--secondary" href="../${sonraki.slug}/">Sonraki: ${esc(sonraki.ad)}</a>` : ''}
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="${DISCORD}" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara">${benzerler(v).map((b) => `<li><a class="benzer-kart" href="../${b.slug}/"><span class="benzer-kart__zorluk">Zorluk ${zorluk(b.istatistik)}</span><b>${esc(b.ad)}</b><span class="benzer-kart__ozet">${esc(b.ozet)}</span></a></li>`).join('')}</ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        ${onceki ? `<a class="btn btn--secondary" href="../${onceki.slug}/">Önceki: ${esc(onceki.ad)}</a>` : ''}
+        ${sonraki ? `<a class="btn btn--secondary" href="../${sonraki.slug}/">Sonraki: ${esc(sonraki.ad)}</a>` : ''}
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="${R}index.html" aria-label="RPG Community, ana sayfa"><img src="${R}img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="${R}index.html#topluluk">Topluluk</a></li><li><a href="${R}bestiyer/">Bestiyer</a></li><li><a href="${R}kulliyat/">Külliyat</a></li><li><a href="${R}kulupler/">Kulüpler</a></li><li><a href="${R}duyurular/">Duyurular</a></li><li><a href="${R}rp-arsivi/">RP Arşivi</a></li><li><a href="${R}araclar/">Araçlar</a></li><li><a href="${R}araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="${R}araclar/ara/">Sitede Ara</a></li><li><a href="${R}site-haritasi/">Site Haritası</a></li><li><a href="${R}hakkinda/">Hakkında</a></li><li><a href="${R}gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="${R}index.html#topluluk">Topluluk</a></li><li><a href="${R}bestiyer/">Bestiyer</a></li><li><a href="${R}kulliyat/">Külliyat</a></li><li><a href="${R}kulupler/">Kulüpler</a></li><li><a href="${R}duyurular/">Duyurular</a></li><li><a href="${R}rp-arsivi/">RP Arşivi</a></li><li><a href="${R}araclar/">Araçlar</a></li><li><a href="${R}araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="${R}araclar/ara/">Sitede Ara</a></li><li><a href="${R}site-haritasi/">Site Haritası</a></li><li><a href="${R}hakkinda/">Hakkında</a></li><li><a href="${R}gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 RPG Community</span>
@@ -216,12 +241,38 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
 <script type="module" src="${R}assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '${R}assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '${R}assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = ${JSON.stringify(statMetin(v)).replace(/</g, '\\u003c')};
   const ad = ${JSON.stringify(v.ad).replace(/</g, '\\u003c')};
   const slug = ${JSON.stringify(v.slug).replace(/</g, '\\u003c')};
-  const alt = ${JSON.stringify(`${v.mitoloji || 'Türk ve Anadolu'} · ${v.cevre || 'Bozkır'} · Zorluk ${zorluk(v.istatistik)}`).replace(/</g, '\\u003c')};
+  const alt = ${JSON.stringify(`${v.mitoloji || 'Türk'} · ${v.cevre || 'Bozkır'} · Zorluk ${zorluk(v.istatistik)}`).replace(/</g, '\\u003c')};
   const ozet = ${JSON.stringify(v.ozet).replace(/</g, '\\u003c')};
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {
@@ -269,7 +320,7 @@ for (let i = 0; i < varliklar.length; i++) {
 {
   const govde = dizinGovde(varliklar, { esc, zorluk, DISCORD });
   const ozetVeri = varliklar.map((v) => ({
-    slug: v.slug, ad: v.ad, mitoloji: v.mitoloji || 'Türk ve Anadolu', cevre: v.cevre || 'Bozkır',
+    slug: v.slug, ad: v.ad, mitoloji: v.mitoloji || 'Türk', cevre: v.cevre || 'Bozkır',
     tur: v.istatistik.tur, zs: v.istatistik.zs, cp: v.istatistik.cp, hiz: v.istatistik.hiz,
     cr: zorluk(v.istatistik), yet: v.istatistik.yetenek, ozet: v.ozet,
     ey: (v.istatistik.eylemler || []).slice(0, 2).map(([a, m]) => a + ': ' + m),
@@ -292,7 +343,7 @@ function zorHapGuncelle() {
   for (const b of document.querySelectorAll('#b-zor-hap button[data-b-zor]')) {
     const sec = b.dataset.bZor === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
 document.getElementById('b-zor-hap')?.addEventListener('click', (e) => {
@@ -307,6 +358,7 @@ function suz() {
   const m = mEl ? mEl.value : 'hepsi';
   const c = cEl ? cEl.value : 'hepsi';
   const z = zEl.value;
+  const aktif = !!(q || m !== 'hepsi' || c !== 'hepsi' || z !== 'hepsi');
   let toplam = 0;
   for (const b of bolumler) {
     let g = 0;
@@ -320,7 +372,12 @@ function suz() {
       li.hidden = !ok;
       if (ok) { g++; toplam++; }
     }
-    b.hidden = g === 0;
+    b.hidden = !aktif || g === 0; // varlık listesi yalnızca arama ya da süzgeç açıkken görünür (kategori kartlarını tekrarlamasın)
+    for (const d of b.querySelectorAll('details.bestiyer-grup')) {
+      const n = d.querySelectorAll('.rows > li:not([hidden])').length;
+      d.hidden = n === 0;
+      if (aktif) d.open = n > 0;
+    }
   }
   sonucEl.textContent = (q || m !== 'hepsi' || c !== 'hepsi' || z !== 'hepsi') ? (toplam ? toplam + ' varlık eşleşti.' : 'Eşleşen varlık bulunamadı.') : '';
 }
@@ -406,11 +463,11 @@ cizKiyas();
 
 // ---- 11 Mitoloji kategori alt sayfası: bestiyer/mitoloji/<slug>/index.html
 {
-  const mitolojiler = [...new Set(varliklar.map((v) => v.mitoloji || 'Türk ve Anadolu'))];
+  const mitolojiler = [...new Set(varliklar.map((v) => v.mitoloji || 'Türk'))];
   for (const m of mitolojiler) {
     const slug = mitolojiSlug(m);
     const liste = varliklar
-      .filter((v) => (v.mitoloji || 'Türk ve Anadolu') === m)
+      .filter((v) => (v.mitoloji || 'Türk') === m)
       .sort((a, b) => zSayi(b) - zSayi(a) || a.ad.localeCompare(b.ad, 'tr'));
     const diger = mitolojiler.filter((x) => x !== m)
       .map((x) => `<a class="btn btn--secondary" href="../${mitolojiSlug(x)}/">${esc(x)}</a>`).join(' ');
@@ -423,9 +480,46 @@ cizKiyas();
         <p class="t-lead">${esc(MITOLOJI_OZET[m] || `${m} mitolojisinden D&D 5e uyumlu özgün varlıklar.`)}</p>
         ${mitolojiFoto(m)}
       </div>
-      <ul class="rows">
-        ${liste.map((v) => `<li><span class="rows__name"><a href="../../${v.slug}/">${esc(v.ad)}</a>${v.kaynakUyari ? ' <span class="rozet-uyari" title="Kaynak doğrulanamadı">Kaynak doğrulanamadı</span>' : ''}</span><p>${esc(v.ozet)} <span class="muted">(${esc(v.cevre || 'Bozkır')})</span></p><span class="rows__value">Zorluk ${zorluk(v.istatistik)}</span></li>`).join('\n        ')}
+      <div class="ui ui-panel" style="padding: var(--s-4); margin-bottom: var(--s-4);">
+        <div class="btn-row sis-gecis" id="mit-cevre-hap" role="group" aria-label="Çevreye göre süz" style="margin-bottom: var(--s-2);">
+          <button type="button" class="btn btn--primary" data-cevre="hepsi" aria-pressed="true">Tümü (${liste.length})</button>
+          ${[...new Set(liste.map((v) => v.cevre || 'Bozkır'))].sort((a, b) => a.localeCompare(b, 'tr')).map((c) => {
+            const n = liste.filter((v) => (v.cevre || 'Bozkır') === c).length;
+            return `<button type="button" class="btn btn--secondary" data-cevre="${esc(c)}" aria-pressed="false">${esc(c)} (${n})</button>`;
+          }).join('')}
+        </div>
+        <div class="btn-row sis-gecis" id="mit-zor-hap" role="group" aria-label="Zorluğa göre süz" style="margin-bottom: var(--s-3);">
+          <button type="button" class="btn btn--primary" data-zor="hepsi" aria-pressed="true">Tüm Zorluklar</button>
+          <button type="button" class="btn btn--secondary" data-zor="dusuk" aria-pressed="false">Düşük (CR ≤ 3)</button>
+          <button type="button" class="btn btn--secondary" data-zor="orta" aria-pressed="false">Orta (CR 4–6)</button>
+          <button type="button" class="btn btn--secondary" data-zor="yuksek" aria-pressed="false">Boss (CR 7+)</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <label for="mit-ara" class="skip-link">Varlık ara</label>
+          <input id="mit-ara" type="search" autocomplete="off" placeholder="Varlık adı veya özellik ara..." aria-label="Varlık ara" style="flex:1 1 220px;min-height:40px;padding:0 12px;border-radius:var(--r-md);border:1px solid var(--line,rgba(241,239,236,.22));background:var(--p-bg);color:var(--p-ink);font:inherit;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="t-small muted" id="mit-sayac">${liste.length} varlık</span>
+            <button type="button" class="btn btn--secondary" id="mit-rastgele" style="min-height:38px;padding:0 14px;font-size:13px;">Rastgele Varlık →</button>
+          </div>
+        </div>
+      </div>
+      <ul class="varlik-grid" id="mit-grid">
+        ${liste.map((v) => {
+          const vFoto = `img/varlik/${v.slug}.jpg`;
+          const fotoVar = existsSync(vFoto);
+          const cev = v.cevre || 'Bozkır';
+          const crNum = zSayi(v);
+          const crTxt = zorluk(v.istatistik);
+          const kapak = fotoVar
+            ? `<div class="vk-kapak"><img src="../../../${vFoto}" alt="${esc(v.ad)}" width="400" height="240" loading="lazy"></div>`
+            : `<div class="vk-kapak vk-kapak--mono" data-cevre="${esc(cev)}"><span class="vk-mono" aria-hidden="true">${esc(v.ad.charAt(0).toUpperCase())}</span></div>`;
+          return `<li data-cevre="${esc(cev)}" data-zor="${crNum}" data-ad="${esc(v.ad + ' ' + v.ozet + ' ' + cev)}"><a class="varlik-kart varlik-kart--kapak" href="../../${v.slug}/">${kapak}<div class="vk-govde"><span class="varlik-kart__ust"><b>${esc(v.ad)}</b><span class="varlik-kart__rozet">CR ${crTxt}</span></span><span class="t-small muted">${esc(cev)}</span></div></a></li>`;
+        }).join('\n        ')}
       </ul>
+      <div class="btn-row" id="mit-sayfalama" style="margin-top: var(--s-4);" hidden>
+        <button type="button" class="btn btn--primary" id="mit-daha">12 daha göster</button>
+        <button type="button" class="btn btn--secondary" id="mit-tumu">Tümünü göster</button>
+      </div>
       <div style="margin-top: var(--s-6);">
         <h2>Diğer mitoloji kategorileri</h2>
         <div class="btn-row" style="margin-top: var(--s-3);">${diger}</div>
@@ -433,8 +527,61 @@ cizKiyas();
     </div>
   </section>
 </main>`;
+    const mitBetik = `<script type="module">
+const grid = document.getElementById('mit-grid');
+const ara = document.getElementById('mit-ara');
+const sayac = document.getElementById('mit-sayac');
+const ogeler = [...(grid?.children || [])];
+let cev = 'hepsi', zor = 'hepsi';
+const katla = (x) => String(x || '').replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı:'i', İ:'i', ş:'s', Ş:'s', ğ:'g', Ğ:'g', ü:'u', Ü:'u', ö:'o', Ö:'o', ç:'c', Ç:'c' }[c])).toLowerCase().trim();
+let limit = 12;
+const sayfaBar = document.getElementById('mit-sayfalama');
+const btnDaha = document.getElementById('mit-daha');
+function suz() {
+  const q = katla(ara?.value);
+  const filtreAktif = !!(q || cev !== 'hepsi' || zor !== 'hepsi');
+  const eslesen = [];
+  for (const li of ogeler) {
+    const z = Number(li.dataset.zor) || 0;
+    const cOk = cev === 'hepsi' || li.dataset.cevre === cev;
+    const zOk = zor === 'hepsi' || (zor === 'dusuk' && z <= 3) || (zor === 'orta' && z >= 4 && z <= 6) || (zor === 'yuksek' && z >= 7);
+    const qOk = !q || katla(li.dataset.ad).includes(q);
+    if (cOk && zOk && qOk) eslesen.push(li);
+    else li.hidden = true;
+  }
+  const goster = filtreAktif ? eslesen.length : Math.min(limit, eslesen.length);
+  eslesen.forEach((li, i) => { li.hidden = i >= goster; });
+  if (sayac) sayac.textContent = goster < eslesen.length ? goster + ' / ' + eslesen.length + ' varlık gösteriliyor' : eslesen.length + ' varlık';
+  if (sayfaBar) {
+    sayfaBar.hidden = filtreAktif || goster >= eslesen.length;
+    if (btnDaha) btnDaha.textContent = Math.min(12, eslesen.length - goster) + ' daha göster';
+  }
+}
+btnDaha?.addEventListener('click', () => { limit += 12; suz(); });
+document.getElementById('mit-tumu')?.addEventListener('click', () => { limit = ogeler.length; suz(); });
+suz();
+document.getElementById('mit-cevre-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-cevre]'); if (!b) return;
+  cev = b.dataset.cevre;
+  for (const x of e.currentTarget.querySelectorAll('button')) { const ok = x === b; x.className = 'btn ' + (ok ? 'btn--primary' : 'btn--secondary'); x.setAttribute('aria-pressed', ok ? 'true' : 'false'); }
+  suz();
+});
+document.getElementById('mit-zor-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-zor]'); if (!b) return;
+  zor = b.dataset.zor;
+  for (const x of e.currentTarget.querySelectorAll('button')) { const ok = x === b; x.className = 'btn ' + (ok ? 'btn--primary' : 'btn--secondary'); x.setAttribute('aria-pressed', ok ? 'true' : 'false'); }
+  suz();
+});
+ara?.addEventListener('input', suz);
+document.getElementById('mit-rastgele')?.addEventListener('click', () => {
+  const acik = ogeler.filter((li) => !li.hidden);
+  const sec = acik[Math.floor(Math.random() * acik.length)];
+  const a = sec?.querySelector('a');
+  if (a) location.href = a.getAttribute('href');
+});
+</script>\n`;
     const kabuk3 = sayfa(liste[0], null, null)
-      .replace(/<script type="module">\nimport \{ mdIndir[\s\S]*?<\/script>\n/, '')
+      .replace(/<script type="module">\nimport \{ mdIndir[\s\S]*?<\/script>\n/, mitBetik)
       .replaceAll('../../', '../../../');
     const html = kabuk3
       .replace(/<main id="top">[\s\S]*<\/main>/, () => govde)
@@ -450,6 +597,6 @@ cizKiyas();
 
 // Ana sayfadaki "günün varlığı" kartı için küçük özet dosyası (tam veri 200 KB+)
 writeFileSync(new URL('data/gunun-varliklari.json', import.meta.url), JSON.stringify(varliklar.filter((v) => !v.kaynakUyari).map((v) => ({
-  slug: v.slug, ad: v.ad, mitoloji: v.mitoloji || 'Türk ve Anadolu', tur: v.istatistik.tur, ozet: v.ozet,
+  slug: v.slug, ad: v.ad, mitoloji: v.mitoloji || 'Türk', tur: v.istatistik.tur, ozet: v.ozet,
   zs: v.istatistik.zs.split(' ')[0], cp: v.istatistik.cp.split(' ')[0], zorluk: zorluk(v.istatistik),
 }))));

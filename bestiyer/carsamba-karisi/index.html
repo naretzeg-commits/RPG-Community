@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Çarşamba Karısı: Türk ve Anadolu mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Çarşamba Karısı: Türk mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Anadolu ve Karadeniz folklorunda Çarşamba geceleri yarım bırakılan işlere kızan gece varlığı.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Çarşamba Karısı: Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/carsamba-karisi/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/carsamba-karisi/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Çarşamba Karısı: Türk ve Anadolu mitolojisi","description":"Anadolu ve Karadeniz folklorunda Çarşamba geceleri yarım bırakılan işlere kızan gece varlığı.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/carsamba-karisi/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Çarşamba Karısı: Türk ve Anadolu mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/carsamba-karisi/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Çarşamba Karısı: Türk mitolojisi","description":"Anadolu ve Karadeniz folklorunda Çarşamba geceleri yarım bırakılan işlere kızan gece varlığı.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/carsamba-karisi/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Çarşamba Karısı: Türk mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/carsamba-karisi/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,10 +79,11 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu</a></p>
-          <h1 id="h">Çarşamba Karısı: Türk ve Anadolu mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk/">Türk</a></p>
+          <h1 id="h">Çarşamba Karısı: Türk mitolojisi</h1>
           <p class="t-lead">Anadolu ve Karadeniz folklorunda Çarşamba geceleri yarım bırakılan işlere kızan gece varlığı.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--turk-ve-anadolu" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/carsamba-karisi.jpg" alt="Çarşamba Karısı illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Çarşamba Karısı (Art by <a class="link" href="https://www.deviantart.com/leenahill/art/Baba-Yaga-and-the-Magic-Swan-Geese-561426643" target="_blank" rel="noopener">LeenaHill</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>2</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>13</dd></div>
@@ -91,14 +93,24 @@
           <p>Başta Karadeniz olmak üzere Anadolu&#39;nun çeşitli yörelerinde anlatılan Çarşamba Karısı, dağınık uzun saçlı, ürkütücü bir gece varlığıdır. Halk inançlarına göre Çarşamba akşamı yarım bırakılan ev işlerine, özellikle akşam vakti eğrilen yüne veya dökülen sıcak suya kızar.</p>
           <p>Bazı anlatılarda çocukları korkutmak, bazı anlatılarda ise ev düzenini ve akşam saatlerinde su/ateş adabını hatırlatmak için anılır.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Çarşamba Karısı</h2>
 <p class="statblock__type">Orta boy peri, kaotik tarafsız</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>13</dd></div><div><dt>Can puanı</dt><dd>44 (8d8 + 8)</dd></div><div><dt>Hız</dt><dd>9 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>11</dd></div><div><dt>ÇEV</dt><dd>15</dd></div><div><dt>DAY</dt><dd>12</dd></div><div><dt>ZEK</dt><dd>12</dd></div><div><dt>BİL</dt><dd>14</dd></div><div><dt>KAR</dt><dd>14</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>13</dd></div><div><dt>Can puanı</dt><dd>44 (<button type="button" class="hz-chip" data-hz-zar="8d8+8" data-hz-ad="Çarşamba Karısı · Can Zarı">8d8 + 8</button>)</dd></div><div><dt>Hız</dt><dd>9 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="44">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 44/44</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Çarşamba Karısı · İnisiyatif">İnisiyatif +2</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+0" data-hz-ad="Çarşamba Karısı · GÜÇ Testi">11</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Çarşamba Karısı · ÇEV Testi">15</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Çarşamba Karısı · DAY Testi">12</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Çarşamba Karısı · ZEK Testi">12</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Çarşamba Karısı · BİL Testi">14</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Çarşamba Karısı · KAR Testi">14</button></dd></div></dl>
 <p><b>Beceriler.</b> Gizlilik +4, Gözdağı +4</p><p><b>Duyular.</b> Karanlık görüş 18 m, Pasif Algı 12</p><p><b>Zorluk.</b> 2 (450 TP)</p>
 <h3>Özellikler</h3><p><b>Gece Gölgesi.</b> Loş ışıkta veya karanlıkta ek eylemle saklanabilir.</p>
-<h3>Eylemler</h3><p><b>Düğümleyen Pençe.</b> Yakın dövüş silah saldırısı: isabet +4, erişim 1,5 m, tek hedef. İsabet: 9 (2d6 + 2) kesici hasar.</p><p><b>Korkunç Çığlık (günde 2 kez).</b> 9 m içindeki her canlı ZD 12 Bilgelik kurtarması yapar; başarısızsa 1 tur korkmuş olur ve tepki alamaz.</p>
+<h3>Eylemler</h3><p><b>Düğümleyen Pençe.</b> Yakın dövüş silah saldırısı: isabet +4, erişim 1,5 m, tek hedef. İsabet: 9 (<button type="button" class="hz-chip" data-hz-zar="2d6+2" data-hz-ad="Çarşamba Karısı · Düğümleyen Pençe">2d6 + 2</button>) kesici hasar.</p><p><b>Korkunç Çığlık (günde 2 kez).</b> 9 m içindeki her canlı ZD 12 Bilgelik kurtarması yapar; başarısızsa 1 tur korkmuş olur ve tepki alamaz.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -106,57 +118,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;carsamba-karisi&quot;,&quot;ad&quot;:&quot;Çarşamba Karısı&quot;,&quot;url&quot;:&quot;bestiyer/carsamba-karisi/&quot;,&quot;satirlar&quot;:[&quot;Türk ve Anadolu mitolojisi&quot;,&quot;Zorluk 2&quot;,&quot;ZS 13, CP 44, Hız 9 m&quot;],&quot;ozet&quot;:&quot;Anadolu ve Karadeniz folklorunda Çarşamba geceleri yarım bırakılan işlere kızan gece varlığı.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;carsamba-karisi&quot;,&quot;ad&quot;:&quot;Çarşamba Karısı&quot;,&quot;url&quot;:&quot;bestiyer/carsamba-karisi/&quot;,&quot;satirlar&quot;:[&quot;Türk mitolojisi&quot;,&quot;Zorluk 2&quot;,&quot;ZS 13, CP 44, Hız 9 m&quot;],&quot;ozet&quot;:&quot;Anadolu ve Karadeniz folklorunda Çarşamba geceleri yarım bırakılan işlere kızan gece varlığı.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=carsamba-karisi">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Türk ve Anadolu · Çevre: Deniz ve Su · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Türk · Çevre: Deniz ve Su · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Köyde üç haftadır yalnızca Çarşamba geceleri ahır kapıları açılıyor ve tezgâhlardaki ipler düğümleniyor.</li><li>Bir değirmenci Çarşamba gecesi çalışmakta ısrar ettikten sonra değirmenin taşı kendi kendine ters dönmeye başlıyor.</li><li>Çarşamba Karısı&#39;nı kovmak değil, köyün unuttuğu eski bir adağı yerine getirip onu sakinleştirmek gerekiyor.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Köyde üç haftadır yalnızca Çarşamba geceleri ahır kapıları açılıyor ve tezgâhlardaki ipler düğümleniyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir değirmenci Çarşamba gecesi çalışmakta ısrar ettikten sonra değirmenin taşı kendi kendine ters dönmeye başlıyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Çarşamba Karısı&#39;nı kovmak değil, köyün unuttuğu eski bir adağı yerine getirip onu sakinleştirmek gerekiyor.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Pertev Naili Boratav, 100 Soruda Türk Folkloru; Anadolu halk inançları. <a class="link" href="https://tr.wikipedia.org/wiki/%C3%87ar%C5%9Famba_kar%C4%B1s%C4%B1" rel="noopener">Kaynağa git</a></p>
           
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Bağlantı, konunun genel tanımı için Vikipedi maddesine gider; künyedeki kitaplar tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../itbarak/">İtbarak</a></span><p>Oğuz Kağan Destanı&#39;nda geçen, köpek başlı ve insan gövdeli kuzey savaşçısı.</p><span class="rows__value">Zorluk 2</span></li><li><span class="rows__name"><a href="../kamos/">Kamos</a></span><p>Anadolu ve Türk halk inançlarında uyuyanların göğsüne çöküp nefesini daraltan kâbus ruhu.</p><span class="rows__value">Zorluk 2</span></li><li><span class="rows__name"><a href="../kappa/">Kappa</a></span><p>Japon nehirlerinde yaşayan, sırtı kaplumbağa kabuklu, başındaki su çukuru boşalınca güçsüzleşen su yokaisi.</p><span class="rows__value">Zorluk 2</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../dag-iyesi/">Önceki: Dağ İyesi</a>
-            <a class="btn btn--secondary" href="../sangal/">Sonraki: Sangal</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../itbarak/"><span class="benzer-kart__zorluk">Zorluk 2</span><b>İtbarak</b><span class="benzer-kart__ozet">Oğuz Kağan Destanı&#39;nda geçen, köpek başlı ve insan gövdeli kuzey savaşçısı.</span></a></li><li><a class="benzer-kart" href="../kamos/"><span class="benzer-kart__zorluk">Zorluk 2</span><b>Kamos</b><span class="benzer-kart__ozet">Anadolu ve Türk halk inançlarında uyuyanların göğsüne çöküp nefesini daraltan kâbus ruhu.</span></a></li><li><a class="benzer-kart" href="../kappa/"><span class="benzer-kart__zorluk">Zorluk 2</span><b>Kappa</b><span class="benzer-kart__ozet">Japon nehirlerinde yaşayan, sırtı kaplumbağa kabuklu, başındaki su çukuru boşalınca güçsüzleşen su yokaisi.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../dag-iyesi/">Önceki: Dağ İyesi</a>
+        <a class="btn btn--secondary" href="../sangal/">Sonraki: Sangal</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -168,12 +172,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Çarşamba Karısı (Orta boy peri, kaotik tarafsız)\nZS: 13 · CP: 44 (8d8 + 8) · Hız: 9 m\nGÜÇ 11 | ÇEV 15 | DAY 12 | ZEK 12 | BİL 14 | KAR 14\nBeceriler: Gizlilik +4, Gözdağı +4\nDuyular: Karanlık görüş 18 m, Pasif Algı 12\nZorluk: 2 (450 TP)\n\nÖzellikler\n- Gece Gölgesi: Loş ışıkta veya karanlıkta ek eylemle saklanabilir.\n\nEylemler\n- Düğümleyen Pençe: Yakın dövüş silah saldırısı: isabet +4, erişim 1,5 m, tek hedef. İsabet: 9 (2d6 + 2) kesici hasar.\n- Korkunç Çığlık (günde 2 kez): 9 m içindeki her canlı ZD 12 Bilgelik kurtarması yapar; başarısızsa 1 tur korkmuş olur ve tepki alamaz.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Çarşamba Karısı";
   const slug = "carsamba-karisi";
-  const alt = "Türk ve Anadolu · Deniz ve Su · Zorluk 2";
+  const alt = "Türk · Deniz ve Su · Zorluk 2";
   const ozet = "Anadolu ve Karadeniz folklorunda Çarşamba geceleri yarım bırakılan işlere kızan gece varlığı.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

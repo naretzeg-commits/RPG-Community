@@ -51,6 +51,16 @@ function ciz() {
       : '<p>Sol paneldeki "+ ..." düğmelerinden dilediğin kadar içerik üretip bu çalışma dosyasına ekleyebilirsin.</p>');
 }
 
+document.getElementById('cm-hepsi')?.addEventListener('click', () => {
+  for (const tur of ['kanca', 'kasaba', 'dukkan', 'npc', 'yolculuk']) {
+    const b = uret(tur);
+    if (b) bloklar.push(b);
+  }
+  kaydet();
+  ciz();
+  $('cm-durum').textContent = '5 blokluk tam oturum paketi çalışma dosyasına eklendi.';
+});
+
 document.addEventListener('click', (e) => {
   const ekle = e.target.closest('button[data-ekle]');
   if (ekle) {

@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 $('y-arazi').innerHTML = ARAZILER.map((a) => `<option value="${a}">${a}</option>`).join('');
 $('y-mevsim').innerHTML = MEVSIMLER.map((m) => `<option value="${m}">${m}</option>`).join('');
 if ($('y-arazi-hap')) {
-  $('y-arazi-hap').innerHTML = ARAZILER.map((a, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-y-arazi="${a}" aria-selected="${i === 0 ? 'true' : 'false'}">${a}</button>`).join('');
+  $('y-arazi-hap').innerHTML = ARAZILER.map((a, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-y-arazi="${a}" aria-pressed="${i === 0 ? 'true' : 'false'}">${a}</button>`).join('');
   $('y-arazi-hap').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-y-arazi]');
     if (!b) return;
@@ -27,7 +27,7 @@ function hapGuncelle() {
   for (const b of document.querySelectorAll('#y-arazi-hap button[data-y-arazi]')) {
     const sec = b.dataset.yArazi === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
 function uret() {

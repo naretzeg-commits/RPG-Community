@@ -56,36 +56,66 @@ const DAL_KISA = {
   'Solo RPG ve LARP': 'SOLO / LARP',
 };
 
-function kapakSvg(x) {
-  const [c1, c2, c3] = TEMA_RENK[x.tema] || TEMA_RENK.Evrensel;
-  const dalEtiket = DAL_KISA[x.dal] || 'RPG';
-  const simge = x.dal === 'Masaüstü FRP'
-    ? `<polygon points="278,16 304,31 304,61 278,76 252,61 252,31" fill="none" stroke="${c3}" stroke-width="2" opacity="0.75"/><polygon points="278,26 296,56 260,56" fill="none" stroke="${c3}" stroke-width="1.5" opacity="0.5"/>`
-    : x.dal === 'Bilgisayar ve Konsol RPG'
-      ? `<rect x="246" y="24" width="60" height="40" rx="8" fill="none" stroke="${c3}" stroke-width="2" opacity="0.75"/><circle cx="264" cy="44" r="6" fill="none" stroke="${c3}" stroke-width="1.5"/><circle cx="290" cy="40" r="3" fill="${c3}"/><circle cx="296" cy="48" r="3" fill="${c3}"/>`
-      : x.dal === 'Yazılı RP'
-        ? `<path d="M254 68 L298 24 M284 24 L298 24 L298 38 M250 72 L262 66" stroke="${c3}" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>`
-        : `<circle cx="278" cy="46" r="24" fill="none" stroke="${c3}" stroke-width="2" opacity="0.7"/><path d="M278 22 L283 41 L302 46 L283 51 L278 70 L273 51 L254 46 L273 41 Z" fill="${c3}" opacity="0.45"/>`;
-  return `<svg class="kul-kapak" viewBox="0 0 320 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="g-${esc(x.id)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-    <rect width="320" height="92" fill="url(#g-${esc(x.id)})"/>
-    ${simge}
-    <text x="16" y="34" fill="#f1efec" font-family="ui-monospace,monospace" font-size="11" letter-spacing="1.2" opacity="0.85">${esc(dalEtiket)}</text>
-    <text x="16" y="64" fill="#ffffff" font-family="system-ui,sans-serif" font-size="20" font-weight="700">${esc(x.yil)}</text>
-  </svg>`;
+const STEAM_KAPAK = new Set([
+  'baldurs-gate-3', 'disco-elysium', 'planescape-torment', 'divinity-os2', 'fallout-new-vegas',
+  'morrowind', 'skyrim', 'witcher-3', 'dragon-age-origins', 'mass-effect', 'pillars-of-eternity',
+  'pathfinder-wotr', 'elden-ring', 'chrono-trigger', 'persona-5', 'final-fantasy-6', 'gothic',
+  'mount-and-blade', 'kingdom-come', 'kotor', 'baldurs-gate-1-2', 'fallout-1-2', 'neverwinter-nights',
+  'arcanum', 'vtm-bloodlines', 'cyberpunk-2077', 'dark-souls', 'final-fantasy-7', 'undertale',
+  'pentiment', 'kenshi', 'gta-rp-fivem',
+]);
+
+const OZEL_KAPAK = {
+  'dnd-5e': 'img/foto/duyuru-masa.jpg',
+  'pathfinder-2e': 'img/foto/pf2e-kopru.jpg',
+  'call-of-cthulhu': 'img/foto/sahne-fener.jpg',
+  'vampire-v5': 'img/foto/sahne-kulup.jpg',
+  'blades-in-the-dark': 'img/foto/gece-sokak-k.jpg',
+  'fate-condensed': 'img/foto/galata-kule.jpg',
+  cairn: 'img/foto/tema-korku-k.jpg',
+  ironsworn: 'img/foto/ilk-oyun-kapak.jpg',
+  'warhammer-frp': 'img/foto/tema-karanlik-k.jpg',
+  'cyberpunk-red': 'img/foto/sahne-kulup.jpg',
+  shadowrun: 'img/foto/tema-bilimkurgu-k.jpg',
+  traveller: 'img/foto/tema-bilimkurgu-k.jpg',
+  'mork-borg': 'img/foto/sahne-kiler.jpg',
+  'savage-worlds': 'img/foto/dal-masaustu-k.jpg',
+  'alien-rpg': 'img/foto/tema-bilimkurgu-k.jpg',
+  symbaroum: 'img/foto/tema-korku-k.jpg',
+  shadowdark: 'img/foto/sahne-kiler.jpg',
+  'dungeon-world': 'img/foto/tema-fantezi-k.jpg',
+  gurps: 'img/foto/baslangic-kit.jpg',
+  starfinder: 'img/foto/tema-evrensel-k.jpg',
+  'werewolf-wta': 'img/foto/tema-korku-k.jpg',
+  'mage-mta': 'img/foto/tarihce-arsiv.jpg',
+  'ulke-rp': 'img/foto/tema-tarihsel-k.jpg',
+  'edebi-rp': 'img/foto/rp-arsiv.jpg',
+  'pbp-discord': 'img/foto/dal-yazili-k.jpg',
+  'forum-rp': 'img/foto/baslangic-kit.jpg',
+  tyov: 'img/foto/gece-sokak-k.jpg',
+  'salon-larp': 'img/foto/galata-cati.jpg',
+  'nordic-larp': 'img/foto/mit-iskandinav-k.jpg',
+};
+
+export function kapakYolu(x) {
+  if (STEAM_KAPAK.has(x.id)) return `img/kulliyat/${x.id}.jpg`;
+  return OZEL_KAPAK[x.id] || 'img/foto/tema-fantezi-k.jpg';
 }
 
-export function kulliyatKartHtml(x, durum = '') {
+export function kapakSvg(x, kok = '../') {
+  const yol = kapakYolu(x);
+  return `<div class="kul-kapak-sar"><img class="kul-kapak" src="${kok}${yol}" alt="${esc(x.ad)} kapak görseli" width="460" height="215" loading="lazy"><span class="kul-kapak-yil">${esc(x.yil)}</span></div>`;
+}
+
+export function kulliyatKartHtml(x, durum = '', kok = '../') {
   const oynadi = durum === 'oynadim';
   const listede = durum === 'listem';
   return `<li class="kul-kart">
-    <a href="${esc(x.id)}/" aria-label="${esc(x.ad)} detay sayfası">${kapakSvg(x)}</a>
+    <a href="${esc(x.id)}/" aria-label="${esc(x.ad)} detay sayfası, ${esc(x.yil)}">${kapakSvg(x, kok)}</a>
     <div class="kul-govde">
       <h3><a href="${esc(x.id)}/">${esc(x.ad)}</a></h3>
-      <p class="kul-ozet">${esc(x.ozet)}</p>
-      <p class="t-small muted" style="margin:0;">${esc(x.tema)} · ${esc(x.zorluk)}${x.acikLisans ? ' · Açık Lisans' : ''}</p>
+      <p class="t-small muted" style="margin:0;">${esc(x.tema)} · ${esc(x.zorluk)}${x.acikLisans ? ' · Ücretsiz' : ''}</p>
       <div class="kul-alt">
-        <a class="btn btn--secondary" href="${esc(x.id)}/">Detay</a>
         <button type="button" class="btn ${oynadi ? 'btn--primary' : 'btn--secondary'}" data-oynadim="${esc(x.id)}">${oynadi ? 'Oynadım ✓' : 'Oynadım'}</button>
         <button type="button" class="btn ${listede ? 'btn--primary' : 'btn--secondary'}" data-listem="${esc(x.id)}">${listede ? 'Listemde ✓' : 'Listem'}</button>
       </div>

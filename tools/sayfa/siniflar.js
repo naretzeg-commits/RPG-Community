@@ -3,7 +3,7 @@ import { ROLLER, sinifSuz, sinifKartHtml } from '../../assets/tools/siniflar.js'
 const $ = (id) => document.getElementById(id);
 $('sn-rol').innerHTML = ROLLER.map((r) => `<option value="${r}">${r}</option>`).join('');
 if ($('sn-rol-hap')) {
-  $('sn-rol-hap').innerHTML = ROLLER.map((r, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-sn-rol="${r}" aria-selected="${i === 0 ? 'true' : 'false'}">${r}</button>`).join('');
+  $('sn-rol-hap').innerHTML = ROLLER.map((r, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-sn-rol="${r}" aria-pressed="${i === 0 ? 'true' : 'false'}">${r}</button>`).join('');
 }
 
 function hapGuncelle() {
@@ -11,7 +11,7 @@ function hapGuncelle() {
   for (const b of document.querySelectorAll('#sn-rol-hap button[data-sn-rol]')) {
     const sec = b.dataset.snRol === v;
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-selected', sec ? 'true' : 'false');
+    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
   }
 }
 

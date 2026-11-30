@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <title>RP Masası</title>
+    <meta name="description" content="Yazılı RP masası: karakter, sahne, zar ve oturum notlarını tek yerde tut. Hesap gerekmez, veriler tarayıcında kalır.">
+    <link rel="icon" type="image/png" href="../../img/logo-96.png">
     
     <!-- Modern Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -449,12 +451,13 @@
         .tabs button.on { background: var(--ink); color: var(--bg-color); border-color: var(--ink); border-bottom: 4px solid var(--c, var(--ac)); }
 
         /* Sabit düğmeler */
-        .tabs.nav { flex-wrap: wrap; overflow: visible; }
+        .tabs.nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 8px; }
         #sg { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: 16px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; z-index: 5; }
         #rpg-back { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 16px; height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; z-index: 5; background: var(--pn); color: var(--ink); border: 1px solid var(--ln); border-radius: var(--ui-radius); text-decoration: none; font-size: 0.85rem; font-weight: 600; }
         #rpg-back:hover { border-color: var(--ac); color: var(--ac); }
         #app { padding-top: 72px; }
         #fab { position: fixed; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; font-size: 1.5rem; padding: 0; display: grid; place-items: center; z-index: 5; }
+        @media (max-width: 720px) { .tabs.nav, #fab { display: none !important; } }
 
         /* Menü ve modallar */
         #menu { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); display: none; z-index: 9; }

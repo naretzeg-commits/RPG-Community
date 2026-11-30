@@ -50,94 +50,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/harita/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -159,16 +71,16 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../">Araçlar</a></div>
     </nav>
-    <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
+    <div class="nav__actions"><a class="btn btn--primary btn--discord" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 <main id="top">
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
+      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sahne/fate-galata.jpg" alt="D&amp;D harita üretici: zindan, han, kale, orman | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://www.deviantart.com/nuancedreality/art/The-Clockwork-Citadel-1276718073" target="_blank" rel="noopener">NuancedReality (DeviantArt)</a></figcaption></figure>
       <div class="grid grid--top">
         <div class="span-6 prose">
           <h1 id="h">D&amp;D harita üretici</h1>
@@ -188,30 +100,35 @@
             <p class="form__status" role="status" id="durum"></p>
           </form>
         </div>
-        <div class="span-6 start-7"><div id="harita-kart" aria-live="polite"></div></div>
+        <div class="span-6 start-7">
+          <div class="btn-row sis-gecis" style="margin-bottom: var(--s-2);" aria-label="Mini-VTT Token ve Sis araçları">
+            <button type="button" class="btn btn--secondary" id="vtt-ekle-oyuncu">+ Oyuncu Token</button>
+            <button type="button" class="btn btn--secondary" id="vtt-ekle-dusman">+ Düşman Token</button>
+            <button type="button" class="btn btn--secondary" id="vtt-sis">Savaş Sisi: Kapalı</button>
+            <button type="button" class="btn btn--secondary" id="vtt-temizle">Temizle</button>
+          </div>
+          <div id="vtt-sahne" style="position:relative;overflow:hidden;border-radius:var(--r-lg);user-select:none;touch-action:none;">
+            <div id="harita-kart" aria-live="polite"></div>
+            <div id="vtt-sis-katman" hidden title="Sisi açmak veya kapatmak için sol kenarı sürükle" style="position:absolute;inset:0 0 0 50%;background:rgba(10,10,12,.88);backdrop-filter:blur(6px);pointer-events:none;border-left:2px dashed var(--p-accent);"></div>
+            <div id="vtt-tokenler" style="position:absolute;inset:0;pointer-events:none;"></div>
+          </div>
+          <p class="t-small muted" style="margin-top:6px;">İpucu: Eklediğin tokenları harita üzerinde fare veya parmakla sürükleyebilirsin.</p>
+        </div>
       </div>
     </div>
   </section>
 </main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -255,6 +172,43 @@ async function uret() {
 }
 $('harita-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); uret(); });
 uret();
+
+// Mini-VTT: Sürükle-Bırak Token & Savaş Sisi (Pointer Events)
+let vttSayac = 0;
+const vttKutu = $('vtt-tokenler');
+const vttSahne = $('vtt-sahne');
+function tokenEkle(tur) {
+  vttSayac++;
+  const el = document.createElement('div');
+  const renk = tur === 'oyuncu' ? '#2563eb' : '#e4002b';
+  el.textContent = (tur === 'oyuncu' ? 'O' : 'D') + vttSayac;
+  el.style.cssText = 'position:absolute;left:' + (18 + (vttSayac * 7) % 60) + '%;top:' + (22 + (vttSayac * 9) % 50) + '%;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;background:' + renk + ';border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.6);cursor:grab;pointer-events:auto;transform:translate(-50%,-50%);';
+  el.setAttribute('title', 'Sürükle (çift tıkla: sil)');
+  el.addEventListener('dblclick', () => el.remove());
+  el.addEventListener('pointerdown', (ev) => {
+    el.setPointerCapture(ev.pointerId);
+    el.style.cursor = 'grabbing';
+    const move = (m) => {
+      const r = vttSahne.getBoundingClientRect();
+      const x = Math.min(96, Math.max(4, ((m.clientX - r.left) / r.width) * 100));
+      const y = Math.min(96, Math.max(4, ((m.clientY - r.top) / r.height) * 100));
+      el.style.left = x + '%';
+      el.style.top = y + '%';
+    };
+    const up = () => { el.style.cursor = 'grab'; el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); };
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerup', up);
+  });
+  vttKutu.appendChild(el);
+}
+$('vtt-ekle-oyuncu')?.addEventListener('click', () => tokenEkle('oyuncu'));
+$('vtt-ekle-dusman')?.addEventListener('click', () => tokenEkle('dusman'));
+$('vtt-temizle')?.addEventListener('click', () => { vttKutu.innerHTML = ''; vttSayac = 0; const kat = $('vtt-sis-katman'); if (kat) { kat.hidden = true; $('vtt-sis').textContent = 'Savaş Sisi: Kapalı'; } });
+$('vtt-sis')?.addEventListener('click', () => {
+  const kat = $('vtt-sis-katman');
+  kat.hidden = !kat.hidden;
+  $('vtt-sis').textContent = kat.hidden ? 'Savaş Sisi: Kapalı' : 'Savaş Sisi: Açık';
+});
 </script>
 <script type="module" src="../../assets/system.js"></script>
 <script type="module" src="../../assets/motion/motion.js"></script>

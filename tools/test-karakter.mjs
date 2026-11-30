@@ -83,7 +83,7 @@ assert.equal(ekipmanHesapla('savasci', [0, 0, 0, 0], 3, 0).zs, 18, 'zincir 16 (�
 assert.equal(ekipmanHesapla('savasci', [0, 1, 0, 0], 3, 0).zs, 16, 'zincir, kalkansız');
 assert.equal(ekipmanHesapla('savasci', [1, 1, 0, 0], 3, 0).zs, 14, 'deri 11 + ÇEV 3, kalkansız');
 assert.equal(ekipmanHesapla('sovalye', [0, 0, 0], 0, 0).zs, 18, 'zincir 16 + kalkan 2');
-assert.equal(ekipmanHesapla('sovalye', [1, 0, 0], 0, 0).zs, 16, 'kalkansız şövalye');
+assert.equal(ekipmanHesapla('sovalye', [1, 0, 0], 0, 0).zs, 16, 'kalkansız Paladin');
 assert.equal(ekipmanHesapla('barbar', [0, 0], 2, 3).zs, 15, 'zırhsız: 10 + ÇEV + DAY');
 assert.equal(ekipmanHesapla('kesis', [0, 0], 3, 2).zs, 15, 'keşiş: 10 + ÇEV + BİL');
 assert.equal(ekipmanHesapla('rahip', [1, 0, 0], 2, 0).zs, 15, 'deri 13 + kalkan 2');

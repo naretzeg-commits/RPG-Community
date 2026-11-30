@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const izinliAnahtar = (k) => k.startsWith('rpgcommunity-') || k === 'rpm1';
+const izinliAnahtar = (k) => k.startsWith('rpgcommunity-') || k.startsWith('rpgc.') || k === 'rpm1';
 
 function tara() {
   const kayitlar = {};

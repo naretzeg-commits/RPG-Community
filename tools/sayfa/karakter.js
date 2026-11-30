@@ -2,7 +2,10 @@ import { IRKLAR, SINIFLAR, BECERILER, YETENEKLER, bul, standartDagit, rastgeleDa
 import { EKIPMAN, buyuSecenekleri } from '../../assets/tools/karakter-ekipman.js';
 import { RENK, satirlaraBol, zeminCiz, kilimCiz, pngIndir, dosyaAdi } from '../../assets/tools/kart-ciz.js';
 
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+
 const $ = (id) => document.getElementById(id);
+hizliZarBagla($('kk-kart'));
 const rng = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -228,4 +231,12 @@ $('kk-png').addEventListener('click', () => {
   if (!son) return;
   pngIndir(kartCiz(son), 'karakter-' + dosyaAdi(son.ad, 'adsiz'));
   $('kk-durum').textContent = 'Karakter kartı indirildi.';
+});
+
+document.getElementById('kk-ai-oyna')?.addEventListener('click', () => {
+  const ad = document.getElementById('kk-ad')?.value.trim() || 'Kahraman';
+  const irk = document.getElementById('kk-irk')?.selectedOptions?.[0]?.textContent || '';
+  const sinif = document.getElementById('kk-sinif')?.selectedOptions?.[0]?.textContent || '';
+  const tam = [ad, [irk, sinif].filter(Boolean).join(' ')].filter(Boolean).join(' — ');
+  location.href = '../ilk-oyun/?karakter=' + encodeURIComponent(tam);
 });

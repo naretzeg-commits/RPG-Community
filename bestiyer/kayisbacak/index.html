@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kayışbacak: Türk ve Anadolu mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Kayışbacak: Türk mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Anadolu folklorunda yolcuların sırtına binip bacaklarını kayış gibi boynuna dolayan kurnaz varlık.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kayışbacak: Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/kayisbacak/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/kayisbacak/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Kayışbacak: Türk ve Anadolu mitolojisi","description":"Anadolu folklorunda yolcuların sırtına binip bacaklarını kayış gibi boynuna dolayan kurnaz varlık.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/kayisbacak/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Kayışbacak: Türk ve Anadolu mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/kayisbacak/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Kayışbacak: Türk mitolojisi","description":"Anadolu folklorunda yolcuların sırtına binip bacaklarını kayış gibi boynuna dolayan kurnaz varlık.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/kayisbacak/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Kayışbacak: Türk mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/kayisbacak/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,10 +79,11 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu</a></p>
-          <h1 id="h">Kayışbacak: Türk ve Anadolu mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk/">Türk</a></p>
+          <h1 id="h">Kayışbacak: Türk mitolojisi</h1>
           <p class="t-lead">Anadolu folklorunda yolcuların sırtına binip bacaklarını kayış gibi boynuna dolayan kurnaz varlık.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--turk-ve-anadolu" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/kayisbacak.jpg" alt="Kayışbacak illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Kayışbacak (Art by <a class="link" href="https://www.deviantart.com/nerva1/art/Swamp-Sirens-956590894" target="_blank" rel="noopener">Nerva1</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>3</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>13</dd></div>
@@ -91,14 +93,24 @@
           <p>Anadolu anlatılarında Kayışbacak, ıssız yollarda yaşlı veya yaralı bir gezgin kılığında yardım isteyen, sırtına binince bacakları deri kayış gibi uzayıp kurbanı boğmaya çalışan tehlikeli bir varlıktır.</p>
           <p>Kurbanını yönlendirip uçurumlara ya da bataklıklara sürmeye çalışır; yalnızca ateş, keskin demir ya da kurnaz bir şaşırtmacayla sırttan düşürülebilir.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Kayışbacak</h2>
 <p class="statblock__type">Orta boy canavar, kaotik kötü</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>13</dd></div><div><dt>Can puanı</dt><dd>58 (9d8 + 18)</dd></div><div><dt>Hız</dt><dd>9 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>16</dd></div><div><dt>ÇEV</dt><dd>14</dd></div><div><dt>DAY</dt><dd>14</dd></div><div><dt>ZEK</dt><dd>10</dd></div><div><dt>BİL</dt><dd>12</dd></div><div><dt>KAR</dt><dd>13</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>13</dd></div><div><dt>Can puanı</dt><dd>58 (<button type="button" class="hz-chip" data-hz-zar="9d8+18" data-hz-ad="Kayışbacak · Can Zarı">9d8 + 18</button>)</dd></div><div><dt>Hız</dt><dd>9 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="58">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 58/58</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Kayışbacak · İnisiyatif">İnisiyatif +2</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Kayışbacak · GÜÇ Testi">16</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Kayışbacak · ÇEV Testi">14</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Kayışbacak · DAY Testi">14</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+0" data-hz-ad="Kayışbacak · ZEK Testi">10</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Kayışbacak · BİL Testi">12</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Kayışbacak · KAR Testi">13</button></dd></div></dl>
 <p><b>Duyular.</b> Karanlık görüş 18 m, Pasif Algı 11</p><p><b>Zorluk.</b> 3 (700 TP)</p>
 <h3>Özellikler</h3><p><b>Yalancı Kılık.</b> Sıradan yaşlı bir yolcu gibi görünebilir (ZD 14 Sezgi ile fark edilir).</p>
-<h3>Eylemler</h3><p><b>Kayış Kavrama.</b> Yakın dövüş: isabet +5, 3 m. İsabet: 10 (2d6 + 3) ezici hasar ve hedef kavranır (kaçış ZD 14).</p><p><b>Boğucu Sıkma.</b> Kavrıdığı hedefe otomatik 12 (2d8 + 3) ezici hasar verir.</p>
+<h3>Eylemler</h3><p><b>Kayış Kavrama.</b> Yakın dövüş: isabet +5, 3 m. İsabet: 10 (<button type="button" class="hz-chip" data-hz-zar="2d6+3" data-hz-ad="Kayışbacak · Kayış Kavrama">2d6 + 3</button>) ezici hasar ve hedef kavranır (kaçış ZD 14).</p><p><b>Boğucu Sıkma.</b> Kavrıdığı hedefe otomatik 12 (<button type="button" class="hz-chip" data-hz-zar="2d8+3" data-hz-ad="Kayışbacak · Boğucu Sıkma">2d8 + 3</button>) ezici hasar verir.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -106,57 +118,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;kayisbacak&quot;,&quot;ad&quot;:&quot;Kayışbacak&quot;,&quot;url&quot;:&quot;bestiyer/kayisbacak/&quot;,&quot;satirlar&quot;:[&quot;Türk ve Anadolu mitolojisi&quot;,&quot;Zorluk 3&quot;,&quot;ZS 13, CP 58, Hız 9 m&quot;],&quot;ozet&quot;:&quot;Anadolu folklorunda yolcuların sırtına binip bacaklarını kayış gibi boynuna dolayan kurnaz varlık.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;kayisbacak&quot;,&quot;ad&quot;:&quot;Kayışbacak&quot;,&quot;url&quot;:&quot;bestiyer/kayisbacak/&quot;,&quot;satirlar&quot;:[&quot;Türk mitolojisi&quot;,&quot;Zorluk 3&quot;,&quot;ZS 13, CP 58, Hız 9 m&quot;],&quot;ozet&quot;:&quot;Anadolu folklorunda yolcuların sırtına binip bacaklarını kayış gibi boynuna dolayan kurnaz varlık.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=kayisbacak">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Türk ve Anadolu · Çevre: Deniz ve Su · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Türk · Çevre: Deniz ve Su · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Dağ yolunda yardım isteyen yaşlı bir yolcu üç kervancıyı birden ortadan kaybetti.</li><li>Bir ulak boynunda derin kayış izleriyle köye sığındı; çantasındaki mektup hâlâ geçitte.</li><li>Gece konaklayan oyuncuların ateşine topallayan bir yabancı yaklaşıyor.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Dağ yolunda yardım isteyen yaşlı bir yolcu üç kervancıyı birden ortadan kaybetti.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir ulak boynunda derin kayış izleriyle köye sığındı; çantasındaki mektup hâlâ geçitte.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Gece konaklayan oyuncuların ateşine topallayan bir yabancı yaklaşıyor.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Pertev Naili Boratav, Türk Folkloru; Anadolu halk anlatıları.</p>
           <p class="efsane__saygi"><b>Kaynak uyarısı.</b> Bu varlığın anlatısı yalnızca halk sözlüğü niteliğindeki kaynaklarda bulundu. Akademik kaynaklarda &quot;kayış ayak&quot; adı, Dobruca Türklerinde loğusaya musallat olan bir yaratık olarak geçer; buradaki ayrıntılar doğrulanmadı.</p>
           <p class="t-small muted">Hikâye ve macera kancaları bu site için özgün yazıldı. Yukarıdaki satır, konunun dayandığı derlemeleri gösterir; ilgili sayfa ya da madde tek tek doğrulanmadı.</p>
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../adaro/">Adaro (Gökkuşağı Savaşçısı)</a></span><p>Güneş ışığının ve deniz serpintisinin buluştuğu yerde beliren, hızlı ve mızraklı kıyı ruhu.</p><span class="rows__value">Zorluk 3</span></li><li><span class="rows__name"><a href="../ahuizotl/">Ahuizotl</a></span><p>Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.</p><span class="rows__value">Zorluk 3</span></li><li><span class="rows__name"><a href="../alageyik/">Alageyik</a></span><p>Türk destanlarında ve Anadolu türkülerinde avcıyı sarp kayalıklara çeken gizemli kutsal geyik.</p><span class="rows__value">Zorluk 3</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../kamos/">Önceki: Kamos</a>
-            <a class="btn btn--secondary" href="../merkut/">Sonraki: Merküt (Gök Kartalı)</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../adaro/"><span class="benzer-kart__zorluk">Zorluk 3</span><b>Adaro (Gökkuşağı Savaşçısı)</b><span class="benzer-kart__ozet">Güneş ışığının ve deniz serpintisinin buluştuğu yerde beliren, hızlı ve mızraklı kıyı ruhu.</span></a></li><li><a class="benzer-kart" href="../ahuizotl/"><span class="benzer-kart__zorluk">Zorluk 3</span><b>Ahuizotl</b><span class="benzer-kart__ozet">Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.</span></a></li><li><a class="benzer-kart" href="../alageyik/"><span class="benzer-kart__zorluk">Zorluk 3</span><b>Alageyik</b><span class="benzer-kart__ozet">Türk destanlarında ve Anadolu türkülerinde avcıyı sarp kayalıklara çeken gizemli kutsal geyik.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../kamos/">Önceki: Kamos</a>
+        <a class="btn btn--secondary" href="../merkut/">Sonraki: Merküt (Gök Kartalı)</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -168,12 +172,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Kayışbacak (Orta boy canavar, kaotik kötü)\nZS: 13 · CP: 58 (9d8 + 18) · Hız: 9 m\nGÜÇ 16 | ÇEV 14 | DAY 14 | ZEK 10 | BİL 12 | KAR 13\nDuyular: Karanlık görüş 18 m, Pasif Algı 11\nZorluk: 3 (700 TP)\n\nÖzellikler\n- Yalancı Kılık: Sıradan yaşlı bir yolcu gibi görünebilir (ZD 14 Sezgi ile fark edilir).\n\nEylemler\n- Kayış Kavrama: Yakın dövüş: isabet +5, 3 m. İsabet: 10 (2d6 + 3) ezici hasar ve hedef kavranır (kaçış ZD 14).\n- Boğucu Sıkma: Kavrıdığı hedefe otomatik 12 (2d8 + 3) ezici hasar verir.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Kayışbacak";
   const slug = "kayisbacak";
-  const alt = "Türk ve Anadolu · Deniz ve Su · Zorluk 3";
+  const alt = "Türk · Deniz ve Su · Zorluk 3";
   const ozet = "Anadolu folklorunda yolcuların sırtına binip bacaklarını kayış gibi boynuna dolayan kurnaz varlık.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

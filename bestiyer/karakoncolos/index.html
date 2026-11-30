@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Karakoncolos: Türk ve Anadolu mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
+<title>Karakoncolos: Türk mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="Zemheri gecelerinin kıllı, çirkin yaratığı: adınla seslenir, cevap verirsen aklını çeler.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Karakoncolos: Türk mitolojisi varlığı">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/karakoncolos/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/karakoncolos/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Karakoncolos: Türk ve Anadolu mitolojisi","description":"Zemheri gecelerinin kıllı, çirkin yaratığı: adınla seslenir, cevap verirsen aklını çeler.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/karakoncolos/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Karakoncolos: Türk ve Anadolu mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/karakoncolos/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Karakoncolos: Türk mitolojisi","description":"Zemheri gecelerinin kıllı, çirkin yaratığı: adınla seslenir, cevap verirsen aklını çeler.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/karakoncolos/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Karakoncolos: Türk mitolojisi","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/karakoncolos/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -78,28 +79,39 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk-ve-anadolu/">Türk ve Anadolu</a></p>
-          <h1 id="h">Karakoncolos: Türk ve Anadolu mitolojisi</h1>
+          <p><a class="link" href="../../bestiyer/">Tüm varlıklar</a> · <a class="link" href="../../bestiyer/mitoloji/turk/">Türk</a></p>
+          <h1 id="h">Karakoncolos: Türk mitolojisi</h1>
           <p class="t-lead">Zemheri gecelerinin kıllı, çirkin yaratığı: adınla seslenir, cevap verirsen aklını çeler.</p>
-          <span class="mit-bant mit-bant--ince mit-bant--turk-ve-anadolu" aria-hidden="true"></span>
+          <p class="t-small muted rozet-satir"><span class="rozet-uyari">Gözden geçirilmedi</span> Yapay zekâ destekli taslak; folklor okuyucusu doğrulamadı. İstatistikler oyun testinden geçmedi. <a class="link" href="../../hakkinda/#icerik-ilkeleri">Nasıl hazırlandı?</a></p>
+          <figure class="detay-foto detay-foto--varlik"><img src="../../img/varlik/karakoncolos.jpg" alt="Karakoncolos illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">Karakoncolos (Art by <a class="link" href="https://www.deviantart.com/codexinfernal/art/Karakoncolos-720018148" target="_blank" rel="noopener">codexinfernal</a>)</figcaption></figure>
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
             <div><dt>Zorluk</dt><dd>2</dd></div>
             <div><dt>Zırh sınıfı</dt><dd>12</dd></div>
             <div><dt>Can puanı</dt><dd>58</dd></div>
-            <div><dt>Hız</dt><dd>12 m, tırmanma 9 m</dd></div>
+            <div><dt>Hız</dt><dd>12 m</dd></div>
           </dl>
           <p>Karakoncolos, kışın en soğuk ve en karanlık gecelerinin yaratığıdır. İnanışa göre Kafkaslardan Balkanlara uzanan geniş bir coğrafyada Karakış, Zemheri ve Gücük aylarında ortaya çıkar. En tehlikeli olduğu dönem, Aralık&#39;ın sonundan Ocak&#39;ın ortasına kadar süren gecelerdir. Bu gecelerde sokaklar ona bırakılır.</p>
           <p>Anlatılarda kıllı, çirkin yüzlü, dağınık saçlı, kimi zaman çok kısa kimi zaman çok uzun boylu bir varlık olarak tarif edilir. Geceleri yolculara ve geç saatte dışarıda kalanlara musallat olur.</p>
           <p>Birçok yörede kişiyi adıyla çağırdığı ve sesine cevap verenin aklını çelip peşinden sürüklediği anlatılır. Bu yüzden zemheri gecelerinde tanıdık bir ses duyan kişinin hemen cevap vermemesi öğütlenir.</p>
         </div>
-        <div class="span-6 start-7"><div class="ui ui-panel statblock">
+        <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Karakoncolos</h2>
 <p class="statblock__type">Orta boy peri, kaotik kötü</p>
-<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>12</dd></div><div><dt>Can puanı</dt><dd>58 (9d8 + 18)</dd></div><div><dt>Hız</dt><dd>12 m, tırmanma 9 m</dd></div></dl>
-<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd>16</dd></div><div><dt>ÇEV</dt><dd>14</dd></div><div><dt>DAY</dt><dd>15</dd></div><div><dt>ZEK</dt><dd>8</dd></div><div><dt>BİL</dt><dd>12</dd></div><div><dt>KAR</dt><dd>14</dd></div></dl>
+<dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>12</dd></div><div><dt>Can puanı</dt><dd>58 (<button type="button" class="hz-chip" data-hz-zar="9d8+18" data-hz-ad="Karakoncolos · Can Zarı">9d8 + 18</button>)</dd></div><div><dt>Hız</dt><dd>12 m, tırmanma 9 m</dd></div></dl>
+<div class="hz-hp" data-hz-hp="58">
+  <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
+  <span class="hz-hp__deger" aria-live="polite">CP 58/58</span>
+  <button type="button" class="hz-hp__btn" data-hp-d="-5">-5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="-1">-1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="1">+1</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="5">+5</button>
+  <button type="button" class="hz-hp__btn" data-hp-d="reset">Sıfırla</button>
+  <button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Karakoncolos · İnisiyatif">İnisiyatif +2</button>
+</div>
+<dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Karakoncolos · GÜÇ Testi">16</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Karakoncolos · ÇEV Testi">14</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Karakoncolos · DAY Testi">15</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Karakoncolos · ZEK Testi">8</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Karakoncolos · BİL Testi">12</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Karakoncolos · KAR Testi">14</button></dd></div></dl>
 <p><b>Beceriler.</b> Gizlilik +4, Taklit (Performans) +4</p><p><b>Hasar bağışıklığı.</b> Soğuk</p><p><b>Duyular.</b> Karanlık görüş 36 m, Pasif Algı 11</p><p><b>Diller.</b> Ortak dil (yalnızca duyduğu sesleri taklit ederek)</p><p><b>Zorluk.</b> 2 (450 TP)</p>
 <h3>Özellikler</h3><p><b>Zemheri Gecesi.</b> Yalnızca kış gecelerinde ortaya çıkar. Gün doğunca kaybolur ve ertesi geceye kadar geri gelemez (tasarım notu, folklordan değil).</p><p><b>Ses Taklidi.</b> Daha önce duyduğu her sesi kusursuz taklit eder. Sesin sahte olduğunu fark etmek için ZD 14 İçgörü zarı gerekir.</p>
-<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Karakoncolos iki kez pençe saldırısı yapar.</p><p><b>Pençe.</b> Yakın dövüş silah saldırısı: isabet +5, erişim 1,5 m, tek hedef. İsabet: 7 (1d8 + 3) kesici hasar.</p><p><b>Adıyla Seslenme.</b> Adını bildiği ve 36 m içindeki bir yaratığa seslenir. Hedef ZD 12 Bilgelik kurtarması yapar. Başarısız olursa 1 dakika boyunca büyülenir ve her turunda sese doğru yürür. Sese yüksek sesle cevap verdiyse bu kurtarmaya dezavantajla atar. Hasar alırsa büyü bozulur.</p>
+<h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Karakoncolos iki kez pençe saldırısı yapar.</p><p><b>Pençe.</b> Yakın dövüş silah saldırısı: isabet +5, erişim 1,5 m, tek hedef. İsabet: 7 (<button type="button" class="hz-chip" data-hz-zar="1d8+3" data-hz-ad="Karakoncolos · Pençe">1d8 + 3</button>) kesici hasar.</p><p><b>Adıyla Seslenme.</b> Adını bildiği ve 36 m içindeki bir yaratığa seslenir. Hedef ZD 12 Bilgelik kurtarması yapar. Başarısız olursa 1 dakika boyunca büyülenir ve her turunda sese doğru yürür. Sese yüksek sesle cevap verdiyse bu kurtarmaya dezavantajla atar. Hasar alırsa büyü bozulur.</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -107,57 +119,49 @@
             <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
-            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;karakoncolos&quot;,&quot;ad&quot;:&quot;Karakoncolos&quot;,&quot;url&quot;:&quot;bestiyer/karakoncolos/&quot;,&quot;satirlar&quot;:[&quot;Türk ve Anadolu mitolojisi&quot;,&quot;Zorluk 2&quot;,&quot;ZS 12, CP 58, Hız 12 m, tırmanma 9 m&quot;],&quot;ozet&quot;:&quot;Zemheri gecelerinin kıllı, çirkin yaratığı: adınla seslenir, cevap verirsen aklını çeler.&quot;}">Çantaya ekle</button>
+            <button class="btn btn--secondary" type="button" data-canta="{&quot;tur&quot;:&quot;Varlık&quot;,&quot;id&quot;:&quot;karakoncolos&quot;,&quot;ad&quot;:&quot;Karakoncolos&quot;,&quot;url&quot;:&quot;bestiyer/karakoncolos/&quot;,&quot;satirlar&quot;:[&quot;Türk mitolojisi&quot;,&quot;Zorluk 2&quot;,&quot;ZS 12, CP 58, Hız 12 m, tırmanma 9 m&quot;],&quot;ozet&quot;:&quot;Zemheri gecelerinin kıllı, çirkin yaratığı: adınla seslenir, cevap verirsen aklını çeler.&quot;}">Çantaya ekle</button>
             <button class="btn btn--secondary" type="button" id="sb-oturum">Oturuma ekle</button>
             <a class="btn btn--secondary" href="../../araclar/karsilasma/?ekle=karakoncolos">Karşılaşmada kullan</a>
           </div>
           <p class="form__status" role="status" id="sb-durum"></p>
-          <p class="t-small muted">Köken: Türk ve Anadolu · Çevre: Dağ · Homebrew, dengelenmedi.</p>
+          <p class="t-small muted">Köken: Türk · Çevre: Dağ · Homebrew, dengelenmedi.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2 id="kanca-h">Macera kancaları.</h2>
-          <ul><li>Bir dağ köyü, kışın en uzun gecesinde kapılarını kilitleyip oyunculara tek bir uyarıda bulunuyor: &quot;Adınızı duyarsanız cevap vermeyin.&quot;</li><li>Bir karakter, kar fırtınasının içinden ölmüş annesinin sesinin kendisine seslendiğini duyuyor.</li><li>Bir kervan zemheride yoldan çıktı. Ertesi sabah bulunan izler, kervandakilerin kendi istekleriyle karın içine yürüdüğünü gösteriyor.</li></ul>
+      <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Bir dağ köyü, kışın en uzun gecesinde kapılarını kilitleyip oyunculara tek bir uyarıda bulunuyor: &quot;Adınızı duyarsanız cevap vermeyin.&quot;</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir karakter, kar fırtınasının içinden ölmüş annesinin sesinin kendisine seslendiğini duyuyor.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Bir kervan zemheride yoldan çıktı. Ertesi sabah bulunan izler, kervandakilerin kendi istekleriyle karın içine yürüdüğünü gösteriyor.</p></li></ol>
+      <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> T.C. Kültür Portalı, &quot;Karakoncolos&quot;. <a class="link" href="https://www.kulturportali.gov.tr/portal/karakoncolos" rel="noopener">Kaynağa git</a></p>
           
           
-        </div>
-        <div class="span-6 start-7 prose">
-          <h2>Benzer zorlukta varlıklar.</h2>
-          <ul class="rows"><li><span class="rows__name"><a href="../carsamba-karisi/">Çarşamba Karısı</a></span><p>Anadolu ve Karadeniz folklorunda Çarşamba geceleri yarım bırakılan işlere kızan gece varlığı.</p><span class="rows__value">Zorluk 2</span></li><li><span class="rows__name"><a href="../itbarak/">İtbarak</a></span><p>Oğuz Kağan Destanı&#39;nda geçen, köpek başlı ve insan gövdeli kuzey savaşçısı.</p><span class="rows__value">Zorluk 2</span></li><li><span class="rows__name"><a href="../kamos/">Kamos</a></span><p>Anadolu ve Türk halk inançlarında uyuyanların göğsüne çöküp nefesini daraltan kâbus ruhu.</p><span class="rows__value">Zorluk 2</span></li></ul>
-          <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-5);">
-            <a class="btn btn--secondary" href="../tulpar/">Önceki: Tulpar</a>
-            <a class="btn btn--secondary" href="../yelbegen/">Sonraki: Yelbegen</a>
-          </nav>
-        </div>
       </div>
     </div>
   </section>
-</main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <section class="section" aria-labelledby="benzer-h">
+    <div class="wrap">
+      <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../carsamba-karisi/"><span class="benzer-kart__zorluk">Zorluk 2</span><b>Çarşamba Karısı</b><span class="benzer-kart__ozet">Anadolu ve Karadeniz folklorunda Çarşamba geceleri yarım bırakılan işlere kızan gece varlığı.</span></a></li><li><a class="benzer-kart" href="../itbarak/"><span class="benzer-kart__zorluk">Zorluk 2</span><b>İtbarak</b><span class="benzer-kart__ozet">Oğuz Kağan Destanı&#39;nda geçen, köpek başlı ve insan gövdeli kuzey savaşçısı.</span></a></li><li><a class="benzer-kart" href="../kamos/"><span class="benzer-kart__zorluk">Zorluk 2</span><b>Kamos</b><span class="benzer-kart__ozet">Anadolu ve Türk halk inançlarında uyuyanların göğsüne çöküp nefesini daraltan kâbus ruhu.</span></a></li></ul>
+      <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../tulpar/">Önceki: Tulpar</a>
+        <a class="btn btn--secondary" href="../yelbegen/">Sonraki: Yelbegen</a>
+      </nav>
     </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
+  <div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../araclar/">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -169,12 +173,38 @@
 <script type="module" src="../../assets/tools/canta.js"></script>
 <script type="module">
 import { mdIndir, kartPngIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
+import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+const sbKutu = document.getElementById('sb-kutu');
+if (sbKutu) {
+  hizliZarBagla(sbKutu);
+  const hpKutu = sbKutu.querySelector('[data-hz-hp]');
+  if (hpKutu) {
+    const maks = Number(hpKutu.dataset.hzHp) || 10;
+    let simdi = maks;
+    const degerEl = hpKutu.querySelector('.hz-hp__deger');
+    const dolguEl = hpKutu.querySelector('.hz-hp__dolgu');
+    const guncelle = () => {
+      const oran = Math.max(0, Math.min(100, Math.round((simdi / maks) * 100)));
+      if (degerEl) degerEl.textContent = simdi <= 0 ? 'CP 0/' + maks + ' (Düştü)' : 'CP ' + simdi + '/' + maks;
+      if (dolguEl) {
+        dolguEl.style.width = oran + '%';
+        dolguEl.className = 'hz-hp__dolgu' + (oran <= 25 ? ' kritik' : oran <= 55 ? ' orta' : '');
+      }
+    };
+    hpKutu.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hp-d]');
+      if (!b) return;
+      simdi = b.dataset.hpD === 'reset' ? maks : Math.max(0, Math.min(maks * 2, simdi + Number(b.dataset.hpD)));
+      guncelle();
+    });
+  }
+}
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
   const metin = "Karakoncolos (Orta boy peri, kaotik kötü)\nZS: 12 · CP: 58 (9d8 + 18) · Hız: 12 m, tırmanma 9 m\nGÜÇ 16 | ÇEV 14 | DAY 15 | ZEK 8 | BİL 12 | KAR 14\nBeceriler: Gizlilik +4, Taklit (Performans) +4\nHasar bağışıklığı: Soğuk\nDuyular: Karanlık görüş 36 m, Pasif Algı 11\nDiller: Ortak dil (yalnızca duyduğu sesleri taklit ederek)\nZorluk: 2 (450 TP)\n\nÖzellikler\n- Zemheri Gecesi: Yalnızca kış gecelerinde ortaya çıkar. Gün doğunca kaybolur ve ertesi geceye kadar geri gelemez (tasarım notu, folklordan değil).\n- Ses Taklidi: Daha önce duyduğu her sesi kusursuz taklit eder. Sesin sahte olduğunu fark etmek için ZD 14 İçgörü zarı gerekir.\n\nEylemler\n- Çoklu Saldırı: Karakoncolos iki kez pençe saldırısı yapar.\n- Pençe: Yakın dövüş silah saldırısı: isabet +5, erişim 1,5 m, tek hedef. İsabet: 7 (1d8 + 3) kesici hasar.\n- Adıyla Seslenme: Adını bildiği ve 36 m içindeki bir yaratığa seslenir. Hedef ZD 12 Bilgelik kurtarması yapar. Başarısız olursa 1 dakika boyunca büyülenir ve her turunda sese doğru yürür. Sese yüksek sesle cevap verdiyse bu kurtarmaya dezavantajla atar. Hasar alırsa büyü bozulur.\n\nNot: Homebrew, dengelenmedi.";
   const ad = "Karakoncolos";
   const slug = "karakoncolos";
-  const alt = "Türk ve Anadolu · Dağ · Zorluk 2";
+  const alt = "Türk · Dağ · Zorluk 2";
   const ozet = "Zemheri gecelerinin kıllı, çirkin yaratığı: adınla seslenir, cevap verirsen aklını çeler.";
   const d = document.getElementById('sb-durum');
   btn.addEventListener('click', async () => {

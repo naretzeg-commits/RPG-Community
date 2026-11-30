@@ -188,15 +188,17 @@ export function suz({ sorgu = '', seviye = 'hepsi', sinif = 'Tümü', odak = fal
   });
 }
 
+const zarla = (metin, ad) => esc(metin).replace(/\b(\d*d(?:4|6|8|10|12|20|100)(?:\s*[+-]\s*\d+)?)\b/gi, (_, z) => `<button type="button" class="hz-chip" data-hz-zar="${z.replace(/\s+/g, '')}" data-hz-ad="${esc(ad)}">${z}</button>`);
+
 export function buyuSatirHtml(b, secili = false) {
   const etiket = [b.sev === 0 ? 'Küçük büyü' : `${b.sev}. seviye`, b.odak ? 'Odaklanma' : '', b.rituel ? 'Ritüel' : ''].filter(Boolean).join(' · ');
-  return `<li><span class="rows__name">${esc(b.tr)} <span class="muted">(${esc(b.en)})</span></span><p>${esc(b.ozet)} <span class="muted">${esc(b.sinif.join(', '))} · ${esc(etiket)}</span></p><span class="rows__value"><button type="button" class="btn btn--secondary btn--sm" data-kitap="${esc(b.en)}">${secili ? 'Çıkar' : 'Kitaba ekle'}</button></span></li>`;
+  return `<li><span class="rows__name">${esc(b.tr)} <span class="muted">(${esc(b.en)})</span></span><p>${zarla(b.ozet, b.tr)} <span class="muted">${esc(b.sinif.join(', '))} · ${esc(etiket)}</span></p><span class="rows__value"><button type="button" class="btn btn--secondary btn--sm" data-kitap="${esc(b.en)}">${secili ? 'Çıkar' : 'Kitaba ekle'}</button></span></li>`;
 }
 
 export function buyuKitabiHtml(seciliAdlar) {
   const secilenler = BUYULER.filter((b) => seciliAdlar.includes(b.en)).sort((a, b) => a.sev - b.sev || a.tr.localeCompare(b.tr, 'tr'));
   return `<article class="rapor" id="buyu-kitabim">
-<h1>Kişisel Büyü Kitabım (${secilenler.length} büyü)</h1>
-${secilenler.length ? secilenler.map((b) => `<p><b>${esc(b.tr)} (${esc(b.en)})</b> — <i>${b.sev === 0 ? 'Küçük büyü' : b.sev + '. seviye'}${b.odak ? ', Odaklanma' : ''}${b.rituel ? ', Ritüel' : ''}</i><br>${esc(b.ozet)}</p>`).join('') : '<p>Listeden "Kitaba ekle" düğmesiyle karakterinin büyülerini seç; tek tıkla A4 büyü kartı olarak yazdır.</p>'}
+<h2>Kişisel Büyü Kitabım (${secilenler.length} büyü)</h2>
+${secilenler.length ? secilenler.map((b) => `<p><b>${esc(b.tr)} (${esc(b.en)})</b> — <i>${b.sev === 0 ? 'Küçük büyü' : b.sev + '. seviye'}${b.odak ? ', Odaklanma' : ''}${b.rituel ? ', Ritüel' : ''}</i><br>${zarla(b.ozet, b.tr)}</p>`).join('') : '<p>Listeden "Kitaba ekle" düğmesiyle karakterinin büyülerini seç; tek tıkla A4 büyü kartı olarak yazdır veya Discord\'a kopyala.</p>'}
 </article>`;
 }

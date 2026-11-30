@@ -1,4 +1,5 @@
-// 10 dakikalık interaktif İlk FRP Deneyimi simülasyonu (D&D 5e SRD mantığını oynayarak öğretir).
+// 10 dakikalık interaktif İlk FRP Deneyimi simülasyonu (5 sistem: D&D 5e, PF2e, Fate, d100 Korku, Vampire d10).
+import { EK_SENARYOLAR } from './sistem-motoru.js';
 
 export const ROLLER_DEMO = [
   {
@@ -33,7 +34,7 @@ export const ROLLER_DEMO = [
     ad: 'Rahip',
     unvan: 'Destek · Şifa ve koruma',
     cp: 11,
-    gorsel: '../../img/pd/rahip.jpg',
+    gorsel: '../../img/portre/rahip.jpg',
     ozet: 'İnsanları sakinleştirir, karanlık ruhları uzaklaştırır. Bilgelik (+3) ve Karizma (+2) testlerinde güçlüdür.',
     bonus: { guc: 2, cev: 0, zek: 0, bil: 3, kar: 2 },
   },
@@ -52,7 +53,7 @@ export const SAHNELER = {
     id: 'giris',
     adimNo: 1,
     atmosfer: 'kar',
-    gorsel: '../../img/portre/hanci.jpg',
+    gorsel: '../../img/sahne/kis-hani.jpg',
     gorselAlt: 'Arthur Rackham kamu malı han illüstrasyonu',
     baslik: '1. Sahne — Tipi Altındaki Yol Hanı',
     metin: 'Kar fırtınasında sığındığın küçük yol hanında şömine çıtırdıyor. Birden hancı telaşla yanına koşuyor: "Çırağım odunluktan dönmedi! Kapının eşiğinde soğuk, kül rengi ayak izleri var." Masadaki diğer yolcular susup sana bakıyor.',
@@ -109,7 +110,7 @@ export const SAHNELER = {
         basarisiz: 'Işık onu bir an sendeletiyor ama soğuk bir pençe omzunu sıyırıyor (-2 CP). Yine de çırak fıçıların arasından koşup merdivene çıkıyor!',
         hasarBasarisiz: 2,
         gmDers: 'Başarısız bir zar bile çoğu zaman "bedelli başarı" (biraz can kaybı ama hedefe ulaşma) olarak çözülür; iyi bir GM macerayı tek zarda bitirmez.',
-        sonraki: 'kopru',
+        sonraki: 'orman',
       },
       {
         id: 'kilic-hamle',
@@ -120,7 +121,7 @@ export const SAHNELER = {
         basarisiz: 'Hamlen fıçıya çarpıyor ve soğuk bir dalga seni geriye itiyor (-3 CP), ama yarattığın kargaşada çırağı kolundan çekip dışarı çıkarıyorsun.',
         hasarBasarisiz: 3,
         gmDers: 'Savaşta saldırı zarın da aynı kuraldır: d20 + bonus, yaratığın Zırh Sınıfına (ZS) eşit veya büyükse isabet edersin!',
-        sonraki: 'kopru',
+        sonraki: 'orman',
       },
       {
         id: 'fici-tuzak',
@@ -131,13 +132,63 @@ export const SAHNELER = {
         basarisiz: 'Tuzun yarısı yere dökülüyor, yaratık seni hafifçe sıyırıyor (-2 CP) ama çırağı alıp kapıyı üstüne kilitlemeyi başarıyorsun.',
         hasarBasarisiz: 2,
         gmDers: 'Çevreyi kullanmak (fıçı, avize, tuz çuvalı) masaüstü FRP\'yi bilgisayar oyunlarından ayıran en eğlenceli şeydir — aklına geleni GM\'e sorabilirsin!',
+        sonraki: 'orman',
+      },
+    ],
+  },
+  orman: {
+    id: 'orman',
+    adimNo: 3,
+    atmosfer: 'kar',
+    gorsel: '../../img/foto/tema-korku-k.jpg',
+    gorselAlt: 'Sisli karanlık çam ormanı',
+    baslik: '3. Sahne — Donmuş Orman Patikası',
+    metin: 'Hanın dışına çıktığında tipi dinmiş ama orman ürkütücü bir sessizliğe bürünmüş. Çırak kolunu tutuyor: "Değirmen köprüsüne iki yol var; biri eski mezarlıktan, diğeri donmuş dere yatağından geçer."',
+    gmGiris: 'Seçtiğin rota finaldeki karşılaşmayı ve hikâyenin sonunu doğrudan değiştirir.',
+    secenekler: [
+      {
+        id: 'mezarlik-yolu',
+        etiket: 'Eski mezarlıktan geçip kadim bir tılsım ara (Bilgelik · ZD 12)',
+        yetenek: 'bil',
+        zd: 12,
+        bayrak: 'tilsimBuldu',
+        etki: 'Kadim Tılsım Bulundu',
+        basari: 'Karların altında parlayan gümüş bir muska buluyorsun! Köprüdeki yaratık buna dayanamayacak.',
+        basarisiz: 'Soğuk bir rüzgâr meşaleni söndürüyor (-1 CP), ama mezarlıktan sağ çıkıyorsun.',
+        hasarBasarisiz: 1,
+        gmDers: 'Risk alıp yan yola sapmak bazen finalin anahtarını kazandırır.',
+        sonraki: 'kopru',
+      },
+      {
+        id: 'dere-yatagi',
+        etiket: 'Donmuş dere yatağından hızla ve sessizce ilerle (Çeviklik · ZD 11)',
+        yetenek: 'cev',
+        zd: 11,
+        bayrak: 'sessizYaklasti',
+        etki: 'Köprüye Sessiz Ulaşıldı',
+        basari: 'Tek bir buz parçası bile çatlamadan köprünün gölgesine ulaşıyorsun — ilk söz sende!',
+        basarisiz: 'Buz çatlıyor, ayağın suya kayıyor (-2 CP) ama kendini kıyıya atıyorsun.',
+        hasarBasarisiz: 2,
+        gmDers: 'Hız ve sessizlik seni pusudan korur.',
+        sonraki: 'kopru',
+      },
+      {
+        id: 'cirak-koru',
+        etiket: 'Çırağı hana geri bırakıp köprüye tek başına yürü (Güç · ZD 11)',
+        yetenek: 'guc',
+        zd: 11,
+        bayrak: 'cirakGuvende',
+        etki: 'Çırak Güvenliğe Alındı',
+        basari: 'Çırak hancının yanında güvende; artık kimseyi riske atmadan köprüye çıkabilirsin!',
+        basarisiz: 'Tipi yüzünden vakit kaybediyorsun ama çırak güvende, köprüde sesler yükseliyor.',
+        gmDers: 'Masumları korumak kahramanlık itibarını yükseltir ve farklı bir son açar.',
         sonraki: 'kopru',
       },
     ],
   },
   kopru: {
     id: 'kopru',
-    adimNo: 3,
+    adimNo: 4,
     atmosfer: 'sis',
     gorsel: '../../img/pd/ejderha.jpg',
     gorselAlt: 'Arthur Rackham kamu malı canavar karşılaşması illüstrasyonu',
@@ -180,7 +231,7 @@ export const SAHNELER = {
   },
   son: {
     id: 'son',
-    adimNo: 4,
+    adimNo: 5,
     atmosfer: 'safak',
     gorsel: '../../img/pd/paladin.jpg',
     gorselAlt: 'Howard Pyle kamu malı şövalye zafer illüstrasyonu',
@@ -196,7 +247,7 @@ export const SAHNELER_MUHUR = {
     id: 'giris',
     adimNo: 1,
     atmosfer: 'sehir',
-    gorsel: '../../img/pd/ozan.jpg',
+    gorsel: '../../img/sahne/kayip-muhur.jpg',
     gorselAlt: 'Frans Hals kamu malı çarşı ozanı tablosu',
     baslik: '1. Sahne — Çarşı Meydanındaki Kayıp Mühür',
     metin: 'Pazar kalabalığında lonca kâtibi nefes nefese yanına yaklaşıyor: "Kervan geçiş mührü az önce çalındı! Kapılar gün batımında kapanmadan bulunmazsa bütün tüccarlar dışarıda kalacak." Meydanın köşesinde şüpheli bir ulak kalabalığa karışmak üzere.',
@@ -341,7 +392,7 @@ export const SAHNELER_KIZKALESI = {
     id: 'giris',
     adimNo: 1,
     atmosfer: 'sis',
-    gorsel: '../../img/foto/kizkalesi-k.jpg',
+    gorsel: '../../img/sahne/kizkalesi.jpg',
     gorselAlt: 'Mersin Kızkalesi deniz ortasındaki kale fotoğrafı (Wikimedia Commons)',
     baslik: '1. Sahne — Akdeniz\'de Sisli İskele',
     metin: 'Mersin kıyısında akşam sisi çökmüş. Yaşlı balıkçı sandalı gösteriyor: "Kızkalesi\'nin feneri dün gece söndü. Adadaki bekçi kulesinde garip bir tıslama duyduk — Şahmeran\'ın emanetini arayan birileri varmış!" Sandala atlayıp kaleye geçiyorsun.',
@@ -487,7 +538,7 @@ export const SAHNELER_BOZKIR = {
     id: 'giris',
     adimNo: 1,
     atmosfer: 'kar',
-    gorsel: '../../img/foto/mit-turk-ve-anadolu-k.jpg',
+    gorsel: '../../img/sahne/bozkir.jpg',
     gorselAlt: 'Anadolu ve bozkır manzarası (Wikimedia Commons)',
     baslik: '1. Sahne — Bozkırda Kayıp Kervan İzi',
     metin: 'Uçsuz bucaksız bozkırda fırtına dinmek üzere. Oba beyi yanına geliyor: "Tuz kervanımız üç gündür gelmedi. Sadece kanatlı bir atın — Tulpar\'ın — nal izleri ve devrilmiş bir kağnı bulduk!" Yola çıkıp kervanı bulma görevi sende.',
@@ -629,10 +680,11 @@ export const SAHNELER_BOZKIR = {
 };
 
 export const SENARYOLAR_DEMO = {
-  'kis-hani': { id: 'kis-hani', ad: 'Kış Gecesi Hanı (Korku & Keşif)', adimlar: ['0. Rol Seç', '1. Yol Hanı', '2. Karanlık Kiler', '3. Taş Köprü', 'Final'], sahneler: SAHNELER },
-  'kayip-muhur': { id: 'kayip-muhur', ad: 'Çarşıdaki Kayıp Mühür (Gizem & Diplomasi)', adimlar: ['0. Rol Seç', '1. Çarşı Meydanı', '2. Saat Kulesi', '3. Şehir Kapısı', 'Final'], sahneler: SAHNELER_MUHUR },
-  kizkalesi: { id: 'kizkalesi', ad: 'Kızkalesi\'nin Sisi (Anadolu Efsanesi)', adimlar: ['0. Rol Seç', '1. Sisli İskele', '2. Fener Kulesi', '3. Feneri Yak', 'Final'], sahneler: SAHNELER_KIZKALESI },
-  bozkir: { id: 'bozkir', ad: 'Bozkırın Kayıp Kervanı (Türk Destanı)', adimlar: ['0. Rol Seç', '1. Bozkır İzi', '2. Taş Geçit', '3. Heyelan', 'Final'], sahneler: SAHNELER_BOZKIR },
+  'kis-hani': { id: 'kis-hani', sistem: '5e', ad: 'Kış Gecesi Hanı (D&D 5e · Korku)', adimlar: ['0. Rol Seç', '1. Yol Hanı', '2. Kiler', '3. Orman', '4. Köprü', 'Final'], sahneler: SAHNELER },
+  'kayip-muhur': { id: 'kayip-muhur', sistem: '5e', ad: 'Çarşıdaki Kayıp Mühür (D&D 5e · Gizem)', adimlar: ['0. Rol Seç', '1. Çarşı Meydanı', '2. Saat Kulesi', '3. Şehir Kapısı', 'Final'], sahneler: SAHNELER_MUHUR },
+  kizkalesi: { id: 'kizkalesi', sistem: '5e', ad: 'Kızkalesi\'nin Sisi (D&D 5e · Efsane)', adimlar: ['0. Rol Seç', '1. Sisli İskele', '2. Fener Kulesi', '3. Feneri Yak', 'Final'], sahneler: SAHNELER_KIZKALESI },
+  bozkir: { id: 'bozkir', sistem: '5e', ad: 'Bozkırın Kayıp Kervanı (D&D 5e · Destan)', adimlar: ['0. Rol Seç', '1. Bozkır İzi', '2. Taş Geçit', '3. Heyelan', 'Final'], sahneler: SAHNELER_BOZKIR },
+  ...EK_SENARYOLAR,
 };
 
 export function zarCoz(rol, secim, d20) {

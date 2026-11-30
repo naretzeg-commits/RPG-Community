@@ -884,7 +884,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 /* ---------------------------------------------------------------- footer */
 .footer { padding-block: var(--section) var(--s-6); border-top: 1px solid var(--line); }   /* an older footer after the last section; footer.closing (below) replaces it */
 .footer .grid { row-gap: var(--s-7); }
-.footer :is(h3, h4):not(.closing__cta *) { font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); margin-bottom: var(--s-4); }
+.footer :is(h2, h3, h4):not(.closing__cta *) { font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); margin-bottom: var(--s-4); }
 .footer ul { display: grid; gap: var(--s-3); font-size: var(--t-small); }
 .footer ul a:hover { color: var(--action); }
 .footer__legal { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); justify-content: space-between;
@@ -1326,3 +1326,62 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .stack-4 > * + * { margin-top: var(--s-4); }
 .stack-5 > * + * { margin-top: var(--s-5); }
 .stack-6 > * + * { margin-top: var(--s-6); }
+
+/* closing footer: with 14+ links one column outgrows the one-screen footer and the heading is overlapped;
+   from 1024px the grid list runs in three columns (a phone keeps one column and grows past its screen) */
+@media (min-width: 1024px) {
+  .closing__links .footer__col ul { grid-template-columns: repeat(3, auto); grid-auto-flow: row; column-gap: var(--s-6); justify-content: start; }
+}
+
+/* a closing footer with no close block (links only) is as tall as its links, not one screen */
+footer.closing:not(:has(.closing__cta)) { height: auto; min-height: 0; }
+footer.closing:not(:has(.closing__cta)) > .wrap { height: auto; display: block; }
+
+/* uzun listeler: assets/tools/kisalt.js ilk bölümü gösterir, altına "Tümünü göster" koyar */
+.kisalt { position: relative; }
+.kisalt:not(.acik) { max-height: var(--kisalt, 760px); overflow: hidden; }
+.kisalt--kesik:not(.acik)::after { content: ""; position: absolute; inset: auto 0 0 0; height: 120px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--bg, #101010)); }
+.kisalt__dugme { margin-top: var(--s-4); }
+.kisalt__dugme[hidden] { display: none; }
+
+/* küçük ekran düzeltmeleri: uzun başlıklı seçici düğmeler satıra sarılır; form/düğme satırı altındaki içerikle bitişmez */
+.rows__name > .btn { white-space: normal; text-align: left; height: auto; min-height: 44px; max-width: 100%; }
+.form + .rows, .form + ul { margin-top: var(--s-5); }
+.btn-row + p.t-small { margin-top: var(--s-3); }
+.btn-row + .form__status:not(:empty) { margin-top: var(--s-3); }   /* "…aktarıldı" gibi durum satırı düğmelere yapışmasın */
+
+/* açılır araç kartları (külliyat: Bana RPG öner / İki RPG'yi kıyasla): kapalıyken tek satırlık kart, açılınca tam genişlik */
+.arac-kartlar { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
+.arac-kartlar > *, .arac-kart__icerik > * { min-width: 0; }
+@media (min-width: 768px) { .arac-kartlar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.arac-kart { background: var(--surface); border: 1px solid var(--line, rgba(241,239,236,.16)); border-radius: var(--r-lg, 16px); transition: transform .18s ease, border-color .18s ease; }
+.arac-kart:not([open]):hover { transform: translateY(-2px); border-color: var(--accent); }
+.arac-kart[open] { grid-column: 1 / -1; }
+.arac-kart > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--s-4); padding: var(--s-5); min-height: 88px; }
+.arac-kart > summary::-webkit-details-marker { display: none; }
+.arac-kart__ikon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+.arac-kart__ikon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.arac-kart__metin { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.arac-kart__metin b { font: 500 var(--t-h3, 1.25rem)/1.2 var(--font-display); }
+.arac-kart__metin span { color: var(--muted); font-size: var(--t-small, .875rem); }
+.arac-kart__git { flex: none; padding: 8px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink, #fff); font-weight: 600; font-size: .875rem; }
+.arac-kart[open] .arac-kart__git { background: transparent; color: var(--muted); border: 1px solid var(--line, rgba(241,239,236,.3)); }
+.arac-kart[open] .arac-kart__git::before { content: "Kapat"; }
+.arac-kart[open] .arac-kart__git { font-size: 0; }
+.arac-kart[open] .arac-kart__git::before { font-size: .875rem; }
+.arac-kart__icerik { overflow-x: auto; padding: 0 var(--s-5) var(--s-5); border-top: 1px solid var(--line, rgba(241,239,236,.12)); padding-top: var(--s-5); display: grid; gap: var(--s-5); }
+@media (min-width: 900px) { .arac-kart__icerik--iki { grid-template-columns: 5fr 7fr; } }
+@media (max-width: 639px) { .arac-kart > summary { padding: var(--s-4); gap: var(--s-3); } .arac-kart__git { display: none; } }
+
+/* bestiyer varlık sayfası: macera kancaları numaralı kartlar, benzer varlıklar kart ızgarası */
+.kanca-izgara, .benzer-izgara { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
+@media (min-width: 768px) { .kanca-izgara, .benzer-izgara { grid-template-columns: repeat(3, 1fr); } }
+.kanca-kart { position: relative; background: var(--surface); border: 1px solid var(--line, rgba(241,239,236,.14)); border-radius: var(--r-lg, 16px); padding: var(--s-5); display: grid; gap: var(--s-3); align-content: start; }
+.kanca-kart__no { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); font: 600 1rem/1 var(--font-mono); }
+.kanca-kart p { margin: 0; line-height: 1.55; }
+.kanca-kaynak { margin-top: var(--s-5); max-width: 70ch; }
+.benzer-kart { display: grid; gap: var(--s-2); height: 100%; box-sizing: border-box; padding: var(--s-5); background: var(--surface); border: 1px solid var(--line, rgba(241,239,236,.14)); border-radius: var(--r-lg, 16px); text-decoration: none; color: inherit; transition: transform .18s ease, border-color .18s ease; }
+.benzer-kart:hover, .benzer-kart:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+.benzer-kart b { font: 500 1.125rem/1.25 var(--font-display); }
+.benzer-kart__zorluk { justify-self: start; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); font: 600 .75rem/1.6 var(--font-mono); }
+.benzer-kart__ozet { color: var(--muted); font-size: var(--t-small, .875rem); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

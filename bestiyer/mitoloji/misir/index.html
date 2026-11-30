@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mısır mitolojisi bestiyeri: 5 varlık (D&amp;D 5e) | RPG Community</title>
-<meta name="description" content="Mısır mitolojisinden 5 özgün D&amp;D 5e varlığı: hikâye, macera kancaları ve istatistik blokları.">
+<title>Mısır mitolojisi bestiyeri: 10 varlık (D&amp;D 5e) | RPG Community</title>
+<meta name="description" content="Mısır mitolojisinden 10 özgün D&amp;D 5e varlığı: hikâye, macera kancaları ve istatistik blokları.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mısır mitolojisi bestiyeri">
-<meta property="og:description" content="5 özgün varlık, D&amp;D 5e istatistikli.">
+<meta property="og:description" content="10 özgün varlık, D&amp;D 5e istatistikli.">
 <meta property="og:image" content="../../../share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../img/favicon.png" type="image/png">
@@ -35,6 +35,9 @@
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
+.benzer-kart__zorluk { color: var(--p-ink) !important; }
+.ozet-serit { padding: 14px 18px !important; gap: 12px !important; align-items: center !important; }
+.ozet-serit dd { font-size: clamp(20px, 2.2vw, 26px) !important; line-height: 1.15 !important; margin-top: 4px !important; }
 </style>
 <link rel="stylesheet" href="../../../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -44,13 +47,12 @@
 <link rel="modulepreload" href="../../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../../assets/moments/counter-rolls/moment.js">
 
-
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/bestiyer/mitoloji/misir/">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/bestiyer/mitoloji/misir/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/bestiyer.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Mısır mitolojisi bestiyeri (5 varlık)","description":"Mısır mitolojisinden 5 özgün D&D 5e varlığı: hikâye, macera kancaları ve istatistik blokları.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/mitoloji/misir/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Mısır mitolojisi bestiyeri (5 varlık)","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/mitoloji/misir/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Mısır mitolojisi bestiyeri (10 varlık)","description":"Mısır mitolojisinden 10 özgün D&D 5e varlığı: hikâye, macera kancaları ve istatistik blokları.","inLanguage":"tr","url":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/mitoloji/misir/","publisher":{"@type":"Organization","name":"RPG Community"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Bestiyer","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/"},{"@type":"ListItem","position":3,"name":"Mısır mitolojisi bestiyeri (10 varlık)","item":"https://naretzeg-commits.github.io/RPG-Community/bestiyer/mitoloji/misir/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../../"></script>
 <!-- seo:end -->
@@ -66,7 +68,6 @@
       <div class="nav__item"><a class="nav__link" href="../../../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../../../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../../../duyurular/">Duyurular</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../../rp-arsivi/">RP Arşivi</a></div>
       <div class="nav__item"><a class="nav__link" href="../../../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -77,44 +78,65 @@
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="section-head">
-        <p><a class="link" href="../../">Tüm bestiyer (100 varlık)</a></p>
-        <h1 id="h"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;vertical-align:-3px;margin-right:8px;opacity:.88;"><path d="M12 4L3 19h18L12 4Z"/><circle cx="12" cy="14" r="2"/></svg>Mısır mitolojisi bestiyeri (5 varlık)</h1>
-        <p class="t-lead">Nil vadisi, çöl tapınakları ve yeraltı muhafızları.</p>
-        <span class="mit-bant mit-bant--ince mit-bant--misir" aria-hidden="true"></span><figure class="mit-foto"><img src="../../../img/foto/mit-misir.jpg" alt="Mısır mitolojisini çağrıştıran yer" width="1280" height="720" loading="lazy"><figcaption class="t-small muted">Fotoğraf: Eduard Spelterini, <a class="link" href="https://commons.wikimedia.org/wiki/File:Spelterini_Pyramids.jpg" rel="noopener">Public domain</a></figcaption></figure>
+        <p><a class="link" href="../../">Tüm bestiyer (135 varlık)</a></p>
+        <h1 id="h"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;vertical-align:-3px;margin-right:8px;opacity:.88;"><path d="M12 4L3 19h18L12 4Z"/><circle cx="12" cy="14" r="2"/></svg>Mısır mitolojisi bestiyeri (10 varlık)</h1>
+        <p class="t-lead">Nil vadisi, Duat yeraltı nehri, çöl tapınakları ve kadim Mısır tanrıları: Apep, Anubis, Sekhmet, Sobek, Thoth ve Sfenks.</p>
+        <span class="mit-bant mit-bant--ince mit-bant--misir" aria-hidden="true"></span><figure class="mit-foto"><img src="../../../img/foto/mit-misir.jpg" alt="Mısır mitolojisi illüstrasyonu" width="1280" height="720" loading="lazy"><figcaption class="t-small muted">Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Spelterini_Pyramids.jpg" target="_blank" rel="noopener">Eduard Spelterini</a></figcaption></figure>
       </div>
-      <ul class="rows">
-        <li><span class="rows__name"><a href="../../sfenks/">Büyük Sfenks</a></span><p>Mısır çöl tapınaklarını koruyan, aslan gövdeli, insan başlı ve kadim bilmeceler soran bekçi. <span class="muted">(Deniz ve Su)</span></p><span class="rows__value">Zorluk 8</span></li>
-        <li><span class="rows__name"><a href="../../ammut/">Ammut (Ruh Yiyici)</a></span><p>Mısır yeraltı yargısında kalbi tüyten ağır gelenleri yutan; timsah, aslan ve su aygırı karışımı varlık. <span class="muted">(Deniz ve Su)</span></p><span class="rows__value">Zorluk 6</span></li>
-        <li><span class="rows__name"><a href="../../bennu/">Bennu (Mısır Anka Kuşu)</a></span><p>Antik Mısır mitolojisinde güneşin, yeniden doğuşun ve Nil taşkınlarının kutsal balıkçıl kuşu. <span class="muted">(Bozkır)</span></p><span class="rows__value">Zorluk 6</span></li>
-        <li><span class="rows__name"><a href="../../serpopard/">Serpopard</a></span><p>Antik Mısır paletlerinde betimlenen, leopar gövdeli ve son derece uzun yılan boyunlu avcı canavar. <span class="muted">(Bozkır)</span></p><span class="rows__value">Zorluk 4</span></li>
-        <li><span class="rows__name"><a href="../../usabti-muhafiz/">Uşabti Muhafızı</a></span><p>Antik Mısır mezarlarını korumak için büyüyle canlandırılmış, hiyeroglif yazılı taş heykelcik savaşçı. <span class="muted">(Yeraltı ve Harabe)</span></p><span class="rows__value">Zorluk 2</span></li>
+      <div class="ui ui-panel" style="padding: var(--s-4); margin-bottom: var(--s-4);">
+        <div class="btn-row sis-gecis" id="mit-cevre-hap" role="group" aria-label="Çevreye göre süz" style="margin-bottom: var(--s-2);">
+          <button type="button" class="btn btn--primary" data-cevre="hepsi" aria-pressed="true">Tümü (10)</button>
+          <button type="button" class="btn btn--secondary" data-cevre="Bozkır" aria-pressed="false">Bozkır (2)</button><button type="button" class="btn btn--secondary" data-cevre="Çöl ve Vaha" aria-pressed="false">Çöl ve Vaha (1)</button><button type="button" class="btn btn--secondary" data-cevre="Deniz ve Su" aria-pressed="false">Deniz ve Su (3)</button><button type="button" class="btn btn--secondary" data-cevre="Köy ve Şehir" aria-pressed="false">Köy ve Şehir (1)</button><button type="button" class="btn btn--secondary" data-cevre="Yeraltı" aria-pressed="false">Yeraltı (2)</button><button type="button" class="btn btn--secondary" data-cevre="Yeraltı ve Harabe" aria-pressed="false">Yeraltı ve Harabe (1)</button>
+        </div>
+        <div class="btn-row sis-gecis" id="mit-zor-hap" role="group" aria-label="Zorluğa göre süz" style="margin-bottom: var(--s-3);">
+          <button type="button" class="btn btn--primary" data-zor="hepsi" aria-pressed="true">Tüm Zorluklar</button>
+          <button type="button" class="btn btn--secondary" data-zor="dusuk" aria-pressed="false">Düşük (CR ≤ 3)</button>
+          <button type="button" class="btn btn--secondary" data-zor="orta" aria-pressed="false">Orta (CR 4–6)</button>
+          <button type="button" class="btn btn--secondary" data-zor="yuksek" aria-pressed="false">Boss (CR 7+)</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <label for="mit-ara" class="skip-link">Varlık ara</label>
+          <input id="mit-ara" type="search" autocomplete="off" placeholder="Varlık adı veya özellik ara..." aria-label="Varlık ara" style="flex:1 1 220px;min-height:40px;padding:0 12px;border-radius:var(--r-md);border:1px solid var(--line,rgba(241,239,236,.22));background:var(--p-bg);color:var(--p-ink);font:inherit;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="t-small muted" id="mit-sayac">10 varlık</span>
+            <button type="button" class="btn btn--secondary" id="mit-rastgele" style="min-height:38px;padding:0 14px;font-size:13px;">Rastgele Varlık →</button>
+          </div>
+        </div>
+      </div>
+      <ul class="varlik-grid" id="mit-grid">
+        <li data-cevre="Yeraltı" data-zor="16" data-ad="Apep (Apophis) Her gece Duat yeraltı nehrinde Ra&#39;nın güneş kayığına saldıran, evrensel düzen Ma&#39;at&#39;ın ezeli düşmanı devasa kaos yılanı. Yeraltı"><a class="varlik-kart varlik-kart--kapak" href="../../apep/"><div class="vk-kapak"><img src="../../../img/varlik/apep.jpg" alt="Apep (Apophis)" width="400" height="240" loading="lazy"></div><div class="vk-govde"><span class="varlik-kart__ust"><b>Apep (Apophis)</b><span class="varlik-kart__rozet">CR 16</span></span><span class="t-small muted">Yeraltı</span></div></a></li>
+        <li data-cevre="Çöl ve Vaha" data-zor="14" data-ad="Sekhmet Ra&#39;nın Gözü sayılan aslan başlı Mısır savaş, çöl ateşi ve salgın tanrıçası; öfkesi dindiğinde şifacıların da koruyucusudur. Çöl ve Vaha"><a class="varlik-kart varlik-kart--kapak" href="../../sekhmet/"><div class="vk-kapak"><img src="../../../img/varlik/sekhmet.jpg" alt="Sekhmet" width="400" height="240" loading="lazy"></div><div class="vk-govde"><span class="varlik-kart__ust"><b>Sekhmet</b><span class="varlik-kart__rozet">CR 14</span></span><span class="t-small muted">Çöl ve Vaha</span></div></a></li>
+        <li data-cevre="Yeraltı" data-zor="13" data-ad="Anubis Mumyalamanın, mezarlıkların ve Kalp Tartımı&#39;nın çakal başlı koruyucusu; ölülerin ruhlarını Duat&#39;ta yargı salonuna götüren rehber. Yeraltı"><a class="varlik-kart varlik-kart--kapak" href="../../anubis/"><div class="vk-kapak"><img src="../../../img/varlik/anubis.jpg" alt="Anubis" width="400" height="240" loading="lazy"></div><div class="vk-govde"><span class="varlik-kart__ust"><b>Anubis</b><span class="varlik-kart__rozet">CR 13</span></span><span class="t-small muted">Yeraltı</span></div></a></li>
+        <li data-cevre="Köy ve Şehir" data-zor="13" data-ad="Thoth İbis başlı bilgelik, yazı, ay, zaman ve gizli büyülerin Mısır tanrısı; Kalp Tartımı&#39;nın şaşmaz yazıcısı ve evrensel dengenin hakemi. Köy ve Şehir"><a class="varlik-kart varlik-kart--kapak" href="../../thoth/"><div class="vk-kapak"><img src="../../../img/varlik/thoth.jpg" alt="Thoth" width="400" height="240" loading="lazy"></div><div class="vk-govde"><span class="varlik-kart__ust"><b>Thoth</b><span class="varlik-kart__rozet">CR 13</span></span><span class="t-small muted">Köy ve Şehir</span></div></a></li>
+        <li data-cevre="Deniz ve Su" data-zor="12" data-ad="Sobek Nil nehrinin, bataklıkların, bereketin ve firavun savaş gücünün timsah başlı tanrısı; suların hem koruyucusu hem yırtıcı efendisi. Deniz ve Su"><a class="varlik-kart varlik-kart--kapak" href="../../sobek/"><div class="vk-kapak"><img src="../../../img/varlik/sobek.jpg" alt="Sobek" width="400" height="240" loading="lazy"></div><div class="vk-govde"><span class="varlik-kart__ust"><b>Sobek</b><span class="varlik-kart__rozet">CR 12</span></span><span class="t-small muted">Deniz ve Su</span></div></a></li>
+        <li data-cevre="Deniz ve Su" data-zor="8" data-ad="Büyük Sfenks Mısır çöl tapınaklarını koruyan, aslan gövdeli, insan başlı ve kadim bilmeceler soran bekçi. Deniz ve Su"><a class="varlik-kart varlik-kart--kapak" href="../../sfenks/"><div class="vk-kapak"><img src="../../../img/varlik/sfenks.jpg" alt="Büyük Sfenks" width="400" height="240" loading="lazy"></div><div class="vk-govde"><span class="varlik-kart__ust"><b>Büyük Sfenks</b><span class="varlik-kart__rozet">CR 8</span></span><span class="t-small muted">Deniz ve Su</span></div></a></li>
+        <li data-cevre="Deniz ve Su" data-zor="6" data-ad="Ammut (Ruh Yiyici) Mısır yeraltı yargısında kalbi tüyten ağır gelenleri yutan; timsah, aslan ve su aygırı karışımı varlık. Deniz ve Su"><a class="varlik-kart varlik-kart--kapak" href="../../ammut/"><div class="vk-kapak"><img src="../../../img/varlik/ammut.jpg" alt="Ammut (Ruh Yiyici)" width="400" height="240" loading="lazy"></div><div class="vk-govde"><span class="varlik-kart__ust"><b>Ammut (Ruh Yiyici)</b><span class="varlik-kart__rozet">CR 6</span></span><span class="t-small muted">Deniz ve Su</span></div></a></li>
+        <li data-cevre="Bozkır" data-zor="6" data-ad="Bennu (Mısır Anka Kuşu) Antik Mısır mitolojisinde güneşin, yeniden doğuşun ve Nil taşkınlarının kutsal balıkçıl kuşu. Bozkır"><a class="varlik-kart varlik-kart--kapak" href="../../bennu/"><div class="vk-kapak"><img src="../../../img/varlik/bennu.jpg" alt="Bennu (Mısır Anka Kuşu)" width="400" height="240" loading="lazy"></div><div class="vk-govde"><span class="varlik-kart__ust"><b>Bennu (Mısır Anka Kuşu)</b><span class="varlik-kart__rozet">CR 6</span></span><span class="t-small muted">Bozkır</span></div></a></li>
+        <li data-cevre="Bozkır" data-zor="4" data-ad="Serpopard Antik Mısır paletlerinde betimlenen, leopar gövdeli ve son derece uzun yılan boyunlu avcı canavar. Bozkır"><a class="varlik-kart varlik-kart--kapak" href="../../serpopard/"><div class="vk-kapak"><img src="../../../img/varlik/serpopard.jpg" alt="Serpopard" width="400" height="240" loading="lazy"></div><div class="vk-govde"><span class="varlik-kart__ust"><b>Serpopard</b><span class="varlik-kart__rozet">CR 4</span></span><span class="t-small muted">Bozkır</span></div></a></li>
+        <li data-cevre="Yeraltı ve Harabe" data-zor="2" data-ad="Uşabti Muhafızı Antik Mısır mezarlarını korumak için büyüyle canlandırılmış, hiyeroglif yazılı taş heykelcik savaşçı. Yeraltı ve Harabe"><a class="varlik-kart varlik-kart--kapak" href="../../usabti-muhafiz/"><div class="vk-kapak"><img src="../../../img/varlik/usabti-muhafiz.jpg" alt="Uşabti Muhafızı" width="400" height="240" loading="lazy"></div><div class="vk-govde"><span class="varlik-kart__ust"><b>Uşabti Muhafızı</b><span class="varlik-kart__rozet">CR 2</span></span><span class="t-small muted">Yeraltı ve Harabe</span></div></a></li>
       </ul>
+      <div class="btn-row" id="mit-sayfalama" style="margin-top: var(--s-4);" hidden>
+        <button type="button" class="btn btn--primary" id="mit-daha">12 daha göster</button>
+        <button type="button" class="btn btn--secondary" id="mit-tumu">Tümünü göster</button>
+      </div>
       <div style="margin-top: var(--s-6);">
         <h2>Diğer mitoloji kategorileri</h2>
-        <div class="btn-row" style="margin-top: var(--s-3);"><a class="btn btn--secondary" href="../turk-ve-anadolu/">Türk ve Anadolu</a> <a class="btn btn--secondary" href="../mezopotamya/">Mezopotamya</a> <a class="btn btn--secondary" href="../yunan-ve-ege/">Yunan ve Ege</a> <a class="btn btn--secondary" href="../iskandinav/">İskandinav</a> <a class="btn btn--secondary" href="../slav/">Slav</a> <a class="btn btn--secondary" href="../japon-yokai/">Japon (Yokai)</a> <a class="btn btn--secondary" href="../kelt/">Kelt</a> <a class="btn btn--secondary" href="../pers-ve-iran/">Pers ve İran</a> <a class="btn btn--secondary" href="../afrika/">Afrika</a> <a class="btn btn--secondary" href="../maya-ve-aztek/">Maya ve Aztek</a></div>
+        <div class="btn-row" style="margin-top: var(--s-3);"><a class="btn btn--secondary" href="../turk/">Türk</a> <a class="btn btn--secondary" href="../mezopotamya/">Mezopotamya</a> <a class="btn btn--secondary" href="../yunan/">Yunan</a> <a class="btn btn--secondary" href="../iskandinav/">İskandinav</a> <a class="btn btn--secondary" href="../slav/">Slav</a> <a class="btn btn--secondary" href="../japon-yokai/">Japon (Yokai)</a> <a class="btn btn--secondary" href="../kelt/">Kelt</a> <a class="btn btn--secondary" href="../pers/">Pers</a> <a class="btn btn--secondary" href="../afrika/">Afrika</a> <a class="btn btn--secondary" href="../maya/">Maya</a> <a class="btn btn--secondary" href="../aztek/">Aztek</a> <a class="btn btn--secondary" href="../anadolu/">Anadolu</a> <a class="btn btn--secondary" href="../kenan/">Kenan</a></div>
       </div>
     </div>
   </section>
 </main>
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Masaya otur, sunucuya katıl.</h2>
-        <p>Bir Discord hesabı yeterli.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <p class="footer__lede">Türkçe FRP ve RPG topluluğu: 2.400 üyeli bir Discord sunucusu.</p>
           <a class="nav__logo footer-logo" href="../../../index.html" aria-label="RPG Community, ana sayfa"><img src="../../../img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Sayfa</h3><ul><li><a href="../../../index.html#topluluk">Topluluk</a></li><li><a href="../../../bestiyer/">Bestiyer</a></li><li><a href="../../../kulliyat/">Külliyat</a></li><li><a href="../../../kulupler/">Kulüpler</a></li><li><a href="../../../duyurular/">Duyurular</a></li><li><a href="../../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../../araclar/">Araçlar</a></li><li><a href="../../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../../araclar/ara/">Sitede Ara</a></li><li><a href="../../../site-haritasi/">Site Haritası</a></li><li><a href="../../../hakkinda/">Hakkında</a></li><li><a href="../../../gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../../index.html#topluluk">Topluluk</a></li><li><a href="../../../bestiyer/">Bestiyer</a></li><li><a href="../../../kulliyat/">Külliyat</a></li><li><a href="../../../kulupler/">Kulüpler</a></li><li><a href="../../../duyurular/">Duyurular</a></li><li><a href="../../../rp-arsivi/">RP Arşivi</a></li><li><a href="../../../araclar/">Araçlar</a></li><li><a href="../../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../../araclar/ara/">Sitede Ara</a></li><li><a href="../../../site-haritasi/">Site Haritası</a></li><li><a href="../../../hakkinda/">Hakkında</a></li><li><a href="../../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 29 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -124,5 +146,58 @@
 <script type="module" src="../../../assets/motion/motion.js"></script>
 <script type="module" src="../../../assets/layout/layout.js"></script>
 <script type="module" src="../../../assets/tools/canta.js"></script>
+<script type="module">
+const grid = document.getElementById('mit-grid');
+const ara = document.getElementById('mit-ara');
+const sayac = document.getElementById('mit-sayac');
+const ogeler = [...(grid?.children || [])];
+let cev = 'hepsi', zor = 'hepsi';
+const katla = (x) => String(x || '').replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı:'i', İ:'i', ş:'s', Ş:'s', ğ:'g', Ğ:'g', ü:'u', Ü:'u', ö:'o', Ö:'o', ç:'c', Ç:'c' }[c])).toLowerCase().trim();
+let limit = 12;
+const sayfaBar = document.getElementById('mit-sayfalama');
+const btnDaha = document.getElementById('mit-daha');
+function suz() {
+  const q = katla(ara?.value);
+  const filtreAktif = !!(q || cev !== 'hepsi' || zor !== 'hepsi');
+  const eslesen = [];
+  for (const li of ogeler) {
+    const z = Number(li.dataset.zor) || 0;
+    const cOk = cev === 'hepsi' || li.dataset.cevre === cev;
+    const zOk = zor === 'hepsi' || (zor === 'dusuk' && z <= 3) || (zor === 'orta' && z >= 4 && z <= 6) || (zor === 'yuksek' && z >= 7);
+    const qOk = !q || katla(li.dataset.ad).includes(q);
+    if (cOk && zOk && qOk) eslesen.push(li);
+    else li.hidden = true;
+  }
+  const goster = filtreAktif ? eslesen.length : Math.min(limit, eslesen.length);
+  eslesen.forEach((li, i) => { li.hidden = i >= goster; });
+  if (sayac) sayac.textContent = goster < eslesen.length ? goster + ' / ' + eslesen.length + ' varlık gösteriliyor' : eslesen.length + ' varlık';
+  if (sayfaBar) {
+    sayfaBar.hidden = filtreAktif || goster >= eslesen.length;
+    if (btnDaha) btnDaha.textContent = Math.min(12, eslesen.length - goster) + ' daha göster';
+  }
+}
+btnDaha?.addEventListener('click', () => { limit += 12; suz(); });
+document.getElementById('mit-tumu')?.addEventListener('click', () => { limit = ogeler.length; suz(); });
+suz();
+document.getElementById('mit-cevre-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-cevre]'); if (!b) return;
+  cev = b.dataset.cevre;
+  for (const x of e.currentTarget.querySelectorAll('button')) { const ok = x === b; x.className = 'btn ' + (ok ? 'btn--primary' : 'btn--secondary'); x.setAttribute('aria-pressed', ok ? 'true' : 'false'); }
+  suz();
+});
+document.getElementById('mit-zor-hap')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-zor]'); if (!b) return;
+  zor = b.dataset.zor;
+  for (const x of e.currentTarget.querySelectorAll('button')) { const ok = x === b; x.className = 'btn ' + (ok ? 'btn--primary' : 'btn--secondary'); x.setAttribute('aria-pressed', ok ? 'true' : 'false'); }
+  suz();
+});
+ara?.addEventListener('input', suz);
+document.getElementById('mit-rastgele')?.addEventListener('click', () => {
+  const acik = ogeler.filter((li) => !li.hidden);
+  const sec = acik[Math.floor(Math.random() * acik.length)];
+  const a = sec?.querySelector('a');
+  if (a) location.href = a.getAttribute('href');
+});
+</script>
 </body>
 </html>
