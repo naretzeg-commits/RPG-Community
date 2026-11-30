@@ -32,16 +32,18 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
           DISCORD_GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}
-        run: node tools/discord-duyuru-cek.mjs
+        run: |
+          node tools/discord-duyuru-cek.mjs
+          node tools/discord-rolleri-cek.mjs
 
       - name: Değişiklik varsa kaydet
         run: |
-          if [ -n "$(git status --porcelain data/duyurular.json)" ]; then
+          if [ -n "$(git status --porcelain data/duyurular.json data/discord-roller.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/duyurular.json
-            git commit -m "chore: Discord oyun duyurularını güncelle"
+            git add data/duyurular.json data/discord-roller.json
+            git commit -m "chore: Discord duyurularını ve sunucu rollerini güncelle"
             git push
           else
-            echo "Yeni duyuru değişikliği yok."
+            echo "Yeni duyuru veya rol değişikliği yok."
           fi
