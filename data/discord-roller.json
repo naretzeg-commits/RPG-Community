@@ -2,10 +2,1043 @@
   "guildId": "758990269684121631",
   "sunucuAdi": "RPG Community",
   "arcaneUrl": "https://arcane.bot/leaderboard/758990269684121631",
-  "aciklama": "Discord Sunucu Ayarları → Roller → sağ tık 'Rol Kimliğini Kopyala' ile rol ID'lerini aşağıya eklediğinde /profil/ sayfasında kendi renkleri ve XP katkılarıyla görünür.",
+  "guncelleme": "2026-11-30T16:07:16.034Z",
+  "toplamRol": 207,
   "roller": {
-    "ORNEK_GM_ROL_ID": { "ad": "Oyun Yöneticisi (GM)", "renk": "#e4002b", "xp": 150 },
-    "ORNEK_ARCANE_SV10_ID": { "ad": "Arcane Sv 10+", "renk": "#38bdf8", "xp": 200 },
-    "ORNEK_VETERAN_ID": { "ad": "Kıdemli Üye", "renk": "#f59e0b", "xp": 300 }
+    "758992776423014441": {
+      "ad": "Yönetici",
+      "renk": "#94a3b8",
+      "sira": 244
+    },
+    "1345509024296206380": {
+      "ad": "Hancı",
+      "renk": "#94a3b8",
+      "sira": 243
+    },
+    "855054797248921600": {
+      "ad": "⁣          Ana Roller           ⁣",
+      "renk": "#94a3b8",
+      "sira": 242
+    },
+    "1341764398347194378": {
+      "ad": "Dark Red",
+      "renk": "#7f0000",
+      "sira": 241
+    },
+    "1341764400956047440": {
+      "ad": "Red",
+      "renk": "#de0000",
+      "sira": 240
+    },
+    "1341764403800047719": {
+      "ad": "Orange",
+      "renk": "#ff6100",
+      "sira": 239
+    },
+    "1341764406056587274": {
+      "ad": "Gold",
+      "renk": "#e6ac00",
+      "sira": 238
+    },
+    "1341764408430301274": {
+      "ad": "Yellow",
+      "renk": "#ffea00",
+      "sira": 237
+    },
+    "1341764410510938122": {
+      "ad": "Pastel Yellow",
+      "renk": "#fffa9b",
+      "sira": 236
+    },
+    "1341764412956082216": {
+      "ad": "Forest Green",
+      "renk": "#004f00",
+      "sira": 235
+    },
+    "1341764415027937301": {
+      "ad": "Green",
+      "renk": "#339933",
+      "sira": 234
+    },
+    "1341764417397854279": {
+      "ad": "Mint Green",
+      "renk": "#acffa0",
+      "sira": 233
+    },
+    "1341764419750858854": {
+      "ad": "Aquamarine",
+      "renk": "#55ffaa",
+      "sira": 232
+    },
+    "1341764422468894752": {
+      "ad": "Aqua",
+      "renk": "#56ffee",
+      "sira": 231
+    },
+    "1341764425182482484": {
+      "ad": "Blue",
+      "renk": "#00d4ff",
+      "sira": 230
+    },
+    "1341764427548065852": {
+      "ad": "Baby Blue",
+      "renk": "#94e3ff",
+      "sira": 229
+    },
+    "1341764429506678806": {
+      "ad": "Midnight Blue",
+      "renk": "#000066",
+      "sira": 228
+    },
+    "1341764431943565394": {
+      "ad": "Ultra Violet",
+      "renk": "#6900ff",
+      "sira": 227
+    },
+    "1341764433965350944": {
+      "ad": "Purple",
+      "renk": "#793cd6",
+      "sira": 226
+    },
+    "1341764436247183512": {
+      "ad": "Lavender",
+      "renk": "#bfaaff",
+      "sira": 225
+    },
+    "1341764438113517692": {
+      "ad": "Hot Pink",
+      "renk": "#ff00a9",
+      "sira": 224
+    },
+    "1341764440709795881": {
+      "ad": "Pink",
+      "renk": "#ff69cc",
+      "sira": 223
+    },
+    "1341764444174422158": {
+      "ad": "Gunmetal",
+      "renk": "#353e43",
+      "sira": 222
+    },
+    "1341764141513441292": {
+      "ad": "Wildflower Pink",
+      "renk": "#d8a7b1",
+      "sira": 221
+    },
+    "1341764143790948456": {
+      "ad": "Lavender Haze",
+      "renk": "#b9a0c9",
+      "sira": 220
+    },
+    "1341764146076844082": {
+      "ad": "Autumn Rust",
+      "renk": "#a3573c",
+      "sira": 219
+    },
+    "1341764148190777517": {
+      "ad": "Soft Fern",
+      "renk": "#c3d0af",
+      "sira": 218
+    },
+    "1341764150614823022": {
+      "ad": "Midnight Blue",
+      "renk": "#3d4a66",
+      "sira": 217
+    },
+    "1341764152854581289": {
+      "ad": "Moss Green",
+      "renk": "#6a8455",
+      "sira": 216
+    },
+    "1341764154838618224": {
+      "ad": "Mushroom Beige",
+      "renk": "#c4b7a6",
+      "sira": 215
+    },
+    "1341764156763803669": {
+      "ad": "Wild Berry Red",
+      "renk": "#7c3f4f",
+      "sira": 214
+    },
+    "1341764159330717837": {
+      "ad": "Oak Bark Brown",
+      "renk": "#8b6a4b",
+      "sira": 213
+    },
+    "1341764161167822961": {
+      "ad": "Morning Mist Gray",
+      "renk": "#b1b5b5",
+      "sira": 212
+    },
+    "1341764163415965707": {
+      "ad": "Honeycomb Yellow",
+      "renk": "#e1b764",
+      "sira": 211
+    },
+    "1341764173746667633": {
+      "ad": "Thyme Green",
+      "renk": "#869d75",
+      "sira": 210
+    },
+    "1341764176141619250": {
+      "ad": "Riverstone Gray",
+      "renk": "#707c7e",
+      "sira": 209
+    },
+    "1341764178914050152": {
+      "ad": "Cottage Cream",
+      "renk": "#ede0c1",
+      "sira": 208
+    },
+    "1341764181073989653": {
+      "ad": "Rosehip Red",
+      "renk": "#ad4e55",
+      "sira": 207
+    },
+    "1341764183108358179": {
+      "ad": "Woodland Brown",
+      "renk": "#6e5344",
+      "sira": 206
+    },
+    "1341764185863753759": {
+      "ad": "Wheat Field",
+      "renk": "#d8c692",
+      "sira": 205
+    },
+    "1341764188837773402": {
+      "ad": "Foggy Blue",
+      "renk": "#a0b8c7",
+      "sira": 204
+    },
+    "1341764191236919338": {
+      "ad": "Bramble Purple",
+      "renk": "#5e4a67",
+      "sira": 203
+    },
+    "1341764194084851712": {
+      "ad": "Soft Petal Pink",
+      "renk": "#e5c3c6",
+      "sira": 202
+    },
+    "1154161653416480768": {
+      "ad": "Quarantine",
+      "renk": "#b38844",
+      "sira": 201
+    },
+    "850286385978277938": {
+      "ad": "Doğum Günü Çocuğu 🎂",
+      "renk": "#f11af1",
+      "sira": 194
+    },
+    "760613511335510017": {
+      "ad": "Game Master 👌🏿",
+      "renk": "#1a7939",
+      "sira": 192
+    },
+    "825782637876215877": {
+      "ad": "Staff",
+      "renk": "#11806a",
+      "sira": 191
+    },
+    "1337181572155314338": {
+      "ad": "Elder 🔮",
+      "renk": "#c018b4",
+      "sira": 190
+    },
+    "793137132607766529": {
+      "ad": "Wiseman 👑",
+      "renk": "#ffea00",
+      "sira": 189
+    },
+    "793158239813894144": {
+      "ad": "Wizard 🧙‍♂️",
+      "renk": "#965f7f",
+      "sira": 188
+    },
+    "793136395078074379": {
+      "ad": "Noble 🤴",
+      "renk": "#9e6bff",
+      "sira": 187
+    },
+    "793136258632908841": {
+      "ad": "Knight 🐴",
+      "renk": "#8799ae",
+      "sira": 186
+    },
+    "793135941157519360": {
+      "ad": "Guardian 🛡️",
+      "renk": "#749472",
+      "sira": 185
+    },
+    "793158094150303744": {
+      "ad": "Gladiator ⚔️",
+      "renk": "#d4843d",
+      "sira": 184
+    },
+    "793135776421642290": {
+      "ad": "Adventurer 🗡️",
+      "renk": "#369876",
+      "sira": 183
+    },
+    "800718445258997760": {
+      "ad": "Ozanlar 🎸",
+      "renk": "#369876",
+      "sira": 182
+    },
+    "800719348439580702": {
+      "ad": "Zar Üstadları 🎲",
+      "renk": "#4cadd0",
+      "sira": 181
+    },
+    "786145644720553984": {
+      "ad": "İçerik Üreticisi 🎥",
+      "renk": "#826bc2",
+      "sira": 180
+    },
+    "786145576130838550": {
+      "ad": "Pleb 👋",
+      "renk": "#4cadd0",
+      "sira": 179
+    },
+    "827292506546241557": {
+      "ad": "Avam",
+      "renk": "#aa3b3b",
+      "sira": 178
+    },
+    "827292310777102406": {
+      "ad": "Traveler",
+      "renk": "#749472",
+      "sira": 177
+    },
+    "1114173944333865061": {
+      "ad": "Bedava Oyun ✔️",
+      "renk": "#94a3b8",
+      "sira": 176
+    },
+    "786208822162227200": {
+      "ad": "Oyun Ekibi  ✔️",
+      "renk": "#f1c40f",
+      "sira": 175
+    },
+    "786272655560015904": {
+      "ad": "DJ 🔑",
+      "renk": "#0d3d1d",
+      "sira": 174
+    },
+    "786146644990492682": {
+      "ad": "Sevgi Duyulan Üye ❤️",
+      "renk": "#f79797",
+      "sira": 173
+    },
+    "786145619315392532": {
+      "ad": "Oyun Bildirimleri 🎲",
+      "renk": "#e91e63",
+      "sira": 172
+    },
+    "893572110285414531": {
+      "ad": "FRP Dinleyici 👂🏻",
+      "renk": "#e74c3c",
+      "sira": 171
+    },
+    "786202460842229781": {
+      "ad": "Sinema bileti 🎥",
+      "renk": "#206694",
+      "sira": 170
+    },
+    "797484688921985054": {
+      "ad": "Kraumine Okulu Öğrencisi 🎓",
+      "renk": "#e74c3c",
+      "sira": 169
+    },
+    "855046696093614080": {
+      "ad": "⁣          Özel Roller           ⁣",
+      "renk": "#94a3b8",
+      "sira": 168
+    },
+    "786149040759767040": {
+      "ad": "Muted",
+      "renk": "#94a3b8",
+      "sira": 166
+    },
+    "1331927595171840023": {
+      "ad": "Zindan Elçisi 👑",
+      "renk": "#e67e22",
+      "sira": 162
+    },
+    "810099762085888032": {
+      "ad": "Dragonborn 🐉",
+      "renk": "#206694",
+      "sira": 161
+    },
+    "810099851110121483": {
+      "ad": "Dwarf 🛡️",
+      "renk": "#f1c40f",
+      "sira": 160
+    },
+    "810099920614064168": {
+      "ad": "Elf 🧝",
+      "renk": "#1abc9c",
+      "sira": 159
+    },
+    "810099973190057994": {
+      "ad": "Gnome 🧝🏻",
+      "renk": "#2ecc71",
+      "sira": 158
+    },
+    "810100017527259166": {
+      "ad": "Half Elf 🧝🏽",
+      "renk": "#1f8b4c",
+      "sira": 157
+    },
+    "810100058736951307": {
+      "ad": "Halfling 🕴️",
+      "renk": "#e67e22",
+      "sira": 156
+    },
+    "810100105527951371": {
+      "ad": "Half Orc 👹",
+      "renk": "#992d22",
+      "sira": 155
+    },
+    "810100145479090177": {
+      "ad": "Human",
+      "renk": "#8a8484",
+      "sira": 154
+    },
+    "810100187242561556": {
+      "ad": "Tiefling",
+      "renk": "#c20e0e",
+      "sira": 153
+    },
+    "810100256511492137": {
+      "ad": "Barbarian 🗿",
+      "renk": "#e74c3c",
+      "sira": 152
+    },
+    "810100439403593758": {
+      "ad": "Cleric 👳",
+      "renk": "#979c9f",
+      "sira": 151
+    },
+    "810100523910561802": {
+      "ad": "Fighter 🗡️",
+      "renk": "#a84300",
+      "sira": 150
+    },
+    "810100643045310475": {
+      "ad": "Druid 🌲",
+      "renk": "#11806a",
+      "sira": 149
+    },
+    "810100704608911370": {
+      "ad": "Monk 👊",
+      "renk": "#3498db",
+      "sira": 148
+    },
+    "810100748603621378": {
+      "ad": "Paladin 🛡️",
+      "renk": "#919114",
+      "sira": 147
+    },
+    "810100792715509841": {
+      "ad": "Ranger 🧝",
+      "renk": "#2ecc71",
+      "sira": 146
+    },
+    "810100827715797012": {
+      "ad": "Rogue 🐱‍👤",
+      "renk": "#090808",
+      "sira": 145
+    },
+    "845230070498983946": {
+      "ad": "Artificer 🔨",
+      "renk": "#f1c40f",
+      "sira": 144
+    },
+    "810117570904326175": {
+      "ad": "Bard 🎶",
+      "renk": "#e91e63",
+      "sira": 143
+    },
+    "810100884935671838": {
+      "ad": "Sorcerer 👿",
+      "renk": "#b51212",
+      "sira": 142
+    },
+    "810100929696235521": {
+      "ad": "Warlock 🔱",
+      "renk": "#9b59b6",
+      "sira": 141
+    },
+    "845230085120589854": {
+      "ad": "Blood Hunter 🩸",
+      "renk": "#ad1457",
+      "sira": 140
+    },
+    "810101008063660062": {
+      "ad": "Wizard 🧙🏿",
+      "renk": "#206694",
+      "sira": 139
+    },
+    "810101286078513172": {
+      "ad": "Lawful Good",
+      "renk": "#1abc9c",
+      "sira": 138
+    },
+    "810101336175542272": {
+      "ad": "Neutral Good",
+      "renk": "#2ecc71",
+      "sira": 137
+    },
+    "810101426453741570": {
+      "ad": "Chaotic Good",
+      "renk": "#f1c40f",
+      "sira": 136
+    },
+    "810101506556166154": {
+      "ad": "Lawful Neutral",
+      "renk": "#206694",
+      "sira": 135
+    },
+    "810101589041217576": {
+      "ad": "True Neutral",
+      "renk": "#ffffff",
+      "sira": 134
+    },
+    "810101874296487946": {
+      "ad": "Chaotic Evil",
+      "renk": "#990a0a",
+      "sira": 133
+    },
+    "810101678908899338": {
+      "ad": "Chaotic Neutral",
+      "renk": "#e67e22",
+      "sira": 132
+    },
+    "810101746751373314": {
+      "ad": "Lawful Evil",
+      "renk": "#9b59b6",
+      "sira": 131
+    },
+    "810101811553763328": {
+      "ad": "Neutral Evil",
+      "renk": "#546e7a",
+      "sira": 129
+    },
+    "815613763960045610": {
+      "ad": "Partner Ping",
+      "renk": "#9b59b6",
+      "sira": 128
+    },
+    "828290578650497074": {
+      "ad": "Campaign Tag",
+      "renk": "#e91e63",
+      "sira": 127
+    },
+    "827516772336795709": {
+      "ad": "Bot",
+      "renk": "#979c9f",
+      "sira": 126
+    },
+    "845232944485629983": {
+      "ad": "Goliath",
+      "renk": "#ffff1d",
+      "sira": 124
+    },
+    "845232963133374524": {
+      "ad": "Genasi",
+      "renk": "#dd0003",
+      "sira": 123
+    },
+    "845232968662515743": {
+      "ad": "Tabaxi",
+      "renk": "#ad1457",
+      "sira": 122
+    },
+    "845233086756421682": {
+      "ad": "Aasimar",
+      "renk": "#9b59b6",
+      "sira": 121
+    },
+    "845233259470389259": {
+      "ad": "Aarakocra",
+      "renk": "#e67e22",
+      "sira": 120
+    },
+    "845233541868027904": {
+      "ad": "Orc",
+      "renk": "#e74c3c",
+      "sira": 119
+    },
+    "845233738904502312": {
+      "ad": "Drow",
+      "renk": "#0a0909",
+      "sira": 118
+    },
+    "845233932629966878": {
+      "ad": "Leonin",
+      "renk": "#470c44",
+      "sira": 117
+    },
+    "845233956906729482": {
+      "ad": "Firbolg",
+      "renk": "#2bb1b1",
+      "sira": 116
+    },
+    "845234001458495488": {
+      "ad": "Kenku",
+      "renk": "#312727",
+      "sira": 115
+    },
+    "845234017157644288": {
+      "ad": "Tortle",
+      "renk": "#1dda37",
+      "sira": 114
+    },
+    "845234045239164938": {
+      "ad": "Kalashtar",
+      "renk": "#3498db",
+      "sira": 113
+    },
+    "845234060744720384": {
+      "ad": "Warforged",
+      "renk": "#ffbfbf",
+      "sira": 112
+    },
+    "845234102260203540": {
+      "ad": "Minotaur",
+      "renk": "#992d22",
+      "sira": 111
+    },
+    "845234124439814145": {
+      "ad": "Loxodon",
+      "renk": "#607d8b",
+      "sira": 110
+    },
+    "845234171181268993": {
+      "ad": "Verdan",
+      "renk": "#2ecc71",
+      "sira": 109
+    },
+    "845234278212173885": {
+      "ad": "Satyr",
+      "renk": "#e07575",
+      "sira": 108
+    },
+    "845234300679880705": {
+      "ad": "Yuan-ti Pureblood",
+      "renk": "#1f8b4c",
+      "sira": 107
+    },
+    "845234351107997696": {
+      "ad": "Changeling",
+      "renk": "#ffffff",
+      "sira": 106
+    },
+    "845234473892577290": {
+      "ad": "Hobgoblin",
+      "renk": "#942b2b",
+      "sira": 105
+    },
+    "845234536890630175": {
+      "ad": "Goblin",
+      "renk": "#11806a",
+      "sira": 104
+    },
+    "845234550471786547": {
+      "ad": "Bugbear",
+      "renk": "#c27c0e",
+      "sira": 103
+    },
+    "845246107322941440": {
+      "ad": "Kobold",
+      "renk": "#e74c3c",
+      "sira": 102
+    },
+    "845246237166010408": {
+      "ad": "Triton",
+      "renk": "#127af7",
+      "sira": 101
+    },
+    "845246306846375966": {
+      "ad": "Lizardfolk",
+      "renk": "#049942",
+      "sira": 100
+    },
+    "845246362391281674": {
+      "ad": "Grung",
+      "renk": "#440202",
+      "sira": 99
+    },
+    "845246530985132062": {
+      "ad": "Shifter",
+      "renk": "#f1c40f",
+      "sira": 98
+    },
+    "845246827400790026": {
+      "ad": "Gith",
+      "renk": "#11806a",
+      "sira": 97
+    },
+    "845246901212151808": {
+      "ad": "Centaur",
+      "renk": "#e74c3c",
+      "sira": 96
+    },
+    "845247215881945088": {
+      "ad": "Vedalken",
+      "renk": "#3498db",
+      "sira": 95
+    },
+    "845247220541816872": {
+      "ad": "Locathah",
+      "renk": "#71368a",
+      "sira": 94
+    },
+    "847909669070700595": {
+      "ad": "Assamite 🩸",
+      "renk": "#770606",
+      "sira": 93
+    },
+    "847909674362863658": {
+      "ad": "Brujah 🩸",
+      "renk": "#c72323",
+      "sira": 92
+    },
+    "847937793036648470": {
+      "ad": "Toreador 🩸",
+      "renk": "#e03636",
+      "sira": 91
+    },
+    "847937811030081597": {
+      "ad": "Giovanni 🩸",
+      "renk": "#b80a0a",
+      "sira": 90
+    },
+    "847937814603759696": {
+      "ad": "Gangrel 🩸",
+      "renk": "#8f3434",
+      "sira": 89
+    },
+    "847937817325994015": {
+      "ad": "Camarilla 🩸",
+      "renk": "#ff0d0d",
+      "sira": 88
+    },
+    "847937820407496725": {
+      "ad": "Sabbat 🩸",
+      "renk": "#cc0707",
+      "sira": 87
+    },
+    "847937823902531624": {
+      "ad": "Lasombra 🩸",
+      "renk": "#4b1414",
+      "sira": 86
+    },
+    "847938050092826644": {
+      "ad": "Malkavian 🩸",
+      "renk": "#a80000",
+      "sira": 85
+    },
+    "847938289817616394": {
+      "ad": "Ministry 🩸",
+      "renk": "#a33e3e",
+      "sira": 84
+    },
+    "847938292141785198": {
+      "ad": "Nosferatu 🩸",
+      "renk": "#d30d10",
+      "sira": 83
+    },
+    "847938307727032350": {
+      "ad": "Ravnos 🩸",
+      "renk": "#df3232",
+      "sira": 82
+    },
+    "847938308180279296": {
+      "ad": "Tzimisce 🩸",
+      "renk": "#920e0e",
+      "sira": 81
+    },
+    "847938309724176414": {
+      "ad": "Tremere 🩸",
+      "renk": "#9b4f4f",
+      "sira": 80
+    },
+    "847938703318056990": {
+      "ad": "Ventrue 🩸",
+      "renk": "#913535",
+      "sira": 79
+    },
+    "847938707633340466": {
+      "ad": "Anarch 🩸",
+      "renk": "#220c0c",
+      "sira": 78
+    },
+    "850295998273028107": {
+      "ad": "Salubri 🩸",
+      "renk": "#850a0a",
+      "sira": 77
+    },
+    "847966142265163856": {
+      "ad": "Black Brotherhood 🐙",
+      "renk": "#020000",
+      "sira": 76
+    },
+    "847968565855387679": {
+      "ad": "Brotherhood of the Beast 🐙",
+      "renk": "#c27c0e",
+      "sira": 75
+    },
+    "847968619401052180": {
+      "ad": "Brotherhood of the Black Pharaoh 🐙",
+      "renk": "#3498db",
+      "sira": 74
+    },
+    "847968620037406742": {
+      "ad": "Brothers of the Yellow Sign 🐙",
+      "renk": "#f1c40f",
+      "sira": 73
+    },
+    "847968620897894451": {
+      "ad": "Cult of the Skull 🐙",
+      "renk": "#9b0000",
+      "sira": 72
+    },
+    "847968621053476914": {
+      "ad": "Starry Wisdom Cult 🐙",
+      "renk": "#9b59b6",
+      "sira": 71
+    },
+    "847968965728796722": {
+      "ad": "Cult of the Bloody Tongue 🐙",
+      "renk": "#1abc9c",
+      "sira": 70
+    },
+    "847969447007354952": {
+      "ad": "Cult of the Sand Bat 🐙",
+      "renk": "#c27c0e",
+      "sira": 69
+    },
+    "847969491258179644": {
+      "ad": "Esoteric Order of Dagon 🐙",
+      "renk": "#992d22",
+      "sira": 68
+    },
+    "847970247914291220": {
+      "ad": "Order of the Bloated Woman 🐙",
+      "renk": "#3498db",
+      "sira": 67
+    },
+    "847971374017282169": {
+      "ad": "Chorazos Cult 🐙",
+      "renk": "#00f5c0",
+      "sira": 66
+    },
+    "981260668357460062": {
+      "ad": "Dancing with the Dead 💀",
+      "renk": "#e91e63",
+      "sira": 65
+    },
+    "856991034960379904": {
+      "ad": "Travelers of Okarthel 🗿",
+      "renk": "#9b59b6",
+      "sira": 62
+    },
+    "865652752004939796": {
+      "ad": "An Unfortunate Tale ⚰️",
+      "renk": "#71368a",
+      "sira": 61
+    },
+    "900093706340814958": {
+      "ad": "Escape from the Bloodkeep 🏃",
+      "renk": "#e91e63",
+      "sira": 60
+    },
+    "941772698953089045": {
+      "ad": "Roar of F&L",
+      "renk": "#f1c40f",
+      "sira": 59
+    },
+    "984746790983188490": {
+      "ad": "Sengoku Jidai: Age of War",
+      "renk": "#206694",
+      "sira": 58
+    },
+    "987059698454904892": {
+      "ad": "Shorts of Okarthel 1",
+      "renk": "#3498db",
+      "sira": 57
+    },
+    "987061180671611000": {
+      "ad": "Shorts of Okarthel 2",
+      "renk": "#206694",
+      "sira": 56
+    },
+    "989578302119374909": {
+      "ad": "A Helping Hand",
+      "renk": "#dfb30d",
+      "sira": 55
+    },
+    "994308651818963165": {
+      "ad": "Echoes of Insanity 🤪",
+      "renk": "#e67e22",
+      "sira": 54
+    },
+    "1001837484977705050": {
+      "ad": "Kaderin Mahkümları",
+      "renk": "#71368a",
+      "sira": 49
+    },
+    "1004342532173463673": {
+      "ad": "Eterik Günlükleri",
+      "renk": "#f1c40f",
+      "sira": 48
+    },
+    "1005918523605925948": {
+      "ad": "The Rhienorian Memoirs 🌞",
+      "renk": "#a84300",
+      "sira": 47
+    },
+    "1055482240617943130": {
+      "ad": "Shadow of the Brightest Light",
+      "renk": "#e67e22",
+      "sira": 43
+    },
+    "1063859050183393300": {
+      "ad": "YOO-S",
+      "renk": "#2ecc71",
+      "sira": 42
+    },
+    "1082758245527068692": {
+      "ad": "Tales From The Wheel 🎡",
+      "renk": "#992d22",
+      "sira": 39
+    },
+    "1086676179244814356": {
+      "ad": "All Eyes On West",
+      "renk": "#992d22",
+      "sira": 38
+    },
+    "1086714483428302981": {
+      "ad": "FRP 👀",
+      "renk": "#f1c40f",
+      "sira": 37
+    },
+    "1087335551952224379": {
+      "ad": "Beyond The Wall",
+      "renk": "#f1c40f",
+      "sira": 36
+    },
+    "1109862340326862859": {
+      "ad": "A city without time",
+      "renk": "#e74c3c",
+      "sira": 35
+    },
+    "1113562499103600792": {
+      "ad": "Oylama 🗳️",
+      "renk": "#e91e63",
+      "sira": 33
+    },
+    "1113747471340945478": {
+      "ad": "İnkılapçı🥇",
+      "renk": "#f1c40f",
+      "sira": 32
+    },
+    "1119699008877777067": {
+      "ad": "Wombot",
+      "renk": "#94a3b8",
+      "sira": 30
+    },
+    "1120403114806227068": {
+      "ad": "Arta Kalan Son Ruh",
+      "renk": "#71368a",
+      "sira": 29
+    },
+    "1120690432838484031": {
+      "ad": "The Demon's Pact  👺",
+      "renk": "#ad1457",
+      "sira": 28
+    },
+    "1150012012668129332": {
+      "ad": "Trials of Poison and Blood",
+      "renk": "#e74c3c",
+      "sira": 27
+    },
+    "1153652453485592616": {
+      "ad": "prince of evil",
+      "renk": "#f60000",
+      "sira": 26
+    },
+    "1169651702438318140": {
+      "ad": "Hallow's Champion",
+      "renk": "#e67e22",
+      "sira": 23
+    },
+    "1209224291011403808": {
+      "ad": "14/24",
+      "renk": "#e91e63",
+      "sira": 22
+    },
+    "1259915253224050800": {
+      "ad": "Red Dawn Rising",
+      "renk": "#e20101",
+      "sira": 19
+    },
+    "1285504129333989376": {
+      "ad": "Sinister Stone 🗿",
+      "renk": "#546e7a",
+      "sira": 18
+    },
+    "1339652787285393409": {
+      "ad": "Solastria",
+      "renk": "#94a3b8",
+      "sira": 17
+    },
+    "1341720293223432266": {
+      "ad": "OwO Öğretmeni",
+      "renk": "#3498db",
+      "sira": 16
+    },
+    "1344370605637501000": {
+      "ad": "Tales of the Realms",
+      "renk": "#546e7a",
+      "sira": 15
+    },
+    "1345804647792644198": {
+      "ad": "Geveze 🗣️",
+      "renk": "#607d8b",
+      "sira": 14
+    },
+    "1352714041084219463": {
+      "ad": "The Great Old One",
+      "renk": "#080707",
+      "sira": 12
+    },
+    "1369346851035414618": {
+      "ad": "Konyalı Gotik Femboy 💕",
+      "renk": "#e91e63",
+      "sira": 10
+    },
+    "1387840604880371762": {
+      "ad": "Kalemin Esiri 🧿",
+      "renk": "#ff5dd6",
+      "sira": 9
+    },
+    "1397294992090726441": {
+      "ad": "Pathfinder Savunucusu 👹",
+      "renk": "#a84300",
+      "sira": 8
+    },
+    "1439257488280129666": {
+      "ad": "Partner Görme",
+      "renk": "#9b59b6",
+      "sira": 7
+    },
+    "1563141650975559793": {
+      "ad": "BF1",
+      "renk": "#3498db",
+      "sira": 2
+    }
   }
 }
