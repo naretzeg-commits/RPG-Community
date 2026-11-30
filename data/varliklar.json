@@ -8642,12 +8642,12 @@
     "ozet": "Ra'nın Gözü sayılan aslan başlı Mısır savaş, çöl ateşi ve salgın tanrıçası; öfkesi dindiğinde şifacıların da koruyucusudur.",
     "hikaye": [
       "Adı \"Güçlü Olan\" anlamına gelen Sekhmet, başının üzerinde güneş diski taşıyan aslan başlı tanrıçadır. Efsaneye göre Ra, kendisine isyan eden insanları cezalandırmak için Sekhmet'i gönderdiğinde onun savaş hırsı neredeyse tüm insanlığı yok ediyordu.",
-      "Ra, çölü nar suyuyla kırmızıya boyanmış birayla kaplayarak onu yatıştırdı; bu yüzden Sekhmet hem yakıcı savaş ateşinin hem de salgınları durduran hekimlerin koruyucu tanrıçası sayılır."
+      "Ra, yedi bin testi birayı Elephantine'den getirilen kızıl okrla kan rengine boyatıp tarlalara döktürdü; Sekhmet bunu kan sanıp içti, sarhoş oldu ve Hathor olarak uyandı. Bu yüzden Sekhmet hem yakıcı savaş ateşinin hem de salgınları durduran hekimlerin koruyucu tanrıçasıdır."
     ],
     "kancalar": [
       "Çöldeki sınır garnizonunu saran kavurucu ateş salgını, Sekhmet'in öfkesini dindirecek eski bir ritüel yapılmadan durmuyor.",
       "Aslan başlı bir heykelin gözleri güneş tepedeyken alev aldı; tapınak muhafızları savaş çılgınlığına kapıldı.",
-      "Şifacılar loncası, ölümcül bir vebayı iyileştirmek için Sekhmet'in kutsal nar-altın kadehini geri istiyor."
+      "Şifacılar loncası, ölümcül bir vebayı iyileştirmek için Sekhmet'in kutsal kızıl bira testisini geri istiyor."
     ],
     "kaynak": "Göksel İnek Kitabı; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Sekhmet",
@@ -8844,6 +8844,454 @@
         [
           "Hiyeroglif Mührü (5–6)",
           "18 m içindeki 6 m yarıçaplı alanda zaman ve büyü kilitlenir: ZD 20 ZEK kurtarması başarısızsa hedefler 36 (8d8) kuvvet hasarı alır ve 1 tur büyü yapamaz."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "ra",
+    "ad": "Ra",
+    "mitoloji": "Mısır",
+    "cevre": "Çöl ve Vaha",
+    "ozet": "Gün boyu gökte, gece Duat'ta seyreden güneş tanrısı; sabah Khepri, öğle Ra, akşam Atum olarak anılan kendi kendini yaratmış yaratıcı.",
+    "hikaye": [
+      "Ra, Heliopolis teolojisinde evrenin kaynağıdır: Atum ile özdeşleşir, kendi eliyle Şu ve Tefnut'u var eder ve gözyaşlarından insanları yaratır. Güneşin yaşam evrelerini taşır: sabah genç Khepri, öğle Ra, akşam yaşlı Atum. Şahin başlı hâli Ra-Horakhty, \"Ufukların Horus'u\" olarak bilinir.",
+      "Her gece Mesektet teknesiyle Duat'a iner ve on iki saat boyunca yılan Apep'in saldırılarına karşı korunur. Yaşlandığında insanların komplo kurduğunu anlatan İnek Göğün Kitabı'na göre Ra Gözünü, Sekhmet'i, insanların üstüne salar, sonra pişman olur ve Nut'un sırtında göğe çekilir."
+    ],
+    "kancalar": [
+      "Gece teknesinin yolcuları olan oyuncuların, Apep saldırmadan önce Duat'ın on iki kapısını sırayla geçmesi gerekiyor.",
+      "Yaşlanan güneş tanrısının tapınağında, rahipler Ra'nın gerçek adını arayan bir hırsızı yakalamak üzere.",
+      "Güneş sabah doğmuyor; oyuncular, Ra'nın Gözü'nü uzak çölden geri getirmek için yola çıkıyor."
+    ],
+    "kaynak": "Piramit Metinleri; Amduat; İnek Göğün Kitabı; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Ra",
+    "istatistik": {
+      "tur": "Büyük göksel varlık (güneş ve yaratılış), yasal tarafsız",
+      "zs": "20 (güneş zırhı)",
+      "cp": "322 (28d10 + 168)",
+      "hiz": "12 m, uçma 24 m",
+      "yetenek": {
+        "guc": 22,
+        "cev": 18,
+        "day": 22,
+        "zek": 20,
+        "bil": 24,
+        "kar": 26
+      },
+      "satirlar": [
+        [
+          "Kurtarma Zarları",
+          "DAY +12, BİL +13, KAR +14"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "ateş, ışıldayan"
+        ],
+        [
+          "Duyular",
+          "Gerçek görüş 36 m, Pasif Algı 20"
+        ],
+        [
+          "Zorluk",
+          "21 (33.000 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Güneş Tacı",
+          "Ra'nın 9 m içinde karanlık yoktur; bu alandaki düşman yaratıklar ışıldayan hasara karşı direnç kazanamaz."
+        ],
+        [
+          "Her Gün Doğan",
+          "Ra 0 CP'ye düşerse, sonraki şafakta tam CP ile Duat'tan döner; yalnızca gün doğarken öldürülürse kalıcıdır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Ra iki Güneş Mızrağı saldırısı yapar."
+        ],
+        [
+          "Güneş Mızrağı",
+          "Yakın veya menzilli: +13 isabet, 3 m veya 36 m. İsabet: 20 (3d8 + 7) kesici + 18 (4d8) ışıldayan hasar."
+        ],
+        [
+          "Ra'nın Gözü Işını (5–6)",
+          "36 m uzunluğunda, 3 m genişliğinde hat: ZD 21 ÇEV kurtarması; başarısızsa 63 (14d8) ışıldayan hasar ve kör, başarılıda yarısı."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "hathor",
+    "ad": "Hathor",
+    "mitoloji": "Mısır",
+    "cevre": "Köy ve Şehir",
+    "ozet": "Sevgi, müzik, dans ve doğumun inek kulaklı tanrıçası; öfkelendiğinde Ra'nın Gözü olarak Sekhmet'e dönüşür.",
+    "hikaye": [
+      "Hathor'un ana kült merkezi Dendera'dır. Kimi anlatılarda Ra'nın kızı ve eşi, eski metinlerde Horus'un annesi, sonraki anlatılarda Edfu Horus'unun eşidir. Her yıl Dendera Hathor'u ile Edfu Horus'u \"Güzel Buluşma Bayramı\"nda bir araya gelirdi. Kral \"Hathor'un çocuğu\" sayılırdı.",
+      "İki yüzü vardır: sevgi, sistrum ve bira; ve Ra'nın Gözü olarak insanlara yönelen Sekhmet'in gazabı. İnek Göğün Kitabı'nda Ra'nın gönderdiği Sekhmet, kırmızı okrla boyanmış biraya kanar, sarhoş olur ve Hathor olarak uyanır."
+    ],
+    "kancalar": [
+      "Dendera tapınağında bayram hazırlığı sürüyor, ama sistrumun sesi her gece biraz daha sert çalıyor.",
+      "Nil taşkını gecikti; köylüler Uzak Tanrıça'yı yatıştıracak şarkıcıları ve bira ustalarını arıyor.",
+      "Hathor'un rahibeleri, kırmızıya boyanmış bira testilerinin gizemli biçimde boşalmasını soruşturmak için yabancı arıyor."
+    ],
+    "kaynak": "İnek Göğün Kitabı; Dendera ve Edfu tapınak yazıtları; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Hathor",
+    "istatistik": {
+      "tur": "Büyük göksel varlık (sevgi ve müzik), tarafsız iyi",
+      "zs": "17 (kutsal ezgi)",
+      "cp": "190 (20d10 + 80)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 16,
+        "cev": 16,
+        "day": 19,
+        "zek": 17,
+        "bil": 21,
+        "kar": 26
+      },
+      "satirlar": [
+        [
+          "Kurtarma Zarları",
+          "DAY +9, BİL +10, KAR +12"
+        ],
+        [
+          "Hasar Direnci",
+          "psişik, ışıldayan"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 15"
+        ],
+        [
+          "Zorluk",
+          "13 (10.000 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Sistrum Ahengi",
+          "Hathor'un 9 m içindeki müttefikleri korku ve büyülenmeye karşı kurtarma zarlarında avantaj kazanır."
+        ],
+        [
+          "Çifte Yüz",
+          "Hathor CP'si yarıya düştüğünde, bonus eylemle Sekhmet biçimine geçer: Güneş Pençesi saldırıları 7 (2d6) ateş hasarı ekler."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Hathor iki Sistrum Vuruşu saldırısı yapar."
+        ],
+        [
+          "Sistrum Vuruşu",
+          "Yakın dövüş: +9 isabet, 1,5 m. İsabet: 13 (2d8 + 4) gürleme hasarı."
+        ],
+        [
+          "Büyüleyici Ezgi (5–6)",
+          "18 m içinde ZD 18 BİL kurtarması; başarısızsa hedef 1 dakika boyunca Hathor'u dost sayar, hasar alınca kurtarmayı tekrar eder."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "isis",
+    "ad": "Isis",
+    "mitoloji": "Mısır",
+    "cevre": "Köy ve Şehir",
+    "ozet": "Kanatlı büyü, şifa ve koruma tanrıçası; Osiris'in bedenini bulup Horus'u doğuran, Ra'nın gizli adını öğrenen büyücü.",
+    "hikaye": [
+      "Isis, kocası Osiris'in Set tarafından parçalanmasından sonra bedenini arar. Kanat çırpıp uçurtma kuşu kılığında ölü Osiris ile birleşir ve Horus'a hamile kalır. Bu hikâye Piramit Metinleri'ne ve Ptolemaios dönemi Osiris yazıtlarına dayanır; bugün sık anlatılan \"yapma uzuv\" ayrıntısı ise Yunan yazar Plutarkhos'tan gelir.",
+      "Torino Papirüsü'ndeki anlatıda yaşlanan Ra'nın tükürüğünden bir yılan yaratır; yılan Ra'yı sokar ve zehri yalnızca gizli adı bilen çözebilir. Isis adı öğrenir ve güç kazanır; Mısır'da isim ve sözün gücünün en bilinen örneğidir."
+    ],
+    "kancalar": [
+      "Isis'in rahibeleri, parçalanmış bir cesedin kayıp parçalarını Nil'in kıyılarında arayacak kişileri topluyor.",
+      "Zehirli bir yılan sokması nedeniyle ölen çocuğu kurtarmak için kapanmış bir şifa tapınağının sırrı gerekiyor.",
+      "Bir kâhin, yaşlanan bir tanrının gizli adını kimin çalmak üzere olduğunu görmüş."
+    ],
+    "kaynak": "Piramit Metinleri; Torino Papirüsü (Isis ve Ra'nın Adı); Plutarkhos, Isis ve Osiris; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Isis",
+    "istatistik": {
+      "tur": "Büyük göksel varlık (büyü ve koruma), yasal iyi",
+      "zs": "18 (kanatlı koruma)",
+      "cp": "195 (26d10 + 52)",
+      "hiz": "12 m, uçma 18 m",
+      "yetenek": {
+        "guc": 12,
+        "cev": 18,
+        "day": 15,
+        "zek": 22,
+        "bil": 22,
+        "kar": 26
+      },
+      "satirlar": [
+        [
+          "Kurtarma Zarları",
+          "ZEK +11, BİL +11, KAR +13"
+        ],
+        [
+          "Hasar Direnci",
+          "büyülü olmayan silah saldırıları"
+        ],
+        [
+          "Duyular",
+          "Gerçek görüş 18 m, Pasif Algı 16"
+        ],
+        [
+          "Zorluk",
+          "15 (13.000 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Kanatlı Koruma",
+          "Isis'in 6 m içindeki müttefikleri ZS'de +2 bonus kazanır."
+        ],
+        [
+          "Gizli Adın Bilgisi",
+          "Isis, bir yaratığın adını öğrendiyse ona karşı yaptığı büyü saldırılarında avantaj kazanır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Isis iki Heka Dokunuşu saldırısı yapar."
+        ],
+        [
+          "Heka Dokunuşu",
+          "Büyü saldırısı: +12 isabet, 36 m. İsabet: 22 (4d8 + 4) ışıldayan hasar."
+        ],
+        [
+          "Şifa Sözü (3/gün)",
+          "Isis görebildiği bir yaratığın 45 (10d8) CP'sini iyileştirir ve onu zehir hâlinden kurtarır."
+        ],
+        [
+          "Tyet Düğümü (5–6)",
+          "18 m içinde ZD 20 BİL kurtarması; başarısızsa hedef 1 dakika boyunca kısıtlanır, her tur sonunda kurtarmayı tekrar eder."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "osiris",
+    "ad": "Osiris",
+    "mitoloji": "Mısır",
+    "cevre": "Yeraltı",
+    "ozet": "Ölüler ve yeniden doğuşun yeşil-siyah tenli tanrısı; Duat'ta kalpleri tartan hakim, Nil alüvyonunun ve bitkilerin simgesi.",
+    "hikaye": [
+      "Osiris, kardeşi Set tarafından öldürülüp parçalanan ilk kraldır. Isis'in çabasıyla birleşir, ama yaşayanlar dünyasına dönemez; Duat'ın efendisi olur. Yeşil ya da siyah teni, Nil'in her yıl bıraktığı verimli toprağı ve yeniden doğan bitkileri anlatır. Mısır'a \"Kemet\", yani \"Kara (Toprak)\" denmesi aynı alüvyona dayanır.",
+      "Gece Ra, Duat yolculuğunda Osiris ile birleşir: Nefertari mezarında \"Ra Osiris'te dinlenir, Osiris Ra'da dinlenir\" yazar. Ölülerin kalpleri Maat'ın tüyüne karşı Osiris'in önünde tartılır; Anubis tartıyı yönetir, Thoth sonucu kaydeder."
+    ],
+    "kancalar": [
+      "Bir tapınakta mumyaların gecenin sonunda yeşil bir parıltıyla toprak altından filizlenmesi gözlemleniyor.",
+      "Ölü bir tüccarın kalbi tartıya çıkmadan önce hırsızlar tarafından çalındı; Duat'ın hükmü tehlikede.",
+      "Set'in takipçileri, Osiris'in parçalarından kalan bir uzvu çalmak için Abydos'a yürüyor."
+    ],
+    "kaynak": "Piramit Metinleri; Ölüler Kitabı; Nefertari mezarı yazıtları; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Osiris",
+    "istatistik": {
+      "tur": "Büyük göksel varlık (ölüler ve yeniden doğuş), yasal iyi",
+      "zs": "18 (Maat zırhı)",
+      "cp": "255 (30d10 + 90)",
+      "hiz": "9 m",
+      "yetenek": {
+        "guc": 18,
+        "cev": 12,
+        "day": 17,
+        "zek": 18,
+        "bil": 24,
+        "kar": 24
+      },
+      "satirlar": [
+        [
+          "Kurtarma Zarları",
+          "DAY +9, BİL +12, KAR +12"
+        ],
+        [
+          "Hasar Direnci",
+          "nekrotik, büyülü olmayan silah saldırıları"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 17"
+        ],
+        [
+          "Zorluk",
+          "17 (18.000 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Tohum ve Sel",
+          "Osiris 0 CP'ye düşerse bir sonraki taşkın gününe kadar Duat'ta kalır; sonra CP'sinin çeyreğiyle döner."
+        ],
+        [
+          "Hakim'in Huzuru",
+          "Osiris'in 18 m içinde ölü olan hiçbir yaratık geri dönemez (diriltme büyüleri başarısız olur)."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Osiris iki Heka Asası saldırısı yapar."
+        ],
+        [
+          "Heka Asası",
+          "Yakın dövüş: +11 isabet, 3 m. İsabet: 14 (2d8 + 5) ezme + 14 (4d6) nekrotik hasar."
+        ],
+        [
+          "Maat'ın Terazisi (5–6)",
+          "18 m içinde bir yaratık için ZD 20 KAR kurtarması; başarısızsa hedef 36 (8d8) psişik hasar alır ve yalan söyleyemez (1 dakika)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "set",
+    "ad": "Set",
+    "mitoloji": "Mısır",
+    "cevre": "Çöl ve Vaha",
+    "ozet": "Kaos, çöl, fırtına ve yabancı ülkelerin tanrısı; Osiris'in katili, aynı zamanda Ra'nın teknesini Apep'e karşı koruyan güçlü savaşçı.",
+    "hikaye": [
+      "Set, Mısır'ın çölünü, fırtınalarını ve düzensizliğini temsil eder. Osiris'i öldürüp parçalamasıyla Mısır'ın en büyük çatışmasını başlatır; Horus ile uzun mücadelesi, Yukarı ve Aşağı Mısır'ın birleşmesiyle (Sema-Tawy) sembolleşir. Kötü olarak anılması sonraki dönemlerde güçlenir.",
+      "Ama yeraltı yolculuğunda Ra'nın teknesinin pruvasında durur ve Apep'e karşı mızrağını kaldırır. Mısır'da karşıtlar çatışan değil tamamlayan çiftlerdir; Set kaosun şiddetini, aynı kaosa karşı koruyucuya çevirir."
+    ],
+    "kancalar": [
+      "Çölden kalkan kızıl bir kum fırtınası, bir köyü ve tapınağı aynı gece yutuyor; Set'in rahipleri bunun bir işaret olduğunu söylüyor.",
+      "Duat'ın nehrinde Ra'nın teknesine bir yolcu olarak alınan oyuncuları Apep'e karşı bekleyen Set, karşılığında bir sır istiyor.",
+      "İki kardeş şehir arasında bir sınır anlaşmazlığı kanlı hâle geliyor; Horus ve Set'in eski davası yeniden görülüyor."
+    ],
+    "kaynak": "Piramit Metinleri; Horus ile Set'in Çekişmesi (Chester Beatty Papirüsü); Amduat; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Set_(deity)",
+    "istatistik": {
+      "tur": "Büyük göksel varlık (kaos ve çöl fırtınası), kaotik tarafsız",
+      "zs": "18 (fırtına derisi)",
+      "cp": "238 (28d10 + 84)",
+      "hiz": "15 m",
+      "yetenek": {
+        "guc": 24,
+        "cev": 16,
+        "day": 17,
+        "zek": 15,
+        "bil": 15,
+        "kar": 18
+      },
+      "satirlar": [
+        [
+          "Kurtarma Zarları",
+          "GÜÇ +12, DAY +9, KAR +9"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "ateş, yıldırım"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 12"
+        ],
+        [
+          "Zorluk",
+          "15 (13.000 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Fırtına Hâli",
+          "Set'in 9 m içindeki menzilli saldırı zarları dezavantajlıdır."
+        ],
+        [
+          "Yaban Sürüsü",
+          "Set'in dövüşte çöl yaratıkları (akbaba, çakal, akrep) çağırma hakkı vardır; 1/gün, 4 yardımcı belirir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Set iki Uas Asası saldırısı yapar."
+        ],
+        [
+          "Uas Asası",
+          "Yakın dövüş: +12 isabet, 3 m. İsabet: 19 (2d10 + 8) kesici + 7 (2d6) yıldırım hasarı."
+        ],
+        [
+          "Kum Fırtınası (5–6)",
+          "9 m yarıçaplı bölgede ZD 19 DAY kurtarması; başarısızsa 38 (11d6) kesici hasar ve 1 tur kör, başarılıda yarısı."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "bastet",
+    "ad": "Bastet",
+    "mitoloji": "Mısır",
+    "cevre": "Köy ve Şehir",
+    "ozet": "Ev, kedi, doğum ve koruma tanrıçası; önceleri aslan, sonraları evcil kedi biçimiyle Ra'nın Gözü'nün yatışmış hâli.",
+    "hikaye": [
+      "Bastet'in kült merkezi Bubastis'tir. Erken dönemde aslan başlı bir tanrıça iken, Geç Dönem'de ev kedisi ile özdeşleşir. Ra'nın Gözü'nün diğer biçimleri (Sekhmet, Hathor) ile karşılaştırıldığında Bastet, yatışmış ve koruyucu hâlidir. Bubastis'teki bayram, Herodotos'a göre Mısır'ın en kalabalık kutlamalarındandı.",
+      "Ev ve doğum koruyucusudur; kedi mumyaları Bubastis'e getirilip gömülürdü. Düşmanlara karşı koruyuculuğu nedeniyle kimi metinlerde Ra'nın yeraltında Apep'i öldüren kedisi olarak anılır."
+    ],
+    "kancalar": [
+      "Bubastis bayramında bir kedi mumyası kaçırıldı; kalabalığın içindeki hırsızı bulmak için bir gün var.",
+      "Bir ev halkı, her gece aynı karanlık gölgenin çocuğun beşiğini koruduğunu söylüyor, ama kimse bir kedi görmedi.",
+      "Bastet'in rahibeleri, kutsal kediler ortadan kaybolduğu için bayram alayını durdurmak istiyor."
+    ],
+    "kaynak": "Herodotos, Tarih II (Bubastis bayramı); Geç Dönem Bubastis kayıtları; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Bastet",
+    "istatistik": {
+      "tur": "Orta göksel varlık (ev ve koruma), yasal iyi",
+      "zs": "17 (doğal zırh)",
+      "cp": "110 (17d8 + 34)",
+      "hiz": "15 m, tırmanma 12 m",
+      "yetenek": {
+        "guc": 14,
+        "cev": 22,
+        "day": 14,
+        "zek": 12,
+        "bil": 18,
+        "kar": 18
+      },
+      "satirlar": [
+        [
+          "Beceriler",
+          "Gizlilik +10, Algı +7, Akrobasi +10"
+        ],
+        [
+          "Hasar Direnci",
+          "büyülü olmayan silah saldırıları"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 17"
+        ],
+        [
+          "Zorluk",
+          "8 (3.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Dokuz Can",
+          "Bastet 0 CP'ye düştüğünde, günde 1 kez 1 CP ile ayakta kalır."
+        ],
+        [
+          "Ocak Bekçisi",
+          "Bastet'in 6 m içindeki müttefikler uykuda dahi tehlikeyi fark eder; sürpriz yenilmezler."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bastet iki Pençe saldırısı yapar."
+        ],
+        [
+          "Pençe",
+          "Yakın dövüş: +9 isabet, 1,5 m. İsabet: 11 (2d6 + 4) kesici hasar."
+        ],
+        [
+          "Gölge Sıçrayışı",
+          "Bonus eylemle 9 m içinde görebildiği boş bir alana ışınlanır."
         ]
       ]
     }

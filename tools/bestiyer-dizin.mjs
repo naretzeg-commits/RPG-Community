@@ -17,7 +17,7 @@ export const MITOLOJI_OZET = {
   'Yunan': 'Antik Yunan destanlarının labirent, ada ve dağ varlıkları: Minotor, Medusa, Khimaira, Siren ve Hidra.',
   'İskandinav': 'Kuzey diyarlarının buz, orman ve mezar höyüğü efsaneleri.',
   'Slav': 'Kuzey ve Doğu Avrupa orman, nehir ve ocak ruhları.',
-  'Mısır': 'Nil vadisi, Duat yeraltı nehri, çöl tapınakları ve kadim Mısır tanrıları: Apep, Anubis, Sekhmet, Sobek, Thoth ve Sfenks.',
+  'Mısır': 'Nil vadisi, Duat yeraltı nehri, çöl tapınakları ve kadim Mısır tanrıları: Ra, Osiris, Isis, Set, Hathor, Bastet, Apep, Anubis, Sekhmet, Sobek, Thoth ve Sfenks.',
   'Japon (Yokai)': 'Japon halk anlatılarından şekil değiştirenler, dağ ruhları ve kış efsaneleri.',
   'Kelt': 'İrlanda, İskoçya ve Britanya kıyılarının peri, göl ve gece anlatıları.',
   'Pers': 'Şehname ve Antik Pers destanlarının zirve kuşları, devleri ve koruyucuları.',
