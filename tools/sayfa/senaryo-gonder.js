@@ -1,43 +1,75 @@
-import { senaryoDogrula, senaryoMetni, mailtoUret, yayinlananSenaryolar } from '../../assets/tools/katki.js';
+import { EPOSTA, yayinlananSenaryolar } from '../../assets/tools/katki.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-const oku = () => ({
-  baslik: $('sg-baslik').value, yazar: $('sg-yazar').value, sistem: $('sg-sistem').value, seviye: $('sg-seviye').value,
-  sure: $('sg-sure').value, oyuncu: $('sg-oyuncu').value, oynanma: $('sg-oynanma').value, ozet: $('sg-ozet').value,
-  sahneler: $('sg-sahneler').value, ipucu: $('sg-ipucu').value, onayYazar: $('sg-onay-yazar').checked, onayLisans: $('sg-onay-lisans').checked,
-});
-let metin = '';
-
-$('sg-form').addEventListener('submit', (e) => {
+$('sg-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   e.stopImmediatePropagation();
-  const v = oku();
-  const hatalar = senaryoDogrula(v);
+  if ($('sg-honey').value) return;
+
+  const yazar = $('sg-yazar').value.trim();
+  const tur = $('sg-tur').value.trim();
+  const baslik = $('sg-baslik').value.trim();
+  const sistem = $('sg-sistem').value.trim();
+  const iletisim = $('sg-iletisim').value.trim();
+  const icerik = $('sg-icerik').value.trim();
+
+  const hatalar = [];
+  if (yazar.length < 2) hatalar.push('Adın veya Discord rumuzun gerekli.');
+  if (baslik.length < 3) hatalar.push('Kısa bir başlık yaz.');
+  if (icerik.length < 10) hatalar.push('İçerik ya da dosya linkini yaz (en az 10 karakter).');
+
   $('sg-hata').hidden = !hatalar.length;
   if (hatalar.length) {
-    $('sg-hata').innerHTML = `<b>Tamamlanacaklar</b><ul>${hatalar.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>`;
-    $('sg-sonuc').hidden = true;
+    $('sg-hata').innerHTML = `<b>Eksik alanlar:</b><ul>${hatalar.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>`;
     return;
   }
-  metin = senaryoMetni(v);
-  $('sg-taslak').value = metin;
-  const m = mailtoUret(`Senaryo önerisi: ${v.baslik.trim()}`, metin);
-  $('sg-mail').href = m.href;
-  $('sg-durum').textContent = m.tam ? 'Taslak hazır. E-posta uygulamasında aç ya da kopyala.' : 'Taslak uzun olduğu için e-postaya otomatik sığmıyor. Kopyala, e-posta uygulamasında aç ve yapıştır.';
-  $('sg-sonuc').hidden = false;
-});
-$('sg-kopya').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(metin); $('sg-durum').textContent = 'Taslak kopyalandı.'; }
-  catch { $('sg-durum').textContent = 'Kopyalanamadı; metni kutudan elle seç.'; }
-});
-$('sg-indir').addEventListener('click', () => {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([metin], { type: 'text/markdown' }));
-  a.download = (oku().baslik.replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '') || 'senaryo') + '.md';
-  a.click();
-  URL.revokeObjectURL(a.href);
+
+  const btn = $('sg-gonder-btn');
+  btn.disabled = true;
+  btn.textContent = 'Gönderiliyor...';
+
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(EPOSTA)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: `[RPG Community · ${tur}] ${baslik}`,
+        _template: 'table',
+        _captcha: 'false',
+        Yazar: yazar,
+        Tur: tur,
+        Baslik: baslik,
+        Sistem: sistem || 'Belirtilmedi',
+        Iletisim: iletisim || 'Belirtilmedi',
+        Icerik: icerik,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === 'false') throw new Error(data.message || 'Sunucu yanıt vermedi.');
+
+    $('sg-form').hidden = true;
+    $('sg-hata').hidden = true;
+    $('sg-durum').textContent = `✓ Gönderildi! "${baslik}" doğrudan ${EPOSTA} adresine iletildi. İnceleyip en kısa sürede siteye ekleyeceğiz.`;
+    $('sg-sonuc').hidden = false;
+  } catch (err) {
+    $('sg-hata').hidden = false;
+    $('sg-hata').innerHTML = `<b>Şu an doğrudan gönderilemedi:</b> ${esc(err.message || 'Bağlantı hatası')}. Kısa süre sonra tekrar dene ya da <a class="link" href="mailto:${esc(EPOSTA)}?subject=${encodeURIComponent(`[${tur}] ${baslik}`)}">e-posta ile gönder</a>.`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Doğrudan Gönder';
+  }
 });
 
-fetch('../../data/topluluk-senaryolari.json').then((r) => (r.ok ? r.json() : null)).then((d) => { $('sg-raf').innerHTML = yayinlananSenaryolar(d?.senaryolar); }).catch(() => { $('sg-raf').innerHTML = yayinlananSenaryolar([]); });
+$('sg-yeni').addEventListener('click', () => {
+  $('sg-form').reset();
+  $('sg-form').hidden = false;
+  $('sg-sonuc').hidden = true;
+  $('sg-yazar').focus();
+});
+
+fetch('../../data/topluluk-senaryolari.json')
+  .then((r) => (r.ok ? r.json() : null))
+  .then((d) => { $('sg-raf').innerHTML = yayinlananSenaryolar(d?.senaryolar); })
+  .catch(() => { $('sg-raf').innerHTML = yayinlananSenaryolar([]); });
