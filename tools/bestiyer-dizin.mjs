@@ -64,30 +64,7 @@ ${cekirdek(v)}
 ${yetenek(v)}
 ${(v.istatistik.ozellikler ?? []).slice(0, 2).map(([a, m]) => `<p><b>${esc(a)}.</b> ${esc(m)}</p>`).join('')}
 </div>`;
-  const satir = (v) => `<li data-ad="${esc((v.ad + (v.en ? ' ' + v.en : '')).toLocaleLowerCase('tr'))}" data-zorluk="${zNum(v)}" data-mitoloji="${esc(v.mitoloji || 'Türk')}" data-cevre="${esc(v.cevre || 'Bozkır')}"><span class="rows__name"><a href="${v.slug}/">${esc(v.ad)}${v.en && v.en.toLowerCase() !== v.ad.toLowerCase() ? ` <span class="muted">(${esc(v.en)})</span>` : ''}</a></span><p>${esc(v.ozet)}</p><span class="rows__value">Zorluk ${zorluk(v.istatistik)}</span></li>`;
-
   const mitolojiler = [...new Set(varliklar.map((v) => v.mitoloji || 'Türk'))];
-  const cevreler = [...new Set(varliklar.map((v) => v.cevre || 'Bozkır'))].sort((a, b) => a.localeCompare(b, 'tr'));
-
-  // Mitolojiye göre açılır gruplar: tüm varlıklar tek bölümde, kapalı başlar (sayfa kısa kalır)
-  const gruplar = mitolojiler.map((m) => ({
-    mitoloji: m,
-    slug: mitolojiSlug(m),
-    liste: varliklar
-      .filter((v) => (v.mitoloji || 'Türk') === m)
-      .sort((x, y) => zNum(y) - zNum(x) || x.ad.localeCompare(y.ad, 'tr')),
-  }));
-
-  const liste = `  <section class="section bestiyer-liste" id="tum-varliklar" style="height:auto" hidden aria-labelledby="tum-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="tum-h">Tüm varlıklar. <span class="muted">Mitolojiye göre, ada tıkla.</span></h2></div>
-      <div class="bestiyer-akordeon">
-${gruplar.map((g) => `        <details class="bestiyer-grup" data-grup-mitoloji="${esc(g.mitoloji)}"><summary>${esc(g.mitoloji)} <span class="muted">${g.liste.length} varlık</span></summary><div class="ak-ic"><ul class="rows">${g.liste.map(satir).join('')}</ul><p class="t-small"><a class="link" href="mitoloji/${g.slug}/">${esc(g.mitoloji)} kategori sayfası</a></p></div></details>`).join('')}
-      </div>
-    </div>
-  </section>`;
-
-  const buyuk = sirali.filter((v) => zNum(v) >= 5).length;
 
   return `<main id="top">
   <section class="hero hero--split hero-bestiyer" data-enter aria-labelledby="h">
@@ -98,7 +75,6 @@ ${gruplar.map((g) => `        <details class="bestiyer-grup" data-grup-mitoloji=
           <p class="t-lead">${mitolojiler.length} mitoloji kategorisinde ${varliklar.length} özgün varlık: hikâyesi, macera kancaları ve D&amp;D 5e istatistikleriyle.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="#mitolojiler">Mitoloji kategorileri${OK}</a>
-            <a class="btn btn--secondary" href="#ara">Ara ve süz</a>
             <button class="btn btn--secondary" type="button" id="b-rastgele">Rastgele varlık keşfet</button>
           </div>
           <dl class="hero-facts">
@@ -151,39 +127,6 @@ ${gruplar.map((g) => `        <details class="bestiyer-grup" data-grup-mitoloji=
       </div>
     </div>
   </section>
-  <section class="section bestiyer-ara" id="ara" aria-label="Bestiyer arama ve süzgeç">
-    <div class="wrap">
-      <div class="btn-row" id="b-zor-hap" role="group" aria-label="Zorluk hızlı filtresi" style="margin-bottom: var(--s-3);">
-        <button type="button" class="btn btn--primary" data-b-zor="hepsi" aria-pressed="true">Tüm zorluklar</button>
-        <button type="button" class="btn btn--secondary" data-b-zor="dusuk" aria-pressed="false">Düşük (CR 1–3)</button>
-        <button type="button" class="btn btn--secondary" data-b-zor="orta" aria-pressed="false">Orta (CR 4–6)</button>
-        <button type="button" class="btn btn--secondary" data-b-zor="yuksek" aria-pressed="false">Yüksek (CR 7+)</button>
-      </div>
-      <form id="bestiyer-ara-form" class="form" novalidate>
-        <div class="field"><label for="b-ara">Varlık ara</label>
-          <input id="b-ara" type="search" autocomplete="off" placeholder="Örn. Tepegöz, Kitsune, orman"></div>
-        <div class="field"><label for="b-mitoloji">Mitoloji / köken</label>
-          <select id="b-mitoloji">
-            <option value="hepsi">Tüm mitolojiler (${varliklar.length} varlık)</option>
-            ${mitolojiler.map((m) => `<option value="${esc(m)}">${esc(m)} (${varliklar.filter((v) => (v.mitoloji || 'Türk ve Anadolu') === m).length})</option>`).join('')}
-          </select></div>
-        <div class="field"><label for="b-cevre">Çevre / bölge</label>
-          <select id="b-cevre">
-            <option value="hepsi">Tüm çevreler</option>
-            ${cevreler.map((c) => `<option value="${esc(c)}">${esc(c)} (${varliklar.filter((v) => (v.cevre || 'Bozkır') === c).length})</option>`).join('')}
-          </select></div>
-        <div class="field"><label for="b-zorluk">Zorluk aralığı</label>
-          <select id="b-zorluk">
-            <option value="hepsi">Tüm zorluklar</option>
-            <option value="dusuk">Düşük (Zorluk 1–3)</option>
-            <option value="orta">Orta (Zorluk 4–6)</option>
-            <option value="yuksek">Yüksek (Zorluk 7+)</option>
-          </select></div>
-      </form>
-      <p id="b-sonuc" class="t-small muted" aria-live="polite" style="margin-top: var(--s-3);"></p>
-    </div>
-  </section>
-${liste}
 
 </main>`;
 }

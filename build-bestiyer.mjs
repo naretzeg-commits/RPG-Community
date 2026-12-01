@@ -319,66 +319,11 @@ for (let i = 0; i < varliklar.length; i++) {
   const araScript = `<script type="module">
 import { mdIndir } from '../assets/tools/disa-aktar.js';
 let ozetler = [];
+const SLUGS = ${JSON.stringify(varliklar.map((v) => v.slug))};
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const form = document.getElementById('bestiyer-ara-form');
-const araEl = document.getElementById('b-ara');
-const mEl = document.getElementById('b-mitoloji');
-const cEl = document.getElementById('b-cevre');
-const zEl = document.getElementById('b-zorluk');
-const sonucEl = document.getElementById('b-sonuc');
-const bolumler = [...document.querySelectorAll('.bestiyer-liste')];
-const katla = (s) => String(s || '').replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı:'i', İ:'i', ş:'s', Ş:'s', ğ:'g', Ğ:'g', ü:'u', Ü:'u', ö:'o', Ö:'o', ç:'c', Ç:'c' }[c])).toLowerCase().trim();
-function zorHapGuncelle() {
-  const v = zEl.value;
-  for (const b of document.querySelectorAll('#b-zor-hap button[data-b-zor]')) {
-    const sec = b.dataset.bZor === v;
-    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
-  }
-}
-document.getElementById('b-zor-hap')?.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-b-zor]');
-  if (!b) return;
-  zEl.value = b.dataset.bZor;
-  suz();
-});
-function suz() {
-  zorHapGuncelle();
-  const q = katla(araEl.value);
-  const m = mEl ? mEl.value : 'hepsi';
-  const c = cEl ? cEl.value : 'hepsi';
-  const z = zEl.value;
-  const aktif = !!(q || m !== 'hepsi' || c !== 'hepsi' || z !== 'hepsi');
-  let toplam = 0;
-  for (const b of bolumler) {
-    let g = 0;
-    for (const li of b.querySelectorAll('.rows > li')) {
-      const metin = katla(li.dataset.ad + ' ' + (li.querySelector('p')?.textContent || '') + ' ' + (li.dataset.mitoloji || '') + ' ' + (li.dataset.cevre || ''));
-      const n = Number(li.dataset.zorluk) || 0;
-      const mOk = m === 'hepsi' || li.dataset.mitoloji === m;
-      const cOk = c === 'hepsi' || li.dataset.cevre === c;
-      const zOk = z === 'hepsi' || (z === 'dusuk' && n <= 3) || (z === 'orta' && n >= 4 && n <= 6) || (z === 'yuksek' && n >= 7);
-      const ok = mOk && cOk && zOk && (!q || metin.includes(q));
-      li.hidden = !ok;
-      if (ok) { g++; toplam++; }
-    }
-    b.hidden = !aktif || g === 0; // varlık listesi yalnızca arama ya da süzgeç açıkken görünür (kategori kartlarını tekrarlamasın)
-    for (const d of b.querySelectorAll('details.bestiyer-grup')) {
-      const n = d.querySelectorAll('.rows > li:not([hidden])').length;
-      d.hidden = n === 0;
-      if (aktif) d.open = n > 0;
-    }
-  }
-  sonucEl.textContent = (q || m !== 'hepsi' || c !== 'hepsi' || z !== 'hepsi') ? (toplam ? toplam + ' varlık eşleşti.' : 'Eşleşen varlık bulunamadı.') : '';
-}
-form?.addEventListener('input', suz);
-form?.addEventListener('change', suz);
-form?.addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); suz(); });
 document.getElementById('b-rastgele')?.addEventListener('click', () => {
-  const baglar = [...document.querySelectorAll('.bestiyer-liste .rows__name a')];
-  if (!baglar.length) return;
-  const sec = baglar[Math.floor(Math.random() * baglar.length)];
-  location.href = sec.getAttribute('href');
+  if (!SLUGS.length) return;
+  location.href = SLUGS[Math.floor(Math.random() * SLUGS.length)] + '/';
 });
 
 // Oturum Destem (localStorage + toplu A4/.md)
