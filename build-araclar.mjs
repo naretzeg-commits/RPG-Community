@@ -740,7 +740,7 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
         <div data-kat-panel="yazili" hidden>
           <h3>Text RP (Discord, Telegram, Facebook)</h3>
           <ul class="rows">
-            <li><span class="rows__name"><a href="rp-masasi/">RP Masası (Ülke &amp; Karakter RP)</a></span><p>Taraflar, ekonomi, market, savaş/reform, zaman çizelgesi ve 3 hazır senaryo.</p><span class="rows__value">GM Masası</span></li>
+            <li><span class="rows__name"><a href="rp-masasi/">RP Masası (Ülke &amp; Karakter RP + Kurulum Seti)</a></span><p>GM masası + Kriz Üretici, İlişki Matrisi, Soy Ağacı, Bölge Defteri, Takvim, Evren Kitapçığı ve Discord Şablonu.</p><span class="rows__value">RP Merkezi</span></li>
             <li><span class="rows__name"><a href="yazili-rp/">Text RP şablon ve biçimlendirici</a></span><p>Tur hamlesi, karakter kartı, ferman, bölüm özeti ve RP ilanı.</p><span class="rows__value">5 şablon</span></li>
           </ul>
         </div>
