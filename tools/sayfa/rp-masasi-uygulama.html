@@ -799,24 +799,82 @@ const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos',
 const MEV=m=>m<2||m==11?'Kış':m<5?'İlkbahar':m<8?'Yaz':'Sonbahar';
 function dt(r){const t=(r.tn-1)*r.tu+r.b.m,y=r.b.y+Math.floor(t/12),m=((t%12)+12)%12;return{s:`${AY[m]} ${y<0?'MÖ '+(-y):y}`,m:MEV(m)}}
 
-const PK={orta:{n:'Orta Çağ / Feodal (Hanedan & Krallık)',p:'akçe',m:['Köylü milisi 20 (gider 1)','Okçu 35 (gider 2)','Ağır piyade 60 (gider 3)','Atlı şövalye / süvari 95 (gider 5)','Kuşatma kulesi 400','Çiftlik 150 (gelir +15)','Pazar yeri 300 (gelir +30)','Kale / Hisar 800 (gider 20)']},antik:{n:'Antik Çağ',p:'denarius',m:['Yardımcı piyade 25 (gider 1)','Hafif okçu 40 (gider 2)','Lejyoner 70 (gider 4)','Süvari 110 (gider 6)','Mancınık 500','Tarla 180 (gelir +18)','Liman 600 (gelir +50)','Surlu kamp 700 (gider 15)']},selcuklu:{n:'Anadolu Selçuklu (12–13. yy)',p:'dirhem',m:['Türkmen atlı okçusu 75 (gider 4)','İkta sipahisi 110 (gider 6)','Gulam ağır süvarisi 180 (gider 10)','Kale muhafızı 50 (gider 2)','Mancınık takımı 450 (gider 12)','Kervansaray 400 (gelir +45)','Medrese 350 (gider 15)','Bedesten 550 (gelir +60)']},balkan:{n:'Balkanlar (14. Yüzyıl)',p:'akçe',m:['Azap piyadesi 30 (gider 2)','Voynuk mızraklısı 55 (gider 3)','Akıncı hafif süvarisi 85 (gider 5)','Zırhlı şövalye 160 (gider 9)','Havan / kuşatma topu 650 (gider 18)','Nehir geçidi gümrüğü 320 (gelir +35)','Maden ocağı 500 (gelir +55)','Hisar 900 (gider 25)']},osmanli:{n:'Osmanlı Klasik Dönem (16. yy)',p:'akçe',m:['Yeniçeri ortası 190 (gider 12)','Tımarlı sipahi 110 (gider 5)','Topçu bölüğü 320 (gider 14)','Kadırga 750 (gider 25)','Tersane 950 (gider 30)','Kapalıçarşı 650 (gelir +75)','Kervan yolu hanı 420 (gelir +45)','Sınır kalesi 1100 (gider 30)']},cephe20:{n:'20. Yüzyıl / Cephe Savaşı',p:'altın / fon',m:['Piyade tümeni 150 (gider 12)','Süvari / keşif tugayı 200 (gider 16)','Sahra topçu bataryası 220 (gider 15)','Ağır obüs / zırhlı birlik 450 (gider 30)','Hava filosu 380 (gider 25)','Savaş gemisi / kruvazör 900 (gider 50)','Hafif sanayi 500 (gelir +80)','Ağır sanayi 1100 (gelir +160)','Tahkimat / fort 600 (gider 15)']},zombi:{n:'Zombi / Kıyamet Hayatta Kalma',p:'erzak',m:['Gözcü / keşifçi 20 (gider 2)','Silahlı muhafız 45 (gider 4)','Sıhhiye / tamirci 55 (gider 3)','Zırhlı araç / konvoy 180 (gider 12)','Barikat ve gözetleme kulesi 120 (gider 4)','Sera / tarım alanı 220 (gelir +35)','Su arıtma ve jeneratör 260 (gelir +30)','Revir ve ilaç deposu 200 (gider 8)','Radyo istasyonu 160 (gider 5)']},modern:{n:'Modern / Soğuk Savaş',p:'milyon $',m:['Piyade taburu 50 (gider 4)','Mekanize tugay 180 (gider 14)','Hava filosu 420 (gider 30)','Fırkateyn 600 (gider 40)','Radar ve hava savunma üssü 350 (gider 15)','Sanayi bölgesi 500 (gelir +65)','Rafineri 650 (gelir +85)','Ticaret limanı 800 (gelir +100)']},super:{n:'Süper Kahraman / Anime Aksiyon',p:'puan',m:['Yakın Dövüş / Güç Arketipi (+Saldırı)','Enerji / Büyü Arketipi (+Menzilli Saldırı)','Hız / Refleks Arketipi (+İnisiyatif & Hareket)','Tank / Savunma Arketipi (+Zırh & Can)','Stratejist / Teknoloji Arketipi (+Ekipman & Destek)']},uzay:{n:'Bilimkurgu / Uzay',p:'kredi',m:['Koloni milisi 40 (gider 2)','Zırhlı piyade mangası 120 (gider 6)','Keşif korveti 600 (gider 25)','Fırkateyn 1400 (gider 60)','Yörünge savunma bataryası 800 (gider 20)','Asteroit maden istasyonu 700 (gelir +80)','Ticaret limanı 1100 (gelir +120)','Araştırma üssü 900 (gider 30)']}};
+const PK={
+  orta:{n:'Orta Çağ / Feodal (500–1500 · Hanedan & Krallık)',p:'duka',m:['Piyade 40 (gider 4)','Ağır piyade 70 (gider 7)','Okçu 60 (gider 6)','Hafif süvari 100 (gider 10)','Ağır süvari / şövalye 160 (gider 16)','Trebuşe / mancınık 30 (gider 4)','Kadırga 50 (gider 5)','Pazaryeri 40 (gelir +10)','Çiftlik 60 (gelir +15)','Ticaret limanı 100 (gelir +25)','Kervansaray 300 (gelir +75)','Saray 200 (stabilite +2)']},
+  antik:{n:'Antik Çağ (MÖ – MS 500)',p:'denarius',m:['Yardımcı piyade 25 (gider 2)','Lejyoner / hoplit 70 (gider 6)','Okçu / sapancı 35 (gider 3)','Süvari 110 (gider 10)','Mancınık / balista 45 (gider 5)','Kadırga 60 (gider 6)','Tarla 80 (gelir +18)','Liman 200 (gelir +45)','Surlu kamp 250 (savunma +1)']},
+  selcuklu:{n:'Anadolu Selçuklu (11–13. yy)',p:'dirhem',m:['Türkmen atlı okçusu 75 (gider 5)','İkta sipahisi 110 (gider 8)','Gulam ağır süvarisi 180 (gider 14)','Kale muhafızı 50 (gider 4)','Mancınık takımı 120 (gider 10)','Kervansaray 240 (gelir +55)','Medrese 180 (stabilite +2)','Bedesten 300 (gelir +70)']},
+  balkan:{n:'Balkanlar (14. Yüzyıl)',p:'akçe',m:['Azap piyadesi 30 (gider 2)','Voynuk mızraklısı 55 (gider 4)','Akıncı hafif süvarisi 85 (gider 6)','Zırhlı şövalye 160 (gider 12)','Kuşatma topu 220 (gider 15)','Nehir geçidi gümrüğü 160 (gelir +35)','Maden ocağı 250 (gelir +55)','Hisar 400 (savunma +2)']},
+  osmanli:{n:'Osmanlı Klasik Dönem (15–16. yy)',p:'akçe',m:['Yeniçeri ortası 190 (gider 14)','Tımarlı sipahi 110 (gider 6)','Topçu bölüğü 260 (gider 16)','Kadırga 350 (gider 20)','Tersane 500 (gelir +30)','Kapalıçarşı 350 (gelir +75)','Kervan yolu hanı 220 (gelir +45)','Sınır kalesi 600 (savunma +2)']},
+  barut1700:{n:'Barut & İmparatorluk Çağı (1500–1850)',p:'altın',m:['Milis 10 (gider 1)','Hat piyadesi 20 (gider 2)','Hafif piyade 25 (gider 3)','Hafif süvari 20 (gider 2)','Ağır süvari 30 (gider 4)','Sahra topçusu 50 (gider 5)','Ağır topçu 75 (gider 8)','Fırkateyn 15 (gider 2)','Hat gemisi 50 (gider 6)','Ticaret limanı 120 (gelir +25)','Gümrükhane 100 (gelir +30)']},
+  cephe20:{n:'20. Yüzyıl / Cephe Savaşı (1850–1945)',p:'fon',m:['Piyade tümeni 150 (gider 12)','Süvari / keşif tugayı 200 (gider 16)','Sahra topçu bataryası 220 (gider 15)','Ağır obüs / zırhlı birlik 450 (gider 30)','Hava filosu 380 (gider 25)','Savaş gemisi 900 (gider 50)','Hafif sanayi 500 (gelir +80)','Ağır sanayi 1100 (gelir +160)','Tahkimat / fort 600 (savunma +2)']},
+  zombi:{n:'Zombi / Kıyamet Hayatta Kalma',p:'erzak',m:['Gözcü / keşifçi 20 (gider 2)','Silahlı muhafız 45 (gider 4)','Sıhhiye / tamirci 55 (gider 3)','Zırhlı araç / konvoy 180 (gider 12)','Barikat ve gözetleme kulesi 120 (savunma +2)','Sera / tarım alanı 220 (gelir +35)','Su arıtma ve jeneratör 260 (gelir +30)','Revir ve ilaç deposu 200 (moral +2)']},
+  postapok:{n:'Post-Apokaliptik / Çorak Toprak',p:'cap',m:['Temel piyade 1000 (gider 200)','Düzenli asker yükseltmesi 2500 (gider +100)','Ağır silah paketi 700 (gider 100)','Hurda zırhlı araç 1200 (gider 150)','Keşif / arama ekibi 500','Su arıtma tesisi 1500 (gelir +300)','Ticaret karakolu 2000 (gelir +450)','Sığınak tahkimatı 1800 (savunma +2)']},
+  modern:{n:'Modern / Soğuk Savaş (1945–2030)',p:'milyon $',m:['Piyade taburu 50 (gider 4)','Mekanize tugay 180 (gider 14)','Hava filosu 420 (gider 30)','Fırkateyn 600 (gider 40)','Radar ve hava savunma 350 (savunma +2)','Sanayi bölgesi 500 (gelir +65)','Rafineri 650 (gelir +85)','Ticaret limanı 800 (gelir +100)']},
+  super:{n:'Süper Kahraman / Anime Aksiyon',p:'puan',m:['Yakın Dövüş / Güç Arketipi (+Saldırı)','Enerji / Büyü Arketipi (+Menzilli Saldırı)','Hız / Refleks Arketipi (+İnisiyatif & Hareket)','Tank / Savunma Arketipi (+Zırh & Can)','Stratejist / Teknoloji Arketipi (+Ekipman & Destek)']},
+  uzay:{n:'Bilimkurgu / Uzay',p:'kredi',m:['Koloni milisi 40 (gider 2)','Zırhlı piyade mangası 120 (gider 6)','Keşif korveti 600 (gider 25)','Fırkateyn 1400 (gider 60)','Yörünge savunma bataryası 800 (savunma +2)','Asteroit maden istasyonu 700 (gelir +80)','Ticaret limanı 1100 (gelir +120)','Araştırma üssü 900 (gider 30)']}
+};
 const EX={taraf:'Konudaki gerçek tarafları ve liderlerini gerçek adlarıyla yaz. Taraf 1 gibi yer tutucu kullanma. Her taraf için lider, kültür, hedef, güçlü yan, zayıf yan ve başlangıç gücünü yaz.',kaynak:'Her tarafın gerçek birlik türlerini, sayılarını ve kaynaklarını sayılarla yaz. Boş alan bırakma.',market:'Dönemine ve kültürlerine uygun gerçek birim ve yapı adlarıyla, fiyat ve gider/gelir değerleriyle yaz.',denge:'Tarafları gerçek adlarıyla puanla ve gerekçelerini yaz.',lore:'Kullanıcının yazdığı hikâyeyi koruyarak genişlet.'};
 const SEC={ulke:[['lore','Senaryo ve lore'],['sd','Taraflar'],['denge','Güç dengesi'],['kural','Kural kitapçığı'],['mk','Market'],['reform','Reformlar'],['sm','Sonuç Masası'],['zc','Zaman çizelgesi']],
 karakter:[['lore','Senaryo ve lore'],['kart','Karakter kartı'],['stat','Stat ve yetenekler'],['npc','NPC listesi'],['sahne','Sahneler ve olay kancaları'],['kural','Kurallar'],['market','Dükkân ve eşyalar'],['zc','Zaman çizelgesi']]};
-function tpl(r,k){const p=PK[r.pk],K=r.konu,P=r.para,L=r.lim;const mk=p.m.map(x=>'- '+x+' '+P).join('\n');
-const o={lore:`${K}\n\nDönem: ${dt(r).s}\nÖzet: (2-3 cümle)\nÇatışmanın nedeni: \nArka plan: `,
-taraf:`TARAF 1\nLider: \nKültür: \nHedef: \nGüçlü yan: \nZayıf yan: \n\nTARAF 2\nLider: \nKültür: \nHedef: \nGüçlü yan: \nZayıf yan: `,
-kaynak:`Kaynaklar (${P}, erzak, insan gücü):\n- Taraf 1: \n- Taraf 2: \n\nBirlikler (tür, sayı):\n- Taraf 1: \n- Taraf 2: `,
-denge:`Mod: ${r.dm}\nÖlçütler (1-10): asker, ekonomi, lojistik, moral, coğrafya\nTaraf 1: \nTaraf 2: \nSonuç ve gerekçe: `,
-kural:`${K} kural kitapçığı (sürüm 1)\n1. Her oyuncu dönem başına bir hamle yazar.\n2. Hamle GM onayıyla işlenir.\n3. Savaş sonucu zar ve etkenlerle belirlenir.\n4. GM kararı nihaidir.\nPara birimi: ${P}`,
-market:`${p.n} marketi (fiyat ${P}):\n${mk}\nErişim: her ürün için "Alabilenler: X, Y" yazın.`,
-reform:`Reform kuralı: her reform en fazla ${L.k} kelime ve ${L.m} madde olmalı.\nReform kartı: ad, kategori, maliyet (${P}), etki, önkoşul.`,
-kart:`Ad: \nYaş/köken: \nGeçmiş: \nGüçlü yan: \nZayıf yan: \nHedef: `,stat:`Statlar (1-10): Güç, Çeviklik, Zekâ, Karizma, Dayanıklılık\nYetenekler: (en fazla 5)\nZar: d20 + stat`,
-npc:`1. Ad - rol - tutum\n2. Ad - rol - tutum\n3. Ad - rol - tutum`,sahne:`Mekânlar: \nOlay kancaları: \n- \n- `,
-}; if(r.tur=='karakter'){o.kural=`Karakter RP kuralları (${K})\n1. Sahne başına karakter söz hakkı eşit tutulur.\n2. Riskli eylemlerde d20 + stat atılır.\n3. GM kararı nihaidir.`;o.market=`Dükkân (${P}):\n${mk}`}
-return o[k]||''}
+function tpl(r,k){
+  const p=PK[r.pk]||PK.orta,K=r.konu,P=r.para,L=r.lim,M=r.mek||{};
+  const mk=p.m.map(x=>'- '+x+' '+P).join('\n');
+  const ekKurallar=[];
+  if(M.varis)ekKurallar.push('• Varis & Lider Zarı: Her hükümdar/lider için 3×1d6 atılır (Diplomasi / Yönetim / Askerî). 6 gelen alan olumlu özellik verir, 1 gelen alan ağır kusur ekler. Varis tasfiye/boğdurma denemesinde 1d100 atılır; 50 ve altı gelirse ülkede isyan veya kriz patlar.');
+  if(M.sefer)ekKurallar.push('• Keşif / Arama Seferi: Her taraf tur başına 1 keşif seferi düzenleyebilir (Standart +0 / Gelişmiş +1 / Korumalı +2 zar bonusu). Aynı bölge üst üste 2 tur aranamaz; markette olmayan nadir teknoloji veya ganimet kazandırır.');
+  if(M.roi)ekKurallar.push('• Hızlı Yatırım Getirisi (%ROI): Altyapıya yatırılan tutar, tarafın yatırım getirisi oranıyla (%9–%15) kalıcı tur gelirine dönüşür.');
+  if(M.gizli)ekKurallar.push('• Gizli Stat / Bilgi Sisi: Oyuncular gerçek statlarını GM\'e özelden bildirip herkese açık kartta aralık (ör. 3–7) gösterebilir.');
+  if(M.takviye)ekKurallar.push('• Savaş Takviyeleri & Yan Etki: Tek kullanımlık hücum/hasar/kayıp azaltma takviyeleri alınabilir; ancak tur sonunda yıpranma, disiplin veya itibar yan etkisi uygulanır.');
+  if(M.kilit)ekKurallar.push('• Teknoloji / Kültür Kilitleri: Özel birlik ve donanma sınıfları başlangıçta sahip olmayan taraflar için kilitlidir; ancak onaylı reformla açılabilir.');
+  const savasKural=r.tur=='karakter'
+    ?'• Çatışma (1d20 + Stat): İnisiyatif/refleks önce saldırıyı belirler. Savunma = Zırh + Hız/2. Savunma duruşu Zırh +%50 verir; 2v1–5v1 kalabalık baskısında statlar kademeli düşer.'
+    :'• Savaş Akışı: Ordular kollara bölünebilir; önce gizli rota ve hedef GM\'e bildirilir, gözcü teması sonrası meydan planı alınır. Sonuçlar birim gücü, komutan/moral, arazi ve ikmale göre kati şekilde çözülür.';
+  const o={
+    lore:`${K}\n\nDönem: ${dt(r).s} (${p.n})\nÖzet: ${r.hk||'(2-3 cümle başlangıç özeti yaz)'}\nÇatışmanın nedeni: \nArka plan: `,
+    taraf:`TARAF 1\nLider: \nKültür: \nHedef: \nGüçlü yan: \nZayıf yan: \n\nTARAF 2\nLider: \nKültür: \nHedef: \nGüçlü yan: \nZayıf yan: `,
+    kaynak:`Kaynaklar (${P}, erzak, insan gücü):\n- Taraf 1: \n- Taraf 2: \n\nBirlikler (tür, sayı):\n- Taraf 1: \n- Taraf 2: `,
+    denge:`Mod: ${r.dm}\nÖlçütler (1-10): asker, ekonomi, lojistik, moral, coğrafya\nTaraf 1: \nTaraf 2: \nSonuç ve gerekçe: `,
+    kural:`${K} — Kural Kitapçığı (${p.n})\n\n[TEMEL AKIŞ]\n1. Her oyuncu tur başına (${r.tu} ay) hamlesini yazar; hamleler GM onayıyla işlenir.\n2. Metagaming yasaktır; oyuncu yalnızca karakterinin/devletinin bildiği bilgiyle hareket eder.\n3. Para birimi: ${P}. Bakım gideri ödenemeyen birliklerde firar ve moral kaybı başlar.\n4. GM kararı nihaidir.\n\n[SAVAŞ SİSTEMİ]\n${savasKural}${ekKurallar.length?'\n\n[SEÇİLİ MEKANİKLER]\n'+ekKurallar.join('\n'):''}`,
+    market:`${p.n} Marketi (Para birimi: ${P}):\n${mk}\n\nNot: Market sekmesinde tüm binalar, birimler ve paralı askerler otomatik oluşturuldu; istediğin gibi düzenleyebilirsin.`,
+    reform:`Reform kuralı: her reform en fazla ${L.k} kelime ve ${L.m} madde olmalı.\nReform kartı: ad, kategori, maliyet (${P}), etki, önkoşul${M.kilit?' (kilitli birim/teknoloji açmak için zorunlu)':''}.`,
+    kart:`Ad: \nOrigin (+ / − özellik): \nBaşlangıç Konumu & Ekip (1–5 kişi): \nEkipman / Sırt Çantası: \nGeçmiş & Hedef: `,
+    stat:`Statlar (20 puan dağıt veya 10 puan + güçlü ekipman):\n• Saldırı / Güç: \n• Refleks / Çeviklik: \n• Zırh / Savunma: \n• Hız / Hareket: \n• Zekâ / Karizma: \n• Can (HP): ${M.gizli?'\nNot: Gizlemek istediğin statları GM\'e özelden at, herkese açık kartta aralık görünür.':''}`,
+    npc:`1. Ad - rol - tutum\n2. Ad - rol - tutum\n3. Ad - rol - tutum`,
+    sahne:`Mekânlar: \nOlay kancaları: \n- \n- `,
+  };
+  return o[k]||''
+}
+function seedMarket(pk){
+  const id=()=>Date.now()+''+Math.floor(Math.random()*1e6);
+  const bi=(a,k,c,u,g,s,m,f)=>({id:id(),a,k,c,u,g,s:s||1,m:m||0,e:'',t:'',l:'',f:(f||[]).map(x=>({a:x[0],v:x[1]})),n:''});
+  const ui=(a,k,c,u,p,w,t)=>({id:id(),a,k,c,u,p,w,l:'',e:'',t:t||'',m:'',f:[],n:''});
+  const pi=(a,k,c,u,p,w,sad,ss)=>({id:id(),a,k,c,u,p,w,sad:sad||5,ss:ss||2,uq:0,kom:[],l:'',e:'',t:'',m:0,f:[],n:''});
+  const B={
+    orta:[bi('Pazaryeri','Ticaret',40,0,10,1,0),bi('Çiftlik','Ekonomi',60,0,15,1,0,[['İkmal',1]]),bi('Toprak Yol','Altyapı',50,0,10,1,0,[['Reform bonusu',1]]),bi('Ticaret Limanı','Ticaret',100,0,25,2,0),bi('Gümrükhane','Ticaret',100,0,35,2,0,[['Yolsuzluk',1]]),bi('Kervansaray','Ticaret',300,0,75,3,0),bi('Saray','Yönetim',200,10,0,3,0,[['Stabilite',2],['Prestij',2]]),bi('Valilik / Garnizon','Yönetim',60,5,0,2,20,[['Stabilite',1]]),bi('Kale / Hisar','Savunma',400,20,0,3,0,[['Savunma bonusu',2]])],
+    barut1700:[bi('Pazaryeri','Ticaret',60,0,15,1,0),bi('Ticaret Limanı','Ticaret',120,0,30,2,0),bi('Gümrükhane','Ticaret',100,0,35,2,0,[['Yolsuzluk',1]]),bi('Tersane','Donanma',250,15,20,3,0),bi('Top Dökümhanesi','Askerî',220,15,0,2,0,[['Saldırı bonusu',1]]),bi('Yıldız Tabya','Savunma',300,15,0,3,0,[['Savunma bonusu',2]])],
+    cephe20:[bi('Hafif Sanayi','Ekonomi',500,0,100,2,0),bi('Ağır Sanayi','Üretim',1100,0,180,3,0),bi('Demiryolu Hattı','Lojistik',400,10,40,2,0,[['İkmal',2]]),bi('Tersane / Liman','Donanma',800,30,90,3,0),bi('I. Seviye Fort','Savunma',600,20,0,2,0,[['Savunma bonusu',2]]),bi('II. Seviye Fort','Savunma',1000,35,0,3,0,[['Savunma bonusu',3]])],
+    zombi:[bi('Barikat & Çit','Savunma',120,4,0,1,0,[['Savunma bonusu',2]]),bi('Sera / Tarım Alanı','Ekonomi',220,0,35,2,0),bi('Su Arıtma & Jeneratör','Altyapı',260,5,30,2,0),bi('Revir & İlaç Deposu','Destek',200,8,0,2,0,[['Moral',2]]),bi('Radyo Kulesi','İstihbarat',160,5,0,1,0)],
+    postapok:[bi('Su Arıtma Tesisi','Altyapı',1500,100,300,2,0),bi('Ticaret Karakolu','Ticaret',2000,100,450,2,0),bi('Hurda Atölyesi','Üretim',1200,80,260,1,0),bi('Sığınak Tahkimatı','Savunma',1800,120,0,2,0,[['Savunma bonusu',2]])]
+  };
+  const U={
+    orta:[ui('Hafif Piyade','Piyade',40,4,1000,1),ui('Orta Piyade','Piyade',55,5,1000,2),ui('Ağır Piyade','Piyade',70,7,1000,3),ui('Elit Piyade','Elit',150,15,1000,5),ui('Hafif Mızraklı','Mızraklı',60,6,1000,2),ui('Okçu / Arbaletli','Menzilli',65,6,1000,2),ui('Hafif Süvari','Süvari',100,10,1000,3),ui('Ağır Süvari / Şövalye','Süvari',160,16,1000,4),ui('Atlı Okçu','Süvari',100,6,1000,3),ui('Katapult / Trebuşe','Kuşatma',30,4,1,15),ui('Kadırga','Donanma',50,5,1,10)],
+    barut1700:[ui('Milis','Seviye I',10,1,1000,1),ui('Hat Piyadesi','Piyade',20,2,1000,2),ui('Hafif Piyade','Piyade',25,3,1000,2.5),ui('Hafif Süvari','Süvari',20,2,1000,3),ui('Ağır Süvari','Süvari',30,4,1000,4),ui('Sahra Topçusu (10)','Topçu',50,5,10,12),ui('Ağır Topçu (10)','Topçu',75,8,10,18),ui('Kadırga','Donanma',5,1,1,4),ui('Fırkateyn','Donanma',15,2,1,10),ui('Hat Gemisi','Donanma',50,6,1,25,'Donanma Reformu')],
+    cephe20:[ui('Piyade Tümeni','Piyade',150,12,10000,1),ui('Süvari / Keşif Tugayı','Süvari',200,16,5000,2),ui('Sahra Topçu Bataryası','Topçu',220,15,100,10),ui('Ağır Obüs / Zırhlı','Ağır',450,30,100,20,'Ağır Sanayi'),ui('Hava Filosu','Hava',380,25,100,15,'Havacılık Reformu'),ui('Savaş Gemisi','Donanma',900,50,1,40,'Tersane')],
+    zombi:[ui('Gözcü / Keşifçi','Keşif',20,2,10,1),ui('Yakın Dövüşçü','Muhafız',30,3,10,2),ui('Silahlı Nişancı','Ateşli',55,5,10,4),ui('Zırhlı Araç / Konvoy','Araç',180,12,1,20)],
+    postapok:[ui('Temel Piyade (Seviye I)','Seviye I',1000,200,1000,1),{...ui('Düzenli Asker Yükseltmesi (I → II)','Yükseltme',2500,100,1000,2),m:0,uf:'Temel Piyade (Seviye I)',ut:'Düzenli Asker',lp:20},ui('Ağır Silah Paketi','Ekipman',700,100,1000,3),ui('Hurda Zırhlı Araç','Araç',1200,150,1,15)]
+  };
+  const P={
+    orta:[pi('Paralı Piyade Bölüğü','Paralı (2 Tur)',200,0,1000,2,5,2),pi('Paralı Atlı Akıncılar','Paralı (2 Tur)',350,0,1000,3,4,2),pi('Seçkin Kılıç Kardeşliği','Elit Paralı (2 Tur)',650,0,1000,5,6,2)],
+    barut1700:[pi('Paralı Hat Alayı','Paralı (2 Tur)',40,4,1000,2.5,5,2),pi('Paralı Hüsar Süvarisi','Paralı (2 Tur)',55,5,1000,3.5,4,2)],
+    cephe20:[pi('Gönüllü Yabancı Lejyon','Paralı',280,20,5000,2,5,3)],
+    zombi:[pi('Kiralık Avcı / Koruma Ekibi','Paralı',90,10,10,3,4,2)],
+    postapok:[pi('Standart Paralı Asker','Paralı',2000,600,1000,2,4,3),pi('Veteran Korucu','Paralı',2500,500,500,3,5,3),pi('Yağmacı Çetesi','Raider',3000,250,500,2.5,2,2)]
+  };
+  const grp=(pk=='selcuklu'||pk=='balkan'||pk=='osmanli'||pk=='antik')?'orta':(B[pk]?pk:'orta');
+  return{b:B[grp],u:U[grp],p:P[grp]};
+}
 
-(async()=>{try{if(window.claude&&claude.use){const s=await claude.use('sample');if(s)AIP={n:'Claude',f:p=>s(p,{cache:false}).then(r=>r.text)}}}catch(e){}const h=location.hash.replace('#','');if(['kriz','iliski','soy','bolge','cephe','duello','sablon'].includes(h)){V.v='tool';V.tool=h;}setTimeout(R,0)})();
+(async()=>{try{if(window.claude&&claude.use){const s=await claude.use('sample');if(s)AIP={n:'Claude',f:p=>s(p,{cache:false}).then(r=>r.text)}}}catch(e){}const h=location.hash.replace('#','');if(['kriz','iliski','soy','bolge','cephe','duello','sefer','sablon'].includes(h)){V.v='tool';V.tool=h;}setTimeout(R,0)})();
 function prov(){if(AIP)return AIP;if(S.key)return{n:'Gemini',f:async p=>{const x=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+(S.gm||'gemini-flash-latest')+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},body:JSON.stringify({contents:[{parts:[{text:p}]}]})});if(!x.ok){const b=await x.text().catch(()=>'');throw new Error(x.status+' '+b.slice(0,140))}const j=await x.json();return j.candidates[0].content.parts[0].text}};return null}
 async function gen(r,k){const P=prov();if(!P)throw 0;const n=r.sv=='q'?200:400,ctx=['lore','taraf'].filter(x=>x!=k&&r.docs[x]&&!(r.fb||[]).includes(x)).map(x=>r.docs[x].slice(0,600)).join(' | ')||'yok',name=SEC[r.tur].find(a=>a[0]==k)[1];
 return P.f(evk()+`Sen bir yazılı RP için oyun yöneticisi asistanısın. RP türü: ${r.tur=='ulke'?'ülke':'karakter'}. Konu: ${r.konu}. Oyuncu sayısı: ${r.d.o||'belirsiz'}. Dönem: ${r.d.d||'konuya uygun'}. Zorluk: ${r.d.z||'normal'}. Para birimi: ${r.para}. Güç dengesi modu: ${r.dm}. Hikâye ve taraflar (kullanıcı yazdı): ${(r.hk||'yok, konudan çıkar').slice(0,700)}. Önceki bölümler (tutarlı kal): ${ctx}. İstenen bölüm: "${name}". ${EX[k]||''} Türkçe, düz metin (Facebook'a yapıştırılabilir), yaklaşık ${n} kelime. Ton: sert gerçekçi; ahlak dersi verme, kötü karakterler karakterinde kalsın, kayıp ve zulüm döneme uygun yazılsın, kötü planlar kötü sonuçlanır. Sadece bölüm metnini yaz.`)}
@@ -839,7 +897,7 @@ function closeTool(){const p=V.prev||{v:'home'};V.v=p.v;V.id=p.id;V.k=p.k||'lore
 function toolV(){
   const t=RP_ARACLAR.find(a=>a[0]===V.tool)||RP_ARACLAR[0];
   const r=cur();
-  const ic=t[0]=='kriz'?krizV(r):t[0]=='iliski'?iliskiV(r):t[0]=='soy'?soyV(r):t[0]=='bolge'?bolgeV(r):t[0]=='cephe'?puanSavV(r):t[0]=='duello'?duelloV(r):sablonV(r);
+  const ic=t[0]=='kriz'?krizV(r):t[0]=='iliski'?iliskiV(r):t[0]=='soy'?soyV(r):t[0]=='bolge'?bolgeV(r):t[0]=='cephe'?puanSavV(r):t[0]=='duello'?duelloV(r):t[0]=='sefer'?seferV(r):sablonV(r);
   return`<div class="row" style="align-items:center; justify-content:space-between; margin-bottom:10px; gap:8px; flex-wrap:wrap;"><button class="g" onclick="closeTool()">${IC.back} Masaya Dön</button><strong style="font-size:1.05rem;"><i class="fa-solid ${t[1]}" style="color:var(--ac); margin-right:6px;"></i>${t[2]}</strong><span></span></div>
 <div class="tabs" style="margin-bottom:14px;">${RP_ARACLAR.map(([slug,ic2,ad])=>`<button class="${slug===t[0]?'on':''}" onclick="openTool('${slug}')"><i class="fa-solid ${ic2}"></i> ${ad}</button>`).join('')}</div>${ic}`;
 }
@@ -860,7 +918,8 @@ const RP_ARACLAR=[
 ['soy','fa-sitemap','Soy Ağacı','Hanedan, veliaht ve aile bağları + canlı SVG'],
 ['bolge','fa-map-location-dot','Bölge & Cephe','Eyalet, yerleşim, tahkimat ve ikmal limiti defteri'],
 ['cephe','fa-calculator','Ordu & Cephe','Orta Çağ, 20. yy ve Kıyamet için puanlı savaş hesabı'],
-['duello','fa-fist-raised','Karakter Düellosu','Her evrene uyarlanabilir 1d20+Stat savaş ve rakip üretici'],
+['duello','fa-fist-raised','Karakter Düellosu','Her evrene uyarlanabilir 1d20+Stat savaş, gizli stat ve rakip'],
+['sefer','fa-compass','Keşif / Arama Seferi','3 ekip kalitesi, bölge soğuması ve 1d20 ganimet/olay'],
 ['sablon','fa-comments','Discord & Şablonlar','Sunucu kurulumu, RP ilanı, tur hamlesi ve ferman']
 ];
 function home(){const g=!S.seen;return`<h1 class="title-glow"><i class="fa-solid fa-dragon" style="color:var(--mut); font-size:3rem; vertical-align:middle;"></i> RP Masası</h1><p class="mut" style="text-align:center; margin-bottom: 2rem;">Text RP'ler için tek çatı GM masası: taraflar, market, kriz, ilişki matrisi, soy ağacı ve cephe hesabı.</p>${S.rps.length&&(!S.bk||Date.now()-S.bk>2592e5)?`<div class="card" style="cursor:default; border-color:var(--bad);"><div class="b"><b><i class="fa-solid fa-clock-rotate-left"></i> Yedek zamanı.</b> ${S.bk?'Son yedek '+Math.floor((Date.now()-S.bk)/864e5)+' gün önce.':'Hiç yedek almadın.'} <button class="g" style="margin-left: 10px;" onclick="ex()"><i class="fa-solid fa-download"></i> Kayıtları indir</button></div></div>`:''}
@@ -870,31 +929,76 @@ function home(){const g=!S.seen;return`<h1 class="title-glow"><i class="fa-solid
 <h2 style="margin-top: 32px; border-bottom: 1px solid var(--ln); padding-bottom: 10px;"><i class="fa-solid fa-toolbox"></i> Yerleşik RP Modülleri</h2>
 <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; margin-top:12px;">${RP_ARACLAR.map(([slug,ic,ad,ac])=>`<div class="card" onclick="openTool('${slug}')" style="margin:0; cursor:pointer;"><div class="b" style="padding:14px;"><b style="display:block; margin-bottom:4px;"><i class="fa-solid ${ic}" style="color:var(--ac); margin-right:6px;"></i>${ad}</b><span class="mut" style="font-size:0.82rem; display:block; line-height:1.4;">${ac}</span></div></div>`).join('')}</div>${foot()}`}
 
+function autoDetectSetup(){
+  const s=($('#konu')?.value||'').toLowerCase().trim();
+  const not=$('#oto-not');if(!s){if(not)not.textContent='';return}
+  let pk='',yil=null,tur='',meks=[];
+  const ym=s.match(/\b(mö\s*)?(\d{3,4})\b/i);
+  if(ym){yil=(ym[1]?-1:1)*Number(ym[2]);}
+  if(/zombi|salgın|kıyamet|enfekte/.test(s)){pk='zombi';tur='karakter';meks=['sefer','gizli','takviye'];if(!yil)yil=2026;}
+  else if(/fallout|nükleer|çorak|vegas|vault|post.?apok/.test(s)){pk='postapok';meks=['sefer','takviye','kilit'];if(!yil)yil=2281;}
+  else if(/süper|kahraman|invincible|anime|naruto|bleach|marvel|dc/.test(s)){pk='super';tur='karakter';meks=['gizli','takviye'];}
+  else if(/uzay|bilimkurgu|star wars|galaksi|koloni/.test(s)){pk='uzay';meks=['sefer','kilit'];if(!yil)yil=2280;}
+  else if(/got|game of thrones|westeros|taht|hanedan|fantastik|yüzük/.test(s)){pk='orta';meks=['varis','gizli','kilit'];if(!yil)yil=300;}
+  else if(/selçuklu|malazgirt|anadolu/.test(s)){pk='selcuklu';meks=['varis','kilit'];if(!yil)yil=1100;}
+  else if(/osmanlı|fatih|kanuni|yeniçeri/.test(s)){pk='osmanli';meks=['varis','kilit'];if(!yil)yil=1520;}
+  else if(/balkan|kosova|tuna/.test(s)){pk='balkan';meks=['varis'];if(!yil)yil=1380;}
+  else if(yil!==null){
+    if(yil<=500){pk='antik';meks=['varis'];}
+    else if(yil<1500){pk='orta';meks=['varis','kilit'];}
+    else if(yil<1850){pk='barut1700';meks=['roi','kilit','varis'];}
+    else if(yil<=1945){pk='cephe20';meks=['kilit','takviye'];}
+    else if(yil<=2040){pk='modern';meks=['kilit'];}
+    else{pk='uzay';meks=['sefer','kilit'];}
+  }
+  if(pk&&PK[pk]){
+    if($('#pk'))$('#pk').value=pk;
+    if($('#pb')&&!$('#pb').dataset.user)$('#pb').value=PK[pk].p;
+    if(yil!==null&&$('#y'))$('#y').value=yil;
+    if(tur&&$('#tur'))$('#tur').value=tur;
+    ['varis','sefer','roi','gizli','takviye','kilit'].forEach(k=>{const el=$('#mk_'+k);if(el)el.checked=meks.includes(k);});
+    if(not)not.innerHTML=`<i class="fa-solid fa-wand-magic-sparkles" style="color:var(--ac)"></i> Otomatik algılandı: <b>${E(PK[pk].n)}</b>${yil!==null?' ('+(yil<0?'MÖ '+(-yil):yil)+')':''} · Market, kurallar ve önerilen mekanikler hazırlandı.`;
+  }
+}
 function setup(){return`<h1><i class="fa-solid fa-plus-circle"></i> Yeni RP</h1>
 <div class="ai-highlight">
-<h2 style="margin-top:0; color:var(--ac);"><i class="fa-solid fa-wand-magic-sparkles"></i> Belge Üretimi (Yapay Zekâ)</h2>
-<p class="mut" style="margin-top:0; margin-bottom:16px;">Yapay zeka belgeleri senin için hazırlasın mı? "Hazır paket" seçersen limit harcamaz.</p>
-${F('Üretim Seçeneği','Yapay zeka hızını veya modunu belirle.',`<select id="ai"><option value="0">Hazır paket (Yapay zekâsız)</option>${prov()?`<option value="q">Yapay zekâ: hızlı (${prov().n})</option><option value="d">Yapay zekâ: detaylı (${prov().n})</option>`:''}</select>`)}
+<h2 style="margin-top:0; color:var(--ac);"><i class="fa-solid fa-wand-magic-sparkles"></i> Akıllı RP Kurulumu</h2>
+<p class="mut" style="margin-top:0; margin-bottom:12px;">Konuyu veya yılı yaz (ör. <b>1100 rpsi</b>, <b>1700 Avrupa</b>, <b>Game of Thrones</b>, <b>İstanbul Zombi</b>) — dönem, para birimi, market (binalar, birimler, paralı askerler) ve kurallar otomatik kurulur.</p>
+${F('Üretim Seçeneği','Yapay zekâsız modda bile tüm market ve kurallar otomatik oluşur.',`<select id="ai"><option value="0">Otomatik Hazır Sistem (Yapay zekâsız, anında)</option>${prov()?`<option value="q">Yapay zekâ: hızlı (${prov().n})</option><option value="d">Yapay zekâ: detaylı (${prov().n})</option>`:''}</select>`)}
 </div>
-${F('RP türü','Ülke RP: taraflar, ekonomi, ordu. Karakter RP: karakter kartları, statlar, eşyalar.',`<select id="tur"><option value="ulke">Ülke RP</option><option value="karakter">Karakter RP</option></select>`)}
-${F('Konu','RP\'nin ana fikri. Örnek: Avarlar ve Bulgar Emirliği, 8. yüzyıl.',`<input id="konu" placeholder="Konu">`)}
-${F('Hikâye ve taraflar (isteğe bağlı)','Taraflar, liderler, çatışmanın hikâyesi, beklentilerin. Yapay zekâ belgeleri buna göre üretir.','<textarea id="hk" style="min-height:240px" placeholder="Taraflar, liderler, hikâye..."></textarea>')}
+${F('Konu / Dönem','Örnek: 1100 Haçlı Seferleri, 1700 Avrupa, Game of Thrones, İstanbul Zombi, 1914 WW1...',`<input id="konu" placeholder="Örn. 1100 rpsi, Game of Thrones, İstanbul Zombi..." oninput="autoDetectSetup()">`)}
+<p id="oto-not" class="mut" style="margin:-6px 0 14px; font-size:0.86rem;"></p>
+${F('RP türü','Ülke RP: taraflar, ekonomi, market, ordu. Karakter RP: karakter kartları, statlar, düello.',`<select id="tur"><option value="ulke">Ülke / Devlet RP</option><option value="karakter">Karakter / Ekip RP</option></select>`)}
+<div style="margin:12px 0 16px; padding:12px 14px; border:1px solid var(--ln); border-radius:var(--ui-radius);">
+  <span style="display:block; font-weight:600; margin-bottom:8px;">Eklemek İstediğin Mekanikler (Kural Kitapçığına Otomatik İşlenir)</span>
+  <div class="row" style="gap:8px; flex-wrap:wrap;">
+    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer;"><input type="checkbox" id="mk_varis" checked> Varis &amp; Lider Zarı (3×1d6) + Tasfiye (1d100)</label>
+    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer;"><input type="checkbox" id="mk_sefer"> Keşif / Arama Seferi (1d20)</label>
+    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer;"><input type="checkbox" id="mk_roi"> Hızlı Yatırım Getirisi (%ROI)</label>
+    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer;"><input type="checkbox" id="mk_gizli"> Gizli Stat / Aralık Kartı</label>
+    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer;"><input type="checkbox" id="mk_takviye"> Savaş Takviyeleri &amp; Yan Etki</label>
+    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer;"><input type="checkbox" id="mk_kilit" checked> Teknoloji / Kültür Kilitleri</label>
+  </div>
+</div>
+${F('Hikâye ve taraflar (isteğe bağlı)','Taraflar, liderler, çatışmanın hikâyesi, beklentilerin.','<textarea id="hk" style="min-height:140px" placeholder="Taraflar, liderler, hikâye..."></textarea>')}
 <div class="row">${F('Oyuncu sayısı (isteğe bağlı)','Üretilen belgelerde taraf ve rol sayısını etkiler.','<input id="o" type="number" min="1">')}${F('Dönem (isteğe bağlı)','Boş bırakırsan konudan çıkarılır.','<input id="d">')}${F('Zorluk (isteğe bağlı)','Örnek: kolay, normal, acımasız.','<input id="z">')}</div>
-<div class="row">${F('Başlangıç yılı','Takvim bu yıldan başlar. Negatif değer MÖ demektir.','<input id="y" type="number" value="750">')}${F('Başlangıç ayı','İlk turun ayı. Mevsim buna göre hesaplanır.',`<select id="m">${AY.map((a,i)=>`<option value="${i}">${a}</option>`).join('')}</select>`)}${F('Tur süresi','Bir tur kaç ay sürer.',`<select id="tu"><option value="1">1 ay</option><option value="3" selected>3 ay</option><option value="6">6 ay</option><option value="12">1 yıl</option></select>`)}</div>
-${F('Hazır paket','Yapay zekâsız modda market ve para birimi bu paketten gelir.',`<select id="pk">${Object.entries(PK).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select>`)}
-${F('Para birimi','Tüm fiyatlar bu birimle yazılır. Paketin önerisini değiştirebilirsin.','<input id="pb" placeholder="akçe">')}
+<div class="row">${F('Başlangıç yılı','Takvim bu yıldan başlar. Negatif değer MÖ demektir.','<input id="y" type="number" value="1100">')}${F('Başlangıç ayı','İlk turun ayı. Mevsim buna göre hesaplanır.',`<select id="m">${AY.map((a,i)=>`<option value="${i}">${a}</option>`).join('')}</select>`)}${F('Tur süresi','Bir tur kaç ay sürer.',`<select id="tu"><option value="1">1 ay</option><option value="3" selected>3 ay</option><option value="6">6 ay</option><option value="12">1 yıl</option></select>`)}</div>
+${F('Hazır dönem / evren paketi','Market (binalar, birimler, paralı askerler) ve para birimi buradan otomatik kurulur.',`<select id="pk" onchange="if($('#pb')&&!$('#pb').dataset.user)$('#pb').value=PK[this.value].p">${Object.entries(PK).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select>`)}
+${F('Para birimi','Tüm fiyatlar bu birimle yazılır. Paketin önerisini değiştirebilirsin.','<input id="pb" placeholder="duka" oninput="this.dataset.user=1">')}
 <div class="row">${F('Belge modu','Self: oyuncular kendi dosyasını düzenler, belgeler tur atlayınca yenilenmez. GM: belgeleri GM günceller.','<select id="mod"><option value="self" selected>Self</option><option value="gm">GM</option></select>')}${F('Güç dengesi (ülke RP)','Dengeli: zayıf tarafa makul bonus. Tarihî gerçekçi: asimetri kalır.','<select id="dm"><option>dengeli</option><option>tarihî gerçekçi</option></select>')}</div>
 ${F('İnşa süresi ve süreli işler (isteğe bağlı)','Açıksa binalar inşa süresi bitince çalışır, inşaat gideri ve bitiş turlu satırlar işler. Kapalıysa binalar hemen çalışır.','<select id="ib"><option value="0" selected>Kapalı</option><option value="1">Açık</option></select>')}
 <div class="row">${F('Reform kelime limiti','Her reform için en fazla kelime.','<input id="lk" type="number" value="150">')}${F('Reform madde limiti','Her reform için en fazla madde.','<input id="lm" type="number" value="5">')}</div>
 <div class="row">${F('Kapak görseli (isteğe bağlı)','Kayıtlı RP kartında görünür.','<input id="cv" type="file" accept="image/*">')}${F('RP rengi','Kartta ve panelde vurgu rengi olur.','<input id="c" type="color" value="#f59e0b" style="padding:0; height:48px; border:none;">')}</div>
-<div class="row" style="margin-top:24px;"><button class="g" onclick="go('home')">Vazgeç</button><button onclick="mk()" id="mkb"><i class="fa-solid fa-check"></i> Oluştur</button></div><p id="pr" class="mut" style="text-align:center; margin-top:10px;"></p>`}
+<div class="row" style="margin-top:24px;"><button class="g" onclick="go('home')">Vazgeç</button><button onclick="mk()" id="mkb"><i class="fa-solid fa-check"></i> Sistemi &amp; Marketi Oluştur</button></div><p id="pr" class="mut" style="text-align:center; margin-top:10px;"></p>`}
 
 async function mk(){const g=i=>$('#'+i).value,konu=g('konu').trim();if(!konu){T('Konu yaz');return}
-const r={id:Date.now()+'',tur:g('tur'),konu,d:{o:g('o'),d:g('d'),z:g('z')},hk:g('hk').trim(),b:{y:+g('y')||0,m:+g('m')},tu:+g('tu'),tn:1,pk:g('pk'),para:g('pb').trim()||PK[g('pk')].p,mod:g('mod'),ib:g('ib')=='1',dm:g('dm'),lim:{k:+g('lk')||150,m:+g('lm')||5},c:g('c'),sv:g('ai'),docs:{},zar:[],cv:''};
+const mek={varis:!!$('#mk_varis')?.checked,sefer:!!$('#mk_sefer')?.checked,roi:!!$('#mk_roi')?.checked,gizli:!!$('#mk_gizli')?.checked,takviye:!!$('#mk_takviye')?.checked,kilit:!!$('#mk_kilit')?.checked};
+const r={id:Date.now()+'',tur:g('tur'),konu,d:{o:g('o'),d:g('d'),z:g('z')},hk:g('hk').trim(),b:{y:+g('y')||0,m:+g('m')},tu:+g('tu'),tn:1,pk:g('pk'),para:g('pb').trim()||(PK[g('pk')]||PK.orta).p,mod:g('mod'),ib:g('ib')=='1',dm:g('dm'),lim:{k:+g('lk')||150,m:+g('lm')||5},c:g('c'),sv:g('ai'),mek,mk:seedMarket(g('pk')),docs:{},zar:[],cv:'',log:[{tn:1,d:'',x:'RP kuruldu: '+(PK[g('pk')]||PK.orta).n+' marketi ve kuralları otomatik oluşturuldu.'}]};
+r.log[0].d=dt(r).s;
 const f=$('#cv').files[0];if(f)r.cv=await img(f);$('#mkb').disabled=true;
 const ks=SEC[r.tur].map(a=>a[0]).filter(k=>!['sd','mk','sm','zc'].includes(k));r.sd=[];let fail=0;for(let i=0;i<ks.length;i++){const k=ks[i];$('#pr').innerHTML=`<i class="fa-solid fa-circle-notch fa-spin"></i> Üretiliyor: ${i+1}/${ks.length}`;
 if(r.sv!='0'){try{r.docs[k]=await gen2(r,k);continue}catch(e){fail++;(r.fb=r.fb||[]).push(k);r.fe=(e&&(e.code||e.message))||'bilinmiyor'}}r.docs[k]=tpl(r,k)}
-S.rps.unshift(r);sv();if(fail)T(fail+' bölüm yapay zekâ olmadan hazır şablondan geldi');go('rp',r.id,'lore');if(r.sv!='0'&&r.tur=='ulke'&&prov())await aiS(1)}
+S.rps.unshift(r);sv();if(fail)T(fail+' bölüm yapay zekâ olmadan hazır şablondan geldi');go('rp',r.id,r.tur=='ulke'?'mk':'kural');T('Sistem ve market hazır!');if(r.sv!='0'&&r.tur=='ulke'&&prov())await aiS(1)}
 function img(f){return new Promise(ok=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,480/i.width);c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.7))};i.onerror=()=>ok('');i.src=URL.createObjectURL(f)})}
 
 function demo(){const id=()=>Date.now()+''+Math.floor(Math.random()*1e6);
@@ -913,7 +1017,7 @@ mkT('Bulgar Emirliği','Balkan ve Karadeniz Emirliği','Emir','bulgar, slav',165
 S.rps.unshift(r);sv();go('rp',r.id,'sd')}
 
 function rp(r){const sc=SEC[r.tur],d=dt(r),k=V.k;return`<header class="t"><button class="g" onclick="go('home')">${IC.back} Tüm RP'ler</button><h1 style="margin-top:10px;">${E(r.konu)}</h1><div class="big" style="font-size:2.5rem;">Tur ${r.tn}</div><div class="mut" style="margin-bottom:12px;">${d.s} &nbsp;&bull;&nbsp; ${d.m} &nbsp;&bull;&nbsp; ${r.tu} aylık tur <br> <a href="#" onclick="tm();return false" style="color:var(--ac); text-decoration:none;"><i class="fa-solid fa-users-gear"></i> Mod: ${r.mod=='self'?'Self':'GM'} (Değiştir)</a> &nbsp;&bull;&nbsp; <a href="#" onclick="tz();return false" style="color:var(--ac); text-decoration:none;"><i class="fa-solid fa-hammer"></i> İnşa ve Süreli İşler: ${r.ib?'Açık':'Kapalı'}</a></div><div class="row" style="margin-top:16px;"><button onclick="tn()"><i class="fa-solid fa-forward-step"></i> Tur Atla</button><button class="g" title="Son tur atlamayı geri alır; atladıktan sonra yaptığın değişiklikler (market alımı vb.) da silinir" onclick="cf(this,tb)">${IC_UNDO} Tur Geri</button><button class="g" onclick="go('rp',null,'zar')"><i class="fa-solid fa-dice"></i> Zar At</button></div></header>
-<div class="tabs nav">${sc.map(a=>`<button class="${k==a[0]?'on':''}" onclick="go('rp',null,'${a[0]}')">${a[1]}</button>`).join('')}<button class="${k=='kriz'?'on':''}" onclick="go('rp',null,'kriz')">Kriz</button><button class="${k=='iliski'?'on':''}" onclick="go('rp',null,'iliski')">İlişki Matrisi</button><button class="${k=='soy'?'on':''}" onclick="go('rp',null,'soy')">Soy Ağacı</button><button class="${k=='bolge'?'on':''}" onclick="go('rp',null,'bolge')">Bölge</button><button class="${k=='duello'?'on':''}" onclick="go('rp',null,'duello')">Düello</button><button class="${k=='sablon'?'on':''}" onclick="go('rp',null,'sablon')">Şablonlar</button><button class="${k=='zar'?'on':''}" onclick="go('rp',null,'zar')">Zar</button></div>${k=='zar'?zar(r):k=='sd'?sdV(r):k=='mk'?mkV(r):k=='sm'?smV(r):k=='zc'?zcV(r):k=='kriz'?krizV(r):k=='iliski'?iliskiV(r):k=='soy'?soyV(r):k=='bolge'?bolgeV(r):k=='duello'?duelloV(r):k=='sablon'?sablonV(r):k=='cephe'?puanSavV(r):`<h2 style="margin-top:20px;">${sc.find(a=>a[0]==k)[1]}</h2>${(r.fb||[]).includes(k)?`<p style="border:1px solid var(--ac); background:rgba(245,158,11,0.1); padding:12px; border-radius: var(--ui-radius);"><i class="fa-solid fa-triangle-exclamation" style="color:var(--ac);"></i> Yapay zekâ bu bölümü üretemedi (${E(r.fe)}), hazır şablon yazıldı. Yeniden üret düğmesine bas.</p>`:''}<textarea id="tx" oninput="cur().docs['${k}']=this.value;sv()">${E(r.docs[k])}</textarea>
+<div class="tabs nav">${sc.map(a=>`<button class="${k==a[0]?'on':''}" onclick="go('rp',null,'${a[0]}')">${a[1]}</button>`).join('')}<button class="${k=='kriz'?'on':''}" onclick="go('rp',null,'kriz')">Kriz</button><button class="${k=='sefer'?'on':''}" onclick="go('rp',null,'sefer')">Keşif Seferi</button><button class="${k=='iliski'?'on':''}" onclick="go('rp',null,'iliski')">İlişki &amp; %ROI</button><button class="${k=='soy'?'on':''}" onclick="go('rp',null,'soy')">Soy Ağacı</button><button class="${k=='bolge'?'on':''}" onclick="go('rp',null,'bolge')">Bölge &amp; Kollar</button><button class="${k=='duello'?'on':''}" onclick="go('rp',null,'duello')">Düello &amp; Kart</button><button class="${k=='sablon'?'on':''}" onclick="go('rp',null,'sablon')">Şablonlar</button><button class="${k=='zar'?'on':''}" onclick="go('rp',null,'zar')">Zar</button></div>${k=='zar'?zar(r):k=='sd'?sdV(r):k=='mk'?mkV(r):k=='sm'?smV(r):k=='zc'?zcV(r):k=='kriz'?krizV(r):k=='sefer'?seferV(r):k=='iliski'?iliskiV(r):k=='soy'?soyV(r):k=='bolge'?bolgeV(r):k=='duello'?duelloV(r):k=='sablon'?sablonV(r):k=='cephe'?puanSavV(r):`<h2 style="margin-top:20px;">${sc.find(a=>a[0]==k)[1]}</h2>${(r.fb||[]).includes(k)?`<p style="border:1px solid var(--ac); background:rgba(245,158,11,0.1); padding:12px; border-radius: var(--ui-radius);"><i class="fa-solid fa-triangle-exclamation" style="color:var(--ac);"></i> Yapay zekâ bu bölümü üretemedi (${E(r.fe)}), hazır şablon yazıldı. Yeniden üret düğmesine bas.</p>`:''}<textarea id="tx" oninput="cur().docs['${k}']=this.value;sv()">${E(r.docs[k])}</textarea>
 <div class="row"><button onclick="cp()"><i class="fa-solid fa-copy"></i> Kopyala</button>${prov()?`<button class="g" onclick="cf(this,()=>rg('${k}'))"><i class="fa-solid fa-rotate"></i> Yeniden Üret</button>`:''}<button class="g" onclick="cf(this,()=>{cur().docs['${k}']=tpl(cur(),'${k}');sv();R()})"><i class="fa-solid fa-rotate-left"></i> Şablona Dön</button></div>`}`}
 async function rg(k){const r=cur();BY('Bölüm üretiliyor…');try{r.sv=r.sv=='0'?'q':r.sv;r.docs[k]=await gen2(r,k);r.fb=(r.fb||[]).filter(x=>x!=k);BY('');sv();R()}catch(e){BY('');T('Üretim başarısız ('+((e&&(e.code||e.message))||'bilinmiyor')+'). Mevcut metin korundu')}}
 
@@ -1340,15 +1444,52 @@ ${tbl||'<p class="mut" style="padding:16px;text-align:center;border:1px dashed v
 <div class="row" style="margin-top:10px;">
   <button class="g" onclick="svgIndir('rel-svg','iliski-agi.svg')"><i class="fa-solid fa-download"></i> SVG İndir</button>
   <button class="g" onclick="navigator.clipboard?.writeText(window._relMetin).then(()=>T('İlişki listesi kopyalandı'))"><i class="fa-solid fa-copy"></i> Metin Kopyala</button>
-</div>`;
+</div>
+<h2 style="margin-top:26px; border-top:1px solid var(--ln); padding-top:16px;"><i class="fa-solid fa-coins" style="color:var(--ac)"></i> Hızlı Yatırım Getirisi (%ROI) &amp; Merkezî İtibar</h2>
+<div class="row" style="gap:10px;align-items:flex-end;">
+  <label class="f" style="flex:1"><span>Yatırılan Tutar</span><input id="roi-t" type="number" value="1000" oninput="roiHesap()"></label>
+  <label class="f" style="flex:1"><span>Yatırım Getirisi (%)</span><input id="roi-y" type="number" value="11" oninput="roiHesap()"></label>
+  <label class="f" style="flex:1"><span>Merkezî İtibar Puanı (her 100 = +1 zar)</span><input id="roi-i" type="number" value="0" oninput="roiHesap()"></label>
+</div>
+<p id="roi-out" class="mut" style="margin-top:6px;font-size:0.9rem;">+110 kalıcı tur geliri · İtibar zar bonusu: +0</p>`;
+}
+function roiHesap(){
+  const t=+($('#roi-t')?.value||0),y=+($('#roi-y')?.value||0),i=+($('#roi-i')?.value||0);
+  const g=Math.round(t*(y/100)),b=Math.trunc(i/100);
+  const el=$('#roi-out');if(el)el.innerHTML=`<b style="color:var(--ac)">+${g.toLocaleString('tr-TR')}</b> kalıcı tur geliri (%${y}) · İtibar zar bonusu: <b>${b>=0?'+':''}${b}</b>`;
 }
 
 // ---- Yerleşik Modül 3: Hanedan & Soy Ağacı (+ Canlı SVG)
 function getTree(r){const bag=r||S;if(!bag.tree)bag.tree=[];return bag.tree;}
+function soyZar(){
+  const d=1+Math.floor(Math.random()*6),y=1+Math.floor(Math.random()*6),a=1+Math.floor(Math.random()*6);
+  const oz=[];
+  if(d===6)oz.push('+Diplomasi Ustası');else if(d===1)oz.push('-Diplomatik Kriz');
+  if(y===6)oz.push('+Büyük İdareci');else if(y===1)oz.push('-İsraf/Kötü Yönetim');
+  if(a===6)oz.push('+Askerî Deha');else if(a===1)oz.push('-Zayıf Komutan');
+  const altilar=[d,y,a].filter(x=>x===6).length;
+  if(altilar>=2)oz.push('★ Katlanan Efsanevi Özellik');
+  if(!oz.length)oz.push('Dengeli / Özel bonus yok');
+  const el=$('#sy-oz');if(el)el.value=`D:${d} / Y:${y} / A:${a} (${oz.join(', ')})`;
+  T(`Varis Zarı: D ${d} · Y ${y} · A ${a}`);
+}
+function soyTasfiye(id){
+  const list=getTree(cur());const x=list.find(k=>k.id===id);if(!x)return;
+  const z=1+Math.floor(Math.random()*100);
+  x.durum='Ölü';x.oz=(x.oz?x.oz+' · ':'')+`Tasfiye zarı: ${z}/100`;
+  const r=cur();
+  if(z<=50){
+    const msg=`TASFİYE KRİZİ (${x.ad}, zar ${z}/100): Şüpheli ölüm duyuldu — ülkede isyan / huzursuzluk patlak verdi!`;
+    if(r)lg(r,msg);sv();R();T(msg,5000);
+  }else{
+    const msg=`${x.ad} sessizce tasfiye edildi (zar ${z}/100 > 50, kriz çıkmadı).`;
+    if(r)lg(r,msg);sv();R();T(msg,4000);
+  }
+}
 function soyEkle(){
   const ad=($('#sy-ad')?.value||'').trim();if(!ad){T('Kişi adı yaz');return}
   const list=getTree(cur());
-  list.push({id:Date.now()+'',ad,unvan:($('#sy-un')?.value||'').trim(),eb:$('#sy-eb')?.value||'',es:($('#sy-es')?.value||'').trim(),durum:$('#sy-du')?.value||'Sağ'});
+  list.push({id:Date.now()+'',ad,unvan:($('#sy-un')?.value||'').trim(),eb:$('#sy-eb')?.value||'',es:($('#sy-es')?.value||'').trim(),durum:$('#sy-du')?.value||'Sağ',oz:($('#sy-oz')?.value||'').trim()});
   sv();R();T(ad+' eklendi');
 }
 function soySil(id){const bag=cur()||S;bag.tree=(bag.tree||[]).filter(x=>x.id!==id);sv();R()}
@@ -1388,10 +1529,11 @@ function soyV(r){
   <label class="f" style="flex:1 1 150px;"><span>Ebeveyn</span><select id="sy-eb"><option value="">Kurucu / Yok</option>${list.map(x=>`<option value="${x.id}">${E(x.ad)}</option>`).join('')}</select></label>
   <label class="f" style="flex:1 1 130px;"><span>Eş (isteğe bağlı)</span><input id="sy-es" placeholder="Eş adı"></label>
   <label class="f" style="flex:0 1 120px;"><span>Durum</span><select id="sy-du"><option>Sağ</option><option>Veliaht</option><option>Ölü</option><option>Sürgün</option></select></label>
+  <label class="f" style="flex:2 1 240px;"><span>Lider / Varis Özellikleri (3×1d6)</span><input id="sy-oz" placeholder="Zar at veya elle yaz (D/Y/A)"></label>
 </div>
-<div class="row" style="margin-top:8px;"><button onclick="soyEkle()"><i class="fa-solid fa-plus"></i> Kişi Ekle</button><button class="g" onclick="svgIndir('soy-svg','soy-agaci.svg')"><i class="fa-solid fa-download"></i> SVG İndir</button><button class="g" onclick="navigator.clipboard?.writeText(window._soyMetin).then(()=>T('Soy ağacı kopyalandı'))"><i class="fa-solid fa-copy"></i> Metin Kopyala</button></div>
+<div class="row" style="margin-top:8px;"><button onclick="soyEkle()"><i class="fa-solid fa-plus"></i> Kişi Ekle</button><button class="g" onclick="soyZar()"><i class="fa-solid fa-dice"></i> 3×1d6 Varis Zarı At</button><button class="g" onclick="svgIndir('soy-svg','soy-agaci.svg')"><i class="fa-solid fa-download"></i> SVG İndir</button><button class="g" onclick="navigator.clipboard?.writeText(window._soyMetin).then(()=>T('Soy ağacı kopyalandı'))"><i class="fa-solid fa-copy"></i> Metin Kopyala</button></div>
 <div style="margin-top:12px;">${soySvg(list)||'<p class="mut" style="padding:16px;text-align:center;border:1px dashed var(--ln);border-radius:var(--ui-radius);">Henüz kişi eklenmedi.</p>'}</div>
-${list.length?`<div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">${list.map(x=>{const p=list.find(y=>y.id===x.eb);return`<div class="card" style="margin:0;cursor:default;"><div class="b" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;"><span><b>${E(x.ad)}</b>${x.unvan?' <span class="mut">('+E(x.unvan)+')</span>':''} · <small>${E(x.durum)}</small>${p?' <span class="mut">← '+E(p.ad)+'</span>':''}${x.es?' <span class="mut">♥ '+E(x.es)+'</span>':''}</span><button class="g" style="padding:4px 10px;font-size:0.8rem;" onclick="soySil('${x.id}')">Sil</button></div></div>`}).join('')}</div>`:''}`;
+${list.length?`<div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">${list.map(x=>{const p=list.find(y=>y.id===x.eb);return`<div class="card" style="margin:0;cursor:default;"><div class="b" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span><b>${E(x.ad)}</b>${x.unvan?' <span class="mut">('+E(x.unvan)+')</span>':''} · <small>${E(x.durum)}</small>${p?' <span class="mut">← '+E(p.ad)+'</span>':''}${x.es?' <span class="mut">♥ '+E(x.es)+'</span>':''}${x.oz?'<br><small style="color:var(--ac)">'+E(x.oz)+'</small>':''}</span><div style="display:flex;gap:6px;">${x.durum!=='Ölü'?`<button class="g" style="padding:4px 10px;font-size:0.78rem;" title="1d100 atar; 50 ve altı gelirse isyan/kriz çıkar" onclick="soyTasfiye('${x.id}')">Tasfiye (1d100)</button>`:''}<button class="g" style="padding:4px 10px;font-size:0.78rem;" onclick="soySil('${x.id}')">Sil</button></div></div></div>`}).join('')}</div>`:''}`;
 }
 
 // ---- Yerleşik Modül 4: Bölge & Cephe Defteri
@@ -1414,8 +1556,21 @@ function bolgeV(r){
 </div>
 <label class="f" style="margin-top:6px;"><span>Kaynak / Stratejik Not</span><input id="bg-nt" placeholder="Örn. Demir madeni, kilit demiryolu düğümü"></label>
 <div class="row" style="margin-top:8px;"><button onclick="bolgeEkle()"><i class="fa-solid fa-plus"></i> Bölge Ekle</button><button class="g" onclick="navigator.clipboard?.writeText(window._bgMetin).then(()=>T('Bölge listesi kopyalandı'))"><i class="fa-solid fa-copy"></i> Metin Kopyala</button></div>
-<div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">${list.length?list.map(x=>`<div class="card" style="margin:0;cursor:default;"><div class="b" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div><b>${E(x.ad)}</b> <span style="color:var(--ac);font-size:0.85rem;">· ${E(x.sahip)}</span><div class="mut" style="font-size:0.85rem;margin-top:3px;">${[x.arazi&&'Arazi: '+x.arazi,x.ikmal&&'Limit: '+x.ikmal,x.not].filter(Boolean).map(E).join(' · ')}</div></div><button class="g" style="padding:4px 10px;font-size:0.8rem;" onclick="bolgeSil('${x.id}')">Sil</button></div></div>`).join(''):'<p class="mut" style="padding:16px;text-align:center;border:1px dashed var(--ln);border-radius:var(--ui-radius);">Henüz bölge veya cephe eklenmedi.</p>'}</div>`;
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">${list.length?list.map(x=>`<div class="card" style="margin:0;cursor:default;"><div class="b" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div><b>${E(x.ad)}</b> <span style="color:var(--ac);font-size:0.85rem;">· ${E(x.sahip)}</span><div class="mut" style="font-size:0.85rem;margin-top:3px;">${[x.arazi&&'Arazi: '+x.arazi,x.ikmal&&'Limit: '+x.ikmal,x.not].filter(Boolean).map(E).join(' · ')}</div></div><button class="g" style="padding:4px 10px;font-size:0.8rem;" onclick="bolgeSil('${x.id}')">Sil</button></div></div>`).join(''):'<p class="mut" style="padding:16px;text-align:center;border:1px dashed var(--ln);border-radius:var(--ui-radius);">Henüz bölge veya cephe eklenmedi.</p>'}</div>
+<h2 style="margin-top:26px; border-top:1px solid var(--ln); padding-top:16px;"><i class="fa-solid fa-route" style="color:var(--ac)"></i> Ordu / Ekip Kolları &amp; Gizli Rotalar</h2>
+<p class="mut" style="font-size:0.85rem;">Ordunu veya hayatta kalma ekibini kollara böl (ör. Kanat Pusu Kolu, Keşif Ekibi 1) ve konum/gizli emirlerini takip et.</p>
+<div class="row" style="gap:8px;flex-wrap:wrap;">
+  <label class="f" style="flex:1 1 150px;"><span>Kol / Ekip Adı</span><input id="kl-ad" placeholder="Örn. 1. Kanat Pusu Kolu"></label>
+  <label class="f" style="flex:1 1 130px;"><span>Taraf</span><input id="kl-sh" list="bg-sd-list" placeholder="Taraf adı"></label>
+  <label class="f" style="flex:1 1 140px;"><span>Kuvvet / Birlik</span><input id="kl-kv" placeholder="Örn. 15k Süvari / 4 kişi"></label>
+  <label class="f" style="flex:1 1 140px;"><span>Konum &amp; Gizli Rota</span><input id="kl-rt" placeholder="Örn. Edirne → Pusu"></label>
+</div>
+<div class="row" style="margin-top:8px;"><button onclick="kolEkle()"><i class="fa-solid fa-plus"></i> Kol Ekle</button><button class="g" onclick="navigator.clipboard?.writeText(window._klMetin||'').then(()=>T('Kol listesi kopyalandı'))"><i class="fa-solid fa-copy"></i> Kolları Kopyala</button></div>
+${(()=>{const kollar=getKol(r);window._klMetin='[Ordu / Ekip Kolları]\n'+kollar.map(k=>`• ${k.ad} (${k.sahip}) — ${k.kv} | Rota/Emir: ${k.rt}`).join('\n');return`<div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">${kollar.length?kollar.map(k=>`<div class="card" style="margin:0;cursor:default;"><div class="b" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;"><span><b>${E(k.ad)}</b> <span style="color:var(--ac)">· ${E(k.sahip)}</span><br><small class="mut">${E(k.kv)}${k.rt?' · Rota: '+E(k.rt):''}</small></span><button class="g" style="padding:4px 10px;font-size:0.8rem;" onclick="kolSil('${k.id}')">Sil</button></div></div>`).join(''):'<p class="mut" style="padding:12px;text-align:center;border:1px dashed var(--ln);border-radius:var(--ui-radius);">Henüz ordu/ekip kolu yok.</p>'}</div>`;})()}`;
 }
+function getKol(r){const bag=r||S;if(!bag.kollar)bag.kollar=[];return bag.kollar;}
+function kolEkle(){const ad=($('#kl-ad')?.value||'').trim();if(!ad){T('Kol adı yaz');return}getKol(cur()).push({id:Date.now()+'',ad,sahip:($('#kl-sh')?.value||'').trim()||'Genel',kv:($('#kl-kv')?.value||'').trim(),rt:($('#kl-rt')?.value||'').trim()});sv();R();T(ad+' eklendi')}
+function kolSil(id){const bag=cur()||S;bag.kollar=(bag.kollar||[]).filter(x=>x.id!==id);sv();R()}
 
 // ---- Yerleşik Modül 5: Discord & Text RP Şablonları
 let SB_TAB='discord';
@@ -1486,7 +1641,20 @@ ${DU.sonuc?`<div class="card" style="margin-top:10px;cursor:default;"><div class
   <button onclick="rakipUret()"><i class="fa-solid fa-shuffle"></i> Rakip Üret</button>
   ${RK.son?`<button class="g" onclick="rakipAktar()"><i class="fa-solid fa-arrow-up"></i> Taraf B'ye Aktar</button><button class="g" onclick="navigator.clipboard?.writeText(RK.son.metin).then(()=>T('Rakip kopyalandı'))"><i class="fa-solid fa-copy"></i> Kopyala</button>`:''}
 </div>
-${RK.son?`<div class="card" style="margin-top:10px;cursor:default;"><div class="b"><pre style="white-space:pre-wrap;font-family:inherit;margin:0;line-height:1.55;">${E(RK.son.metin)}</pre></div></div>`:''}`;
+${RK.son?`<div class="card" style="margin-top:10px;cursor:default;"><div class="b"><pre style="white-space:pre-wrap;font-family:inherit;margin:0;line-height:1.55;">${E(RK.son.metin)}</pre></div></div>`:''}
+<h2 style="margin-top:26px; border-top:1px solid var(--ln); padding-top:16px;"><i class="fa-solid fa-eye-slash" style="color:var(--ac)"></i> Gizli Stat &amp; Aralık Kartı (Bilgi Sisi)</h2>
+<p class="mut" style="font-size:0.85rem;">Taraf A'nın gerçek statlarını gizleme aralığına (ör. ±2) çevirip oyunculara açık kart olarak kopyalar; gerçek değer sadece GM'de kalır.</p>
+<div class="row" style="gap:8px;align-items:flex-end;">
+  <label class="f" style="flex:1"><span>Origin (+ / − özellik)</span><input id="gz-or" placeholder="Örn. Eski Asker (+Ateşli, -Güven)"></label>
+  <label class="f" style="flex:0 1 130px;"><span>Gizleme Aralığı (±)</span><input id="gz-ar" type="number" value="2" min="1" max="20"></label>
+  <button class="g" onclick="gizliKartKopyala()"><i class="fa-solid fa-copy"></i> Halka Açık Kart Kopyala</button>
+</div>`;
+}
+function gizliKartKopyala(){
+  const T0=DU_TUR[DU.tur]||DU_TUR.genel,ar=Math.max(1,+($('#gz-ar')?.value||2)),or=($('#gz-or')?.value||'').trim();
+  const giz=(v)=>{const kay=Math.floor(Math.random()*(ar+1));const lo=Math.max(0,v-kay);return lo+'–'+(lo+ar*2);};
+  const m=`[KARAKTER KARTI — ${DU.an}]${or?'\n• Origin: '+or:''}\n• ${T0.st[0]}: ${giz(DU.as)}\n• ${T0.st[1]}: ${giz(DU.ak)}\n• ${T0.st[2]}: ${giz(DU.az)}\n• ${T0.st[3]}: ${giz(DU.ah)}\n• ${T0.st[4]}: Gizli\n(Not: Gerçek değerler aralığın içindedir; yalnızca GM bilir.)`;
+  navigator.clipboard?.writeText(m).then(()=>T('Gizli aralıklı karakter kartı kopyalandı'),()=>T('Kopyalanamadı'));
 }
 function d20(){return 1+Math.floor(Math.random()*20)}
 function buffOran(ben,rakip){if(rakip<=0)return 0;const r=ben/rakip;if(r>=2)return 0.50;if(r>=1.5)return 0.30;if(r>=1.25)return 0.15;return 0;}
@@ -1525,6 +1693,48 @@ function rakipUret(){
   RK.son={tur,stil,st,metin};R();
 }
 function rakipAktar(){if(!RK||!RK.son||!DU)return;DU.bn=RK.son.tur+' ('+RK.son.stil+')';DU.bs=RK.son.st.s;DU.bk=RK.son.st.k;DU.bz=RK.son.st.z;DU.bh=RK.son.st.h;DU.bcp=RK.son.st.cp;DU.sonuc=null;R();T('Rakip Taraf B olarak aktarıldı')}
+
+// ---- Yerleşik Modül 7: Evrensel Keşif / Arama Seferi (Markette Olmayanı Bulma)
+const SEFER_EVREN={
+  orta:['Orta Çağ / GoT',['Kadim harabe ve gizli hazine sandığı (+ekstra gelir)','Eski usta işi silah / zırh stoku (+1 saldırı/savunma)','Düşman casusluk ağı ve gizli mektuplar ele geçti','Haydut pususu — ekip ağır kayıp verip geri çekildi','Terk edilmiş kervan erzağı ve binek atları']],
+  zombi:['Zombi / Kıyamet',['Bozulmamış hastane ilaç ve antibiyotik deposu','Çalışır durumda jeneratör + yakıt bidonları','Silahlı yağmacı pususu — çatışma ve yaralılar','Büyük sürü uyandı — ganimetsiz acil tahliye','Zırhlı nakliye aracı ve cephane sandıkları']],
+  postapok:['Post-Apok / Çorak Toprak',['Savaş öncesi nadir teknoloji ve enerji silahları','Çalışır durumda zırh / mekanik parça deposu','Radyasyon sızıntısı ve mutant saldırısı — kayıp','Terk edilmiş sığınak arşivi ve harita verileri','Kervan enkazı: yüksek miktarda erzak ve para']],
+  uzay:['Bilimkurgu / Uzay',['Terk edilmiş enkaz gemide ileri çekirdek teknolojisi','Zengin nadir maden asteroiti keşfedildi','Korsan / otonom savunma sistemi pususu','Kayıp koloni veri arşivi ve yeni rota','Bozuk ikmal kapsülü — orta düzey kaynak']]
+};
+let SF={evren:'orta',ekip:0,bolge:'',bonus:0,son:null,gecmis:[]};
+function seferV(r){
+  const ev=SEFER_EVREN[SF.evren]||SEFER_EVREN.orta;
+  const uyari=SF.bolge&&SF.gecmis.length&&SF.gecmis[0].toLowerCase()===SF.bolge.trim().toLowerCase()?'<p style="color:var(--bad);font-size:0.85rem;margin:6px 0;">⚠ Bu bölge geçen tur zaten arandı (aynı bölge üst üste 2 tur aranamaz).</p>':'';
+  return`<h2 style="margin-top:12px;"><i class="fa-solid fa-compass" style="color:var(--ac)"></i> Evrensel Keşif &amp; Arama Seferi</h2>
+<p class="mut" style="font-size:0.85rem;">Markette satılmayan nadir teknoloji, eser, ilaç veya ganimet için 3 kademeli sefer ekibi (Standart +0 / Gelişmiş +1 / Askerî Korumalı +2).</p>
+<div class="row" style="gap:8px;flex-wrap:wrap;">
+  <label class="f" style="flex:1 1 160px;"><span>Evren</span><select onchange="SF.evren=this.value;R()">${Object.entries(SEFER_EVREN).map(([k,v])=>`<option value="${k}" ${SF.evren===k?'selected':''}>${v[0]}</option>`).join('')}</select></label>
+  <label class="f" style="flex:1 1 170px;"><span>Ekip Kalitesi</span><select onchange="SF.ekip=+this.value;R()"><option value="0" ${SF.ekip==0?'selected':''}>Standart Ekip (+0 zar)</option><option value="1" ${SF.ekip==1?'selected':''}>Gelişmiş Ekip (+1 zar)</option><option value="2" ${SF.ekip==2?'selected':''}>Askerî Korumalı (+2 zar)</option></select></label>
+  <label class="f" style="flex:1 1 160px;"><span>Aranan Bölge</span><input value="${E(SF.bolge)}" placeholder="Örn. Eski Hastane, Harabe..." oninput="SF.bolge=this.value"></label>
+  <label class="f" style="flex:0 1 120px;"><span>Ek Bonus</span><input type="number" value="${SF.bonus}" oninput="SF.bonus=+this.value||0"></label>
+</div>
+${uyari}
+<div class="row" style="margin-top:10px;">
+  <button onclick="seferAt()"><i class="fa-solid fa-dice-d20"></i> 1d20 Sefer Zarı At</button>
+  ${SF.son?`<button class="g" onclick="navigator.clipboard?.writeText(SF.son.rapor).then(()=>T('Sefer raporu kopyalandı'))"><i class="fa-solid fa-copy"></i> Kopyala</button>`:''}
+  ${SF.son&&r?`<button class="g" onclick="lg(cur(),SF.son.kisa);sv();T('Zaman çizelgesine eklendi')"><i class="fa-solid fa-clock"></i> Zaman Çizelgesine Ekle</button>`:''}
+</div>
+${SF.son?`<div class="card" style="margin-top:10px;cursor:default;"><div class="b"><pre style="white-space:pre-wrap;font-family:inherit;margin:0;line-height:1.55;">${E(SF.son.rapor)}</pre></div></div>`:''}`;
+}
+function seferAt(){
+  const z=d20(),top=z+SF.ekip+(SF.bonus||0);
+  const ev=SEFER_EVREN[SF.evren]||SEFER_EVREN.orta;
+  const bolge=(SF.bolge||'Bilinmeyen Bölge').trim();
+  let durum='Kısmi Buluntu',etki='Orta düzey kaynak veya ipucu elde edildi.';
+  if(top<=5){durum='Başarısız / Kayıp';etki=ev[1][3]||'Ekip tehlikeyle karşılaştı ve kayıp vererek döndü.';}
+  else if(top<=10){durum='Sınırlı Ganimet';etki=ev[1][4]||'Az miktarda temel kaynak toplandı.';}
+  else if(top<=16){durum='Başarılı Sefer';etki=ev[1][1]||'Değerli ekipman / kaynak ele geçirildi.';}
+  else{durum='Kritik Keşif!';etki=ev[1][0]||'Markette bulunmayan nadir teknoloji / büyük ganimet!';}
+  SF.gecmis.unshift(bolge);SF.gecmis=SF.gecmis.slice(0,5);
+  const kisa=`KEŞİF SEFERİ (${bolge}, zar ${z}+${SF.ekip+(SF.bonus||0)}=${top}): ${durum} — ${etki}`;
+  SF.son={kisa,rapor:`[KEŞİF / ARAMA SEFERİ — ${ev[0]}]\n• Bölge: ${bolge}\n• Zar: 1d20 (${z}) + Ekip (${SF.ekip}) + Ek (${SF.bonus||0}) = ${top}\n• Sonuç: ${durum}\n• Buluntu / Olay: ${etki}`};
+  R();
+}
 const uw=(r,a)=>{const k=a.toLowerCase(),it=[...(r.mk&&r.mk.u||[]),...(r.mk&&r.mk.p||[])].find(x=>{const n=(x.ut||x.a).toLowerCase();return n==k||k.includes(n)||n.includes(k)});return it&&nz(it.w)?nz(it.w):1};
 const WT={m:{n:'Meydan savaşı',r:['Taraf 1','Taraf 2'],b:0,A:/saldırı/,D:/saldırı/,lm:[1,1]},s:{n:'Saldırı',r:['Saldıran','Savunan'],b:0,A:/saldırı/,D:/savunma/,lm:[1,1]},k:{n:'Kuşatma',r:['Kuşatan','Savunan'],b:-3,A:/kuşatma|saldırı/,D:/savunma/,lm:[1.3,.7]},p:{n:'Baskın / pusu',r:['Baskıncı','Hedef'],b:2,A:/saldırı|baskın|pusu/,D:/savunma/,lm:[.5,.5]}};
 function savV(r){const sd=r.sd;W=W||{ty:'s',ia:sd.length>0?0:'x',id:sd.length>1?1:'x',fa:'',fd:'',pa:'',pd:'',ta:0,td:0,ar:0,ks:0,res:null};const Y=WT[W.ty],op=v=>sd.map((t,i)=>`<option value="${i}" ${v==i?'selected':''}>${E(t.ad)}</option>`).join('')+`<option value="x" ${v=='x'?'selected':''}>Harici taraf (NPC)</option>`;
