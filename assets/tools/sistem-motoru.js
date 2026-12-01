@@ -164,23 +164,36 @@ export const EK_SENARYOLAR = {
     id: 'pf2e-kopru',
     sistem: 'pf2e',
     ad: 'Demir Köprü Pususu (Pathfinder 2e)',
-    adimlar: ['0. Rol Seç', '1. Geçit', '2. 3-Eylem Savaşı', '3. Kule Kapısı', 'Final'],
+    adimlar: ['0. Rol Seç', '1. Geçit', '2. Konum', '3. 3-Eylem Savaşı', '4. Kule Kapısı', 'Final'],
     sahneler: {
       giris: {
         id: 'giris', adimNo: 1, atmosfer: 'sis',
         gorsel: '../../img/sahne/pf2e-kopru.jpg', gorselAlt: 'Demir Köprü taş kemer geçidi',
         baslik: '1. Sahne — Demir Köprü\'de Pusu (PF2e)',
-        metin: 'Kervan geçidindeki eski demir köprüde üç gözcü yolu kesmiş. Pathfinder 2e\'de her turda 3 eylemin var: önce konum al, sonra hamle yap! ZD\'yi 10+ aşarsan Kritik Başarı kazanırsın.',
+        metin: 'Derin kanyonun üstündeki eski demir köprü sisle kaplı; halatlar rüzgârda gıcırdıyor. Köprünün ortasında üç zırhlı gözcü, devrilmiş bir odun arabasının arkasına siper alıp kervanın yolunu kesmiş. Pathfinder 2e\'de her turda 3 eylemin var: önce bilgi ve konum al, sonra saldır! ZD\'yi 10+ aşarsan Kritik Başarı kazanırsın.',
         gmGiris: 'Pathfinder 2e\'nin kalbi 3 Eylem Ekonomisi ve ±10 Kritik kuralıdır. İlk hamleni taktiksel seç.',
         secenekler: [
-          { id: 'pf-gozlem', etiket: '[1 Eylem] Siper alıp gözcülerin zayıf noktasını incele (Bilgelik · ZD 12)', yetenek: 'bil', zd: 12, basari: 'Sağdaki okçunun yayı çatlak ve köprü zinciri paslı — harika bir taktik avantaj kazandın!', basarisiz: 'Sis görüşünü kapatıyor ama gözcülerin yerini kestiriyorsun.', gmDers: 'Bilgi Toplama (Recall Knowledge / Seek) PF2e\'de 1 eylemle savaşın kaderini değiştirir.', sonraki: 'catisma' },
-          { id: 'pf-gizlen', etiket: '[2 Eylem] Köprü altındaki kemerden sessizce süzül (Çeviklik · ZD 12)', yetenek: 'cev', zd: 12, basari: 'Gözcülerin tam arkasına geçtin; ilk saldırında düşman gafil avlanacak!', basarisiz: 'Demir zincir şıngırdıyor, gözcüler seni fark etti ama hâlâ siperdesin.', gmDers: 'Konum almak (Flanking) düşmanın Zırh Sınıfını 2 düşürür — bu PF2e\'de kritik şansını katlar.', sonraki: 'catisma' },
+          { id: 'pf-gozlem', etiket: '[1 Eylem] Siper alıp gözcülerin zayıf noktasını incele (Bilgelik · ZD 12)', yetenek: 'bil', zd: 12, basari: 'Sağdaki okçunun yayı çatlak ve köprünün yan zinciri paslı — harika bir taktik avantaj kazandın!', basarisiz: 'Sis görüşünü kapatıyor ama gözcülerin sesinden sayısını ve yerini kestiriyorsun.', gmDers: 'Bilgi Toplama (Recall Knowledge / Seek) PF2e\'de 1 eylemle savaşın kaderini değiştirir.', sonraki: 'siper' },
+          { id: 'pf-gizlen', etiket: '[2 Eylem] Köprü altındaki taş kemerden sessizce süzül (Çeviklik · ZD 12)', yetenek: 'cev', zd: 12, basari: 'Gözcülerin tam arkasına geçtin; ilk saldırında düşman gafil (Off-Guard) yakalanacak!', basarisiz: 'Demir zincir şıngırdıyor, gözcüler seni fark etti ama taş kemer seni oklardan koruyor.', gmDers: 'Konum almak (Flanking) düşmanın Zırh Sınıfını 2 düşürür — bu PF2e\'de kritik şansını katlar.', sonraki: 'siper' },
+          { id: 'pf-uyari', etiket: '[1 Eylem] Kervancılara işaret verip gözcülere gözdağı bağır (Karizma · ZD 12)', yetenek: 'kar', zd: 12, basari: 'Sert sesin kanyonda yankılanıyor! Gözcülerden biri korkuya kapılıp (-1 Frightened) geri çekiliyor.', basarisiz: 'Gözcüler alayla gülüyor ama kervancılar arabaları tam zamanında taş siperin arkasına çekti.', gmDers: 'Demoralize (Gözdağı) PF2e\'de 1 eylemle düşmanın hem saldırısını hem savunmasını düşürür.', sonraki: 'siper' },
+        ],
+      },
+      siper: {
+        id: 'siper', adimNo: 2, atmosfer: 'sis',
+        gorsel: '../../img/sahne/pf2e-kopru.jpg', gorselAlt: 'Köprü kemeri ve taktik konum',
+        baslik: '2. Sahne — Köprü Kemerinde Taktik Kurulum',
+        metin: 'İlk gözcüler oklarını gererken, pusu lideri ağır kalkanını yere vurup bağırıyor: "Geçiş vergisi kervanın yarısıdır!" Çatışma başlamadan hemen önce sahayı kendi lehine çevirecek bir hazırlık hamlen var.',
+        gmGiris: 'PF2e\'de iyi bir hazırlık turu (mesafe, siper, zayıf nokta) dövüşü 2 tur kısaltır.',
+        secenekler: [
+          { id: 'pf-okcu-boz', etiket: '[2 Eylem] Okçunun siper aldığı odun arabasını devir (Güç · ZD 12)', yetenek: 'guc', zd: 12, basari: 'Odunlar gürültüyle dağılıyor! Okçu siperini kaybedip köprü kenarına savruluyor.', basarisiz: 'Araba ağır ama tekerleğini kırıp okçunun nişan açısını bozuyorsun.', gmDers: 'Çevreyi bozmak düşmanın eylemlerini hareket etmeye harcatır.', sonraki: 'catisma' },
+          { id: 'pf-plan', etiket: '[1 Eylem] Köprünün paslı bağlantı pimini tespit et (Zekâ · ZD 11)', yetenek: 'zek', zd: 11, basari: 'Tek bir sert darbeyle liderin durduğu kalası sarsacak paslı pimi tam gözünle kilitliyorsun!', basarisiz: 'Kalaslar ıslak ve kaygan — bunu liderin ağır zırhına karşı kullanabileceğini fark ediyorsun.', gmDers: 'Zekâ / Taktik incelemesi sonraki turda yüksek kritik fırsatı açar.', sonraki: 'catisma' },
+          { id: 'pf-destek', etiket: '[2 Eylem] Yaralanan kervan öncüsüne hızla sargı ve destek ver (Bilgelik · ZD 11)', yetenek: 'bil', zd: 11, basari: 'Öncü ayağa kalkıp eline arbaletini alıyor; çatışmada arkandan destek verecek!', basarisiz: 'Sargı aceleye geliyor ama öncü en azından güvenli taş oyuğuna çekiliyor.', gmDers: 'PF2e takım oyunudur; müttefiki oyunda tutmak ek eylem ekonomisi kazandırır.', sonraki: 'catisma' },
         ],
       },
       catisma: {
-        id: 'catisma', adimNo: 2, atmosfer: 'mesale',
+        id: 'catisma', adimNo: 3, atmosfer: 'mesale',
         gorsel: '../../img/foto/tema-fantezi-k.jpg', gorselAlt: 'Dağ geçidi ve kale',
-        baslik: '2. Sahne — 3 Eylemle Taktik Karşılaşma',
+        baslik: '3. Sahne — 3 Eylemle Taktik Karşılaşma',
         metin: 'Pusu lideri ağır kalkanıyla üzerine yürüyor! Üç eylemini nasıl birleştireceksin? Üçüncü eylemde saldırmak yerine Kalkan Kaldırmak veya Gözdağı vermek çoğu zaman daha kârlıdır.',
         gmGiris: 'PF2e\'de aynı turda 2. saldırı -5, 3. saldırı -10 ceza alır; akıllı kombinasyon kur.',
         secenekler: [
@@ -189,9 +202,9 @@ export const EK_SENARYOLAR = {
         ],
       },
       kule: {
-        id: 'kule', adimNo: 3, atmosfer: 'safak',
+        id: 'kule', adimNo: 4, atmosfer: 'safak',
         gorsel: '../../img/foto/sumela-k.jpg', gorselAlt: 'Sarp kayalık geçit',
-        baslik: '3. Sahne — Kule Kapısını Aç',
+        baslik: '4. Sahne — Kule Kapısını Aç',
         metin: 'Kervan güvenle yaklaşırken geçit kapısının demir kolu sıkışmış. Son 3 eyleminle geçidi aç!',
         gmGiris: 'Final hamlesi! ±10 kuralıyla büyük bir kritik yakalayabilirsin.',
         secenekler: [
@@ -213,24 +226,37 @@ export const EK_SENARYOLAR = {
     id: 'fate-galata',
     sistem: 'fate',
     ad: 'Galata\'nın Kayıp Saati (Fate 4dF)',
-    adimlar: ['0. Rol Seç', '1. Saat Kulesi', '2. Yön Tetikle', '3. Çatı Kovalamacası', 'Final'],
+    adimlar: ['0. Rol Seç', '1. Saatçi', '2. Pasaj', '3. Çatı Takibi', '4. Yüzleşme', 'Final'],
     sahneler: {
       giris: {
         id: 'giris', adimNo: 1, atmosfer: 'sis',
         gorsel: '../../img/sahne/fate-galata.jpg', gorselAlt: 'Ay ışığında saat kulesi',
         baslik: '1. Sahne — Galata\'nın Kayıp Saati (Fate)',
-        metin: 'Sisli bir akşamda antik saatçinin dükkânı soyuldu! Fate Condensed\'da 4dF (+ / 0 / −) zarı atılır ve sahnedeki "Yönler" (Aspects) hikâyeyi çevirir. Sahne Yönü: [Sisli Arnavut Kaldırımı].',
+        metin: 'Haliç\'ten yükselen sis Arnavut kaldırımlarını ıslatmış; eski saatçi Usta Levon, kırık vitrinin önünde ellerini başına koymuş: "Yüz yıllık astronomik cep saati gitti! Ama alan sıradan hırsız değildi, tezgâhta tek bir gümüş düğme bıraktı." Fate Condensed\'da 4dF (+ / 0 / −) zarı atılır ve sahnedeki Yönler (Aspects) hikâyeyi çevirir. Sahne Yönü: [Sisli Arnavut Kaldırımı].',
         gmGiris: 'Fate\'te kural ezberi yoktur: 4 hamle (Üstesinden Gel, Avantaj Yarat, Saldır, Savun) yeter.',
         secenekler: [
-          { id: 'ft-avantaj', etiket: '[Avantaj Yarat] Sisli sokakta ayak izi yönü oluştur (Bilgelik · Hedef 2)', yetenek: 'bil', zd: 2, basari: 'Yeni Yön kazandın: [Taze Yağ Lekesi]! Hırsızın çatıya çıktığını anında görüyorsun.', basarisiz: 'İz sisin içinde kayboluyor ama çatıdan bir kiremit sesi geliyor.', gmDers: 'Avantaj Yaratmak (Create an Advantage) sonraki sahnede ücretsiz +2 sağlar.', sonraki: 'cati' },
-          { id: 'ft-sohbet', etiket: '[Üstesinden Gel] Gece bekçisinden kısa yoldan bilgi al (Karizma · Hedef 2)', yetenek: 'kar', zd: 2, basari: 'Bekçi gülerek arka merdivenin anahtarını veriyor — hırsızın önüne geçtin!', basarisiz: 'Bekçi şüpheleniyor ama yine de hırsızın kuleye doğru gittiğini söylüyor.', gmDers: 'Fate\'te başarısızlık bile "bedelli başarı" olarak hikâyeyi ileri taşır.', sonraki: 'cati' },
+          { id: 'ft-avantaj', etiket: '[Avantaj Yarat] Sisli sokakta ayak izi ve yağ damlası yönü oluştur (Bilgelik · Hedef 2)', yetenek: 'bil', zd: 2, basari: 'Yeni Yön kazandın: [Taze Saat Yağı İzi]! İzlerin Kemankeş Pasajı\'na doğru saptığını anında görüyorsun.', basarisiz: 'İz sisin içinde dağılıyor ama pasajın kapısındaki çan hafifçe tıngırdıyor.', gmDers: 'Avantaj Yaratmak (Create an Advantage) sonraki sahnede ücretsiz +2 sağlar.', sonraki: 'pasaj' },
+          { id: 'ft-sohbet', etiket: '[Üstesinden Gel] Gece bekçisinden pasajın arka merdivenini öğren (Karizma · Hedef 2)', yetenek: 'kar', zd: 2, basari: 'Bekçi gülerek pasajın çatı merdiveni anahtarını veriyor — hırsızın bir adım önüne geçtin!', basarisiz: 'Bekçi şüpheleniyor ama az önce siyah pelerinli birinin pasaja daldığını söylüyor.', gmDers: 'Fate\'te başarısızlık bile "bedelli başarı" olarak hikâyeyi ileri taşır.', sonraki: 'pasaj' },
+          { id: 'ft-dugme', etiket: '[Avantaj Yarat] Tezgâhtaki gümüş düğmenin üzerindeki armayı çöz (Zekâ · Hedef 2)', yetenek: 'zek', zd: 2, basari: 'Düğme eski bir tersane ailesine ait! Hırsızın bunu para için değil, kişisel bir mesele için aldığını anladın.', basarisiz: 'Armayı tam çıkaramıyorsun ama düğmenin çok eski ve el yapımı olduğunu fark ediyorsun.', gmDers: 'Hikâye ipuçları Fate\'te finaldeki sosyal sahneleri doğrudan değiştirir.', sonraki: 'pasaj' },
+        ],
+      },
+      pasaj: {
+        id: 'pasaj', adimNo: 2, atmosfer: 'sehir',
+        gorsel: '../../img/sahne/fate-galata.jpg', gorselAlt: 'Loş Galata pasajı ve gaz lambaları',
+        baslik: '2. Sahne — Gaz Lambalı Kemankeş Pasajı',
+        metin: 'Eski pasajın taş kemerleri altında tek bir gaz lambası titriyor. Karşıdaki dar merdivenin başında siyah pelerinli figür duraksayıp sana dönüyor: "Peşimden gelme! Bu saat zaten Levon\'un değil, dedemin elinden zorla alındı!" Sahne Yönü: [Titreyen Gaz Lambası].',
+        gmGiris: 'Fate\'te çatışmalar yalnızca yumrukla değil, duygular ve gerçeklerle de örülür.',
+        secenekler: [
+          { id: 'ft-dinle', etiket: '[Üstesinden Gel] Kısa bir an durup hikâyesini dinlemek istediğini söyle (Karizma · Hedef 2)', yetenek: 'kar', zd: 2, basari: 'Gözlerindeki öfke bir an yumuşuyor; kaçsa bile sana zarar vermeyeceğini biliyorsun ve yönünü net görüyorsun.', basarisiz: 'Sana güvenmiyor, gaz lambasını devirip (-1 Stres) çatı merdivenine fırlıyor.', hasarBasarisiz: 1, gmDers: 'Empati kurmak Fate\'te yeni bir sahne yönü ([Kırılgan Güven]) açabilir.', sonraki: 'cati' },
+          { id: 'ft-lamba', etiket: '[Avantaj Yarat] Gaz lambasını kaldırıp gölgeleri dağıtarak kaçış yolunu kes (Bilgelik · Hedef 2)', yetenek: 'bil', zd: 2, basari: 'Işık pasajı dolduruyor; hırsızın yalnızca çatı penceresine kaçabileceğini görüp önünü okuyorsun!', basarisiz: 'Lamba sönüyor ama merdivenlerden gelen ayak seslerini karanlıkta takip ediyorsun.', gmDers: 'Işık ve mekânı Yön olarak kullanmak Fate\'in en keyifli yanıdır.', sonraki: 'cati' },
+          { id: 'ft-kos', etiket: '[Üstesinden Gel] Masa ve sandıkları atlayıp merdiven boşluğuna hızla yetiş (Çeviklik · Hedef 2)', yetenek: 'cev', zd: 2, basari: 'Akrobatik bir hamleyle hemen arkasından çatı kapağına ulaşıyorsun!', basarisiz: 'Bir sandığa takılıyorsun (-1 Stres) ama çatıya çıkarken onu gözden kaybetmiyorsun.', hasarBasarisiz: 1, gmDers: 'Hızlı aksiyon seçimleri sahneye sinematik ritim kazandırır.', sonraki: 'cati' },
         ],
       },
       cati: {
-        id: 'cati', adimNo: 2, atmosfer: 'sehir',
+        id: 'cati', adimNo: 3, atmosfer: 'sehir',
         gorsel: '../../img/foto/galata-cati.jpg', gorselAlt: 'İstanbul Haliç ve tarihi çatılar',
-        baslik: '2. Sahne — Kiremit Çatılarda Takip',
-        metin: 'Pelerinli hırsız elinde parlayan pirinç saatle çatılar arasında koşuyor! Sahne Yönü: [Kaygan Kiremitler].',
+        baslik: '3. Sahne — Kiremit Çatılarda Takip',
+        metin: 'Ay ışığında Haliç parlıyor; pelerinli hırsız elinde pirinç saatle çatılar arasında koşuyor! Sahne Yönü: [Kaygan Kiremitler].',
         gmGiris: 'Sinematik düşün! Film sahnesi gibi ne yapmak istiyorsan onu seç.',
         secenekler: [
           { id: 'ft-atla', etiket: 'Çamaşır ipine tutunup karşı çatıya sinematik atlayış yap (Çeviklik · Hedef 2)', yetenek: 'cev', zd: 2, basari: 'İnanılmaz bir sıçrayış! Hırsızın tam önüne inip yolunu kesiyorsun.', basarisiz: 'Kiremit kayıyor (-1 Stres) ama yine de balkona tutunup hırsızı yakalıyorsun.', hasarBasarisiz: 1, gmDers: 'Fate sinematik aksiyonu ödüllendirir; tarifin ne kadar havalıysa sahne o kadar parlar.', sonraki: 'yuzlesme' },
@@ -238,9 +264,9 @@ export const EK_SENARYOLAR = {
         ],
       },
       yuzlesme: {
-        id: 'yuzlesme', adimNo: 3, atmosfer: 'safak',
+        id: 'yuzlesme', adimNo: 4, atmosfer: 'safak',
         gorsel: '../../img/foto/il-34-k.jpg', gorselAlt: 'İstanbul şafağı',
-        baslik: '3. Sahne — Kule Balkonunda Son Hamle',
+        baslik: '4. Sahne — Kule Balkonunda Son Hamle',
         metin: 'Hırsız saati bırakmak istemiyor: "Bu saat benim ailemin mirası!" Son kararın sahneyi kapatacak.',
         gmGiris: 'Fate\'te karakterin değerleri ve Yönleri finali belirler.',
         secenekler: [
@@ -262,24 +288,36 @@ export const EK_SENARYOLAR = {
     id: 'cthulhu-fener',
     sistem: 'd100',
     ad: '1926: Sisli Fener (Kozmik Korku d100)',
-    adimlar: ['0. Dedektif', '1. Fener İskelesi', '2. Kayıp Defter', '3. Denizden Gelen', 'Final'],
+    adimlar: ['0. Dedektif', '1. İskele', '2. Bekçi Odası', '3. Mahzen', '4. Fener', 'Final'],
     sahneler: {
       giris: {
         id: 'giris', adimNo: 1, atmosfer: 'sis',
         gorsel: '../../img/sahne/cthulhu-fener.jpg', gorselAlt: 'Fırtınalı gecede kızıl deniz feneri',
         baslik: '1. Sahne — 1926, Karadeniz\'de Sönen Fener (d100)',
-        metin: '1926 sonbaharı. Üç gündür gemilere ışık vermeyen taş deniz fenerine çıktın. Kapı aralık, içeriden tuzlu yosun ve eski kâğıt kokusu geliyor. d100 sisteminde beceri puanının ALTINDA atman gerekir!',
+        metin: '1926 sonbaharı, saat 23:15. Üç gündür gemilere ışık vermeyen sarp kayalıktaki taş deniz fenerine sandalla çıktın. Demir kapı aralık, rüzgârda ağır ağır çarpıyor; içeriden tuzlu yosun, pas ve ıslak kâğıt kokusu yükseliyor. d100 sisteminde beceri puanının ALTINDA atman gerekir!',
         gmGiris: 'Kozmik korkuda kahraman değil, kırılgan bir araştırmacısın. İpucu bulmak savaşmaktan değerlidir.',
         secenekler: [
-          { id: 'cc-incele', etiket: 'Fener bekçisinin masasını ve haritaları incele (Zekâ · d100)', yetenek: 'zek', zd: 60, basari: 'Defterde aynı cümle tekrarlanmış: "Suyun altındaki çan gece yarısı çaldığında ışığı söndür."', basarisiz: 'Sayfalar ıslanmış ama masanın altında garip, yeşil taşlı bir madalyon buluyorsun.', gmDers: 'd100\'de beceri değerinin altında kalmak başarıdır — 1–10 arası Aşırı Başarı!', sonraki: 'mahzen' },
-          { id: 'cc-dinle', etiket: 'Merdiven boşluğundaki fısıltıyı dinle (Bilgelik · d100)', yetenek: 'bil', zd: 60, basari: 'Ses rüzgâr değil; aşağı mahzende bir şey taşlara ritmik olarak vuruyor — hazırlıklı ineceksin.', basarisiz: 'Tüylerin ürperiyor (-1 Akıl Sağlığı) ama sesin kaynağını kestiriyorsun.', hasarBasarisiz: 1, gmDers: 'Kozmik korkuda Akıl Sağlığı (Sanity) kaybı hikâyeye gerilim katar.', sonraki: 'mahzen' },
+          { id: 'cc-incele', etiket: 'Girişteki ıslak ayak izlerini ve kırık gaz lambasını incele (Zekâ · d100)', yetenek: 'zek', zd: 60, basari: 'İzler insan çizmesine ait değil — çıplak ama alışılmadık derecede uzun parmaklar mahzene doğru iniyor; bekçi ise yukarı odasına çekilmiş.', basarisiz: 'Deniz suyu izleri bozmuş ama eşikte yeşil taşlı tuhaf bir madalyon buluyorsun.', gmDers: 'd100\'de beceri değerinin altında kalmak başarıdır — 1–10 arası Aşırı Başarı!', sonraki: 'oda' },
+          { id: 'cc-dinle', etiket: 'Taş merdiven boşluğundan gelen boğuk sesleri dinle (Bilgelik · d100)', yetenek: 'bil', zd: 60, basari: 'Ses rüzgâr değil; aşağı mahzende bir şey taşlara ritmik olarak vuruyor, yukarı odada ise cızırtılı bir telsiz açık kalmış.', basarisiz: 'Tüylerin ürperiyor (-1 Akıl Sağlığı) ama sesin iki farklı kattan geldiğini kestiriyorsun.', hasarBasarisiz: 1, gmDers: 'Kozmik korkuda Akıl Sağlığı (Sanity) kaybı hikâyeye gerilim katar.', sonraki: 'oda' },
+          { id: 'cc-seslen', etiket: 'Fener bekçisine adıyla seslenip merdivenden yavaşça çık (Karizma · d100)', yetenek: 'kar', zd: 60, basari: 'Sesin yankılanıyor; cevap yok ama bekçi odasının kapısı rüzgârla aralanıp masadaki seyir defterini gösteriyor.', basarisiz: 'Aşağıdan gelen derin bir uğultu sesini yutuyor (-1 Akıl Sağlığı); hızla bekçi odasına giriyorsun.', hasarBasarisiz: 1, gmDers: 'Sessizliği bozmak korku oyunlarında her zaman atmosferi gerer.', sonraki: 'oda' },
+        ],
+      },
+      oda: {
+        id: 'oda', adimNo: 2, atmosfer: 'mesale',
+        gorsel: '../../img/sahne/cthulhu-fener.jpg', gorselAlt: 'Fener bekçisinin çalışma masası ve seyir defteri',
+        baslik: '2. Sahne — Bekçinin Günlüğü ve Cızırtılı Telsiz',
+        metin: 'Küçük taş odada çay bardağı hâlâ yarı dolu; rüzgâr pencere pervazında ıslık çalıyor. Masada mürekkebi dağılmış bir seyir defteri, kırık bir telsiz ve duvara tebeşirle çizilmiş sekiz köşeli bir mühür var. Aşağıdaki mahzenden su şıpırtısı yükseliyor.',
+        gmGiris: 'Kozmik korkuda asıl heyecan, mahzene inmeden önce bekçinin başına ne geldiğini parça parça çözmektir.',
+        secenekler: [
+          { id: 'cc-defter', etiket: 'Seyir defterinin son sayfalarını dikkatle oku (Zekâ · d100)', yetenek: 'zek', zd: 60, basari: 'Son satırda titrek bir yazıyla şu not var: "Suyun altındaki çan gece yarısı çaldığında ışığı söndür, yoksa mahzendeki taş kapağı içeriden açarlar!"', basarisiz: 'Mürekkep dağılmış ama mahzendeki kapağı kilitleyen sembolün çizimini koparıp cebine alıyorsun.', gmDers: 'Bulunan yazılı ipuçları, bir sonraki sahnede ölümcül tuzağı çözmeni sağlar.', sonraki: 'mahzen' },
+          { id: 'cc-telsiz', etiket: 'Cızırtılı telsizi ayarlayıp kıyı istasyonundan yardım iste (Bilgelik · d100)', yetenek: 'bil', zd: 60, basari: 'Kıyı istasyonu cevap veriyor: "Yolcu vapuru 15 dakikaya kayalıklara girer, feneri ne pahasına olursa olsun yak!" Artık süreni net biliyorsun.', basarisiz: 'Telsizden insan sesine benzemeyen derin bir uğultu geliyor (-1 Akıl Sağlığı); fişini çekip mahzene yöneliyorsun.', hasarBasarisiz: 1, gmDers: 'Zaman sınırı ve gizemli sesler d100 korkusunun temel gerilim araçlarıdır.', sonraki: 'mahzen' },
         ],
       },
       mahzen: {
-        id: 'mahzen', adimNo: 2, atmosfer: 'mesale',
+        id: 'mahzen', adimNo: 3, atmosfer: 'mesale',
         gorsel: '../../img/foto/sahne-kiler.jpg', gorselAlt: 'Karanlık taş harabeler',
-        baslik: '2. Sahne — Sular Altındaki Mahzen',
-        metin: 'Taş basamakların dibinde deniz suyu diz boyu yükselmiş. Duvarda insan eliyle yapılmamış, geometrisi göz yoran kabartmalar parlıyor!',
+        baslik: '3. Sahne — Sular Altındaki Mahzen',
+        metin: 'Taş basamakların dibinde buz gibi deniz suyu diz boyu yükselmiş. Duvarda insan eliyle yapılmamış, geometrisi göz yoran kabartmalar soluk yeşil bir ışıkla parlıyor ve ortadaki ağır taş kapak sarsılıyor!',
         gmGiris: 'Gördüğün her şeyi anlamaya çalışmak Akıl Sağlığına mal olabilir — dikkatli seç.',
         secenekler: [
           { id: 'cc-muhur', etiket: 'Bekçinin notundaki sembolle taş kapağı kapat (Zekâ · d100)', yetenek: 'zek', zd: 60, basari: 'Kapak mühürleniyor, derinlerden gelen uğultu bir anda kesiliyor!', basarisiz: 'Taş soğuğu elini yakıyor (-2 Akıl Sağlığı) ama kapağı sürgülemeyi başarıyorsun.', hasarBasarisiz: 2, gmDers: 'Araştırma oyunlarında bilgi güçtür; önceki sahnedeki ipucu burada hayat kurtarır.', sonraki: 'fener' },
@@ -287,9 +325,9 @@ export const EK_SENARYOLAR = {
         ],
       },
       fener: {
-        id: 'fener', adimNo: 3, atmosfer: 'sis',
+        id: 'fener', adimNo: 4, atmosfer: 'sis',
         gorsel: '../../img/foto/kizkalesi-k.jpg', gorselAlt: 'Sisli deniz ve kule',
-        baslik: '3. Sahne — Feneri Yeniden Yak',
+        baslik: '4. Sahne — Feneri Yeniden Yak',
         metin: 'Ufukta bir yolcu vapuru kayalıklara yaklaşıyor! Fenerin büyük aynasını yakıp gemiyi kurtarmalısın.',
         gmGiris: 'Son d100 testi — soğukkanlılığını koru.',
         secenekler: [
@@ -350,12 +388,13 @@ export const EK_SENARYOLAR = {
       balo: {
         id: 'balo', adimNo: 4, atmosfer: 'sehir',
         gorsel: '../../img/foto/il-34-k.jpg', gorselAlt: 'Gece İstanbul manzarası',
-        baslik: '3. Sahne — Şafaktan Önce Sığınağa Dön',
-        metin: 'Hafıza kartı cebinde ama şehrin diğer klanından bir rakip sokak başında yolunu kesmiş: "Kartı bana ver, Prens\'e ben götüreyim." Doğu ufkunda şafak yaklaşırken son hamleni yap!',
-        gmGiris: 'Gece siyasetinde kime güveneceğin her şeyi değiştirir.',
+        baslik: '4. Sahne — Şafaktan Önce Sığınağa Dön',
+        metin: 'Hafıza kartı cebinde, yağmur dinerken doğu ufkunda soluk bir mavilik beliriyor. Tam İstiklal\'e çıkan taş kemerin altında rakip klandan bir elçi, siyah şemsiyesinin altından gülümseyerek yolunu kesiyor: "Güzel geceydi. Kartı bana ver, Prens\'e ben sunayım — senin adın hiç geçmesin." Şafak sökmeden son hamleni yap!',
+        gmGiris: 'Gece siyasetinde kime güveneceğin ve kime borçlanacağın her şeyi değiştirir.',
         secenekler: [
-          { id: 'vt-blof', etiket: 'Prens\'in zaten haberinin olduğunu söyleyip blöf yap (Karizma · 2 Başarı)', yetenek: 'kar', zd: 2, basari: 'Rakibin geri adım atıyor; bu gecenin kazananı sensin!', basarisiz: 'Rakibin gülmeye başlıyor (-1 CP) ama ara sokaktan izini kaybettiriyorsun.', hasarBasarisiz: 1, gmDers: 'Vampire masalarında bir gecelik siyasi zafer, koca bir kroniğin dengesini değiştirir.', sonraki: 'son' },
+          { id: 'vt-blof', etiket: 'Prens\'in zaten haberinin olduğunu söyleyip soğukkanlı blöf yap (Karizma · 2 Başarı)', yetenek: 'kar', zd: 2, basari: 'Rakibin bir saniye gözlerine bakıp şemsiyesini indiriyor ve geri çekiliyor — bu gecenin kazananı sensin!', basarisiz: 'Rakibin gülmeye başlıyor (-1 CP) ama ara sokaktan izini kaybettiriyorsun.', hasarBasarisiz: 1, gmDers: 'Vampire masalarında bir gecelik siyasi zafer, koca bir kroniğin dengesini değiştirir.', sonraki: 'son' },
           { id: 'vt-kacis', etiket: 'Çatılardan süzülüp şafak sökmeden sığınağına ulaş (Çeviklik · 2 Başarı)', yetenek: 'cev', zd: 2, basari: 'Rüzgâr gibi çatılardan geçip ilk güneş ışığından önce sığınağa kapanıyorsun!', basarisiz: 'Kısa bir kovalamaca (-1 CP) ama kart hâlâ güvende.', hasarBasarisiz: 1, gmDers: 'Güneş ışığı her vampirin en kesin sınırıdır.', sonraki: 'son' },
+          { id: 'vt-sahte-kart', etiket: 'Cebindeki boş hafıza kartını uzatıp gerçeği sakla (Zekâ · 2 Başarı)', yetenek: 'zek', zd: 2, basari: 'Rakibin memnuniyetle kartı alıp karanlığa karışıyor; Prens\'in huzurunda elinde boş kartla kalacak!', basarisiz: 'Hileyi fark edip öfkeyle hamle yapıyor (-1 CP) ama dumanın içinde kayboluyorsun.', hasarBasarisiz: 1, gmDers: 'Zekice bir kurnazlık, rakibini tek damla kan dökmeden alt eder.', sonraki: 'son' },
         ],
       },
       son: {
