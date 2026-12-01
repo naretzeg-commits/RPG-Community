@@ -44,7 +44,7 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
       <div class="grid grid--top">
         <div class="span-7 prose">
           <h1 id="h">RPG Külliyatı: ${veri.length} kült rol yapma oyunu</h1>
-          <p class="t-lead">Masaüstü FRP'den bilgisayar CRPG'lerine, yazılı RP'den solo oyunlara: doğrudan istediğin bölüme atla veya 4 soruda sana uygun oyunu bul.</p>
+          <p class="t-lead">Masaüstü FRP'den bilgisayar CRPG'lerine, Text RP'den solo oyunlara: doğrudan istediğin bölüme atla veya 4 soruda sana uygun oyunu bul.</p>
           <nav class="icindekiler-bar" aria-label="Külliyat içindekiler ve doğrudan git">
             <a class="btn btn--primary" href="#oner">Bana RPG Öner</a>
             <a class="btn btn--secondary" href="#liste-bolum">${veri.length} Yapım Kartları</a>
@@ -58,12 +58,12 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
         <div class="span-5 start-8">
           <div class="ui ui-panel statblock">
             <h2 class="statblock__name">4 Ana Dal</h2>
-            <p class="statblock__type">Masaüstü · Dijital · Yazılı · Solo &amp; LARP</p>
+            <p class="statblock__type">Masaüstü · Dijital · Text RP · Solo &amp; LARP</p>
             <dl class="statblock__core" style="grid-template-columns:repeat(4,minmax(0,1fr));">
               <div><dt>Toplam</dt><dd>${veri.length}</dd></div>
               <div><dt>Masaüstü</dt><dd>${veri.filter((x) => x.dal === 'Masaüstü FRP').length}</dd></div>
               <div><dt>Dijital</dt><dd>${veri.filter((x) => x.dal === 'Bilgisayar ve Konsol RPG').length}</dd></div>
-              <div><dt>Yazılı &amp; Solo</dt><dd>${veri.filter((x) => x.dal === 'Yazılı RP' || x.dal === 'Solo RPG ve LARP').length}</dd></div>
+              <div><dt>Text RP &amp; Solo</dt><dd>${veri.filter((x) => x.dal === 'Yazılı RP' || x.dal === 'Solo RPG ve LARP').length}</dd></div>
             </dl>
             <p class="t-small muted">Uydurma puanlama veya korsan bağlantı yok; yalnızca güvenilir bilgi, açık kaynak alternatifler ve sitedeki hazırlık araçlarına doğrudan köprüler.</p>
           </div>

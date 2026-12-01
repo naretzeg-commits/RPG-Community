@@ -391,7 +391,7 @@ try {
 
   let oneriler;
   if (p.includes('/araclar/karakter/')) {
-    oneriler = [['araclar/buyuler/', '144 SRD Büyü'], ['araclar/gecmis/', 'Karakter Geçmişi Kur'], ['araclar/zar/', '3D Zar Atıcı']];
+    oneriler = [['araclar/buyuler/', '144 SRD Büyü'], ['araclar/gecmis/', 'Karakter Geçmişi Kur'], ['araclar/zar/', 'Zar At']];
   } else if (p.includes('/araclar/ilk-oyun/')) {
     oneriler = [['araclar/karakter/', 'Kendi Karakterini Kur'], ['araclar/siniflar/', '12 SRD Sınıfı'], ['duyurular/', 'Açık Discord Masaları']];
   } else if (p.includes('/araclar/zar/')) {
@@ -405,7 +405,7 @@ try {
   } else if (efsaneSayfa) {
     oneriler = [['efsaneler/yol/', 'Anadolu Yolu Rotası'], ['araclar/yolculuk/', 'Yolculuk Olayları'], ['bestiyer/', '135 Varlıklı Bestiyer']];
   } else {
-    oneriler = [['araclar/ilk-oyun/', '10 Dk İlk FRP Oyunu'], ['araclar/calisma-masasi/', 'GM Çalışma Masası'], ['araclar/zar/', '3D Zar Atıcı']];
+    oneriler = [['araclar/ilk-oyun/', '10 Dk İlk FRP Oyunu'], ['araclar/calisma-masasi/', 'GM Çalışma Masası'], ['araclar/zar/', 'Zar At']];
   }
 
   const sec = document.createElement('section');

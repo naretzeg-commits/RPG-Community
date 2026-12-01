@@ -1,7 +1,7 @@
 {
-  "name": "RPG Community — Türkçe FRP ve Yazılı RP",
+  "name": "RPG Community — Türkçe FRP ve Text RP",
   "short_name": "RPG Community",
-  "description": "Türkçe FRP topluluğu: Türk mitolojisi bestiyeri, D&D 5e SRD araçları, kulüp haritası ve yazılı RP araçları.",
+  "description": "Türkçe FRP topluluğu: Türk mitolojisi bestiyeri, D&D 5e SRD araçları, kulüp haritası ve Text RP araçları.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",

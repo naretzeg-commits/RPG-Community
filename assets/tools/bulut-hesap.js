@@ -19,8 +19,8 @@ export const ESITLENECEK_ANAHTARLAR = [
   'rpgcommunity-oyuncu-notu-v1',
   'rpgcommunity-solo-v1',
 ];
-export const ROLLER = ['Oyuncu', 'Oyun Yöneticisi (GM)', 'Hem Oyuncu Hem GM', 'Yazılı RP Yazarı'];
-export const SISTEMLER = ['D&D 5e', 'Pathfinder 2e', 'Call of Cthulhu', 'Vampire V5', 'Fate Condensed', 'Cairn (OSR)', 'Yazılı RP'];
+export const ROLLER = ['Oyuncu', 'Oyun Yöneticisi (GM)', 'Hem Oyuncu Hem GM', 'Text RP Yazarı'];
+export const SISTEMLER = ['D&D 5e', 'Pathfinder 2e', 'Call of Cthulhu', 'Vampire V5', 'Fate Condensed', 'Cairn (OSR)', 'Text RP'];
 const UNVANLAR = [
   'Han Yolcusu', 'Çırak Maceracı', 'Kâşif', 'Zindan Rehberi', 'Kıdemli Maceracı',
   'Usta Anlatıcı', 'Efsanevi Kahraman', 'Diyar Koruyucusu', 'Kadim Bilge', 'Masa Efsanesi',

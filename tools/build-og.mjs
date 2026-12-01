@@ -4,11 +4,11 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 mkdirSync('img/og', { recursive: true });
 
 const KARTLAR = [
-  { ad: 'ana', ust: 'RPG COMMUNITY · TÜRKÇE FRP VE YAZILI RP', baslik: '105 Mitoloji, 61 RPG, 57 Ücretsiz Araç', alt: 'Türk ve dünya mitolojisi bestiyeri, RPG Külliyatı, hazır senaryolar, D&D 5e SRD araçları ve yazılı RP.' },
+  { ad: 'ana', ust: 'RPG COMMUNITY · TÜRKÇE FRP VE YAZILI RP', baslik: '105 Mitoloji, 61 RPG, 57 Ücretsiz Araç', alt: 'Türk ve dünya mitolojisi bestiyeri, RPG Külliyatı, hazır senaryolar, D&D 5e SRD araçları ve Text RP.' },
   { ad: 'bestiyer', ust: 'RPG COMMUNITY · BESTİYER', baslik: '169 Varlıklı Mitoloji Bestiyeri', alt: '50 Türk ve Anadolu + 114 Dünya mitolojisi (11 köken, 6 çevre, D&D 5e istatistikli).' },
-  { ad: 'araclar', ust: 'RPG COMMUNITY · ÜCRETSİZ ARAÇLAR', baslik: '57 Ücretsiz FRP ve Yazılı RP Aracı', alt: 'Hazır Senaryo, Tema Paketi, GM Çalışma Masası, sahne tasvir, SRD, PF2e, Fate, Cairn, Yazılı RP.' },
+  { ad: 'araclar', ust: 'RPG COMMUNITY · ÜCRETSİZ ARAÇLAR', baslik: '57 Ücretsiz FRP ve Text RP Aracı', alt: 'Hazır Senaryo, Tema Paketi, GM Çalışma Masası, sahne tasvir, SRD, PF2e, Fate, Cairn, Text RP.' },
   { ad: 'kulupler', ust: 'RPG COMMUNITY · TÜRKİYE KULÜP HARİTASI', baslik: 'İl İl Türkiye FRP Kulüpleri', alt: 'Üniversite kulüpleri, masa kafeleri ve dernekler. Kulübünü ücretsiz haritaya ekle.' },
-  { ad: 'kulliyat', ust: 'RPG COMMUNITY · RPG KÜLLİYATI', baslik: '60 Kült Masaüstü, Dijital ve Yazılı RPG', alt: 'Masaüstü FRP, CRPG, yazılı RP, solo oyunlar ve 1974–2025 RPG tarihi zaman çizelgesi.' },
+  { ad: 'kulliyat', ust: 'RPG COMMUNITY · RPG KÜLLİYATI', baslik: '60 Kült Masaüstü, Dijital ve Text RPG', alt: 'Masaüstü FRP, CRPG, Text RP, solo oyunlar ve 1974–2025 RPG tarihi zaman çizelgesi.' },
 ];
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

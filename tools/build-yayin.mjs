@@ -53,7 +53,7 @@ const gizlilikGovde = `  <section class="section page-top" aria-labelledby="h">
             <li><b>Türkiye il haritası:</b> Harita geometrisi Natural Earth (kamu malı) verisinden üretilmiştir.</li>
             <li><b>X-Kartı (CC BY-SA 3.0):</b> John Stavropoulos tarafından geliştirilen X-Card güvenlik aracının Türkçe özeti kullanılmıştır.</li>
             <li><b>Çizgiler ve Perdeler:</b> Ron Edwards'ın Lines and Veils kavramının Türkçe özetidir.</li>
-            <li><b>RP Masası (Yazılı RP aracı):</b> Abdullah Zubeyr Akyüz (Tullag) tarafından geliştirilmiştir; açık izniyle siteye eklenmiştir.</li>
+            <li><b>RP Masası (Text RP aracı):</b> Abdullah Zubeyr Akyüz (Tullag) tarafından geliştirilmiştir; açık izniyle siteye eklenmiştir.</li>
             <li><b>Dünya ve Türk mitolojisi bestiyeri:</b> 100 varlığın hikâye ve macera kancaları özgün olarak yazılmıştır; oyun istatistikleri SRD uyumlu homebrew olup oyun testinden geçmemiştir.</li>
             <li><b>Fotoğraflar (Wikimedia Commons, serbest lisans):</b> ${fotoAtiflari.map((f) => `${f.ad.replace(/&/g, '&amp;')} (${f.yazar.replace(/&/g, '&amp;')}, <a class="link" href="${f.kaynak}" rel="noopener">${f.lisans}</a>)`).join('; ')}.</li>
             <li><b>Klasik gravür ve illüstrasyonlar (Kamu Malı / CC0):</b> 12 sınıf kartı, NPC portreleri, hazine ve vitrin görsellerinde Howard Pyle, Arthur Rackham, Gustave Doré, Ivan Bilibin, Albrecht Dürer ve Pieter van der Heyden'in Wikimedia Commons kamu malı eserleri kullanılmıştır (tam liste: <code>data/pd-atiflar.json</code>).</li>
@@ -92,7 +92,7 @@ const hakkindaGovde = `  <section class="section page-top" aria-labelledby="h">
       </div>
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p>Sunucuda masaüstü FRP, dijital RPG ve yazılı RP oynayan yaklaşık 2.400 üye var. Site bu üyelerin en çok sorduğu şeyleri ve hazırlık araçlarını tek yerde toplar.</p>
+          <p>Sunucuda masaüstü FRP, dijital RPG ve Text RP oynayan yaklaşık 2.400 üye var. Site bu üyelerin en çok sorduğu şeyleri ve hazırlık araçlarını tek yerde toplar.</p>
         </div>
         <div class="span-6 start-7">
           <div class="ui ui-panel statblock">
@@ -195,13 +195,13 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
           <ul>
             <li><a class="link" href="../index.html">Ana sayfa</a></li>
             <li><a class="link" href="../duyurular/">Canlı Discord Oyun Duyuruları (#oyun-duyurusu)</a></li>
-            <li><a class="link" href="../rp-arsivi/">Yazılı RP Arşivi ve Vitrini (Discord / Telegram / Facebook)</a></li>
+            <li><a class="link" href="../rp-arsivi/">Text RP Arşivi ve Vitrini (Discord / Telegram / Facebook)</a></li>
             <li><a class="link" href="../homebrew/">Topluluk Homebrew Vitrini (Kategorili)</a></li>
             <li><a class="link" href="../bestiyer/">Dünya ve Türk Mitolojisi Bestiyeri (${bestiyerVeri.length} varlık)</a></li>
             <li><a class="link" href="../kulliyat/">RPG Külliyatı (60 yapım + 4 dal)</a></li>
             <li><a class="link" href="../kulliyat/tarihce/">RPG Tarihi Zaman Çizelgesi (1974–2025)</a></li>
             <li><a class="link" href="../kulupler/">Türkiye FRP Kulüpleri Haritası</a></li>
-            <li><a class="link" href="../araclar/">57 Ücretsiz FRP ve Yazılı RP Aracı</a></li>
+            <li><a class="link" href="../araclar/">57 Ücretsiz FRP ve Text RP Aracı</a></li>
             <li><a class="link" href="../araclar/ara/">Sitede Ara (595+ kayıt)</a></li>
             <li><a class="link" href="../hakkinda/">Hakkında</a></li>
             <li><a class="link" href="../efsaneler/">Anadolu efsane haritası</a></li>
@@ -230,7 +230,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
           <ul>
             <li><a class="link" href="../kulliyat/masaustu/">Masaüstü FRP</a></li>
             <li><a class="link" href="../kulliyat/dijital/">Bilgisayar ve Konsol RPG</a></li>
-            <li><a class="link" href="../kulliyat/yazili-rp/">Yazılı RP (Text RP)</a></li>
+            <li><a class="link" href="../kulliyat/yazili-rp/">Text RP (Text RP)</a></li>
             <li><a class="link" href="../kulliyat/solo-larp/">Solo RPG ve LARP</a></li>
           </ul>
           <h2>Öne Çıkan Hızlı Araçlar</h2>
@@ -242,7 +242,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
             <li><a class="link" href="../araclar/rp-masasi/">RP Masası (Ülke &amp; Karakter RP)</a></li>
             <li><a class="link" href="../araclar/karsilasma/">Karşılaşma Zorluğu Hesaplayıcı</a></li>
             <li><a class="link" href="../araclar/buyuler/">144 SRD Büyü Rehberi (0–9. sv)</a></li>
-            <li><a class="link" href="../araclar/sozluk/">120 Terimli FRP ve Yazılı RP Sözlüğü</a></li>
+            <li><a class="link" href="../araclar/sozluk/">120 Terimli FRP ve Text RP Sözlüğü</a></li>
             <li><a class="link" href="../araclar/yedek/">Merkezi Veri Yedekleme (JSON)</a></li>
           </ul>
           <h2>Klavye Kısayolları</h2>
@@ -361,7 +361,7 @@ $('dy-ara').addEventListener('input', ciz);
 
 const dyHtml = kabuk({
   baslik: 'Canlı Discord oyun duyuruları (#oyun-duyurusu) | RPG Community',
-  aciklama: 'RPG Community Discord sunucusundaki #oyun-duyurusu kanalından güncel masaüstü FRP, one-shot ve yazılı RP ilanları.',
+  aciklama: 'RPG Community Discord sunucusundaki #oyun-duyurusu kanalından güncel masaüstü FRP, one-shot ve Text RP ilanları.',
   og: 'Canlı Discord Oyun Duyuruları',
   govde: duyurularGovde,
   kok: '../',
@@ -473,16 +473,16 @@ acHedef();
   }).replace('<script type="module" src="../../assets/system.js">', `${betik}<script type="module" src="../../assets/system.js">`));
 }
 
-// 2d. rp-arsivi/index.html (Discord / Telegram / Facebook Yazılı RP Arşivi ve Vitrini)
+// 2d. rp-arsivi/index.html (Discord / Telegram / Facebook Text RP Arşivi ve Vitrini)
 mkdirSync('rp-arsivi', { recursive: true });
 const rpArsivGovde = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="detay-hero" style="margin-bottom: var(--s-4);">
-        <img class="detay-hero__img" src="../img/foto/rp-arsiv.jpg" alt="Tarihi kütüphane, Yazılı RP Arşivi" width="640" height="360" loading="eager">
+        <img class="detay-hero__img" src="../img/foto/rp-arsiv.jpg" alt="Tarihi kütüphane, Text RP Arşivi" width="640" height="360" loading="eager">
         <div class="detay-hero__ic">
           <p class="t-small"><a class="link" href="../index.html">Ana sayfa</a> · <a class="link" href="../araclar/rp-masasi/">RP Masası</a></p>
-          <h1 id="h">Yazılı RP Arşivi ve Vitrini</h1>
-          <p class="t-lead">Discord, Telegram ve Facebook'ta oynanmış veya süren Türkçe yazılı RP evrenleri.</p>
+          <h1 id="h">Text RP Arşivi ve Vitrini</h1>
+          <p class="t-lead">Discord, Telegram ve Facebook'ta oynanmış veya süren Türkçe Text RP evrenleri.</p>
           <div class="btn-row" style="margin-top: var(--s-3);">
             <a class="btn btn--primary" href="https://github.com/naretzeg-commits/RPG-Community/issues/new?template=rp-arsiv-ekle.yml" rel="noopener">Oynanmış RP'ni Ekle</a>
             <a class="btn btn--secondary" href="../araclar/rp-masasi/">RP Masası</a>
@@ -525,7 +525,7 @@ function ciz() {
     return true;
   });
   $('rpa-durum').textContent = sonuc.length + ' arşiv kaydı gösteriliyor.';
-  const ekleKart = '<li><a class="varlik-kart" style="border-style:dashed;opacity:.88;" href="https://github.com/naretzeg-commits/RPG-Community/issues/new?template=rp-arsiv-ekle.yml" rel="noopener"><span class="varlik-kart__ust"><b>+ Kendi Yazılı RP’ni Arşive Ekle</b><span class="varlik-kart__rozet">Açık Çağrı</span></span><span class="t-small muted">Discord · Telegram · Facebook</span><span class="t-small" style="opacity:.85;">Süren ya da tamamlanmış Türkçe yazılı RP evrenini topluluk arşivine ekle, yeni oyuncular seni bulsun.</span></a></li>';
+  const ekleKart = '<li><a class="varlik-kart" style="border-style:dashed;opacity:.88;" href="https://github.com/naretzeg-commits/RPG-Community/issues/new?template=rp-arsiv-ekle.yml" rel="noopener"><span class="varlik-kart__ust"><b>+ Kendi Text RP’ni Arşive Ekle</b><span class="varlik-kart__rozet">Açık Çağrı</span></span><span class="t-small muted">Discord · Telegram · Facebook</span><span class="t-small" style="opacity:.85;">Süren ya da tamamlanmış Türkçe Text RP evrenini topluluk arşivine ekle, yeni oyuncular seni bulsun.</span></a></li>';
   $('rpa-liste').innerHTML = (sonuc.length
     ? sonuc.map((x) => {
         const tag = x.url && /^https?:\\/\\//.test(x.url)
@@ -561,9 +561,9 @@ $('rpa-ara').addEventListener('input', ciz);
 </script>\n`;
 
 const rpaHtml = kabuk({
-  baslik: 'Yazılı RP Arşivi ve Vitrini (Discord, Telegram, Facebook) | RPG Community',
-  aciklama: 'Discord, Telegram ve Facebook üzerinde oynanmış ve devam eden Türkçe yazılı RP evrenlerinin sergilenme arşivi.',
-  og: 'Yazılı RP Arşivi ve Vitrini',
+  baslik: 'Text RP Arşivi ve Vitrini (Discord, Telegram, Facebook) | RPG Community',
+  aciklama: 'Discord, Telegram ve Facebook üzerinde oynanmış ve devam eden Türkçe Text RP evrenlerinin sergilenme arşivi.',
+  og: 'Text RP Arşivi ve Vitrini',
   govde: rpArsivGovde,
   kok: '../',
 }).replace('<script type="module" src="../assets/system.js">', `${rpArsivScript}<script type="module" src="../assets/system.js">`);
@@ -804,9 +804,9 @@ writeFileSync('sitemap.xml', sitemap);
 
 // 5. manifest.webmanifest (PWA — göreceli yollar hem kök alan adında hem GitHub Pages alt klasöründe çalışır)
 const manifest = {
-  name: 'RPG Community — Türkçe FRP ve Yazılı RP',
+  name: 'RPG Community — Türkçe FRP ve Text RP',
   short_name: 'RPG Community',
-  description: 'Türkçe FRP topluluğu: Türk mitolojisi bestiyeri, D&D 5e SRD araçları, kulüp haritası ve yazılı RP araçları.',
+  description: 'Türkçe FRP topluluğu: Türk mitolojisi bestiyeri, D&D 5e SRD araçları, kulüp haritası ve Text RP araçları.',
   lang: 'tr',
   start_url: './',
   scope: './',
