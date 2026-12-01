@@ -1002,7 +1002,7 @@
     "ozet": "Zardan çok edebi betimleme, diyalog ve karakter gelişimine odaklanan ortak öykü yazma biçimindeki rol yapma.",
     "araclar": [
       [
-        "Yazılı RP Biçimlendirici",
+        "Text RP Şablonları",
         "../araclar/yazili-rp/"
       ],
       [
@@ -1016,22 +1016,26 @@
     ]
   },
   {
-    "id": "pbp-discord",
-    "ad": "Play-by-Post (Discord / Telegram)",
+    "id": "sunucu-rp",
+    "ad": "Sunucu RP (FiveM / SA-MP)",
     "dal": "Yazılı RP",
     "tema": "Evrensel",
     "zorluk": "Başlangıç",
-    "acikLisans": true,
-    "yil": "Topluluk Türü",
-    "ozet": "Aynı saatte toplanamayan grupların gün içinde sırayla mesaj yazarak D&D, Fate veya Cairn oynadığı eşzamansız akış.",
+    "acikLisans": false,
+    "yil": "2006–Günümüz",
+    "ozet": "SA-MP, MTA, GTA 5 FiveM ve RedM sunucularında /me ve /do komutları veya sesli iletişimle oynanan karakter, meslek ve hikâye odaklı rol yapma.",
     "araclar": [
       [
-        "Yazılı RP Biçimlendirici",
-        "../araclar/yazili-rp/"
+        "Sunucu RP Rehberi",
+        "../araclar/sunucu-rp/"
       ],
       [
-        "Evren Kitapçığı",
-        "../araclar/evren/"
+        "Karakter Geçmişi",
+        "../araclar/gecmis/"
+      ],
+      [
+        "Discord Şablonu",
+        "../araclar/discord-sablon/"
       ]
     ]
   },
