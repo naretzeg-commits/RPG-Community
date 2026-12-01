@@ -587,7 +587,7 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
           <dl class="hero-facts">
             <div><dt>Fiyat</dt><dd>Ücretsiz</dd></div>
             <div><dt>Kayıt</dt><dd>Gerekmez</dd></div>
-            <div><dt>Araç</dt><dd>57</dd></div>
+            <div><dt>Araç</dt><dd>45</dd></div>
           </dl>
         </div>
         <div class="hero-visual frame frame--photo span-6 start-7">
@@ -700,16 +700,11 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
           <h3>Masa hazırlığı (GM)</h3>
           <ul class="rows">
             <li><span class="rows__name"><a href="senaryolar/">Hazır Türkçe macera ve senaryo kütüphanesi</a></span><p>Cairn için açık lisanslı dört macera (İkiz Göller&#39;de Dert, Kan Olm&#39;larının Yükselişi, Tegny Ormanı Şöleni, Lockwood Konağı) Türkçe çeviriyle; A4 ve .md.</p><span class="rows__value">4 macera</span></li>
-            <li><span class="rows__name"><a href="senaryo-gonder/">Senaryonu gönder: topluluk rafı</a></span><p>Oynattığın macerayı adınla ve CC BY 4.0 ile yayınlat.</p><span class="rows__value">Topluluk</span></li>
-            <li><span class="rows__name"><a href="masa-gunlugu/">Masa günlüğü</a></span><p>Gerçek bir oturumu anlat: ne işe yaradı, ne yaramadı.</p><span class="rows__value">Topluluk</span></li>
+            <li><span class="rows__name"><a href="senaryo-gonder/">İçerik ve senaryo gönder</a></span><p>Senaryo, homebrew, efsane veya önerini tek tıkla doğrudan e-postayla gönder.</p><span class="rows__value">Topluluk</span></li>
             <li><span class="rows__name"><a href="karsilasma/">Karşılaşma zorluğu hesaplayıcı</a></span><p>SRD TP eşikleri, 166 bestiyer varlığı ve rastgele dengeli önerici.</p><span class="rows__value">D&amp;D 5e</span></li>
-            <li><span class="rows__name"><a href="oturum/">GM oturum hazırlık kâğıdı</a></span><p>6 bloklu oturum planı, tarayıcıda kayıt ve yazdırma.</p><span class="rows__value">Hazırlık</span></li>
             <li><span class="rows__name"><a href="calisma-masasi/">Tek ekranda GM çalışma masası</a></span><p>NPC, dükkân, kasaba, kanca ve yolculuğu tek A4/.md dosyasında topla.</p><span class="rows__value">Kokpit</span></li>
             <li><span class="rows__name"><a href="canta/">Masa Çantam</a></span><p>Varlık ve efsane topla, tek A4 kitapçığı yazdır.</p><span class="rows__value">Çanta</span></li>
-            <li><span class="rows__name"><a href="paket/">Tek tıkla hazır tema başlangıç paketi</a></span><p>5 evren temasında kasaba, han, yolculuk, tasvir ve 3 mitoloji varlığı.</p><span class="rows__value">Paket</span></li>
-            <li><span class="rows__name"><a href="tasvir/">5 duyu sahne tasvir ve atmosfer</a></span><p>8 mekân için masada okunacak tasvir paragrafları ve ses önerisi.</p><span class="rows__value">Tasvir</span></li>
             <li><span class="rows__name"><a href="ambiyans/">Ambiyans mikseri</a></span><p>Yağmur, rüzgâr, ateş ve han sesi; tarayıcıda üretilir.</p><span class="rows__value">Ses</span></li>
-            <li><span class="rows__name"><a href="atasozu/">Atasözü çek</a></span><p>Bir söz ve anlamı; masada yorumlatan bir soruyla.</p><span class="rows__value">Söz</span></li>
             <li><span class="rows__name"><a href="kanca/">Tek oturumluk macera iskeleti</a></span><p>Kanca, mekân, bestiyer varlığı, dönüm noktası ve ödül.</p><span class="rows__value">One-Shot</span></li>
             <li><span class="rows__name"><a href="bes-oda/">5 odalı zindan ve harabe tasarımcısı</a></span><p>Klasik 5 oda yapısıyla tek oturumluk zindan planla; .md ve A4.</p><span class="rows__value">Zindan</span></li>
             <li><span class="rows__name"><a href="yaratik-yap/">Özel homebrew statblock oluşturucu</a></span><p>Kendi SRD yaratığını tasarla; PNG kart, .md ve A4 baskı.</p><span class="rows__value">Homebrew</span></li>
@@ -717,14 +712,12 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
             <li><span class="rows__name"><a href="kampanya/">Kampanya görev ve SVG tehdit saatleri</a></span><p>4, 6 ve 8 dilimli görsel tehdit saatleriyle kampanya takibi.</p><span class="rows__value">Kampanya</span></li>
             <li><span class="rows__name"><a href="dukkan/">Dükkân, han ve tüccar üretici</a></span><p>Demirci, simyacı, han; pazarlık ZD\'si, sır ve SRD fiyatları.</p><span class="rows__value">Üretici</span></li>
             <li><span class="rows__name"><a href="kasaba/">Sıfırdan kasaba ve yerleşim üretici</a></span><p>Köy, kasaba, kale veya liman kenti: 3 yapı, gerilim ve 2 kanca.</p><span class="rows__value">Yerleşim</span></li>
-            <li><span class="rows__name"><a href="yolculuk/">Anadolu ve bozkır yolculuk olayları</a></span><p>4 arazi ve 4 mevsime göre savaş dışı sahne ve hava durumu.</p><span class="rows__value">Yolculuk</span></li>
             <li><span class="rows__name"><a href="isim/">Türkçe isim, han ve mekân üretici</a></span><p>4 evren için karakter adı, han atmosferi ve söylenti.</p><span class="rows__value">İsimler</span></li>
             <li><span class="rows__name"><a href="buyuler/">SRD büyü hızlı başvuru</a></span><p>144 temel SRD 5.1 büyüsü (0–9. seviye), kişisel büyü kitabı ve A4 baskı.</p><span class="rows__value">0–9. sev.</span></li>
             <li><span class="rows__name"><a href="ekipman/">SRD ekipman, silah ve zırh rehberi</a></span><p>50 temel SRD silahı, zırhı ve macera eşyası; anında arama.</p><span class="rows__value">50 eşya</span></li>
             <li><span class="rows__name"><a href="esyalar/">SRD 36 büyülü eşya rehberi</a></span><p>Enderlik ve uyum (attunement) filtresiyle büyülü eşyalar.</p><span class="rows__value">36 eşya</span></li>
             <li><span class="rows__name"><a href="durumlar/">SRD 14 durum ve yorgunluk kartları</a></span><p>Savaş durumları ve 6 yorgunluk seviyesi; A4 masa kartı.</p><span class="rows__value">14 durum</span></li>
             <li><span class="rows__name"><a href="gm-ekrani/">3 panelli yatay A4 Türkçe GM ekranı</a></span><p>ZD, siper, eylemler, durumlar ve dinlenme tek yatay A4\'te.</p><span class="rows__value">A4 Yatay</span></li>
-            <li><span class="rows__name"><a href="gm-cantasi/">Tek tıkla A4 İlk Oyun GM Çantası</a></span><p>X-Kartı, Kış Gecesi Hanı, 4 karakter ve 14 durum tek baskı paketinde.</p><span class="rows__value">4 Sayfa A4</span></li>
             <li><span class="rows__name"><a href="gm-rehberi/">İlk kez GM olacaklara 7 altın kural</a></span><p>Hazırlık, doğaçlama, ritim ve masa yönetimi özeti.</p><span class="rows__value">GM Rehberi</span></li>
           </ul>
         </div>
@@ -739,7 +732,6 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
             <li><span class="rows__name"><a href="zar/">Zar atıcı</a></span><p>2d6+3, d20 avantaj ve 4d6k3 gibi ifadeleri at; sonucu Discord için kopyala.</p><span class="rows__value">Zar</span></li>
             <li><span class="rows__name"><a href="siniflar/">D&amp;D 5e SRD 12 temel sınıf</a></span><p>Barbar\'dan Büyücü\'ye tüm temel sınıflar ve rol filtresi.</p><span class="rows__value">12 sınıf</span></li>
             <li><span class="rows__name"><a href="seviye/">SRD seviye atlama ve çoklu sınıf rehberi</a></span><p>1–20. seviye uzmanlık, ASI, can zarı ve çoklu sınıf şartları.</p><span class="rows__value">Oyuncu</span></li>
-            <li><span class="rows__name"><a href="gecmis/">Karakter geçmişi ve 10 soruluk röportaj</a></span><p>10 kısa soruda derin karakter arka planı; .md ve A4 baskı.</p><span class="rows__value">Biyografi</span></li>
             <li><span class="rows__name"><a href="oyuncu-notu/">Oyuncu notu ve ganimet bölüştürücü</a></span><p>Altın/gümüş/bakırı oyuncu sayısına böl; çanta ve notlarını tut.</p><span class="rows__value">Ganimet</span></li>
             <li><span class="rows__name"><a href="oyuncu-rehberi/">Oyuncular için rol yapma ipuçları</a></span><p>Ekip uyumu, sahne paylaşımı ve not tutma alışkanlıkları.</p><span class="rows__value">Rehber</span></li>
             <li><span class="rows__name"><a href="sozluk/">İngilizce–Türkçe terimler sözlüğü</a></span><p>120 SRD, masa jargonu, yazılı RP ve çoklu sistem terimi.</p><span class="rows__value">120 terim</span></li>
@@ -755,13 +747,6 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
           <ul class="rows">
             <li><span class="rows__name"><a href="rp-masasi/">RP Masası (Ülke &amp; Karakter RP)</a></span><p>Taraflar, ekonomi, market, savaş/reform, zaman çizelgesi ve 3 hazır senaryo.</p><span class="rows__value">GM Masası</span></li>
             <li><span class="rows__name"><a href="yazili-rp/">Yazılı RP şablon ve biçimlendirici</a></span><p>Tur hamlesi, karakter kartı, ferman, bölüm özeti ve RP ilanı.</p><span class="rows__value">5 şablon</span></li>
-            <li><span class="rows__name"><a href="evren/">Evren ve kural kitapçığı üretici</a></span><p>Yeni RP açarken evren tanıtımı ve standart kurallar.</p><span class="rows__value">Kitapçık</span></li>
-            <li><span class="rows__name"><a href="bolge-defteri/">Yazılı RP bölge ve harita defteri</a></span><p>Eyalet, sınır, başkent ve kaynak takibi; Discord/Telegram özeti.</p><span class="rows__value">Harita</span></li>
-            <li><span class="rows__name"><a href="iliski/">İlişki ve fraksiyon matrisi</a></span><p>İttifak, ticaret, gerginlik, savaş listesi + SVG/PNG ilişki ağı.</p><span class="rows__value">Diplomasi</span></li>
-            <li><span class="rows__name"><a href="kriz/">Ülke RP turluk kriz ve olay üretici</a></span><p>Kıtlık, sınır çatışması, saray entrikası ve salgın; A/B/C seçenekli.</p><span class="rows__value">Krizler</span></li>
-            <li><span class="rows__name"><a href="soyagaci/">Hanedan ve karakter soy ağacı</a></span><p>3 kuşaklık canlı SVG hanedan ağacı, PNG indir ve metin kopyala.</p><span class="rows__value">Soy Ağacı</span></li>
-            <li><span class="rows__name"><a href="takvim/">Kurgusal takvim ve kronoloji üretici</a></span><p>12 aylık evren takvimi, bayramlar ve tarihsel zaman çizelgesi.</p><span class="rows__value">Takvim</span></li>
-            <li><span class="rows__name"><a href="discord-sablon/">Discord FRP / Yazılı RP sunucu şablonu</a></span><p>Hazır kanal listesi, roller ve kopyalanabilir sunucu kuralları.</p><span class="rows__value">Discord</span></li>
           </ul>
         </div>
         <div data-kat-panel="kulup" hidden>
@@ -780,9 +765,9 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
     </div>
   </section>`;
 let dizin = kabuk({
-  baslik: 'D&amp;D ve yazılı RP araçları: 57 ücretsiz Türkçe araç ve rehber | RPG Community',
-  aciklama: 'D&amp;D 5e SRD, Pathfinder 2e, Fate, Cairn, Solo FRP, Yazılı RP ve kulüp yönetimi için 57 ücretsiz Türkçe araç. Kayıt gerekmez.',
-  og: '57 ücretsiz FRP ve yazılı RP aracı', govde: dizinGovde, yol: '../',
+  baslik: 'D&amp;D ve yazılı RP araçları: ücretsiz Türkçe araçlar ve rehberler | RPG Community',
+  aciklama: 'D&amp;D 5e SRD, Pathfinder 2e, Fate, Cairn, Solo FRP, Yazılı RP ve kulüp yönetimi için ücretsiz Türkçe araçlar. Kayıt gerekmez.',
+  og: 'Ücretsiz FRP ve yazılı RP araçları', govde: dizinGovde, yol: '../',
   script: `<script type="module">
 const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 try {

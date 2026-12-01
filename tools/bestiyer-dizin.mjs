@@ -148,16 +148,6 @@ ${gruplar.map((g) => `        <details class="bestiyer-grup" data-grup-mitoloji=
           <article class="rapor" id="ds-kagit" style="margin-top: var(--s-4);" aria-live="polite"></article>
           </div>
         </details>
-        <details class="arac-kart" id="kiyas-kart">
-          <summary><span class="arac-kart__ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></svg></span><span class="arac-kart__metin"><b>Varlık Kıyasla</b><span>İki varlığı yan yana koy</span></span><span class="arac-kart__git">Başla</span></summary>
-          <div class="arac-kart__icerik rapor-araclar" id="varlik-kiyas">
-            <form id="vk-form" class="form" novalidate>
-            <div class="field"><label for="vk-a">1. Varlık (Kıyasla)</label><select id="vk-a"></select></div>
-            <div class="field"><label for="vk-b">2. Varlık (Kıyasla)</label><select id="vk-b"></select></div>
-          </form>
-          <div id="vk-sonuc" style="margin-top: var(--s-4);" aria-live="polite"></div>
-          </div>
-        </details>
       </div>
     </div>
   </section>

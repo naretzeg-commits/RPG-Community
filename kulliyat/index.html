@@ -63,6 +63,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/kulliyat/">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -96,10 +97,9 @@
       <div class="grid grid--top">
         <div class="span-7 prose">
           <h1 id="h">RPG Külliyatı: 61 kült rol yapma oyunu</h1>
-          <p class="t-lead">Masaüstü FRP'den bilgisayar CRPG'lerine, yazılı RP'den solo oyunlara: doğrudan istediğin bölüme atla, 4 soruda oyun bul veya yan yana kıyasla.</p>
+          <p class="t-lead">Masaüstü FRP'den bilgisayar CRPG'lerine, yazılı RP'den solo oyunlara: doğrudan istediğin bölüme atla veya 4 soruda sana uygun oyunu bul.</p>
           <nav class="icindekiler-bar" aria-label="Külliyat içindekiler ve doğrudan git">
             <a class="btn btn--primary" href="#oner">Bana RPG Öner</a>
-            <a class="btn btn--secondary" href="#kiyasla">2 RPG Kıyasla</a>
             <a class="btn btn--secondary" href="#liste-bolum">61 Yapım Kartları</a>
             <a class="btn btn--secondary" href="tarihce/">RPG Tarihi (1974–2025)</a>
             <a class="btn btn--secondary" href="masaustu/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;vertical-align:-3px;margin-right:8px;opacity:.88;"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><path d="M12 2v20M3 7l9 5 9-5"/></svg>Masaüstü FRP</a>
@@ -173,24 +173,6 @@
             </div>
           </div>
         </details>
-        <details class="arac-kart" id="kiyasla">
-          <summary><span class="arac-kart__ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></svg></span><span class="arac-kart__metin"><b>İki RPG'yi kıyasla</b><span>Masaüstü FRP ve dijital oyunlar ayrı ayrı</span></span><span class="arac-kart__git">Başla</span></summary>
-          <div class="arac-kart__icerik">
-            <form id="kiyas-form" class="form" novalidate>
-        <div class="field field--full"><label for="ky-tur">Karşılaştırma kategorisi</label>
-          <select id="ky-tur">
-            <option value="Masaüstü FRP">Masaüstü FRP Sistemleri</option>
-            <option value="Bilgisayar ve Konsol RPG">Bilgisayar ve Konsol RPG Oyunları</option>
-            <option value="Yazılı RP">Yazılı RP Türleri</option>
-            <option value="Solo RPG ve LARP">Solo RPG ve LARP</option>
-            <option value="Tümü">Tüm Dallar (Karışık)</option>
-          </select></div>
-        <div class="field"><label for="ky-a">1. Yapım</label><select id="ky-a"></select></div>
-        <div class="field"><label for="ky-b">2. Yapım</label><select id="ky-b"></select></div>
-      </form>
-            <div id="ky-sonuc" style="margin-top: var(--s-4);" aria-live="polite"></div>
-          </div>
-        </details>
       </div>
     </div>
   </section>
@@ -239,7 +221,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../index.html#topluluk">Topluluk</a></li><li><a href="../bestiyer/">Bestiyer</a></li><li><a href="./">Külliyat</a></li><li><a href="../kulupler/">Kulüpler</a></li><li><a href="../duyurular/">Duyurular</a></li><li><a href="../rp-arsivi/">RP Arşivi</a></li><li><a href="../araclar/">Araçlar</a></li><li><a href="../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../araclar/ara/">Sitede Ara</a></li><li><a href="../site-haritasi/">Site Haritası</a></li><li><a href="../hakkinda/">Hakkında</a></li><li><a href="../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 30 Kasım 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 1 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -391,13 +373,7 @@ $('kl-ara').addEventListener('keydown', (e) => {
   }
 });
 
-$('ky-tur').addEventListener('change', doldurKiyas);
-$('ky-a').addEventListener('change', cizKiyas);
-$('ky-b').addEventListener('change', cizKiyas);
-$('kiyas-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); cizKiyas(); });
-
 cizOner();
-doldurKiyas();
 cizListe();
 </script>
 <script type="module" src="../assets/system.js"></script>

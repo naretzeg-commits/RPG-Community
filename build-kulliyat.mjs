@@ -44,10 +44,9 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
       <div class="grid grid--top">
         <div class="span-7 prose">
           <h1 id="h">RPG Külliyatı: ${veri.length} kült rol yapma oyunu</h1>
-          <p class="t-lead">Masaüstü FRP'den bilgisayar CRPG'lerine, yazılı RP'den solo oyunlara: doğrudan istediğin bölüme atla, 4 soruda oyun bul veya yan yana kıyasla.</p>
+          <p class="t-lead">Masaüstü FRP'den bilgisayar CRPG'lerine, yazılı RP'den solo oyunlara: doğrudan istediğin bölüme atla veya 4 soruda sana uygun oyunu bul.</p>
           <nav class="icindekiler-bar" aria-label="Külliyat içindekiler ve doğrudan git">
             <a class="btn btn--primary" href="#oner">Bana RPG Öner</a>
-            <a class="btn btn--secondary" href="#kiyasla">2 RPG Kıyasla</a>
             <a class="btn btn--secondary" href="#liste-bolum">${veri.length} Yapım Kartları</a>
             <a class="btn btn--secondary" href="tarihce/">RPG Tarihi (1974–2025)</a>
             <a class="btn btn--secondary" href="masaustu/">${dalArma('Masaüstü FRP')}Masaüstü FRP</a>
@@ -119,24 +118,6 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
               <h3>Senin için en uygun 3 öneri</h3>
               <ul class="kul-grid" id="oner-sonuc" style="margin-top: var(--s-3);" aria-live="polite"></ul>
             </div>
-          </div>
-        </details>
-        <details class="arac-kart" id="kiyasla">
-          <summary><span class="arac-kart__ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></svg></span><span class="arac-kart__metin"><b>İki RPG'yi kıyasla</b><span>Masaüstü FRP ve dijital oyunlar ayrı ayrı</span></span><span class="arac-kart__git">Başla</span></summary>
-          <div class="arac-kart__icerik">
-            <form id="kiyas-form" class="form" novalidate>
-        <div class="field field--full"><label for="ky-tur">Karşılaştırma kategorisi</label>
-          <select id="ky-tur">
-            <option value="Masaüstü FRP">Masaüstü FRP Sistemleri</option>
-            <option value="Bilgisayar ve Konsol RPG">Bilgisayar ve Konsol RPG Oyunları</option>
-            <option value="Yazılı RP">Yazılı RP Türleri</option>
-            <option value="Solo RPG ve LARP">Solo RPG ve LARP</option>
-            <option value="Tümü">Tüm Dallar (Karışık)</option>
-          </select></div>
-        <div class="field"><label for="ky-a">1. Yapım</label><select id="ky-a"></select></div>
-        <div class="field"><label for="ky-b">2. Yapım</label><select id="ky-b"></select></div>
-      </form>
-            <div id="ky-sonuc" style="margin-top: var(--s-4);" aria-live="polite"></div>
           </div>
         </details>
       </div>
@@ -323,13 +304,7 @@ $('kl-ara').addEventListener('keydown', (e) => {
   }
 });
 
-$('ky-tur').addEventListener('change', doldurKiyas);
-$('ky-a').addEventListener('change', cizKiyas);
-$('ky-b').addEventListener('change', cizKiyas);
-$('kiyas-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); cizKiyas(); });
-
 cizOner();
-doldurKiyas();
 cizListe();
 </script>
 `;
@@ -520,7 +495,6 @@ for (let i = 0; i < veri.length; i++) {
           <button type="button" class="btn btn--secondary" id="kl-oynadim">Oynadım</button>
           <button type="button" class="btn btn--secondary" id="kl-listem">Listeme ekle</button>
           <button type="button" class="btn btn--secondary" id="kl-png">PNG Kart</button>
-          <a class="btn btn--secondary" href="../#kiyasla">Kıyasla</a>
         </div>
         ${temaAtif ? `<span class="t-small muted">Fotoğraf: ${esc(temaAtif.yazar)}, <a class="link" href="${esc(temaAtif.kaynak)}" rel="noopener">${esc(temaAtif.lisans)}</a></span>` : ''}
       </div>
@@ -651,7 +625,6 @@ const gt = `  <section class="section page-top" aria-labelledby="h">
       </ol>
       <div class="btn-row" style="margin-top: var(--s-6);">
         <a class="btn btn--primary" href="../#oner">Bana RPG öner (4 soru)</a>
-        <a class="btn btn--secondary" href="../#kiyasla">2 RPG kıyasla</a>
         <a class="btn btn--secondary" href="../../araclar/senaryolar/">Hazır macera kütüphanesi</a>
       </div>
     </div>
