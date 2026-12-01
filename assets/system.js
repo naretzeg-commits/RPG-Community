@@ -606,6 +606,11 @@ function yazdirStil() {
 #rpg-hizli-ara{overflow:hidden!important}
 #rpg-hizli-ara .ha-ic{display:flex;flex-direction:column;max-height:calc(82svh - 2.5rem);overflow:hidden}
 #rpg-hizli-ara .ha-liste{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto}
+@media(min-width:900px){.devam-serit,.siradaki-adim .wrap{padding-right:175px!important}}
+#ds-kagit.rapor{background:var(--p-surface,#1a1a1a);color:var(--p-ink,#f1efec);border:1px solid rgba(255,255,255,.14);max-width:none;width:100%;border-radius:12px;padding:18px 20px}
+html.acik-tema #ds-kagit.rapor{background:#fff;color:#141414;border-color:rgba(0,0,0,.14)}
+#ds-kagit.rapor a{color:var(--p-ink,#f1efec)}
+html.acik-tema #ds-kagit.rapor a{color:#b91c1c}
 @media print{
 @page{size:A4;margin:0}
 :root,html,body{--paper:#fff!important;--surface:#fff!important;--surface-2:#f4f4f4!important;--ink:#111!important;--ink-2:#222!important;--muted:#444!important;--line:#bbb!important;--line-2:#888!important;background:#fff!important;color:#111!important;font-size:10pt!important;line-height:1.45!important}

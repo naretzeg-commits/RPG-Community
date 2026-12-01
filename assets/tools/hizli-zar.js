@@ -22,7 +22,7 @@ function stilEkle() {
 .hz-hp__deger{font:700 14px/1.2 var(--font-mono,monospace);min-width:86px}
 .hz-hp__btn{padding:4px 9px;min-height:30px;border-radius:6px;border:1px solid var(--line,rgba(255,255,255,.18));background:transparent;color:inherit;font:600 12px/1 var(--font-mono,monospace);cursor:pointer}
 .hz-hp__btn:hover{border-color:var(--p-accent,#e4002b);background:color-mix(in srgb,var(--p-accent,#e4002b) 15%,transparent)}
-.hz-tepsi{position:fixed;right:18px;bottom:18px;z-index:9990;width:min(320px,calc(100vw - 32px));padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--p-accent,#e4002b) 45%,var(--line,rgba(255,255,255,.18)));background:color-mix(in srgb,var(--p-surface,#18181b) 95%,#000);color:var(--p-ink,#f1efec);box-shadow:0 16px 40px rgba(0,0,0,.45);display:none;gap:8px;flex-direction:column;backdrop-filter:blur(10px)}
+.hz-tepsi{position:fixed;right:16px;bottom:72px;z-index:9990;width:min(320px,calc(100vw - 32px));padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--p-accent,#e4002b) 45%,var(--line,rgba(255,255,255,.18)));background:color-mix(in srgb,var(--p-surface,#18181b) 95%,#000);color:var(--p-ink,#f1efec);box-shadow:0 16px 40px rgba(0,0,0,.45);display:none;gap:8px;flex-direction:column;backdrop-filter:blur(10px)}
 .hz-tepsi.acik{display:flex;animation:hzGiris .22s cubic-bezier(.2,.9,.3,1)}
 @keyframes hzGiris{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 .hz-tepsi__ust{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--p-muted,#a6a29d)}

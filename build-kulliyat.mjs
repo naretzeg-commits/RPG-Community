@@ -87,7 +87,7 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
 
   <section class="section" id="araclar-kul" aria-labelledby="araclar-kul-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="araclar-kul-h">Hangi oyunu oynasam? <span class="muted">İki küçük araç, tıkla ve aç.</span></h2></div>
+      <div class="section-head"><h2 id="araclar-kul-h">Hangi oyunu oynasam? <span class="muted">4 soruda sana uygun oyunu bul.</span></h2></div>
       <div class="arac-kartlar">
         <details class="arac-kart" id="oner">
           <summary><span class="arac-kart__ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span><span class="arac-kart__metin"><b>Bana RPG öner</b><span>4 soruda sana uyan 3 oyun</span></span><span class="arac-kart__git">Başla</span></summary>
