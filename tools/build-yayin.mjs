@@ -643,6 +643,7 @@ const profilGovde = `  <style>
           <p class="t-small muted" style="margin:0;">Tarayıcı önbelleğin silinse bile karakterlerini, Masa Çantam'ı, Büyü Kitabı'nı ve Bestiyer desteni tek bir <code>RPGC1-...</code> koduyla geri getirebilir ya da arkadaşına paylaşabilirsin.</p>
           <div class="btn-row">
             <button type="button" class="btn btn--primary" id="pr-kod-uret">Build Kodu Üret &amp; Kopyala</button>
+            <button type="button" class="btn btn--secondary" id="pr-kod-link">Paylaşım Linki Kopyala</button>
             <button type="button" class="btn btn--secondary" id="pr-kod-yukle">Yapıştırılan Kodu Yükle</button>
           </div>
           <label class="t-small muted" for="pr-kod-alan">Build / Yedek Kodu</label>

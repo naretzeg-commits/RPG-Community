@@ -155,10 +155,29 @@ $('pr-kod-uret')?.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(r.kod); $('pr-durum').textContent = `✓ Build kodu (${r.gruplar} veri grubu) üretildi ve panoya kopyalandı!`; }
   catch { $('pr-durum').textContent = `✓ Build kodu üretildi (${r.kod.length} karakter) — kutudan kopyalayabilirsin.`; }
 });
-$('pr-kod-yukle')?.addEventListener('click', async () => {
-  const r = await buildKoduYukle($('pr-kod-alan')?.value || '');
-  $('pr-durum').textContent = r.mesaj;
-  if (r.ok) profilCiz(aktifKullanici());
+$('pr-kod-link')?.addEventListener('click', async () => {
+  const r = await buildKoduUret();
+  if (!r.ok) { $('pr-durum').textContent = r.mesaj; return; }
+  if ($('pr-kod-alan')) $('pr-kod-alan').value = r.kod;
+  const link = `${location.origin}${location.pathname}#kod=${r.kod}`;
+  try { await navigator.clipboard.writeText(link); $('pr-durum').textContent = '✓ Paylaşılabilir Build Linki panoya kopyalandı! Arkadaşına atabilirsin.'; }
+  catch { $('pr-durum').textContent = 'Link hazır — kodu kutudan kopyalayabilirsin.'; }
 });
+$('pr-kod-yukle')?.addEventListener('click', async () => {
+  const ham = ($('pr-kod-alan')?.value || '').trim();
+  const kod = ham.includes('#kod=') ? ham.split('#kod=').pop() : ham;
+  const r = await buildKoduYukle(kod);
+  $('pr-durum').textContent = r.mesaj;
+  if (r.ok) {
+    if (location.hash.startsWith('#kod=')) history.replaceState(null, '', location.pathname);
+    profilCiz(aktifKullanici());
+  }
+});
+
+if (location.hash.startsWith('#kod=RPGC')) {
+  const gelen = decodeURIComponent(location.hash.slice(5));
+  if ($('pr-kod-alan')) $('pr-kod-alan').value = gelen;
+  if ($('pr-durum')) $('pr-durum').textContent = 'Paylaşılan Build Kodu algılandı! Yüklemek için aşağıdaki "Yapıştırılan Kodu Yükle" butonuna bas.';
+}
 
 bulutDurumDinle(profilCiz);

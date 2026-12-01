@@ -671,7 +671,7 @@ function modalCiz() {
         <button type="button" class="bh-oauth bh-oauth--discord" data-bh-giris="discord">${DISCORD_SVG} Discord ile Devam Et</button>
         <button type="button" class="bh-oauth bh-oauth--google" data-bh-giris="google">${GOOGLE_SVG} Google (Gmail) ile Devam Et</button>
       </div>
-      <div class="bh-islem"><a href="${esc(kok)}profil/">Giriş yapmadan yerel profilime bak</a></div>
+      <div class="bh-islem"><a href="${esc(kok)}profil/">Yerel Profil / Build Kodu</a><button type="button" data-bh-act="kod">Build Kodu Kopyala</button></div>
       <p class="bh-durum" id="bh-durum" role="status"></p>`;
     return;
   }
@@ -735,7 +735,13 @@ function modalKur() {
     }
     const act = e.target.closest('[data-bh-act]')?.dataset.bhAct;
     if (act === 'kaydet') await bulutaKaydet(false);
-    else if (act === 'png') oyuncuKartiPngIndir();
+    else if (act === 'png') await oyuncuKartiPngIndir();
+    else if (act === 'kod') {
+      const r = await buildKoduUret();
+      if (!r.ok) { durumYaz(r.mesaj); return; }
+      try { await navigator.clipboard.writeText(r.kod); durumYaz(`✓ Build kodu (${r.gruplar} grup) kopyalandı!`); }
+      catch { durumYaz(r.kod.slice(0, 48) + '...'); }
+    }
     else if (act === 'cikis') await cikisYap();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal?.classList.remove('acik'); });

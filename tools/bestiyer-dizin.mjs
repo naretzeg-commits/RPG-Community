@@ -24,7 +24,7 @@ export const MITOLOJI_OZET = {
   'Afrika': 'Batı, Orta, Doğu ve Güney Afrika sözlü geleneğinden 10 varlık: Anansi, Grootslang, Tikoloshe, Asanbosam, Popobawa ve dahası.',
   'Maya': 'Yucatán ormanları ve Popol Vuh destanından Camazotz, Alux, Xtabay, Balam ve Zipacna.',
   'Aztek': 'Tenochtitlan göl ve gök mitolojisinden Quetzalcoatl Elçisi, Ahuizotl, Cipactli, Chaneque ve Tzitzimime.',
-  'Klasik Fantastik': 'Masaüstü FRP zindanlarının vazgeçilmez klasikleri: Goblin, Ork, Ogre, İskelet, Zombi, Trol, Mimic, Lich ve Kan Tazısı (SRD 5.1 uyumlu).',
+  'Klasik Fantastik': 'Masaüstü FRP zindanlarının vazgeçilmez klasikleri: Kızıl Ejderha, Lich, Vampir, Trol, Ogre, Mimic, Kan Tazısı, Ork, İskelet, Zombi, Goblin ve Kobold (SRD 5.1 uyumlu).',
 };
 
 const MIT_KAPAK_ES = {
@@ -64,7 +64,7 @@ ${cekirdek(v)}
 ${yetenek(v)}
 ${(v.istatistik.ozellikler ?? []).slice(0, 2).map(([a, m]) => `<p><b>${esc(a)}.</b> ${esc(m)}</p>`).join('')}
 </div>`;
-  const satir = (v) => `<li data-ad="${esc(v.ad.toLocaleLowerCase('tr'))}" data-zorluk="${zNum(v)}" data-mitoloji="${esc(v.mitoloji || 'Türk')}" data-cevre="${esc(v.cevre || 'Bozkır')}"><span class="rows__name"><a href="${v.slug}/">${esc(v.ad)}</a></span><p>${esc(v.ozet)}</p><span class="rows__value">Zorluk ${zorluk(v.istatistik)}</span></li>`;
+  const satir = (v) => `<li data-ad="${esc((v.ad + (v.en ? ' ' + v.en : '')).toLocaleLowerCase('tr'))}" data-zorluk="${zNum(v)}" data-mitoloji="${esc(v.mitoloji || 'Türk')}" data-cevre="${esc(v.cevre || 'Bozkır')}"><span class="rows__name"><a href="${v.slug}/">${esc(v.ad)}${v.en && v.en.toLowerCase() !== v.ad.toLowerCase() ? ` <span class="muted">(${esc(v.en)})</span>` : ''}</a></span><p>${esc(v.ozet)}</p><span class="rows__value">Zorluk ${zorluk(v.istatistik)}</span></li>`;
 
   const mitolojiler = [...new Set(varliklar.map((v) => v.mitoloji || 'Türk'))];
   const cevreler = [...new Set(varliklar.map((v) => v.cevre || 'Bozkır'))].sort((a, b) => a.localeCompare(b, 'tr'));

@@ -176,6 +176,25 @@ function sistemDonusturucuKur() {
   const sgn = (n) => (n >= 0 ? `+${n}` : String(n));
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+  // Gerçek Özellikler ve Eylemleri DOM'dan oku ki dönüşüm jenerik olmasın
+  const ozellikler = [];
+  const eylemler = [];
+  let bolum = '';
+  for (const el of sb.children) {
+    if (el.tagName === 'H3') {
+      const h = el.textContent.toLowerCase();
+      bolum = h.includes('özellik') ? 'oz' : h.includes('eylem') ? 'ey' : '';
+    } else if (el.tagName === 'P' && bolum) {
+      const bEl = el.querySelector('b, strong');
+      if (!bEl) continue;
+      const isim = bEl.textContent.replace(/\.$/, '').trim();
+      const acik = el.textContent.replace(bEl.textContent, '').trim();
+      if (isim) (bolum === 'oz' ? ozellikler : eylemler).push({ isim, acik });
+    }
+  }
+  const saldirilar = eylemler.filter((e) => !/çoklu saldırı/i.test(e.isim)).slice(0, 3);
+  const anaSaldiri = saldirilar[0]?.isim || 'Vuruş';
+
   const orijinal = [...sb.children];
   const bar = document.createElement('div');
   bar.className = 'hz-sys';
@@ -193,9 +212,11 @@ function sistemDonusturucuKur() {
   const conv = document.createElement('div');
   conv.className = 'hz-conv';
   conv.hidden = true;
+  let sonKopyaMetin = '';
 
   const uret = (sys) => {
     const lvl = Math.max(-1, Math.min(20, Math.round(cr)));
+    const kopyaBar = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1);"><span class="t-small muted">5e (CR ${cr}) → otomatik uyarlama</span><button type="button" class="hz-sys__btn" data-hz-kopya>Discord'a Kopyala</button></div>`;
     if (sys === 'pf2e') {
       const pfAc = Math.round(14 + lvl * 1.45);
       const pfHp = Math.max(8, Math.round(hp * 1.15));
@@ -205,6 +226,14 @@ function sistemDonusturucuKur() {
       const ref = Math.round(4 + lvl * 1.3 + mod(cev) * 0.5);
       const will = Math.round(4 + lvl * 1.3 + mod(bil) * 0.5);
       const algi = Math.round(5 + lvl * 1.4 + mod(bil) * 0.5);
+      const eylemHtml = (saldirilar.length ? saldirilar : [{ isim: 'Vuruş', acik: '' }]).map((s, idx) => {
+        const ozel = /\(5–6\)|koni|hat|yarıçap/i.test(s.isim + ' ' + s.acik);
+        const simge = ozel ? '[◆◆]' : '[◆]';
+        const vAtk = idx === 0 ? pfAtk : Math.max(4, pfAtk - 1);
+        return `<p style="margin:0;"><b>${simge} ${esc(s.isim)}:</b> ${ozel ? `ZD ${14 + Math.round(lvl * 1.35)} kurtarma · ${esc(s.acik.slice(0, 120))}` : `<button type="button" class="hz-zar" data-hz-zar="1d20${sgn(vAtk)}" data-hz-ad="${esc(ad)} · ${esc(s.isim)}">${sgn(vAtk)}</button> isabet · Hasar: <button type="button" class="hz-zar" data-hz-zar="${pfDmg}" data-hz-ad="${esc(s.isim)} Hasar">${pfDmg}</button>`}</p>`;
+      }).join('');
+      const ozHtml = ozellikler.slice(0, 2).map((o) => `<p style="margin:0;"><b>[Pasif] ${esc(o.isim)}:</b> ${esc(o.acik.slice(0, 140))}</p>`).join('');
+      sonKopyaMetin = `**${ad}** — Pathfinder 2e (Yaratık ${lvl})\nZS ${pfAc} · CP ${pfHp} · Algı ${sgn(algi)}\nDay ${sgn(fort)} · Ref ${sgn(ref)} · İrd ${sgn(will)}\n${(saldirilar.length ? saldirilar : [{ isim: 'Vuruş' }]).map((s) => `• ${s.isim}: ${sgn(pfAtk)} (${pfDmg})`).join('\n')}${ozellikler.length ? '\n' + ozellikler.slice(0, 2).map((o) => `• ${o.isim}: ${o.acik.slice(0, 120)}`).join('\n') : ''}`;
       return `
         <p style="margin:0;"><b>${esc(ad)}</b> · <b>Yaratık ${lvl}</b> <span class="muted">(${esc(tur)})</span></p>
         <div class="hz-conv__grid">
@@ -213,8 +242,7 @@ function sistemDonusturucuKur() {
           <div class="hz-conv__kutu"><b><button type="button" class="hz-zar" data-hz-zar="1d20${sgn(algi)}" data-hz-ad="${esc(ad)} · Algı">${sgn(algi)}</button></b><span>Algı (İnisiyatif)</span></div>
         </div>
         <p style="margin:0;"><b>Kurtarmalar:</b> Day <button type="button" class="hz-zar" data-hz-zar="1d20${sgn(fort)}" data-hz-ad="Dayanıklılık">${sgn(fort)}</button> · Ref <button type="button" class="hz-zar" data-hz-zar="1d20${sgn(ref)}" data-hz-ad="Refleks">${sgn(ref)}</button> · İrd <button type="button" class="hz-zar" data-hz-zar="1d20${sgn(will)}" data-hz-ad="İrade">${sgn(will)}</button></p>
-        <p style="margin:0;"><b>[◆] Vuruş:</b> <button type="button" class="hz-zar" data-hz-zar="1d20${sgn(pfAtk)}" data-hz-ad="${esc(ad)} · PF2e Vuruş">${sgn(pfAtk)}</button> isabet · Hasar: <button type="button" class="hz-zar" data-hz-zar="${pfDmg}" data-hz-ad="${esc(ad)} · Hasar">${pfDmg}</button></p>
-        <p class="t-small muted" style="margin:0;">D&amp;D 5e (Zorluk ${cr}) değerlerinden Pathfinder 2e Remaster eğrisine otomatik uyarlandı.</p>`;
+        ${ozHtml}${eylemHtml}${kopyaBar}`;
     }
     if (sys === 'cairn') {
       const cHp = Math.max(3, Math.min(24, Math.round(cr * 1.4 + 3)));
@@ -223,30 +251,35 @@ function sistemDonusturucuKur() {
       const cDex = Math.min(18, Math.max(6, Math.round(cev * 0.78)));
       const cWil = Math.min(18, Math.max(6, Math.round(Math.max(bil, kar) * 0.78)));
       const cDmg = cr >= 10 ? '1d12' : cr >= 5 ? '1d10' : cr >= 2 ? '1d8' : '1d6';
+      const ozetOz = ozellikler[0] ? `<b>${esc(ozellikler[0].isim)}:</b> ${esc(ozellikler[0].acik.slice(0, 150))}` : 'Hedef GÜÇ kurtarmasını başaramazsa savrulur veya ağır yaralanır.';
+      sonKopyaMetin = `**${ad}** — Cairn / OSR\n${cHp} CP · ${cArm} Zırh · GÜÇ ${cStr}, ÇEV ${cDex}, İRD ${cWil}\nSaldırı: ${anaSaldiri} (${cDmg})${ozellikler[0] ? `\nÖzel: ${ozellikler[0].isim} — ${ozellikler[0].acik.slice(0, 140)}` : ''}`;
       return `
         <p style="margin:0;"><b>${esc(ad)}</b> · Cairn / OSR Uyarlaması</p>
         <div class="hz-conv__grid">
           <div class="hz-conv__kutu"><b>${cHp} CP</b><span>Koruma</span></div>
           <div class="hz-conv__kutu"><b>${cArm} Zırh</b><span>Hasar Azaltma</span></div>
-          <div class="hz-conv__kutu"><b><button type="button" class="hz-zar" data-hz-zar="${cDmg}" data-hz-ad="${esc(ad)} · Cairn Hasar">${cDmg}</button></b><span>Saldırı Zarı</span></div>
+          <div class="hz-conv__kutu"><b><button type="button" class="hz-zar" data-hz-zar="${cDmg}" data-hz-ad="${esc(ad)} · ${esc(anaSaldiri)}">${cDmg}</button></b><span>${esc(anaSaldiri)}</span></div>
         </div>
         <p style="margin:0;"><b>Özellikler:</b> GÜÇ ${cStr} · ÇEV ${cDex} · İRD ${cWil} <span class="muted">(Kurtarma: <button type="button" class="hz-zar" data-hz-zar="1d20" data-hz-ad="Cairn Kurtarma">d20 ≤ değer</button>)</span></p>
-        <p style="margin:0;"><b>Kritik Hasar:</b> Hedef GÜÇ kurtarmasını başaramazsa savrulur, sersemler veya lanet/zehir etkisi altına girer.</p>`;
+        <p style="margin:0;"><b>Kritik Hasar / Özellik:</b> ${ozetOz}</p>${kopyaBar}`;
     }
     if (sys === 'fate') {
       const tepe = cr >= 10 ? 5 : cr >= 5 ? 4 : cr >= 2 ? 3 : 2;
       const stres = cr >= 8 ? '☐ ☐ ☐ ☐' : cr >= 3 ? '☐ ☐ ☐' : '☐ ☐';
       const kosul = cr >= 6 ? 'Hafif (-2), Orta (-4), Ağır (-6)' : 'Hafif (-2), Orta (-4)';
+      const ekYon = ozellikler.slice(0, 2).map((o) => `[${o.isim}]`).join(' · ') || `[${anaSaldiri} Ustası]`;
+      const dublor = saldirilar[0] ? `${saldirilar[0].isim}: ${saldirilar[0].acik.slice(0, 110)} (+2 bonus)` : 'İmza saldırısında +2 bonus';
+      sonKopyaMetin = `**${ad}** — Fate Condensed\nYüksek Kavram: ${ad} (${tur})\nYönler: ${ekYon}\nZirve +${tepe} · Stres ${stres} · Sonuçlar: ${kosul}\nDublör: ${dublor}`;
       return `
         <p style="margin:0;"><b>${esc(ad)}</b> · Fate Condensed Uyarlaması</p>
-        <p style="margin:0;"><b>Yüksek Kavram:</b> ${esc(ad)} (${esc(tur || 'Kadim Varlık')})<br><b>Sorun:</b> Efsanevi zayıflığı veya doğasına bağlı takıntısı</p>
+        <p style="margin:0;"><b>Yüksek Kavram:</b> ${esc(ad)} (${esc(tur || 'Kadim Varlık')})<br><b>Ek Yönler:</b> ${esc(ekYon)}</p>
         <div class="hz-conv__grid">
           <div class="hz-conv__kutu"><b>+${tepe}</b><span>Zirve Yetenek</span></div>
           <div class="hz-conv__kutu"><b>+${tepe - 1} / +${Math.max(1, tepe - 2)}</b><span>İkincil</span></div>
           <div class="hz-conv__kutu"><b>${stres}</b><span>Stres Kutuları</span></div>
         </div>
         <p style="margin:0;"><b>Sonuçlar:</b> ${kosul}</p>
-        <p style="margin:0;"><b>Dublör (Stunt):</b> Kendi ortamında veya imza saldırısında +2 bonus alır (<button type="button" class="hz-zar" data-hz-zar="4d3-8+${tepe}" data-hz-ad="${esc(ad)} · Fate Zarı">4dF+${tepe} At</button>).</p>`;
+        <p style="margin:0;"><b>Dublör (Stunt):</b> ${esc(dublor)} (<button type="button" class="hz-zar" data-hz-zar="4d3-8+${tepe}" data-hz-ad="${esc(ad)} · Fate Zarı">4dF+${tepe} At</button>)</p>${kopyaBar}`;
     }
     // Call of Cthulhu 7e
     const str7 = Math.min(180, guc * 5);
@@ -257,17 +290,31 @@ function sistemDonusturucuKur() {
     const hp7 = Math.max(6, Math.floor((con7 + siz7) / 10));
     const mp7 = Math.max(4, Math.floor(pow7 / 5));
     const kavga = Math.min(95, Math.max(35, 35 + Math.round(cr * 4)));
+    const db = str7 + siz7 >= 205 ? '+2d6' : str7 + siz7 >= 165 ? '+1d6' : str7 + siz7 >= 125 ? '+1d4' : '0';
     const san = cr >= 10 ? '1d6 / 1d20' : cr >= 4 ? '1d4 / 1d10' : '1 / 1d6';
+    const zrh7 = ac >= 18 ? '6 puan (doğal)' : ac >= 15 ? '4 puan' : ac >= 13 ? '2 puan' : 'Yok';
+    sonKopyaMetin = `**${ad}** — Call of Cthulhu 7e\nSTR ${str7} CON ${con7} SIZ ${siz7} DEX ${dex7} INT ${zek * 5} POW ${pow7}\nCP ${hp7} · BP ${mp7} · Hasar Bonusu ${db} · Zırh: ${zrh7}\n${anaSaldiri}: %${kavga} (1d6${db === '0' ? '' : db}) · Kaçınma: %${Math.floor(dex7 / 2)} · SAN: ${san}`;
     return `
       <p style="margin:0;"><b>${esc(ad)}</b> · Call of Cthulhu 7e Uyarlaması</p>
       <div class="hz-conv__grid">
         <div class="hz-conv__kutu"><b>CP ${hp7} · BP ${mp7}</b><span>Can &amp; Büyü Puanı</span></div>
-        <div class="hz-conv__kutu"><b><button type="button" class="hz-zar" data-hz-zar="1d100" data-hz-ad="${esc(ad)} · Dövüş (%${kavga})">%${kavga}</button></b><span>Dövüş (d100 ≤)</span></div>
+        <div class="hz-conv__kutu"><b><button type="button" class="hz-zar" data-hz-zar="1d100" data-hz-ad="${esc(ad)} · ${esc(anaSaldiri)} (%${kavga})">%${kavga}</button></b><span>${esc(anaSaldiri)} (d100 ≤)</span></div>
         <div class="hz-conv__kutu"><b>${san}</b><span>Akıl Sağlığı (SAN)</span></div>
       </div>
-      <p style="margin:0;"><b>STR</b> ${str7} · <b>CON</b> ${con7} · <b>SIZ</b> ${siz7} · <b>DEX</b> ${dex7} · <b>INT</b> ${zek * 5} · <b>POW</b> ${pow7}</p>
-      <p style="margin:0;"><b>Kaçınma:</b> <button type="button" class="hz-zar" data-hz-zar="1d100" data-hz-ad="${esc(ad)} · Kaçınma">%${Math.floor(dex7 / 2)}</button> · <b>Zırh:</b> ${ac >= 16 ? '4 puan (doğal)' : ac >= 13 ? '2 puan' : 'Yok'}</p>`;
+      <p style="margin:0;"><b>STR</b> ${str7} · <b>CON</b> ${con7} · <b>SIZ</b> ${siz7} · <b>DEX</b> ${dex7} · <b>INT</b> ${zek * 5} · <b>POW</b> ${pow7} · <b>DB</b> ${db}</p>
+      <p style="margin:0;"><b>Kaçınma:</b> <button type="button" class="hz-zar" data-hz-zar="1d100" data-hz-ad="${esc(ad)} · Kaçınma">%${Math.floor(dex7 / 2)}</button> · <b>Zırh:</b> ${zrh7}</p>
+      ${ozellikler[0] ? `<p style="margin:0;"><b>Özel Yetenek (${esc(ozellikler[0].isim)}):</b> ${esc(ozellikler[0].acik.slice(0, 140))}</p>` : ''}${kopyaBar}`;
   };
+
+  conv.addEventListener('click', async (e) => {
+    const kb = e.target.closest('[data-hz-kopya]');
+    if (!kb || !sonKopyaMetin) return;
+    try {
+      await navigator.clipboard.writeText(sonKopyaMetin);
+      kb.textContent = '✓ Kopyalandı';
+      setTimeout(() => { kb.textContent = "Discord'a Kopyala"; }, 2000);
+    } catch {}
+  });
 
   bar.addEventListener('click', (e) => {
     const b = e.target.closest('[data-sys]');
