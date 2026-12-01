@@ -799,7 +799,7 @@ const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos',
 const MEV=m=>m<2||m==11?'Kış':m<5?'İlkbahar':m<8?'Yaz':'Sonbahar';
 function dt(r){const t=(r.tn-1)*r.tu+r.b.m,y=r.b.y+Math.floor(t/12),m=((t%12)+12)%12;return{s:`${AY[m]} ${y<0?'MÖ '+(-y):y}`,m:MEV(m)}}
 
-const PK={orta:{n:'Orta Çağ',p:'akçe',m:['Köylü milisi 20 (gider 1)','Okçu 35 (gider 2)','Ağır piyade 60 (gider 3)','Atlı savaşçı 90 (gider 5)','Kuşatma kulesi 400','Çiftlik 150 (gelir +15)','Pazar yeri 300 (gelir +30)','Kale 800 (gider 20)']},antik:{n:'Antik Çağ',p:'denarius',m:['Yardımcı piyade 25 (gider 1)','Hafif okçu 40 (gider 2)','Lejyoner 70 (gider 4)','Süvari 110 (gider 6)','Mancınık 500','Tarla 180 (gelir +18)','Liman 600 (gelir +50)','Surlu kamp 700 (gider 15)']},selcuklu:{n:'Anadolu Selçuklu (12–13. yy)',p:'dirhem',m:['Türkmen atlı okçusu 75 (gider 4)','İkta sipahisi 110 (gider 6)','Gulam ağır süvarisi 180 (gider 10)','Kale muhafızı 50 (gider 2)','Mancınık takımı 450 (gider 12)','Kervansaray 400 (gelir +45)','Medrese 350 (gider 15)','Bedesten 550 (gelir +60)']},balkan:{n:'Balkanlar (14. Yüzyıl)',p:'akçe',m:['Azap piyadesi 30 (gider 2)','Voynuk mızraklısı 55 (gider 3)','Akıncı hafif süvarisi 85 (gider 5)','Zırhlı şövalye 160 (gider 9)','Havan / kuşatma topu 650 (gider 18)','Nehir geçidi gümrüğü 320 (gelir +35)','Maden ocağı 500 (gelir +55)','Hisar 900 (gider 25)']},osmanli:{n:'Osmanlı Klasik Dönem (16. yy)',p:'akçe',m:['Yeniçeri ortası 190 (gider 12)','Tımarlı sipahi 110 (gider 5)','Topçu bölüğü 320 (gider 14)','Kadırga 750 (gider 25)','Tersane 950 (gider 30)','Kapalıçarşı 650 (gelir +75)','Kervan yolu hanı 420 (gelir +45)','Sınır kalesi 1100 (gider 30)']},ww1:{n:'I. Dünya Savaşı (1910–1918)',p:'Dolar',m:['10.000 Piyade 1.500.000','10.000 Süvari 2.000.000','10.000 Seferberlik 500.000','100 Obüs 150.000 SÜ','100 Sahra Topu 30.000 SÜ','100 Makinalı Tüfek 10.000 SÜ','100 Avcı Uçağı 100.000 SÜ','100 Bombardıman Uçağı 150.000 SÜ','100 Zırhlı Araç 150.000 SÜ','Hafif Sanayi Binası 5.000.000 (gelir +1.000.000)','Ağır Sanayi Binası 12.500.000 (+20.000 SÜ)','Dretnot 20.000.000 (gider 1.000.000)','Savaş Kruvazörü 20.000.000 (gider 800.000)','Muhrip 1.000.000 (gider 50.000)','Denizaltı 500.000 (gider 25.000)','I. Seviye Fort 10.000.000','II. Seviye Fort 10.000.000']},modern:{n:'Modern / Soğuk Savaş',p:'milyon $',m:['Piyade taburu 50 (gider 4)','Mekanize tugay 180 (gider 14)','Hava filosu 420 (gider 30)','Fırkateyn 600 (gider 40)','Radar ve hava savunma üssü 350 (gider 15)','Sanayi bölgesi 500 (gelir +65)','Rafineri 650 (gelir +85)','Ticaret limanı 800 (gelir +100)']},postapok:{n:'Post-Apokaliptik',p:'hurda',m:['Gözcü mangası 25 (gider 2)','Zırhlı araç konvoyu 140 (gider 10)','Tüfekli milis 60 (gider 4)','Hurda atölyesi 220 (gelir +25)','Su arıtma tesisi 300 (gelir +35)','Güneş paneli tarlası 260 (gelir +30)','Yeraltı sığınağı 500 (gider 12)','Takas pazarı 350 (gelir +40)']},uzay:{n:'Bilimkurgu / Uzay',p:'kredi',m:['Koloni milisi 40 (gider 2)','Zırhlı piyade mangası 120 (gider 6)','Keşif korveti 600 (gider 25)','Fırkateyn 1400 (gider 60)','Yörünge savunma bataryası 800 (gider 20)','Asteroit maden istasyonu 700 (gelir +80)','Ticaret limanı 1100 (gelir +120)','Araştırma üssü 900 (gider 30)']},super:{n:'Süper Kahraman / Aksiyon (1d20 + Stat)',p:'puan',m:['Viltrum (+Fiziksel Saldırı)','Superalien (+Fiziksel/Enerji Saldırı)','Superhuman (+Fiziksel Saldırı)','Canavar (+Can, +Savunma, -Saldırı)','Madde Manipülasyonu (+Enerji Saldırı/Savunma, -Can)','Telekinetik (+Telekinetik Saldırı)','Speedster (+Kombat Hızı, +Koşma, -Can)','Şekil Değiştiren (+Fiziksel, +Can, -Hız)','Teknolojik (+Enerji Saldırı)','Saydam (+Zırh)']}};
+const PK={orta:{n:'Orta Çağ / Feodal (Hanedan & Krallık)',p:'akçe',m:['Köylü milisi 20 (gider 1)','Okçu 35 (gider 2)','Ağır piyade 60 (gider 3)','Atlı şövalye / süvari 95 (gider 5)','Kuşatma kulesi 400','Çiftlik 150 (gelir +15)','Pazar yeri 300 (gelir +30)','Kale / Hisar 800 (gider 20)']},antik:{n:'Antik Çağ',p:'denarius',m:['Yardımcı piyade 25 (gider 1)','Hafif okçu 40 (gider 2)','Lejyoner 70 (gider 4)','Süvari 110 (gider 6)','Mancınık 500','Tarla 180 (gelir +18)','Liman 600 (gelir +50)','Surlu kamp 700 (gider 15)']},selcuklu:{n:'Anadolu Selçuklu (12–13. yy)',p:'dirhem',m:['Türkmen atlı okçusu 75 (gider 4)','İkta sipahisi 110 (gider 6)','Gulam ağır süvarisi 180 (gider 10)','Kale muhafızı 50 (gider 2)','Mancınık takımı 450 (gider 12)','Kervansaray 400 (gelir +45)','Medrese 350 (gider 15)','Bedesten 550 (gelir +60)']},balkan:{n:'Balkanlar (14. Yüzyıl)',p:'akçe',m:['Azap piyadesi 30 (gider 2)','Voynuk mızraklısı 55 (gider 3)','Akıncı hafif süvarisi 85 (gider 5)','Zırhlı şövalye 160 (gider 9)','Havan / kuşatma topu 650 (gider 18)','Nehir geçidi gümrüğü 320 (gelir +35)','Maden ocağı 500 (gelir +55)','Hisar 900 (gider 25)']},osmanli:{n:'Osmanlı Klasik Dönem (16. yy)',p:'akçe',m:['Yeniçeri ortası 190 (gider 12)','Tımarlı sipahi 110 (gider 5)','Topçu bölüğü 320 (gider 14)','Kadırga 750 (gider 25)','Tersane 950 (gider 30)','Kapalıçarşı 650 (gelir +75)','Kervan yolu hanı 420 (gelir +45)','Sınır kalesi 1100 (gider 30)']},cephe20:{n:'20. Yüzyıl / Cephe Savaşı',p:'altın / fon',m:['Piyade tümeni 150 (gider 12)','Süvari / keşif tugayı 200 (gider 16)','Sahra topçu bataryası 220 (gider 15)','Ağır obüs / zırhlı birlik 450 (gider 30)','Hava filosu 380 (gider 25)','Savaş gemisi / kruvazör 900 (gider 50)','Hafif sanayi 500 (gelir +80)','Ağır sanayi 1100 (gelir +160)','Tahkimat / fort 600 (gider 15)']},zombi:{n:'Zombi / Kıyamet Hayatta Kalma',p:'erzak',m:['Gözcü / keşifçi 20 (gider 2)','Silahlı muhafız 45 (gider 4)','Sıhhiye / tamirci 55 (gider 3)','Zırhlı araç / konvoy 180 (gider 12)','Barikat ve gözetleme kulesi 120 (gider 4)','Sera / tarım alanı 220 (gelir +35)','Su arıtma ve jeneratör 260 (gelir +30)','Revir ve ilaç deposu 200 (gider 8)','Radyo istasyonu 160 (gider 5)']},modern:{n:'Modern / Soğuk Savaş',p:'milyon $',m:['Piyade taburu 50 (gider 4)','Mekanize tugay 180 (gider 14)','Hava filosu 420 (gider 30)','Fırkateyn 600 (gider 40)','Radar ve hava savunma üssü 350 (gider 15)','Sanayi bölgesi 500 (gelir +65)','Rafineri 650 (gelir +85)','Ticaret limanı 800 (gelir +100)']},super:{n:'Süper Kahraman / Anime Aksiyon',p:'puan',m:['Yakın Dövüş / Güç Arketipi (+Saldırı)','Enerji / Büyü Arketipi (+Menzilli Saldırı)','Hız / Refleks Arketipi (+İnisiyatif & Hareket)','Tank / Savunma Arketipi (+Zırh & Can)','Stratejist / Teknoloji Arketipi (+Ekipman & Destek)']},uzay:{n:'Bilimkurgu / Uzay',p:'kredi',m:['Koloni milisi 40 (gider 2)','Zırhlı piyade mangası 120 (gider 6)','Keşif korveti 600 (gider 25)','Fırkateyn 1400 (gider 60)','Yörünge savunma bataryası 800 (gider 20)','Asteroit maden istasyonu 700 (gelir +80)','Ticaret limanı 1100 (gelir +120)','Araştırma üssü 900 (gider 30)']}};
 const EX={taraf:'Konudaki gerçek tarafları ve liderlerini gerçek adlarıyla yaz. Taraf 1 gibi yer tutucu kullanma. Her taraf için lider, kültür, hedef, güçlü yan, zayıf yan ve başlangıç gücünü yaz.',kaynak:'Her tarafın gerçek birlik türlerini, sayılarını ve kaynaklarını sayılarla yaz. Boş alan bırakma.',market:'Dönemine ve kültürlerine uygun gerçek birim ve yapı adlarıyla, fiyat ve gider/gelir değerleriyle yaz.',denge:'Tarafları gerçek adlarıyla puanla ve gerekçelerini yaz.',lore:'Kullanıcının yazdığı hikâyeyi koruyarak genişlet.'};
 const SEC={ulke:[['lore','Senaryo ve lore'],['sd','Taraflar'],['denge','Güç dengesi'],['kural','Kural kitapçığı'],['mk','Market'],['reform','Reformlar'],['sm','Sonuç Masası'],['zc','Zaman çizelgesi']],
 karakter:[['lore','Senaryo ve lore'],['kart','Karakter kartı'],['stat','Stat ve yetenekler'],['npc','NPC listesi'],['sahne','Sahneler ve olay kancaları'],['kural','Kurallar'],['market','Dükkân ve eşyalar'],['zc','Zaman çizelgesi']]};
@@ -855,13 +855,13 @@ return`<div style="margin-top:40px; padding-top:24px; border-top:1px solid var(-
 <div class="soc">${L('https://www.instagram.com/abdullahzubeyrakyuz','#E4405F','Instagram','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor"/>')}${L('https://www.facebook.com/share/1dTmutGDMK/','#1877F2','Facebook','<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>')}${L('https://steamcommunity.com/profiles/76561198391531682/','#66c0f4','Steam','<circle cx="15.5" cy="8.5" r="4.5"/><circle cx="7.5" cy="16.5" r="3"/><line x1="9.7" y1="14.2" x2="12.6" y2="11.4"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/>')}</div>
 <p class="mut" style="font-size:0.8rem; margin:0 0 20px;">Bana ulaşmak için ikonlara dokun.</p></div>`}
 const RP_ARACLAR=[
-['kriz','fa-bolt','Kriz Üretici','İsyan, kıtlık, diplomasi ve saray krizi üret'],
-['iliski','fa-diagram-project','İlişki Matrisi','Devlet ve fraksiyon ilişkileri + canlı SVG ağı'],
+['kriz','fa-bolt','Kriz & Olay','Evrene göre (GoT, Zombi, Savaş, Bilimkurgu) turluk kriz'],
+['iliski','fa-diagram-project','İlişki Matrisi','Devlet, hanedan ve grup ilişkileri + canlı SVG ağı'],
 ['soy','fa-sitemap','Soy Ağacı','Hanedan, veliaht ve aile bağları + canlı SVG'],
-['bolge','fa-map-location-dot','Bölge & Cephe','Eyalet, sınır, tahkimat ve ikmal limiti defteri'],
-['cephe','fa-calculator','Puanlı Cephe','WW1 / Modern ordu puanı ve kayıp hesaplayıcı'],
-['duello','fa-fist-raised','Karakter Düellosu','1d20+Stat savaş, 2v1–5v1 ve 4 zarlık rakip üretici'],
-['sablon','fa-comments','Discord & Şablonlar','Sunucu kurulumu, RP ilanı, hamle ve ferman']
+['bolge','fa-map-location-dot','Bölge & Cephe','Eyalet, yerleşim, tahkimat ve ikmal limiti defteri'],
+['cephe','fa-calculator','Ordu & Cephe','Orta Çağ, 20. yy ve Kıyamet için puanlı savaş hesabı'],
+['duello','fa-fist-raised','Karakter Düellosu','Her evrene uyarlanabilir 1d20+Stat savaş ve rakip üretici'],
+['sablon','fa-comments','Discord & Şablonlar','Sunucu kurulumu, RP ilanı, tur hamlesi ve ferman']
 ];
 function home(){const g=!S.seen;return`<h1 class="title-glow"><i class="fa-solid fa-dragon" style="color:var(--mut); font-size:3rem; vertical-align:middle;"></i> RP Masası</h1><p class="mut" style="text-align:center; margin-bottom: 2rem;">Text RP'ler için tek çatı GM masası: taraflar, market, kriz, ilişki matrisi, soy ağacı ve cephe hesabı.</p>${S.rps.length&&(!S.bk||Date.now()-S.bk>2592e5)?`<div class="card" style="cursor:default; border-color:var(--bad);"><div class="b"><b><i class="fa-solid fa-clock-rotate-left"></i> Yedek zamanı.</b> ${S.bk?'Son yedek '+Math.floor((Date.now()-S.bk)/864e5)+' gün önce.':'Hiç yedek almadın.'} <button class="g" style="margin-left: 10px;" onclick="ex()"><i class="fa-solid fa-download"></i> Kayıtları indir</button></div></div>`:''}
 <div class="card" style="--c:var(--mut);cursor:default"><div class="b"><h2 onclick="S.seen=S.seen?0:1;sv();R()" style="cursor:pointer; display:flex; justify-content:space-between;"><span style="color:var(--mut)"><i class="fa-solid fa-circle-question"></i> Nasıl çalışır?</span> <i class="fa-solid ${g?'fa-chevron-down':'fa-chevron-right'}"></i></h2>${g?`<div class="step"><b><i class="fa-solid fa-gear"></i> Kur</b><span>RP türünü, konuyu ve ayarları seçersin.</span></div><div class="step"><b><i class="fa-solid fa-wand-magic-sparkles"></i> Üret</b><span>Belgeler hazır paketten ya da yapay zekâyla oluşur.</span></div><div class="step"><b><i class="fa-solid fa-chess-knight"></i> Yönet</b><span>Tur atlar, kriz/ilişki/soy ağacı ve cephe savaşlarını tek yerden yönetirsin.</span></div><div class="step"><b><i class="fa-solid fa-share-nodes"></i> Paylaş</b><span>Metni kopyalar, SVG veya JSON yedeğini indirirsin.</span></div><button class="g" style="width:100%; margin-top:10px;" onclick="S.seen=1;sv();R()">Anladım</button>`:''}</div></div>
@@ -1173,107 +1173,86 @@ const bn=(t,re)=>(t.sayac||[]).filter(z=>re.test(z.a.toLowerCase())).reduce((x,z
 const pe=v=>v.split('\n').map(l=>{const m=l.match(/^(.*?)[:\s]\s*([+-]?\d+(?:[.,]\d+)?)\s*$/);return m?{a:m[1].trim(),v:nz(m[2].replace(',','.'))}:null}).filter(Boolean);
 function smV(r){const k=V.sm||'w',sd=r.sd||[];return`<h2 style="margin-top:20px;">Sonuç Masası</h2><div class="tabs"><button class="${k=='w'?'on':''}" onclick="V.sm='w';R()"><i class="fa-solid fa-khanda"></i> Savaş</button><button class="${k=='p'?'on':''}" onclick="V.sm='p';R()"><i class="fa-solid fa-calculator"></i> Puanlı Cephe</button><button class="${k=='d'?'on':''}" onclick="V.sm='d';R()"><i class="fa-solid fa-fist-raised"></i> Karakter Düellosu</button><button class="${k=='r'?'on':''}" onclick="V.sm='r';R()"><i class="fa-solid fa-scroll"></i> Reform</button></div>${k=='w'?savV(r):k=='p'?puanSavV(r):k=='d'?duelloV(r):refV(r)}`}
 let PS=null;
+const PS_DONEM={
+  orta:{ad:'Orta Çağ / Fantastik (GoT, Selçuklu, Osmanlı)',b:[['Piyade',1],['Okçu',2],['Süvari',4],['Elit / Şövalye',8],['Kuşatma Aracı',120]],q:'Komutan Kalitesi',sav:[['Kale / Sur (+%35)',35],['Şehir (+%25)',25],['Nehir Geçidi (+%25)',25],['Dağ / Dar Geçit (+%25)',25]],sal:[['Kuşatma / Çevreleme (+%20)',20],['Süvari Meydan Avantajı (+%25)',25]],deb:[['Pusu / Gece Baskını (-%25 saldıran)',25],['Ağır Kış / Bataklık (-%20)',20]]},
+  modern:{ad:'20. Yüzyıl / Modern Cephe',b:[['Piyade',1],['Süvari / Zırhlı',4],['Sahra Topu',150],['Ağır Top / Tank',500],['Makinalı / Destek',60]],q:'Subay Kalitesi',sav:[['Şehir / Büyük Şehir (+%35)',35],['Tahkimat / Fort (+%25)',25],['Nehir (+%25)',25],['Dağ (+%25)',25]],sal:[['Çevreleme (+%25)',25],['Hava / Deniz Desteği (+%20)',20]],deb:[['Siper Hattı (-%35 saldıran)',35],['Çıkartma (-%50 saldıran)',50]]},
+  zombi:{ad:'Zombi / Kıyamet Grubu',b:[['Hayatta Kalan',1],['Yakın Dövüşçü',2],['Silahlı Nişancı',5],['Zırhlı Araç',40],['Ağır Silah / Tuzak',25]],q:'Moral & Liderlik',sav:[['Barikat / Çit (+%30)',30],['Kapalı Sığınak (+%35)',35],['Dar Koridor (+%25)',25],['Yüksek Gözetleme (+%20)',20]],sal:[['Sürpriz Baskın (+%25)',25],['Araç / Gürültü Yemleme (+%15)',15]],deb:[['Gece / Sis (-%25 saldıran)',25],['Cephane / Erzak Sıkıntısı (-%30)',30]]}
+};
 function puanSavV(r){
-  PS=PS||{an:'Saldıran',dn:'Savunan',ap:100000,at:0,as:10000,ao:100,ast:300,am:600,aq:100,aav:100,abo:50,ag:0,dp:80000,dt:0,ds:5000,do:80,dst:200,dm:500,dq:100,dav:80,dbo:20,meydan:0,sehir:0,siper:0,fort:0,nehir:0,dag:0,cevre:0,cikartma:0,ikmal:0};
-  const inp=(l,k)=>`<label class="f" style="flex:1 1 130px;"><span>${l}</span><input type="number" value="${PS[k]}" oninput="PS.${k}=+this.value||0;puanHesapla()"></label>`;
-  const chk=(l,k)=>`<label style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--ln);border-radius:var(--ui-radius);cursor:pointer;font-size:0.85rem;"><input type="checkbox" ${PS[k]?'checked':''} onchange="PS.${k}=this.checked?1:0;puanHesapla()">${l}</label>`;
+  PS=PS||{donem:'orta',an:'Saldıran',dn:'Savunan',a:[3000,1000,800,200,5],d:[2500,800,500,150,2],aq:100,dq:100,sav:[],sal:[],deb:[],ikmal:0};
+  const D=PS_DONEM[PS.donem]||PS_DONEM.orta;
+  const inp=(l,side,i)=>`<label class="f" style="flex:1 1 110px;"><span>${l} (×${D.b[i][1]})</span><input type="number" value="${PS[side][i]||0}" oninput="PS.${side}[${i}]=+this.value||0;puanHesapla()"></label>`;
+  const chk=(grp,i,l)=>`<label style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--ln);border-radius:var(--ui-radius);cursor:pointer;font-size:0.84rem;"><input type="checkbox" ${PS[grp].includes(i)?'checked':''} onchange="if(this.checked){if(!PS.${grp}.includes(${i}))PS.${grp}.push(${i})}else{PS.${grp}=PS.${grp}.filter(x=>x!==${i})}puanHesapla()">${l}</label>`;
   setTimeout(puanHesapla,0);
-  return`<p class="mut" style="font-size:0.9rem;">WW1 / Modern cephe RP'leri için puanlı muharebe hesaplayıcı (Piyade ×1, Tüfeksiz ×0.5, Süvari ×5 meydan / ×1 normal, Obüs ×750, Sahra Topu ×150, Makinalı ×75, Subay Kalitesi 100 baz).</p>
-<div class="row" style="gap:14px; align-items:flex-start;">
-  <div style="flex:1 1 300px; background:rgba(255,255,255,0.02); padding:14px; border:1px solid var(--ln); border-radius:var(--ui-radius);">
-    <h3 style="color:var(--ac); margin-top:0;">Saldıran Ordu</h3>
+  return`<h2 style="margin-top:12px;"><i class="fa-solid fa-calculator" style="color:var(--ac)"></i> Evrensel Ordu &amp; Cephe Hesaplayıcı</h2>
+<div class="row" style="gap:10px;margin-bottom:10px;">
+  <label class="f" style="flex:1"><span>RP Dönemi / Ölçeği</span><select onchange="PS.donem=this.value;PS.sav=[];PS.sal=[];PS.deb=[];R()">${Object.entries(PS_DONEM).map(([k,v])=>`<option value="${k}" ${PS.donem===k?'selected':''}>${v.ad}</option>`).join('')}</select></label>
+  <label class="f" style="flex:1"><span>İkmal / Lojistik Durumu</span><select onchange="PS.ikmal=+this.value;puanHesapla()"><option value="0" ${PS.ikmal==0?'selected':''}>Normal</option><option value="1" ${PS.ikmal==1?'selected':''}>Saldıran ikmalsiz (±%40)</option><option value="2" ${PS.ikmal==2?'selected':''}>Savunan ikmalsiz (±%40)</option></select></label>
+</div>
+<div class="row" style="gap:12px; align-items:flex-start;">
+  <div style="flex:1 1 280px; background:rgba(255,255,255,0.02); padding:14px; border:1px solid var(--ln); border-radius:var(--ui-radius);">
+    <h3 style="color:var(--ac); margin-top:0;">Saldıran Taraf</h3>
     <label class="f"><span>Taraf adı</span><input value="${E(PS.an)}" oninput="PS.an=this.value;puanHesapla()"></label>
-    <div class="row">${inp('Piyade (tüfekli)','ap')}${inp('Tüfeksiz asker','at')}${inp('Süvari','as')}</div>
-    <div class="row">${inp('Obüs','ao')}${inp('Sahra Topu','ast')}${inp('Makinalı','am')}</div>
-    <div class="row">${inp('Subay Kalitesi','aq')}${inp('Avcı Uçağı','aav')}${inp('Bombardıman','abo')}${inp('Büyük Gemi (kıyı)','ag')}</div>
+    <div class="row">${D.b.map((x,i)=>inp(x[0],'a',i)).join('')}<label class="f" style="flex:1 1 110px;"><span>${D.q} (100 baz)</span><input type="number" value="${PS.aq}" oninput="PS.aq=+this.value||100;puanHesapla()"></label></div>
   </div>
-  <div style="flex:1 1 300px; background:rgba(255,255,255,0.02); padding:14px; border:1px solid var(--ln); border-radius:var(--ui-radius);">
-    <h3 style="color:var(--ac); margin-top:0;">Savunan Ordu</h3>
+  <div style="flex:1 1 280px; background:rgba(255,255,255,0.02); padding:14px; border:1px solid var(--ln); border-radius:var(--ui-radius);">
+    <h3 style="color:var(--ac); margin-top:0;">Savunan Taraf</h3>
     <label class="f"><span>Taraf adı</span><input value="${E(PS.dn)}" oninput="PS.dn=this.value;puanHesapla()"></label>
-    <div class="row">${inp('Piyade (tüfekli)','dp')}${inp('Tüfeksiz asker','dt')}${inp('Süvari','ds')}</div>
-    <div class="row">${inp('Obüs','do')}${inp('Sahra Topu','dst')}${inp('Makinalı','dm')}</div>
-    <div class="row">${inp('Subay Kalitesi','dq')}${inp('Avcı Uçağı','dav')}${inp('Bombardıman','dbo')}</div>
+    <div class="row">${D.b.map((x,i)=>inp(x[0],'d',i)).join('')}<label class="f" style="flex:1 1 110px;"><span>${D.q} (100 baz)</span><input type="number" value="${PS.dq}" oninput="PS.dq=+this.value||100;puanHesapla()"></label></div>
   </div>
 </div>
-<div style="margin-top:14px; padding:14px; border:1px solid var(--ln); border-radius:var(--ui-radius);">
-  <h3 style="margin-top:0;">Arazi, Siper ve Koşullar</h3>
+<div style="margin-top:12px; padding:14px; border:1px solid var(--ln); border-radius:var(--ui-radius);">
+  <h3 style="margin-top:0;">Arazi, Tahkimat ve Koşullar</h3>
   <div class="row" style="gap:8px; flex-wrap:wrap;">
-    ${chk('Meydan / Düz Arazi (Süvari ≥%10 → ×5)','meydan')}
-    ${chk('Şehir Çevreleme (Saldıran +%25)','cevre')}
-    ${chk('Dağ (Savunan +%25)','dag')}
-    ${chk('Çıkartma (Saldıran -%50)','cikartma')}
-  </div>
-  <div class="row" style="margin-top:10px; gap:10px;">
-    <label class="f"><span>Şehir</span><select onchange="PS.sehir=+this.value;puanHesapla()"><option value="0" ${PS.sehir==0?'selected':''}>Yok</option><option value="25" ${PS.sehir==25?'selected':''}>Şehir (+%25)</option><option value="50" ${PS.sehir==50?'selected':''}>Büyük Şehir (+%50)</option></select></label>
-    <label class="f"><span>Siper</span><select onchange="PS.siper=+this.value;puanHesapla()"><option value="0" ${PS.siper==0?'selected':''}>Yok</option><option value="25" ${PS.siper==25?'selected':''}>I. Seviye (-%25 saldıran)</option><option value="50" ${PS.siper==50?'selected':''}>II. Seviye (-%50 saldıran)</option></select></label>
-    <label class="f"><span>Fort</span><select onchange="PS.fort=+this.value;puanHesapla()"><option value="0" ${PS.fort==0?'selected':''}>Yok</option><option value="25" ${PS.fort==25?'selected':''}>I. Seviye (+%25)</option><option value="50" ${PS.fort==50?'selected':''}>II. Seviye (+%50)</option></select></label>
-    <label class="f"><span>Nehir</span><select onchange="PS.nehir=+this.value;puanHesapla()"><option value="0" ${PS.nehir==0?'selected':''}>Yok</option><option value="25" ${PS.nehir==25?'selected':''}>I. Seviye (+%25)</option><option value="50" ${PS.nehir==50?'selected':''}>II. Seviye (+%50)</option></select></label>
-    <label class="f"><span>İkmal Durumu</span><select onchange="PS.ikmal=+this.value;puanHesapla()"><option value="0" ${PS.ikmal==0?'selected':''}>Normal</option><option value="1" ${PS.ikmal==1?'selected':''}>Saldıran ikmalsiz (±%50)</option><option value="2" ${PS.ikmal==2?'selected':''}>Savunan ikmalsiz (±%50)</option></select></label>
+    ${D.sav.map((x,i)=>chk('sav',i,x[0])).join('')}
+    ${D.sal.map((x,i)=>chk('sal',i,x[0])).join('')}
+    ${D.deb.map((x,i)=>chk('deb',i,x[0])).join('')}
   </div>
 </div>
-<div id="ps-sonuc" class="card" style="margin-top:14px; cursor:default;"><div class="b" id="ps-ic"></div></div>
+<div id="ps-sonuc" class="card" style="margin-top:12px; cursor:default;"><div class="b" id="ps-ic"></div></div>
 <div class="row"><button onclick="puanKopyala()"><i class="fa-solid fa-copy"></i> Raporu Kopyala (Facebook / Discord)</button><button class="g" onclick="PS=null;R()">Sıfırla</button></div>`;
 }
 function puanHesapla(){
   const el=$('#ps-ic');if(!el||!PS)return;
-  const calc=(p,t,s,o,st,m,q,bo,mey)=>{
-    const topAsker=p+t+s;
-    const suvK=(mey&&topAsker>0&&(s/topAsker)>=0.10)?5:1;
-    const tumen=topAsker/10000;
-    const baz=p*1+t*0.5+s*suvK+o*750+st*150+m*75+(bo/100)*300*tumen;
-    return{baz,puan:baz*(q/100),topAsker,suvK};
-  };
-  const A=calc(PS.ap,PS.at,PS.as,PS.ao,PS.ast,PS.am,PS.aq,PS.abo,PS.meydan);
-  const D=calc(PS.dp,PS.dt,PS.ds,PS.do,PS.dst,PS.dm,PS.dq,PS.dbo,PS.meydan);
-  const savBuffHam=Math.min(100,PS.sehir+PS.fort+PS.nehir+(PS.dag?25:0));
-  const salDebuff=Math.min(75,PS.siper+(PS.cikartma?50:0));
-  const salBuff=(PS.cevre?25:0)+PS.ag;
-  let aMod=1+(salBuff-salDebuff)/100;
-  let dMod=1+savBuffHam/100;
-  if(PS.ikmal===1){aMod-=0.5;dMod+=0.5;}else if(PS.ikmal===2){aMod+=0.5;dMod-=0.5;}
-  const aSon=Math.max(1,Math.round(A.puan*Math.max(0.1,aMod)));
-  const dSon=Math.max(1,Math.round(D.puan*Math.max(0.1,dMod)));
-  const buyuk=Math.max(aSon,dSon),kucuk=Math.min(aSon,dSon);
-  const farkYuzde=((buyuk-kucuk)/buyuk)*100;
-  const oran=(buyuk/kucuk).toFixed(2);
-  let kademe='Eşitlik',carpan=1;
-  if(farkYuzde>=75){kademe='Galip';carpan=1.30;}
-  else if(farkYuzde>=50){kademe='Ezici Üstünlük';carpan=1.20;}
-  else if(farkYuzde>=25){kademe='Üstünlük';carpan=1.10;}
-  const kazanan=aSon>=dSon?PS.an:PS.dn;
-  const aKayipOran=aSon>=dSon?0.01:0.01*carpan;
-  const dKayipOran=dSon>aSon?0.01:0.01*carpan;
-  const aKayip=Math.round(A.topAsker*aKayipOran);
-  const dKayip=Math.round(D.topAsker*dKayipOran);
-  const cekilme=(buyuk/kucuk)>=3?' · 3x+ üstünlük: yenilen 40 km çekilir, galip 20 km ilerler!':'';
-  const aHava=PS.aav+PS.abo*0.5,dHava=PS.dav+PS.dbo*0.5;
-  const havaNot=aHava||dHava?`Hava Gücü: ${E(PS.an)} ${aHava.toFixed(1)} vs ${E(PS.dn)} ${dHava.toFixed(1)} (${aHava>dHava?E(PS.an)+' üstün':dHava>aHava?E(PS.dn)+' üstün':'Eşit'})`:'';
-  window._psRapor=`[${PS.an} vs ${PS.dn} — Muharebe Sonucu]\n• ${PS.an}: ${aSon.toLocaleString('tr-TR')} puan (${A.topAsker.toLocaleString('tr-TR')} asker, mod %${Math.round((aMod-1)*100)})\n• ${PS.dn}: ${dSon.toLocaleString('tr-TR')} puan (${D.topAsker.toLocaleString('tr-TR')} asker, mod %${Math.round((dMod-1)*100)})\n• Sonuç: ${kazanan} — ${kademe} (${oran}x, rakip kayıp çarpanı ×${carpan.toFixed(2)})${cekilme}\n• Tahmini Kayıplar: ${PS.an} ~${aKayip.toLocaleString('tr-TR')} asker | ${PS.dn} ~${dKayip.toLocaleString('tr-TR')} asker\n• Ekipman Notu: Saldıran +%50 tüfek/top, Savunan +%50 tüfek/makinalı kaybı.${havaNot?'\n• '+havaNot:''}`;
-  el.innerHTML=`<h3 style="margin-top:0;color:var(--ac);">${E(kazanan)} — ${kademe} (${oran}x)</h3>
-<p style="margin:6px 0;"><b>${E(PS.an)}:</b> ${aSon.toLocaleString('tr-TR')} puan (${A.topAsker.toLocaleString('tr-TR')} asker · çarpan %${Math.round(aMod*100)}${A.suvK===5?' · Süvari ×5 aktif':''})<br><b>${E(PS.dn)}:</b> ${dSon.toLocaleString('tr-TR')} puan (${D.topAsker.toLocaleString('tr-TR')} asker · çarpan %${Math.round(dMod*100)}${D.suvK===5?' · Süvari ×5 aktif':''})</p>
-<p style="margin:6px 0;"><b>Tahmini Kayıplar:</b> ${E(PS.an)} ~${aKayip.toLocaleString('tr-TR')} asker | ${E(PS.dn)} ~${dKayip.toLocaleString('tr-TR')} asker (çarpan ×${carpan.toFixed(2)})${cekilme?`<br><b style="color:var(--ac);">${E(cekilme.slice(3))}</b>`:''}</p>
-${havaNot?`<p class="mut" style="margin:4px 0;font-size:0.85rem;">${havaNot}</p>`:''}`;
+  const D=PS_DONEM[PS.donem]||PS_DONEM.orta;
+  const sum=(arr)=>arr.reduce((t,v,i)=>t+(v||0)*(D.b[i]?D.b[i][1]:1),0);
+  const aBaz=sum(PS.a)*(PS.aq/100),dBaz=sum(PS.d)*(PS.dq/100);
+  const savB=Math.min(100,PS.sav.reduce((t,i)=>t+(D.sav[i]?D.sav[i][1]:0),0));
+  const salB=Math.min(60,PS.sal.reduce((t,i)=>t+(D.sal[i]?D.sal[i][1]:0),0));
+  const salD=Math.min(70,PS.deb.reduce((t,i)=>t+(D.deb[i]?D.deb[i][1]:0),0));
+  let aMod=1+(salB-salD)/100,dMod=1+savB/100;
+  if(PS.ikmal===1){aMod-=0.4;dMod+=0.4;}else if(PS.ikmal===2){aMod+=0.4;dMod-=0.4;}
+  const aSon=Math.max(1,Math.round(aBaz*Math.max(0.15,aMod))),dSon=Math.max(1,Math.round(dBaz*Math.max(0.15,dMod)));
+  const buyuk=Math.max(aSon,dSon),kucuk=Math.min(aSon,dSon),oran=(buyuk/kucuk).toFixed(2);
+  const fark=((buyuk-kucuk)/buyuk)*100;
+  let kad='Eşitlik / Kilitlenme',car=1;
+  if(fark>=70){kad='Kesin Zafer';car=1.35;}else if(fark>=45){kad='Ezici Üstünlük';car=1.22;}else if(fark>=20){kad='Üstünlük';car=1.10;}
+  const kaz=aSon>=dSon?PS.an:PS.dn;
+  const aK=Math.round((aSon>=dSon?8:8*car)),dK=Math.round((dSon>aSon?8:8*car));
+  const cek=(buyuk/kucuk)>=2.5?' · 2.5x+ üstünlük: yenilen taraf hattan çekilmek zorunda kalır.':'';
+  window._psRapor=`[${PS.an} vs ${PS.dn} — ${D.ad}]\n• ${PS.an}: ${aSon.toLocaleString('tr-TR')} puan (mod %${Math.round(aMod*100)})\n• ${PS.dn}: ${dSon.toLocaleString('tr-TR')} puan (mod %${Math.round(dMod*100)})\n• Sonuç: ${kaz} — ${kad} (${oran}x)${cek}\n• Önerilen Kayıp Oranı: ${PS.an} ~%${aK} | ${PS.dn} ~%${dK}`;
+  el.innerHTML=`<h3 style="margin-top:0;color:var(--ac);">${E(kaz)} — ${kad} (${oran}x)</h3>
+<p style="margin:6px 0;"><b>${E(PS.an)}:</b> ${aSon.toLocaleString('tr-TR')} puan (çarpan %${Math.round(aMod*100)})<br><b>${E(PS.dn)}:</b> ${dSon.toLocaleString('tr-TR')} puan (çarpan %${Math.round(dMod*100)})</p>
+<p style="margin:6px 0;"><b>Önerilen Kayıp Oranı:</b> ${E(PS.an)} ~%${aK} · ${E(PS.dn)} ~%${dK}${cek?`<br><b style="color:var(--ac);">${E(cek.slice(3))}</b>`:''}</p>`;
 }
 function puanKopyala(){if(!window._psRapor)return;navigator.clipboard?.writeText(window._psRapor).then(()=>T('Muharebe raporu kopyalandı'),()=>T('Kopyalanamadı'))}
 
-// ---- Yerleşik Modül 1: Turluk Kriz Üretici
+// ---- Yerleşik Modül 1: Evrene Göre Kriz & Olay Üretici
 const KRIZ_HAVUZ=[
-['İsyan','Eyalette Vergi Ayaklanması','Ağır savaş vergileri ve zorunlu askerlik taşra vilayetlerinde öfkeyi taşırdı. Vergi tahsildarları kovuldu, yerel eşraf silahlanıyor.','Vergi indirimi + af (gelir -%20) veya garnizon gönder (asker kaybı ve moral düşüşü).'],
-['İsyan','Sınır Garnizonunda Firar','Maaşları geciken sınır birliklerinden bir tabur silahlarıyla birlikte dağa çıktı; çevre köylerden erzak topluyorlar.','Geciken maaşları hemen öde ya da disiplin mahkemesi kurup takip birliği çıkar.'],
-['İsyan','Ayrılıkçı Yeraltı Örgütü','Başkentte gizli bir cemiyetin bildiri dağıttığı ve silah depoladığı ihbar edildi. Halk arasında fısıltılar hızla yayılıyor.','İstihbarat operasyonu başlat ya da yerel özerklik pazarlığına otur.'],
-['Ekonomi','Tahıl Kıtlığı ve Ekmek Kuyrukları','Kuraklık ve cepheye sevk edilen erzak yüzünden büyük şehirlerde un stokları tükendi; fırın önlerinde arbede çıktı.','Dışarıdan tahıl ithal et (hazine gideri) ya da karne sistemine geç (moral -2).'],
-['Ekonomi','Tüccar Loncası / Sanayici Grevi','Önde gelen tüccarlar ve fabrika sahipleri artan gümrük ve müsadere kararlarına karşı sevkiyatı durdurdu.','İmtiyaz tanı (sanayi geliri korunur, otorite düşer) ya da el koy (kısa vadede gelir, uzun vadede üretim kaybı).'],
-['Ekonomi','Para Değer Kaybı ve Karaborsa','Savaş harcamaları piyasada nakit bolluğu ve enflasyon yarattı; cephane ve temel gıda karaborsaya düştü.','Sıkı fiyat denetimi uygula veya dış borçlanma / tahvil çıkar.'],
-['Askerî','İkmal Hattında Sabotaj','Cepheye mühimmat taşıyan ana köprü / demiryolu hattı gece yarısı havaya uçuruldu. İleri birliklerin erzağı 1 tur yetecek.','Mühendis birliği sevk et (1 tur gecikme) ya da acil deniz/karayolu takviyesi kur.'],
-['Askerî','Sınır Çatışması ve Yanlış Ateş','Sınır devriyeleri komşu devletin karakoluyla sıcak çatışmaya girdi; iki taraftan da kayıplar var, basında savaş çığlıkları yükseliyor.','Özür ve tazminatla gerilimi düşür ya da seferberlik ilan edip ültimatom ver.'],
-['Askerî','Cephede Komuta Çatışması','İki yüksek rütbeli general taarruz planı konusunda açıkça ters düştü; subay kadrosu ikiye bölündü.','Birini görevden al (subay kalitesi geçici düşer) ya da başkomutanlığı doğrudan üstlen.'],
-['Diplomasi','Elçilikte Casusluk Skandalı','Yabancı bir devletin ataşesi gizli seferberlik haritalarını satın alırken yakalandı. Skandalı açıklamak ittifakları sarsabilir.','Ataşeyi sınır dışı et ve krizi büyüt, ya da gizlice çift taraflı ajan olarak kullan.'],
-['Diplomasi','Komşudan Gizli İttifak Teklifi','Ortak bir rakibe karşı gizli bir paylaşım anlaşması teklif edildi; ancak mevcut müttefikin bunu duyarsa güven krizi çıkar.','Gizli protokolü imzala veya teklifi reddedip müttefikine bildir.'],
-['Diplomasi','Sınırda Mülteci Akını','Komşu bölgedeki çatışmalardan kaçan on binlerce sivil sınıra yığıldı; salgın ve gıda sıkıntısı kapıda.','Sınırı aç ve kamp kur (hazine gideri, diplomatik itibar) ya da sınırı kapat.'],
-['Saray','Veliaht / Kabine Krizi','Hükümdarın veya başbakanın sağlığı bozuldu; iki farklı hizip devletin yönetimini ele geçirmek için kulis yapıyor.','Bir hizbi destekle (diğeri muhalefete geçer) ya da orduyu garantör olarak çağır.'],
-['Saray','Yüksek Rütbeli İhanet İddiası','Hazine nazırı veya genelkurmaydan bir isim düşmanla gizli yazışma yapmakla suçlanıyor; kanıtlar henüz kesin değil.','Hemen tutuklat (kurum içi korku) ya da gizli soruşturma yürüt (sızıntı riski).'],
-['Doğa','Cephede ve Şehirde Salgın','Kış şartları ve temiz su eksikliği yüzünden tifüs/kolera baş gösterdi; kışlalar ve liman mahalleleri karantina bekliyor.','Karantina ve sahra hastanesi kur (hazine + hareket kısıtı) ya da gizle (ağır manpower kaybı).'],
-['Doğa','Şiddetli Kış / Sel Felaketi','Beklenmedik fırtına ve taşkınlar ana yolları kapattı, limanlarda ticaret gemileri hasar gördü.','Bu tur saldırı hareketleri yarı yarıya yavaşlar; onarım bütçesi ayır.']
+['Orta Çağ & GoT','Sarayda Suikast ve Zehirlenme','Konseydeki kilit bir lord veya komutan şölende zehirlendi; iki rakip hanedan birbirini suçluyor, kılıçlar çekilmek üzere.','Tarafsız soruşturma aç (zaman kaybı) ya da şüpheli hanedanı tutuklat (iç savaş riski).'],
+['Orta Çağ & GoT','Sert Kış ve Tahıl Kıtlığı','Erken bastıran kış hasadı yarıya indirdi; köylüler kale kapılarına yığıldı, haydut çeteleri yolları kesti.','Ambarları aç (hazine/erzak düşer, sadakat artar) ya da vergiyi zorla topla (isyan riski).'],
+['Orta Çağ & GoT','Paralı Asker / Vasal İhaneti','Önemli bir sancak beyi veya paralı bölük rakip tarafla gizli yazışırken yakalandı; sadakati pamuk ipliğine bağlı.','Toprak ve altınla bağla ya da ibretlik cezalandırıp mülküne el koy.'],
+['Orta Çağ & GoT','Sınır Kalesine Baskın','Komşu derebeyinin akıncıları gece sisinde sınır köyünü yağmaladı; halk intikam istiyor.','Misilleme seferi düzenle ya da diplomatik tazminat talep et.'],
+['Zombi & Kıyamet','Büyük Sürü Göçü','Otoyol boyunca binlerce ölüden oluşan bir sürü yerleşime doğru yöneldi; dış barikatlar bu baskıya dayanamayabilir.','Sessizce saklanıp elektrikleri kes ya da araçlarla sürüyü başka yöne çek.'],
+['Zombi & Kıyamet','Grupta Isırık Şüphesi','Keşif ekibinden biri kolundaki yarayı gizlerken yakalandı; grupta panik ve güvensizlik başladı.','Karantinaya al (ilaç harcar, moral korunur) ya da hemen dışarı çıkar (grup bölünür).'],
+['Zombi & Kıyamet','Yağmacı Konvoyu Kapıda','Silahlı bir hayatta kalan çetesi yerleşimi keşfetti; haftalık erzak ve ilaç payı istiyorlar.','Pazarlığa oturup zaman kazan ya da pusu kurup çatışmaya gir.'],
+['Zombi & Kıyamet','Jeneratör ve Su Arıtma Arızası','Ana jeneratör yandı, temiz su pompası durdu; yedek parça sadece tehlikeli şehir merkezinde bulunabilir.','Acil keşif ekibi çıkar (yüksek risk) ya da su karnesine geç (moral düşüşü).'],
+['Modern & Cephe','İkmal Hattında Sabotaj','Cepheye mühimmat taşıyan ana köprü veya demiryolu havaya uçuruldu; ileri birliklerin erzağı sınırlı.','Mühendis birliği sevk et (1 tur gecikme) ya da acil alternatif hat kur.'],
+['Modern & Cephe','Elçilikte Casusluk Skandalı','Yabancı bir ataşe gizli seferberlik planlarını alırken yakalandı; basına sızarsa kriz büyür.','Sınır dışı edip sert nota ver ya da gizlice çift taraflı ajan olarak kullan.'],
+['Modern & Cephe','Sanayi Grevi ve Enflasyon','Artan savaş vergileri ve uzun mesailer yüzünden fabrika işçileri üretimi durdurdu.','Ücret artışı ve taviz ver (hazine gideri) ya da sıkıyönetim ilan et (moral düşüşü).'],
+['Süper / Anime / Bilimkurgu','Rakip Hizip / Örgüt Baskını','Gizli bir örgüt şehirdeki kritik bir tesis veya enerji çekirdeğine eşzamanlı saldırı başlattı.','Doğrudan müdahale et (sivil riski) ya da sızma ekibiyle lideri hedef al.'],
+['Süper / Anime / Bilimkurgu','Güç / Teknoloji Kontrolden Çıktı','Deneysel bir silah veya üst düzey bir karakterin gücü dengesizleşti; geniş bir bölge tehlike altında.','Tahliye başlatıp enerjiyi bastır ya da kontrolsüz gücü rakibe yönlendir.'],
+['Süper / Anime / Bilimkurgu','Ödül Avcısı ve İhanet','Gruptan birinin başına yüksek ödül kondu; yerel yeraltı ağı peşinize düştü.','İzleri silip yer değiştir ya da ödülü koyan kaynağı bulup sustur.']
 ];
 let KZ={kat:'Tümü',taraf:'',sec:null};
 function krizUret(r){
@@ -1286,26 +1265,26 @@ function krizUret(r){
 }
 function krizV(r){
   const sd=r&&r.sd||[];
-  const kats=['Tümü','İsyan','Ekonomi','Askerî','Diplomasi','Saray','Doğa'];
+  const kats=['Tümü','Orta Çağ & GoT','Zombi & Kıyamet','Modern & Cephe','Süper / Anime / Bilimkurgu'];
   if(!KZ.sec){const k=KRIZ_HAVUZ[0];KZ.sec={kat:k[0],baslik:k[1],metin:k[2],secenek:k[3],taraf:sd[0]?sd[0].ad:'Genel'};}
   const c=KZ.sec;
-  const rapor=`[KRİZ — ${c.kat}${r?' · Tur '+r.tn+' ('+dt(r).s+')':''}]\n• Hedef: ${c.taraf}\n• Olay: ${c.baslik}\n${c.metin}\n• GM Seçenekleri: ${c.secenek}`;
+  const rapor=`[KRİZ / OLAY — ${c.kat}${r?' · Tur '+r.tn+' ('+dt(r).s+')':''}]\n• Hedef: ${c.taraf}\n• Olay: ${c.baslik}\n${c.metin}\n• GM Seçenekleri: ${c.secenek}`;
   window._kzRapor=rapor;
-  return`<h2 style="margin-top:12px;"><i class="fa-solid fa-bolt" style="color:var(--ac)"></i> Turluk Kriz Üretici</h2>
+  return`<h2 style="margin-top:12px;"><i class="fa-solid fa-bolt" style="color:var(--ac)"></i> Evrene Göre Kriz &amp; Olay Üretici</h2>
 <div class="row" style="gap:10px;">
-  <label class="f" style="flex:1"><span>Kategori</span><select onchange="KZ.kat=this.value;krizUret(cur())">${kats.map(x=>`<option ${KZ.kat===x?'selected':''}>${x}</option>`).join('')}</select></label>
-  <label class="f" style="flex:1"><span>Hedef Taraf</span>${sd.length?`<select onchange="KZ.taraf=this.value;if(KZ.sec)KZ.sec.taraf=this.value||'Rastgele';R()"><option value="">Rastgele taraf</option>${sd.map(t=>`<option value="${E(t.ad)}" ${KZ.taraf===t.ad?'selected':''}>${E(t.ad)}</option>`).join('')}</select>`:`<input value="${E(KZ.taraf)}" placeholder="Örn. Osmanlı, Fransa..." oninput="KZ.taraf=this.value">`}</label>
+  <label class="f" style="flex:1"><span>Evren / Tür</span><select onchange="KZ.kat=this.value;krizUret(cur())">${kats.map(x=>`<option ${KZ.kat===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label class="f" style="flex:1"><span>Hedef Taraf / Grup</span>${sd.length?`<select onchange="KZ.taraf=this.value;if(KZ.sec)KZ.sec.taraf=this.value||'Rastgele';R()"><option value="">Rastgele taraf</option>${sd.map(t=>`<option value="${E(t.ad)}" ${KZ.taraf===t.ad?'selected':''}>${E(t.ad)}</option>`).join('')}</select>`:`<input value="${E(KZ.taraf)}" placeholder="Örn. Stark Hanedanı, Kamp A..." oninput="KZ.taraf=this.value">`}</label>
 </div>
 <div class="card" style="cursor:default; margin-top:10px;"><div class="b">
   <span class="mut" style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px;">${E(c.kat)} · ${E(c.taraf)}</span>
   <h3 style="margin:6px 0; color:var(--ac);">${E(c.baslik)}</h3>
   <p style="margin:8px 0; line-height:1.6;">${E(c.metin)}</p>
-  <p class="mut" style="margin:8px 0 0; font-size:0.9rem;"><b>Seçenekler:</b> ${E(c.secenek)}</p>
+  <p class="mut" style="margin:8px 0 0; font-size:0.9rem;"><b>GM Seçenekleri:</b> ${E(c.secenek)}</p>
 </div></div>
 <div class="row" style="margin-top:12px;">
-  <button onclick="krizUret(cur())"><i class="fa-solid fa-shuffle"></i> Yeni Kriz Üret</button>
+  <button onclick="krizUret(cur())"><i class="fa-solid fa-shuffle"></i> Yeni Olay Üret</button>
   <button class="g" onclick="navigator.clipboard?.writeText(window._kzRapor).then(()=>T('Kriz metni kopyalandı'))"><i class="fa-solid fa-copy"></i> Kopyala</button>
-  ${r?`<button class="g" onclick="lg(cur(),'KRİZ ('+KZ.sec.taraf+'): '+KZ.sec.baslik+' — '+KZ.sec.metin);sv();T('Zaman çizelgesine eklendi')"><i class="fa-solid fa-clock"></i> Zaman Çizelgesine Ekle</button>`:''}
+  ${r?`<button class="g" onclick="lg(cur(),'OLAY ('+KZ.sec.taraf+'): '+KZ.sec.baslik+' — '+KZ.sec.metin);sv();T('Zaman çizelgesine eklendi')"><i class="fa-solid fa-clock"></i> Zaman Çizelgesine Ekle</button>`:''}
 </div>`;
 }
 
@@ -1461,26 +1440,36 @@ function sablonV(r){
 <div class="row" style="margin-top:8px;"><button onclick="navigator.clipboard?.writeText($('#sb-tx').value).then(()=>T('Şablon kopyalandı'))"><i class="fa-solid fa-copy"></i> Kopyala</button></div>`;
 }
 
-// ---- Yerleşik Modül 6: Karakter Düellosu (1d20 + Stat, KHK I-V) & 4 Zarlık Rakip Üretici
+// ---- Yerleşik Modül 6: Evrensel Karakter Düellosu (1d20 + Stat) & Evrene Göre Rakip Üretici
+const DU_TUR={
+  orta:{ad:'Orta Çağ / Hanedan (GoT, Fantastik)',st:['Kılıç / Dövüş','Refleks','Zırh & Kalkan','Çeviklik / Hız','Can (HP)'],rakip:['Şövalye / Düellocu','Paralı Asker','Okçu / Avcı','Suikastçı','Kuzeyli Savaşçı','Sancak Muhafızı'],stil:['Yakın Dövüş','Menzilli / Ok','Hızlı / İkili Silah','Ağır Zırhlı']},
+  zombi:{ad:'Zombi / Kıyamet Hayatta Kalma',st:['Dövüş / Ateşli','Refleks & Gizlilik','Ekipman / Zırh','Kaçış Hızı','Can (HP)'],rakip:['Yağmacı','Silahlı Çete Üyesi','Hızlı Enfekte','Ağır Zırhlı Enfekte','Keskin Nişancı','Sürü Başı'],stil:['Yakın Dövüş','Ateşli Silah','Pusu / Gizli','Kalabalık Baskı']},
+  super:{ad:'Süper Kahraman / Anime Aksiyon',st:['Saldırı','Kombat Hızı','Zırh / Savunma','Hareket Hızı','Can (HP)'],rakip:['Ağır Güç / Tank','Hız Ustası','Enerji / Büyü Kullanıcısı','Telekinetik / Psişik','Teknoloji / Zırh','Şekil Değiştiren'],stil:['Fiziksel','Enerji / Büyü','Menzilli','Hibrit']},
+  genel:{ad:'Genel / Özel Karakter RP',st:['Saldırı','İnisiyatif / Refleks','Savunma / Zırh','Hız','Can (HP)'],rakip:['Rakip Ajan','Kiralık Savaşçı','Muhafız Kaptanı','Büyücü / Teknisyen','Avcı'],stil:['Yakın','Menzilli','Taktik / Gizli','Dengeli']}
+};
 let DU=null,RK=null;
 function duelloV(r){
-  DU=DU||{an:'Karakter A',as:40,ak:30,az:40,ah:25,acp:260,bn:'Karakter B',bs:35,bk:25,bz:35,bh:20,bcp:200,mod:'1v1',bMod:'1v1',sonuc:null};
-  RK=RK||{guc:100,son:null};
+  DU=DU||{tur:'orta',an:'Karakter A',as:14,ak:12,az:12,ah:10,acp:100,bn:'Karakter B',bs:12,bk:10,bz:11,bh:9,bcp:90,mod:'1v1',bMod:'1v1',sonuc:null};
+  RK=RK||{guc:60,son:null};
+  const T0=DU_TUR[DU.tur]||DU_TUR.genel;
   const inp=(l,k)=>`<label class="f" style="flex:1 1 95px;"><span>${l}</span><input type="number" value="${DU[k]}" oninput="DU.${k}=+this.value||0"></label>`;
-  const modlar=[['1v1','Normal 1v1'],['savun','Savunma Modu (Zırh +%50)'],['2v1','2v1 Altında (%75)'],['3v1','3v1 Altında (%60)'],['4v1','4v1 Altında (%50)'],['5v1','5+v1 Altında (%40)'],['kacis','Kaçarken Yakalandı (-%25)'],['tutulu','Tutuluyor (-%25, Zırh -%50)'],['menzil','Menzil Kapatamadı (-%50)']];
-  return`<h2 style="margin-top:12px;"><i class="fa-solid fa-fist-raised" style="color:var(--ac)"></i> Karakter Düellosu (1d20 + Stat)</h2>
-<p class="mut" style="font-size:0.86rem;">Kombat Hızı farkı → Saldırı buffı (+%25→+%15, +%50→+%30, x2→+%50) · Hız farkı → Zırh buffı · Savunma = Zırh + Hız/2 · Hasar = (Saldırı + Kombat Hızı) − Savunma.</p>
+  const modlar=[['1v1','Normal 1v1'],['savun','Savunma Duruşu (Zırh +%50)'],['2v1','2v1 Altında (%75)'],['3v1','3v1 Altında (%60)'],['4v1','4v1 Altında (%50)'],['5v1','5+v1 Altında (%40)'],['kacis','Kaçarken Yakalandı (-%25)'],['tutulu','Tutuldu / Köşeye Sıkıştı (-%25 / Zırh -%50)'],['menzil','Menzil / Pusu Dezavantajı (-%40)']];
+  return`<h2 style="margin-top:12px;"><i class="fa-solid fa-fist-raised" style="color:var(--ac)"></i> Evrensel Karakter Düellosu (1d20 + Stat)</h2>
+<div class="row" style="gap:10px;margin-bottom:8px;">
+  <label class="f" style="flex:1"><span>RP Evreni / Stat Seti</span><select onchange="DU.tur=this.value;R()">${Object.entries(DU_TUR).map(([k,v])=>`<option value="${k}" ${DU.tur===k?'selected':''}>${v.ad}</option>`).join('')}</select></label>
+</div>
+<p class="mut" style="font-size:0.85rem;">Refleks farkı saldırıya, Hız farkı savunmaya kademeli bonus verir (+%25→+%15, +%50→+%30, x2→+%50). Savunma = Zırh + Hız/2 · Hasar = (Saldırı + Refleks) − Savunma.</p>
 <div class="row" style="gap:12px; align-items:flex-start;">
   <div style="flex:1 1 280px; background:rgba(255,255,255,0.02); padding:12px; border:1px solid var(--ln); border-radius:var(--ui-radius);">
     <h3 style="color:var(--ac); margin-top:0;">Taraf A</h3>
     <label class="f"><span>Ad</span><input value="${E(DU.an)}" oninput="DU.an=this.value"></label>
-    <div class="row">${inp('Saldırı','as')}${inp('Kombat Hızı','ak')}${inp('Zırh','az')}${inp('Hız','ah')}${inp('Can (HP)','acp')}</div>
+    <div class="row">${inp(T0.st[0],'as')}${inp(T0.st[1],'ak')}${inp(T0.st[2],'az')}${inp(T0.st[3],'ah')}${inp(T0.st[4],'acp')}</div>
     <label class="f"><span>Durum</span><select onchange="DU.mod=this.value">${modlar.map(([v,l])=>`<option value="${v}" ${DU.mod===v?'selected':''}>${l}</option>`).join('')}</select></label>
   </div>
   <div style="flex:1 1 280px; background:rgba(255,255,255,0.02); padding:12px; border:1px solid var(--ln); border-radius:var(--ui-radius);">
     <h3 style="color:var(--ac); margin-top:0;">Taraf B</h3>
     <label class="f"><span>Ad</span><input value="${E(DU.bn)}" oninput="DU.bn=this.value"></label>
-    <div class="row">${inp('Saldırı','bs')}${inp('Kombat Hızı','bk')}${inp('Zırh','bz')}${inp('Hız','bh')}${inp('Can (HP)','bcp')}</div>
+    <div class="row">${inp(T0.st[0],'bs')}${inp(T0.st[1],'bk')}${inp(T0.st[2],'bz')}${inp(T0.st[3],'bh')}${inp(T0.st[4],'bcp')}</div>
     <label class="f"><span>Durum</span><select onchange="DU.bMod=this.value">${modlar.map(([v,l])=>`<option value="${v}" ${DU.bMod===v?'selected':''}>${l}</option>`).join('')}</select></label>
   </div>
 </div>
@@ -1490,11 +1479,11 @@ function duelloV(r){
   <button class="g" onclick="DU=null;R()">Sıfırla</button>
 </div>
 ${DU.sonuc?`<div class="card" style="margin-top:10px;cursor:default;"><div class="b"><pre style="white-space:pre-wrap;font-family:inherit;margin:0;line-height:1.55;">${E(DU.sonuc.rapor)}</pre></div></div>`:''}
-<h2 style="margin-top:26px; border-top:1px solid var(--ln); padding-top:16px;"><i class="fa-solid fa-dice" style="color:var(--ac)"></i> 4 Zarlık Rakip Üretici (4×1d20)</h2>
-<p class="mut" style="font-size:0.86rem;">1. Zar: Zorluk ve ödül · 2. Zar: Tür (Superalien–Saydam) · 3. Zar: Saldırı tipi · 4. Zar: Hareket (Uçan/Koşan).</p>
+<h2 style="margin-top:26px; border-top:1px solid var(--ln); padding-top:16px;"><i class="fa-solid fa-dice" style="color:var(--ac)"></i> Evrene Göre Rastgele Rakip / Karşılaşma Üretici</h2>
+<p class="mut" style="font-size:0.85rem;">Seçili evrene (${E(T0.ad)}) göre oyuncunun gücüne ölçekli rastgele rakip çıkarır.</p>
 <div class="row" style="gap:10px;align-items:flex-end;">
   <label class="f" style="flex:1"><span>Oyuncunun Toplam Stat Puanı</span><input type="number" value="${RK.guc}" oninput="RK.guc=+this.value||20"></label>
-  <button onclick="rakip4Zar()"><i class="fa-solid fa-shuffle"></i> 4×1d20 Rakip Üret</button>
+  <button onclick="rakipUret()"><i class="fa-solid fa-shuffle"></i> Rakip Üret</button>
   ${RK.son?`<button class="g" onclick="rakipAktar()"><i class="fa-solid fa-arrow-up"></i> Taraf B'ye Aktar</button><button class="g" onclick="navigator.clipboard?.writeText(RK.son.metin).then(()=>T('Rakip kopyalandı'))"><i class="fa-solid fa-copy"></i> Kopyala</button>`:''}
 </div>
 ${RK.son?`<div class="card" style="margin-top:10px;cursor:default;"><div class="b"><pre style="white-space:pre-wrap;font-family:inherit;margin:0;line-height:1.55;">${E(RK.son.metin)}</pre></div></div>`:''}`;
@@ -1502,10 +1491,11 @@ ${RK.son?`<div class="card" style="margin-top:10px;cursor:default;"><div class="
 function d20(){return 1+Math.floor(Math.random()*20)}
 function buffOran(ben,rakip){if(rakip<=0)return 0;const r=ben/rakip;if(r>=2)return 0.50;if(r>=1.5)return 0.30;if(r>=1.25)return 0.15;return 0;}
 function durumCarpan(m){
-  const map={'1v1':[1,1],savun:[0,1.5],'2v1':[0.75,0.75],'3v1':[0.60,0.60],'4v1':[0.50,0.50],'5v1':[0.40,0.40],kacis:[0.75,0.75],tutulu:[0.75,0.50],menzil:[0.50,0.50]};
+  const map={'1v1':[1,1],savun:[0,1.5],'2v1':[0.75,0.75],'3v1':[0.60,0.60],'4v1':[0.50,0.50],'5v1':[0.40,0.40],kacis:[0.75,0.75],tutulu:[0.75,0.50],menzil:[0.60,0.60]};
   return map[m]||[1,1];
 }
 function duelloAt(){
+  const T0=DU_TUR[DU.tur]||DU_TUR.genel;
   const aK=d20()+DU.ak,bK=d20()+DU.bk;
   const aH=d20()+DU.ah,bH=d20()+DU.bh;
   const aS0=d20()+DU.as,bS0=d20()+DU.bs;
@@ -1518,23 +1508,23 @@ function duelloAt(){
   const aSav=Math.round(aZ+aH/2),bSav=Math.round(bZ+bH/2);
   const aVur=aSm===0?0:Math.max(0,(aS+aK)-bSav);
   const bVur=bSm===0?0:Math.max(0,(bS+bK)-aSav);
-  const sira=aK>=bK?`${DU.an} önce saldırır`:`${DU.bn} önce saldırır`;
+  const sira=aK>=bK?`${DU.an} önce davranır`:`${DU.bn} önce davranır`;
   DU.acp=Math.max(0,DU.acp-bVur);DU.bcp=Math.max(0,DU.bcp-aVur);
-  const rapor=`[KARAKTER DÜELLOSU — ${DU.an} vs ${DU.bn}]\n• İlk Hamle: ${sira} (Kombat Hızı: ${aK} vs ${bK})\n• ${DU.an}: Saldırı ${aS} (+%${Math.round(aSBuff*100)}) | Kombat ${aK} | Hız ${aH} | Zırh ${aZ} (+%${Math.round(aZBuff*100)}) → Savunma ${aSav}\n• ${DU.bn}: Saldırı ${bS} (+%${Math.round(bSBuff*100)}) | Kombat ${bK} | Hız ${bH} | Zırh ${bZ} (+%${Math.round(bZBuff*100)}) → Savunma ${bSav}\n• Hasarlar: ${DU.an} → ${aVur} hasar verdi (${DU.bn} kalan HP: ${DU.bcp}) | ${DU.bn} → ${bVur} hasar verdi (${DU.an} kalan HP: ${DU.acp})`;
+  const rapor=`[KARAKTER DÜELLOSU — ${DU.an} vs ${DU.bn}]\n• İlk Hamle: ${sira} (${T0.st[1]}: ${aK} vs ${bK})\n• ${DU.an}: ${T0.st[0]} ${aS} (+%${Math.round(aSBuff*100)}) | ${T0.st[1]} ${aK} | ${T0.st[3]} ${aH} | ${T0.st[2]} ${aZ} (+%${Math.round(aZBuff*100)}) → Savunma ${aSav}\n• ${DU.bn}: ${T0.st[0]} ${bS} (+%${Math.round(bSBuff*100)}) | ${T0.st[1]} ${bK} | ${T0.st[3]} ${bH} | ${T0.st[2]} ${bZ} (+%${Math.round(bZBuff*100)}) → Savunma ${bSav}\n• Hasar: ${DU.an} → ${aVur} (${DU.bn} kalan HP: ${DU.bcp}) | ${DU.bn} → ${bVur} (${DU.an} kalan HP: ${DU.acp})`;
   DU.sonuc={rapor};R();
 }
-function rakip4Zar(){
-  const z1=d20(),z2=d20(),z3=d20(),z4=d20();
-  const zor=z1<=5?{oran:0.5,adet:1,ad:'%50 Güç',odul:'+6 puan (kaçırırsan +3, yenilgi -2)'}:z1<=10?{oran:0.75,adet:1,ad:'%75 Güç',odul:'+8 puan (kaçırırsan +4, yenilgi -2)'}:z1<=15?{oran:1.0,adet:1,ad:'%100 Güç',odul:'+12 puan (kaçırırsan +6, yenilgi -3)'}:{oran:0.7,adet:2,ad:'2× %70 Güç',odul:'Rakip başı +8 puan (+4 / -2)'};
-  const tur=z2<=3?'Superalien':z2<=6?'Superhuman':z2<=8?'Canavar':z2<=10?'Madde Manipülasyonu':z2<=12?'Telekinetik':z2<=14?'Speedster':z2<=16?'Şekil Değiştiren':z2<=18?'Teknolojik':'Saydam';
-  const sal=z3<=4?'Fiziksel':z3<=8?'Enerji':z3<=11?'Telekinetik':z3<=14?'Fiziksel + Enerji':z3<=17?'Fiziksel + Telekinetik':'Enerji + Telekinetik';
-  const har=z4<=7?'Uçan':z4<=14?'Koşan':'Uçan + Koşan';
-  const top=Math.max(10,Math.round((RK.guc||100)*zor.oran));
-  const st={s:Math.round(top*0.25),k:Math.round(top*0.18),z:Math.round(top*0.22),h:Math.round(top*0.15),cp:Math.round(top*0.20)*4};
-  const metin=`[4 ZAR KARŞILAŞMA: ${z1} · ${z2} · ${z3} · ${z4}]\n• Zorluk: ${zor.ad} (${zor.adet} rakip, toplam ~${top} puan) · Ödül: ${zor.odul}\n• Tür: ${tur} | Saldırı: ${sal} | Hareket: ${har}\n• Önerilen Statlar: Saldırı ${st.s} · Kombat Hızı ${st.k} · Zırh ${st.z} · Hız ${st.h} · Can (×4) ${st.cp}`;
-  RK.son={tur,sal,har,st,metin};R();
+function rakipUret(){
+  const T0=DU_TUR[DU.tur]||DU_TUR.genel;
+  const z=d20();
+  const zor=z<=5?{oran:0.55,adet:1,ad:'Kolay (%55 Güç)'}:z<=10?{oran:0.8,adet:1,ad:'Dengeli (%80 Güç)'}:z<=15?{oran:1.0,adet:1,ad:'Eşit (%100 Güç)'}:{oran:0.7,adet:2,ad:'Çoklu Tehdit (2× %70 Güç)'};
+  const tur=T0.rakip[Math.floor(Math.random()*T0.rakip.length)];
+  const stil=T0.stil[Math.floor(Math.random()*T0.stil.length)];
+  const top=Math.max(12,Math.round((RK.guc||60)*zor.oran));
+  const st={s:Math.round(top*0.26),k:Math.round(top*0.20),z:Math.round(top*0.22),h:Math.round(top*0.16),cp:Math.round(top*1.4)};
+  const metin=`[KARŞILAŞMA — ${T0.ad}]\n• Zorluk: ${zor.ad} (${zor.adet} rakip, ~${top} puan)\n• Rakip: ${tur} · Stil: ${stil}\n• Statlar: ${T0.st[0]} ${st.s} · ${T0.st[1]} ${st.k} · ${T0.st[2]} ${st.z} · ${T0.st[3]} ${st.h} · ${T0.st[4]} ${st.cp}`;
+  RK.son={tur,stil,st,metin};R();
 }
-function rakipAktar(){if(!RK||!RK.son||!DU)return;DU.bn=RK.son.tur+' ('+RK.son.sal+')';DU.bs=RK.son.st.s;DU.bk=RK.son.st.k;DU.bz=RK.son.st.z;DU.bh=RK.son.st.h;DU.bcp=RK.son.st.cp;DU.sonuc=null;R();T('Rakip Taraf B olarak aktarıldı')}
+function rakipAktar(){if(!RK||!RK.son||!DU)return;DU.bn=RK.son.tur+' ('+RK.son.stil+')';DU.bs=RK.son.st.s;DU.bk=RK.son.st.k;DU.bz=RK.son.st.z;DU.bh=RK.son.st.h;DU.bcp=RK.son.st.cp;DU.sonuc=null;R();T('Rakip Taraf B olarak aktarıldı')}
 const uw=(r,a)=>{const k=a.toLowerCase(),it=[...(r.mk&&r.mk.u||[]),...(r.mk&&r.mk.p||[])].find(x=>{const n=(x.ut||x.a).toLowerCase();return n==k||k.includes(n)||n.includes(k)});return it&&nz(it.w)?nz(it.w):1};
 const WT={m:{n:'Meydan savaşı',r:['Taraf 1','Taraf 2'],b:0,A:/saldırı/,D:/saldırı/,lm:[1,1]},s:{n:'Saldırı',r:['Saldıran','Savunan'],b:0,A:/saldırı/,D:/savunma/,lm:[1,1]},k:{n:'Kuşatma',r:['Kuşatan','Savunan'],b:-3,A:/kuşatma|saldırı/,D:/savunma/,lm:[1.3,.7]},p:{n:'Baskın / pusu',r:['Baskıncı','Hedef'],b:2,A:/saldırı|baskın|pusu/,D:/savunma/,lm:[.5,.5]}};
 function savV(r){const sd=r.sd;W=W||{ty:'s',ia:sd.length>0?0:'x',id:sd.length>1?1:'x',fa:'',fd:'',pa:'',pd:'',ta:0,td:0,ar:0,ks:0,res:null};const Y=WT[W.ty],op=v=>sd.map((t,i)=>`<option value="${i}" ${v==i?'selected':''}>${E(t.ad)}</option>`).join('')+`<option value="x" ${v=='x'?'selected':''}>Harici taraf (NPC)</option>`;
