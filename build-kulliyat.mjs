@@ -46,7 +46,7 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
           <h1 id="h">RPG Külliyatı: ${veri.length} kült rol yapma oyunu</h1>
           <p class="t-lead">Masaüstü FRP'den bilgisayar CRPG'lerine, Text RP'den solo oyunlara: doğrudan istediğin bölüme atla veya 4 soruda sana uygun oyunu bul.</p>
           <nav class="icindekiler-bar" aria-label="Külliyat içindekiler ve doğrudan git">
-            <a class="btn btn--primary" href="#oner">Bana RPG Öner</a>
+            <a class="btn btn--secondary" href="#oner">Bana RPG Öner</a>
             <a class="btn btn--secondary" href="#liste-bolum">${veri.length} Yapım Kartları</a>
             <a class="btn btn--secondary" href="tarihce/">RPG Tarihi (1974–2025)</a>
             <a class="btn btn--secondary" href="masaustu/">${dalArma('Masaüstü FRP')}Masaüstü FRP</a>
