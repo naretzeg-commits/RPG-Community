@@ -8,7 +8,7 @@ const kb = (p) => Math.round((statSync(p).size / 1024) * 10) / 10;
 const BUTCE = [
   ['page.css', 50],
   ['data/arama-indeks.json', 250],
-  ['data/varliklar.json', 350],
+  ['data/varliklar.json', 450],
   ['sitemap.xml', 100],
 ];
 

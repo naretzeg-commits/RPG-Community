@@ -316,16 +316,9 @@ for (let i = 0; i < varliklar.length; i++) {
 // ---- Bestiyer dizin sayfası: bestiyer/index.html (aynı kabuk; gövde tools/bestiyer-dizin.mjs'de)
 {
   const govde = dizinGovde(varliklar, { esc, zorluk, DISCORD });
-  const ozetVeri = varliklar.map((v) => ({
-    slug: v.slug, ad: v.ad, mitoloji: v.mitoloji || 'Türk', cevre: v.cevre || 'Bozkır',
-    tur: v.istatistik.tur, zs: v.istatistik.zs, cp: v.istatistik.cp, hiz: v.istatistik.hiz,
-    cr: zorluk(v.istatistik), yet: v.istatistik.yetenek, ozet: v.ozet,
-    ey: (v.istatistik.eylemler || []).slice(0, 2).map(([a, m]) => a + ': ' + m),
-  }));
-  const araScript = `<script type="application/json" id="bestiyer-ozet-veri">${JSON.stringify(ozetVeri).replace(/</g, '\\u003c')}</script>
-<script type="module">
+  const araScript = `<script type="module">
 import { mdIndir } from '../assets/tools/disa-aktar.js';
-const ozetler = JSON.parse(document.getElementById('bestiyer-ozet-veri').textContent);
+let ozetler = [];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const form = document.getElementById('bestiyer-ara-form');
 const araEl = document.getElementById('b-ara');
@@ -392,12 +385,7 @@ document.getElementById('b-rastgele')?.addEventListener('click', () => {
 const DEPO = 'rpgcommunity-bestiyer-deste-v1';
 let deste = [];
 try { const k = JSON.parse(localStorage.getItem(DEPO) || '[]'); if (Array.isArray(k)) deste = k; } catch {}
-const secHtml = ozetler.map((v) => '<option value="' + esc(v.slug) + '">' + esc(v.ad) + ' (' + esc(v.mitoloji) + ', CR ' + esc(v.cr) + ')</option>').join('');
 const dsSec = document.getElementById('ds-sec');
-const vkA = document.getElementById('vk-a');
-const vkB = document.getElementById('vk-b');
-if (dsSec) dsSec.innerHTML = secHtml;
-if (vkA && vkB) { vkA.innerHTML = secHtml; vkB.innerHTML = secHtml; vkA.value = 'tepegoz'; vkB.value = 'jotun'; }
 
 function cizDeste() {
   const kagit = document.getElementById('ds-kagit');
@@ -413,24 +401,9 @@ function cizDeste() {
       : '<p>Destene eklediğin varlıklar burada toplanır; tek tıkla A4 yazdırabilir veya .md indirebilirsin.</p>');
 }
 
-function cizKiyas() {
-  const el = document.getElementById('vk-sonuc');
-  if (!el || !vkA || !vkB) return;
-  const a = ozetler.find((v) => v.slug === vkA.value), b = ozetler.find((v) => v.slug === vkB.value);
-  if (!a || !b) return;
-  el.innerHTML = '<div class="rapor"><table><thead><tr><th>Özellik</th><th><a href="' + esc(a.slug) + '/">' + esc(a.ad) + '</a></th><th><a href="' + esc(b.slug) + '/">' + esc(b.ad) + '</a></th></tr></thead><tbody>'
-    + '<tr><td><b>Mitoloji</b></td><td>' + esc(a.mitoloji) + '</td><td>' + esc(b.mitoloji) + '</td></tr>'
-    + '<tr><td><b>Çevre</b></td><td>' + esc(a.cevre) + '</td><td>' + esc(b.cevre) + '</td></tr>'
-    + '<tr><td><b>Zorluk</b></td><td>' + esc(a.cr) + '</td><td>' + esc(b.cr) + '</td></tr>'
-    + '<tr><td><b>ZS / CP</b></td><td>' + esc(a.zs) + ' / ' + esc(a.cp) + '</td><td>' + esc(b.zs) + ' / ' + esc(b.cp) + '</td></tr>'
-    + '<tr><td><b>GÜÇ / ÇEV / DAY</b></td><td>' + a.yet.guc + ' / ' + a.yet.cev + ' / ' + a.yet.day + '</td><td>' + b.yet.guc + ' / ' + b.yet.cev + ' / ' + b.yet.day + '</td></tr>'
-    + '<tr><td><b>ZEK / BİL / KAR</b></td><td>' + a.yet.zek + ' / ' + a.yet.bil + ' / ' + a.yet.kar + '</td><td>' + b.yet.zek + ' / ' + b.yet.bil + ' / ' + b.yet.kar + '</td></tr>'
-    + '</tbody></table></div>';
-}
-
 document.getElementById('deste-ekle-form')?.addEventListener('submit', (e) => {
   e.preventDefault(); e.stopImmediatePropagation();
-  const s = dsSec.value;
+  const s = dsSec?.value;
   if (s && !deste.includes(s)) { deste.push(s); try { localStorage.setItem(DEPO, JSON.stringify(deste)); } catch {} cizDeste(); document.getElementById('ds-durum').textContent = 'Desteye eklendi.'; }
 });
 document.getElementById('ds-temizle')?.addEventListener('click', () => { deste = []; try { localStorage.setItem(DEPO, '[]'); } catch {} cizDeste(); document.getElementById('ds-durum').textContent = 'Deste temizlendi.'; });
@@ -441,10 +414,17 @@ document.getElementById('ds-md')?.addEventListener('click', () => {
   mdIndir('oturum-destem.md', md + '\\n');
   document.getElementById('ds-durum').textContent = 'oturum-destem.md indirildi.';
 });
-document.getElementById('vk-form')?.addEventListener('change', cizKiyas);
-document.getElementById('vk-form')?.addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); cizKiyas(); });
-cizDeste();
-cizKiyas();
+fetch('../data/varliklar.json').then((r) => (r.ok ? r.json() : [])).then((arr) => {
+  ozetler = arr.map((v) => ({
+    slug: v.slug, ad: v.ad, mitoloji: v.mitoloji || 'Türk',
+    zs: v.istatistik.zs, cp: v.istatistik.cp, hiz: v.istatistik.hiz,
+    cr: (v.istatistik.satirlar.find(([a]) => a === 'Zorluk')?.[1] || '1').split(' ')[0],
+    yet: v.istatistik.yetenek, ozet: v.ozet,
+    ey: (v.istatistik.eylemler || []).slice(0, 2).map(([a, m]) => a + ': ' + m),
+  }));
+  if (dsSec) dsSec.innerHTML = ozetler.map((v) => '<option value="' + esc(v.slug) + '">' + esc(v.ad) + ' (' + esc(v.mitoloji) + ', CR ' + esc(v.cr) + ')</option>').join('');
+  cizDeste();
+}).catch(() => cizDeste());
 </script>
 `;
   const d = sayfa(varliklar[0], null, null)

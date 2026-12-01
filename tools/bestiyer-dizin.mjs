@@ -12,8 +12,8 @@ export const mitolojiSlug = (s) => String(s || 'turk-anadolu')
 export const MITOLOJI_OZET = {
   'Türk': 'Bozkır, Altay ve Türk halk anlatılarından 50 özgün varlık: Tepegöz, Şahmeran, Albastı, Tulpar, Karakoncolos ve iyeler.',
   'Anadolu': 'Hattuşa, Frigya ve Antik Batı Anadolu tabletlerinden İlluyanka, Ullikummi, Kurunta\'nın Geyiği, Kibele\'nin Aslanı ve Telkhinler.',
-  'Mezopotamya': 'Sümer, Akad, Babil ve Asur mitolojisinden ilksel tanrılar, koruyucular ve kadim canavarlar (Kenan ve Kuzey Arabistan ayrı tutulur).',
-  'Kenan': 'Ugarit tabletleri ve Levant geleneğinden fırtına, deniz, savaş ve ölüm figürleri: Baal Hadad, Yam, Mot, Anat ve yedi başlı Lotan.',
+  'Mezopotamya': 'Sümer, Akad, Babil ve Asur mitolojisinden Enki, Enlil, Enkidu, Marduk, Tiamat, İnanna, Lamassu ve kadim canavarlar.',
+  'Kenan': 'Ugarit tabletleri ve Levant geleneğinden El, Aşera, Astarte, Baal Hadad, Yam, Mot, Anat ve yedi başlı Lotan.',
   'Yunan': 'Antik Yunan destanlarının labirent, ada ve dağ varlıkları: Minotor, Medusa, Khimaira, Siren ve Hidra.',
   'İskandinav': 'Kuzey diyarlarının buz, orman ve mezar höyüğü efsaneleri.',
   'Slav': 'Kuzey ve Doğu Avrupa orman, nehir ve ocak ruhları.',
