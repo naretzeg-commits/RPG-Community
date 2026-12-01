@@ -595,7 +595,7 @@ function yazdirStil() {
   const st = document.createElement('style');
   st.id = 'rpgc-print-css';
   st.textContent = `.btn,a.btn,button.btn{text-decoration:none!important}
-.btn--secondary,.icindekiler-bar .btn--secondary{border-color:rgba(255,255,255,.16);transition:background .16s ease,border-color .16s ease,color .16s ease,transform .14s ease}
+.btn--secondary,.icindekiler-bar .btn--secondary{border:1px solid rgba(228,0,43,.48)!important;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .14s ease}
 .btn--secondary:hover,.btn--secondary:focus-visible,.icindekiler-bar .btn--secondary:hover,.icindekiler-bar .btn--secondary:focus-visible{background:#e4002b!important;border-color:#e4002b!important;color:#fff!important;transform:translateY(-1px)}
 .btn--secondary:hover svg,.btn--secondary:focus-visible svg{color:#fff!important;stroke:#fff!important}
 .arac-kart{transition:border-color .16s ease}
