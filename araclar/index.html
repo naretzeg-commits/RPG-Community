@@ -77,6 +77,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -164,17 +165,9 @@
           <div class="btn-row" id="sc-sonuc" style="margin-top: var(--s-3);" aria-live="polite"></div>
         </div>
       </details>
-      <div class="arac-vitrin" aria-label="En çok kullanılan 6 araç">
-        <a class="arac-vitrin__kart" href="ilk-oyun/" style="--v-renk:#e4002b"><span class="arac-vitrin__etiket">Başla · İnteraktif</span><b>10 Dk İlk FRP Deneyimi</b><span>5 sistemde oynayarak öğren + AI GM</span></a>
-        <a class="arac-vitrin__kart" href="karakter/" style="--v-renk:#22c55e"><span class="arac-vitrin__etiket">Oyuncu · D&amp;D 5e</span><b>Karakter Oluşturucu</b><span>Tek tıkla zar atılabilir 1. sv kâğıt</span></a>
-        <a class="arac-vitrin__kart" href="zar/" style="--v-renk:#f59e0b"><span class="arac-vitrin__etiket">Masa · Hızlı</span><b>Zar Atıcı</b><span>d20, avantaj/dezavantaj ve 4d6k3</span></a>
-        <a class="arac-vitrin__kart" href="buyuler/" style="--v-renk:#a855f7"><span class="arac-vitrin__etiket">Büyü · 144 SRD</span><b>Büyü Hızlı Başvuru</b><span>Tıklanabilir hasar zarları + büyü kitabı</span></a>
-        <a class="arac-vitrin__kart" href="karsilasma/" style="--v-renk:#38bdf8"><span class="arac-vitrin__etiket">GM · Denge</span><b>Karşılaşma Hesaplayıcı</b><span>178 varlık, TP dengesi ve inisiyatif</span></a>
-        <a class="arac-vitrin__kart" href="harita/" style="--v-renk:#14b8a6"><span class="arac-vitrin__etiket">GM · VTT</span><b>Harita &amp; Mini-VTT</b><span>Zindan/han üret, sis ve piyon yönet</span></a>
-      </div>
       <form id="katalog-suz-form" class="form" style="margin-bottom: var(--s-3);" novalidate>
         <div class="field field--full"><label for="kat-ara">Tüm araçlar içinde anında ara</label>
-          <input id="kat-ara" type="search" autocomplete="off" placeholder="Örn. ilk oyun, büyü, harita, pathfinder, kriz, kulüp"></div>
+          <input id="kat-ara" type="search" autocomplete="off" placeholder="Örn. ilk oyun, büyü, harita, npc, hazine, pathfinder, kulüp"></div>
       </form>
       <div class="btn-row" id="kat-sekmeler" role="tablist" aria-label="Araç kategorileri" style="margin-bottom: var(--s-4);">
         <button type="button" class="btn btn--primary" data-kat-sec="baslangic" role="tab" aria-selected="true">Yeni Başlayan &amp; Oyuncu</button>
@@ -225,6 +218,10 @@
         <div data-kat-panel="gm" hidden>
           <h3>Masa hazırlığı (GM)</h3>
           <ul class="rows">
+            <li><span class="rows__name"><a href="harita/">Harita üretici ve Mini-VTT</a></span><p>Zindan, han, kale, orman ve 12 mekânda kare ızgaralı savaş haritası üret; sürükle-bırak piyon ve savaş sisi, PNG indir.</p><span class="rows__value">Harita</span></li>
+            <li><span class="rows__name"><a href="npc/">D&amp;D 5e NPC üretici</a></span><p>11 meslek, portre, istatistik bloğu, sır ve macera kancasıyla anında oyuncu olmayan karakter üret.</p><span class="rows__value">NPC</span></li>
+            <li><span class="rows__name"><a href="hazine/">Hazine ve düşman ganimeti üretici</a></span><p>Zindan sandığı ya da can puanına göre dengeli düşman ganimeti, para ve eşya üret.</p><span class="rows__value">Hazine</span></li>
+            <li><span class="rows__name"><a href="oturum/">Tek sayfalık oturum hazırlık kâğıdı</a></span><p>Başlangıç sahnesi, NPC, karşılaşma ve ipuçlarını tek A4 kâğıdında topla.</p><span class="rows__value">Oturum</span></li>
             <li><span class="rows__name"><a href="senaryolar/">Hazır Türkçe macera ve senaryo kütüphanesi</a></span><p>Cairn için açık lisanslı dört macera (İkiz Göller&#39;de Dert, Kan Olm&#39;larının Yükselişi, Tegny Ormanı Şöleni, Lockwood Konağı) Türkçe çeviriyle; A4 ve .md.</p><span class="rows__value">4 macera</span></li>
             <li><span class="rows__name"><a href="senaryo-gonder/">İçerik ve senaryo gönder</a></span><p>Senaryo, homebrew, efsane veya önerini tek tıkla doğrudan e-postayla gönder.</p><span class="rows__value">Topluluk</span></li>
             <li><span class="rows__name"><a href="karsilasma/">Karşılaşma zorluğu hesaplayıcı</a></span><p>SRD TP eşikleri, 178 bestiyer varlığı ve rastgele dengeli önerici.</p><span class="rows__value">D&amp;D 5e</span></li>
@@ -288,6 +285,7 @@
           </ul>
         </div>
       </div>
+      <p id="kat-bos" class="t-small muted" role="status" hidden style="padding:18px;border:1px dashed var(--line,rgba(255,255,255,.18));border-radius:12px;text-align:center;margin-top:var(--s-3);">Aradığın terimle eşleşen araç bulunamadı. Başka bir anahtar kelime dene veya "Tümünü Göster" sekmesine geç.</p>
     </div>
   </section>
 </main>
@@ -430,6 +428,7 @@ function uygulaKat() {
     b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
     b.setAttribute('aria-selected', sec ? 'true' : 'false');
   }
+  let toplamEslesen = 0;
   for (const p of document.querySelectorAll('[data-kat-panel]')) {
     const k = p.dataset.katPanel;
     const gorunur = !!q || aktifKat === 'tumu' || k === aktifKat;
@@ -441,6 +440,7 @@ function uygulaKat() {
       const ok = !q || katla(li.textContent).includes(q);
       if (ok) {
         eslesen++;
+        toplamEslesen++;
         li.hidden = !tamGoster && eslesen > ILK_LIMIT;
       } else {
         li.hidden = true;
@@ -463,6 +463,8 @@ function uygulaKat() {
     }
     if (q && eslesen === 0) p.hidden = true;
   }
+  const bosEl = document.getElementById('kat-bos');
+  if (bosEl) bosEl.hidden = !(q && toplamEslesen === 0);
 }
 
 document.getElementById('kat-sekmeler')?.addEventListener('click', (e) => {

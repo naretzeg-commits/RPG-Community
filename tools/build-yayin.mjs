@@ -208,21 +208,23 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
 <li><a class="link" href="../misir-mitleri/">Mısır mitleri</a></li>
             <li><a class="link" href="../gizlilik/">Gizlilik ve Açık Lisanslar</a></li>
           </ul>
-          <h2>14 Mitoloji Kategorisi</h2>
+          <h2>15 Mitoloji Kategorisi (178 Varlık)</h2>
           <ul>
-            <li><a class="link" href="../bestiyer/mitoloji/turk/">Türk Mitolojisi (50)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/anadolu/">Anadolu (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/mezopotamya/">Mezopotamya (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/yunan/">Yunan Mitolojisi (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/iskandinav/">İskandinav (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/slav/">Slav (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/misir/">Mısır (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/japon-yokai/">Japon / Yokai (10)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/kelt/">Kelt (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/pers/">Pers Mitolojisi (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/afrika/">Afrika Mitolojisi (10)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/maya/">Maya Mitolojisi (5)</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/aztek/">Aztek Mitolojisi (5)</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/turk/">Türk Mitolojisi</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/anadolu/">Anadolu</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/mezopotamya/">Mezopotamya</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/kenan/">Kenan</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/yunan/">Yunan Mitolojisi</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/iskandinav/">İskandinav</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/slav/">Slav</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/misir/">Mısır</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/japon-yokai/">Japon / Yokai</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/kelt/">Kelt</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/pers/">Pers Mitolojisi</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/afrika/">Afrika Mitolojisi</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/maya/">Maya Mitolojisi</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/aztek/">Aztek Mitolojisi</a></li>
+            <li><a class="link" href="../bestiyer/mitoloji/klasik-fantastik/">Klasik Fantastik</a></li>
           </ul>
         </div>
         <div class="span-6 start-7 prose">
@@ -230,7 +232,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
           <ul>
             <li><a class="link" href="../kulliyat/masaustu/">Masaüstü FRP</a></li>
             <li><a class="link" href="../kulliyat/dijital/">Bilgisayar ve Konsol RPG</a></li>
-            <li><a class="link" href="../kulliyat/yazili-rp/">Text RP (Text RP)</a></li>
+            <li><a class="link" href="../kulliyat/yazili-rp/">Text RP</a></li>
             <li><a class="link" href="../kulliyat/solo-larp/">Solo RPG ve LARP</a></li>
           </ul>
           <h2>Öne Çıkan Hızlı Araçlar</h2>
@@ -254,7 +256,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
 
 writeFileSync('site-haritasi/index.html', kabuk({
   baslik: 'Site haritası ve tam dizin | RPG Community',
-  aciklama: 'RPG Community tam dizini: 14 mitoloji kategorisi, 4 RPG Külliyatı dalı, 57 ücretsiz araç, kulüpler ve klavye kısayolları.',
+  aciklama: 'RPG Community tam dizini: 15 mitoloji kategorisinde 178 varlık, 4 RPG Külliyatı dalı, 49 ücretsiz araç, kulüpler ve klavye kısayolları.',
   og: 'Site haritası',
   govde: siteHaritasiGovde,
   kok: '../',

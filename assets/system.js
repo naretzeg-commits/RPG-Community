@@ -594,11 +594,18 @@ function yazdirStil() {
   if (document.getElementById('rpgc-print-css')) return;
   const st = document.createElement('style');
   st.id = 'rpgc-print-css';
-  st.textContent = `.btn--secondary,.icindekiler-bar .btn--secondary{border-color:rgba(255,255,255,.16);transition:background .16s ease,border-color .16s ease,color .16s ease,transform .14s ease}
+  st.textContent = `.btn,a.btn,button.btn{text-decoration:none!important}
+.btn--secondary,.icindekiler-bar .btn--secondary{border-color:rgba(255,255,255,.16);transition:background .16s ease,border-color .16s ease,color .16s ease,transform .14s ease}
 .btn--secondary:hover,.btn--secondary:focus-visible,.icindekiler-bar .btn--secondary:hover,.icindekiler-bar .btn--secondary:focus-visible{background:#e4002b!important;border-color:#e4002b!important;color:#fff!important;transform:translateY(-1px)}
 .btn--secondary:hover svg,.btn--secondary:focus-visible svg{color:#fff!important;stroke:#fff!important}
 .arac-kart{transition:border-color .16s ease}
 .arac-kart:hover{border-color:rgba(228,0,43,.55)!important}
+@media(min-width:1024px){header.nav .nav__links,header.nav .nav__actions{display:flex!important}header.nav .nav__toggle{display:none!important}}
+@media(max-width:899px){.nav__logo img{width:40px!important;height:40px!important;margin-block:0!important}}
+@media(max-width:639px){.erisim-fab{bottom:72px!important;right:12px!important}}
+#rpg-hizli-ara{overflow:hidden!important}
+#rpg-hizli-ara .ha-ic{display:flex;flex-direction:column;max-height:calc(82svh - 2.5rem);overflow:hidden}
+#rpg-hizli-ara .ha-liste{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto}
 @media print{
 @page{size:A4;margin:0}
 :root,html,body{--paper:#fff!important;--surface:#fff!important;--surface-2:#f4f4f4!important;--ink:#111!important;--ink-2:#222!important;--muted:#444!important;--line:#bbb!important;--line-2:#888!important;background:#fff!important;color:#111!important;font-size:10pt!important;line-height:1.45!important}

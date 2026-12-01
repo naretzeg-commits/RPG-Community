@@ -1595,12 +1595,10 @@
   },
   {
     "dosya": "img/portre/rahip.jpg",
-    "ad": "Ceres - Cleric of Pharasma",
-    "yazar": "ODesigner",
-    "lisans": "DeviantArt",
-    "lisansUrl": "https://www.deviantart.com/odesigner",
-    "kaynak": "https://www.deviantart.com/odesigner/art/Ceres---Cleric-of-Pharasma-912516785",
-    "boyut": 105892
+    "yazar": "Dante Gabriel Rossetti (Kamu Malı)",
+    "lisans": "Kamu Malı (PD)",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Dante_Gabriel_Rossetti_-_Joan_of_Arc_(1882).jpg",
+    "ad": "Rahip portresi (Joan of Arc, 1882)"
   },
   {
     "dosya": "img/varlik/anansi.jpg",
@@ -1829,12 +1827,10 @@
   },
   {
     "dosya": "img/varlik/illuyanka.jpg",
-    "ad": "Shadow Drake: Dark Violet Dragon in Storm Clouds",
-    "yazar": "ExclusiveStudioVault",
-    "lisans": "DeviantArt",
-    "lisansUrl": "https://www.deviantart.com/exclusivestudiovault",
-    "kaynak": "https://www.deviantart.com/exclusivestudiovault/art/Shadow-Drake%3A-Dark-Violet-Dragon-in-Storm-Clouds-1408894003",
-    "boyut": 126127
+    "yazar": "Gustave Doré (Kamu Malı)",
+    "lisans": "Kamu Malı (PD)",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Destruction_of_Leviathan.png",
+    "ad": "İlluyanka (Destruction of Leviathan)"
   },
   {
     "dosya": "img/varlik/ullikummi.jpg",
@@ -1883,12 +1879,10 @@
   },
   {
     "dosya": "img/varlik/asanbosam.jpg",
-    "ad": "Asanbosam - DnD 5e Creature Reference (A)",
-    "yazar": "CriticalSkip",
-    "lisans": "DeviantArt",
-    "lisansUrl": "https://www.deviantart.com/criticalskip",
-    "kaynak": "https://www.deviantart.com/criticalskip/art/Asanbosam---DnD-5e-Creature-Reference-%28A%29-1368595572",
-    "boyut": 146246
+    "yazar": "Daderot / Glenbow Museum (CC0)",
+    "lisans": "CC0 1.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Mask,_Akan_or_Baule_-_Glenbow_Museum_-_DSC00279.JPG",
+    "ad": "Asanbosam (Akan maskesi, Glenbow Museum)"
   },
   {
     "dosya": "img/varlik/popobawa.jpg",
@@ -2483,5 +2477,12 @@
     "lisansUrl": "https://commons.wikimedia.org/wiki/File:Relief_triplicate_Hekate_marble%2C_Hadrian_clasicism%2C_Prague_Kinsky%2C_NM-H10_4742%2C_140995.jpg",
     "kaynak": "https://commons.wikimedia.org/wiki/File:Relief_triplicate_Hekate_marble%2C_Hadrian_clasicism%2C_Prague_Kinsky%2C_NM-H10_4742%2C_140995.jpg",
     "boyut": 411350
+  },
+  {
+    "dosya": "img/hazine-sandik.jpg",
+    "yazar": "Howard Pyle (Kamu Malı)",
+    "lisans": "Kamu Malı (PD)",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Pyle_pirates_burying2.jpg",
+    "ad": "Hazine sandığı (Buried Treasure)"
   }
 ]
