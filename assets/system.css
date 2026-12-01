@@ -440,8 +440,8 @@ main > :is(.hero, .section--hero) {
 .btn--sm { height: var(--btn-h-sm); padding: 0 var(--s-4); font-size: var(--t-small); }
 html[data-buttons="pill"] { --r-btn: 999px; }
 html[data-buttons="block"] { --r-btn: 2px; --btn-h: 48px; }
-html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); border-color: transparent; }
-html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary:hover { background: color-mix(in oklab, var(--ink) 14%, var(--bg)); border-color: transparent; }
+html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); border: 1px solid rgba(228, 0, 43, .55); }
+html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary:hover { background: #e4002b; border-color: #e4002b; color: #fff; }
 /* arrow and block: the secondary is a text link at the button's height (no box: one button look) */
 html:is([data-buttons="arrow"], [data-buttons="block"]) .btn--secondary {
   background: none; border-color: transparent; padding-inline: var(--s-2);
