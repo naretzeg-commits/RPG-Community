@@ -440,8 +440,8 @@ main > :is(.hero, .section--hero) {
 .btn--sm { height: var(--btn-h-sm); padding: 0 var(--s-4); font-size: var(--t-small); }
 html[data-buttons="pill"] { --r-btn: 999px; }
 html[data-buttons="block"] { --r-btn: 2px; --btn-h: 48px; }
-html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary { background: rgba(228, 0, 43, .15); border: 1px solid rgba(228, 0, 43, .72); color: #f6f4f1; }
-html.acik-tema:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary { background: rgba(228, 0, 43, .08); border-color: rgba(228, 0, 43, .65); color: #141414; }
+html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary { background: rgba(228, 0, 43, .28); border: 1.5px solid #e4002b; color: #ffffff; }
+html.acik-tema:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary { background: rgba(228, 0, 43, .12); border: 1.5px solid #e4002b; color: #141414; }
 html:is([data-buttons="pill"], [data-buttons="tonal"]) .btn--secondary:hover { background: #e4002b; border-color: #e4002b; color: #fff; }
 /* arrow and block: the secondary is a text link at the button's height (no box: one button look) */
 html:is([data-buttons="arrow"], [data-buttons="block"]) .btn--secondary {
