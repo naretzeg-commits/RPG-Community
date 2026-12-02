@@ -51,7 +51,7 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
             <a class="btn btn--secondary" href="tarihce/">RPG Tarihi (1974–2025)</a>
             <a class="btn btn--secondary" href="masaustu/">${dalArma('Masaüstü FRP')}Masaüstü FRP</a>
             <a class="btn btn--secondary" href="dijital/">${dalArma('Bilgisayar ve Konsol RPG')}Dijital RPG</a>
-            <a class="btn btn--secondary" href="yazili-rp/">${dalArma('Yazılı RP')}Yazılı RP</a>
+            <a class="btn btn--secondary" href="yazili-rp/">${dalArma('Yazılı RP')}Text RP</a>
             <a class="btn btn--secondary" href="solo-larp/">${dalArma('Solo RPG ve LARP')}Solo &amp; LARP</a>
           </nav>
         </div>
