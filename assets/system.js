@@ -596,7 +596,7 @@ function yazdirStil() {
   st.id = 'rpgc-print-css';
   st.textContent = `.btn,a.btn,button.btn{text-decoration:none!important}
 .btn--secondary,.icindekiler-bar .btn--secondary{background:rgba(228,0,43,.28)!important;border:1.5px solid #e4002b!important;color:#fff!important;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .14s ease}
-html.acik-tema .btn--secondary,html.acik-tema .icindekiler-bar .btn--secondary{background:rgba(228,0,43,.12)!important;border:1.5px solid #e4002b!important;color:#141414!important}
+html.acik-tema .btn--secondary,html.acik-tema .icindekiler-bar .btn--secondary{background:#fff!important;border:1.5px solid #e4002b!important;color:#141414!important}
 .btn--secondary:hover,.btn--secondary:focus-visible,.icindekiler-bar .btn--secondary:hover,.icindekiler-bar .btn--secondary:focus-visible{background:#e4002b!important;border-color:#e4002b!important;color:#fff!important;transform:translateY(-1px)}
 .btn--secondary:hover svg,.btn--secondary:focus-visible svg{color:#fff!important;stroke:#fff!important}
 .arac-kart{transition:border-color .16s ease}
