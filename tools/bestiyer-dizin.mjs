@@ -90,7 +90,7 @@ ${(v.istatistik.ozellikler ?? []).slice(0, 2).map(([a, m]) => `<p><b>${esc(a)}.<
   <section class="section bestiyer-ara" id="mitolojiler" aria-labelledby="mit-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="mit-h">${mitolojiler.length} mitoloji kategorisi. <span class="muted">İstediğin kökene doğrudan geç.</span></h2>
+        <h2 id="mit-h">${mitolojiler.length} mitoloji kategorisi.</h2>
       </div>
       <ul class="mit-izgara">
         ${mitolojiler.map((m) => {
@@ -104,7 +104,7 @@ ${(v.istatistik.ozellikler ?? []).slice(0, 2).map(([a, m]) => `<p><b>${esc(a)}.<
   </section>
   <section class="section bestiyer-ara" id="deste-bolum" aria-labelledby="deste-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="deste-h">Masan için araçlar. <span class="muted">Tıkla ve aç.</span></h2></div>
+      <div class="section-head"><h2 id="deste-h">Oturum Destem.</h2></div>
       <div class="arac-kartlar">
         <details class="arac-kart" id="deste-kart">
           <summary><span class="arac-kart__ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7M9 17h7"/></svg></span><span class="arac-kart__metin"><b>Oturum Destem</b><span>Seçtiğin varlıkları tek A4'te yazdır</span></span><span class="arac-kart__git">Başla</span></summary>

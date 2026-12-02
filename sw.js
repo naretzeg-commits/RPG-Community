@@ -1,5 +1,5 @@
-// RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: rpg-community-20261201).
-const CACHE = 'rpg-community-20261201';
+// RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: rpg-community-20261202).
+const CACHE = 'rpg-community-20261202';
 const ONBELLEK = ['./', './page.css', './araclar/', './bestiyer/', './kulupler/', './duyurular/', './data/arama-indeks.json'];
 
 self.addEventListener('install', (e) => {

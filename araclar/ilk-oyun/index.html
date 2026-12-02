@@ -82,12 +82,13 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/ilk-oyun/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://naretzeg-commits.github.io/RPG-Community/araclar/ilk-oyun/">
 <meta property="og:image" content="https://naretzeg-commits.github.io/RPG-Community/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"5 Sistemli Oynanabilir RPG & Tam Hafızalı AI GM","description":"FRP hiç oynamadıysan 10 dakikalık interaktif mini one-shot oynayarak d20, ZD ve rol yapma mantığını öğren; isteğe bağlı AI GM modu.","url":"https://naretzeg-commits.github.io/RPG-Community/araclar/ilk-oyun/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://naretzeg-commits.github.io/RPG-Community/araclar/"},{"@type":"ListItem","position":3,"name":"5 Sistemli Oynanabilir RPG & Tam Hafızalı AI GM","item":"https://naretzeg-commits.github.io/RPG-Community/araclar/ilk-oyun/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"FRP Dene: 5 Sistem, 8 Senaryo","description":"FRP hiç oynamadıysan 10 dakikalık interaktif mini one-shot oynayarak d20, ZD ve rol yapma mantığını öğren; isteğe bağlı AI GM modu.","url":"https://naretzeg-commits.github.io/RPG-Community/araclar/ilk-oyun/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://naretzeg-commits.github.io/RPG-Community/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://naretzeg-commits.github.io/RPG-Community/araclar/"},{"@type":"ListItem","position":3,"name":"FRP Dene: 5 Sistem, 8 Senaryo","item":"https://naretzeg-commits.github.io/RPG-Community/araclar/ilk-oyun/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -112,14 +113,14 @@
 <main id="top">
   <style>
     .vn-sen-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:var(--s-4)}
-    .vn-sen-kart{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:92px;padding:10px 12px;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.12);background:#121216;color:#fff;text-align:left;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-    .vn-sen-kart:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45)}
-    .vn-sen-kart.secili{border-color:var(--p-accent);box-shadow:0 0 0 1px var(--p-accent),0 8px 24px rgba(228,0,43,.28)}
-    .vn-sen-kart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52;transition:transform .35s ease,opacity .2s ease}
-    .vn-sen-kart:hover img,.vn-sen-kart.secili img{transform:scale(1.06);opacity:.72}
+    .vn-sen-kart{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:92px;padding:10px 12px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#121216;color:#fff;text-align:left;cursor:pointer;transition:border-color .16s ease}
+    .vn-sen-kart:hover{border-color:rgba(255,255,255,.45)}
+    .vn-sen-kart.secili{border-color:var(--p-accent);box-shadow:0 0 0 1px var(--p-accent)}
+    .vn-sen-kart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52;transition:opacity .2s ease}
+    .vn-sen-kart:hover img,.vn-sen-kart.secili img{opacity:.72}
     .vn-sen-kart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,14,.15) 0%,rgba(10,10,14,.92) 95%)}
     .vn-sen-kart__ic{position:relative;z-index:2;display:grid;gap:3px}
-    .vn-sen-kart__sis{font:700 10px/1 var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:#facc15}
+    .vn-sen-kart__sis{font:600 10px/1 var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:#e7e2d8;opacity:.85}
     .vn-sen-kart__ad{font:700 13px/1.2 var(--font-sans,sans-serif)}
     .vn-parcacik{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
     .vn-canta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -132,10 +133,9 @@
     .vn-yol{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
     .vn-yol-nokta{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.35)}
     .vn-yol-nokta.gecti{background:#22c55e;border-color:#22c55e}
-    .vn-yol-nokta.aktif{background:#facc15;border-color:#fff;box-shadow:0 0 8px rgba(250,204,21,.8)}
+    .vn-yol-nokta.aktif{background:var(--p-accent);border-color:#fff}
     .vn-yol-cizgi{width:14px;height:2px;background:rgba(255,255,255,.2)}
-    .vn-npc-portre.konusuyor img{animation:vnKonus 1.4s ease-in-out infinite}
-    @keyframes vnKonus{0%,100%{box-shadow:0 0 12px rgba(228,0,43,.4)}50%{box-shadow:0 0 24px rgba(250,204,21,.75)}}
+    .vn-npc-portre.konusuyor img{outline:2px solid rgba(228,0,43,.65);outline-offset:2px}
     .vn-sars{animation:vnSars .42s cubic-bezier(.36,.07,.19,.97) both}
     @keyframes vnSars{10%,90%{transform:translate3d(-3px,0,0)}20%,80%{transform:translate3d(4px,0,0)}30%,50%,70%{transform:translate3d(-5px,0,0)}40%,60%{transform:translate3d(5px,0,0)}}
     .vn-zar-don{animation:vnZarDon .12s linear infinite}
@@ -160,12 +160,12 @@
         <img class="detay-hero__img" src="../../img/foto/ilk-oyun-kapak.jpg" alt="Çok sistemli interaktif RPG oyun alanı" width="640" height="360" loading="eager">
         <div class="detay-hero__ic">
           <p class="t-small"><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../frp-nedir/">FRP Nedir?</a></p>
-          <h1 id="h">5 Sistemli Oynanabilir RPG &amp; Tam Hafızalı AI GM</h1>
-          <p class="t-lead">D&amp;D 5e, Pathfinder 2e, Fate, Kozmik Korku (d100) ve Vampire (d10): 8 hazır senaryoyu hemen oyna ya da kendi AI anahtarını bağlayıp tam hafızalı sınırsız maceraya dal.</p>
+          <h1 id="h">FRP Dene: 5 Sistem, 8 Senaryo</h1>
+          <p class="t-lead">D&amp;D 5e, Pathfinder 2e, Fate, d100 Korku ve Vampire senaryolarını tarayıcıda oyna veya kendi AI anahtarınla devam et.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:var(--s-3);">
             <div class="btn-row" role="tablist" aria-label="Oyun modu">
-              <button type="button" class="btn btn--primary" id="io-mod-hazir" role="tab" aria-selected="true">5 Sistemli İnteraktif Oyun (8 Senaryo)</button>
-              <button type="button" class="btn btn--secondary" id="io-mod-ai" role="tab" aria-selected="false">Tam Hafızalı AI Roleplay (BYOK)</button>
+              <button type="button" class="btn btn--primary" id="io-mod-hazir" role="tab" aria-selected="true">Hazır Senaryolar (8)</button>
+              <button type="button" class="btn btn--secondary" id="io-mod-ai" role="tab" aria-selected="false">Serbest AI Oyun</button>
             </div>
             <button type="button" class="btn btn--secondary" id="io-ses-btn" aria-pressed="true">Zar sesi: Açık</button>
           </div>
@@ -321,7 +321,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 1 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 2 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
