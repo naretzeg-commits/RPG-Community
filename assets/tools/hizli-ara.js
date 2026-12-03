@@ -334,17 +334,24 @@ if (navBar && navToggle && !document.getElementById('mobil-ara-btn')) {
 }
 temaIkonGuncelle();
 
-// 8. Sağ altta sabit Erişilebilirlik düğmesi
+// 8. Alt bilgiye (footer) standart Erişilebilirlik bağlantısı ekle
 if (!document.getElementById('erisim-fab')) {
   const fab = document.createElement('button');
   fab.type = 'button';
   fab.id = 'erisim-fab';
-  fab.className = 'erisim-fab';
+  fab.className = 'footer-erisim-btn';
   fab.setAttribute('aria-label', 'Erişilebilirlik ayarlarını aç');
-  fab.title = 'Erişilebilirlik ayarları';
-  fab.innerHTML = ERISIM_SVG + '<span class="erisim-fab__yazi">Erişilebilirlik</span>';
+  fab.textContent = 'Erişilebilirlik';
   fab.addEventListener('click', erisimAc);
-  document.body.appendChild(fab);
+  const fList = document.querySelector('footer .footer__col ul');
+  const fLegal = document.querySelector('footer .footer__legal');
+  if (fList) {
+    const li = document.createElement('li');
+    li.appendChild(fab);
+    fList.appendChild(li);
+  } else if (fLegal) {
+    fLegal.appendChild(fab);
+  }
 }
 
 // 9. Anlık Mikro-Geri Bildirim (Toast) + İlk Masa Yolculuğu (Endowed Progress)

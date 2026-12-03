@@ -83,7 +83,7 @@ function stilEkle() {
 }
 
 const USER_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
-const DISCORD_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>';
+const DISCORD_SVG = '<svg width="20" height="16" viewBox="0 0 127.14 96.36" fill="currentColor" aria-hidden="true"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>';
 const GOOGLE_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.2c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2V6.7H1.2C.4 8.3 0 10.1 0 12s.4 3.7 1.2 5.3l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.7l4 3.1c.9-2.9 3.6-5 6.8-5z"/></svg>';
 
 let sb = null;
@@ -317,7 +317,13 @@ async function sbYukle() {
   if (!bulutHazir()) return null;
   const mod = await import('https://esm.sh/@supabase/supabase-js@2');
   sb = mod.createClient(SUPABASE_URL.trim(), SUPABASE_ANON_KEY.trim(), {
-    auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+    auth: {
+      flowType: 'pkce',
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      storage: typeof window !== 'undefined' ? window.localStorage : undefined,
+    },
   });
   return sb;
 }
@@ -389,6 +395,7 @@ export async function hesapBagla(saglayici) {
 export async function cikisYap() {
   if (sb) await sb.auth.signOut();
   kullanici = null;
+  try { localStorage.removeItem('rpgc-oturum-ozet-v1'); } catch {}
   navGuncelle();
   modalCiz();
   bildir();
@@ -646,6 +653,13 @@ export async function oyuncuKartiPngIndir() {
 function navGuncelle() {
   if (!navBtn) return;
   if (!kullanici) {
+    const ozet = okuJson('rpgc-oturum-ozet-v1', null);
+    if (ozet && ozet.ad && sb === null) {
+      const av = /^https:\/\//.test(ozet.avatar || '') ? `<img src="${esc(ozet.avatar)}" alt="" width="22" height="22">` : USER_SVG;
+      navBtn.innerHTML = `${av}<span>${esc(String(ozet.ad).slice(0, 16))}</span>`;
+      navBtn.setAttribute('aria-label', ozet.ad + ' · Oyuncu profili');
+      return;
+    }
     navBtn.innerHTML = `${USER_SVG}<span>Giriş</span>`;
     navBtn.setAttribute('aria-label', 'Giriş yap veya hesap oluştur');
     navBtn.title = 'Hesap oluştur / Giriş yap';
@@ -653,7 +667,9 @@ function navGuncelle() {
   }
   const meta = kullanici.user_metadata || {};
   const ad = meta.full_name || meta.name || meta.preferred_username || 'Oyuncu';
-  const avatar = /^https:\/\//.test(meta.avatar_url || '') ? `<img src="${esc(meta.avatar_url)}" alt="" width="22" height="22">` : USER_SVG;
+  const avatarUrl = /^https:\/\//.test(meta.avatar_url || '') ? meta.avatar_url : '';
+  try { localStorage.setItem('rpgc-oturum-ozet-v1', JSON.stringify({ ad, avatar: avatarUrl })); } catch {}
+  const avatar = avatarUrl ? `<img src="${esc(avatarUrl)}" alt="" width="22" height="22">` : USER_SVG;
   navBtn.innerHTML = `${avatar}<span>${esc(ad.slice(0, 16))}</span>`;
   navBtn.setAttribute('aria-label', ad + ' · Oyuncu profili');
 }
@@ -666,12 +682,11 @@ function modalCiz() {
   if (!kullanici) {
     if (baslik) baslik.textContent = 'Hesap Oluştur / Giriş Yap';
     ic.innerHTML = `
-      <p style="margin:0;font-size:14px;line-height:1.5;">Giriş <b>tamamen isteğe bağlıdır</b>. Discord veya Google ile tek tıkla hesap oluşturup karakterlerini, Masa Çantam'ı, Büyü Kitabı'nı ve Külliyat profilini tüm cihazlarında otomatik eşitleyebilirsin.</p>
+      <p style="margin:0;font-size:14px;line-height:1.5;">Hesap açmadan da Masa Çantam, karakterlerin ve araç kayıtların bu tarayıcıda <b>otomatik saklanır</b>. Giriş yaparsan oturumun açık kalır ve verilerin tüm cihazlarında eşitlenir.</p>
       <div class="bh-saglayici">
         <button type="button" class="bh-oauth bh-oauth--discord" data-bh-giris="discord">${DISCORD_SVG} Discord ile Devam Et</button>
         <button type="button" class="bh-oauth bh-oauth--google" data-bh-giris="google">${GOOGLE_SVG} Google (Gmail) ile Devam Et</button>
       </div>
-      <div class="bh-islem"><a href="${esc(kok)}profil/">Yerel Profil / Build Kodu</a><button type="button" data-bh-act="kod">Build Kodu Kopyala</button></div>
       <p class="bh-durum" id="bh-durum" role="status"></p>`;
     return;
   }

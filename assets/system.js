@@ -603,11 +603,13 @@ html.acik-tema .btn--secondary,html.acik-tema .icindekiler-bar .btn--secondary{b
 .arac-kart:hover{border-color:rgba(228,0,43,.55)!important}
 @media(min-width:1024px){header.nav .nav__links,header.nav .nav__actions{display:flex!important}header.nav .nav__toggle{display:none!important}}
 @media(max-width:899px){.nav__logo img{width:40px!important;height:40px!important;margin-block:0!important}}
-@media(max-width:639px){.erisim-fab{bottom:72px!important;right:12px!important}}
+.footer-logo img{width:168px!important;height:168px!important;margin-block:0!important;object-fit:contain}
+@media(max-width:639px){.footer-logo img{width:108px!important;height:108px!important}}
+.footer-erisim-btn{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;line-height:inherit}
+.footer-erisim-btn:hover,.footer-erisim-btn:focus-visible{text-decoration:underline;color:#fff}
 #rpg-hizli-ara{overflow:hidden!important}
 #rpg-hizli-ara .ha-ic{display:flex;flex-direction:column;max-height:calc(82svh - 2.5rem);overflow:hidden}
 #rpg-hizli-ara .ha-liste{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto}
-@media(min-width:900px){.devam-serit,.siradaki-adim .wrap{padding-right:175px!important}}
 #ds-kagit.rapor{background:var(--p-surface,#1a1a1a);color:var(--p-ink,#f1efec);border:1px solid rgba(255,255,255,.14);max-width:none;width:100%;border-radius:12px;padding:18px 20px}
 html.acik-tema #ds-kagit.rapor{background:#fff;color:#141414;border-color:rgba(0,0,0,.14)}
 #ds-kagit.rapor a{color:var(--p-ink,#f1efec)}
