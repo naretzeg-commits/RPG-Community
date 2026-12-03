@@ -3,48 +3,48 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 prose">
-          <nav class="btn-row sis-gecis rapor-araclar" aria-label="KulÃ¼p araÃ§larÄ±" style="margin-bottom: var(--s-3);">
-            <a class="btn btn--primary" href="./" aria-current="page">AfiÅŸ &amp; Duyuru</a>
-            <a class="btn btn--secondary" href="../masa-plani/">Masa PlanÄ±</a>
-            <a class="btn btn--secondary" href="../hosgeldin/">BroÅŸÃ¼r</a>
+          <nav class="btn-row sis-gecis rapor-araclar" aria-label="Kulüp araçları" style="margin-bottom: var(--s-3);">
+            <a class="btn btn--primary" href="./" aria-current="page">Afiş &amp; Duyuru</a>
+            <a class="btn btn--secondary" href="../masa-plani/">Masa Planı</a>
+            <a class="btn btn--secondary" href="../hosgeldin/">Broşür</a>
             <a class="btn btn--secondary" href="../defter/">Etkinlik Defteri</a>
-            <a class="btn btn--secondary" href="../../kulupler/">KulÃ¼p HaritasÄ±</a>
+            <a class="btn btn--secondary" href="../../kulupler/">Kulüp Haritası</a>
           </nav>
-          <h1 id="h">Etkinlik duyurusu ve afiÅŸ Ã¼retici</h1>
-          <p class="t-lead">Etkinlik bilgisini bir kez gir: afiÅŸ, Instagram, Discord ve WhatsApp metni ve takvim dosyasÄ± hazÄ±r.</p>
+          <h1 id="h">Etkinlik duyurusu ve afiş üretici</h1>
+          <p class="t-lead">Etkinlik bilgisini bir kez gir: afiş, Instagram, Discord ve WhatsApp metni ve takvim dosyası hazır.</p>
           <form id="duyuru-form" class="form" novalidate>
-            <div class="field"><label for="d-baslik">Etkinlik adÄ±</label>
-              <input id="d-baslik" name="baslik" type="text" autocomplete="off" maxlength="90" value="Ä°lk Oyunum: Zindan MacerasÄ±"></div>
-            <div class="field"><label for="d-tur">Etkinlik tÃ¼rÃ¼</label><select id="d-tur" name="tur"></select></div>
-            <div class="field"><label for="d-kulup">KulÃ¼p adÄ±</label>
+            <div class="field"><label for="d-baslik">Etkinlik adı</label>
+              <input id="d-baslik" name="baslik" type="text" autocomplete="off" maxlength="90" value="İlk Oyunum: Zindan Macerası"></div>
+            <div class="field"><label for="d-tur">Etkinlik türü</label><select id="d-tur" name="tur"></select></div>
+            <div class="field"><label for="d-kulup">Kulüp adı</label>
               <input id="d-kulup" name="kulup" type="text" autocomplete="off" maxlength="70"></div>
             <div class="field"><label for="d-tarih">Tarih</label>
               <input id="d-tarih" name="tarih" type="date"></div>
             <div class="field"><label for="d-saat">Saat</label>
               <input id="d-saat" name="saat" type="time" value="19:00"></div>
             <div class="field"><label for="d-yer">Yer</label>
-              <input id="d-yer" name="yer" type="text" autocomplete="off" maxlength="90" value="Ã–rnek Kafe, KadÄ±kÃ¶y"></div>
-            <div class="field"><label for="d-aciklama">KÄ±sa aÃ§Ä±klama</label>
-              <textarea id="d-aciklama" name="aciklama" rows="3" maxlength="200">KurallarÄ± bilmene gerek yok, karakterler hazÄ±r.</textarea></div>
-            <div class="field"><label for="d-kontenjan">Kontenjan (kiÅŸi)</label>
+              <input id="d-yer" name="yer" type="text" autocomplete="off" maxlength="90" value="Örnek Kafe, Kadıköy"></div>
+            <div class="field"><label for="d-aciklama">Kısa açıklama</label>
+              <textarea id="d-aciklama" name="aciklama" rows="3" maxlength="200">Kuralları bilmene gerek yok, karakterler hazır.</textarea></div>
+            <div class="field"><label for="d-kontenjan">Kontenjan (kişi)</label>
               <input id="d-kontenjan" name="kontenjan" type="text" inputmode="numeric" autocomplete="off" maxlength="3"></div>
-            <div class="field"><label for="d-iletisim">KayÄ±t ya da bilgi baÄŸlantÄ±sÄ±</label>
+            <div class="field"><label for="d-iletisim">Kayıt ya da bilgi bağlantısı</label>
               <input id="d-iletisim" name="iletisim" type="text" autocomplete="off" maxlength="120"></div>
-            <div class="field"><label for="d-yeni"><input type="checkbox" id="d-yeni" name="yeni" checked> Yeni baÅŸlayanlar gelebilir</label></div>
-            <div class="field"><label for="d-tema">AfiÅŸ temasÄ±</label><select id="d-tema" name="tema"></select></div>
-            <div class="field"><label for="d-bicim">AfiÅŸ boyutu</label>
-              <select id="d-bicim" name="bicim"><option value="gonderi">GÃ¶nderi (1080Ã—1350)</option><option value="hikaye">HikÃ¢ye (1080Ã—1920)</option></select></div>
+            <div class="field"><label for="d-yeni"><input type="checkbox" id="d-yeni" name="yeni" checked> Yeni başlayanlar gelebilir</label></div>
+            <div class="field"><label for="d-tema">Afiş teması</label><select id="d-tema" name="tema"></select></div>
+            <div class="field"><label for="d-bicim">Afiş boyutu</label>
+              <select id="d-bicim" name="bicim"><option value="gonderi">Gönderi (1080×1350)</option><option value="hikaye">Hikâye (1080×1920)</option></select></div>
             <div class="field"><label for="d-emoji"><input type="checkbox" id="d-emoji" name="emoji" checked> Metinlerde emoji kullan</label></div>
-            <div class="field"><label for="d-imza"><input type="checkbox" id="d-imza" name="imza" checked> AfiÅŸte RPG Community imzasÄ± olsun</label></div>
-            <p class="t-small muted">Ã–rnek bilgileri kendi etkinliÄŸinle deÄŸiÅŸtir. KulÃ¼p adÄ±n, yerin ve baÄŸlantÄ±n bu tarayÄ±cÄ±da hatÄ±rlanÄ±r, hiÃ§bir yere gÃ¶nderilmez.</p>
+            <div class="field"><label for="d-imza"><input type="checkbox" id="d-imza" name="imza" checked> Afişte RPG Community imzası olsun</label></div>
+            <p class="t-small muted">Örnek bilgileri kendi etkinliğinle değiştir. Kulüp adın, yerin ve bağlantın bu tarayıcıda hatırlanır, hiçbir yere gönderilmez.</p>
           </form>
         </div>
         <div class="span-7">
-          <canvas id="afis" class="afis" width="1080" height="1350" role="img" aria-label="Etkinlik afiÅŸi Ã¶nizlemesi"></canvas>
+          <canvas id="afis" class="afis" width="1080" height="1350" role="img" aria-label="Etkinlik afişi önizlemesi"></canvas>
           <p class="form__status" role="status" id="durum"></p>
           <div class="btn-row">
-            <button class="btn btn--primary" type="button" id="indir">AfiÅŸi indir (PNG)</button>
-            <button class="btn btn--secondary" type="button" id="ics">Takvim dosyasÄ± indir</button>
+            <button class="btn btn--primary" type="button" id="indir">Afişi indir (PNG)</button>
+            <button class="btn btn--secondary" type="button" id="ics">Takvim dosyası indir</button>
             <a class="btn btn--secondary" id="deftere" href="../defter/">Deftere ekle</a>
           </div>
         </div>
@@ -53,12 +53,12 @@
   </section>
   <section class="section" id="metinler" aria-labelledby="metinler-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="metinler-h">HazÄ±r duyuru metinleri. <span class="muted">Kopyala, yapÄ±ÅŸtÄ±r, gÃ¶nder.</span></h2></div>
+      <div class="section-head"><h2 id="metinler-h">Hazır duyuru metinleri. <span class="muted">Kopyala, yapıştır, gönder.</span></h2></div>
       <div class="grid">
-        <div class="span-6 metin"><h3><label for="m-instagram">Instagram aÃ§Ä±klamasÄ±</label></h3><textarea id="m-instagram" readonly rows="11"></textarea><button class="btn btn--secondary" type="button" data-kopya="m-instagram" data-ad="Instagram">Kopyala</button></div>
+        <div class="span-6 metin"><h3><label for="m-instagram">Instagram açıklaması</label></h3><textarea id="m-instagram" readonly rows="11"></textarea><button class="btn btn--secondary" type="button" data-kopya="m-instagram" data-ad="Instagram">Kopyala</button></div>
         <div class="span-6 metin"><h3><label for="m-discord">Discord duyurusu</label></h3><textarea id="m-discord" readonly rows="11"></textarea><button class="btn btn--secondary" type="button" data-kopya="m-discord" data-ad="Discord">Kopyala</button></div>
-        <div class="span-6 metin"><h3><label for="m-whatsapp">WhatsApp mesajÄ±</label></h3><textarea id="m-whatsapp" readonly rows="9"></textarea><button class="btn btn--secondary" type="button" data-kopya="m-whatsapp" data-ad="WhatsApp">Kopyala</button></div>
-        <div class="span-6 metin"><h3><label for="m-kisa">KÄ±sa metin</label></h3><textarea id="m-kisa" readonly rows="4"></textarea><button class="btn btn--secondary" type="button" data-kopya="m-kisa" data-ad="KÄ±sa metin">Kopyala</button></div>
+        <div class="span-6 metin"><h3><label for="m-whatsapp">WhatsApp mesajı</label></h3><textarea id="m-whatsapp" readonly rows="9"></textarea><button class="btn btn--secondary" type="button" data-kopya="m-whatsapp" data-ad="WhatsApp">Kopyala</button></div>
+        <div class="span-6 metin"><h3><label for="m-kisa">Kısa metin</label></h3><textarea id="m-kisa" readonly rows="4"></textarea><button class="btn btn--secondary" type="button" data-kopya="m-kisa" data-ad="Kısa metin">Kopyala</button></div>
       </div>
     </div>
   </section>
