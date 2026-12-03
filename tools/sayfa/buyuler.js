@@ -1,5 +1,5 @@
 import { SINIFLAR, BUYULER, suz, buyuSatirHtml, buyuKitabiHtml } from '../../assets/tools/buyuler.js';
-import { ekle } from '../../assets/tools/canta.js';
+import { ekle, sil } from '../../assets/tools/canta.js';
 import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
 
 const $ = (id) => document.getElementById(id);
@@ -30,6 +30,41 @@ try { secili = JSON.parse(localStorage.getItem(DEPO) || '[]'); } catch { secili 
 if (!Array.isArray(secili)) secili = [];
 
 function sakla() { try { localStorage.setItem(DEPO, JSON.stringify(secili)); } catch {} }
+function durum(m) { const d = $('bu-durum'); if (d) d.textContent = m; }
+
+function cantaSenkron(buyuObj, ekleMi) {
+  if (!buyuObj) return;
+  if (ekleMi) {
+    ekle({
+      tur: 'Büyü',
+      id: buyuObj.en,
+      ad: buyuObj.tr + ' (' + buyuObj.en + ')',
+      url: 'araclar/buyuler/',
+      satirlar: [(buyuObj.sev === 0 ? 'Küçük büyü' : buyuObj.sev + '. seviye') + (buyuObj.odak ? ' · Odaklanma' : '') + (buyuObj.rituel ? ' · Ritüel' : ''), buyuObj.sinif.join(', ')],
+      ozet: buyuObj.ozet,
+    });
+  } else {
+    sil('Büyü', buyuObj.en);
+  }
+  dispatchEvent(new Event('storage'));
+}
+
+function toggleBuyu(ad) {
+  const b = BUYULER.find((x) => x.en === ad);
+  if (!b) return;
+  const vardi = secili.includes(ad);
+  if (vardi) {
+    secili = secili.filter((x) => x !== ad);
+    cantaSenkron(b, false);
+    durum(`${b.tr} listeden ve sepetten çıkarıldı.`);
+  } else {
+    secili.push(ad);
+    cantaSenkron(b, true);
+    durum(`${b.tr} listene ve üstteki sepete eklendi.`);
+  }
+  sakla();
+  ciz();
+}
 
 function ciz() {
   const l = suz({
@@ -39,42 +74,45 @@ function ciz() {
     odak: $('bu-odak').checked,
     rituel: $('bu-rituel').checked,
   });
-  $('bu-sayac').textContent = l.length ? `${l.length} büyü gösteriliyor.` : 'Eşleşen büyü bulunamadı.';
+  $('bu-sayac').textContent = l.length ? `${l.length} büyü gösteriliyor. Eklemek veya çıkarmak için herhangi bir büyüye tıkla.` : 'Eşleşen büyü bulunamadı.';
   $('bu-liste').innerHTML = l.map((b) => buyuSatirHtml(b, secili.includes(b.en))).join('');
   $('bu-kitap').innerHTML = buyuKitabiHtml(secili);
 }
 
 $('bu-liste').addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-kitap]');
-  if (!btn) return;
-  const ad = btn.dataset.kitap;
-  if (secili.includes(ad)) secili = secili.filter((x) => x !== ad);
-  else secili.push(ad);
-  sakla();
-  ciz();
+  if (e.target.closest('.hz-chip')) return;
+  const hedef = e.target.closest('[data-kitap]');
+  if (!hedef) return;
+  toggleBuyu(hedef.dataset.kitap);
 });
-$('bu-yazdir').addEventListener('click', () => window.print());
+$('bu-liste').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const satir = e.target.closest('li[data-kitap]');
+  if (!satir || e.target.closest('button')) return;
+  e.preventDefault();
+  toggleBuyu(satir.dataset.kitap);
+});
+
+$('bu-yazdir').addEventListener('click', () => {
+  if (!secili.length) { durum('Önce soldan en az 1 büyü seç (büyüye tıklaman yeterli).'); return; }
+  window.print();
+});
 $('bu-kopyala')?.addEventListener('click', async () => {
   const secilenler = BUYULER.filter((b) => secili.includes(b.en)).sort((a, b) => a.sev - b.sev || a.tr.localeCompare(b.tr, 'tr'));
-  if (!secilenler.length) { $('bu-sayac').textContent = 'Önce kitabına büyü ekle.'; return; }
-  const metin = '**Büyü Kitabım (' + secilenler.length + ' büyü)**\n' + secilenler.map((b) => `- **${b.tr}** (${b.en}, ${b.sev === 0 ? 'Küçük' : b.sev + '. sv'}${b.odak ? ', Odak' : ''}${b.rituel ? ', Ritüel' : ''}): ${b.ozet}`).join('\n');
-  try { await navigator.clipboard.writeText(metin); $('bu-sayac').textContent = secilenler.length + ' büyü Discord biçiminde kopyalandı.'; }
-  catch { $('bu-sayac').textContent = 'Pano izni yok.'; }
+  if (!secilenler.length) { durum('Önce listene büyü ekle.'); return; }
+  const metin = '**Büyü Listem (' + secilenler.length + ' büyü)**\n' + secilenler.map((b) => `- **${b.tr}** (${b.en}, ${b.sev === 0 ? 'Küçük' : b.sev + '. sv'}${b.odak ? ', Odak' : ''}${b.rituel ? ', Ritüel' : ''}): ${b.ozet}`).join('\n');
+  try { await navigator.clipboard.writeText(metin); durum(secilenler.length + ' büyü Discord biçiminde kopyalandı.'); }
+  catch { durum('Pano izni yok.'); }
 });
-$('bu-temizle').addEventListener('click', () => { secili = []; sakla(); ciz(); });
+$('bu-temizle').addEventListener('click', () => {
+  for (const ad of secili) sil('Büyü', ad);
+  secili = [];
+  sakla();
+  dispatchEvent(new Event('storage'));
+  ciz();
+  durum('Büyü listesi temizlendi.');
+});
 $('buyu-form').addEventListener('input', ciz);
 $('buyu-form').addEventListener('change', () => { sevHapGuncelle(); ciz(); });
 $('buyu-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); });
 ciz();
-
-// Büyü kitabını Masa Çantam'a aktar
-$('bu-canta').addEventListener('click', () => {
-  const secilenler = BUYULER.filter((b) => secili.includes(b.en));
-  if (!secilenler.length) { $('bu-sayac').textContent = 'Önce kitabına büyü ekle.'; return; }
-  let n = 0;
-  for (const b of secilenler) {
-    const r = ekle({ tur: 'Büyü', id: b.en, ad: b.tr + ' (' + b.en + ')', url: 'araclar/buyuler/', satirlar: [(b.sev === 0 ? 'Küçük büyü' : b.sev + '. seviye') + (b.odak ? ' · Odaklanma' : '') + (b.rituel ? ' · Ritüel' : ''), b.sinif.join(', ')], ozet: b.ozet });
-    if (r.tamam) n++;
-  }
-  $('bu-sayac').textContent = n + ' büyü Masa Çantana eklendi.';
-});

@@ -75,7 +75,7 @@ function gorselCiz(v) {
   c.fillText('RPG Community  ·  CC BY 4.0', 80, Y - 56);
   return cv;
 }
-$('mg-png').addEventListener('click', () => {
+$('mg-png')?.addEventListener('click', () => {
   const v = son ?? oku();
   if (gunlukDogrula(v).length) { $('mg-durum').textContent = 'Önce günlüğü eksiksiz doldurup "Günlüğü hazırla" de.'; return; }
   pngIndir(gorselCiz(v), 'masa-gunlugu-' + dosyaAdi(v.sistem, 'oyun'));

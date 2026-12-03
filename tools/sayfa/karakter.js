@@ -227,7 +227,7 @@ function kartCiz(k) {
   c.fillText('RPG Community  ·  D&D 5e SRD 5.1 (CC BY 4.0)', 80, Y - 56);
   return cv;
 }
-$('kk-png').addEventListener('click', () => {
+$('kk-png')?.addEventListener('click', () => {
   if (!son) return;
   pngIndir(kartCiz(son), 'karakter-' + dosyaAdi(son.ad, 'adsiz'));
   $('kk-durum').textContent = 'Karakter kartı indirildi.';

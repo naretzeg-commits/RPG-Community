@@ -87,6 +87,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/masa-gunlugu/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -150,7 +151,6 @@
             <div class="btn-row" style="margin-top: var(--s-3);">
               <button class="btn btn--secondary" type="button" id="mg-kopya">Kopyala</button>
               <a class="btn btn--secondary" id="mg-mail" href="#">E-posta uygulamasında aç</a>
-              <button class="btn btn--secondary" type="button" id="mg-png">Görsel indir (Discord için)</button>
               <button class="btn btn--secondary" type="button" id="mg-indir">.md indir</button>
             </div>
           </div>
@@ -259,7 +259,7 @@ function gorselCiz(v) {
   c.fillText('RPG Community  ·  CC BY 4.0', 80, Y - 56);
   return cv;
 }
-$('mg-png').addEventListener('click', () => {
+$('mg-png')?.addEventListener('click', () => {
   const v = son ?? oku();
   if (gunlukDogrula(v).length) { $('mg-durum').textContent = 'Önce günlüğü eksiksiz doldurup "Günlüğü hazırla" de.'; return; }
   pngIndir(gorselCiz(v), 'masa-gunlugu-' + dosyaAdi(v.sistem, 'oyun'));

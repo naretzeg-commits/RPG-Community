@@ -43,3 +43,6 @@ $('cn-bosalt').addEventListener('click', () => {
   bosalt(); dispatchEvent(new Event('storage')); bosaltOnay = false; $('cn-bosalt').textContent = 'Çantayı boşalt'; $('cn-durum').textContent = 'Çanta boşaltıldı.'; ciz();
 });
 ciz();
+if (new URLSearchParams(location.search).get('yazdir') === '1' && oku().length) {
+  setTimeout(() => window.print(), 250);
+}

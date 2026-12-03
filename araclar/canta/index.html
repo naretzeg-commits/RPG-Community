@@ -87,6 +87,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://naretzeg-commits.github.io/RPG-Community/araclar/canta/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -200,6 +201,9 @@ $('cn-bosalt').addEventListener('click', () => {
   bosalt(); dispatchEvent(new Event('storage')); bosaltOnay = false; $('cn-bosalt').textContent = 'Çantayı boşalt'; $('cn-durum').textContent = 'Çanta boşaltıldı.'; ciz();
 });
 ciz();
+if (new URLSearchParams(location.search).get('yazdir') === '1' && oku().length) {
+  setTimeout(() => window.print(), 250);
+}
 </script>
 <script type="module" src="../../assets/system.js"></script>
 <script type="module" src="../../assets/motion/motion.js"></script>

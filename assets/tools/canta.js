@@ -57,23 +57,144 @@ export function markdown(liste) {
   return s.join('\n').trimEnd() + '\n';
 }
 
-// ---- Tarayıcı tarafı: düğmeler ve yüzen çanta
+// ---- Tarayıcı tarafı: üst menü Sepet (Masa Çantam) düğmesi + hızlı önizleme/yazdırma çekmecesi
+const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const SEPET_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
+
+function sepetStilEkle() {
+  if (document.getElementById('canta-sepet-css')) return;
+  const st = document.createElement('style');
+  st.id = 'canta-sepet-css';
+  st.textContent = `
+.canta-nav-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.18));background:var(--surface,rgba(255,255,255,.06));color:var(--ink,#f6f4f0);font:600 13px/1 system-ui,sans-serif;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.canta-nav-btn:hover,.canta-nav-btn:focus-visible{border-color:#e4002b;background:rgba(228,0,43,.16)}
+.canta-nav-sayac{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:rgba(255,255,255,.14);font-size:11px;font-weight:700}
+.canta-nav-btn.dolu .canta-nav-sayac{background:#e4002b;color:#fff}
+.canta-mobil-btn{display:inline-flex;align-items:center;gap:4px;position:relative}
+@media(min-width:1024px){.canta-mobil-btn{display:none!important}}
+.canta-modal{position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,.62);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:flex-end;padding:16px}
+.canta-modal.acik{display:flex}
+.canta-panel{width:min(420px,100%);max-height:calc(100svh - 32px);display:flex;flex-direction:column;border-radius:16px;border:1px solid var(--line,rgba(255,255,255,.16));background:var(--paper,#121212);color:var(--ink,#f6f4f0);box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden}
+html.acik-tema .canta-panel{background:#fff;color:#141414;border-color:rgba(0,0,0,.14)}
+.canta-panel__ust{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line,rgba(255,255,255,.12))}
+.canta-panel__ust h2{margin:0;font-size:17px}
+.canta-panel__kapat{background:none;border:1px solid var(--line,rgba(255,255,255,.18));color:inherit;width:32px;height:32px;border-radius:8px;font-size:18px;cursor:pointer;line-height:1}
+.canta-panel__liste{flex:1 1 auto;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.canta-grup-h{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#9f9b95)}
+.canta-oge{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.1));background:var(--surface,rgba(255,255,255,.03))}
+.canta-oge__ad{font-weight:600;font-size:14px;display:block;color:inherit;text-decoration:none}
+.canta-oge__ad:hover{text-decoration:underline}
+.canta-oge__meta{font-size:12px;color:var(--muted,#9f9b95);margin:2px 0 0}
+.canta-oge__sil{background:none;border:0;color:var(--muted,#9f9b95);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px}
+.canta-oge__sil:hover{color:#e4002b;background:rgba(228,0,43,.12)}
+.canta-panel__alt{padding:14px 18px;border-top:1px solid var(--line,rgba(255,255,255,.12));display:flex;flex-wrap:wrap;gap:8px}
+.canta-panel__alt .btn{flex:1 1 auto;justify-content:center}
+@media print{.canta-nav-btn,.canta-mobil-btn,.canta-modal{display:none!important}}`;
+  document.head.appendChild(st);
+}
+
 function baslat() {
+  if (document.getElementById('canta-nav-btn')) return;
   const kok = new URL('../../', import.meta.url).href;
-  let fab = null;
+  sepetStilEkle();
+
   const say = () => oku().length;
-  function fabGuncelle() {
-    if (!fab) {
-      fab = document.createElement('a');
-      fab.className = 'canta-fab';
-      fab.href = kok + 'araclar/canta/';
-      document.body.appendChild(fab);
+  let navBtn = null;
+  let mobilBtn = null;
+  let modal = null;
+
+  function modalCiz() {
+    if (!modal) return;
+    const l = oku();
+    const baslik = modal.querySelector('#canta-modal-h');
+    const govde = modal.querySelector('#canta-modal-ic');
+    const alt = modal.querySelector('#canta-modal-alt');
+    if (baslik) baslik.textContent = `Sepet / Masa Çantam (${l.length})`;
+    if (!l.length) {
+      govde.innerHTML = `<p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted,#9f9b95);">Sepetin şu an boş. Büyülerde, bestiyerde, efsanelerde veya senaryolarda eklediğin her şey burada toplanır; tek tıkla A4 yazdırabilirsin.</p>`;
+      alt.innerHTML = `<a class="btn btn--secondary" href="${escHtml(kok)}araclar/buyuler/">Büyülere göz at</a><a class="btn btn--secondary" href="${escHtml(kok)}bestiyer/">Bestiyere göz at</a>`;
+      return;
     }
-    const n = say();
-    fab.hidden = n === 0 && !document.querySelector('[data-canta]');
-    fab.innerHTML = `<span aria-hidden="true">🎒</span> Çanta <b>${n}</b>`;
-    fab.setAttribute('aria-label', `Çanta ${n}, masa çantası kayıtları`);
+    govde.innerHTML = TURLER.map((tur) => {
+      const grup = l.filter((x) => x.tur === tur);
+      if (!grup.length) return '';
+      return `<div><h3 class="canta-grup-h">${BASLIK[tur]} (${grup.length})</h3><div style="display:flex;flex-direction:column;gap:6px;">${grup.map((x) => {
+        const href = /^[a-z0-9][a-z0-9\-/#_]*$/i.test(x.url || '') ? kok + x.url : '';
+        return `<div class="canta-oge"><div style="min-width:0;flex:1;">${href ? `<a class="canta-oge__ad" href="${escHtml(href)}">${escHtml(x.ad)}</a>` : `<span class="canta-oge__ad">${escHtml(x.ad)}</span>`}${x.satirlar?.[0] ? `<p class="canta-oge__meta">${escHtml(x.satirlar[0])}</p>` : ''}</div><button type="button" class="canta-oge__sil" data-sepet-sil="${escHtml(x.tur)}" data-sepet-id="${escHtml(x.id)}" aria-label="${escHtml(x.ad)} çıkar">×</button></div>`;
+      }).join('')}</div></div>`;
+    }).join('');
+    alt.innerHTML = `<a class="btn btn--primary" href="${escHtml(kok)}araclar/canta/?yazdir=1">A4 Yazdır</a><a class="btn btn--secondary" href="${escHtml(kok)}araclar/canta/">Çantayı Aç</a><button type="button" class="btn btn--secondary" data-sepet-bosalt="1">Temizle</button>`;
   }
+
+  function modalAc() {
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.className = 'canta-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'canta-modal-h');
+      modal.innerHTML = `<div class="canta-panel"><div class="canta-panel__ust"><h2 id="canta-modal-h">Sepet / Masa Çantam</h2><button type="button" class="canta-panel__kapat" aria-label="Kapat">×</button></div><div class="canta-panel__liste" id="canta-modal-ic"></div><div class="canta-panel__alt" id="canta-modal-alt"></div></div>`;
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target.closest('.canta-panel__kapat')) { modal.classList.remove('acik'); return; }
+        const silBtn = e.target.closest('[data-sepet-sil]');
+        if (silBtn) {
+          sil(silBtn.dataset.sepetSil, silBtn.dataset.sepetId);
+          dispatchEvent(new Event('storage'));
+          modalCiz();
+          fabGuncelle();
+          return;
+        }
+        if (e.target.closest('[data-sepet-bosalt]')) {
+          bosalt();
+          dispatchEvent(new Event('storage'));
+          modalCiz();
+          fabGuncelle();
+        }
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal?.classList.remove('acik'); });
+      document.body.appendChild(modal);
+    }
+    modalCiz();
+    modal.classList.add('acik');
+  }
+
+  function fabGuncelle() {
+    const n = say();
+    if (!navBtn) {
+      const actions = document.querySelector('header.nav .nav__actions');
+      if (actions) {
+        navBtn = document.createElement('button');
+        navBtn.id = 'canta-nav-btn';
+        navBtn.type = 'button';
+        navBtn.className = 'canta-nav-btn';
+        navBtn.addEventListener('click', modalAc);
+        actions.prepend(navBtn);
+      }
+    }
+    if (!mobilBtn) {
+      const navBar = document.querySelector('header.nav .nav__bar');
+      const navToggle = navBar?.querySelector('.nav__toggle');
+      if (navBar && navToggle) {
+        mobilBtn = document.createElement('button');
+        mobilBtn.id = 'canta-mobil-btn';
+        mobilBtn.type = 'button';
+        mobilBtn.className = 'btn btn--secondary mobil-ara-btn nav-ico-btn canta-mobil-btn';
+        mobilBtn.addEventListener('click', modalAc);
+        navBar.insertBefore(mobilBtn, navToggle);
+      }
+    }
+    if (navBtn) {
+      navBtn.classList.toggle('dolu', n > 0);
+      navBtn.innerHTML = `${SEPET_SVG}<span>Sepet</span><span class="canta-nav-sayac">${n}</span>`;
+      navBtn.setAttribute('aria-label', `Sepet (${n} kayıt), Masa Çantam`);
+    }
+    if (mobilBtn) {
+      mobilBtn.innerHTML = `${SEPET_SVG}<span class="canta-nav-sayac">${n}</span>`;
+      mobilBtn.setAttribute('aria-label', `Sepet (${n} kayıt), Masa Çantam`);
+    }
+    if (modal?.classList.contains('acik')) modalCiz();
+  }
+
   function dugmeGuncelle(b) {
     let o; try { o = JSON.parse(b.dataset.canta); } catch { return; }
     const icinde = varMi(o.tur, o.id);
