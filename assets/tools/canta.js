@@ -66,11 +66,12 @@ function sepetStilEkle() {
   const st = document.createElement('style');
   st.id = 'canta-sepet-css';
   st.textContent = `
-.canta-nav-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.18));background:var(--surface,rgba(255,255,255,.06));color:var(--ink,#f6f4f0);font:600 13px/1 system-ui,sans-serif;cursor:pointer;transition:border-color .15s ease,background .15s ease}
-.canta-nav-btn:hover,.canta-nav-btn:focus-visible{border-color:#e4002b;background:rgba(228,0,43,.16)}
-.canta-nav-sayac{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:rgba(255,255,255,.14);font-size:11px;font-weight:700}
-.canta-nav-btn.dolu .canta-nav-sayac{background:#e4002b;color:#fff}
-.canta-mobil-btn{display:inline-flex;align-items:center;gap:4px;position:relative}
+.canta-nav-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:999px;border:1.5px solid #e4002b;background:rgba(228,0,43,.28);color:#fff;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .14s ease}
+html.acik-tema .canta-nav-btn{background:#fff;color:#141414;border-color:#e4002b}
+.canta-nav-btn:hover,.canta-nav-btn:focus-visible{background:#e4002b;border-color:#e4002b;color:#fff;transform:translateY(-1px)}
+.canta-nav-sayac{position:absolute;top:-5px;right:-5px;display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#e4002b;color:#fff;font:700 11px/1 system-ui,sans-serif;box-shadow:0 0 0 2px var(--paper,#121212)}
+.canta-nav-sayac[hidden]{display:none!important}
+.canta-mobil-btn{position:relative;display:inline-flex;align-items:center;justify-content:center}
 @media(min-width:1024px){.canta-mobil-btn{display:none!important}}
 .canta-modal{position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,.62);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:flex-end;padding:16px}
 .canta-modal.acik{display:flex}
@@ -183,14 +184,15 @@ function baslat() {
         navBar.insertBefore(mobilBtn, navToggle);
       }
     }
+    const rozet = `<span class="canta-nav-sayac"${n > 0 ? '' : ' hidden'}>${n}</span>`;
     if (navBtn) {
       navBtn.classList.toggle('dolu', n > 0);
-      navBtn.innerHTML = `${SEPET_SVG}<span class="canta-nav-sayac">${n}</span>`;
-      navBtn.title = `Sepet / Masa Çantam (${n})`;
+      navBtn.innerHTML = `${SEPET_SVG}${rozet}`;
+      navBtn.title = `Masa Çantam (${n})`;
       navBtn.setAttribute('aria-label', `Sepet (${n} kayıt), Masa Çantam`);
     }
     if (mobilBtn) {
-      mobilBtn.innerHTML = `${SEPET_SVG}<span class="canta-nav-sayac">${n}</span>`;
+      mobilBtn.innerHTML = `${SEPET_SVG}${rozet}`;
       mobilBtn.setAttribute('aria-label', `Sepet (${n} kayıt), Masa Çantam`);
     }
     if (modal?.classList.contains('acik')) modalCiz();
