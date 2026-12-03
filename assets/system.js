@@ -601,7 +601,7 @@ html.acik-tema .btn--secondary,html.acik-tema .icindekiler-bar .btn--secondary{b
 .btn--secondary:hover svg,.btn--secondary:focus-visible svg{color:#fff!important;stroke:#fff!important}
 .arac-kart{transition:border-color .16s ease}
 .arac-kart:hover{border-color:rgba(228,0,43,.55)!important}
-@media(min-width:1024px){header.nav .nav__links,header.nav .nav__actions{display:flex!important}header.nav .nav__toggle{display:none!important}}
+@media(min-width:1024px){header.nav .nav__links,header.nav .nav__actions{display:flex!important;gap:8px!important}header.nav .nav__toggle{display:none!important}}
 @media(max-width:899px){.nav__logo img{width:40px!important;height:40px!important;margin-block:0!important}}
 .footer-logo img{width:168px!important;height:168px!important;margin-block:0!important;object-fit:contain}
 @media(max-width:639px){.footer-logo img{width:108px!important;height:108px!important}}

@@ -185,7 +185,8 @@ function baslat() {
     }
     if (navBtn) {
       navBtn.classList.toggle('dolu', n > 0);
-      navBtn.innerHTML = `${SEPET_SVG}<span>Sepet</span><span class="canta-nav-sayac">${n}</span>`;
+      navBtn.innerHTML = `${SEPET_SVG}<span class="canta-nav-sayac">${n}</span>`;
+      navBtn.title = `Sepet / Masa Çantam (${n})`;
       navBtn.setAttribute('aria-label', `Sepet (${n} kayıt), Masa Çantam`);
     }
     if (mobilBtn) {
