@@ -5,6 +5,7 @@ import { generateBalanced5eChestLoot, COIN_NAMES } from './assets/tools/loot.js'
 import { terimle } from './assets/tools/terimler.js';
 import { SINIFLAR as SRD_SINIFLAR } from './assets/tools/siniflar.js';
 import { BUYULER as SRD_BUYULER } from './assets/tools/buyuler.js';
+import { SENARYOLAR as HAZIR_SENARYOLAR } from './assets/tools/senaryolar.js';
 
 const daAtif = new Map(JSON.parse(readFileSync('data/foto-atiflar.json', 'utf8')).map((f) => [f.dosya, f]));
 const SAYFA_DA_HAVUZ = [
@@ -536,6 +537,92 @@ for (let i = 0; i < SRD_SINIFLAR.length; i++) {
     aciklama: `${snEsc(s.tr)} (${snEsc(s.en)}): ${snEsc(s.ozet)} Can zarı ${snEsc(s.canZari)}, birincil yetenek ${snEsc(s.ana)}.`,
     og: `${snEsc(s.tr)} — D&amp;D 5e SRD Sınıf Rehberi`,
     govde: govdeSinif,
+    yol: '../../../',
+  })));
+}
+
+// ---- Hazır Türkçe senaryolar için ayrı okuma sayfaları (araclar/senaryolar/<id>/)
+for (let i = 0; i < HAZIR_SENARYOLAR.length; i++) {
+  const s = HAZIR_SENARYOLAR[i];
+  const onceki = HAZIR_SENARYOLAR[(i + HAZIR_SENARYOLAR.length - 1) % HAZIR_SENARYOLAR.length];
+  const sonraki = HAZIR_SENARYOLAR[(i + 1) % HAZIR_SENARYOLAR.length];
+  const govdeSenaryo = `  <style>
+    .sn-ust-kart{padding:22px 24px;border:1px solid var(--line,rgba(255,255,255,.13));border-radius:14px;background:var(--surface,rgba(255,255,255,.03));margin-bottom:var(--s-5)}
+    .sn-rozetler{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+    .sn-hap{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line,rgba(255,255,255,.16));color:var(--muted,#b4b0aa)}
+    .sn-hap--ana{border-color:rgba(228,0,43,.55);background:rgba(228,0,43,.16);color:var(--ink,#f6f4f0)}
+    .sn-okuma{max-width:860px}
+  </style>
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap sn-okuma">
+      <p style="margin-bottom: var(--s-3);"><a class="link" href="../">← Tüm senaryolar</a> · <a class="link" href="../../">Tüm araçlar</a></p>
+      <div class="sn-ust-kart">
+        <div class="sn-rozetler">
+          <span class="sn-hap sn-hap--ana">${snEsc(s.sistem)}</span>
+          <span class="sn-hap">${snEsc(s.tur)}</span>
+          <span class="sn-hap">${snEsc(s.lisans)}</span>
+        </div>
+        <h1 id="h" style="margin:0 0 10px;">${snEsc(s.ad)}</h1>
+        <p class="t-lead" style="margin:0 0 14px;">${snEsc(s.ozet)}</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary" id="sn-yazdir">A4 GM Kitapçığı yazdır</button>
+          <button type="button" class="btn btn--secondary" id="sn-oturum">Oturum kâğıdına aktar</button>
+          <button type="button" class="btn btn--secondary" id="sn-md">Obsidian (.md) indir</button>
+          <button type="button" class="btn btn--secondary" id="sn-kopyala">Markdown kopyala</button>
+          <button type="button" class="btn btn--secondary" id="sn-canta">Çantaya ekle</button>
+        </div>
+        <p class="form__status" role="status" id="sn-durum" style="margin-top:10px;"></p>
+      </div>
+      <div id="sn-cikti" aria-live="polite"></div>
+      <nav class="btn-row" aria-label="Diğer senaryolar" style="margin-top: var(--s-6);">
+        <a class="btn btn--secondary" href="../${snEsc(onceki.id)}/">← Önceki: ${snEsc(onceki.ad)}</a>
+        <a class="btn btn--secondary" href="../${snEsc(sonraki.id)}/">Sonraki: ${snEsc(sonraki.ad)} →</a>
+        <a class="btn btn--secondary" href="../">Tüm senaryolara dön</a>
+      </nav>
+    </div>
+  </section>`;
+  const scriptSenaryo = `<script type="module">
+import { SENARYOLAR, senaryoMarkdown, senaryoHtml } from '../../../assets/tools/senaryolar.js';
+import { mdIndir, oturumaAktar } from '../../../assets/tools/disa-aktar.js';
+import { ekle, sil, varMi } from '../../../assets/tools/canta.js';
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const secili = SENARYOLAR.find((x) => x.id === ${JSON.stringify(s.id)}) || SENARYOLAR[0];
+$('sn-cikti').innerHTML = senaryoHtml(secili, '../../');
+function cantaDurum() {
+  const icinde = varMi('Senaryo', secili.id);
+  $('sn-canta').textContent = icinde ? 'Çantada ✓' : 'Çantaya ekle';
+  $('sn-canta').classList.toggle('btn--primary', icinde);
+  $('sn-canta').classList.toggle('btn--secondary', !icinde);
+}
+cantaDurum();
+$('sn-yazdir').addEventListener('click', () => window.print());
+$('sn-oturum').addEventListener('click', () => {
+  oturumaAktar({ kaynak: secili.ad, baslik: secili.ad, kanca: secili.sahneler[0]?.metin || secili.ozet, notlar: senaryoMarkdown(secili) });
+  $('sn-durum').innerHTML = esc(secili.ad) + ' oturum kâğıdına aktarıldı. <a class="link" href="../../oturum/">Oturum kâğıdını aç</a>';
+});
+$('sn-md').addEventListener('click', () => {
+  mdIndir(secili.id + '.md', senaryoMarkdown(secili));
+  $('sn-durum').textContent = secili.id + '.md indirildi.';
+});
+$('sn-kopyala').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(senaryoMarkdown(secili)); $('sn-durum').textContent = 'Senaryo Markdown olarak kopyalandı.'; }
+  catch { $('sn-durum').textContent = 'Kopyalama başarısız; .md indir düğmesini kullanabilirsin.'; }
+});
+$('sn-canta').addEventListener('click', () => {
+  if (varMi('Senaryo', secili.id)) sil('Senaryo', secili.id);
+  else ekle({ tur: 'Senaryo', id: secili.id, ad: secili.ad, url: 'araclar/senaryolar/' + secili.id + '/', yer: secili.sistem + ', ' + secili.tur, satirlar: secili.sahneler.slice(0, 8).map((x) => x.ad + ' (' + x.yer + ')'), ozet: secili.ipucu });
+  dispatchEvent(new Event('storage'));
+  cantaDurum();
+});
+</script>\n`;
+  mkdirSync(`araclar/senaryolar/${s.id}`, { recursive: true });
+  writeFileSync(`araclar/senaryolar/${s.id}/index.html`, ucNav(kabuk({
+    baslik: `${snEsc(s.ad)} — Hazır Türkçe Macera | RPG Community`,
+    aciklama: `${snEsc(s.ad)} (${snEsc(s.sistem)}, ${snEsc(s.lisans)}): ${snEsc(s.ozet)}`,
+    og: snEsc(s.ad),
+    govde: govdeSenaryo,
+    script: scriptSenaryo,
     yol: '../../../',
   })));
 }

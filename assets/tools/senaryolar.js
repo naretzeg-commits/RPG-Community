@@ -149,17 +149,19 @@ function bolumHtml(b) {
   return `<h3${b.id ? ` id="${esc(b.id)}"` : ''}>${esc(b.baslik)}</h3>${parca}`;
 }
 
-export function senaryoHtml(s) {
+export function senaryoHtml(s, yol = '../') {
+  const rel = (u) => (u.startsWith('../') && yol !== '../' ? yol + u.slice(3) : u);
   const baglar = (s.araclar || [])
-    .map(([ad, url]) => `<a class="link" href="${esc(url)}">${esc(ad)}</a>`)
+    .map(([ad, url]) => `<a class="link" href="${esc(rel(url))}">${esc(ad)}</a>`)
     .join(' · ');
+  const metaParcalar = [s.seviye, s.oyuncu, s.sure, s.tur].filter((v) => v && !/kaynakta belirtilmemiş/i.test(v));
   const kaynak = s.kaynakUrl ? `<p class="t-small muted">${s.yazar ? `Yazar: ${esc(s.yazar)}. ` : ''}<a class="link" href="${esc(s.kaynakUrl)}" rel="noopener" target="_blank">Özgün metin</a>${s.orijinalAd ? ` (${esc(s.orijinalAd)})` : ''}.${s.ceviri ? ' Türkçe çeviri RPG Community tarafından yapay zekâ desteğiyle hazırlandı, hata olabilir; aynı lisansla paylaşılır.' : ''}</p>` : '';
   return `<article class="rapor" id="senaryo-rapor">
 <h2>${esc(s.ad)}</h2>
-<p class="t-small"><b>${esc(s.sistem)}</b> · ${esc(s.seviye)} · ${esc(s.oyuncu)} · ${esc(s.sure)} · ${esc(s.tur)}</p>
+<p class="t-small"><b>${esc(s.sistem)}</b>${metaParcalar.length ? ' · ' + metaParcalar.map(esc).join(' · ') : ''}</p>
 <p class="t-small muted">Lisans: ${esc(s.lisans)}</p>
 ${kaynak}
-${s.oynanma > 0 ? `<p class="t-small"><b>Durum:</b> ${esc(s.oynanma)} kez oynandı.</p>` : '<p class="efsane__saygi"><b>Durum:</b> Bu senaryo henüz bir masada oynanıp denenmedi, zorluk ve süre tahminidir. Oynatırsan <a class="link" href="../masa-gunlugu/">masa günlüğü</a> yazarak ne işe yaradığını bize bildir.</p>'}
+${s.oynanma > 0 ? `<p class="t-small"><b>Durum:</b> ${esc(s.oynanma)} kez oynandı.</p>` : `<p class="efsane__saygi"><b>Durum:</b> Bu senaryo henüz bir masada oynanıp denenmedi, zorluk ve süre tahminidir. Oynatırsan <a class="link" href="${esc(yol)}masa-gunlugu/">masa günlüğü</a> yazarak ne işe yaradığını bize bildir.</p>`}
 <p>${esc(s.ozet)}</p>
 ${s.bolumler ? s.bolumler.map(bolumHtml).join('') : s.sahneler.map((x) => `<h3>${esc(x.ad)} <span class="muted">(${esc(x.yer)})</span></h3><p>${esc(x.metin)}</p>`).join('')}
 <h3>GM Notu</h3>

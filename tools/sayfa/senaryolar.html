@@ -1,39 +1,62 @@
+  <style>
+    .sn-filtre-kutu{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;padding:16px 18px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:14px;background:var(--surface,rgba(255,255,255,.03));margin-top:var(--s-5)}
+    .sn-kat-grup{display:flex;flex-wrap:wrap;gap:8px}
+    .sn-form-satir{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+    .sn-form-satir .field{margin:0;min-width:150px}
+    .sn-form-satir input[type="search"]{min-width:220px}
+    .sn-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:var(--s-4);list-style:none;padding:0}
+    .sn-kart{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line,rgba(255,255,255,.13));border-radius:14px;background:var(--surface,rgba(255,255,255,.03));transition:border-color .16s ease,transform .16s ease}
+    .sn-kart:hover{border-color:rgba(228,0,43,.6);transform:translateY(-2px)}
+    .sn-rozetler{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .sn-hap{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.3;border:1px solid var(--line,rgba(255,255,255,.16));color:var(--muted,#b4b0aa);background:transparent}
+    .sn-hap--ana{border-color:rgba(228,0,43,.55);background:rgba(228,0,43,.16);color:var(--ink,#f6f4f0)}
+    .sn-kart h3{margin:2px 0 0;font-size:1.15rem;line-height:1.3}
+    .sn-kart h3 a{color:inherit;text-decoration:none}
+    .sn-kart h3 a:hover{text-decoration:underline}
+    .sn-kart__ozet{margin:0;font-size:.93rem;line-height:1.5;color:var(--muted,#b4b0aa);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .sn-kart__alt{margin-top:auto;padding-top:12px;border-top:1px solid var(--line,rgba(255,255,255,.09));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .sn-kart__meta{font-size:12px;color:var(--muted,#9f9b95)}
+    .ak-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px;margin-top:var(--s-4);list-style:none;padding:0}
+    .ak-kart{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:14px;background:var(--surface,rgba(255,255,255,.025));transition:border-color .16s ease,transform .16s ease}
+    .ak-kart:hover{border-color:rgba(228,0,43,.55);transform:translateY(-2px)}
+    .ak-kart h3{margin:2px 0 0;font-size:1.02rem;line-height:1.35}
+    .ak-kart p{margin:0;font-size:.9rem;line-height:1.48;color:var(--muted,#b4b0aa)}
+    .ak-kart__alt{margin-top:auto;padding-top:10px;border-top:1px solid var(--line,rgba(255,255,255,.08));display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 prose">
-          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../ilk-oyun/">10 Dk İnteraktif İlk Oyun (Oyna)</a></p>
-          <h1 id="h">Hazır Türkçe macera ve senaryo kütüphanesi</h1>
-          <p class="t-lead">Açık lisanslı, insan yazımı maceraların Türkçe çevirileri: şu an Cairn için «İkiz Göller&#39;de Dert», «Kan Olm&#39;larının Yükselişi» «Tegny Ormanı Şöleni» ve «Lockwood Konağı» (CC BY-SA 4.0). Yazarlar ve özgün bağlantılar her macerada belirtilir.</p>
-          <form id="senaryo-form" class="form" novalidate>
-            <div class="field"><label for="sn-sistem">Sistem</label><select id="sn-sistem"></select></div>
-            <div class="field"><label for="sn-ara">Senaryo veya konu ara</label>
-              <input id="sn-ara" type="search" autocomplete="off" placeholder="Örn. olm, mağara, rusal, metan"></div>
-          </form>
-          <p class="t-small muted" id="sn-sayac" style="margin-top: var(--s-3);" aria-live="polite"></p>
-          <ul class="rows" id="sn-liste" style="margin-top: var(--s-3);"></ul>
-        </div>
-        <div class="span-7 start-6">
-          <div class="btn-row" style="margin-bottom: var(--s-4);">
-            <button type="button" class="btn btn--primary" id="sn-yazdir">A4 GM Kitapçığı yazdır</button>
-            <button type="button" class="btn btn--secondary" id="sn-oturum">Oturum kâğıdına aktar</button>
-            <button type="button" class="btn btn--secondary" id="sn-md">Obsidian (.md) indir</button>
-            <button type="button" class="btn btn--secondary" id="sn-kopyala">Markdown kopyala</button>
-            <button type="button" class="btn btn--secondary" id="sn-canta">Çantaya ekle</button>
-            <a class="btn btn--secondary" href="../senaryo-gonder/">Kendi senaryonu gönder</a>
-          </div>
-          <p class="form__status" role="status" id="sn-durum"></p>
-          <div id="sn-cikti" aria-live="polite"></div>
+      <div class="prose" style="max-width: 72ch;">
+        <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../ilk-oyun/">10 Dk İnteraktif İlk Oyun (Oyna)</a></p>
+        <h1 id="h">Hazır Türkçe macera ve senaryo kütüphanesi</h1>
+        <p class="t-lead">Açık lisanslı, insan yazımı maceraların Türkçe çevirileri. Bir maceraya tıkla; kendi okuma sayfasında A4 GM kitapçığı yazdır, oturum kâğıdına aktar veya Obsidian (.md) indir.</p>
+        <div class="btn-row" style="margin-top: var(--s-4);">
+          <a class="btn btn--secondary" href="../senaryo-gonder/">Kendi senaryonu gönder</a>
         </div>
       </div>
+
+      <form id="senaryo-form" class="sn-filtre-kutu" novalidate>
+        <div class="sn-kat-grup" id="sn-kat-bar" role="group" aria-label="Kategori filtresi">
+          <button type="button" class="btn btn--primary" data-sn-kat="tumu">Tümü</button>
+          <button type="button" class="btn btn--secondary" data-sn-kat="gizem-korku">Gizem &amp; Korku</button>
+          <button type="button" class="btn btn--secondary" data-sn-kat="kesif-zindan">Keşif &amp; Zindan</button>
+        </div>
+        <div class="sn-form-satir">
+          <div class="field"><label for="sn-sistem">Sistem</label><select id="sn-sistem"></select></div>
+          <div class="field"><label for="sn-ara">Ara</label><input id="sn-ara" type="search" autocomplete="off" placeholder="Örn. konak, olm, orman"></div>
+        </div>
+      </form>
+
+      <p class="t-small muted" id="sn-sayac" style="margin-top: var(--s-3);" aria-live="polite"></p>
+      <ul class="sn-izgara" id="sn-liste"></ul>
     </div>
   </section>
+
   <section class="section" id="acik-kaynak-arsiv" aria-labelledby="ak-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="ak-h">Açık kaynak ve Creative Commons one-shot arşivleri. <span class="muted">Gerçek topluluk ve yazar yapımı ücretsiz maceralar.</span></h2>
-        <p>Kendi masanda doğrudan kullanabileceğin, dünya çapında bilinen, yasal olarak ücretsiz ve açık lisanslı resmi one-shot arşivleri:</p>
+        <h2 id="ak-h">Açık kaynak ve Creative Commons one-shot arşivleri. <span class="muted">Ücretsiz topluluk maceraları.</span></h2>
+        <p>Kendi masanda doğrudan kullanabileceğin, yasal olarak ücretsiz ve açık lisanslı resmi one-shot arşivleri:</p>
       </div>
-      <ul class="rows" id="ak-liste"></ul>
+      <ul class="ak-izgara" id="ak-liste"></ul>
     </div>
   </section>

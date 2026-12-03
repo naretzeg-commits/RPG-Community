@@ -1,96 +1,77 @@
-import { SENARYO_SISTEMLER, SENARYOLAR, ACIK_KAYNAK_SENARYOLAR, senaryoSuz, senaryoMarkdown, senaryoHtml } from '../../assets/tools/senaryolar.js';
-import { mdIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
-import { ekle, sil, varMi } from '../../assets/tools/canta.js';
+import { SENARYO_SISTEMLER, SENARYOLAR, ACIK_KAYNAK_SENARYOLAR, senaryoSuz } from '../../assets/tools/senaryolar.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-$('sn-sistem').innerHTML = SENARYO_SISTEMLER.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
-
+// Eski ?sec=<id> bağlantılarını ilgili maceranın kendi sayfasına yönlendir
 const urlSec = new URLSearchParams(location.search).get('sec');
-let secili = SENARYOLAR.find((x) => x.id === urlSec) || SENARYOLAR[0];
-
-function cantaDurum() {
-  const icinde = varMi('Senaryo', secili.id);
-  $('sn-canta').textContent = icinde ? 'Çantada ✓' : 'Çantaya ekle';
-  $('sn-canta').classList.toggle('btn--primary', icinde);
-  $('sn-canta').classList.toggle('btn--secondary', !icinde);
+if (urlSec && SENARYOLAR.some((x) => x.id === urlSec)) {
+  location.replace(`./${encodeURIComponent(urlSec)}/`);
 }
 
-function cizDetay() {
-  $('sn-cikti').innerHTML = senaryoHtml(secili);
-  cantaDurum();
+$('sn-sistem').innerHTML = SENARYO_SISTEMLER.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+
+let aktifKat = 'tumu';
+
+function katUygun(s, kat) {
+  if (kat === 'tumu') return true;
+  const t = String(s.tur || '').toLowerCase();
+  if (kat === 'gizem-korku') return /gizem|korku|gotik|konak/.test(t);
+  if (kat === 'kesif-zindan') return /mağara|zindan|orman|salgın|keşif/.test(t) && !/korku|gotik/.test(t);
+  return true;
 }
 
 function cizListe() {
-  const sonuc = senaryoSuz(SENARYOLAR, {
+  const temel = senaryoSuz(SENARYOLAR, {
     sistem: $('sn-sistem').value,
     ara: $('sn-ara').value,
   });
-  $('sn-sayac').textContent = `${sonuc.length} senaryo gösteriliyor.`;
-  if (sonuc.length && !sonuc.some((x) => x.id === secili.id)) {
-    secili = sonuc[0];
-    cizDetay();
-  }
+  const sonuc = temel.filter((s) => katUygun(s, aktifKat));
+  $('sn-sayac').textContent = `${sonuc.length} Türkçe macera gösteriliyor.`;
+
   $('sn-liste').innerHTML = sonuc.length
-    ? sonuc.map((s) => `<li>
-      <span class="rows__name"><button type="button" class="btn ${s.id === secili.id ? 'btn--primary' : 'btn--secondary'}" data-sn="${esc(s.id)}">${esc(s.ad)}</button></span>
-      <p>${esc(s.sistem)} · ${esc(s.seviye)} · ${esc(s.sure)} · ${esc(s.tur)}</p>
-      <span class="rows__value">${esc(s.oyuncu)}</span>
-    </li>`).join('')
-    : '<li><span class="rows__name">Eşleşme yok</span><p>Aramayı veya sistem filtresini temizleyip tekrar dene.</p><span class="rows__value">0</span></li>';
+    ? sonuc.map((s) => `<li class="sn-kart">
+        <div class="sn-rozetler">
+          <span class="sn-hap sn-hap--ana">${esc(s.sistem)}</span>
+          <span class="sn-hap">${esc(s.tur)}</span>
+          <span class="sn-hap">${esc(s.lisans)}</span>
+        </div>
+        <h3><a href="${esc(s.id)}/">${esc(s.ad)}</a></h3>
+        <p class="sn-kart__ozet">${esc(s.ozet)}</p>
+        <div class="sn-kart__alt">
+          <span class="sn-kart__meta">${esc(s.yazar || 'Topluluk')} · ${s.sahneler.length} sahne</span>
+          <a class="btn btn--primary" href="${esc(s.id)}/">Macerayı Oku</a>
+        </div>
+      </li>`).join('')
+    : '<li class="sn-kart"><h3>Eşleşme bulunamadı</h3><p class="sn-kart__ozet">Aramayı veya kategori filtresini temizleyip tekrar dene.</p></li>';
 }
 
-$('sn-liste').addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-sn]');
-  if (!btn) return;
-  const bulunan = SENARYOLAR.find((x) => x.id === btn.dataset.sn);
-  if (!bulunan) return;
-  secili = bulunan;
-  cizDetay();
+$('sn-kat-bar').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-sn-kat]');
+  if (!b) return;
+  aktifKat = b.dataset.snKat;
+  for (const x of $('sn-kat-bar').querySelectorAll('button[data-sn-kat]')) {
+    x.classList.toggle('btn--primary', x.dataset.snKat === aktifKat);
+    x.classList.toggle('btn--secondary', x.dataset.snKat !== aktifKat);
+  }
   cizListe();
-  $('sn-durum').textContent = `${secili.ad} açıldı.`;
 });
 
 $('senaryo-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); cizListe(); });
 $('sn-sistem').addEventListener('change', cizListe);
 $('sn-ara').addEventListener('input', cizListe);
 
-$('sn-yazdir').addEventListener('click', () => window.print());
-$('sn-oturum').addEventListener('click', () => {
-  oturumaAktar({
-    kaynak: secili.ad,
-    baslik: secili.ad,
-    kanca: secili.sahneler[0]?.metin || secili.ozet,
-    notlar: senaryoMarkdown(secili),
-  });
-  $('sn-durum').innerHTML = `${esc(secili.ad)} oturum kâğıdına aktarıldı. <a class="link" href="../oturum/">Oturum kâğıdını aç</a>`;
-});
-$('sn-md').addEventListener('click', () => {
-  mdIndir(`${secili.id}.md`, senaryoMarkdown(secili));
-  $('sn-durum').textContent = `${secili.id}.md indirildi.`;
-});
-$('sn-kopyala').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(senaryoMarkdown(secili));
-    $('sn-durum').textContent = 'Senaryo Markdown olarak kopyalandı.';
-  } catch {
-    $('sn-durum').textContent = 'Kopyalama başarısız; .md indir düğmesini kullanabilirsin.';
-  }
-});
-
-$('ak-liste').innerHTML = ACIK_KAYNAK_SENARYOLAR.map((a) => `<li>
-  <span class="rows__name"><a href="${esc(a.url)}" rel="noopener">${esc(a.ad)}</a></span>
-  <p>${esc(a.ozet)}<br><span class="muted">${esc(a.yazar)} · ${esc(a.sistem)}</span></p>
-  <span class="rows__value">${esc(a.lisans)}</span>
+$('ak-liste').innerHTML = ACIK_KAYNAK_SENARYOLAR.map((a) => `<li class="ak-kart">
+  <div class="sn-rozetler">
+    <span class="sn-hap sn-hap--ana">${esc(a.sistem)}</span>
+    <span class="sn-hap">${esc(a.lisans)}</span>
+  </div>
+  <h3>${esc(a.ad)}</h3>
+  <p>${esc(a.ozet)}</p>
+  <div class="ak-kart__alt">
+    <span class="sn-kart__meta">${esc(a.yazar)}</span>
+    <a class="btn btn--secondary" href="${esc(a.url)}" target="_blank" rel="noopener">Arşivi Aç ↗</a>
+  </div>
 </li>`).join('');
 
-cizDetay();
 cizListe();
-
-$('sn-canta').addEventListener('click', () => {
-  if (varMi('Senaryo', secili.id)) sil('Senaryo', secili.id);
-  else ekle({ tur: 'Senaryo', id: secili.id, ad: secili.ad, url: 'araclar/senaryolar/?sec=' + secili.id, yer: secili.sistem + ', ' + secili.seviye, satirlar: secili.sahneler.slice(0, 8).map((x) => x.ad + ' (' + x.yer + ')'), ozet: secili.ipucu });
-  dispatchEvent(new Event('storage'));
-  cantaDurum();
-});
