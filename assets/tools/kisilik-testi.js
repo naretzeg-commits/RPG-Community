@@ -216,8 +216,10 @@ export const SORULAR = [
   },
   {
     id: 'bozkir',
-    sahne: 'Sahne 6 · Bozkırda Yol Ayrımı',
-    gorsel: '../../img/sahne/bozkir.jpg',
+    sahne: 'Sahne 6 · Antik Sütunlar',
+    gorsel: '../../img/sanat/yusufacar-yaratilis-sutunlari.jpg',
+    sanatci: 'Yusuf Açar (@yusufacart)',
+    sanatciUrl: 'https://www.instagram.com/yusufacart/',
     baslik: 'Erzak azaldı. Önünde iki yol var: uzun ama güvenli kervan yolu, ya da kısa ama kimsenin girmediği antik vadi.',
     secenekler: [
       { metin: 'Güvenli kervan yolunu seçerim; ekibin canını bir kısayol uğruna kumara atmam.', tepki: 'Yol uzadı ama kimsenin burnu kanamadı. İstikrar her zaman kazandırır.', sinif: { rahip: 2, paladin: 2, savasci: 2, kesis: 1 }, duzen: 2, etik: 2, alt: 0 },
@@ -228,8 +230,10 @@ export const SORULAR = [
   },
   {
     id: 'zindan',
-    sahne: 'Sahne 7 · Mühürlü Kapı',
-    gorsel: '../../img/harita-zindan.jpg',
+    sahne: 'Sahne 7 · Şeytan Geçidi',
+    gorsel: '../../img/sanat/yusufacar-devil-passage.jpg',
+    sanatci: 'Yusuf Açar (@yusufacart)',
+    sanatciUrl: 'https://www.instagram.com/yusufacart/',
     baslik: 'Yeraltı odasında ağır bir kapı kapandı ve içerideki hava azalıyor. Duvarda karmaşık rünler, ortada ise çatlak bir sütun var.',
     secenekler: [
       { metin: 'Paniklemeden rünlerin mantığını çözer, kilidi doğru sırayla açarım.', tepki: 'Üçüncü ründe mekanizma tıkırdadı ve kapı tek çizik olmadan açıldı.', sinif: { buyucu: 3, kesis: 2, rahip: 1 }, duzen: 2, etik: 0, alt: 0 },
@@ -264,8 +268,10 @@ export const SORULAR = [
   },
   {
     id: 'beyoglu',
-    sahne: 'Sahne 10 · Son Karar',
-    gorsel: '../../img/sahne/vampire-beyoglu.jpg',
+    sahne: 'Sahne 10 · Kuzey Kalesi',
+    gorsel: '../../img/sanat/yusufacar-vampir-kalesi.jpg',
+    sanatci: 'Yusuf Açar (@yusufacart)',
+    sanatciUrl: 'https://www.instagram.com/yusufacart/',
     baslik: 'Şehir seni kahraman ilan etti ve mecliste kalıcı bir koltuk teklif etti. Yarın sabah nasıl uyanmak istersin?',
     secenekler: [
       { metin: 'Koltuğu kabul ederim; adil ve kalıcı bir düzen kurmak için içeriden çalışmak gerekir.', tepki: 'Şehrin yeni omurgası sensin. Sözün artık yasaya dönüşüyor.', sinif: { paladin: 3, rahip: 2, savasci: 2 }, duzen: 3, etik: 2, alt: 0 },

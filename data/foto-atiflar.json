@@ -2380,15 +2380,6 @@
     "boyut": 62425
   },
   {
-    "dosya": "img/varlik/vampir.jpg",
-    "ad": "The Vampire (1897)",
-    "yazar": "Philip Burne-Jones",
-    "lisans": "Kamu Malı",
-    "lisansUrl": "https://commons.wikimedia.org/wiki/File:Philip_Burne-Jones_-_The_Vampire.jpg",
-    "kaynak": "https://commons.wikimedia.org/wiki/File:Philip_Burne-Jones_-_The_Vampire.jpg",
-    "boyut": 167497
-  },
-  {
     "dosya": "img/varlik/kobold.jpg",
     "ad": "Kobold Illustration",
     "yazar": "Willy Pogány (1882–1955)",
@@ -2484,5 +2475,59 @@
     "lisans": "Kamu Malı (PD)",
     "kaynak": "https://commons.wikimedia.org/wiki/File:Pyle_pirates_burying2.jpg",
     "ad": "Hazine sandığı (Buried Treasure)"
+  },
+  {
+    "dosya": "img/sanat/yusufacar-vampir-kalesi.jpg",
+    "ad": "Vampir Kalesi (Vampire Castle)",
+    "yazar": "Yusuf Açar (@yusufacart)",
+    "lisans": "Sanatçı izniyle (atıflı)",
+    "lisansUrl": "https://www.instagram.com/yusufacart/",
+    "kaynak": "https://www.instagram.com/p/C5GHkJzKEgj/",
+    "boyut": 28817
+  },
+  {
+    "dosya": "img/sanat/yusufacar-sovalye.jpg",
+    "ad": "Send Me An Angel",
+    "yazar": "Yusuf Açar (@yusufacart)",
+    "lisans": "Sanatçı izniyle (atıflı)",
+    "lisansUrl": "https://www.instagram.com/yusufacart/",
+    "kaynak": "https://www.instagram.com/p/C4afnbHsRzn/",
+    "boyut": 34471
+  },
+  {
+    "dosya": "img/sanat/yusufacar-yaratilis-sutunlari.jpg",
+    "ad": "Yaratılış Sütunları (Pillars of Creation)",
+    "yazar": "Yusuf Açar (@yusufacart)",
+    "lisans": "Sanatçı izniyle (atıflı)",
+    "lisansUrl": "https://www.instagram.com/yusufacart/",
+    "kaynak": "https://www.instagram.com/p/C79IrPRqIlE/",
+    "boyut": 49860
+  },
+  {
+    "dosya": "img/sanat/yusufacar-devil-passage.jpg",
+    "ad": "Devil Passage — Environment Concept",
+    "yazar": "Yusuf Açar (@yusufacart)",
+    "lisans": "Sanatçı izniyle (atıflı)",
+    "lisansUrl": "https://www.instagram.com/yusufacart/",
+    "kaynak": "https://www.instagram.com/p/C2moWTYKopd/",
+    "boyut": 57387
+  },
+  {
+    "dosya": "img/sanat/yusufacar-post-apokaliptik.jpg",
+    "ad": "Post-Apocalyptic Concept Art",
+    "yazar": "Yusuf Açar (@yusufacart)",
+    "lisans": "Sanatçı izniyle (atıflı)",
+    "lisansUrl": "https://www.instagram.com/yusufacart/",
+    "kaynak": "https://www.instagram.com/p/DIWnLq3saqv/",
+    "boyut": 71077
+  },
+  {
+    "dosya": "img/varlik/vampir.jpg",
+    "ad": "Vampir Kalesi (Vampire Castle)",
+    "yazar": "Yusuf Açar (@yusufacart)",
+    "lisans": "Sanatçı izniyle (atıflı)",
+    "lisansUrl": "https://www.instagram.com/yusufacart/",
+    "kaynak": "https://www.instagram.com/p/C5GHkJzKEgj/",
+    "boyut": 28817
   }
 ]

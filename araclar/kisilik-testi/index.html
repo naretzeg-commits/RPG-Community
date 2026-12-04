@@ -90,12 +90,13 @@
 
 
 
+
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/kisilik-testi/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/kisilik-testi/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D Sınıf, Alt Sınıf & Alignment Testi","description":"10 gerçekçi senaryo ikilemiyle hangi D&D 5e sınıfı, alt sınıfı ve alignment'ısın öğren; linkini arkadaşınla paylaşıp parti uyumunuzu karşılaştır.","url":"https://rpgcommunity.live/araclar/kisilik-testi/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D Sınıf, Alt Sınıf & Alignment Testi","item":"https://rpgcommunity.live/araclar/kisilik-testi/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -252,6 +253,7 @@ function cizSoru() {
       <div class="kt-sahne-etiket">
         <span class="kt-hap kt-hap--ana">${esc(q.sahne)}</span>
         <span class="kt-hap">${adim + 1} / ${SORULAR.length}</span>
+        ${q.sanatci ? `<a class="kt-hap" href="${esc(q.sanatciUrl || '#')}" target="_blank" rel="noopener" style="text-decoration:none;background:rgba(0,0,0,.55);color:#f1efec;">Art: ${esc(q.sanatci)}</a>` : ''}
       </div>
     </div>
     <div class="kt-ilerleme" aria-hidden="true"><div class="kt-ilerleme__dolgu" style="width:${yuzde}%"></div></div>

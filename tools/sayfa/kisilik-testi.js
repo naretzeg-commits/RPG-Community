@@ -57,6 +57,7 @@ function cizSoru() {
       <div class="kt-sahne-etiket">
         <span class="kt-hap kt-hap--ana">${esc(q.sahne)}</span>
         <span class="kt-hap">${adim + 1} / ${SORULAR.length}</span>
+        ${q.sanatci ? `<a class="kt-hap" href="${esc(q.sanatciUrl || '#')}" target="_blank" rel="noopener" style="text-decoration:none;background:rgba(0,0,0,.55);color:#f1efec;">Art: ${esc(q.sanatci)}</a>` : ''}
       </div>
     </div>
     <div class="kt-ilerleme" aria-hidden="true"><div class="kt-ilerleme__dolgu" style="width:${yuzde}%"></div></div>
