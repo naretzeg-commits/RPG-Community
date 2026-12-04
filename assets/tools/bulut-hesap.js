@@ -211,7 +211,7 @@ export function discordProfilMetni() {
     pr.not ? `> "${pr.not}"` : '',
     `Karakter: ${st.karakter} · Büyü Kitabı: ${st.buyu} · Masa Çantam: ${st.canta} · Oynanan RPG: ${st.oynanan} · Bestiyer Deste: ${st.deste}`,
     roz.length ? `Rozetler: ${roz.join(', ')}` : '',
-    'https://naretzeg-commits.github.io/RPG-Community/profil/',
+    'https://rpgcommunity.live/profil/',
   ].filter(Boolean).join('\n');
 }
 
@@ -640,7 +640,7 @@ export async function oyuncuKartiPngIndir() {
   }
   x.fillStyle = '#a6a29d'; x.font = '600 13px monospace';
   x.textAlign = 'right';
-  x.fillText('naretzeg-commits.github.io/RPG-Community', W - 64, altY + 18);
+  x.fillText('rpgcommunity.live', W - 64, altY + 18);
   x.textAlign = 'left';
 
   const a = document.createElement('a');

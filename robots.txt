@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://naretzeg-commits.github.io/RPG-Community/sitemap.xml
+Sitemap: https://rpgcommunity.live/sitemap.xml

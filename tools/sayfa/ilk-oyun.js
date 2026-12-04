@@ -692,7 +692,7 @@ $('io-sahne-kutu').addEventListener('click', (e) => {
       alt: `Sistem: ${aktifSistem().ad} · Kahraman: ${rol.ad} (${cp}/${rol.cp}) · ${atisSayisi} Zar`,
       satirlar: [
         'Bu geceki interaktif macerayı başarıyla tamamladı!',
-        'Sen de ücretsiz dene: naretzeg-commits.github.io/RPG-Community',
+        'Sen de ücretsiz dene: rpgcommunity.live',
       ],
       dosyaAdi: `${senaryoId}-macera-kartim.png`,
     });
