@@ -99,6 +99,35 @@ export function bolgeUret({ seed = Date.now(), stil = 'parsomen', kategori = 'ra
     noktalar.push({ ad: adlar[noktalar.length], x: px, y: py, baskent: noktalar.length === 0 });
   }
 
+  // Yüksek rakımdan denize inen gradyan nehirler
+  let nehirler = '';
+  const kaynaklar = [];
+  for (let y = 5; y < rows - 5; y += 3) for (let x = 5; x < cols - 5; x += 3) {
+    if (alan[y][x] > 0.62) kaynaklar.push([x, y]);
+  }
+  const secKaynak = kaynaklar.sort(() => rng() - 0.5).slice(0, 4);
+  for (const [kx, ky] of secKaynak) {
+    let cx = kx, cy = ky;
+    const pts = [[12 + cx * sx, 12 + cy * sy]];
+    const ziyaret = new Set([`${cx},${cy}`]);
+    for (let adim = 0; adim < 48; adim++) {
+      let bestH = alan[cy][cx], bx = cx, by = cy;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) {
+        const nx = cx + dx, ny = cy + dy;
+        if (nx <= 1 || ny <= 1 || nx >= cols - 2 || ny >= rows - 2 || ziyaret.has(`${nx},${ny}`)) continue;
+        if (alan[ny][nx] < bestH) { bestH = alan[ny][nx]; bx = nx; by = ny; }
+      }
+      if (bx === cx && by === cy) break;
+      cx = bx; cy = by;
+      ziyaret.add(`${cx},${cy}`);
+      pts.push([12 + cx * sx + (rng() - 0.5) * 4, 12 + cy * sy + (rng() - 0.5) * 4]);
+      if (alan[cy][cx] < denizEsik) break;
+    }
+    if (pts.length >= 6) {
+      nehirler += `<path d="${polyPath(pts, false)}" fill="none" stroke="${st.suKenar}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>`;
+    }
+  }
+
   let yollar = '', sehirSvg = '';
   for (let i = 1; i < noktalar.length; i++) {
     const a = noktalar[i - 1], b = noktalar[i];
@@ -106,19 +135,29 @@ export function bolgeUret({ seed = Date.now(), stil = 'parsomen', kategori = 'ra
     const karaMi = (alan[clamp(my, 0, rows - 1)]?.[clamp(mx, 0, cols - 1)] ?? 0) >= denizEsik;
     yollar += `<path d="${jLine(rng, a.x, a.y, b.x, b.y, 18)}" fill="none" stroke="${karaMi ? st.vurgu : st.suKenar}" stroke-width="1.5" stroke-dasharray="${karaMi ? '6 4' : '3 5'}" opacity="0.75"/>`;
   }
+  const KITA_NOTLARI = [
+    'Ticaret kervanlarının uğrak noktası ve bölgesel pazar.',
+    'Sınır garnizonu, gözetleme kulesi ve eski taş surlar.',
+    'Gizemli harabelere ve kadim geçitlere en yakın yerleşim.',
+    'Denizciler, tersane işçileri ve tüccarlarla dolu liman.',
+    'Bölgedeki en eski han, şifacı ocağı ve ulak durağı.',
+    'Demir madenlerine yakın, zanaatkâr loncalarının merkezi.',
+    'Sürgün şövalyelerin koruduğu yüksek geçit karakolu.',
+  ];
+  const notHavuz = [...KITA_NOTLARI].sort(() => rng() - 0.5);
   const notlar = [];
   noktalar.forEach((n, i) => {
     sehirSvg += `<g transform="translate(${n.x.toFixed(1)},${n.y.toFixed(1)})">
       <circle r="${n.baskent ? 6.5 : 4.2}" fill="${n.baskent ? st.vurgu : st.duvar}" stroke="${st.zeminIc}" stroke-width="1.5"/>
       <text y="${n.baskent ? -10 : -8}" text-anchor="middle" font-family="Georgia,serif" font-size="${n.baskent ? 13 : 11}" font-weight="700" fill="${st.yazi}" stroke="${st.zemin}" stroke-width="3" paint-order="stroke">${esc(n.ad)}</text>
     </g>`;
-    notlar.push({ no: i + 1, metin: `${n.ad}${n.baskent ? ' (Bölge Merkezi)' : ''} — ${pick(rng, ['Ticaret kervanlarının uğrak noktası.', 'Sınır garnizonu ve gözetleme kulesi.', 'Gizemli harabelere en yakın yerleşim.', 'Denizciler ve tüccarlarla dolu liman.', 'Bölgedeki en eski han ve şifacı ocağı.'])}` });
+    notlar.push({ no: i + 1, metin: `${n.ad}${n.baskent ? ' (Bölge Merkezi)' : ''} — ${notHavuz[i % notHavuz.length]}` });
   });
 
   const baslik = pick(rng, BOLGE_ADLARI);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
     <rect width="${W}" height="${H}" fill="${st.su}"/>
-    ${katman}${ormanlar}${daglar}${yollar}${sehirSvg}
+    ${katman}${ormanlar}${nehirler}${daglar}${yollar}${sehirSvg}
     ${cerceveSvg(W, H, baslik, `${profilAd} · ${noktalar.length} Yerleşim · #${s}`, st)}
   </svg>`;
   return { svg, baslik, seed: s, notlar };

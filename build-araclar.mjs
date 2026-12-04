@@ -172,7 +172,7 @@ const haritaHubGovde = `  <style>
     .arc-kart:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 38px rgba(0,0,0,.68),0 0 0 2px var(--p-accent)}
     .arc-cerceve{position:relative;aspect-ratio:2/3;border-radius:7px;overflow:hidden;background:#f4ecd8;border:1.6px solid #2b231b;box-shadow:inset 0 0 18px rgba(43,35,27,.18)}
     .arc-cerceve svg,.arc-cerceve img{display:block;width:100%;height:100%;object-fit:cover}
-    .arc-cerceve svg > g:nth-last-of-type(1),.arc-cerceve svg > g:nth-last-of-type(2),.arc-cerceve svg > rect[fill="none"]{display:none}
+    .arc-cerceve svg > g:nth-last-of-type(1),.arc-cerceve svg > g:nth-last-of-type(2),.arc-cerceve svg > rect[fill="none"],.arc-cerceve svg text{display:none}
     .arc-ad{text-align:center;font-family:Georgia,serif;font-size:16px;font-weight:700;color:#241c15;padding-top:10px;letter-spacing:.02em}
     .arc-alt-bar{text-align:center;margin-top:26px}
   </style>
@@ -195,7 +195,7 @@ const haritaHubGovde = `  <style>
   </section>`;
 
 const haritaHubScript = `<script type="module">
-import { kartografiUret } from '../../assets/tools/kartografi.js?v=5';
+import { kartografiUret } from '../../assets/tools/kartografi.js?v=6';
 import { generateTopDownMap } from '../../assets/tools/map.js';
 const qp = new URLSearchParams(location.search);
 const eskiMod = qp.get('mod');
@@ -325,7 +325,7 @@ for (const k of KART_KARTLAR.filter((x) => x.mod !== 'vtt')) {
   </section>`;
 
   const sayfaScript = `<script type="module">
-import { kartografiUret, MOD_KATEGORILER } from '../../../assets/tools/kartografi.js?v=5';
+import { kartografiUret, MOD_KATEGORILER } from '../../../assets/tools/kartografi.js?v=6';
 const MOD = '${k.mod}';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -489,7 +489,7 @@ const savasGovde = `${ktgOrtakStil}
 
 const savasScript = `<script type="module">
 import { generateTopDownMap, INDOOR_THEMES } from '../../../assets/tools/map.js';
-import { kartografiUret } from '../../../assets/tools/kartografi.js?v=5';
+import { kartografiUret } from '../../../assets/tools/kartografi.js?v=6';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const PROS_TEMALAR = [

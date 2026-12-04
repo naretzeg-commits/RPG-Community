@@ -34,11 +34,19 @@ export function koyUret({ seed = Date.now(), stil = 'parsomen', boyut = 'orta', 
     tarlaSvg += `<path d="${polyPath(polyDaralt(p, 0.9))}" fill="${st.tarla}" stroke="${st.tarama}" stroke-width="0.9" stroke-dasharray="4 2" opacity="0.68"/>`;
   });
 
+  let dereOrnek = [];
+  const dereYakin = (x, y, esik = 24) => dereOrnek.some(([dx, dy]) => Math.hypot(dx - x, dy - y) < esik);
   if (tip === 'dere' || (tip !== 'cikmaz' && rng() < 0.5)) {
-    const sy1 = rInt(rng, 60, 580), sy2 = rInt(rng, 60, 580);
-    const d = `M 14,${sy1} Q ${cx + rInt(rng, -120, 120)},${cy + rInt(rng, -110, 110)} ${W - 14},${sy2}`;
-    suSvg += `<path d="${d}" fill="none" stroke="${st.su}" stroke-width="26" stroke-linecap="round"/>
+    const sy1 = rInt(rng, 100, 540), sy2 = rInt(rng, 100, 540);
+    const dmx = cx + rInt(rng, -110, 110), dmy = cy + rInt(rng, -100, 100);
+    const d = `M 0,${sy1} Q ${dmx},${dmy} ${W},${sy2}`;
+    suSvg += `<path d="${d}" fill="none" stroke="${st.suKenar}" stroke-width="30" stroke-linecap="butt" opacity="0.42"/>
+      <path d="${d}" fill="none" stroke="${st.su}" stroke-width="24" stroke-linecap="butt"/>
       <path d="${d}" fill="none" stroke="${st.suKenar}" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.6"/>`;
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40, it = 1 - t;
+      dereOrnek.push([2 * it * t * dmx + t * t * W, it * it * sy1 + 2 * it * t * dmy + t * t * sy2]);
+    }
   }
 
   const kolSay = tip === 'cikmaz' ? 2 : tip === 'kavsak' ? 4 : 3;
@@ -61,10 +69,11 @@ export function koyUret({ seed = Date.now(), stil = 'parsomen', boyut = 'orta', 
 
   const evSay = boyut === 'kucuk' ? 14 : boyut === 'buyuk' ? 30 : 22;
   const yerlesik = [];
-  for (let i = 0; i < evSay * 2 && yerlesik.length < evSay; i++) {
+  for (let i = 0; i < evSay * 3 && yerlesik.length < evSay; i++) {
     const [px, py, ang] = pick(rng, yolNoktalar);
     const yan = (rng() > 0.5 ? 1 : -1) * (20 + rng() * 30);
     const bx = clamp(px - Math.sin(ang) * yan, 45, W - 45), by = clamp(py + Math.cos(ang) * yan, 85, H - 45);
+    if (dereYakin(bx, by, 26)) continue;
     if (yerlesik.some(([x, y]) => Math.hypot(x - bx, y - by) < 30)) continue;
     yerlesik.push([bx, by]);
     const bw = rInt(rng, 16, 30), bh = rInt(rng, 12, 20), rot = Math.round((ang * 180) / Math.PI + (rng() - 0.5) * 16);
@@ -81,6 +90,7 @@ export function koyUret({ seed = Date.now(), stil = 'parsomen', boyut = 'orta', 
   for (let i = 0; i < agacLimit; i++) {
     const tx = rInt(rng, 32, W - 32), ty = rInt(rng, 82, H - 32);
     if (fbmA(tx * 0.012, ty * 0.012, 3) < agacEsik) continue;
+    if (dereYakin(tx, ty, 22)) continue;
     if (Math.hypot(tx - cx, ty - cy) < 55 || yerlesik.some(([x, y]) => Math.hypot(x - tx, y - ty) < 28)) continue;
     const r = rInt(rng, 7, 13);
     agacSvg += `<circle cx="${tx + 2.5}" cy="${ty + 2.5}" r="${r}" fill="${st.duvar}" opacity="0.18"/>
@@ -103,9 +113,11 @@ export function koyUret({ seed = Date.now(), stil = 'parsomen', boyut = 'orta', 
   });
 
   const baslik = pick(rng, KOY_ADLARI);
+  const clipId = `koy-ic-${s}`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+    <defs><clipPath id="${clipId}"><rect x="15" y="15" width="${W - 30}" height="${H - 30}"/></clipPath></defs>
     <rect width="${W}" height="${H}" fill="${st.zemin}"/>
-    ${tarlaSvg}${suSvg}${yolSvg}${binaSvg}${agacSvg}${detaySvg}
+    <g clip-path="url(#${clipId})">${tarlaSvg}${suSvg}${yolSvg}${binaSvg}${agacSvg}${detaySvg}</g>
     ${cerceveSvg(W, H, baslik, `${tipAd} · ${yerlesik.length} Yapı · #${s}`, st)}
   </svg>`;
   return { svg, baslik, seed: s, notlar };
