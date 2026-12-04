@@ -1,11 +1,11 @@
 // Modüler Prosedürel Kartografi Motoru — Ana Kayıt Defteri (Facade)
-export { STILLER, seedSayi } from './kartografi/cekirdek.js';
-import { bolgeUret, KITA_KATEGORILER } from './kartografi/kita.js';
-import { sehirUret, SEHIR_KATEGORILER } from './kartografi/sehir.js';
-import { koyUret, KOY_KATEGORILER } from './kartografi/koy.js';
-import { magaraUret, MAGARA_KATEGORILER } from './kartografi/magara.js';
-import { zindanUret, ZINDAN_KATEGORILER } from './kartografi/zindan.js';
-import { binaUret, BINA_KATEGORILER } from './kartografi/bina.js';
+export { STILLER, seedSayi } from './kartografi/cekirdek.js?v=4';
+import { bolgeUret, KITA_KATEGORILER } from './kartografi/kita.js?v=4';
+import { sehirUret, SEHIR_KATEGORILER } from './kartografi/sehir.js?v=4';
+import { koyUret, KOY_KATEGORILER } from './kartografi/koy.js?v=4';
+import { magaraUret, MAGARA_KATEGORILER } from './kartografi/magara.js?v=4';
+import { zindanUret, ZINDAN_KATEGORILER } from './kartografi/zindan.js?v=4';
+import { binaUret, BINA_KATEGORILER } from './kartografi/bina.js?v=4';
 
 export { bolgeUret, sehirUret, koyUret, magaraUret, zindanUret, binaUret };
 

@@ -100,30 +100,50 @@ export function marchingSquaresPath(alan, cols, rows, esik, ox, oy, sx, sy) {
       }
     }
   }
-  const key = (p) => `${Math.round(p[0] * 2)},${Math.round(p[1] * 2)}`;
+  // Yönsüz çift uçlu zincirleme: her kapalı kontur eksiksiz kapanır, çapraz çizgi asla oluşmaz
+  const key = (p) => `${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`;
   const harita = new Map();
-  segs.forEach((s, i) => {
-    const k = key(s[0]);
-    if (!harita.has(k)) harita.set(k, []);
-    harita.get(k).push(i);
-  });
+  const ekleMap = (k, i) => { if (!harita.has(k)) harita.set(k, []); harita.get(k).push(i); };
+  segs.forEach((s, i) => { ekleMap(key(s[0]), i); ekleMap(key(s[1]), i); });
+
   const kullanildi = new Uint8Array(segs.length);
   const zincirler = [];
   for (let i = 0; i < segs.length; i++) {
     if (kullanildi[i]) continue;
     kullanildi[i] = 1;
     const pts = [segs[i][0], segs[i][1]];
-    let son = segs[i][1];
-    for (let adim = 0; adim < segs.length; adim++) {
-      const aday = harita.get(key(son));
-      if (!aday) break;
-      const nxt = aday.find((j) => !kullanildi[j]);
+    // İleri uzat
+    while (true) {
+      const k = key(pts[pts.length - 1]);
+      const nxt = (harita.get(k) || []).find((j) => !kullanildi[j]);
       if (nxt === undefined) break;
       kullanildi[nxt] = 1;
-      son = segs[nxt][1];
-      pts.push(son);
+      const [a, b] = segs[nxt];
+      pts.push(key(a) === k ? b : a);
     }
-    if (pts.length >= 4) zincirler.push(pts);
+    // Geri uzat
+    while (true) {
+      const k = key(pts[0]);
+      const nxt = (harita.get(k) || []).find((j) => !kullanildi[j]);
+      if (nxt === undefined) break;
+      kullanildi[nxt] = 1;
+      const [a, b] = segs[nxt];
+      pts.unshift(key(a) === k ? b : a);
+    }
+    if (pts.length >= 6) {
+      // 1 geçiş Chaikin yumuşatma (pürüzsüz el çizimi kıyı/mağara eğrileri)
+      const kapali = key(pts[0]) === key(pts[pts.length - 1]);
+      const base = kapali ? pts.slice(0, -1) : pts;
+      const yumusak = [];
+      const n = base.length;
+      for (let m = 0; m < n; m++) {
+        const a = base[m], b = base[(m + 1) % n];
+        if (!kapali && m === n - 1) break;
+        yumusak.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25]);
+        yumusak.push([a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
+      }
+      if (yumusak.length >= 6) zincirler.push(yumusak);
+    }
   }
   return zincirler;
 }

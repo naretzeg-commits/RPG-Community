@@ -282,7 +282,7 @@ const haritaGovde = `  <style>
   </section>`;
 const haritaScript = `<script type="module">
 import { generateTopDownMap, INDOOR_THEMES } from '../../assets/tools/map.js';
-import { kartografiUret, MOD_KATEGORILER } from '../../assets/tools/kartografi.js?v=3';
+import { kartografiUret, MOD_KATEGORILER } from '../../assets/tools/kartografi.js?v=4';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const TEMALAR = [['dungeon', 'Zindan'], ['cave', 'Mağara'], ['castle', 'Kale'], ['tavern', 'Han / Taverna'], ['forest', 'Orman'], ['canyon', 'Kanyon'], ['ruins', 'Harabeler'], ['mountain', 'Dağ Geçidi'], ['coast', 'Sahil Koyu'], ['swamp', 'Bataklık'], ['town', 'Şehir Meydanı'], ['ship', 'Korsan Gemisi']];

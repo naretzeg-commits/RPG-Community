@@ -1,4 +1,4 @@
-import { STILLER, mulberry32, seedSayi, esc, rInt, pick, clamp, jLine, polyPath, fbmOlustur, marchingSquaresPath, cerceveSvg } from './cekirdek.js';
+import { STILLER, mulberry32, seedSayi, esc, rInt, pick, clamp, jLine, polyPath, fbmOlustur, marchingSquaresPath, cerceveSvg } from './cekirdek.js?v=4';
 
 export const KITA_KATEGORILER = [
   ['rastgele', 'Rastgele Coğrafya'],
@@ -31,19 +31,19 @@ export function bolgeUret({ seed = Date.now(), stil = 'parsomen', kategori = 'ra
   const offX = rng() * 40, offY = rng() * 40;
 
   const alan = Array.from({ length: rows }, (_, y) => Array.from({ length: cols }, (_, x) => {
+    if (x === 0 || y === 0 || x === cols - 1 || y === rows - 1) return 0;
     const nx = x / (cols - 1), ny = y / (rows - 1);
     const wx = (fbmWarp(x * 0.04 + offX, y * 0.04 + offY, 2) - 0.5) * 10;
     const wy = (fbmWarp(x * 0.04 + offX + 19, y * 0.04 + offY + 7, 2) - 0.5) * 10;
     let h = fbmH((x + wx) * olcek + offX, (y + wy) * olcek + offY, 4);
     const dx = (nx - 0.5) * 2, dy = (ny - 0.5) * 2;
     const dMerkez = Math.hypot(dx, dy);
-    if (profil === 'ada') h -= Math.max(0, dMerkez - 0.35) * 0.52;
-    else if (profil === 'takimada') h -= Math.max(0, dMerkez - 0.55) * 0.32 + 0.05;
+    if (profil === 'ada') h -= Math.max(0, dMerkez - 0.35) * 0.55;
+    else if (profil === 'takimada') h -= Math.max(0, dMerkez - 0.55) * 0.34 + 0.05;
     else if (profil === 'kiyiBati') h += (0.5 - nx) * 0.45 - Math.max(0, Math.abs(dy) - 0.72) * 0.4;
     else if (profil === 'kiyiDogu') h += (nx - 0.5) * 0.45 - Math.max(0, Math.abs(dy) - 0.72) * 0.4;
     else if (profil === 'kiyiKuzey') h += (0.5 - ny) * 0.48 - Math.max(0, Math.abs(dx) - 0.75) * 0.35;
-    else if (profil === 'icDeniz') h += Math.min(0.26, dMerkez * 0.32) - 0.14;
-    if (profil !== 'icDeniz' && (x === 0 || y === 0 || x === cols - 1 || y === rows - 1)) h = 0;
+    else if (profil === 'icDeniz') h += Math.min(0.28, dMerkez * 0.36) - 0.14;
     return h;
   }));
 
@@ -51,31 +51,41 @@ export function bolgeUret({ seed = Date.now(), stil = 'parsomen', kategori = 'ra
   const sig2 = marchingSquaresPath(alan, cols, rows, denizEsik - 0.06, 12, 12, sx, sy);
   const sig1 = marchingSquaresPath(alan, cols, rows, denizEsik - 0.025, 12, 12, sx, sy);
   const kiyilar = marchingSquaresPath(alan, cols, rows, denizEsik, 12, 12, sx, sy);
-  const yuksek = marchingSquaresPath(alan, cols, rows, 0.62, 12, 12, sx, sy);
+  const yuksek = marchingSquaresPath(alan, cols, rows, 0.63, 12, 12, sx, sy);
 
   let katman = '';
-  for (const p of sig2) katman += `<path d="${polyPath(p, false)}" fill="none" stroke="${st.suKenar}" stroke-width="1.2" opacity="0.28"/>`;
-  for (const p of sig1) katman += `<path d="${polyPath(p, false)}" fill="none" stroke="${st.suKenar}" stroke-width="1.6" opacity="0.48"/>`;
+  for (const p of sig2) katman += `<path d="${polyPath(p, true)}" fill="none" stroke="${st.suKenar}" stroke-width="1.2" opacity="0.28"/>`;
+  for (const p of sig1) katman += `<path d="${polyPath(p, true)}" fill="none" stroke="${st.suKenar}" stroke-width="1.6" opacity="0.48"/>`;
   katman += `<path d="${kiyilar.map((p) => polyPath(p, true)).join(' ')}" fill="${st.zemin}" fill-rule="evenodd" stroke="${st.duvar}" stroke-width="2.1" stroke-linejoin="round"/>`;
-  for (const p of yuksek) katman += `<path d="${polyPath(p, false)}" fill="none" stroke="${st.tarama}" stroke-width="0.8" opacity="0.35"/>`;
+  for (const p of yuksek) katman += `<path d="${polyPath(p, true)}" fill="${st.tarla}" fill-opacity="0.4" stroke="${st.tarama}" stroke-width="0.7" opacity="0.4"/>`;
 
-  let ormanlar = '', daglar = '';
+  // Orman örtüsü: Marching Squares ile birleşik, organik koruluk poligonları
+  const ormanAlan = Array.from({ length: rows }, (_, y) => Array.from({ length: cols }, (_, x) => {
+    if (x <= 1 || y <= 1 || x >= cols - 2 || y >= rows - 2) return 0;
+    const h = alan[y][x];
+    if (h < denizEsik + 0.03 || h > 0.62) return 0;
+    return fbmNem(x * 0.12 + offX, y * 0.12 + offY, 3);
+  }));
+  const ormanKontur = marchingSquaresPath(ormanAlan, cols, rows, 0.56, 12, 12, sx, sy);
+  let ormanlar = '';
+  for (const p of ormanKontur) {
+    ormanlar += `<path d="${polyPath(p, true)}" fill="${st.orman}" fill-opacity="0.58" stroke="${st.duvar}" stroke-width="0.95" stroke-opacity="0.55"/>`;
+  }
+
+  let daglar = '';
   const adaySehir = [];
   for (let y = 4; y < rows - 4; y += 2) {
     for (let x = 4; x < cols - 4; x += 2) {
       const h = alan[y][x];
-      if (h < denizEsik + 0.02) continue;
-      const px = 12 + x * sx + (rng() - 0.5) * 8;
-      const py = 12 + y * sy + (rng() - 0.5) * 8;
+      if (h < denizEsik + 0.03) continue;
+      const px = 12 + x * sx + (rng() - 0.5) * 6;
+      const py = 12 + y * sy + (rng() - 0.5) * 6;
       if (px < 36 || px > W - 36 || py < 82 || py > H - 36) continue;
-      const nem = fbmNem(x * 0.11 + offX, y * 0.11 + offY, 3);
-      if (h > 0.64 && rng() < 0.55) {
-        const mw = rInt(rng, 16, 26), mh = rInt(rng, 14, 24);
-        daglar += `<polygon points="${px.toFixed(1)},${(py - mh).toFixed(1)} ${(px - mw / 2).toFixed(1)},${py.toFixed(1)} ${(px + mw / 2).toFixed(1)},${py.toFixed(1)}" fill="${st.zeminIc}" stroke="${st.duvar}" stroke-width="1.15"/>
-          <polygon points="${px.toFixed(1)},${(py - mh).toFixed(1)} ${px.toFixed(1)},${py.toFixed(1)} ${(px + mw / 2).toFixed(1)},${py.toFixed(1)}" fill="${st.tarama}" opacity="0.34"/>`;
-      } else if (nem > 0.54 && h < 0.61 && rng() < 0.48) {
-        ormanlar += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${rInt(rng, 5, 9)}" fill="${st.orman}" stroke="${st.duvar}" stroke-width="0.75" opacity="0.82"/>`;
-      } else if (h > denizEsik + 0.03 && h < 0.6) {
+      if (h > 0.65 && rng() < 0.6) {
+        const mw = rInt(rng, 18, 28), mh = rInt(rng, 14, 24);
+        daglar += `<path d="M ${(px - mw / 2).toFixed(1)},${py.toFixed(1)} L ${px.toFixed(1)},${(py - mh).toFixed(1)} L ${(px + mw / 2).toFixed(1)},${py.toFixed(1)}" fill="${st.zeminIc}" stroke="${st.duvar}" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="${px.toFixed(1)},${(py - mh).toFixed(1)} ${(px + 2).toFixed(1)},${py.toFixed(1)} ${(px + mw / 2).toFixed(1)},${py.toFixed(1)}" fill="${st.tarama}" opacity="0.32"/>`;
+      } else if (h > denizEsik + 0.04 && h < 0.61) {
         adaySehir.push([px, py, h]);
       }
     }

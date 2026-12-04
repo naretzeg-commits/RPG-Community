@@ -1,4 +1,4 @@
-import { STILLER, mulberry32, seedSayi, pick, jLine, polyPath, fbmOlustur, marchingSquaresPath, cerceveSvg } from './cekirdek.js';
+import { STILLER, mulberry32, seedSayi, pick, jLine, polyPath, fbmOlustur, marchingSquaresPath, cerceveSvg } from './cekirdek.js?v=4';
 
 export const MAGARA_KATEGORILER = [
   ['rastgele', 'Rastgele Yapı'],
