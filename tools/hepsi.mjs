@@ -63,6 +63,7 @@ const ADIMLAR = [
   'tools/test-ilk-oyun.mjs',
   'tools/test-kisilik-testi.mjs',
   'tools/test-discord-duyuru.mjs',
+  'tools/test-kartografi.mjs',
   'tools/baglanti-kontrol.mjs',
   'tools/denetle.mjs',
   'tools/denetle-a11y.mjs',
@@ -74,4 +75,4 @@ for (const betik of ADIMLAR) {
   execFileSync(process.execPath, [betik], { stdio: 'inherit' });
 }
 
-console.log('\nTüm derlemeler, 52 birim testi ve kalite denetimleri geçti.');
+console.log('\nTüm derlemeler, 53 birim testi ve kalite denetimleri geçti.');
