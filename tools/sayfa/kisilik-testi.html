@@ -1,23 +1,38 @@
   <style>
-    .kt-kapsa{max-width:780px}
-    .kt-kart{padding:24px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:16px;background:var(--surface,rgba(255,255,255,.03))}
-    .kt-ilerleme{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:10px 0 18px}
-    html.acik-tema .kt-ilerleme{background:rgba(0,0,0,.09)}
-    .kt-ilerleme__dolgu{height:100%;background:#e4002b;transition:width .22s ease}
-    .kt-soru-ust{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted,#9f9b95)}
-    .kt-soru-h{margin:0 0 16px;font-size:1.3rem;line-height:1.38}
+    .kt-kapsa{max-width:800px}
+    .kt-kart{overflow:hidden;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:16px;background:var(--surface,rgba(255,255,255,.03))}
+    .kt-sahne-kapak{position:relative;height:185px;background:#111;overflow:hidden}
+    .kt-sahne-kapak img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72)}
+    .kt-sahne-kapak::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,14,16,.96) 5%,rgba(14,14,16,.18) 70%)}
+    .kt-sahne-etiket{position:absolute;left:22px;bottom:14px;z-index:2;display:flex;align-items:center;gap:8px}
+    .kt-ic{padding:20px 24px 24px}
+    @media(max-width:639px){.kt-sahne-kapak{height:140px}.kt-ic{padding:16px}}
+    .kt-pusula{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;padding:12px 14px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.1));background:rgba(0,0,0,.22)}
+    html.acik-tema .kt-pusula{background:rgba(0,0,0,.04)}
+    @media(max-width:560px){.kt-pusula{grid-template-columns:1fr}}
+    .kt-eksen__ust{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--muted,#a6a29d);margin-bottom:6px}
+    .kt-eksen__ray{position:relative;height:6px;border-radius:999px;background:rgba(255,255,255,.12)}
+    html.acik-tema .kt-eksen__ray{background:rgba(0,0,0,.12)}
+    .kt-eksen__nokta{position:absolute;top:50%;width:14px;height:14px;border-radius:999px;background:#e4002b;border:2px solid #fff;transform:translate(-50%,-50%);transition:left .32s cubic-bezier(.22,1,.36,1)}
+    .kt-ilerleme{height:4px;background:rgba(255,255,255,.1);overflow:hidden}
+    .kt-ilerleme__dolgu{height:100%;background:#e4002b;transition:width .25s ease}
+    .kt-soru-h{margin:0 0 16px;font-size:1.25rem;line-height:1.42}
     .kt-secenekler{display:grid;gap:10px}
-    .kt-sec{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.15));background:transparent;color:inherit;font:inherit;font-size:.96rem;line-height:1.45;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .12s ease}
+    .kt-sec{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.15));background:transparent;color:inherit;font:inherit;font-size:.95rem;line-height:1.45;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .12s ease}
     .kt-sec:hover,.kt-sec:focus-visible{border-color:#e4002b;background:rgba(228,0,43,.12);transform:translateY(-1px)}
-    .kt-sec.is-secili{border-color:#e4002b;background:rgba(228,0,43,.22)}
+    .kt-sec.is-secili{border-color:#e4002b;background:rgba(228,0,43,.24)}
+    .kt-sec.is-soluk{opacity:.48}
     .kt-sec__no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.22));font-size:12px;font-weight:700;margin-top:1px}
+    .kt-tepki{margin-top:16px;padding:14px 16px;border-radius:12px;border-left:3px solid #e4002b;background:rgba(228,0,43,.1);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;animation:ktFade .2s ease}
+    @keyframes ktFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .kt-tepki p{margin:0;flex:1 1 280px;font-size:.95rem;line-height:1.45}
     .kt-arkadas-not{padding:12px 16px;border-radius:12px;border:1px solid rgba(228,0,43,.45);background:rgba(228,0,43,.1);margin-bottom:16px;font-size:14px}
     .kt-sonuc-ust{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center}
     @media(max-width:639px){.kt-sonuc-ust{grid-template-columns:1fr}}
     .kt-sonuc-ust img{width:100%;max-width:160px;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid var(--line,rgba(255,255,255,.16))}
     .kt-rozetler{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
     .kt-hap{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line,rgba(255,255,255,.18));color:var(--muted,#b4b0aa)}
-    .kt-hap--ana{border-color:rgba(228,0,43,.65);background:rgba(228,0,43,.2);color:var(--ink,#f6f4f0)}
+    .kt-hap--ana{border-color:rgba(228,0,43,.65);background:rgba(228,0,43,.24);color:#fff}
     .kt-iki-sutun{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
     .kt-kutu{padding:16px 18px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--surface,rgba(255,255,255,.025))}
     .kt-kutu h3{margin:0 0 8px;font-size:1rem}
@@ -33,7 +48,7 @@
     <div class="wrap kt-kapsa">
       <p style="margin-bottom: var(--s-2);"><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../siniflar/">12 D&amp;D 5e sınıfı</a></p>
       <h1 id="h">D&amp;D Sınıf, Alt Sınıf &amp; Alignment Testi</h1>
-      <p class="t-lead" style="margin-bottom: var(--s-5);">Klişe kişilik soruları yok: 10 gerçekçi durum ikilemiyle hangi D&amp;D 5e sınıfına, alt sınıfına ve alignment'ına yakınsın gör; linkini arkadaşınla paylaşıp parti uyumunuzu karşılaştır.</p>
+      <p class="t-lead" style="margin-bottom: var(--s-5);">10 kısa sahnelik interaktif bir yolculuk: her seçimde hikâye tepki verir, karakter pusulan canlı olarak kayar ve sonunda gerçek D&amp;D sınıfın, alt sınıfın ve alignment'ın ortaya çıkar.</p>
 
       <div id="kt-arkadas-banner" class="kt-arkadas-not" hidden></div>
       <div id="kt-alan" class="kt-kart" aria-live="polite"></div>

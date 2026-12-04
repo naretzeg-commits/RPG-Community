@@ -1,6 +1,6 @@
 import {
   ALIGNMENTLAR, ALIGNMENT_IZGARA, SORULAR,
-  sonucHesapla, kodCoz, uyumHesapla, paylasimMetni, aiPromptUret,
+  sonucHesapla, kodCoz, uyumHesapla,
 } from '../../assets/tools/kisilik-testi.js';
 
 const $ = (id) => document.getElementById(id);
@@ -12,12 +12,13 @@ const arkadas = kodCoz(urlParam.get('k'));
 if (arkadas) {
   const b = $('kt-arkadas-banner');
   b.hidden = false;
-  b.innerHTML = `<b>Karşılaştırma modu:</b> Arkadaşın bu testte <b>${esc(arkadas.alignment.ad)} — ${esc(arkadas.sinif.ad)} (${esc(arkadas.altSinif.ad)})</b> çıktı. Kendi testini bitirdiğinde ikinizin parti uyumunu göreceksin.`;
+  b.innerHTML = `<b>Karşılaştırma modu:</b> Arkadaşın bu yolculukta <b>${esc(arkadas.alignment.ad)} — ${esc(arkadas.sinif.ad)} (${esc(arkadas.altSinif.ad)})</b> çıktı. Kendi seçimlerini bitirince ikinizin parti uyumunu göreceksin.`;
 }
 
 let adim = 0;
 let cevaplar = [];
 let sonuc = null;
+let bekleyenTepki = null;
 
 try {
   const kayit = JSON.parse(localStorage.getItem(DEPO) || 'null');
@@ -29,29 +30,62 @@ try {
 
 function durum(m) { const el = $('kt-durum'); if (el) el.textContent = m; }
 
-function kopyala(metin, mesaj) {
-  navigator.clipboard.writeText(metin)
-    .then(() => durum(mesaj))
-    .catch(() => durum('Pano izni yok; metni elle kopyalayabilirsin.'));
+function canliPusula() {
+  let d = 0;
+  let e = 0;
+  for (let i = 0; i < cevaplar.length; i++) {
+    const sec = SORULAR[i]?.secenekler?.[cevaplar[i]];
+    if (!sec) continue;
+    d += sec.duzen || 0;
+    e += sec.etik || 0;
+  }
+  const dYuzde = Math.max(8, Math.min(92, 50 + d * 4));
+  const eYuzde = Math.max(8, Math.min(92, 50 + e * 4.5));
+  return { dYuzde, eYuzde };
 }
 
 function cizSoru() {
   const q = SORULAR[adim];
-  const yuzde = Math.round(((adim + 1) / SORULAR.length) * 100);
+  const yuzde = Math.round(((adim + (bekleyenTepki ? 1 : 0)) / SORULAR.length) * 100);
   const mevcut = cevaplar[adim];
+  const { dYuzde, eYuzde } = canliPusula();
+  const secildi = bekleyenTepki !== null;
+
   $('kt-alan').innerHTML = `
-    <div class="kt-soru-ust">
-      <span>Soru ${adim + 1} / ${SORULAR.length}</span>
-      <span>${yuzde}%</span>
+    <div class="kt-sahne-kapak">
+      <img src="${esc(q.gorsel)}" alt="${esc(q.sahne)}" width="800" height="220">
+      <div class="kt-sahne-etiket">
+        <span class="kt-hap kt-hap--ana">${esc(q.sahne)}</span>
+        <span class="kt-hap">${adim + 1} / ${SORULAR.length}</span>
+      </div>
     </div>
     <div class="kt-ilerleme" aria-hidden="true"><div class="kt-ilerleme__dolgu" style="width:${yuzde}%"></div></div>
-    <h2 class="kt-soru-h">${esc(q.baslik)}</h2>
-    <div class="kt-secenekler">
-      ${q.secenekler.map((sec, i) => `<button type="button" class="kt-sec${mevcut === i ? ' is-secili' : ''}" data-sec="${i}"><span class="kt-sec__no">${i + 1}</span><span>${esc(sec.metin)}</span></button>`).join('')}
-    </div>
-    <div class="btn-row" style="margin-top:18px;justify-content:space-between;">
-      ${adim > 0 ? '<button type="button" class="btn btn--secondary" id="kt-geri">← Önceki soru</button>' : '<span></span>'}
-      <span class="t-small muted">Klavyeden 1–4 tuşlarıyla da seçebilirsin.</span>
+    <div class="kt-ic">
+      <div class="kt-pusula" aria-label="Canlı karakter pusulası">
+        <div>
+          <div class="kt-eksen__ust"><span>Kaos / Özgürlük</span><span>Düzen / İlke</span></div>
+          <div class="kt-eksen__ray"><span class="kt-eksen__nokta" style="left:${dYuzde}%"></span></div>
+        </div>
+        <div>
+          <div class="kt-eksen__ust"><span>Pragmatik</span><span>Fedakâr</span></div>
+          <div class="kt-eksen__ray"><span class="kt-eksen__nokta" style="left:${eYuzde}%"></span></div>
+        </div>
+      </div>
+
+      <h2 class="kt-soru-h">${esc(q.baslik)}</h2>
+      <div class="kt-secenekler">
+        ${q.secenekler.map((sec, i) => `<button type="button" class="kt-sec${mevcut === i ? ' is-secili' : secildi ? ' is-soluk' : ''}" data-sec="${i}"><span class="kt-sec__no">${i + 1}</span><span>${esc(sec.metin)}</span></button>`).join('')}
+      </div>
+
+      ${secildi ? `<div class="kt-tepki">
+        <p>${esc(bekleyenTepki)}</p>
+        <button type="button" class="btn btn--primary" id="kt-devam">${adim + 1 < SORULAR.length ? 'Sonraki Sahne →' : 'Sonucu Gör →'}</button>
+      </div>` : ''}
+
+      <div class="btn-row" style="margin-top:16px;justify-content:space-between;">
+        ${adim > 0 ? '<button type="button" class="btn btn--secondary" id="kt-geri">← Önceki sahne</button>' : '<span></span>'}
+        <span class="t-small muted">${secildi ? 'Devam için Enter' : '1–4 tuşlarıyla da seçebilirsin'}</span>
+      </div>
     </div>`;
 }
 
@@ -60,7 +94,7 @@ function cizSonuc() {
   const paylasUrl = `${location.origin}${location.pathname}?k=${encodeURIComponent(s.kod)}`;
   const uyum = arkadas ? uyumHesapla(s, arkadas) : null;
 
-  $('kt-alan').innerHTML = `
+  $('kt-alan').innerHTML = `<div class="kt-ic">
     <div class="kt-sonuc-ust">
       <img src="../../img/pd/${esc(s.sinif.gorsel)}" alt="${esc(s.sinif.ad)} illüstrasyonu" width="160" height="160">
       <div>
@@ -110,28 +144,36 @@ function cizSonuc() {
     </div>` : ''}
 
     <div class="btn-row" style="margin-top:20px;">
-      <button type="button" class="btn btn--primary" id="kt-arkadas-link">Arkadaşınla Karşılaştır (Link Kopyala)</button>
-      <button type="button" class="btn btn--secondary" id="kt-paylas">Sonucu Kopyala (IG / Discord)</button>
-      <button type="button" class="btn btn--secondary" id="kt-ai-prompt">AI Analiz Promptu Kopyala</button>
+      <button type="button" class="btn btn--primary" id="kt-arkadas-link">Arkadaşınla Karşılaştır</button>
       <a class="btn btn--secondary" href="../karakter/?sinif=${esc(s.sinif.karakterId)}">Bu Sınıfla Karakter Yap</a>
-      <button type="button" class="btn btn--secondary" id="kt-tekrar">Testi Tekrarla</button>
-    </div>`;
+      <button type="button" class="btn btn--secondary" id="kt-tekrar">Tekrar Oyna</button>
+    </div>
+  </div>`;
 
-  $('kt-arkadas-link').addEventListener('click', () => kopyala(paylasUrl, 'Karşılaştırma linki kopyalandı! Arkadaşına gönder, testi çözünce uyumunuzu görsün.'));
-  $('kt-paylas').addEventListener('click', () => kopyala(paylasimMetni(s, paylasUrl), 'Sonuç metni panoya kopyalandı (Discord / Instagram / WhatsApp için hazır).'));
-  $('kt-ai-prompt').addEventListener('click', () => kopyala(aiPromptUret(s), 'AI derin analiz promptu kopyalandı — ChatGPT, Claude veya Gemini\'ye yapıştırabilirsin.'));
+  $('kt-arkadas-link').addEventListener('click', async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: `D&D Sınıfım: ${s.alignment.ad} ${s.sinif.ad}`, text: `Ben ${s.alignment.ad} — ${s.sinif.ad} (${s.altSinif.ad}) çıktım! Senin sınıfın ne?`, url: paylasUrl });
+        return;
+      } catch {}
+    }
+    navigator.clipboard.writeText(paylasUrl)
+      .then(() => durum('Karşılaştırma bağlantısı hazır — arkadaşına gönderebilirsin.'))
+      .catch(() => durum(paylasUrl));
+  });
   $('kt-tekrar').addEventListener('click', () => {
     sonuc = null;
     cevaplar = [];
     adim = 0;
+    bekleyenTepki = null;
     try { localStorage.removeItem(DEPO); } catch {}
     durum('');
     cizSoru();
   });
 }
 
-function secimYap(idx) {
-  cevaplar[adim] = idx;
+function ilerle() {
+  bekleyenTepki = null;
   if (adim + 1 < SORULAR.length) {
     adim++;
     cizSoru();
@@ -142,14 +184,28 @@ function secimYap(idx) {
   }
 }
 
+function secimYap(idx) {
+  const sec = SORULAR[adim]?.secenekler?.[idx];
+  if (!sec) return;
+  cevaplar[adim] = idx;
+  bekleyenTepki = sec.tepki || 'Seçimin kaydedildi.';
+  cizSoru();
+}
+
 $('kt-alan').addEventListener('click', (e) => {
   const sec = e.target.closest('button[data-sec]');
   if (sec) { secimYap(Number(sec.dataset.sec)); return; }
-  if (e.target.closest('#kt-geri') && adim > 0) { adim--; cizSoru(); }
+  if (e.target.closest('#kt-devam')) { ilerle(); return; }
+  if (e.target.closest('#kt-geri') && adim > 0) {
+    adim--;
+    bekleyenTepki = null;
+    cizSoru();
+  }
 });
 
 document.addEventListener('keydown', (e) => {
   if (sonuc || e.target.closest('input, textarea, select')) return;
+  if (bekleyenTepki && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ilerle(); return; }
   const n = Number(e.key);
   if (n >= 1 && n <= 4) secimYap(n - 1);
 });
