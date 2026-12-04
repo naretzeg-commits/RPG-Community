@@ -166,10 +166,12 @@
         <h1 id="h">Harita Üretici</h1>
         <div class="hr-sekmeler" role="tablist" aria-label="Harita türü">
           <button type="button" class="hr-sekme" role="tab" id="sekme-vtt" data-mod="vtt" aria-selected="true">Savaş</button>
-          <button type="button" class="hr-sekme" role="tab" id="sekme-zindan" data-mod="zindan" aria-selected="false">Zindan</button>
-          <button type="button" class="hr-sekme" role="tab" id="sekme-sehir" data-mod="sehir" aria-selected="false">Kasaba</button>
           <button type="button" class="hr-sekme" role="tab" id="sekme-bolge" data-mod="bolge" aria-selected="false">Kıta</button>
-          <button type="button" class="hr-sekme" role="tab" id="sekme-magara" data-mod="magara" aria-selected="false">Mağara</button>
+          <button type="button" class="hr-sekme" role="tab" id="sekme-sehir" data-mod="sehir" aria-selected="false">Şehir</button>
+          <button type="button" class="hr-sekme" role="tab" id="sekme-koy" data-mod="koy" aria-selected="false">Köy</button>
+          <button type="button" class="hr-sekme" role="tab" id="sekme-magara" data-mod="magara" aria-selected="false">Mağara / Orman</button>
+          <button type="button" class="hr-sekme" role="tab" id="sekme-zindan" data-mod="zindan" aria-selected="false">Zindan</button>
+          <button type="button" class="hr-sekme" role="tab" id="sekme-bina" data-mod="bina" aria-selected="false">Bina / Konak</button>
         </div>
       </div>
 
@@ -222,6 +224,16 @@
               <option value="orta" selected>Orta</option>
               <option value="buyuk">Büyük</option>
             </select>
+            <label class="sr-only" for="ktg-gorunum">Görünüm</label><select id="ktg-gorunum" hidden>
+              <option value="magara" selected>Mağara</option>
+              <option value="orman">Orman Açıklığı</option>
+            </select>
+            <label class="sr-only" for="ktg-kat">Kat</label><select id="ktg-kat" hidden>
+              <option value="zemin" selected>Zemin Kat</option>
+              <option value="ust">Üst Kat</option>
+              <option value="bodrum">Bodrum</option>
+            </select>
+            <label class="hr-chk" id="ktg-esya-alan" for="ktg-esya" hidden><input type="checkbox" id="ktg-esya" checked> Eşyalar</label>
             <label class="sr-only" for="ktg-seed">Tohum</label><input type="text" id="ktg-seed" placeholder="#Tohum">
             <span class="hr-bos"></span>
             <button type="button" class="btn btn--secondary" id="ktg-png">PNG</button>
@@ -339,8 +351,8 @@ $('vtt-sis')?.addEventListener('click', () => {
   $('vtt-sis').textContent = kat.hidden ? 'Sis' : 'Sis: Açık';
 });
 
-// Kartografi Modları (Zindan, Kasaba, Kıta, Mağara)
-const KTG_MODLAR = ['zindan', 'sehir', 'bolge', 'magara'];
+// Kartografi Modları (Kıta, Şehir, Köy, Mağara/Orman, Zindan, Bina/Konak)
+const KTG_MODLAR = ['bolge', 'sehir', 'koy', 'magara', 'zindan', 'bina'];
 let aktifMod = 'vtt';
 let sonKtg = null;
 const sekmeler = [...document.querySelectorAll('.hr-sekme')];
@@ -351,7 +363,15 @@ function ktgCiz(yeniSeed) {
   const seed = yeniSeed ? Math.floor(Math.random() * 899999 + 100000) : (seedGirdi.value.trim() || Math.floor(Math.random() * 899999 + 100000));
   seedGirdi.value = String(seed);
   const t0 = performance.now();
-  const r = kartografiUret({ mod: aktifMod, seed, stil: $('ktg-stil').value, boyut: $('ktg-boyut').value });
+  const r = kartografiUret({
+    mod: aktifMod,
+    seed,
+    stil: $('ktg-stil').value,
+    boyut: $('ktg-boyut').value,
+    gorunum: $('ktg-gorunum').value,
+    kat: $('ktg-kat').value,
+    esya: $('ktg-esya').checked,
+  });
   sonKtg = r;
   $('ktg-svg-alan').innerHTML = r.svg;
   const notKutu = $('ktg-notlar-kutu');
@@ -372,15 +392,19 @@ function modSec(mod) {
   $('harita-vtt-panel').hidden = !vttMi;
   $('kartografi-panel').hidden = vttMi;
   if (!vttMi) {
-    $('ktg-boyut').hidden = !(mod === 'zindan' || mod === 'sehir');
+    $('ktg-boyut').hidden = !['zindan', 'sehir', 'koy', 'bina'].includes(mod);
+    $('ktg-gorunum').hidden = mod !== 'magara';
+    $('ktg-kat').hidden = mod !== 'bina';
+    $('ktg-esya-alan').hidden = mod !== 'bina';
     ktgCiz(true);
   }
 }
 
 sekmeler.forEach((b) => b.addEventListener('click', () => modSec(b.dataset.mod)));
 $('ktg-yeni').addEventListener('click', () => ktgCiz(true));
-$('ktg-stil').addEventListener('change', () => ktgCiz(false));
-$('ktg-boyut').addEventListener('change', () => ktgCiz(false));
+['ktg-stil', 'ktg-boyut', 'ktg-gorunum', 'ktg-kat', 'ktg-esya'].forEach((id) => {
+  $(id)?.addEventListener('change', () => ktgCiz(false));
+});
 $('ktg-seed').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ktgCiz(false); } });
 $('ktg-yazdir').addEventListener('click', () => window.print());
 

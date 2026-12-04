@@ -634,18 +634,21 @@ export function bolgeUret({ seed = Date.now(), stil = 'parsomen' } = {}) {
 }
 
 // ============================================================================
-// 4. ORGANİK MAĞARA — 4 FARKLI TOPOLOJİ
+// 4. ORGANİK MAĞARA & ORMAN AÇIKLIĞI (CAVE / GLADE DUAL-MODE)
 // ============================================================================
-export function magaraUret({ seed = Date.now(), stil = 'parsomen' } = {}) {
+export function magaraUret({ seed = Date.now(), stil = 'parsomen', gorunum = 'magara' } = {}) {
   const s = seedSayi(seed);
   const rng = mulberry32(s);
   const st = STILLER[stil] || STILLER.parsomen;
   const W = 1000, H = 660, cols = 42, rows = 26, cell = 22;
   const ox = Math.floor((W - cols * cell) / 2), oy = Math.floor((H - rows * cell) / 2) + 12;
+  const ormanMi = gorunum === 'orman';
 
   const tipler = ['nehir', 'odali', 'yarik', 'gol'];
   const tip = pick(rng, tipler);
-  const tipAd = { nehir: 'Kıvrımlı Nehir Mağarası', odali: 'Çok Odalı Mağara Ağı', yarik: 'Derin Yarık Galerisi', gol: 'Yeraltı Gölü & Adacık' }[tip];
+  const tipAd = ormanMi
+    ? { nehir: 'Orman Patikası', odali: 'Bağlı Orman Açıklıkları', yarik: 'Dere Vadisi Açıklığı', gol: 'Orman Gölü & Kamp' }[tip]
+    : { nehir: 'Kıvrımlı Nehir Mağarası', odali: 'Çok Odalı Mağara Ağı', yarik: 'Derin Yarık Galerisi', gol: 'Yeraltı Gölü & Adacık' }[tip];
 
   let g = Array.from({ length: rows }, () => Array(cols).fill(0));
   const kazDaire = (cx, cy, r) => {
@@ -654,39 +657,42 @@ export function magaraUret({ seed = Date.now(), stil = 'parsomen' } = {}) {
     }
   };
 
+  const patikaPts = [];
   if (tip === 'nehir') {
     const faz = rng() * 6.28;
     for (let x = 2; x < cols - 2; x++) {
       const cy = rows / 2 + Math.sin(x * 0.22 + faz) * 6.5;
-      kazDaire(x, cy, 2.4 + rng() * 1.4);
+      kazDaire(x, cy, 2.5 + rng() * 1.4);
+      if (x % 3 === 0) patikaPts.push([ox + x * cell + cell / 2, oy + cy * cell + cell / 2]);
     }
     for (let k = 0; k < 3; k++) kazDaire(rInt(rng, 8, cols - 9), rInt(rng, 6, rows - 7), 3.6);
   } else if (tip === 'odali') {
     const odalar = Array.from({ length: 5 }, (_, i) => [6 + i * 7 + rInt(rng, -2, 2), rInt(rng, 6, rows - 7)]);
-    for (const [cx, cy] of odalar) kazDaire(cx, cy, 3.3 + rng() * 1.6);
+    for (const [cx, cy] of odalar) {
+      kazDaire(cx, cy, 3.3 + rng() * 1.6);
+      patikaPts.push([ox + cx * cell + cell / 2, oy + cy * cell + cell / 2]);
+    }
     for (let i = 1; i < odalar.length; i++) {
       let [x1, y1] = odalar[i - 1], [x2, y2] = odalar[i];
       for (let t = 0; t <= 20; t++) {
-        const px = x1 + ((x2 - x1) * t) / 20 + (rng() - 0.5) * 1.4;
-        const py = y1 + ((y2 - y1) * t) / 20 + (rng() - 0.5) * 1.4;
-        kazDaire(px, py, 1.5);
+        kazDaire(x1 + ((x2 - x1) * t) / 20 + (rng() - 0.5) * 1.4, y1 + ((y2 - y1) * t) / 20 + (rng() - 0.5) * 1.4, 1.5);
       }
     }
   } else if (tip === 'yarik') {
     for (let y = 2; y < rows - 2; y++) {
       const cx = cols / 2 + Math.sin(y * 0.3 + s) * 5;
       kazDaire(cx, y, 2.2 + rng() * 1.8);
+      if (y % 3 === 0) patikaPts.push([ox + cx * cell + cell / 2, oy + y * cell + cell / 2]);
     }
     kazDaire(11, 10, 4.2); kazDaire(cols - 12, 16, 4.2);
     for (let x = 11; x <= cols - 12; x++) kazDaire(x, 13 + Math.sin(x * 0.2) * 2, 1.6);
   } else {
-    // Büyük yeraltı gölü & ortada adacık
     kazDaire(cols / 2, rows / 2, 9.5);
     kazDaire(cols / 2 - 9, rows / 2 + rInt(rng, -4, 4), 5.5);
     kazDaire(cols / 2 + 9, rows / 2 + rInt(rng, -4, 4), 5.5);
+    patikaPts.push([ox + 6 * cell, oy + (rows / 2) * cell], [ox + (cols - 6) * cell, oy + (rows / 2) * cell]);
   }
 
-  // Cellular automata yumuşatma (2 geçiş)
   for (let step = 0; step < 2; step++) {
     const ng = g.map((r) => [...r]);
     for (let y = 2; y < rows - 2; y++) for (let x = 2; x < cols - 2; x++) {
@@ -697,51 +703,342 @@ export function magaraUret({ seed = Date.now(), stil = 'parsomen' } = {}) {
     g = ng;
   }
 
-  let tarama = '', zemin = '', kenar = '', detay = '';
+  let arka = '', zemin = '', kenar = '', detay = '';
   const acikNoktalar = [];
   for (let y = 1; y < rows - 1; y++) {
     for (let x = 1; x < cols - 1; x++) {
       const px = ox + x * cell, py = oy + y * cell;
       if (g[y][x]) {
         acikNoktalar.push([px + cell / 2, py + cell / 2]);
-        zemin += `<circle cx="${px + cell / 2}" cy="${py + cell / 2}" r="${cell * 0.7}" fill="${st.zeminIc}"/>`;
-        if (!g[y - 1][x]) kenar += `<path d="${jLine(rng, px, py, px + cell, py, 2.2)}" stroke="${st.duvar}" stroke-width="2.8"/>`;
-        if (!g[y + 1][x]) kenar += `<path d="${jLine(rng, px, py + cell, px + cell, py + cell, 2.2)}" stroke="${st.duvar}" stroke-width="2.8"/>`;
-        if (!g[y][x - 1]) kenar += `<path d="${jLine(rng, px, py, px, py + cell, 2.2)}" stroke="${st.duvar}" stroke-width="2.8"/>`;
-        if (!g[y][x + 1]) kenar += `<path d="${jLine(rng, px + cell, py, px + cell, py + cell, 2.2)}" stroke="${st.duvar}" stroke-width="2.8"/>`;
+        zemin += `<circle cx="${px + cell / 2}" cy="${py + cell / 2}" r="${cell * 0.72}" fill="${st.zeminIc}"/>`;
+        if (!ormanMi) {
+          if (!g[y - 1][x]) kenar += `<path d="${jLine(rng, px, py, px + cell, py, 2.2)}" stroke="${st.duvar}" stroke-width="2.8"/>`;
+          if (!g[y + 1][x]) kenar += `<path d="${jLine(rng, px, py + cell, px + cell, py + cell, 2.2)}" stroke="${st.duvar}" stroke-width="2.8"/>`;
+          if (!g[y][x - 1]) kenar += `<path d="${jLine(rng, px, py, px, py + cell, 2.2)}" stroke="${st.duvar}" stroke-width="2.8"/>`;
+          if (!g[y][x + 1]) kenar += `<path d="${jLine(rng, px + cell, py, px + cell, py + cell, 2.2)}" stroke="${st.duvar}" stroke-width="2.8"/>`;
+          if (rng() < 0.06) detay += `<circle cx="${px + rInt(rng, 4, 18)}" cy="${py + rInt(rng, 4, 18)}" r="${1.2 + rng() * 1.8}" fill="${st.tarama}" opacity="0.55"/>`;
+        }
+      } else if (ormanMi) {
+        // Orman açıklığında duvar yerine gölgeli yoğun ağaç tepeleri
+        if ((x + y) % 2 === 0 || g[y - 1][x] || g[y + 1][x] || g[y][x - 1] || g[y][x + 1]) {
+          const r = 11 + rng() * 9;
+          const tx = px + cell / 2 + (rng() - 0.5) * 8, ty = py + cell / 2 + (rng() - 0.5) * 8;
+          kenar += `<circle cx="${(tx + 3).toFixed(1)}" cy="${(ty + 3.5).toFixed(1)}" r="${r.toFixed(1)}" fill="${st.duvar}" opacity="0.22"/>
+            <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${r.toFixed(1)}" fill="${st.orman}" stroke="${st.duvar}" stroke-width="1.15"/>`;
+        }
       } else if (g[y - 1][x] || g[y + 1][x] || g[y][x - 1] || g[y][x + 1]) {
         const a = ((x * 5 + y * 9) % 4) * (Math.PI / 4);
         const c = Math.cos(a) * 8, sn = Math.sin(a) * 8;
-        tarama += `<path d="${jLine(rng, px + 11 - c, py + 11 - sn, px + 11 + c, py + 11 + sn, 0.7)}" stroke="${st.tarama}" stroke-width="0.95" opacity="0.6"/>`;
+        arka += `<path d="${jLine(rng, px + 11 - c, py + 11 - sn, px + 11 + c, py + 11 + sn, 0.7)}" stroke="${st.tarama}" stroke-width="0.95" opacity="0.6"/>`;
       }
     }
   }
 
+  // Patika çizimi (özellikle Orman Açıklığında)
+  if (patikaPts.length >= 2) {
+    const pd = polyPath(patikaPts, false);
+    detay += `<path d="${pd}" fill="none" stroke="${st.tarla}" stroke-width="${ormanMi ? 11 : 6}" stroke-linecap="round" stroke-linejoin="round" opacity="${ormanMi ? 0.75 : 0.4}"/>
+      <path d="${pd}" fill="none" stroke="${st.tarama}" stroke-width="1.1" stroke-dasharray="5 5" opacity="0.55"/>`;
+  }
+
   if (tip === 'gol') {
-    detay += `<ellipse cx="${W / 2}" cy="${H / 2 + 10}" rx="170" ry="95" fill="${st.su}" stroke="${st.suKenar}" stroke-width="1.6" opacity="0.78"/>
-      <ellipse cx="${W / 2}" cy="${H / 2 + 10}" rx="48" ry="30" fill="${st.zeminIc}" stroke="${st.duvar}" stroke-width="2"/>`;
+    detay += `<ellipse cx="${W / 2}" cy="${H / 2 + 10}" rx="165" ry="92" fill="${st.su}" stroke="${st.suKenar}" stroke-width="1.6" opacity="0.8"/>
+      <ellipse cx="${W / 2}" cy="${H / 2 + 10}" rx="46" ry="28" fill="${st.zeminIc}" stroke="${st.duvar}" stroke-width="1.8"/>`;
   }
 
   const notlar = [];
+  const ormanNot = [
+    'Patika Girişi — Çamurda yeni at nalı ve tekerlek izleri.',
+    'Orman Göleti — Berrak kaynak suyu; kenarında eski taş anıt.',
+    'Kamp Açıklığı — Sönmüş ateş çukuru, kesilmiş kütükler ve pusu noktası.',
+    'Yaşlı Meşe & Harabe — Sarmaşık kaplı sunak taşı; gece ışık sızar.',
+  ];
+  const magaraNot = [
+    'Mağara Ağzı — Nemli kayalar, yarasa sesleri ve sönmüş kamp ateşi.',
+    'Yeraltı Suyu — Berrak soğuk gölet; derinlikte parlayan eski silahlar.',
+    'Sarkıt Galerisi — Yankılı dar geçit; gizlenen yaratıklar için pusu alanı.',
+    'Derin İn — Kemik yığınları ve mağaranın asıl sahibinin yuvası.',
+  ];
   for (let i = 0; i < 4 && acikNoktalar.length > 20; i++) {
     const [px, py] = acikNoktalar[Math.floor(((i + 0.5) / 4) * acikNoktalar.length)];
-    if (tip !== 'gol' && i === 1) detay += `<ellipse cx="${px}" cy="${py}" rx="44" ry="26" fill="${st.su}" stroke="${st.suKenar}" stroke-width="1.2" opacity="0.72"/>`;
+    if (tip !== 'gol' && i === 1) detay += `<ellipse cx="${px}" cy="${py}" rx="42" ry="24" fill="${st.su}" stroke="${st.suKenar}" stroke-width="1.2" opacity="0.72"/>`;
     detay += `<g transform="translate(${px},${py})"><circle r="10.5" fill="${st.zemin}" stroke="${st.vurgu}" stroke-width="1.5"/><text y="3.8" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" font-weight="700" fill="${st.vurgu}">${i + 1}</text></g>`;
-    notlar.push({ no: i + 1, metin: ['Mağara Ağzı — Nemli kayalar, yarasa sesleri ve sönmüş kamp ateşi.', 'Yeraltı Suyu — Berrak soğuk gölet; derinlikte parlayan eski silahlar.', 'Sarkıt Galerisi — Yankılı dar geçit; gizlenen yaratıklar için pusu alanı.', 'Derin İn — Kemik yığınları ve mağaranın asıl sahibinin yuvası.'][i] });
+    notlar.push({ no: i + 1, metin: (ormanMi ? ormanNot : magaraNot)[i] });
   }
 
-  const baslik = pick(rng, ['Karanlık İn', 'Yankılı Mağara', 'Buzlu Galeri', 'Gölge Oyuğu', 'Yılanlı Mağara', 'Dipsiz Yarık']);
+  const baslik = pick(rng, ormanMi
+    ? ['Sisli Açıklık', 'Kurtlu Koruluk', 'Yeşil Vadi', 'Cadı Ormanı', 'Geyik Pınarı']
+    : ['Karanlık İn', 'Yankılı Mağara', 'Buzlu Galeri', 'Gölge Oyuğu', 'Yılanlı Mağara', 'Dipsiz Yarık']);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-    <rect width="${W}" height="${H}" fill="${st.zemin}"/>
-    ${tarama}${zemin}${detay}${kenar}
+    <rect width="${W}" height="${H}" fill="${ormanMi ? st.tarla : st.zemin}"/>
+    ${arka}${zemin}${detay}${kenar}
     ${cerceveSvg(W, H, baslik, `${tipAd} · #${s}`, st)}
   </svg>`;
   return { svg, baslik, seed: s, notlar };
 }
 
-export function kartografiUret({ mod = 'zindan', seed = Date.now(), stil = 'parsomen', boyut = 'orta' } = {}) {
+// ============================================================================
+// 5. KÖY HARİTASI (WATABOU VILLAGE GENERATOR TARZI — YOL ODAKLI KIRSAL)
+// ============================================================================
+const KOY_ADLARI = ['Söğütlü', 'Değirmenköy', 'Akdere', 'Çamlıbel', 'Kızılbayır', 'Taşpınar', 'Gölcük', 'Yelkovan', 'Bozhöyük', 'Kuzuköy'];
+
+export function koyUret({ seed = Date.now(), stil = 'parsomen', boyut = 'orta' } = {}) {
+  const s = seedSayi(seed);
+  const rng = mulberry32(s);
+  const st = STILLER[stil] || STILLER.parsomen;
+  const W = 1000, H = 660;
+  const cx = 500 + rInt(rng, -50, 50), cy = 340 + rInt(rng, -30, 30);
+
+  const duzen = pick(rng, ['kavsak', 'dere', 'cikmaz', 'tepe']);
+  const duzenAd = { kavsak: 'Dörtyol Köyü', dere: 'Dere Kenarı Köyü', cikmaz: 'Kuytu Vadi Köyü', tepe: 'Yamaç & Değirmen Köyü' }[duzen];
+
+  let tarlalar = '', suSvg = '', yollar = '', binalar = '', agaclar = '', detay = '';
+
+  // 1. Organik tarla parselleri + kesikli saban izleri (furrows)
+  const tarlaSay = boyut === 'kucuk' ? 10 : boyut === 'buyuk' ? 20 : 15;
+  for (let i = 0; i < tarlaSay; i++) {
+    const fx = rInt(rng, 70, W - 70), fy = rInt(rng, 95, H - 70);
+    if (Math.hypot(fx - cx, fy - cy) < 85) continue;
+    const fw = rInt(rng, 68, 145), fh = rInt(rng, 45, 95), rot = rInt(rng, -40, 40);
+    let cizgiler = '';
+    for (let y = -fh / 2 + 8; y < fh / 2 - 4; y += 9) {
+      cizgiler += `<line x1="${-fw / 2 + 4}" y1="${y}" x2="${fw / 2 - 4}" y2="${y}" stroke="${st.tarama}" stroke-width="0.6" stroke-dasharray="5 3" opacity="0.45"/>`;
+    }
+    tarlalar += `<g transform="translate(${fx},${fy}) rotate(${rot})">
+      <rect x="${-fw / 2}" y="${-fh / 2}" width="${fw}" height="${fh}" rx="4" fill="${st.tarla}" stroke="${st.tarama}" stroke-width="0.9" opacity="0.72"/>
+      ${cizgiler}
+    </g>`;
+  }
+
+  // 2. Kıvrımlı köy deresi (dere veya kavşak düzeninde)
+  if (duzen === 'dere' || rng() < 0.55) {
+    const sy1 = rInt(rng, 80, 240), sy2 = rInt(rng, 420, 580);
+    const dereD = `M 15,${sy1} Q ${cx - 60},${cy + rInt(rng, -80, 80)} ${cx + 90},${cy + rInt(rng, -50, 70)} T ${W - 15},${sy2}`;
+    suSvg += `<path d="${dereD}" fill="none" stroke="${st.su}" stroke-width="26" stroke-linecap="round"/>
+      <path d="${dereD}" fill="none" stroke="${st.suKenar}" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.6"/>`;
+  }
+
+  // 3. Önce kıvrımlı köy yolları üretilir (road-centric!)
+  const yolNoktalar = [];
+  const kolSay = duzen === 'cikmaz' ? 2 : duzen === 'kavsak' ? 4 : 3;
+  for (let k = 0; k < kolSay; k++) {
+    const a = (k / kolSay) * Math.PI * 2 + (rng() - 0.5) * 0.45;
+    const ex = clamp(cx + Math.cos(a) * 520, 16, W - 16);
+    const ey = clamp(cy + Math.sin(a) * 380, 16, H - 16);
+    const mx = (cx + ex) / 2 + (rng() - 0.5) * 90;
+    const my = (cy + ey) / 2 + (rng() - 0.5) * 70;
+    const d = `M ${cx},${cy} Q ${mx.toFixed(1)},${my.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`;
+    yollar += `<path d="${d}" fill="none" stroke="${st.zeminIc}" stroke-width="14" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="${st.tarama}" stroke-width="1.1" stroke-dasharray="7 5" opacity="0.5"/>`;
+    // Yol boyunca ev yerleştirmek için örnekleme noktaları
+    for (let t = 0.14; t <= 0.84; t += 0.12) {
+      const it = 1 - t;
+      const px = it * it * cx + 2 * it * t * mx + t * t * ex;
+      const py = it * it * cy + 2 * it * t * my + t * t * ey;
+      const tx = 2 * it * (mx - cx) + 2 * t * (ex - mx);
+      const ty = 2 * it * (my - cy) + 2 * t * (ey - my);
+      yolNoktalar.push([px, py, Math.atan2(ty, tx)]);
+    }
+  }
+
+  // 4. Yol kenarlarına seyrek çiftlik evleri + köy meydanı/kuyu + 2 yalnız çiftlik
+  const evSay = boyut === 'kucuk' ? 14 : boyut === 'buyuk' ? 30 : 22;
+  const yerlesik = [];
+  for (let i = 0; i < evSay && yolNoktalar.length; i++) {
+    const [px, py, ang] = pick(rng, yolNoktalar);
+    const yan = (rng() > 0.5 ? 1 : -1) * (20 + rng() * 26);
+    const bx = clamp(px - Math.sin(ang) * yan, 45, W - 45);
+    const by = clamp(py + Math.cos(ang) * yan, 85, H - 45);
+    if (yerlesik.some(([x, y]) => Math.hypot(x - bx, y - by) < 28)) continue;
+    yerlesik.push([bx, by]);
+    const bw = rInt(rng, 16, 30), bh = rInt(rng, 12, 20);
+    const rot = Math.round((ang * 180) / Math.PI + (rng() - 0.5) * 16);
+    binalar += `<g transform="translate(${bx.toFixed(1)},${by.toFixed(1)}) rotate(${rot})">
+      <rect x="${-bw / 2 + 3}" y="${-bh / 2 + 3}" width="${bw}" height="${bh}" fill="${st.duvar}" opacity="0.22"/>
+      <rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" fill="${st.cati}" stroke="${st.duvar}" stroke-width="1.3"/>
+      <line x1="${-bw / 2}" y1="0" x2="${bw / 2}" y2="0" stroke="${st.duvar}" stroke-width="0.7" opacity="0.55"/>
+    </g>`;
+  }
+
+  // Köy meydanı, kuyu ve değirmen/şapel
+  detay += `<circle cx="${cx}" cy="${cy}" r="22" fill="${st.zeminIc}" stroke="${st.tarama}" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <circle cx="${cx}" cy="${cy}" r="5.5" fill="${st.su}" stroke="${st.duvar}" stroke-width="1.5"/>`;
+
+  // 5. Kırsal ağaç kümeleri (pamuksu yapraklar)
+  for (let i = 0; i < 42; i++) {
+    const tx = rInt(rng, 35, W - 35), ty = rInt(rng, 80, H - 35);
+    if (Math.hypot(tx - cx, ty - cy) < 55) continue;
+    if (yerlesik.some(([x, y]) => Math.hypot(x - tx, y - ty) < 26)) continue;
+    const r = rInt(rng, 7, 13);
+    agaclar += `<circle cx="${tx + 2.5}" cy="${ty + 2.5}" r="${r}" fill="${st.duvar}" opacity="0.18"/>
+      <circle cx="${tx}" cy="${ty}" r="${r}" fill="${st.orman}" stroke="${st.duvar}" stroke-width="0.95" opacity="0.88"/>`;
+  }
+
+  // Önemli köy noktaları (1-4 numaralı)
+  const notlar = [];
+  const noktalar = [
+    [cx, cy, 'Köy Meydanı & Kuyu — Haberlerin ve söylentilerin toplandığı merkez.'],
+    [yerlesik[0]?.[0] || cx + 90, yerlesik[0]?.[1] || cy - 60, 'Köy Hanı — Sıcak çorba, ucuz şarap ve gece yatacak samanlık.'],
+    [yerlesik[Math.floor(yerlesik.length / 2)]?.[0] || cx - 100, yerlesik[Math.floor(yerlesik.length / 2)]?.[1] || cy + 70, 'Demirci & Marangoz — At nalı, araba tamiri ve basit silah onarımı.'],
+    [yerlesik[yerlesik.length - 1]?.[0] || cx + 130, yerlesik[yerlesik.length - 1]?.[1] || cy + 90, 'Eski Değirmen / Şapel — Köy sınırında ıssız, gece garip seslerin geldiği yapı.'],
+  ];
+  noktalar.forEach(([nx, ny, metin], i) => {
+    detay += `<g transform="translate(${nx.toFixed(1)},${ny.toFixed(1)})"><circle r="10" fill="${st.zemin}" stroke="${st.vurgu}" stroke-width="1.5"/><text y="3.5" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="${st.vurgu}">${i + 1}</text></g>`;
+    notlar.push({ no: i + 1, metin });
+  });
+
+  const baslik = pick(rng, KOY_ADLARI);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+    <rect width="${W}" height="${H}" fill="${st.zemin}"/>
+    ${tarlalar}${suSvg}${yollar}${binalar}${agaclar}${detay}
+    ${cerceveSvg(W, H, baslik, `${duzenAd} · ${yerlesik.length} Yapı · #${s}`, st)}
+  </svg>`;
+  return { svg, baslik, seed: s, notlar };
+}
+
+// ============================================================================
+// 6. BİNA & KONAK KROKİSİ (WATABOU DWELLINGS TARZI — ÇOK KATLI İÇ PLAN)
+// ============================================================================
+const BINA_ADLARI = ['Kızıl Han', 'Soylular Konağı', 'Eski Lonca Evi', 'Taş Gözetleme Kulesi', 'Tüccar Malikhanesi', 'Büyücü Çalışma Evi', 'Yol Üstü Taverna'];
+const ODA_TIPLERI_ZEMIN = ['Büyük Salon', 'Mutfak', 'Kiler', 'Giriş Holü', 'Han Salonu', 'Atölye', 'Yemek Odası', 'Depo'];
+const ODA_TIPLERI_UST = ['Ana Yatak Odası', 'Misafir Odası', 'Çalışma Odası', 'Kütüphane', 'Balkonlu Oda', 'Hizmetli Odası', 'Sandık Odası'];
+const ODA_TIPLERI_BODRUM = ['Şarap Mahzeni', 'Gizli Kasa', 'Kömürlük', 'Eski Tünel', 'Zindan Hücresi', 'Depo'];
+
+export function binaUret({ seed = Date.now(), stil = 'parsomen', boyut = 'orta', kat = 'zemin', esya = true } = {}) {
+  const s = seedSayi(seed);
+  const rng = mulberry32(s + (kat === 'ust' ? 101 : kat === 'bodrum' ? 202 : 0));
+  const rngSekil = mulberry32(s); // Dış duvar şekli tüm katlarda aynı kalır!
+  const st = STILLER[stil] || STILLER.parsomen;
+  const W = 1000, H = 660;
+
+  const binaTip = pick(rngSekil, ['konak', 'taverna', 'kule', 'lplan']);
+  const tipAd = { konak: 'Malikhane / Konak', taverna: 'Han & Taverna', kule: 'Taş Kule', lplan: 'L-Plan Ev & Atölye' }[binaTip];
+  const katAd = { zemin: 'Zemin Kat', ust: 'Üst Kat', bodrum: 'Bodrum' }[kat] || 'Zemin Kat';
+
+  const olcek = boyut === 'kucuk' ? 0.78 : boyut === 'buyuk' ? 1.12 : 0.95;
+  const bw = Math.round((binaTip === 'kule' ? 360 : 620) * olcek);
+  const bh = Math.round((binaTip === 'kule' ? 360 : 390) * olcek);
+  const bx0 = Math.round((W - bw) / 2), by0 = Math.round((H - bh) / 2) + 18;
+
+  // BSP ile bina içini mantıklı odalara böl
+  const bol = (r, derinlik) => {
+    if (derinlik <= 0 || (r.w < 175 && r.h < 155)) return [r];
+    const dikey = r.w > r.h * 1.15 ? true : r.h > r.w * 1.15 ? false : rng() > 0.5;
+    if (dikey && r.w >= 210) {
+      const sp = Math.round(r.w * (0.38 + rng() * 0.24));
+      return [...bol({ x: r.x, y: r.y, w: sp, h: r.h }, derinlik - 1), ...bol({ x: r.x + sp, y: r.y, w: r.w - sp, h: r.h }, derinlik - 1)];
+    }
+    if (!dikey && r.h >= 190) {
+      const sp = Math.round(r.h * (0.38 + rng() * 0.24));
+      return [...bol({ x: r.x, y: r.y, w: r.w, h: sp }, derinlik - 1), ...bol({ x: r.x, y: r.y + sp, w: r.w, h: r.h - sp }, derinlik - 1)];
+    }
+    return [r];
+  };
+
+  let odalar = bol({ x: bx0, y: by0, w: bw, h: bh }, boyut === 'kucuk' ? 2 : 3);
+  // L-Plan ise bir köşedeki odayı kesip açık avlu yap
+  if (binaTip === 'lplan' && odalar.length > 3) odalar = odalar.slice(0, odalar.length - 1);
+
+  const adHavuz = kat === 'ust' ? ODA_TIPLERI_UST : kat === 'bodrum' ? ODA_TIPLERI_BODRUM : ODA_TIPLERI_ZEMIN;
+  let zeminSvg = '', izgaraSvg = '', duvarSvg = '', esyaSvg = '', kapiSvg = '', etiketSvg = '';
+  const notlar = [];
+
+  // 5 ft kare ızgara ve zemin
+  odalar.forEach((o, i) => {
+    const ad = adHavuz[(i + (s % adHavuz.length)) % adHavuz.length];
+    o.ad = ad;
+    zeminSvg += `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${st.zeminIc}"/>`;
+    for (let x = o.x + 28; x < o.x + o.w; x += 28) izgaraSvg += `<line x1="${x}" y1="${o.y}" x2="${x}" y2="${o.y + o.h}" stroke="${st.tarama}" stroke-width="0.4" opacity="0.22"/>`;
+    for (let y = o.y + 28; y < o.y + o.h; y += 28) izgaraSvg += `<line x1="${o.x}" y1="${y}" x2="${o.x + o.w}" y2="${y}" stroke="${st.tarama}" stroke-width="0.4" opacity="0.22"/>`;
+    duvarSvg += `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="none" stroke="${st.duvar}" stroke-width="5"/>`;
+
+    // Eşyalar (Props)
+    if (esya) {
+      const mx = o.x + o.w / 2, my = o.y + o.h / 2;
+      if (/Salon|Yemek/.test(ad)) {
+        esyaSvg += `<rect x="${mx - 36}" y="${my - 14}" width="72" height="28" rx="2" fill="${st.cati}" stroke="${st.duvar}" stroke-width="1.2"/>`;
+        for (let sx = -26; sx <= 26; sx += 18) {
+          esyaSvg += `<circle cx="${mx + sx}" cy="${my - 21}" r="4.5" fill="${st.zemin}" stroke="${st.duvar}" stroke-width="1"/>
+            <circle cx="${mx + sx}" cy="${my + 21}" r="4.5" fill="${st.zemin}" stroke="${st.duvar}" stroke-width="1"/>`;
+        }
+      } else if (/Yatak|Misafir|Hizmetli/.test(ad)) {
+        esyaSvg += `<rect x="${o.x + 14}" y="${o.y + 14}" width="32" height="46" rx="2" fill="${st.cati}" stroke="${st.duvar}" stroke-width="1.2"/>
+          <rect x="${o.x + 17}" y="${o.y + 17}" width="26" height="10" fill="${st.zemin}" stroke="${st.duvar}" stroke-width="0.8"/>`;
+      } else if (/Kiler|Depo|Mahzen|Kömür/.test(ad)) {
+        for (let k = 0; k < 4; k++) {
+          esyaSvg += `<circle cx="${o.x + 20 + k * 18}" cy="${o.y + 20}" r="7" fill="${st.cati}" stroke="${st.duvar}" stroke-width="1.1"/>`;
+        }
+      } else if (/Çalışma|Kütüphane/.test(ad)) {
+        esyaSvg += `<rect x="${o.x + 12}" y="${o.y + 10}" width="${Math.min(76, o.w - 24)}" height="12" fill="${st.cati}" stroke="${st.duvar}" stroke-width="1.1"/>
+          <rect x="${mx - 20}" y="${my - 10}" width="40" height="22" fill="${st.cati}" stroke="${st.duvar}" stroke-width="1.1"/>`;
+      } else {
+        esyaSvg += `<rect x="${o.x + 16}" y="${o.y + 16}" width="30" height="18" fill="${st.cati}" stroke="${st.duvar}" stroke-width="1"/>`;
+      }
+      // İlk odaya merdiven çiz
+      if (i === 0) {
+        const sx = o.x + o.w - 42, sy = o.y + 12;
+        esyaSvg += `<rect x="${sx}" y="${sy}" width="28" height="44" fill="${st.zemin}" stroke="${st.duvar}" stroke-width="1.2"/>`;
+        for (let stp = 7; stp < 42; stp += 7) esyaSvg += `<line x1="${sx}" y1="${sy + stp}" x2="${sx + 28}" y2="${sy + stp}" stroke="${st.duvar}" stroke-width="0.9"/>`;
+      }
+    }
+
+    // Oda etiketi
+    etiketSvg += `<text x="${(o.x + o.w / 2).toFixed(1)}" y="${(o.y + o.h - 12).toFixed(1)}" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" font-weight="700" fill="${st.yazi}" opacity="0.88">${i + 1}. ${esc(ad)}</text>`;
+    notlar.push({ no: i + 1, metin: `${ad} (${katAd}) — ${pick(rng, ['Kilitli sandık veya gizli bölme bulunabilir (Araştırma DC 13).', 'Pencereden dış cadde rahatça gözetlenebilir.', 'Ahşap döşeme gıcırdıyor; gizlilik zarlarında dezavantaj.', 'Şömine/ocak sıcak; içeride yakın zamanda biri bulunmuş.', 'Masada yarım bırakılmış mektup ve mühür mumu duruyor.'])}` });
+  });
+
+  // Komşu odalar arasına açılır kapı yayı (hinged door) + dış giriş kapısı
+  for (let i = 0; i < odalar.length; i++) {
+    for (let j = i + 1; j < odalar.length; j++) {
+      const a = odalar[i], b = odalar[j];
+      // Dikey ortak duvar
+      if (Math.abs(a.x + a.w - b.x) < 2 || Math.abs(b.x + b.w - a.x) < 2) {
+        const wx = Math.abs(a.x + a.w - b.x) < 2 ? a.x + a.w : b.x + b.w;
+        const yMin = Math.max(a.y, b.y), yMax = Math.min(a.y + a.h, b.y + b.h);
+        if (yMax - yMin > 46) {
+          const dy = (yMin + yMax) / 2;
+          kapiSvg += `<line x1="${wx}" y1="${dy - 12}" x2="${wx}" y2="${dy + 12}" stroke="${st.zeminIc}" stroke-width="7"/>
+            <path d="M ${wx},${dy - 12} A 22,22 0 0 1 ${wx + 20},${dy + 10}" fill="none" stroke="${st.vurgu}" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <line x1="${wx}" y1="${dy - 12}" x2="${wx + 18}" y2="${dy - 12}" stroke="${st.vurgu}" stroke-width="1.8"/>`;
+        }
+      }
+      // Yatay ortak duvar
+      if (Math.abs(a.y + a.h - b.y) < 2 || Math.abs(b.y + b.h - a.y) < 2) {
+        const wy = Math.abs(a.y + a.h - b.y) < 2 ? a.y + a.h : b.y + b.h;
+        const xMin = Math.max(a.x, b.x), xMax = Math.min(a.x + a.w, b.x + b.w);
+        if (xMax - xMin > 46) {
+          const dx = (xMin + xMax) / 2;
+          kapiSvg += `<line x1="${dx - 12}" y1="${wy}" x2="${dx + 12}" y2="${wy}" stroke="${st.zeminIc}" stroke-width="7"/>
+            <path d="M ${dx - 12},${wy} A 22,22 0 0 0 ${dx + 10},${wy + 20}" fill="none" stroke="${st.vurgu}" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <line x1="${dx - 12}" y1="${wy}" x2="${dx - 12}" y2="${wy + 18}" stroke="${st.vurgu}" stroke-width="1.8"/>`;
+        }
+      }
+    }
+  }
+  // Ana giriş kapısı (alt dış duvar)
+  const girisX = bx0 + bw / 2;
+  const girisY = by0 + bh;
+  if (kat === 'zemin') {
+    kapiSvg += `<line x1="${girisX - 18}" y1="${girisY}" x2="${girisX + 18}" y2="${girisY}" stroke="${st.zeminIc}" stroke-width="8"/>
+      <polygon points="${girisX},${girisY + 14} ${girisX - 7},${girisY + 24} ${girisX + 7},${girisY + 24}" fill="${st.vurgu}"/>`;
+  }
+
+  // Dış duvar gölgesi
+  const golge = `<rect x="${bx0 + 7}" y="${by0 + 7}" width="${bw}" height="${bh}" fill="${st.duvar}" opacity="0.16"/>`;
+  const baslik = pick(rngSekil, BINA_ADLARI);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+    <rect width="${W}" height="${H}" fill="${st.zemin}"/>
+    ${golge}${zeminSvg}${izgaraSvg}${esyaSvg}${duvarSvg}${kapiSvg}${etiketSvg}
+    ${cerceveSvg(W, H, baslik, `${tipAd} · ${katAd} · ${odalar.length} Oda · #${s}`, st)}
+  </svg>`;
+  return { svg, baslik, seed: s, notlar };
+}
+
+export function kartografiUret({ mod = 'zindan', seed = Date.now(), stil = 'parsomen', boyut = 'orta', gorunum = 'magara', kat = 'zemin', esya = true } = {}) {
   if (mod === 'sehir') return sehirUret({ seed, stil, boyut });
+  if (mod === 'koy') return koyUret({ seed, stil, boyut });
   if (mod === 'bolge') return bolgeUret({ seed, stil });
-  if (mod === 'magara') return magaraUret({ seed, stil });
+  if (mod === 'magara') return magaraUret({ seed, stil, gorunum });
+  if (mod === 'bina') return binaUret({ seed, stil, boyut, kat, esya });
   return zindanUret({ seed, stil, boyut });
 }
