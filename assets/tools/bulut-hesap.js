@@ -207,14 +207,14 @@ export function seviyeHesapla(st, girisli = !!kullanici) {
 export function rozetlerHesapla(st, girisli = !!kullanici) {
   const sv = seviyeHesapla(st, girisli);
   return [
-    { ad: 'Bulut Kaşifi', acik: girisli },
-    { ad: 'Kahraman Kurucu', acik: st.karakter >= 1 },
-    { ad: 'Büyücü Çırağı', acik: st.buyu >= 3 },
-    { ad: 'Hazırlıklı Masa', acik: st.canta >= 3 },
-    { ad: 'RPG Gurmesi', acik: st.oynanan >= 5 },
-    { ad: 'Canavar Avcısı', acik: st.deste >= 2 },
-    { ad: 'Araç Ustası', acik: st.fav >= 3 },
-    { ad: 'Kıdemli Maceracı', acik: sv.seviye >= 5 },
+    { ad: 'Bulut Kaşifi', acik: girisli, ikon: 'img/sanat/madalya-6.png' },
+    { ad: 'Kahraman Kurucu', acik: st.karakter >= 1, ikon: 'img/sanat/madalya-1.png' },
+    { ad: 'Büyücü Çırağı', acik: st.buyu >= 3, ikon: 'img/sanat/madalya-7.png' },
+    { ad: 'Hazırlıklı Masa', acik: st.canta >= 3, ikon: 'img/sanat/madalya-2.png' },
+    { ad: 'RPG Gurmesi', acik: st.oynanan >= 5, ikon: 'img/sanat/madalya-5.png' },
+    { ad: 'Canavar Avcısı', acik: st.deste >= 2, ikon: 'img/sanat/madalya-4.png' },
+    { ad: 'Araç Ustası', acik: st.fav >= 3, ikon: 'img/sanat/madalya-3.png' },
+    { ad: 'Kıdemli Maceracı', acik: sv.seviye >= 5, ikon: 'img/sanat/madalya-8.png' },
   ];
 }
 
@@ -732,7 +732,7 @@ function modalCiz() {
     </div>
     <div>
       <p class="t-small muted" style="margin:0 0 6px;">Kazanılan Rozetler (${rozetler.filter((r) => r.acik).length}/${rozetler.length})</p>
-      <div class="bh-rozetler">${rozetler.map((r) => `<span class="bh-rozet${r.acik ? '' : ' kilitli'}">${r.acik ? '✓ ' : '○ '}${esc(r.ad)}</span>`).join('')}</div>
+      <div class="bh-rozetler">${rozetler.map((r) => `<span class="bh-rozet${r.acik ? '' : ' kilitli'}" style="display:inline-flex;align-items:center;gap:6px;"><img src="${esc(kok + r.ikon)}" alt="" width="18" height="26" style="height:24px;width:auto;object-fit:contain;${r.acik ? '' : 'filter:grayscale(1);opacity:.4;'}">${esc(r.ad)}</span>`).join('')}</div>
     </div>
     <div class="bh-islem">
       <a class="ana" href="${esc(kok)}profil/">Tam Profil Sayfamı Aç</a>

@@ -68,7 +68,8 @@ function profilCiz(user) {
   ].map(([u, d, t]) => `<a class="bh-stat" href="${u}"><b>${d}</b><span>${t}</span></a>`).join('');
 
   $('pr-rozet-say').textContent = `${roz.filter((r) => r.acik).length}/${roz.length}`;
-  $('pr-rozetler').innerHTML = roz.map((r) => `<span class="bh-rozet${r.acik ? '' : ' kilitli'}">${r.acik ? '✓ ' : '○ '}${esc(r.ad)}</span>`).join('');
+  $('pr-rozetler').innerHTML = roz.map((r) => `<span class="bh-rozet${r.acik ? '' : ' kilitli'}" style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;"><img src="../${esc(r.ikon)}" alt="" width="24" height="34" style="height:34px;width:auto;object-fit:contain;${r.acik ? '' : 'filter:grayscale(1);opacity:.38;'}"><span>${esc(r.ad)}</span></span>`).join('')
+    + '<p class="t-small muted" style="width:100%;margin:8px 0 0;">Rozet madalyaları ve rütbe nişanları: Abdullah Zübeyr Akyüz</p>';
 
   const dk = $('pr-discord-kutu');
   if (dk) {
@@ -95,7 +96,7 @@ function profilCiz(user) {
         if (i > rutbe && (i !== 6 || /🧙‍♂️/.test(r.ad))) rutbe = i;
       });
       const rutbeHtml = rutbe >= 0
-        ? `<p class="t-small" style="margin:8px 0 0;"><b>Discord Rütbesi:</b> ${esc(RUTBE[rutbe])} <span class="muted">(${rutbe + 1}/${RUTBE.length})</span></p><div style="height:6px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:4px;overflow:hidden;"><div style="height:100%;width:${Math.round(((rutbe + 1) / RUTBE.length) * 100)}%;background:#e4002b;"></div></div><p class="t-small muted" style="margin:4px 0 0;">Rütbe, sunucudaki Arcane seviye rolünden gelir; tam seviye sayın için Arcane sıralamasına bak.</p>`
+        ? `<div style="display:flex;align-items:center;gap:10px;margin:10px 0 0;"><img src="../img/sanat/rutbe-${rutbe + 1}.png" alt="${esc(RUTBE[rutbe])} rütbe nişanı" width="44" height="36" style="height:36px;width:auto;object-fit:contain;"><div><p class="t-small" style="margin:0;"><b>Discord Rütbesi:</b> ${esc(RUTBE[rutbe])} <span class="muted">(${rutbe + 1}/${RUTBE.length})</span></p></div></div><div style="height:6px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden;"><div style="height:100%;width:${Math.round(((rutbe + 1) / RUTBE.length) * 100)}%;background:#e4002b;"></div></div><p class="t-small muted" style="margin:4px 0 0;">Rütbe, sunucudaki Arcane seviye rolünden gelir; tam seviye sayın için Arcane sıralamasına bak.</p>`
         : '';
       const rozetHtml = eslesen.length
         ? eslesen.map((r) => `<span class="pr-chip" style="border-color:${esc(r.renk || '#5865F2')};color:${esc(r.renk || '#f1efec')};font-weight:700;">${esc(r.ad)}</span>`).join('')
