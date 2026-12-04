@@ -98,22 +98,36 @@ function bildir() { for (const fn of dinleyiciler) { try { fn(kullanici); } catc
 export function bulutDurumDinle(fn) { dinleyiciler.add(fn); fn(kullanici); return () => dinleyiciler.delete(fn); }
 export function aktifKullanici() { return kullanici; }
 
+export const AVATARLAR = [
+  { id: '', ad: 'Hesap / Baş harf' },
+  { id: 'img/sanat/efe-avatar.png', ad: "Efe'nin Çizimi (Genasi)" },
+  { id: 'img/sanat/yusufacar-sovalye.jpg', ad: 'Şövalye (Yusuf Açar)' },
+  { id: 'img/sanat/yusufacar-zirh.jpg', ad: 'Savaşçı (Yusuf Açar)' },
+  { id: 'img/sanat/yusufacar-demon.jpg', ad: 'Büyübağlı (Yusuf Açar)' },
+];
+
 export function profilOku() {
   const p = okuJson(PROFIL_ANAHTAR, {});
+  const gecerliAv = AVATARLAR.some((a) => a.id === p.avatar) ? p.avatar : '';
   return {
     rol: ROLLER.includes(p.rol) ? p.rol : ROLLER[0],
     sistem: SISTEMLER.includes(p.sistem) ? p.sistem : SISTEMLER[0],
     not: String(p.not || '').slice(0, 120),
+    avatar: gecerliAv,
   };
 }
 
 export function profilYaz(yeni) {
+  const mevcut = profilOku();
+  const av = yeni.avatar !== undefined ? (AVATARLAR.some((a) => a.id === yeni.avatar) ? yeni.avatar : '') : mevcut.avatar;
   const temiz = {
-    rol: ROLLER.includes(yeni.rol) ? yeni.rol : ROLLER[0],
-    sistem: SISTEMLER.includes(yeni.sistem) ? yeni.sistem : SISTEMLER[0],
-    not: String(yeni.not || '').trim().slice(0, 120),
+    rol: ROLLER.includes(yeni.rol) ? yeni.rol : mevcut.rol,
+    sistem: SISTEMLER.includes(yeni.sistem) ? yeni.sistem : mevcut.sistem,
+    not: yeni.not !== undefined ? String(yeni.not || '').trim().slice(0, 120) : mevcut.not,
+    avatar: av,
   };
   try { localStorage.setItem(PROFIL_ANAHTAR, JSON.stringify(temiz)); } catch {}
+  navGuncelle();
   return temiz;
 }
 
@@ -666,8 +680,9 @@ function navGuncelle() {
     return;
   }
   const meta = kullanici.user_metadata || {};
+  const pr = profilOku();
   const ad = meta.full_name || meta.name || meta.preferred_username || 'Oyuncu';
-  const avatarUrl = /^https:\/\//.test(meta.avatar_url || '') ? meta.avatar_url : '';
+  const avatarUrl = pr.avatar ? kokBul() + pr.avatar : (/^https:\/\//.test(meta.avatar_url || '') ? meta.avatar_url : '');
   try { localStorage.setItem('rpgc-oturum-ozet-v1', JSON.stringify({ ad, avatar: avatarUrl })); } catch {}
   const avatar = avatarUrl ? `<img src="${esc(avatarUrl)}" alt="" width="22" height="22">` : USER_SVG;
   navBtn.innerHTML = `${avatar}<span>${esc(ad.slice(0, 16))}</span>`;

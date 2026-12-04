@@ -1,5 +1,5 @@
 import {
-  ROLLER, SISTEMLER, ARCANE_URL, aktifKullanici, okuJson, profilOku, profilYaz,
+  ROLLER, SISTEMLER, AVATARLAR, ARCANE_URL, aktifKullanici, okuJson, profilOku, profilYaz,
   discordUyeOku, istatistikTopla, seviyeHesapla, rozetlerHesapla, oyuncuKartiPngIndir,
   discordProfilMetni, bulutDurumDinle, bulutaKaydet, buluttanIndir,
   bulutSil, cikisYap, girisModaliAc, hesapBagla, buildKoduUret, buildKoduYukle,
@@ -32,10 +32,22 @@ function profilCiz(user) {
   $('pr-alt').textContent = (user ? 'Bulut eşitleme aktif (RLS) · ' : 'Yerel tarayıcı profili · ') + `${pr.rol} · Favori: ${pr.sistem}` + (pr.not ? ` · "${pr.not}"` : '');
 
   const av = $('pr-avatar');
-  if (/^https:\/\//.test(meta.avatar_url || '')) {
-    av.innerHTML = `<img src="${esc(meta.avatar_url)}" alt="" style="width:100%;height:100%;border-radius:999px;object-fit:cover;">`;
+  const ozelAv = pr.avatar ? '../' + pr.avatar : '';
+  const avSrc = ozelAv || (/^https:\/\//.test(meta.avatar_url || '') ? meta.avatar_url : '');
+  if (avSrc) {
+    av.innerHTML = `<img src="${esc(avSrc)}" alt="" style="width:100%;height:100%;border-radius:999px;object-fit:cover;">`;
   } else {
     av.textContent = ad.trim().charAt(0).toUpperCase() || 'R';
+  }
+  const avSec = $('pr-avatar-sec');
+  if (avSec) {
+    avSec.innerHTML = AVATARLAR.map((a) => {
+      const aktif = pr.avatar === a.id;
+      const ic = a.id
+        ? `<img src="../${esc(a.id)}" alt="${esc(a.ad)}" style="width:36px;height:36px;border-radius:999px;object-fit:cover;background:rgba(255,255,255,.08);">`
+        : `<span style="width:36px;height:36px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-weight:700;">${esc(ad.trim().charAt(0).toUpperCase() || 'R')}</span>`;
+      return `<button type="button" data-pr-av="${esc(a.id)}" title="${esc(a.ad)}" aria-pressed="${aktif ? 'true' : 'false'}" style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;border:1.5px solid ${aktif ? '#e4002b' : 'rgba(255,255,255,.16)'};background:${aktif ? 'rgba(228,0,43,.18)' : 'transparent'};color:inherit;font:600 12px/1 system-ui,sans-serif;cursor:pointer;">${ic}<span>${esc(a.ad)}</span></button>`;
+    }).join('');
   }
 
   $('pr-giris-btn').textContent = user ? 'Çıkış Yap' : 'Discord / Google ile Bağla';
@@ -131,6 +143,13 @@ $('pr-discord-kopya')?.addEventListener('click', async () => {
   } catch {
     $('pr-durum').textContent = 'Pano izni yok.';
   }
+});
+$('pr-avatar-sec')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-pr-av]');
+  if (!b) return;
+  profilYaz({ avatar: b.dataset.prAv });
+  profilCiz(aktifKullanici());
+  $('pr-durum').textContent = '✓ Profil avatarın güncellendi.';
 });
 $('pr-kaydet')?.addEventListener('click', async () => {
   profilYaz({ rol: $('pr-rol').value, sistem: $('pr-sistem').value, not: $('pr-not').value });
