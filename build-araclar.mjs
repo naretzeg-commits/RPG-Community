@@ -87,12 +87,19 @@ const hazineGovde = `  <section class="section page-top" aria-labelledby="h">
           <form id="hazine-form" class="form" novalidate>
             <div class="field"><label for="f-mod">Hazine türü</label>
               <select id="f-mod" name="mode"><option value="sandik">Zindan sandığı</option><option value="dusman">Düşman ganimeti</option></select></div>
-            <div class="field" id="f-can-alan" hidden><label for="f-can">Düşmanın can puanı</label>
-              <input id="f-can" name="hp" type="text" inputmode="numeric" autocomplete="off" value="30" aria-describedby="f-can-hata">
-              <p class="field__error" id="f-can-hata" hidden>Can puanını sayıyla yaz, örneğin 45.</p></div>
+            <div class="field"><label for="f-cr">Zorluk / CR Kademesi</label>
+              <select id="f-cr" name="cr">
+                <option value="1">CR 0–4 (Başlangıç)</option>
+                <option value="2">CR 5–10 (Orta — +1 / Uncommon)</option>
+                <option value="3">CR 11–16 (Yüksek — +2 / Rare)</option>
+                <option value="4">CR 17+ (Boss / Efsanevi)</option>
+              </select></div>
+            <div class="field" id="f-can-alan" hidden><label for="f-can">Düşmanın can puanı (opsiyonel)</label>
+              <input id="f-can" name="hp" type="text" inputmode="numeric" autocomplete="off" value="120" aria-describedby="f-can-hata">
+              <p class="field__error" id="f-can-hata" hidden>Can puanını sayıyla yaz, örneğin 120.</p></div>
             <div class="btn-row"><button class="btn btn--primary" type="submit">Hazine üret</button></div>
           </form>
-          <p class="t-small muted">Sandık CR 1-4 için, ganimet üç kademeye göre ayarlanır: 45 can puanından, 90 can puanından başlayarak.</p>
+          <p class="t-small muted">Altın, platin ve büyülü eşyalar seçilen CR kademesine (veya yüksek can puanlı düşmanlarda HP ölçeğine) göre dengeli üretilir.</p>
         </div>
         <div class="span-6 start-7"><div id="hazine-kart" aria-live="polite"></div></div>
       </div>
@@ -119,18 +126,22 @@ function ciz(h, baslik) {
 </div>\`;
 }
 const mod = $('f-mod');
+const crSel = $('f-cr');
 mod.addEventListener('change', () => { $('f-can-alan').hidden = mod.value !== 'dusman'; });
 $('hazine-form').addEventListener('submit', (e) => {
   e.preventDefault();
   e.stopImmediatePropagation(); // sistemin form betiği bu formu göndermeye çalışmasın
-  if (mod.value === 'sandik') return ciz(terimle(generateBalanced5eChestLoot()), 'Zindan sandığı');
+  const crTier = Number(crSel?.value || 1);
+  const crEtiket = crSel?.options[crSel.selectedIndex]?.textContent || '';
+  if (mod.value === 'sandik') return ciz(terimle(generateBalanced5eChestLoot(crTier)), 'Zindan sandığı · ' + crEtiket);
   const hp = Number($('f-can').value);
   const hata = $('f-can-hata');
   if (!Number.isFinite(hp) || hp < 1) { hata.hidden = false; $('f-can').setAttribute('aria-invalid', 'true'); $('f-can').focus(); return; }
   hata.hidden = true; $('f-can').removeAttribute('aria-invalid');
-  ciz(terimle(generateEnemyLootDrop(hp)), 'Düşman ganimeti');
+  const efektifTier = Math.max(crTier, hp >= 350 ? 4 : hp >= 150 ? 3 : hp >= 55 ? 2 : 1);
+  ciz(terimle(generateEnemyLootDrop(hp, efektifTier)), 'Düşman ganimeti (' + hp + ' HP)');
 });
-ciz(terimle(generateBalanced5eChestLoot()), 'Zindan sandığı');
+ciz(terimle(generateBalanced5eChestLoot(1)), 'Zindan sandığı · CR 0–4 (Başlangıç)');
 </script>
 `;
 mkdirSync('araclar/hazine', { recursive: true });

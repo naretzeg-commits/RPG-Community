@@ -68,7 +68,7 @@ function cizSoru() {
           <div class="kt-eksen__ray"><span class="kt-eksen__nokta" style="left:${dYuzde}%"></span></div>
         </div>
         <div>
-          <div class="kt-eksen__ust"><span>Pragmatik</span><span>Fedakâr</span></div>
+          <div class="kt-eksen__ust"><span>Kötü (Bencil / Güç)</span><span>İyi (Fedakâr)</span></div>
           <div class="kt-eksen__ray"><span class="kt-eksen__nokta" style="left:${eYuzde}%"></span></div>
         </div>
       </div>

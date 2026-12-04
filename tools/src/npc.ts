@@ -348,10 +348,47 @@ export const NPC_5E_ROLES: NpcRoleTemplate[] = [
   },
 ];
 
-const GOKTURK_FIRST = ['Alparslan', 'Tuğrul', 'Bumin', 'Kürşad', 'Bilge', 'İstemi', 'Tarkan', 'İlteriş', 'Aybike', 'Tomris', 'Selcen', 'Börte', 'Umay', 'Gökçe', 'Oğuz', 'Sancar'];
-const GOKTURK_LAST = ['Demirkan', 'Börüoğlu', 'Ergenekon', 'Altınel', 'Kızılkurt', 'Göktaş', 'Yıldırım', 'Karael', 'Taşyürek', 'Bozkurt'];
-const FANTASY_FIRST = ['Alden', 'Lyra', 'Thorne', 'Vex', 'Mirella', 'Garrick', 'Sera', 'Bram', 'Kaelen', 'Nyx', 'Dorian', 'Elara', 'Orin', 'Talia', 'Cedric', 'Isolde'];
-const FANTASY_LAST = ['Gölgekan', 'Kuzgun', 'Fırtına', 'Kızılçelik', 'Yıldız', 'Kül', 'Gümüşyay', 'Karaorman', 'Şafak', 'Demirbilek'];
+const GOKTURK_FIRST = ['Alparslan', 'Tuğrul', 'Bumin', 'Kürşad', 'Bilge', 'İstemi', 'Tarkan', 'İlteriş', 'Aybike', 'Tomris', 'Selcen', 'Börte', 'Umay', 'Gökçe', 'Oğuz', 'Sancar', 'Korkut', 'Bayındır', 'Kutluğ', 'Asena', 'Almila', 'İlbilge', 'Kaan', 'Timur', 'Yavuz', 'Ertuğrul', 'Çağrı', 'Sungur', 'İpek', 'Nilüfer'];
+const GOKTURK_LAST = ['Demirkan', 'Börüoğlu', 'Ergenekon', 'Altınel', 'Kızılkurt', 'Göktaş', 'Yıldırım', 'Karael', 'Taşyürek', 'Bozkurt', 'Kayaalp', 'Sarıçelik', 'Akdoğan', 'Karahan', 'Yalçınkaya', 'Bozdoğan', 'Tanyeli', 'Kılıçarslan', 'Dağdelen', 'Gümüşok'];
+
+const RACE_NAMES: Record<string, { first: string[]; last: string[] }> = {
+  Human: {
+    first: ['Alden', 'Rowan', 'Garrick', 'Mirella', 'Cedric', 'Talia', 'Bram', 'Isolde', 'Edric', 'Helena', 'Marcus', 'Freya', 'Henrik', 'Clara', 'Bastian', 'Nadia'],
+    last: ['Kuzgun', 'Fırtına', 'Karaorman', 'Şafak', 'Demirbilek', 'Taşköprü', 'Külhan', 'Gümüşyay', 'Yelken', 'Bozkır'],
+  },
+  Elf: {
+    first: ['Aelar', 'Sylvaria', 'Theren', 'Caelynn', 'Faelar', 'Lia', 'Galinndan', 'Naivara', 'Soveliss', 'Xanaphia', 'Thamior', 'Keyleth'],
+    last: ['Amastacia', 'Galanodel', 'Holimion', 'Liadon', 'Siannodel', 'Ayışığı', 'Yıldızdalı', 'Gümüşyaprak'],
+  },
+  Dwarf: {
+    first: ['Thorin', 'Brynja', 'Baern', 'Dagnal', 'Flint', 'Helja', 'Kildrak', 'Liftrasa', 'Orsik', 'Riswynn', 'Tordek', 'Vistra'],
+    last: ['Demirçekiç', 'Taşsakal', 'Örsdöven', 'Ateşocağı', 'Kayaçene', 'Altındamar', 'Buzkalkan', 'Balderk'],
+  },
+  Halfling: {
+    first: ['Milo', 'Bree', 'Cade', 'Lidda', 'Corrin', 'Merla', 'Garret', 'Seraphina', 'Lyle', 'Verna', 'Roscoe', 'Shaena'],
+    last: ['Tealeaf', 'Goodbarrel', 'Yeşiltepe', 'Fırınkokusu', 'Hızlıadım', 'Çayırgülü', 'Thorngage', 'Underbough'],
+  },
+  Dragonborn: {
+    first: ['Arjhan', 'Akra', 'Balasar', 'Biri', 'Donaar', 'Farideh', 'Ghesh', 'Kava', 'Medrash', 'Sora', 'Rhogar', 'Thava'],
+    last: ['Kızılpul', 'Fırtınakanat', 'Külpençe', 'Altınalev', 'Clethtinthiallor', 'Kerrhylon', 'Verthisathurgiesh', 'Demirnefes'],
+  },
+  Gnome: {
+    first: ['Alston', 'Bimpnottin', 'Boddynock', 'Ellywick', 'Fonkin', 'Nissa', 'Orryn', 'Shamil', 'Sindri', 'Zook', 'Wrenn', 'Loopmottin'],
+    last: ['Çarkçı', 'Kıvılcım', 'Beren', 'Nackle', 'Scheppen', 'Timbers', 'Mercekli', 'Turen'],
+  },
+  'Half-Elf': {
+    first: ['Kaelen', 'Elara', 'Varian', 'Sera', 'Corvus', 'Lyra', 'Alistair', 'Elowen', 'Ronan', 'Sylvi', 'Darian', 'Mira'],
+    last: ['Alacakaranlık', 'Yelkovan', 'Rüzgârkesen', 'Gümüşiz', 'Kuzeyyıldızı', 'Sınırgezen', 'Vadi', 'Gölgedal'],
+  },
+  'Half-Orc': {
+    first: ['Dench', 'Baggi', 'Feng', 'Emen', 'Gell', 'Kansif', 'Holg', 'Myev', 'Krusk', 'Ovak', 'Ront', 'Vola'],
+    last: ['Kırıkdiş', 'Kanbalta', 'Kemikkıran', 'Demiryumruk', 'Külboğaz', 'Gürses', 'Taşomuz', 'Savaşyarası'],
+  },
+  Tiefling: {
+    first: ['Akmenos', 'Akta', 'Damakos', 'Bryseis', 'Ekemon', 'Kallista', 'Mordai', 'Nemeia', 'Orianna', 'Therai', 'Kairon', 'Rieta'],
+    last: ['Kıvılcım', 'Gölgeli', 'Yemin', 'Keder', 'Sükûnet', 'Kızılboynuz', 'Duman', 'Tövbe', 'Alevsöz'],
+  },
+};
 
 const APPEARANCES = [
   'Sol kaşının üzerinde eski bir kılıç izi ve gümüş tokalı pelerin taşır.',
@@ -360,6 +397,24 @@ const APPEARANCES = [
   'Uzun boylu, dimdik duruşlu; belinde her zaman parlatılmış küçük bir pusula asılıdır.',
   'Kısa ama yapılı; sürekli gülümseyen kırışık gözleri ve mürekkepli parmakları vardır.',
   'Kapüşonlu koyu cüppesinin altından eski rünlerle işlenmiş bir kolye görünür.',
+  'Bir kulağının ucu eksiktir; kollarını sıvadığında soluk denizci dövmeleri seçilir.',
+  'Gümüş teller düşmüş gür sakalı, tertemiz ütülü yeleği ve tek camlı gözlüğü vardır.',
+  'Yüzünde hafif çiçek bozuğu izleri, sırtında ise yağlı bezle sarılı uzun bir paket taşır.',
+  'Bakır kızılı saçları dağınıktır; çizme topuklarında kurumuş kırmızı toprak kalıntıları vardır.',
+  'Sol elinde deriden bir eldiven hiç çıkmaz; çenesinde belirgin bir gamze bulunur.',
+  'Geniş kenarlı yıpranmış bir şapka takar, kemerinde üç küçük cam şişe şıngırdar.',
+  'Zayıf ve kemikli bir yüzü, keskin gri gözleri ve yakasında solmuş bir lonca rozeti vardır.',
+  'Bileklerinde ince pirinç halhallar ve omuzunda sürekli tırmanan uysal bir gelincik taşır.',
+  'Ağır yürüyüşlü, nasırlı elleri kömür karası; boynunda ufak bir demir tılsım asılıdır.',
+  'Gözlerinin altında derin uykusuzluk halkaları ve cebinden taşan katlı harita parçaları vardır.',
+  'Parlak bordo bir kaftan giyer; her hareketinde hafif karanfil ve sedir kokusu yayılır.',
+  'Alnında eski bir yanık izi, belinde ise kabzası sargılı kısa bir kama durur.',
+  'Bembeyaz saçlarına rağmen sesi genç ve dinamiktir; yakasında kurumuş bir lavanta dalı taşır.',
+  'İri yapılı, neşeli yüzlü; önlüğünün cepleri çivi, ip ve tuhaf anahtarlarla doludur.',
+  'İki gözü farklı renktedir (biri ela, biri buz mavisi); omuzları hafifçe öne eğiktir.',
+  'Sade gri yün pelerininin kenarları ince altın iplikle yeniden dikilmiştir.',
+  'Sürekli temizlediği bronz bir cep saati taşır; dik bakışları insanı huzursuz eder.',
+  'Dişlerinden biri altın kaplamadır; konuşurken ellerini geniş hareketlerle kullanır.',
 ];
 
 const MANNERISMS = [
@@ -369,6 +424,24 @@ const MANNERISMS = [
   'Sinirlendiğinde masaya ritmik şekilde parmaklarıyla vurur.',
   'Yabancılara hep takma isimler takar ve gür bir kahkaha atar.',
   'Sürekli piposunu yakmaya çalışır ve yavaş, ölçülü konuşur.',
+  'Bir şey düşünürken kaşını kaşır ve kendi kendine sayılar mırıldanır.',
+  'Karşısındakinin gözlerine değil, ayakkabılarına veya silahlarına bakarak konuşur.',
+  'Sık sık boğazını temizler ve her cümlenin sonunu "anladın mı?" diye bağlar.',
+  'Cebinden çıkardığı kuru üzüm veya fındığı konuşurken durmadan atıştırır.',
+  'Önemli bir şey söylerken sesi bir anda aşırı yükselir, sonra hemen normale döner.',
+  'Hiç acele etmez; bir soruya cevap vermeden önce mutlaka üç saniye susar.',
+  'Sürekli küçük bir deftere duyduğu isimleri ve fiyatları not alır.',
+  'Konuşurken bıçağıyla bir tahta parçasını yontar, gözünü elinden ayırmaz.',
+  'İsimleri sürekli karıştırır ama yüzleri ve borçları asla unutmaz.',
+  'Güldüğünde ses çıkarmaz, sadece omuzları sarsılır.',
+  'Her yeni tanıştığı kişiye memleketinin havasını ve yemeğini sorar.',
+  'Sözü kesildiğinde hiç kızmaz ama cümlesine en başından kelimesi kelimesine tekrar başlar.',
+  'Ellerini arkasında bağlayıp odada küçük daireler çizerek konuşur.',
+  'Konuşurken kadehini veya kupasını sürekli parmak uçlarıyla döndürür.',
+  'Tehlike sezdiğinde ıslık çalmaya başlar.',
+  'Her fırsatta küçük bahislere girer ("5 gümüşüne iddiaya girerim...").',
+  'Kısa, askeri emir gibi cümleler kurar; gereksiz sıfat kullanmaz.',
+  'Sohbetin ortasında alakasız bir eski anısını hatırlayıp gülümser.',
 ];
 
 const SECRETS = [
@@ -378,7 +451,24 @@ const SECRETS = [
   'Sürgün edilmiş köklü bir soylu hanedanın gizli varisi.',
   'Gece yarısı eski harabelerde yasak büyü parşömenleri topluyor.',
   'Büyük bir borç içinde; partinin lehine ya da aleyhine kolayca taraf değiştirebilir.',
-  'Aslında gerçek kimliğini gizleyen bir gümüş ejderha veya kadim tarikat gözcüsü.',
+  'Şehir muhafızlarının aradığı eski bir kaçakçılık ortağını bodrumunda saklıyor.',
+  'Aslında kendi mesleğinde sahtekâr; belgelerini ölen bir ustadan devralmış.',
+  'Kasabanın suyuna karışan tuhaf maddenin kaynağını biliyor ama susturulmuş.',
+  'Yıllar önce yanlış bir tanıklık yüzünden masum birinin hapse girmesine sebep oldu.',
+  'Gizlice rakip şehrin elçisiyle mektuplaşıyor ve barış anlaşmasını sabote etmeye çalışıyor.',
+  'Evinin altında kimsenin bilmediği, doğrudan sur dışına açılan eski bir tünel var.',
+  'Büyü yapma yeteneği var ama yerel halktan çekindiği için bunu tamamen gizliyor.',
+  'Bir zamanlar ünlü bir paralı asker birliğinin tek hayatta kalan üyesiydi.',
+  'En yakın dostunun aslında bir taklitçi (Doppelganger) olduğundan şüpheleniyor.',
+  'Tüccar loncasının kasasından zimmetine para geçirdi; denetim yaklaşıyor.',
+  'Kayıp kardeşini bulabilmek için tehlikeli bir tarikatla tek seferlik anlaşma yaptı.',
+  'Sahip olduğu en değerli aile yadigârı aslında çalıntı ve gerçek sahibi şehirde.',
+  'Gece rüyalarında yaklaşan bir felaketi görüyor ama kimse ona inanmıyor.',
+  'Vergi memuruna rüşvet vererek yasak simya malzemeleri sokuyor.',
+  'Yıllar önce bir canavarla anlaşma yapıp köyünü kurtardı; bedel ödeme vakti geldi.',
+  'Aslında emekli bir kraliyet casusu; hâlâ eski şifre defterini saklıyor.',
+  'Kasabadaki en sevilen hayırseverin karanlık işlerini kanıtlayan bir mektuba sahip.',
+  'Bir lanet yüzünden gün batımından sonra uykuya dalamıyor.',
 ];
 
 const PLOT_HOOKS = [
@@ -387,6 +477,21 @@ const PLOT_HOOKS = [
   'Kasabadaki bir soylunun aslında kılık değiştirmiş bir kült lideri olduğundan şüpheleniyor.',
   'Eski bir haritanın yarısına sahip; diğer yarısını bulurlarsa hazineyi paylaşmaya hazır.',
   'Bu gece handa gerçekleşecek gizli bir suikast girişimini tesadüfen duymuş.',
+  'Maden ocağının alt galerisinde kazma sesine benzer garip yankılar duyulduğunu anlatıyor.',
+  'Kayıp çırağının son görüldüğü bataklık harabesine girecek bir ekip arıyor.',
+  'Şehir dışındaki eski değirmende geceleri mor ışıklar yandığını söylüyor.',
+  'Bir kuryenin düşürdüğü şifreli mektubu bulmuş; kime teslim edeceğini bilmiyor.',
+  'Yakındaki köyde tüm köpekler ve atlar üç gündür kuzeye bakıp huysuzlanıyor.',
+  'Mezarlık bekçisi dün gece eski anıt mezarın kapısının içeriden kırıldığını görmüş.',
+  'Nehirdeki balıkçılar ağlarına eski bir bronz miğfer ve tuhaf bir tılsım takıldığını söylüyor.',
+  'Bir simyacının laboratuvarından kaçan görünmez bir yaratık ambarları talan ediyor.',
+  'İki rakip lonca arasındaki gizli buluşmaya tarafsız koruma olarak katılacak yabancılar arıyor.',
+  'Dağ geçidindeki kervansaraydan iki haftadır tek bir haber bile gelmedi.',
+  'Eski bir ozanın kayıp defterini bulana nadir bir büyülü tılsım vadediyor.',
+  'Limana yanaşan sahipsiz bir geminin güvertesinde kimse yok ama fenerleri hâlâ yanıyor.',
+  'Yerel lordun av köpekleri ormanda dev pençe izleri buldu; ödül ilanı asılacak.',
+  'Tapınağın mahzenindeki mühürlü kapıdan soğuk bir rüzgâr sızmaya başlamış.',
+  'Pazarda satılan ucuz bir gümüş yüzük alan herkes aynı kâbusu görmeye başlamış.',
 ];
 
 export const NPC_CR_OPTIONS: { cr: string; num: number; xp: number; prof: number }[] = [
@@ -405,24 +510,25 @@ export const NPC_CR_OPTIONS: { cr: string; num: number; xp: number; prof: number
   { cr: '15', num: 15, xp: 13000, prof: 5 },
 ];
 
-export function generateRandomNpcName(style: NpcNameStyle = 'mixed'): string {
-  const useGokturk = style === 'gokturk' || (style === 'mixed' && Math.random() < 0.5);
-  return useGokturk
-    ? `${pick(GOKTURK_FIRST)} ${pick(GOKTURK_LAST)}`
-    : `${pick(FANTASY_FIRST)} ${pick(FANTASY_LAST)}`;
+export function generateRandomNpcName(style: NpcNameStyle = 'mixed', raceName?: string): string {
+  const useGokturk = style === 'gokturk' || (style === 'mixed' && Math.random() < 0.38);
+  if (useGokturk) return `${pick(GOKTURK_FIRST)} ${pick(GOKTURK_LAST)}`;
+  const raceKey = raceName ? Object.keys(RACE_NAMES).find((k) => raceName.startsWith(k)) : undefined;
+  const pool = (raceKey && RACE_NAMES[raceKey]) || RACE_NAMES.Human;
+  return `${pick(pool.first)} ${pick(pool.last)}`;
 }
 
 export function generateDnd5eNpc(opts: Partial<NpcGeneratorOptions> = {}): GeneratedNpc5e {
-  const nameStyle = opts.nameStyle || 'mixed';
-  const name =
-    opts.customName && opts.customName.trim().length > 0
-      ? opts.customName.trim()
-      : generateRandomNpcName(nameStyle);
-
   const raceObj =
     opts.race && opts.race !== 'random'
       ? NPC_5E_RACES.find((r) => r.name === opts.race) || pick([...NPC_5E_RACES])
       : pick([...NPC_5E_RACES]);
+
+  const nameStyle = opts.nameStyle || 'mixed';
+  const name =
+    opts.customName && opts.customName.trim().length > 0
+      ? opts.customName.trim()
+      : generateRandomNpcName(nameStyle, raceObj.name);
 
   const roleObj =
     opts.role && opts.role !== 'random'

@@ -93,6 +93,10 @@
 
 
 
+
+
+
+
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/karakter/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -138,9 +142,13 @@
               <select id="kk-gecmis"><option value="acolyte">Rahip Çırağı (Acolyte): İç Görü, Din</option><option value="ozel">Özel geçmiş: iki beceri kendin seç</option></select></div>
             <fieldset class="field field--full kk-set"><legend>Yetenek puanları (3 ile 18, ırk bonusu sonradan eklenir)</legend>
               <div class="kk-puanlar" id="kk-puanlar"></div>
+              <div id="kk-havuz" hidden style="margin:10px 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(228,0,43,.45);background:rgba(228,0,43,.08);">
+                <p class="t-small" id="kk-havuz-not" style="margin:0 0 8px;">Atılan 4d6 zarlarını dağıt: bir zar seçip istediğin yeteneğe tıkla (veya iki yeteneğin değerini takas et).</p>
+                <div class="btn-row" id="kk-havuz-btnler"></div>
+              </div>
               <div class="btn-row">
                 <button type="button" class="btn btn--secondary" id="kk-standart">Standart dizi (15, 14, 13, 12, 10, 8)</button>
-                <button type="button" class="btn btn--secondary" id="kk-zar">4d6 at, en düşüğü say</button>
+                <button type="button" class="btn btn--secondary" id="kk-zar">4d6 at ve dağıt</button>
               </div></fieldset>
             <fieldset class="field field--full kk-set" id="kk-serbest-set" hidden><legend>Yarı-Elf: iki yeteneğe +1 (Karizma hariç)</legend><div class="kk-sec" id="kk-serbest"></div></fieldset>
             <fieldset class="field field--full kk-set"><legend id="kk-sinif-b">Sınıf becerileri</legend><div class="kk-sec" id="kk-sinif-becerileri"></div></fieldset>
@@ -285,8 +293,67 @@ $('kk-form').addEventListener('change', (e) => {
 });
 $('kk-form').addEventListener('input', ciz);
 $('kk-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
-$('kk-standart').addEventListener('click', () => { puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value))); ciz(); });
-$('kk-zar').addEventListener('click', () => { puanlariYaz(rastgeleDagit(bul(SINIFLAR, $('kk-sinif').value), rng)); ciz(); });
+let zarHavuzu = [];
+let seciliHavuzIdx = -1;
+
+function havuzCiz() {
+  const kutu = $('kk-havuz');
+  const alan = $('kk-havuz-btnler');
+  if (!kutu || !alan) return;
+  if (!zarHavuzu.length) { kutu.hidden = true; return; }
+  kutu.hidden = false;
+  alan.innerHTML = zarHavuzu.map((z, i) => `<button type="button" class="btn ${i === seciliHavuzIdx ? 'btn--primary' : 'btn--secondary'}" data-havuz-i="${i}" style="min-width:44px;padding:6px 12px;">${z}</button>`).join('')
+    + '<button type="button" class="btn btn--secondary" id="kk-havuz-oto" style="padding:6px 12px;">Sınıfa göre otomatik dağıt</button>';
+  $('kk-havuz-not').textContent = seciliHavuzIdx >= 0
+    ? `Seçili zar: ${zarHavuzu[seciliHavuzIdx]} — şimdi yukarıdaki 6 yetenekten birine tıkla (eski değeriyle takas edilir).`
+    : 'Atılan 4d6 zarları: bir zarı seçip istediğin yeteneğe tıkla; takas ederek dilediğin gibi dağıt.';
+}
+
+$('kk-havuz')?.addEventListener('click', (e) => {
+  if (e.target.closest('#kk-havuz-oto')) {
+    const s = bul(SINIFLAR, $('kk-sinif').value);
+    const sirali = [...zarHavuzu].sort((a, b) => b - a);
+    const oncelik = [...(s.oncelik || YETENEKLER)];
+    const d = {};
+    oncelik.forEach((y, i) => { d[y] = sirali[i] ?? 10; });
+    puanlariYaz(d);
+    seciliHavuzIdx = -1;
+    havuzCiz();
+    ciz();
+    return;
+  }
+  const b = e.target.closest('button[data-havuz-i]');
+  if (!b) return;
+  const idx = Number(b.dataset.havuzI);
+  seciliHavuzIdx = seciliHavuzIdx === idx ? -1 : idx;
+  havuzCiz();
+});
+
+$('kk-puanlar')?.addEventListener('click', (e) => {
+  if (seciliHavuzIdx < 0) return;
+  const inp = e.target.closest('.kk-puan')?.querySelector('input[data-y]');
+  if (!inp) return;
+  const hedefDeger = zarHavuzu[seciliHavuzIdx];
+  const eskiDeger = Number(inp.value);
+  // Eğer başka bir yetenekte hedefDeger varsa onunla takas et ki toplam 6 zar korunsun
+  const tum = [...document.querySelectorAll('#kk-puanlar input[data-y]')];
+  const kaynak = tum.find((el) => el !== inp && Number(el.value) === hedefDeger);
+  inp.value = hedefDeger;
+  if (kaynak) kaynak.value = eskiDeger;
+  seciliHavuzIdx = -1;
+  havuzCiz();
+  ciz();
+});
+
+$('kk-standart').addEventListener('click', () => { zarHavuzu = []; seciliHavuzIdx = -1; havuzCiz(); puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value))); ciz(); });
+$('kk-zar').addEventListener('click', () => {
+  const dagitim = rastgeleDagit(bul(SINIFLAR, $('kk-sinif').value), rng);
+  zarHavuzu = Object.values(dagitim).sort((a, b) => b - a);
+  seciliHavuzIdx = 0;
+  puanlariYaz(dagitim);
+  havuzCiz();
+  ciz();
+});
 $('kk-yazdir').addEventListener('click', () => window.print());
 $('kk-kopya').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(karakterMetni(son)); $('kk-durum').textContent = 'Karakter metni kopyalandı.'; }

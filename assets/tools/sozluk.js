@@ -68,6 +68,13 @@ export const SOZLUK = [
   { en: 'Frightened', tr: 'Korkmuş', kat: 'Savaş ve Durumlar', aciklama: 'Korku kaynağı görüşteyken testler ve saldırılar dezavantajlıdır, yaklaşamazsın.' },
   { en: 'Poisoned', tr: 'Zehirlenmiş', kat: 'Savaş ve Durumlar', aciklama: 'Saldırı ve yetenek testleri dezavantajlı olur.' },
   { en: 'Blinded / Deafened', tr: 'Kör / Sağır', kat: 'Savaş ve Durumlar', aciklama: 'Görme veya işitme gerektiren testler otomatik başarısız olur.' },
+  { en: 'Paralyzed', tr: 'Felç Olmuş', kat: 'Savaş ve Durumlar', aciklama: 'Eylem alamaz, hareket edemez ve konuşamaz. GÜÇ/ÇEV kurtarmaları otomatik başarısız olur; 1,5 m içindeki isabetli saldırılar kritik sayılır.' },
+  { en: 'Petrified', tr: 'Taşlaşmış', kat: 'Savaş ve Durumlar', aciklama: 'Yaratık cansız taş/katı maddeye dönüşür, ağırlığı 10 kat artar, tüm hasarlara direnç kazanır ve zehir/hastalığa bağışık olur.' },
+  { en: 'Incapacitated', tr: 'Aciz / Etkisiz', kat: 'Savaş ve Durumlar', aciklama: 'Eylem ve tepki (Reaction) alamaz; odaklanma gerektiren büyüler hemen bozulur.' },
+  { en: 'Exhaustion', tr: 'Yorgunluk', kat: 'Savaş ve Durumlar', aciklama: '1\'den 6\'ya kadar biriken bitkinlik kademeleri; yetenek testlerinde dezavantajdan hız düşüşüne ve 6. seviyede ölüme gider.' },
+  { en: 'Invisible', tr: 'Görünmez', kat: 'Savaş ve Durumlar', aciklama: 'Büyü veya özel duyu olmadan görülemez; saldırıları avantajlı, kendisine yapılan saldırılar dezavantajlı olur.' },
+  { en: 'Expertise', tr: 'Uzmanlık (Çift Ustalık)', kat: 'Temel', aciklama: 'Seçili beceri veya araç testlerinde uzmanlık bonusunu iki katına (2×) ekleme özelliği (özellikle Düzenbaz ve Ozan).' },
+  { en: 'Multiclassing', tr: 'Çoklu Sınıf', kat: 'Temel', aciklama: 'Seviye atlarken önkoşul yetenek puanlarını karşılayarak ikinci bir sınıftan seviye alma kuralı.' },
   { en: 'Unconscious', tr: 'Bilinçsiz', kat: 'Savaş ve Durumlar', aciklama: 'Eylem alınamaz, yere düşülür; yakın saldırılar kritik isabet sayılır.' },
 
   // Büyü ve Dinlenme

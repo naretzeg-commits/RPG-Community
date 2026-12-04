@@ -95,8 +95,67 @@ $('kk-form').addEventListener('change', (e) => {
 });
 $('kk-form').addEventListener('input', ciz);
 $('kk-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
-$('kk-standart').addEventListener('click', () => { puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value))); ciz(); });
-$('kk-zar').addEventListener('click', () => { puanlariYaz(rastgeleDagit(bul(SINIFLAR, $('kk-sinif').value), rng)); ciz(); });
+let zarHavuzu = [];
+let seciliHavuzIdx = -1;
+
+function havuzCiz() {
+  const kutu = $('kk-havuz');
+  const alan = $('kk-havuz-btnler');
+  if (!kutu || !alan) return;
+  if (!zarHavuzu.length) { kutu.hidden = true; return; }
+  kutu.hidden = false;
+  alan.innerHTML = zarHavuzu.map((z, i) => `<button type="button" class="btn ${i === seciliHavuzIdx ? 'btn--primary' : 'btn--secondary'}" data-havuz-i="${i}" style="min-width:44px;padding:6px 12px;">${z}</button>`).join('')
+    + '<button type="button" class="btn btn--secondary" id="kk-havuz-oto" style="padding:6px 12px;">Sınıfa göre otomatik dağıt</button>';
+  $('kk-havuz-not').textContent = seciliHavuzIdx >= 0
+    ? `Seçili zar: ${zarHavuzu[seciliHavuzIdx]} — şimdi yukarıdaki 6 yetenekten birine tıkla (eski değeriyle takas edilir).`
+    : 'Atılan 4d6 zarları: bir zarı seçip istediğin yeteneğe tıkla; takas ederek dilediğin gibi dağıt.';
+}
+
+$('kk-havuz')?.addEventListener('click', (e) => {
+  if (e.target.closest('#kk-havuz-oto')) {
+    const s = bul(SINIFLAR, $('kk-sinif').value);
+    const sirali = [...zarHavuzu].sort((a, b) => b - a);
+    const oncelik = [...(s.oncelik || YETENEKLER)];
+    const d = {};
+    oncelik.forEach((y, i) => { d[y] = sirali[i] ?? 10; });
+    puanlariYaz(d);
+    seciliHavuzIdx = -1;
+    havuzCiz();
+    ciz();
+    return;
+  }
+  const b = e.target.closest('button[data-havuz-i]');
+  if (!b) return;
+  const idx = Number(b.dataset.havuzI);
+  seciliHavuzIdx = seciliHavuzIdx === idx ? -1 : idx;
+  havuzCiz();
+});
+
+$('kk-puanlar')?.addEventListener('click', (e) => {
+  if (seciliHavuzIdx < 0) return;
+  const inp = e.target.closest('.kk-puan')?.querySelector('input[data-y]');
+  if (!inp) return;
+  const hedefDeger = zarHavuzu[seciliHavuzIdx];
+  const eskiDeger = Number(inp.value);
+  // Eğer başka bir yetenekte hedefDeger varsa onunla takas et ki toplam 6 zar korunsun
+  const tum = [...document.querySelectorAll('#kk-puanlar input[data-y]')];
+  const kaynak = tum.find((el) => el !== inp && Number(el.value) === hedefDeger);
+  inp.value = hedefDeger;
+  if (kaynak) kaynak.value = eskiDeger;
+  seciliHavuzIdx = -1;
+  havuzCiz();
+  ciz();
+});
+
+$('kk-standart').addEventListener('click', () => { zarHavuzu = []; seciliHavuzIdx = -1; havuzCiz(); puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value))); ciz(); });
+$('kk-zar').addEventListener('click', () => {
+  const dagitim = rastgeleDagit(bul(SINIFLAR, $('kk-sinif').value), rng);
+  zarHavuzu = Object.values(dagitim).sort((a, b) => b - a);
+  seciliHavuzIdx = 0;
+  puanlariYaz(dagitim);
+  havuzCiz();
+  ciz();
+});
 $('kk-yazdir').addEventListener('click', () => window.print());
 $('kk-kopya').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(karakterMetni(son)); $('kk-durum').textContent = 'Karakter metni kopyalandı.'; }

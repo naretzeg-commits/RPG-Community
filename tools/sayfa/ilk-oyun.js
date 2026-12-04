@@ -125,6 +125,21 @@ function sistemRolleri(sisId) {
   return ROLLER_DEMO;
 }
 
+const aiTamBtn = $('ai-tam-ekran');
+const aiWrap = $('ai-sahne-wrap');
+function aiTamEkranAyarla(acik) {
+  if (!aiWrap || !aiTamBtn) return;
+  aiWrap.classList.toggle('ai-tam-ekran', acik);
+  document.body.style.overflow = acik ? 'hidden' : '';
+  aiTamBtn.setAttribute('aria-pressed', acik ? 'true' : 'false');
+  aiTamBtn.textContent = acik ? '✕ Sohbetten Çık' : '⛶ Tam Ekran Sohbet';
+  if (acik) $('ai-mesaj')?.focus();
+}
+aiTamBtn?.addEventListener('click', () => aiTamEkranAyarla(!aiWrap.classList.contains('ai-tam-ekran')));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && aiWrap?.classList.contains('ai-tam-ekran')) aiTamEkranAyarla(false);
+});
+
 const SANATCI_ATIF = {
   'kis-hani': ['Adriaen van Ostade', 'https://commons.wikimedia.org/wiki/File:Adriaen_van_Ostade_015.jpg'],
   'kayip-muhur': ['Yusuf Açar (@yusufacart)', 'https://www.instagram.com/p/C7MEhWrKy9V/'],

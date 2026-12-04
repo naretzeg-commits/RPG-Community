@@ -93,6 +93,10 @@
 
 
 
+
+
+
+
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/zar/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -134,9 +138,16 @@
               <input id="zr-ifade" type="text" value="2d20" autocomplete="off" spellcheck="false" aria-describedby="zr-ipucu">
               <p class="t-small muted" id="zr-ipucu">Örnekler: <code>2d20</code>, <code>2d6+1d4</code>, <code>d20 avantaj</code>, <code>4d6k3</code> (en yüksek 3'ü tut).</p>
               <p class="field__error" id="zr-hata" role="alert" hidden></p></div>
-            <div class="field field--full" style="display:flex;flex-wrap:wrap;gap:14px;">
+            <div class="field field--full" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
               <label for="zr-3d"><input type="checkbox" id="zr-3d" checked> 3D çokyüzlü zar görünümü</label>
-              <label for="zr-ses"><input type="checkbox" id="zr-ses" checked> Zar sesi</label>
+              <label for="zr-ses-tip" style="display:inline-flex;align-items:center;gap:8px;">Zar sesi:
+                <select id="zr-ses-tip" style="padding:4px 8px;border-radius:8px;">
+                  <option value="tahta">Tahta Masa</option>
+                  <option value="metal">Metal Zar</option>
+                  <option value="dijital">Dijital</option>
+                  <option value="sessiz">Sessiz</option>
+                </select>
+              </label>
             </div>
             <div class="btn-row"><button class="btn btn--primary" type="submit">Zar at</button></div>
           </form>
@@ -183,34 +194,75 @@ const TEMEL_ZARLAR = [4, 6, 8, 10, 12, 20, 100];
 const HAZIR_IFADELER = ['2d20', 'd20 avantaj', 'd20 dezavantaj', '4d6k3', '2d6+1d4', '8d6'];
 
 const DEPO_3D = 'rpgcommunity-zar-3d-v1';
-const DEPO_SES = 'rpgcommunity-zar-ses-v1';
+const DEPO_SES = 'rpgcommunity-zar-ses-tip-v1';
 const cb3d = $('zr-3d');
-const cbSes = $('zr-ses');
+const selSes = $('zr-ses-tip');
 const tepsi = $('zr-tepsi');
 try {
   const kayit = localStorage.getItem(DEPO_3D);
   if (kayit === '0') cb3d.checked = false;
   else if (kayit === null && matchMedia('(prefers-reduced-motion: reduce)').matches) cb3d.checked = false;
-  if (localStorage.getItem(DEPO_SES) === '0') cbSes.checked = false;
+  const sTip = localStorage.getItem(DEPO_SES);
+  if (selSes && ['tahta', 'metal', 'dijital', 'sessiz'].includes(sTip)) selSes.value = sTip;
 } catch {}
-cbSes?.addEventListener('change', () => { try { localStorage.setItem(DEPO_SES, cbSes.checked ? '1' : '0'); } catch {} });
+selSes?.addEventListener('change', () => {
+  try { localStorage.setItem(DEPO_SES, selSes.value); } catch {}
+  zarSesiCal(false);
+});
 
 function zarSesiCal(kritik = false) {
-  if (!cbSes?.checked) return;
+  const tip = selSes?.value || 'tahta';
+  if (tip === 'sessiz') return;
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     const ctx = new AC();
-    [0, 0.055, 0.12].forEach((t, i) => {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = kritik && i === 2 ? 'triangle' : 'square';
-      o.frequency.setValueAtTime(kritik && i === 2 ? 660 : 170 + i * 80, ctx.currentTime + t);
-      g.gain.setValueAtTime(0.055, ctx.currentTime + t);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + (kritik && i === 2 ? 0.24 : 0.045));
-      o.connect(g); g.connect(ctx.destination);
-      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.25);
-    });
+    const now = ctx.currentTime;
+    if (tip === 'tahta') {
+      // Gerçekçi tahta masada zar yuvarlanması: kısa bandpass gürültü darbeleri + sıcak ahşap tıkırtısı
+      [0, 0.048, 0.105, 0.175, 0.255].forEach((t, i) => {
+        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.032), ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let k = 0; k < data.length; k++) data[k] = (Math.random() * 2 - 1) * Math.exp(-k / (data.length * 0.28));
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const flt = ctx.createBiquadFilter();
+        flt.type = 'bandpass';
+        flt.frequency.setValueAtTime(620 + (i % 3) * 240 + Math.random() * 140, now + t);
+        flt.Q.setValueAtTime(3.2, now + t);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.28 * (1 - i * 0.12), now + t);
+        g.gain.exponentialRampToValueAtTime(0.001, now + t + 0.032);
+        src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+        src.start(now + t);
+      });
+    } else if (tip === 'metal') {
+      // Ağır metal zar: yüksek inharmonik çınlama + net son vuruş
+      [0, 0.06, 0.135, 0.22].forEach((t, i) => {
+        [1480, 2310, 3420].forEach((fr, j) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(fr + i * 110 + (kritik ? 220 : 0), now + t);
+          g.gain.setValueAtTime(0.035 / (j + 1), now + t);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + t + (i === 3 ? 0.22 : 0.07));
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + t); o.stop(now + t + 0.24);
+        });
+      });
+    } else {
+      // Dijital sentetik tıkırtı
+      [0, 0.055, 0.12].forEach((t, i) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = kritik && i === 2 ? 'triangle' : 'square';
+        o.frequency.setValueAtTime(kritik && i === 2 ? 660 : 170 + i * 80, now + t);
+        g.gain.setValueAtTime(0.055, now + t);
+        g.gain.exponentialRampToValueAtTime(0.001, now + t + (kritik && i === 2 ? 0.24 : 0.045));
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + t); o.stop(now + t + 0.25);
+      });
+    }
   } catch {}
 }
 

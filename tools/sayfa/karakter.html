@@ -14,9 +14,13 @@
               <select id="kk-gecmis"><option value="acolyte">Rahip Çırağı (Acolyte): İç Görü, Din</option><option value="ozel">Özel geçmiş: iki beceri kendin seç</option></select></div>
             <fieldset class="field field--full kk-set"><legend>Yetenek puanları (3 ile 18, ırk bonusu sonradan eklenir)</legend>
               <div class="kk-puanlar" id="kk-puanlar"></div>
+              <div id="kk-havuz" hidden style="margin:10px 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(228,0,43,.45);background:rgba(228,0,43,.08);">
+                <p class="t-small" id="kk-havuz-not" style="margin:0 0 8px;">Atılan 4d6 zarlarını dağıt: bir zar seçip istediğin yeteneğe tıkla (veya iki yeteneğin değerini takas et).</p>
+                <div class="btn-row" id="kk-havuz-btnler"></div>
+              </div>
               <div class="btn-row">
                 <button type="button" class="btn btn--secondary" id="kk-standart">Standart dizi (15, 14, 13, 12, 10, 8)</button>
-                <button type="button" class="btn btn--secondary" id="kk-zar">4d6 at, en düşüğü say</button>
+                <button type="button" class="btn btn--secondary" id="kk-zar">4d6 at ve dağıt</button>
               </div></fieldset>
             <fieldset class="field field--full kk-set" id="kk-serbest-set" hidden><legend>Yarı-Elf: iki yeteneğe +1 (Karizma hariç)</legend><div class="kk-sec" id="kk-serbest"></div></fieldset>
             <fieldset class="field field--full kk-set"><legend id="kk-sinif-b">Sınıf becerileri</legend><div class="kk-sec" id="kk-sinif-becerileri"></div></fieldset>

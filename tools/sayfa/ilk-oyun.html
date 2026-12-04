@@ -158,10 +158,16 @@
           </div>
         </details>
 
-        <div class="ui ui-panel" id="ai-sahne-wrap" style="max-width:860px;margin:0 auto;padding:var(--s-4);">
+        <style>
+          #ai-sahne-wrap.ai-tam-ekran{position:fixed!important;inset:0!important;z-index:9980!important;max-width:none!important;width:100vw!important;height:100svh!important;margin:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;background:var(--paper,#121212)!important;padding:16px 24px!important;box-sizing:border-box}
+          #ai-sahne-wrap.ai-tam-ekran #ai-log{flex:1 1 auto!important;max-height:none!important;min-height:0!important}
+          @media(max-width:639px){#ai-sahne-wrap.ai-tam-ekran{padding:12px!important}}
+        </style>
+        <div class="ui ui-panel" id="ai-sahne-wrap" style="max-width:960px;margin:0 auto;padding:var(--s-4);">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:var(--s-3);padding-bottom:var(--s-2);border-bottom:1px solid var(--line,rgba(241,239,236,.12));">
             <span class="t-small muted" id="ai-tur-sayac">Tam Hafıza Aktif · 0 tur</span>
             <div class="btn-row">
+              <button type="button" class="btn btn--primary" id="ai-tam-ekran" aria-pressed="false" style="min-height:34px;padding:0 12px;font-size:13px;">⛶ Tam Ekran Sohbet</button>
               <button type="button" class="btn btn--secondary" id="ai-tts-btn" aria-pressed="false" style="min-height:34px;padding:0 12px;font-size:13px;">Sesli: Kapalı</button>
               <button type="button" class="btn btn--secondary" id="ai-md-indir" style="min-height:34px;padding:0 12px;font-size:13px;">.md İndir</button>
               <button type="button" class="btn btn--secondary" id="ai-json-indir" style="min-height:34px;padding:0 12px;font-size:13px;">JSON</button>
@@ -176,7 +182,7 @@
               <div class="field field--full"><label for="df-notlar">NPC'ler &amp; Görevler</label><textarea id="df-notlar" rows="2" placeholder="Tanışılan NPC'ler, verilen sözler..."></textarea></div>
             </div>
           </details>
-          <div id="ai-log" style="display:grid; gap:10px; max-height:440px; overflow-y:auto; margin-bottom:var(--s-3); padding-right:4px;" aria-live="polite">
+          <div id="ai-log" style="display:grid; gap:10px; min-height:240px; max-height:560px; overflow-y:auto; margin-bottom:var(--s-3); padding-right:4px;" aria-live="polite">
             <p class="muted" style="margin:0;">Yukarıdan bir hızlı şablon veya sistem seçip <b>Maceraya Başla</b> düğmesine bas.</p>
           </div>
           <div class="ai-hizli-bar" id="ai-hizli-bar" aria-label="Hızlı hamle önerileri">
