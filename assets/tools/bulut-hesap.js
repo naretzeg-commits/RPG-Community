@@ -737,7 +737,6 @@ function modalCiz() {
     <div class="bh-islem">
       <a class="ana" href="${esc(kok)}profil/">Tam Profil Sayfamı Aç</a>
       <button type="button" data-bh-act="kaydet">Buluta Eşitle</button>
-      <button type="button" data-bh-act="png">Oyuncu Kartı PNG</button>
       <button type="button" data-bh-act="cikis">Çıkış Yap</button>
     </div>
     <p class="bh-durum" id="bh-durum" role="status">Değişikliklerin oturum açıkken otomatik buluta eşitlenir.</p>`;

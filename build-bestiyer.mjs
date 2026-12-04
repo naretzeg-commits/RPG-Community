@@ -181,7 +181,6 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
             <button class="btn btn--secondary" type="button" id="sb-md">.md indir</button>
-            <button class="btn btn--secondary" type="button" id="sb-png">PNG kart</button>
             <button class="btn btn--secondary" type="button" id="sb-yazdir">A4 yazdır</button>
             <button class="btn btn--secondary" type="button" id="sb-deste">Desteye ekle</button>
             <button class="btn btn--secondary" type="button" data-canta="${esc(JSON.stringify({ tur: 'Varlık', id: v.slug, ad: v.ad, url: `bestiyer/${v.slug}/`, satirlar: [`${v.mitoloji || 'Türk'} mitolojisi`, `Zorluk ${zorluk(v.istatistik)}`, `ZS ${v.istatistik.zs.split(' ')[0]}, CP ${v.istatistik.cp.split(' ')[0]}, Hız ${v.istatistik.hiz}`], ozet: v.ozet }))}">Çantaya ekle</button>

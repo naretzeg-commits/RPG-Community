@@ -491,8 +491,7 @@ function cizSahne(id) {
             ${secimIzleri.length ? `<p class="t-small muted" style="margin:8px 0 0;">Kararlarının İzleri: ${esc(secimIzleri.join(' · '))}</p>` : ''}
           </div>
           <div class="btn-row">
-            <button type="button" class="btn btn--primary" id="io-sertifika">Macera Kartı PNG İndir</button>
-            <button type="button" class="btn btn--secondary" id="io-sonraki-senaryo">Sıradaki Senaryo</button>
+            <button type="button" class="btn btn--primary" id="io-sonraki-senaryo">Sıradaki Senaryo</button>
             <button type="button" class="btn btn--secondary" id="io-ai-gec">AI Roleplay'de Devam Et</button>
             <button type="button" class="btn btn--secondary" id="io-tekrar">Farklı Son İçin Tekrar Oyna</button>
           </div>

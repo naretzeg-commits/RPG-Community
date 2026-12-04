@@ -141,7 +141,6 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
       <div class="ui ui-panel" id="profil-bar">
         <p id="profil-ozet" style="margin:0;font-weight:600;">Oynadıkların: 0/${veri.length} · İstek listen: 0</p>
         <div class="btn-row" style="gap:8px;">
-          <button type="button" class="btn btn--primary" id="profil-png">RPG Profil Kartımı PNG İndir</button>
           <button type="button" class="btn btn--secondary" id="profil-sifirla">İşaretleri temizle</button>
         </div>
       </div>
@@ -496,7 +495,6 @@ for (let i = 0; i < veri.length; i++) {
         <div class="btn-row">
           <button type="button" class="btn btn--secondary" id="kl-oynadim">Oynadım</button>
           <button type="button" class="btn btn--secondary" id="kl-listem">Listeme ekle</button>
-          <button type="button" class="btn btn--secondary" id="kl-png">PNG Kart</button>
         </div>
         ${temaAtif ? `<span class="t-small muted">Fotoğraf: ${esc(temaAtif.yazar)}, <a class="link" href="${esc(temaAtif.kaynak)}" rel="noopener">${esc(temaAtif.lisans)}</a></span>` : ''}
       </div>
