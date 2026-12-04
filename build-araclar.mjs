@@ -52,8 +52,8 @@ const bas = npc.slice(0, npc.indexOf('<main id="top">'));
 const alt = npc.slice(npc.indexOf('</main>'), npc.indexOf('<script type="module">'));
 const son = npc.slice(npc.indexOf('<script type="module" src="../../assets/system.js">'));
 
-const kabuk = ({ baslik, aciklama, og, govde, script = '', yol }) => {
-  const g = gorselBannerEkle(govde, baslik, yol);
+const kabuk = ({ baslik, aciklama, og, govde, script = '', yol, banner = true }) => {
+  const g = banner ? gorselBannerEkle(govde, baslik, yol) : govde;
   let b = bas
     .replace(/<title>.*?<\/title>/, `<title>${baslik}</title>`)
     .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${aciklama}">`)
@@ -152,31 +152,113 @@ let hazine = kabuk({
 });
 writeFileSync('araclar/hazine/index.html', menuDuzelt(hazine, false));
 
-// ---- Harita Üretici (Tek Sayfa, Watabou Tarzı Sade Tuval Odaklı Arayüz)
-const haritaGovde = `  <style>
+// ---- Kartografi Atölyesi (Watabou Procgen Arcana Tarzı Çerçeveli Galeri + 7 Ayrı Sayfa)
+const KART_KARTLAR = [
+  { slug: 'kita', mod: 'bolge', ad: 'Kıta & Bölge', alt: 'fBM kıyı şeridi, takımada, dağ sırtları, birleşik ormanlar ve yerleşimler.' },
+  { slug: 'sehir', mod: 'sehir', ad: 'Orta Çağ Şehri', alt: 'Voronoi mahalleleri, surlar, kıvrımlı sokaklar, nehir ve liman planı.' },
+  { slug: 'koy', mod: 'koy', ad: 'Kırsal Köy', alt: 'Kıvrımlı yollar, dere, organik tarla parselleri ve seyrek çiftlik evleri.' },
+  { slug: 'magara', mod: 'magara', ad: 'Mağara & Orman', alt: 'Organik yeraltı mağarası veya tek tıkla gölgeli orman açıklığı.' },
+  { slug: 'zindan', mod: 'zindan', ad: 'El Çizimi Zindan', alt: 'Dyson taramalı tek sayfalık zindanlar, tapınaklar, rotundalar ve labirentler.' },
+  { slug: 'bina', mod: 'bina', ad: 'Bina & Konak', alt: 'Çok katlı malikhane, han ve kule iç planları, açılır kapılar ve eşyalar.' },
+  { slug: 'savas', mod: 'vtt', ad: 'Savaş Haritası (Mini-VTT)', alt: 'Prosedürel + 12 boyalı savaş haritası, sürükle-bırak token ve Savaş Sisi.' },
+];
+
+const haritaHubGovde = `  <style>
+    .arc-ust{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px}
+    .arc-ust h1{font-size:clamp(26px,3vw,34px);margin:0}
+    .arc-ust p{margin:0;color:var(--p-muted);font-size:15px}
+    .arc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+    .arc-kart{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--p-ink);background:var(--p-surface);border:1px solid var(--p-line);border-radius:var(--r-lg);padding:10px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+    .arc-kart:hover{transform:translateY(-4px);border-color:var(--p-accent);box-shadow:0 12px 28px rgba(0,0,0,.38)}
+    .arc-cerceve{position:relative;aspect-ratio:1000/660;border-radius:var(--r-md);overflow:hidden;background:#f4ecd8;border:2px solid rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+    .arc-cerceve svg,.arc-cerceve img{display:block;width:100%;height:100%;object-fit:cover}
+    .arc-bilgi{padding:12px 6px 4px}
+    .arc-bilgi h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;justify-content:space-between;color:var(--p-ink)}
+    .arc-bilgi h2::after{content:'→';color:var(--p-accent);font-size:16px;transition:transform .15s}
+    .arc-kart:hover .arc-bilgi h2::after{transform:translateX(3px)}
+    .arc-bilgi p{margin:0;font-size:13.5px;line-height:1.45;color:var(--p-muted)}
+  </style>
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="arc-ust">
+        <div>
+          <h1 id="h">Kartografi Atölyesi</h1>
+          <p>Bir kart seç — her harita türü kendi tam ekran stüdyosunda açılır; üzerindeki tüm yazıları tıklayıp değiştirebilir, PNG/SVG indirebilir veya VTT'de oynayabilirsin.</p>
+        </div>
+        <button type="button" class="btn btn--secondary" id="arc-yenile">Önizlemeleri Yenile</button>
+      </div>
+      <div class="arc-grid">
+        ${KART_KARTLAR.map((k) => `<a class="arc-kart" href="./${k.slug}/">
+          <div class="arc-cerceve" data-onizleme="${k.mod}"></div>
+          <div class="arc-bilgi"><h2>${k.ad}</h2><p>${k.alt}</p></div>
+        </a>`).join('\n        ')}
+      </div>
+    </div>
+  </section>`;
+
+const haritaHubScript = `<script type="module">
+import { kartografiUret } from '../../assets/tools/kartografi.js?v=5';
+import { generateTopDownMap } from '../../assets/tools/map.js';
+const qp = new URLSearchParams(location.search);
+const eskiMod = qp.get('mod');
+const YON = { bolge: 'kita', sehir: 'sehir', koy: 'koy', magara: 'magara', zindan: 'zindan', bina: 'bina', vtt: 'savas' };
+if (eskiMod && YON[eskiMod]) location.replace('./' + YON[eskiMod] + '/');
+
+function onizle() {
+  document.querySelectorAll('[data-onizleme]').forEach((el) => {
+    const mod = el.dataset.onizleme;
+    const seed = Math.floor(Math.random() * 899999 + 100000);
+    if (mod === 'vtt') {
+      const r = generateTopDownMap('dungeon', 'medium', 'close', 'torch', true, true, 'ground');
+      el.innerHTML = '<img src="' + r.dataUrl + '" alt="Savaş Haritası önizleme" loading="lazy">';
+    } else {
+      const r = kartografiUret({ mod, seed, stil: 'parsomen', boyut: 'orta' });
+      el.innerHTML = r.svg;
+    }
+  });
+}
+onizle();
+document.getElementById('arc-yenile')?.addEventListener('click', onizle);
+</script>
+`;
+mkdirSync('araclar/harita', { recursive: true });
+writeFileSync('araclar/harita/index.html', menuDuzelt(kabuk({
+  baslik: 'Kartografi Atölyesi: Kıta, Şehir, Köy, Zindan, Bina, Savaş | RPG Community',
+  aciklama: 'Watabou Procgen Arcana tarzı çerçeveli kartografi galerisi: Kıta, Şehir, Köy, Mağara/Orman, Zindan, Çok Katlı Bina ve Mini-VTT Savaş Haritası.',
+  og: 'Kartografi Atölyesi', govde: haritaHubGovde, script: haritaHubScript, banner: false,
+}), false));
+
+// ---- 6 Ayrı Prosedürel Kartografi Sayfası (/araclar/harita/<slug>/)
+const ktgOrtakStil = `  <style>
     .hr-ust{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-    .hr-ust h1{font-size:clamp(22px,2.4vw,28px);margin:0;line-height:1.15}
-    .hr-sekmeler{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--p-surface);border:1px solid var(--p-line);border-radius:var(--r-md)}
-    .hr-sekme{appearance:none;border:0;background:transparent;color:var(--p-muted);font:600 13px/1 var(--f-sans);padding:8px 13px;border-radius:calc(var(--r-md) - 2px);cursor:pointer;transition:background .15s,color .15s}
-    .hr-sekme:hover{color:var(--p-ink);background:rgba(255,255,255,.05)}
-    .hr-sekme[aria-selected="true"]{background:var(--p-accent);color:#fff}
+    .hr-ust-sol{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+    .hr-ust h1{font-size:clamp(21px,2.3vw,27px);margin:0;line-height:1.15}
+    .hr-geri{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:var(--r-md);border:1px solid var(--p-line);background:var(--p-surface);color:var(--p-ink);text-decoration:none;font:600 13px/1 var(--f-sans)}
+    .hr-geri:hover{border-color:var(--p-accent);color:var(--p-accent)}
     .hr-kapsam{background:var(--p-surface);border:1px solid var(--p-line);border-radius:var(--r-lg);overflow:hidden}
     .hr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--p-line);background:rgba(0,0,0,.18)}
     .hr-bar select,.hr-bar input[type="text"]{height:34px;padding:0 10px;font-size:13px;border-radius:var(--r-sm);border:1px solid var(--p-line);background:var(--p-bg);color:var(--p-ink);min-width:0}
-    .hr-bar input[type="text"]{width:108px}
+    .hr-bar input[type="text"]{width:104px}
     .hr-bar label.hr-chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--p-muted);cursor:pointer;padding:0 4px}
     .hr-bar .hr-bos{flex:1 1 auto}
     .hr-bar .btn{min-height:34px;padding:6px 12px;font-size:13px}
+    .hr-duzenle{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:rgba(228,0,43,.10);border-bottom:1px solid var(--p-accent)}
+    .hr-duzenle[hidden]{display:none}
+    .hr-duzenle input{flex:1 1 220px;height:32px;padding:0 10px;font-size:13.5px;border-radius:var(--r-sm);border:1px solid var(--p-accent);background:var(--p-bg);color:var(--p-ink)}
+    .hr-duzenle .btn{min-height:32px;padding:5px 12px;font-size:13px}
     .hr-tuval{position:relative;background:#0e0d10;line-height:0}
-    .hr-tuval svg,.hr-tuval img.harita-img{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;margin:0 auto}
+    .hr-tuval svg,.hr-tuval img.harita-img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;margin:0 auto}
+    .hr-tuval svg text{cursor:pointer;transition:opacity .12s}
+    .hr-tuval svg text:hover{opacity:.72;text-decoration:underline}
     .hr-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-top:1px solid var(--p-line);font-size:12px;color:var(--p-muted)}
     .hr-notlar{margin-top:16px;padding:16px;background:var(--p-surface);border:1px solid var(--p-line);border-radius:var(--r-lg)}
     .hr-notlar h2{font-size:16px;margin:0 0 12px}
     .hr-not-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 16px}
     .hr-not-liste li{font-size:13.5px;line-height:1.45;color:var(--p-ink);padding:6px 10px;border-left:2px solid var(--p-accent);background:rgba(255,255,255,.02)}
+    .hr-not-liste li:focus{outline:1px solid var(--p-accent);background:rgba(255,255,255,.05)}
     .hr-not-no{font-weight:700;color:var(--p-accent);margin-right:6px}
     @media print{
-      .site-header,.site-footer,.hr-ust,.hr-bar,.hr-alt{display:none!important}
+      .site-header,.site-footer,.hr-ust,.hr-bar,.hr-duzenle,.hr-alt{display:none!important}
       body{background:#fff!important;color:#111!important}
       .hr-kapsam,.hr-notlar{border:none!important;background:#fff!important;padding:0!important}
       .hr-tuval{background:#fff!important}
@@ -184,23 +266,193 @@ const haritaGovde = `  <style>
       .hr-not-liste li{color:#111!important;background:none!important;border-left-color:#333!important;font-size:11pt}
       .hr-not-no{color:#000!important}
     }
-  </style>
+  </style>`;
+
+for (const k of KART_KARTLAR.filter((x) => x.mod !== 'vtt')) {
+  const boyutVar = ['zindan', 'sehir', 'koy', 'bina'].includes(k.mod);
+  const magaraMi = k.mod === 'magara';
+  const binaMi = k.mod === 'bina';
+  const sayfaGovde = `${ktgOrtakStil}
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="hr-ust">
-        <h1 id="h">Harita Üretici</h1>
-        <div class="hr-sekmeler" role="tablist" aria-label="Harita türü">
-          <button type="button" class="hr-sekme" role="tab" id="sekme-vtt" data-mod="vtt" aria-selected="true">Savaş</button>
-          <button type="button" class="hr-sekme" role="tab" id="sekme-bolge" data-mod="bolge" aria-selected="false">Kıta</button>
-          <button type="button" class="hr-sekme" role="tab" id="sekme-sehir" data-mod="sehir" aria-selected="false">Şehir</button>
-          <button type="button" class="hr-sekme" role="tab" id="sekme-koy" data-mod="koy" aria-selected="false">Köy</button>
-          <button type="button" class="hr-sekme" role="tab" id="sekme-magara" data-mod="magara" aria-selected="false">Mağara / Orman</button>
-          <button type="button" class="hr-sekme" role="tab" id="sekme-zindan" data-mod="zindan" aria-selected="false">Zindan</button>
-          <button type="button" class="hr-sekme" role="tab" id="sekme-bina" data-mod="bina" aria-selected="false">Bina / Konak</button>
+        <div class="hr-ust-sol">
+          <a class="hr-geri" href="../">← Galeri</a>
+          <h1 id="h">${k.ad}</h1>
         </div>
       </div>
+      <div class="hr-kapsam">
+        <div class="hr-bar">
+          <button type="button" class="btn btn--primary" id="ktg-yeni">Yeni</button>
+          <label class="sr-only" for="ktg-kategori">Kategori</label><select id="ktg-kategori"></select>
+          <label class="sr-only" for="ktg-stil">Çizim stili</label><select id="ktg-stil">
+            <option value="parsomen" selected>Parşömen</option>
+            <option value="blueprint">Blueprint</option>
+            <option value="karanlik">Karanlık</option>
+          </select>
+          ${boyutVar ? `<label class="sr-only" for="ktg-boyut">Boyut</label><select id="ktg-boyut">
+            <option value="kucuk">Küçük</option><option value="orta" selected>Orta</option><option value="buyuk">Büyük</option>
+          </select>` : ''}
+          ${magaraMi ? `<label class="sr-only" for="ktg-gorunum">Görünüm</label><select id="ktg-gorunum">
+            <option value="magara" selected>Mağara</option><option value="orman">Orman Açıklığı</option>
+          </select>` : ''}
+          ${binaMi ? `<label class="sr-only" for="ktg-kat">Kat</label><select id="ktg-kat">
+            <option value="zemin" selected>Zemin Kat</option><option value="ust">Üst Kat</option><option value="bodrum">Bodrum</option>
+          </select>
+          <label class="hr-chk" for="ktg-esya"><input type="checkbox" id="ktg-esya" checked> Eşyalar</label>` : ''}
+          <label class="sr-only" for="ktg-seed">Tohum</label><input type="text" id="ktg-seed" placeholder="#Tohum">
+          <span class="hr-bos"></span>
+          <button type="button" class="btn btn--secondary" id="ktg-vtt">VTT'de Oyna</button>
+          <button type="button" class="btn btn--secondary" id="ktg-png">PNG</button>
+          <button type="button" class="btn btn--secondary" id="ktg-svg">SVG</button>
+          <button type="button" class="btn btn--secondary" id="ktg-yazdir">Yazdır</button>
+        </div>
+        <form class="hr-duzenle" id="ktg-duzenle-bar" hidden>
+          <label class="sr-only" for="ktg-duzenle-inp">Harita yazısını düzenle</label>
+          <input type="text" id="ktg-duzenle-inp" placeholder="Yeni metin...">
+          <button type="submit" class="btn btn--primary">Kaydet</button>
+          <button type="button" class="btn btn--secondary" id="ktg-duzenle-iptal">İptal</button>
+        </form>
+        <div class="hr-tuval" id="ktg-svg-alan" aria-live="polite"></div>
+        <div class="hr-alt">
+          <span id="ktg-durum" role="status"></span>
+          <span>Haritadaki herhangi bir yazıya tıklayarak değiştirebilirsin · Boşluk: yeni harita</span>
+        </div>
+      </div>
+      <div class="hr-notlar" id="ktg-notlar-kutu" hidden>
+        <h2 id="ktg-notlar-baslik" contenteditable="true">GM Notları</h2>
+        <ol class="hr-not-liste" id="ktg-notlar"></ol>
+      </div>
+    </div>
+  </section>`;
 
-      <div id="harita-vtt-panel" class="hr-kapsam" role="tabpanel" aria-labelledby="sekme-vtt">
+  const sayfaScript = `<script type="module">
+import { kartografiUret, MOD_KATEGORILER } from '../../../assets/tools/kartografi.js?v=5';
+const MOD = '${k.mod}';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const kats = MOD_KATEGORILER[MOD] || [['rastgele', 'Rastgele']];
+$('ktg-kategori').innerHTML = kats.map(([v, ad]) => \`<option value="\${v}">\${esc(ad)}</option>\`).join('');
+
+let sonKtg = null;
+let aktifTextEl = null;
+
+function metinBagla() {
+  $('ktg-svg-alan').querySelectorAll('svg text').forEach((t) => {
+    t.setAttribute('title', 'Düzenlemek için tıkla');
+    t.addEventListener('click', (e) => {
+      e.stopPropagation();
+      aktifTextEl = t;
+      $('ktg-duzenle-inp').value = t.textContent || '';
+      $('ktg-duzenle-bar').hidden = false;
+      $('ktg-duzenle-inp').focus();
+      $('ktg-duzenle-inp').select();
+    });
+  });
+}
+
+$('ktg-duzenle-bar').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (aktifTextEl) {
+    aktifTextEl.textContent = $('ktg-duzenle-inp').value;
+    if (sonKtg) sonKtg.svg = $('ktg-svg-alan').innerHTML;
+  }
+  $('ktg-duzenle-bar').hidden = true;
+  aktifTextEl = null;
+});
+$('ktg-duzenle-iptal').addEventListener('click', () => { $('ktg-duzenle-bar').hidden = true; aktifTextEl = null; });
+
+function ciz(yeniSeed) {
+  $('ktg-duzenle-bar').hidden = true;
+  aktifTextEl = null;
+  const seedGirdi = $('ktg-seed');
+  const seed = yeniSeed ? Math.floor(Math.random() * 899999 + 100000) : (seedGirdi.value.trim() || Math.floor(Math.random() * 899999 + 100000));
+  seedGirdi.value = String(seed);
+  const t0 = performance.now();
+  const r = kartografiUret({
+    mod: MOD,
+    seed,
+    stil: $('ktg-stil').value,
+    boyut: $('ktg-boyut')?.value || 'orta',
+    kategori: $('ktg-kategori').value || 'rastgele',
+    gorunum: $('ktg-gorunum')?.value || 'magara',
+    kat: $('ktg-kat')?.value || 'zemin',
+    esya: $('ktg-esya') ? $('ktg-esya').checked : true,
+  });
+  sonKtg = r;
+  $('ktg-svg-alan').innerHTML = r.svg;
+  metinBagla();
+  if (r.notlar && r.notlar.length) {
+    $('ktg-notlar-baslik').textContent = r.baslik + ' — GM Notları (tıklayıp düzenleyebilirsin)';
+    $('ktg-notlar').innerHTML = r.notlar.map((n) => \`<li contenteditable="true"><span class="hr-not-no">\${esc(n.no)}.</span>\${esc(n.metin)}</li>\`).join('');
+    $('ktg-notlar-kutu').hidden = false;
+  } else {
+    $('ktg-notlar-kutu').hidden = true;
+  }
+  $('ktg-durum').textContent = r.baslik + ' · #' + r.seed + ' · ' + Math.round(performance.now() - t0) + ' ms';
+}
+
+$('ktg-yeni').addEventListener('click', () => ciz(true));
+['ktg-kategori', 'ktg-stil', 'ktg-boyut', 'ktg-gorunum', 'ktg-kat', 'ktg-esya'].forEach((id) => {
+  $(id)?.addEventListener('change', () => ciz(false));
+});
+$('ktg-seed').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ciz(false); } });
+$('ktg-yazdir').addEventListener('click', () => window.print());
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement?.tagName || '') && !document.activeElement?.isContentEditable) {
+    e.preventDefault(); ciz(true);
+  }
+});
+$('ktg-svg').addEventListener('click', () => {
+  if (!sonKtg) return;
+  const blob = new Blob([sonKtg.svg], { type: 'image/svg+xml;charset=utf-8' });
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = u; a.download = 'harita-' + MOD + '-' + sonKtg.seed + '.svg'; a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 1000);
+});
+function svgToPng(cb) {
+  if (!sonKtg) return;
+  const blob = new Blob([sonKtg.svg], { type: 'image/svg+xml;charset=utf-8' });
+  const u = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = 1600; c.height = 1056;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(u);
+    cb(c.toDataURL('image/png'));
+  };
+  img.onerror = () => URL.revokeObjectURL(u);
+  img.src = u;
+}
+$('ktg-png').addEventListener('click', () => svgToPng((url) => {
+  const a = document.createElement('a'); a.href = url; a.download = 'harita-' + MOD + '-' + sonKtg.seed + '.png'; a.click();
+}));
+$('ktg-vtt').addEventListener('click', () => svgToPng((url) => {
+  try { sessionStorage.setItem('vtt_harita', JSON.stringify({ url, ad: sonKtg.baslik })); } catch {}
+  location.href = '../savas/?vtt=1';
+}));
+ciz(true);
+</script>
+`;
+  mkdirSync(`araclar/harita/${k.slug}`, { recursive: true });
+  writeFileSync(`araclar/harita/${k.slug}/index.html`, menuDuzelt(kabuk({
+    baslik: `${k.ad} Üretici | RPG Community`,
+    aciklama: `${k.alt} Üzerindeki tüm yazıları düzenle, PNG/SVG indir veya Mini-VTT sahnesinde oyna.`,
+    og: `${k.ad} Üretici`, govde: sayfaGovde, script: sayfaScript, yol: '../../../', banner: false,
+  }), false));
+}
+
+// ---- 7. Sayfa: Savaş Haritası & Mini-VTT (/araclar/harita/savas/)
+const savasGovde = `${ktgOrtakStil}
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="hr-ust">
+        <div class="hr-ust-sol">
+          <a class="hr-geri" href="../">← Galeri</a>
+          <h1 id="h" contenteditable="true" title="Başlığı düzenlemek için tıkla">Savaş Haritası (Mini-VTT)</h1>
+        </div>
+      </div>
+      <div class="hr-kapsam">
         <form id="harita-form" class="hr-bar" novalidate>
           <label class="sr-only" for="f-tema">Mekân</label><select id="f-tema" name="theme"></select>
           <label class="sr-only" for="f-hava">Ortam</label><select id="f-hava" name="atmosphere">
@@ -217,8 +469,8 @@ const haritaGovde = `  <style>
           </select>
           <label class="hr-chk" for="f-izgara"><input type="checkbox" id="f-izgara" name="grid" checked> Izgara</label>
           <span class="hr-bos"></span>
-          <button type="button" class="btn btn--secondary" id="vtt-ekle-oyuncu" title="Oyuncu tokenı ekle">+Oyuncu</button>
-          <button type="button" class="btn btn--secondary" id="vtt-ekle-dusman" title="Düşman tokenı ekle">+Düşman</button>
+          <button type="button" class="btn btn--secondary" id="vtt-ekle-oyuncu">+Oyuncu</button>
+          <button type="button" class="btn btn--secondary" id="vtt-ekle-dusman">+Düşman</button>
           <button type="button" class="btn btn--secondary" id="vtt-sis">Sis</button>
           <button type="button" class="btn btn--secondary" id="vtt-temizle">Temizle</button>
           <button class="btn btn--primary" type="submit">Yeni</button>
@@ -231,100 +483,115 @@ const haritaGovde = `  <style>
         </div>
         <div class="hr-alt">
           <span id="durum" role="status"></span>
-          <span>Tokenları sürükle, silmek için sağ tıkla · Boşluk: yeni harita</span>
-        </div>
-      </div>
-
-      <div id="kartografi-panel" role="tabpanel" hidden>
-        <div class="hr-kapsam">
-          <div class="hr-bar">
-            <button type="button" class="btn btn--primary" id="ktg-yeni">Yeni</button>
-            <label class="sr-only" for="ktg-kategori">Kategori</label><select id="ktg-kategori"></select>
-            <label class="sr-only" for="ktg-stil">Çizim stili</label><select id="ktg-stil">
-              <option value="parsomen" selected>Parşömen</option>
-              <option value="blueprint">Blueprint</option>
-              <option value="karanlik">Karanlık</option>
-            </select>
-            <label class="sr-only" for="ktg-boyut">Boyut</label><select id="ktg-boyut">
-              <option value="kucuk">Küçük</option>
-              <option value="orta" selected>Orta</option>
-              <option value="buyuk">Büyük</option>
-            </select>
-            <label class="sr-only" for="ktg-gorunum">Görünüm</label><select id="ktg-gorunum" hidden>
-              <option value="magara" selected>Mağara</option>
-              <option value="orman">Orman Açıklığı</option>
-            </select>
-            <label class="sr-only" for="ktg-kat">Kat</label><select id="ktg-kat" hidden>
-              <option value="zemin" selected>Zemin Kat</option>
-              <option value="ust">Üst Kat</option>
-              <option value="bodrum">Bodrum</option>
-            </select>
-            <label class="hr-chk" id="ktg-esya-alan" for="ktg-esya" hidden><input type="checkbox" id="ktg-esya" checked> Eşyalar</label>
-            <label class="sr-only" for="ktg-seed">Tohum</label><input type="text" id="ktg-seed" placeholder="#Tohum">
-            <span class="hr-bos"></span>
-            <button type="button" class="btn btn--secondary" id="ktg-vtt" title="Bu haritayı Mini-VTT token ve Savaş Sisi sahnesine aktar">VTT'de Oyna</button>
-            <button type="button" class="btn btn--secondary" id="ktg-png">PNG</button>
-            <button type="button" class="btn btn--secondary" id="ktg-svg">SVG</button>
-            <button type="button" class="btn btn--secondary" id="ktg-yazdir">Yazdır</button>
-          </div>
-          <div class="hr-tuval" id="ktg-svg-alan" aria-live="polite"></div>
-          <div class="hr-alt">
-            <span id="ktg-durum" role="status"></span>
-            <span>Boşluk tuşu: yeni harita · Tohum yaz + Enter</span>
-          </div>
-        </div>
-        <div class="hr-notlar" id="ktg-notlar-kutu" hidden>
-          <h2 id="ktg-notlar-baslik">Oda &amp; Bölge Notları</h2>
-          <ol class="hr-not-liste" id="ktg-notlar"></ol>
+          <span>Tokenları sürükle, sağ tıkla sil · Başlığa tıklayıp adını değiştirebilirsin · Boşluk: yeni harita</span>
         </div>
       </div>
     </div>
   </section>`;
-const haritaScript = `<script type="module">
-import { generateTopDownMap, INDOOR_THEMES } from '../../assets/tools/map.js';
-import { kartografiUret, MOD_KATEGORILER } from '../../assets/tools/kartografi.js?v=4';
+
+const savasScript = `<script type="module">
+import { generateTopDownMap, INDOOR_THEMES } from '../../../assets/tools/map.js';
+import { kartografiUret } from '../../../assets/tools/kartografi.js?v=5';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const TEMALAR = [['dungeon', 'Zindan'], ['cave', 'Mağara'], ['castle', 'Kale'], ['tavern', 'Han / Taverna'], ['forest', 'Orman'], ['canyon', 'Kanyon'], ['ruins', 'Harabeler'], ['mountain', 'Dağ Geçidi'], ['coast', 'Sahil Koyu'], ['swamp', 'Bataklık'], ['town', 'Şehir Meydanı'], ['ship', 'Korsan Gemisi']];
-$('f-tema').innerHTML = TEMALAR.map(([k, ad]) => \`<option value="\${k}">\${esc(ad)}</option>\`).join('');
-const qp = new URLSearchParams(location.search);
-const urlTema = qp.get('tema');
-if (urlTema && TEMALAR.some(([k]) => k === urlTema)) $('f-tema').value = urlTema;
-const katGoster = () => { $('f-kat').hidden = !INDOOR_THEMES.includes($('f-tema').value); };
+const PROS_TEMALAR = [
+  ['proc:zindan', 'Prosedürel Zindan (Her Tıkta Yeni)'],
+  ['proc:magara', 'Prosedürel Mağara'],
+  ['proc:orman', 'Prosedürel Orman Açıklığı'],
+  ['proc:bina', 'Prosedürel Bina / Konak'],
+];
+const BOYALI_TEMALAR = [['dungeon', 'Zindan (Boyalı)'], ['cave', 'Mağara (Boyalı)'], ['castle', 'Kale'], ['tavern', 'Han / Taverna'], ['forest', 'Orman'], ['canyon', 'Kanyon'], ['ruins', 'Harabeler'], ['mountain', 'Dağ Geçidi'], ['coast', 'Sahil Koyu'], ['swamp', 'Bataklık'], ['town', 'Şehir Meydanı'], ['ship', 'Korsan Gemisi']];
+$('f-tema').innerHTML = '<optgroup label="Prosedürel (Her Tıkta Farklı Plan)">' + PROS_TEMALAR.map(([k, ad]) => \`<option value="\${k}">\${esc(ad)}</option>\`).join('') + '</optgroup><optgroup label="Boyalı Savaş Haritaları">' + BOYALI_TEMALAR.map(([k, ad]) => \`<option value="\${k}">\${esc(ad)}</option>\`).join('') + '</optgroup>';
+
+const katGoster = () => {
+  const v = $('f-tema').value;
+  const proc = v.startsWith('proc:');
+  $('f-kat').hidden = proc || !INDOOR_THEMES.includes(v);
+  $('f-hava').hidden = proc;
+  $('f-yogunluk').hidden = proc;
+  $('f-olcek').hidden = proc;
+};
 katGoster();
+
 const KARE = 50;
-function izgaraCiz(dataUrl) {
+function izgaraVeVaryasyon(dataUrl, izgara, aynala) {
   return new Promise((coz) => {
     const img = new Image();
     img.onload = () => {
-      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
-      const x = c.getContext('2d'); x.drawImage(img, 0, 0);
-      for (let p = KARE; p < c.width; p += KARE) { x.fillStyle = 'rgba(0,0,0,0.30)'; x.fillRect(p - 1, 0, 1, c.height); x.fillStyle = 'rgba(255,255,255,0.20)'; x.fillRect(p, 0, 1, c.height); }
-      for (let p = KARE; p < c.height; p += KARE) { x.fillStyle = 'rgba(0,0,0,0.30)'; x.fillRect(0, p - 1, c.width, 1); x.fillStyle = 'rgba(255,255,255,0.20)'; x.fillRect(0, p, c.width, 1); }
+      const c = document.createElement('canvas'); c.width = 1400; c.height = 900;
+      const x = c.getContext('2d');
+      x.save();
+      if (aynala === 1) { x.translate(c.width, 0); x.scale(-1, 1); }
+      else if (aynala === 2) { x.translate(0, c.height); x.scale(1, -1); }
+      else if (aynala === 3) { x.translate(c.width, c.height); x.scale(-1, -1); }
+      x.drawImage(img, 0, 0, c.width, c.height);
+      x.restore();
+      if (izgara) {
+        for (let p = KARE; p < c.width; p += KARE) { x.fillStyle = 'rgba(0,0,0,0.28)'; x.fillRect(p - 1, 0, 1, c.height); x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(p, 0, 1, c.height); }
+        for (let p = KARE; p < c.height; p += KARE) { x.fillStyle = 'rgba(0,0,0,0.28)'; x.fillRect(0, p - 1, c.width, 1); x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(0, p, c.width, 1); }
+      }
       coz(c.toDataURL('image/png'));
     };
     img.onerror = () => coz(dataUrl);
     img.src = dataUrl;
   });
 }
+
 async function uret() {
-  const f = new FormData($('harita-form'));
-  const kat = INDOOR_THEMES.includes(f.get('theme')) ? f.get('floor') : 'ground';
-  const t0 = performance.now();
-  const r = generateTopDownMap(f.get('theme'), f.get('density'), f.get('scale'), f.get('atmosphere'), true, true, kat);
+  const v = $('f-tema').value;
   const izgara = $('f-izgara').checked;
-  const url = izgara ? await izgaraCiz(r.dataUrl) : r.dataUrl;
-  $('harita-kart').innerHTML = \`<img class="harita-img" src="\${url}" alt="\${esc(r.mapName)}: savaş haritası\${izgara ? ', kare ızgaralı' : ''}" width="1400" height="900">\`;
-  $('indir').href = url; $('indir').download = 'harita-' + f.get('theme') + '.png'; $('indir').hidden = false;
+  const t0 = performance.now();
+  if (v.startsWith('proc:')) {
+    const tur = v.slice(5);
+    const seed = Math.floor(Math.random() * 899999 + 100000);
+    const r = kartografiUret({ mod: tur === 'orman' ? 'magara' : tur, gorunum: tur === 'orman' ? 'orman' : 'magara', seed, stil: 'karanlik', boyut: 'orta' });
+    const blob = new Blob([r.svg], { type: 'image/svg+xml;charset=utf-8' });
+    const u = URL.createObjectURL(blob);
+    const url = await izgaraVeVaryasyon(u, izgara, 0);
+    URL.revokeObjectURL(u);
+    $('harita-kart').innerHTML = \`<img class="harita-img" src="\${url}" alt="\${esc(r.baslik)}" width="1400" height="900">\`;
+    $('indir').href = url; $('indir').download = 'savas-' + tur + '-' + seed + '.png'; $('indir').hidden = false;
+    $('durum').textContent = r.baslik + ' · #' + seed + ' · ' + Math.round(performance.now() - t0) + ' ms';
+    return;
+  }
+  const f = new FormData($('harita-form'));
+  const kat = INDOOR_THEMES.includes(v) ? f.get('floor') : 'ground';
+  const r = generateTopDownMap(v, f.get('density'), f.get('scale'), f.get('atmosphere'), true, true, kat);
+  const aynala = Math.floor(Math.random() * 4);
+  const url = await izgaraVeVaryasyon(r.dataUrl, izgara, aynala);
+  $('harita-kart').innerHTML = \`<img class="harita-img" src="\${url}" alt="\${esc(r.mapName)}" width="1400" height="900">\`;
+  $('indir').href = url; $('indir').download = 'savas-' + v + '.png'; $('indir').hidden = false;
   $('durum').textContent = r.mapName + ' · ' + Math.round(performance.now() - t0) + ' ms' + (izgara ? ' · 28×18 kare' : '');
 }
+
 $('harita-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); uret(); });
 ['f-tema', 'f-hava', 'f-yogunluk', 'f-olcek', 'f-kat', 'f-izgara'].forEach((id) => {
   $(id)?.addEventListener('change', () => { if (id === 'f-tema') katGoster(); uret(); });
 });
-uret();
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement?.tagName || '') && !document.activeElement?.isContentEditable) {
+    e.preventDefault(); uret();
+  }
+});
 
-// Mini-VTT: Token & Savaş Sisi
+// VTT'de Oyna ile gelen harita varsa doğrudan yükle
+const qp = new URLSearchParams(location.search);
+let aktarildi = false;
+if (qp.get('vtt') === '1') {
+  try {
+    const d = JSON.parse(sessionStorage.getItem('vtt_harita') || 'null');
+    if (d && d.url) {
+      $('harita-kart').innerHTML = \`<img class="harita-img" src="\${d.url}" alt="\${esc(d.ad || 'VTT Haritası')}" width="1400" height="900">\`;
+      $('indir').href = d.url; $('indir').download = 'vtt-harita.png'; $('indir').hidden = false;
+      $('h').textContent = d.ad || 'Savaş Haritası (Mini-VTT)';
+      $('durum').textContent = (d.ad || 'Harita') + ' · Mini-VTT sahnesine aktarıldı';
+      aktarildi = true;
+    }
+  } catch {}
+}
+if (!aktarildi) uret();
+
+// Mini-VTT Token (sol tık sürükle, sağ tık / çift tık sil) & Savaş Sisi
 let vttSayac = 0;
 const vttKutu = $('vtt-tokenler');
 const vttSahne = $('vtt-sahne');
@@ -334,7 +601,7 @@ function tokenEkle(tur) {
   const renk = tur === 'oyuncu' ? '#2563eb' : '#e4002b';
   el.textContent = (tur === 'oyuncu' ? 'O' : 'D') + vttSayac;
   el.style.cssText = 'position:absolute;left:' + (18 + (vttSayac * 7) % 60) + '%;top:' + (22 + (vttSayac * 9) % 50) + '%;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;background:' + renk + ';border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.6);cursor:grab;pointer-events:auto;transform:translate(-50%,-50%);';
-  el.setAttribute('title', 'Sürükle · Sağ tıkla veya çift tıkla: sil');
+  el.setAttribute('title', 'Sürükle · Sağ tıkla: sil');
   el.addEventListener('contextmenu', (ev) => { ev.preventDefault(); el.remove(); });
   el.addEventListener('dblclick', () => el.remove());
   el.addEventListener('pointerdown', (ev) => {
@@ -356,132 +623,16 @@ $('vtt-ekle-oyuncu')?.addEventListener('click', () => tokenEkle('oyuncu'));
 $('vtt-ekle-dusman')?.addEventListener('click', () => tokenEkle('dusman'));
 $('vtt-temizle')?.addEventListener('click', () => { vttKutu.innerHTML = ''; vttSayac = 0; const kat = $('vtt-sis-katman'); if (kat) { kat.hidden = true; $('vtt-sis').textContent = 'Sis'; } });
 $('vtt-sis')?.addEventListener('click', () => {
-  const kat = $('vtt-sis-katman');
-  kat.hidden = !kat.hidden;
+  const kat = $('vtt-sis-katman'); kat.hidden = !kat.hidden;
   $('vtt-sis').textContent = kat.hidden ? 'Sis' : 'Sis: Açık';
 });
-
-// Kartografi Modları (Kıta, Şehir, Köy, Mağara/Orman, Zindan, Bina/Konak)
-const KTG_MODLAR = ['bolge', 'sehir', 'koy', 'magara', 'zindan', 'bina'];
-let aktifMod = 'vtt';
-let sonKtg = null;
-const sekmeler = [...document.querySelectorAll('.hr-sekme')];
-
-function ktgCiz(yeniSeed) {
-  if (!KTG_MODLAR.includes(aktifMod)) return;
-  const seedGirdi = $('ktg-seed');
-  const seed = yeniSeed ? Math.floor(Math.random() * 899999 + 100000) : (seedGirdi.value.trim() || Math.floor(Math.random() * 899999 + 100000));
-  seedGirdi.value = String(seed);
-  const t0 = performance.now();
-  const r = kartografiUret({
-    mod: aktifMod,
-    seed,
-    stil: $('ktg-stil').value,
-    boyut: $('ktg-boyut').value,
-    kategori: $('ktg-kategori').value || 'rastgele',
-    gorunum: $('ktg-gorunum').value,
-    kat: $('ktg-kat').value,
-    esya: $('ktg-esya').checked,
-  });
-  sonKtg = r;
-  $('ktg-svg-alan').innerHTML = r.svg;
-  const notKutu = $('ktg-notlar-kutu');
-  if (r.notlar && r.notlar.length) {
-    $('ktg-notlar-baslik').textContent = r.baslik + ' — GM Notları';
-    $('ktg-notlar').innerHTML = r.notlar.map((n) => \`<li><span class="hr-not-no">\${esc(n.no)}.</span>\${esc(n.metin)}</li>\`).join('');
-    notKutu.hidden = false;
-  } else {
-    notKutu.hidden = true;
-  }
-  $('ktg-durum').textContent = r.baslik + ' · #' + r.seed + ' · ' + Math.round(performance.now() - t0) + ' ms';
-}
-
-function modSec(mod) {
-  aktifMod = mod;
-  sekmeler.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mod === mod)));
-  const vttMi = mod === 'vtt';
-  $('harita-vtt-panel').hidden = !vttMi;
-  $('kartografi-panel').hidden = vttMi;
-  if (!vttMi) {
-    const kats = MOD_KATEGORILER[mod] || [['rastgele', 'Rastgele']];
-    $('ktg-kategori').innerHTML = kats.map(([k, ad]) => \`<option value="\${k}">\${esc(ad)}</option>\`).join('');
-    $('ktg-boyut').hidden = !['zindan', 'sehir', 'koy', 'bina'].includes(mod);
-    $('ktg-gorunum').hidden = mod !== 'magara';
-    $('ktg-kat').hidden = mod !== 'bina';
-    $('ktg-esya-alan').hidden = mod !== 'bina';
-    ktgCiz(true);
-  }
-}
-
-sekmeler.forEach((b) => b.addEventListener('click', () => modSec(b.dataset.mod)));
-$('ktg-yeni').addEventListener('click', () => ktgCiz(true));
-['ktg-kategori', 'ktg-stil', 'ktg-boyut', 'ktg-gorunum', 'ktg-kat', 'ktg-esya'].forEach((id) => {
-  $(id)?.addEventListener('change', () => ktgCiz(false));
-});
-$('ktg-vtt').addEventListener('click', () => {
-  if (!sonKtg) return;
-  const blob = new Blob([sonKtg.svg], { type: 'image/svg+xml;charset=utf-8' });
-  const u = URL.createObjectURL(blob);
-  const img = new Image();
-  img.onload = () => {
-    const c = document.createElement('canvas'); c.width = 1400; c.height = 924;
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    URL.revokeObjectURL(u);
-    const pngUrl = c.toDataURL('image/png');
-    $('harita-kart').innerHTML = \`<img class="harita-img" src="\${pngUrl}" alt="\${esc(sonKtg.baslik)} (Mini-VTT)" width="1400" height="924">\`;
-    $('indir').href = pngUrl; $('indir').download = 'vtt-' + aktifMod + '-' + sonKtg.seed + '.png'; $('indir').hidden = false;
-    $('durum').textContent = sonKtg.baslik + ' · Mini-VTT sahnesine aktarıldı';
-    modSec('vtt');
-  };
-  img.onerror = () => URL.revokeObjectURL(u);
-  img.src = u;
-});
-$('ktg-seed').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ktgCiz(false); } });
-$('ktg-yazdir').addEventListener('click', () => window.print());
-
-window.addEventListener('keydown', (e) => {
-  if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement?.tagName || '')) {
-    e.preventDefault();
-    if (aktifMod === 'vtt') uret(); else ktgCiz(true);
-  }
-});
-
-$('ktg-svg').addEventListener('click', () => {
-  if (!sonKtg) return;
-  const blob = new Blob([sonKtg.svg], { type: 'image/svg+xml;charset=utf-8' });
-  const u = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = u; a.download = 'harita-' + aktifMod + '-' + sonKtg.seed + '.svg';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(u), 1000);
-});
-
-$('ktg-png').addEventListener('click', () => {
-  if (!sonKtg) return;
-  const blob = new Blob([sonKtg.svg], { type: 'image/svg+xml;charset=utf-8' });
-  const u = URL.createObjectURL(blob);
-  const img = new Image();
-  img.onload = () => {
-    const c = document.createElement('canvas'); c.width = 1600; c.height = 1056;
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    URL.revokeObjectURL(u);
-    const a = document.createElement('a');
-    a.href = c.toDataURL('image/png'); a.download = 'harita-' + aktifMod + '-' + sonKtg.seed + '.png';
-    a.click();
-  };
-  img.onerror = () => URL.revokeObjectURL(u);
-  img.src = u;
-});
-
-const urlMod = qp.get('mod');
-if (urlMod && KTG_MODLAR.includes(urlMod)) modSec(urlMod);
 </script>
 `;
-mkdirSync('araclar/harita', { recursive: true });
-writeFileSync('araclar/harita/index.html', menuDuzelt(kabuk({
-  baslik: 'Harita Üretici: Savaş, Zindan, Kasaba, Kıta | RPG Community',
-  aciklama: 'D&amp;D 5e için tek sayfada sade harita üretici: Mini-VTT savaş haritası, el çizimi zindan, orta çağ kasabası, kıta ve mağara. PNG/SVG indir, A4 yazdır.',
-  og: 'Harita Üretici', govde: haritaGovde, script: haritaScript,
+mkdirSync('araclar/harita/savas', { recursive: true });
+writeFileSync('araclar/harita/savas/index.html', menuDuzelt(kabuk({
+  baslik: 'Savaş Haritası & Mini-VTT | RPG Community',
+  aciklama: 'Prosedürel ve boyalı D&D 5e savaş haritaları, sürükle-bırak / sağ tıkla silinebilen tokenlar ve Savaş Sisi.',
+  og: 'Savaş Haritası & Mini-VTT', govde: savasGovde, script: savasScript, yol: '../../../', banner: false,
 }), false));
 
 // ---- Duyuru ve afiş üretici (gövde: tools/sayfa/duyuru.html, betik: tools/sayfa/duyuru.js)
