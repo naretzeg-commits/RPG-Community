@@ -14,6 +14,10 @@ const SAYFA_DA_HAVUZ = [
   'img/sanat/yusufacar-devil-passage.jpg',
   'img/sanat/yusufacar-post-apokaliptik.jpg',
   'img/sanat/yusufacar-sovalye.jpg',
+  'img/sanat/yusufacar-evergreen-files.jpg',
+  'img/sanat/yusufacar-anomaly-house.jpg',
+  'img/sanat/yusufacar-antik-sutunlar.jpg',
+  'img/sanat/yusufacar-beton-agac.jpg',
   'img/sahne/kayip-muhur.jpg',
   'img/sahne/fate-galata.jpg',
   'img/sahne/kis-hani.jpg',
@@ -531,7 +535,7 @@ for (let i = 0; i < SRD_SINIFLAR.length; i++) {
               <div><dt>Kurtarma Atışları</dt><dd>${snEsc(s.kurtarma)}</dd></div>
               <div><dt>Zırh Yeterliliği</dt><dd>${snEsc(s.zirh)}</dd></div>
             </dl>
-            <p class="t-small muted">Kaynak: D&amp;D 5e SRD 5.1 (CC BY 4.0). ${s.slug === 'paladin' ? 'Görsel: <a class="link" href="https://www.instagram.com/yusufacart/" target="_blank" rel="noopener">Yusuf Açar (@yusufacart)</a>.' : 'Görsel: Wikimedia Commons Kamu Malı.'}</p>
+            <p class="t-small muted">Kaynak: D&amp;D 5e SRD 5.1 (CC BY 4.0). ${['paladin', 'savasci', 'buyubagli'].includes(s.slug) ? 'Görsel: <a class="link" href="https://www.instagram.com/yusufacart/" target="_blank" rel="noopener">Yusuf Açar (@yusufacart)</a>.' : 'Görsel: Wikimedia Commons Kamu Malı.'}</p>
           </div>
         </div>
       </div>

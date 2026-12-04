@@ -292,7 +292,7 @@ export const EK_SENARYOLAR = {
     sahneler: {
       giris: {
         id: 'giris', adimNo: 1, atmosfer: 'sis',
-        gorsel: '../../img/sahne/cthulhu-fener.jpg', gorselAlt: 'Fırtınalı gecede kızıl deniz feneri',
+        gorsel: '../../img/sanat/yusufacar-anomaly-house.jpg', gorselAlt: 'Fırtınalı gecede kızıl deniz feneri',
         baslik: '1. Sahne — 1926, Karadeniz\'de Sönen Fener (d100)',
         metin: '1926 sonbaharı, saat 23:15. Üç gündür gemilere ışık vermeyen sarp kayalıktaki taş deniz fenerine sandalla çıktın. Demir kapı aralık, rüzgârda ağır ağır çarpıyor; içeriden tuzlu yosun, pas ve ıslak kâğıt kokusu yükseliyor. d100 sisteminde beceri puanının ALTINDA atman gerekir!',
         gmGiris: 'Kozmik korkuda kahraman değil, kırılgan bir araştırmacısın. İpucu bulmak savaşmaktan değerlidir.',
@@ -304,7 +304,7 @@ export const EK_SENARYOLAR = {
       },
       oda: {
         id: 'oda', adimNo: 2, atmosfer: 'mesale',
-        gorsel: '../../img/sahne/cthulhu-fener.jpg', gorselAlt: 'Fener bekçisinin çalışma masası ve seyir defteri',
+        gorsel: '../../img/sanat/yusufacar-anomaly-house.jpg', gorselAlt: 'Fener bekçisinin çalışma masası ve seyir defteri',
         baslik: '2. Sahne — Bekçinin Günlüğü ve Cızırtılı Telsiz',
         metin: 'Küçük taş odada çay bardağı hâlâ yarı dolu; rüzgâr pencere pervazında ıslık çalıyor. Masada mürekkebi dağılmış bir seyir defteri, kırık bir telsiz ve duvara tebeşirle çizilmiş sekiz köşeli bir mühür var. Aşağıdaki mahzenden su şıpırtısı yükseliyor.',
         gmGiris: 'Kozmik korkuda asıl heyecan, mahzene inmeden önce bekçinin başına ne geldiğini parça parça çözmektir.',
@@ -353,7 +353,7 @@ export const EK_SENARYOLAR = {
     sahneler: {
       giris: {
         id: 'giris', adimNo: 1, atmosfer: 'yagmur',
-        gorsel: '../../img/sahne/vampire-beyoglu.jpg', gorselAlt: 'Yağmurlu ay ışığında gece sokağı',
+        gorsel: '../../img/sanat/yusufacar-vampir-kalesi.jpg', gorselAlt: 'Yağmurlu ay ışığında gece sokağı',
         baslik: '1. Sahne — Beyoğlu\'nda Gece Yarısı (Vampire d10)',
         metin: 'Saat 02:30. Yağmurlu bir Beyoğlu ara sokağında telefonun çalıyor: bir ölümlü gazeteci, eski bir gece kulübünde Maskeli Balo\'yu (Masquerade) bozacak bir fotoğraf çekmiş. d10 havuzunda 6+ başarıdır — ama kırmızı Açlık Zarlarına dikkat et!',
         gmGiris: 'Vampire: The Masquerade\'de asıl düşman canavarlar değil, içindeki Açlık ve şehrin siyasetidir.',
