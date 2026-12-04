@@ -1,0 +1,42 @@
+  <style>
+    .kt-kapsa{max-width:780px}
+    .kt-kart{padding:24px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:16px;background:var(--surface,rgba(255,255,255,.03))}
+    .kt-ilerleme{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:10px 0 18px}
+    html.acik-tema .kt-ilerleme{background:rgba(0,0,0,.09)}
+    .kt-ilerleme__dolgu{height:100%;background:#e4002b;transition:width .22s ease}
+    .kt-soru-ust{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted,#9f9b95)}
+    .kt-soru-h{margin:0 0 16px;font-size:1.3rem;line-height:1.38}
+    .kt-secenekler{display:grid;gap:10px}
+    .kt-sec{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.15));background:transparent;color:inherit;font:inherit;font-size:.96rem;line-height:1.45;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .12s ease}
+    .kt-sec:hover,.kt-sec:focus-visible{border-color:#e4002b;background:rgba(228,0,43,.12);transform:translateY(-1px)}
+    .kt-sec.is-secili{border-color:#e4002b;background:rgba(228,0,43,.22)}
+    .kt-sec__no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.22));font-size:12px;font-weight:700;margin-top:1px}
+    .kt-arkadas-not{padding:12px 16px;border-radius:12px;border:1px solid rgba(228,0,43,.45);background:rgba(228,0,43,.1);margin-bottom:16px;font-size:14px}
+    .kt-sonuc-ust{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center}
+    @media(max-width:639px){.kt-sonuc-ust{grid-template-columns:1fr}}
+    .kt-sonuc-ust img{width:100%;max-width:160px;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid var(--line,rgba(255,255,255,.16))}
+    .kt-rozetler{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+    .kt-hap{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line,rgba(255,255,255,.18));color:var(--muted,#b4b0aa)}
+    .kt-hap--ana{border-color:rgba(228,0,43,.65);background:rgba(228,0,43,.2);color:var(--ink,#f6f4f0)}
+    .kt-iki-sutun{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+    .kt-kutu{padding:16px 18px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--surface,rgba(255,255,255,.025))}
+    .kt-kutu h3{margin:0 0 8px;font-size:1rem}
+    .kt-kutu ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.92rem;line-height:1.48}
+    .kt-izgara{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+    .kt-hucre{padding:8px 6px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.12));text-align:center;font-size:12px;color:var(--muted,#9f9b95)}
+    .kt-hucre.aktif{border-color:#e4002b;background:rgba(228,0,43,.24);color:var(--ink,#fff);font-weight:700}
+    .kt-uyum{margin-top:18px;padding:18px 20px;border-radius:14px;border:1.5px solid rgba(228,0,43,.55);background:rgba(228,0,43,.08)}
+    .kt-uyum h3{margin:0 0 8px}
+    .kt-uyum p{margin:6px 0;font-size:.94rem;line-height:1.5}
+  </style>
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap kt-kapsa">
+      <p style="margin-bottom: var(--s-2);"><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../siniflar/">12 D&amp;D 5e sınıfı</a></p>
+      <h1 id="h">D&amp;D Sınıf, Alt Sınıf &amp; Alignment Testi</h1>
+      <p class="t-lead" style="margin-bottom: var(--s-5);">Klişe kişilik soruları yok: 10 gerçekçi durum ikilemiyle hangi D&amp;D 5e sınıfına, alt sınıfına ve alignment'ına yakınsın gör; linkini arkadaşınla paylaşıp parti uyumunuzu karşılaştır.</p>
+
+      <div id="kt-arkadas-banner" class="kt-arkadas-not" hidden></div>
+      <div id="kt-alan" class="kt-kart" aria-live="polite"></div>
+      <p class="form__status" id="kt-durum" role="status" style="margin-top: 12px;"></p>
+    </div>
+  </section>

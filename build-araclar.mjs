@@ -463,6 +463,7 @@ const YENI_ARACLAR = [
   { slug: 'senaryolar', baslik: 'Hazır Türkçe macera ve senaryo kütüphanesi (Cairn CAS-2) | RPG Community', aciklama: 'Açık lisanslı (CC BY-SA 4.0) Cairn macerası Kan Olm&#39;larının Yükselişi&#39;nin Türkçe çevirisi ve 6 doğrulanmış açık kaynak macera arşivi. A4 yazdır, oturuma aktar veya .md indir.', og: 'Hazır Türkçe Macera Kütüphanesi', js: true },
   { slug: 'kulup-kurma', baslik: 'Üniversitede veya şehrinde FRP kulübü kurma rehberi | RPG Community', aciklama: 'Sıfır bütçeyle üniversite FRP kulübü kurma adımları, ilk tanışma etkinliği akışı ve ücretsiz A4 başlangıç araçları.', og: 'FRP Kulübü Kurma Rehberi', js: false },
   { slug: 'ilk-oyun', baslik: 'FRP Dene: 5 Sistemli Oynanabilir RPG & AI GM | RPG Community', aciklama: 'FRP hiç oynamadıysan 10 dakikalık interaktif mini one-shot oynayarak d20, ZD ve rol yapma mantığını öğren; isteğe bağlı AI GM modu.', og: '10 Dakikalık İlk FRP Deneyimi', js: true },
+  { slug: 'kisilik-testi', baslik: 'D&amp;D Sınıf, Alt Sınıf ve Alignment Kişilik Testi | RPG Community', aciklama: '10 gerçekçi senaryo ikilemiyle hangi D&amp;D 5e sınıfı, alt sınıfı ve alignment\'ısın öğren; linkini arkadaşınla paylaşıp parti uyumunuzu karşılaştır.', og: 'D&amp;D Kişilik ve Alignment Testi', js: true },
 ];
 
 for (const a of YENI_ARACLAR) {
@@ -680,8 +681,9 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
   </section>
   <section class="section" id="populer" aria-labelledby="populer-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="populer-h">En çok kullanılan 8 araç.</h2></div>
+      <div class="section-head"><h2 id="populer-h">En çok kullanılan araçlar.</h2></div>
       <ul class="secenek-izgara" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr));">
+        <li><a class="secenek secenek--foto" href="kisilik-testi/"><img class="dal-foto" src="../img/pd/ozan.jpg" alt="D&amp;D Kişilik ve Alignment Testi" width="520" height="320" loading="lazy" style="object-position:center 18%;"><b>D&amp;D Kişilik Testi</b><span>Sınıf, alt sınıf, alignment &amp; uyum</span></a></li>
         <li><a class="secenek secenek--foto" href="ilk-oyun/"><img class="dal-foto" src="../img/sahne/kayip-muhur.jpg" alt="FRP Dene interaktif oyun" width="640" height="360" loading="lazy"><b>FRP Dene</b><span>5 sistem, 8 senaryo + AI GM</span></a></li>
         <li><a class="secenek secenek--foto" href="karakter/"><img class="dal-foto" src="../img/portre/rahip.jpg" alt="Karakter oluşturucu illüstrasyonu" width="520" height="320" loading="lazy" style="object-position:center 18%;"><b>Karakter oluştur</b><span>1. seviye, 12 sınıf portresi</span></a></li>
         <li><a class="secenek secenek--foto" href="zar/"><img class="dal-foto" src="../img/foto/dal-masaustu-k.jpg" alt="Çokgen zar atıcı" width="640" height="360" loading="lazy"><b>Zar at</b><span>d4–d100, çoklu zar &amp; ses</span></a></li>
@@ -799,6 +801,7 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
         <div data-kat-panel="baslangic">
           <h3>Yeni başlayan ve açık sistemler</h3>
           <ul class="rows">
+            <li><span class="rows__name"><a href="kisilik-testi/">D&amp;D Sınıf, Alt Sınıf &amp; Alignment Kişilik Testi</a></span><p>10 gerçekçi ikilemle D&amp;D sınıfını, alt sınıfını ve alignment\'ını öğren; linkini paylaşıp arkadaşınla uyumunu karşılaştır.</p><span class="rows__value">Kişilik Testi</span></li>
             <li><span class="rows__name"><a href="ilk-oyun/">10 dakikalık İlk FRP Deneyimi (simülasyon)</a></span><p>Oynayarak d20, ZD ve rol yapma mantığını öğren + isteğe bağlı AI GM.</p><span class="rows__value">İnteraktif</span></li>
             <li><span class="rows__name"><a href="frp-nedir/">FRP nedir, nasıl oynanır?</a></span><p>30 saniyelik oyun örneği, başlangıç yolları ve SSS.</p><span class="rows__value">Rehber</span></li>
             <li><span class="rows__name"><a href="baslangic/">İlk oyun başlangıç kiti</a></span><p>Güvenlik araçları, 4 hazır karakter ve 5 one-shot (Sv 1–4).</p><span class="rows__value">Başlangıç</span></li>
