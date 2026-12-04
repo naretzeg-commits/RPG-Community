@@ -127,72 +127,122 @@
   </div>
 </header>
 <main id="top">
+  <style>
+    .sh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:var(--s-5)}
+    .sh-kart{background:var(--p-surface);border:1px solid var(--p-line);border-radius:var(--r-lg);padding:20px;display:flex;flex-direction:column;gap:12px}
+    .sh-kart h2{font-size:18px;margin:0;color:var(--p-ink);display:flex;align-items:center;justify-content:space-between}
+    .sh-kart h2 span{font-size:12px;font-weight:600;color:var(--p-accent);background:rgba(228,0,43,.12);padding:3px 8px;border-radius:99px}
+    .sh-kart p.sh-ozet{margin:0;font-size:13.5px;color:var(--p-muted);line-height:1.45}
+    .sh-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+    .sh-liste li{font-size:14px;display:flex;justify-content:space-between;gap:10px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.05)}
+    .sh-liste li:last-child{border-bottom:0;padding-bottom:0}
+    .sh-liste a{color:var(--p-ink);text-decoration:none;font-weight:500}
+    .sh-liste a:hover{color:var(--p-accent)}
+    .sh-liste small{color:var(--p-muted);font-size:12px;text-align:right;white-space:nowrap}
+    .sh-etiketler{display:flex;flex-wrap:wrap;gap:6px}
+    .sh-etiketler a{display:inline-block;padding:5px 10px;border-radius:var(--r-sm);background:var(--p-bg);border:1px solid var(--p-line);color:var(--p-ink);text-decoration:none;font-size:13px}
+    .sh-etiketler a:hover{border-color:var(--p-accent);color:var(--p-accent)}
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="section-head">
-        <h1 id="h">Site haritası ve tam dizin</h1>
-        <p class="t-lead">178 mitoloji varlığı (11 kategori), 61 RPG Külliyatı yapımı (4 dal + tarihçe), 57 ücretsiz araç ve Türkiye FRP kulüpleri tek sayfada.</p>
+        <h1 id="h">Site Haritası</h1>
+        <p class="t-lead">Sitede aradığını 5 saniyede bul: yeni başlayan rehberleri, harita &amp; masaüstü araçları, mitoloji bestiyeri, külliyat ve kulüpler.</p>
       </div>
-      <div class="grid grid--top">
-        <div class="span-6 prose">
-          <h2>Ana Bölümler</h2>
-          <ul>
-            <li><a class="link" href="../index.html">Ana sayfa</a></li>
-            <li><a class="link" href="../duyurular/">Canlı Discord Oyun Duyuruları (#oyun-duyurusu)</a></li>
-            <li><a class="link" href="../rp-arsivi/">Text RP Arşivi ve Vitrini (Discord / Telegram / Facebook)</a></li>
-            <li><a class="link" href="../homebrew/">Topluluk Homebrew Vitrini (Kategorili)</a></li>
-            <li><a class="link" href="../bestiyer/">Dünya ve Türk Mitolojisi Bestiyeri (178 varlık)</a></li>
-            <li><a class="link" href="../kulliyat/">RPG Külliyatı (60 yapım + 4 dal)</a></li>
-            <li><a class="link" href="../kulliyat/tarihce/">RPG Tarihi Zaman Çizelgesi (1974–2025)</a></li>
-            <li><a class="link" href="../kulupler/">Türkiye FRP Kulüpleri Haritası</a></li>
-            <li><a class="link" href="../araclar/">57 Ücretsiz FRP ve Text RP Aracı</a></li>
-            <li><a class="link" href="../araclar/ara/">Sitede Ara (595+ kayıt)</a></li>
-            <li><a class="link" href="../hakkinda/">Hakkında</a></li>
-            <li><a class="link" href="../efsaneler/">Anadolu efsane haritası</a></li>
-<li><a class="link" href="../misir-mitleri/">Mısır mitleri</a></li>
-            <li><a class="link" href="../gizlilik/">Gizlilik ve Açık Lisanslar</a></li>
-          </ul>
-          <h2>15 Mitoloji Kategorisi (178 Varlık)</h2>
-          <ul>
-            <li><a class="link" href="../bestiyer/mitoloji/turk/">Türk Mitolojisi</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/anadolu/">Anadolu</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/mezopotamya/">Mezopotamya</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/kenan/">Kenan</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/yunan/">Yunan Mitolojisi</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/iskandinav/">İskandinav</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/slav/">Slav</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/misir/">Mısır</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/japon-yokai/">Japon / Yokai</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/kelt/">Kelt</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/pers/">Pers Mitolojisi</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/afrika/">Afrika Mitolojisi</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/maya/">Maya Mitolojisi</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/aztek/">Aztek Mitolojisi</a></li>
-            <li><a class="link" href="../bestiyer/mitoloji/klasik-fantastik/">Klasik Fantastik</a></li>
+
+      <div class="sh-grid">
+        <div class="sh-kart">
+          <h2>Yeni Başlayanlar <span>İlk Adım</span></h2>
+          <p class="sh-ozet">FRP'yi ilk kez duyuyorsan veya masaya yeni oturuyorsan buradan başla.</p>
+          <ul class="sh-liste">
+            <li><a href="../araclar/frp-nedir/">FRP Nedir?</a><small>5 dk özet</small></li>
+            <li><a href="../araclar/ilk-oyun/">10 Dakikalık İlk Oyun</a><small>Etkileşimli / AI GM</small></li>
+            <li><a href="../araclar/baslangic/">Başlangıç Kiti</a><small>Adım adım</small></li>
+            <li><a href="../araclar/kisilik-testi/">D&amp;D Kişilik Testi</a><small>Sınıf &amp; Alignment</small></li>
+            <li><a href="../araclar/sozluk/">Terimler Sözlüğü</a><small>120+ terim</small></li>
           </ul>
         </div>
-        <div class="span-6 start-7 prose">
-          <h2>RPG Külliyatı Dalları</h2>
-          <ul>
-            <li><a class="link" href="../kulliyat/masaustu/">Masaüstü FRP</a></li>
-            <li><a class="link" href="../kulliyat/dijital/">Bilgisayar ve Konsol RPG</a></li>
-            <li><a class="link" href="../kulliyat/yazili-rp/">Text RP</a></li>
-            <li><a class="link" href="../kulliyat/solo-larp/">Solo RPG ve LARP</a></li>
+
+        <div class="sh-kart">
+          <h2>Harita &amp; Masa Araçları <span>Ücretsiz</span></h2>
+          <p class="sh-ozet">Oturum öncesi ve oyun sırasında en çok kullanılan araçlar.</p>
+          <ul class="sh-liste">
+            <li><a href="../araclar/harita/">Harita Üretici</a><small>7 mod + Mini-VTT</small></li>
+            <li><a href="../araclar/karakter/">Karakter Oluşturucu</a><small>D&amp;D 5e + PDF</small></li>
+            <li><a href="../araclar/buyuler/">Büyü Rehberi &amp; Sepet</a><small>144 SRD büyüsü</small></li>
+            <li><a href="../araclar/zar/">Zar Atıcı</a><small>Özel sesler</small></li>
+            <li><a href="../araclar/npc/">NPC &amp; Karakter Üretici</a><small>Irka göre isim</small></li>
+            <li><a href="../araclar/hazine/">Ganimet &amp; Hazine</a><small>CR tabanlı</small></li>
+            <li><a href="../araclar/karsilasma/">Karşılaşma Hesaplayıcı</a><small>XP &amp; denge</small></li>
+            <li><a href="../araclar/">Tüm 57 Aracı Gör →</a><small>Tam katalog</small></li>
           </ul>
-          <h2>Öne Çıkan Hızlı Araçlar</h2>
-          <ul>
-            <li><a class="link" href="../araclar/senaryolar/">Hazır Türkçe Macera ve Senaryo Kütüphanesi</a></li>
-            <li><a class="link" href="../araclar/paket/">Tek tıkla Hazır Tema Paketi</a></li>
-            <li><a class="link" href="../araclar/calisma-masasi/">Tek Ekranda GM Çalışma Masası</a></li>
-            <li><a class="link" href="../araclar/gm-cantasi/">İlk Oyun 4 Sayfalık A4 GM Çantası</a></li>
-            <li><a class="link" href="../araclar/rp-masasi/">RP Masası (Ülke &amp; Karakter RP)</a></li>
-            <li><a class="link" href="../araclar/karsilasma/">Karşılaşma Zorluğu Hesaplayıcı</a></li>
-            <li><a class="link" href="../araclar/buyuler/">144 SRD Büyü Rehberi (0–9. sv)</a></li>
-            <li><a class="link" href="../araclar/sozluk/">120 Terimli FRP ve Text RP Sözlüğü</a></li>
-            <li><a class="link" href="../araclar/yedek/">Merkezi Veri Yedekleme (JSON)</a></li>
+        </div>
+
+        <div class="sh-kart">
+          <h2>Macera, GM &amp; Text RP <span>Oyun</span></h2>
+          <p class="sh-ozet">Hazır maceralar, GM masası ve yazılı rol yapma alanları.</p>
+          <ul class="sh-liste">
+            <li><a href="../duyurular/">Oyun İlanları &amp; Masa Bul</a><small>Canlı Discord</small></li>
+            <li><a href="../araclar/senaryolar/">Hazır Türkçe Senaryolar</a><small>Tek oturumluk</small></li>
+            <li><a href="../araclar/calisma-masasi/">GM Çalışma Masası</a><small>Tek ekran</small></li>
+            <li><a href="../araclar/gm-cantasi/">4 Sayfalık A4 GM Çantası</a><small>Yazdırılabilir</small></li>
+            <li><a href="../araclar/rp-masasi/">Text RP Masası</a><small>Ülke &amp; karakter</small></li>
+            <li><a href="../rp-arsivi/">Text RP Arşivi</a><small>Platform vitrini</small></li>
+            <li><a href="../homebrew/">Topluluk Homebrew</a><small>Özgün içerik</small></li>
           </ul>
-          <h2>Klavye Kısayolları</h2>
-          <p class="t-small muted"><code>Ctrl+K</code> Hızlı arama · <code>g</code> sonra <code>b</code> Bestiyer · <code>g</code> sonra <code>k</code> Külliyat · <code>g</code> sonra <code>a</code> Araçlar · <code>g</code> sonra <code>h</code> Ana sayfa.</p>
+        </div>
+
+        <div class="sh-kart">
+          <h2>Mitoloji Bestiyeri <span>178 Varlık</span></h2>
+          <p class="sh-ozet">15 kültürden D&amp;D 5e uyumlu yaratık stat blokları ve hikâyeleri.</p>
+          <div class="sh-etiketler">
+            <a href="../bestiyer/">Tüm Bestiyer</a>
+            <a href="../bestiyer/mitoloji/turk/">Türk</a>
+            <a href="../bestiyer/mitoloji/anadolu/">Anadolu</a>
+            <a href="../bestiyer/mitoloji/mezopotamya/">Mezopotamya</a>
+            <a href="../bestiyer/mitoloji/kenan/">Kenan</a>
+            <a href="../bestiyer/mitoloji/yunan/">Yunan</a>
+            <a href="../bestiyer/mitoloji/iskandinav/">İskandinav</a>
+            <a href="../bestiyer/mitoloji/slav/">Slav</a>
+            <a href="../bestiyer/mitoloji/misir/">Mısır</a>
+            <a href="../bestiyer/mitoloji/japon-yokai/">Japon / Yokai</a>
+            <a href="../bestiyer/mitoloji/kelt/">Kelt</a>
+            <a href="../bestiyer/mitoloji/pers/">Pers</a>
+            <a href="../bestiyer/mitoloji/afrika/">Afrika</a>
+            <a href="../bestiyer/mitoloji/maya/">Maya</a>
+            <a href="../bestiyer/mitoloji/aztek/">Aztek</a>
+            <a href="../bestiyer/mitoloji/klasik-fantastik/">Fantastik</a>
+            <a href="../efsaneler/">Anadolu Efsaneleri</a>
+            <a href="../misir-mitleri/">Mısır Mitleri</a>
+          </div>
+        </div>
+
+        <div class="sh-kart">
+          <h2>RPG Külliyatı &amp; Kulüpler <span>Keşfet</span></h2>
+          <p class="sh-ozet">Kült RPG sistemleri, tarihçe ve Türkiye'deki üniversite/şehir FRP kulüpleri.</p>
+          <ul class="sh-liste">
+            <li><a href="../kulliyat/">RPG Külliyatı (61 Yapım)</a><small>4 ana dal</small></li>
+            <li><a href="../kulliyat/masaustu/">Masaüstü FRP</a><small>Sistemler</small></li>
+            <li><a href="../kulliyat/dijital/">Dijital &amp; Konsol RPG</a><small>CRPG / JRPG</small></li>
+            <li><a href="../kulliyat/yazili-rp/">Text RP</a><small>Forum / Sunucu</small></li>
+            <li><a href="../kulliyat/solo-larp/">Solo RPG &amp; LARP</a><small>Tek kişilik / Canlı</small></li>
+            <li><a href="../kulliyat/tarihce/">RPG Tarihi (1974–2025)</a><small>Zaman çizelgesi</small></li>
+            <li><a href="../kulupler/">Türkiye FRP Kulüpleri</a><small>Şehir haritası</small></li>
+          </ul>
+        </div>
+
+        <div class="sh-kart">
+          <h2>Topluluk, Hesap &amp; Kısayollar <span>Bilgi</span></h2>
+          <p class="sh-ozet">Profil ayarları, hızlı arama ve iletişim bağlantıları.</p>
+          <ul class="sh-liste">
+            <li><a href="../profil/">Profil, Avatar &amp; Rozetler</a><small>İsteğe bağlı</small></li>
+            <li><a href="../araclar/ara/">Sitede Ara</a><small>Ctrl + K</small></li>
+            <li><a href="../araclar/yedek/">Veri Yedekleme (JSON)</a><small>Yerel yedek</small></li>
+            <li><a href="../hakkinda/">Hakkında &amp; Sanatçılar</a><small>Biz kimiz</small></li>
+            <li><a href="../gizlilik/">Gizlilik &amp; Açık Lisanslar</a><small>SRD 5.2</small></li>
+            <li><a href="https://discord.gg/W9HGQgy" rel="noopener">Discord Sunucusu</a><small>2.400+ üye</small></li>
+          </ul>
+          <p class="t-small muted" style="margin:4px 0 0;">Klavye: <code>Ctrl+K</code> Ara · <code>g+b</code> Bestiyer · <code>g+k</code> Külliyat · <code>g+a</code> Araçlar</p>
         </div>
       </div>
     </div>

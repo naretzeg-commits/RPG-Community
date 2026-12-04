@@ -192,7 +192,7 @@ const zarla = (metin, ad) => esc(metin).replace(/\b(\d*d(?:4|6|8|10|12|20|100)(?
 
 export function buyuSatirHtml(b, secili = false) {
   const etiket = [b.sev === 0 ? 'Küçük büyü' : `${b.sev}. seviye`, b.odak ? 'Odaklanma' : '', b.rituel ? 'Ritüel' : ''].filter(Boolean).join(' · ');
-  return `<li class="bu-satir${secili ? ' is-secili' : ''}" data-kitap="${esc(b.en)}" role="button" tabindex="0" aria-pressed="${secili ? 'true' : 'false'}"><span class="rows__name">${esc(b.tr)} <span class="muted">(${esc(b.en)})</span></span><p>${zarla(b.ozet, b.tr)} <span class="muted">${esc(b.sinif.join(', '))} · ${esc(etiket)}</span></p><span class="rows__value"><button type="button" class="btn ${secili ? 'btn--primary' : 'btn--secondary'} btn--sm" data-kitap="${esc(b.en)}">${secili ? 'Listede ✓' : 'Listeye ekle'}</button></span></li>`;
+  return `<li class="bu-satir${secili ? ' is-secili' : ''}" data-kitap="${esc(b.en)}" role="button" tabindex="0" aria-pressed="${secili ? 'true' : 'false'}"><span class="rows__name">${esc(b.tr)} <span class="muted">(${esc(b.en)})</span></span><p>${zarla(b.ozet, b.tr)} <span class="muted">${esc(b.sinif.join(', '))} · ${esc(etiket)}</span></p><span class="rows__value"><button type="button" class="btn ${secili ? 'btn--primary' : 'btn--secondary'} btn--sm" data-kitap="${esc(b.en)}">${secili ? 'Sepette ✓' : 'Sepete ekle'}</button></span></li>`;
 }
 
 export function buyuKitabiHtml(seciliAdlar) {

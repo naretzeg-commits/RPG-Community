@@ -66,7 +66,7 @@ function toggleBuyu(ad) {
   if (vardi) {
     secili = secili.filter((x) => x !== ad);
     cantaSenkron(b, false);
-    durum(`${b.tr} listeden ve sepetten çıkarıldı.`);
+    durum(`${b.tr} sepetten çıkarıldı.`);
   } else {
     const sinir = aktifSinir();
     if (sinir && secili.length >= sinir) {
@@ -75,7 +75,7 @@ function toggleBuyu(ad) {
     }
     secili.push(ad);
     cantaSenkron(b, true);
-    durum(`${b.tr} listene ve üstteki sepete eklendi.${sinir ? ` (${secili.length}/${sinir})` : ''}`);
+    durum(`${b.tr} sepete eklendi.${sinir ? ` (${secili.length}/${sinir})` : ''}`);
   }
   sakla();
   ciz();
