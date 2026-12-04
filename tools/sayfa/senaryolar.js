@@ -21,16 +21,26 @@ function katUygun(s, kat) {
   return true;
 }
 
+const KAPAKLAR = {
+  'lockwood-konagi': ['../../img/sanat/yusufacar-vampir-kalesi.jpg', 'Vampir Kalesi'],
+  'kan-olmlarinin-yukselisi': ['../../img/sanat/yusufacar-devil-passage.jpg', 'Devil Passage'],
+  'tegny-ormani-soleni': ['../../img/sanat/yusufacar-beton-agac.jpg', 'Beton Ağaç Anomalisi'],
+  'ikiz-gollerde-dert': ['../../img/sanat/yusufacar-antik-sutunlar.jpg', 'Antik Sütunlar'],
+};
+
 function cizListe() {
   const temel = senaryoSuz(SENARYOLAR, {
     sistem: $('sn-sistem').value,
     ara: $('sn-ara').value,
   });
   const sonuc = temel.filter((s) => katUygun(s, aktifKat));
-  $('sn-sayac').textContent = `${sonuc.length} Türkçe macera gösteriliyor.`;
+  $('sn-sayac').textContent = `${sonuc.length} Türkçe macera gösteriliyor. (Kapak çizimleri: Yusuf Açar / @yusufacart)`;
 
   $('sn-liste').innerHTML = sonuc.length
-    ? sonuc.map((s) => `<li class="sn-kart">
+    ? sonuc.map((s) => {
+        const k = KAPAKLAR[s.id];
+        return `<li class="sn-kart">
+        ${k ? `<a href="${esc(s.id)}/"><img class="sn-kart__foto" src="${esc(k[0])}" alt="${esc(s.ad)} — ${esc(k[1])}, Yusuf Açar" width="690" height="388" loading="lazy"></a>` : ''}
         <div class="sn-rozetler">
           <span class="sn-hap sn-hap--ana">${esc(s.sistem)}</span>
           <span class="sn-hap">${esc(s.tur)}</span>
@@ -39,10 +49,11 @@ function cizListe() {
         <h3><a href="${esc(s.id)}/">${esc(s.ad)}</a></h3>
         <p class="sn-kart__ozet">${esc(s.ozet)}</p>
         <div class="sn-kart__alt">
-          <span class="sn-kart__meta">${esc(s.yazar || 'Topluluk')} · ${s.sahneler.length} sahne</span>
+          <span class="sn-kart__meta">${esc(s.yazar || 'Topluluk')} · ${s.sahneler.length} sahne · <a class="link" href="https://www.instagram.com/yusufacart/" target="_blank" rel="noopener">Art: @yusufacart</a></span>
           <a class="btn btn--primary" href="${esc(s.id)}/">Macerayı Oku</a>
         </div>
-      </li>`).join('')
+      </li>`;
+      }).join('')
     : '<li class="sn-kart"><h3>Eşleşme bulunamadı</h3><p class="sn-kart__ozet">Aramayı veya kategori filtresini temizleyip tekrar dene.</p></li>';
 }
 

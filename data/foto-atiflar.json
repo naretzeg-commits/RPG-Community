@@ -2335,15 +2335,6 @@
     "boyut": 22866
   },
   {
-    "dosya": "img/varlik/iskelet.jpg",
-    "ad": "Skeleton Warrior",
-    "yazar": "maurilustrador",
-    "lisans": "DeviantArt (Art by maurilustrador)",
-    "lisansUrl": "https://www.deviantart.com/maurilustrador/art/Skeleton-Warrior-997734803",
-    "kaynak": "https://www.deviantart.com/maurilustrador/art/Skeleton-Warrior-997734803",
-    "boyut": 121144
-  },
-  {
     "dosya": "img/varlik/goblin.jpg",
     "ad": "goblin",
     "yazar": "John Dickson Batten\n\n(Life time: 8 October 1860 – 5 August 1",
@@ -2529,5 +2520,50 @@
     "lisansUrl": "https://www.instagram.com/yusufacart/",
     "kaynak": "https://www.instagram.com/p/C5GHkJzKEgj/",
     "boyut": 28817
+  },
+  {
+    "dosya": "img/sanat/yusufacar-antik-sutunlar.jpg",
+    "ad": "Antik Sütunlar (Ancient Pillars)",
+    "yazar": "Yusuf Açar (@yusufacart)",
+    "lisans": "Sanatçı izniyle (atıflı)",
+    "lisansUrl": "https://www.instagram.com/yusufacart/",
+    "kaynak": "https://www.instagram.com/p/C7MEhWrKy9V/",
+    "boyut": 42867
+  },
+  {
+    "dosya": "img/sanat/yusufacar-beton-agac.jpg",
+    "ad": "Beton Ağaç Anomalisi (Concrete Tree Anomaly)",
+    "yazar": "Yusuf Açar (@yusufacart)",
+    "lisans": "Sanatçı izniyle (atıflı)",
+    "lisansUrl": "https://www.instagram.com/yusufacart/",
+    "kaynak": "https://www.instagram.com/p/DFdP0H5sqRj/",
+    "boyut": 79424
+  },
+  {
+    "dosya": "img/sanat/yusufacar-kemik-adam.jpg",
+    "ad": "Bana Kemik Adam Diyorlar (They Call Me Bone Man)",
+    "yazar": "Yusuf Açar (@yusufacart)",
+    "lisans": "Sanatçı izniyle (atıflı)",
+    "lisansUrl": "https://www.instagram.com/yusufacart/",
+    "kaynak": "https://www.instagram.com/p/C3I-9OPLpLP/",
+    "boyut": 39745
+  },
+  {
+    "dosya": "img/varlik/iskelet.jpg",
+    "ad": "Bana Kemik Adam Diyorlar (They Call Me Bone Man)",
+    "yazar": "Yusuf Açar (@yusufacart)",
+    "lisans": "Sanatçı izniyle (atıflı)",
+    "lisansUrl": "https://www.instagram.com/yusufacart/",
+    "kaynak": "https://www.instagram.com/p/C3I-9OPLpLP/",
+    "boyut": 39745
+  },
+  {
+    "dosya": "img/pd/paladin.jpg",
+    "ad": "Send Me An Angel",
+    "yazar": "Yusuf Açar (@yusufacart)",
+    "lisans": "Sanatçı izniyle (atıflı)",
+    "lisansUrl": "https://www.instagram.com/yusufacart/",
+    "kaynak": "https://www.instagram.com/p/C4afnbHsRzn/",
+    "boyut": 34471
   }
 ]

@@ -531,7 +531,7 @@ for (let i = 0; i < SRD_SINIFLAR.length; i++) {
               <div><dt>Kurtarma Atışları</dt><dd>${snEsc(s.kurtarma)}</dd></div>
               <div><dt>Zırh Yeterliliği</dt><dd>${snEsc(s.zirh)}</dd></div>
             </dl>
-            <p class="t-small muted">Kaynak: D&amp;D 5e SRD 5.1 (CC BY 4.0). Görsel: Wikimedia Commons Kamu Malı.</p>
+            <p class="t-small muted">Kaynak: D&amp;D 5e SRD 5.1 (CC BY 4.0). ${s.slug === 'paladin' ? 'Görsel: <a class="link" href="https://www.instagram.com/yusufacart/" target="_blank" rel="noopener">Yusuf Açar (@yusufacart)</a>.' : 'Görsel: Wikimedia Commons Kamu Malı.'}</p>
           </div>
         </div>
       </div>
