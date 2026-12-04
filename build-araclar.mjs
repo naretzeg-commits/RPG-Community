@@ -181,8 +181,8 @@ const haritaHubGovde = `  <style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="arc-baslik">
-        <h1 id="h">Bir kart seç...</h1>
-        <p>Her kart kendi tam ekran kartografi stüdyosunda açılır.</p>
+        <h1 id="h">Harita Üret</h1>
+        <p>Her harita türü kendi tam ekran kartografi stüdyosunda açılır.</p>
       </div>
       <div class="arc-grid">
         ${KART_KARTLAR.map((k) => `<a class="arc-kart" href="./${k.slug}/" title="${k.alt}">
@@ -191,7 +191,7 @@ const haritaHubGovde = `  <style>
         </a>`).join('\n        ')}
       </div>
       <div class="arc-alt-bar">
-        <button type="button" class="btn btn--secondary" id="arc-yenile">Kartları Yeniden Çek</button>
+        <button type="button" class="btn btn--secondary" id="arc-yenile">Önizlemeleri Yenile</button>
       </div>
     </div>
   </section>`;
