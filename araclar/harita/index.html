@@ -204,7 +204,7 @@
         </div>
         <div class="hr-alt">
           <span id="durum" role="status"></span>
-          <span>Tokenları sürükle, silmek için çift tıkla · Boşluk: yeni harita</span>
+          <span>Tokenları sürükle, silmek için sağ tıkla · Boşluk: yeni harita</span>
         </div>
       </div>
 
@@ -312,9 +312,11 @@ function tokenEkle(tur) {
   const renk = tur === 'oyuncu' ? '#2563eb' : '#e4002b';
   el.textContent = (tur === 'oyuncu' ? 'O' : 'D') + vttSayac;
   el.style.cssText = 'position:absolute;left:' + (18 + (vttSayac * 7) % 60) + '%;top:' + (22 + (vttSayac * 9) % 50) + '%;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;background:' + renk + ';border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.6);cursor:grab;pointer-events:auto;transform:translate(-50%,-50%);';
-  el.setAttribute('title', 'Sürükle (çift tıkla: sil)');
+  el.setAttribute('title', 'Sürükle · Sağ tıkla veya çift tıkla: sil');
+  el.addEventListener('contextmenu', (ev) => { ev.preventDefault(); el.remove(); });
   el.addEventListener('dblclick', () => el.remove());
   el.addEventListener('pointerdown', (ev) => {
+    if (ev.button !== 0) return;
     el.setPointerCapture(ev.pointerId);
     el.style.cursor = 'grabbing';
     const move = (m) => {
