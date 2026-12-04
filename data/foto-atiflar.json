@@ -2623,10 +2623,64 @@
   {
     "dosya": "img/sanat/efe-avatar.png",
     "ad": "Genasi Karakter Portresi",
-    "yazar": "Efe",
+    "yazar": "Discord üyemiz Efe",
     "lisans": "Topluluk katkısı (atıflı)",
     "lisansUrl": "",
     "kaynak": "https://rpgcommunity.live/profil/",
     "boyut": 32968
+  },
+  {
+    "dosya": "img/sanat/vexmoor-goz.jpg",
+    "ad": "Mistik Göz",
+    "yazar": "Discord üyemiz Vexmoor",
+    "lisans": "Topluluk katkısı (atıflı)",
+    "lisansUrl": "",
+    "kaynak": "https://rpgcommunity.live/profil/",
+    "boyut": 21891
+  },
+  {
+    "dosya": "img/sanat/vexmoor-alev.jpg",
+    "ad": "Alev Büyücüsü",
+    "yazar": "Discord üyemiz Vexmoor",
+    "lisans": "Topluluk katkısı (atıflı)",
+    "lisansUrl": "",
+    "kaynak": "https://rpgcommunity.live/profil/",
+    "boyut": 13413
+  },
+  {
+    "dosya": "img/sanat/vexmoor-yildiz.jpg",
+    "ad": "Yıldız Büyücüsü",
+    "yazar": "Discord üyemiz Vexmoor",
+    "lisans": "Topluluk katkısı (atıflı)",
+    "lisansUrl": "",
+    "kaynak": "https://rpgcommunity.live/profil/",
+    "boyut": 17913
+  },
+  {
+    "dosya": "img/sanat/vexmoor-hilal.jpg",
+    "ad": "Hilal Muhafızı",
+    "yazar": "Discord üyemiz Vexmoor",
+    "lisans": "Topluluk katkısı (atıflı)",
+    "lisansUrl": "",
+    "kaynak": "https://rpgcommunity.live/profil/",
+    "boyut": 17457
+  },
+  {
+    "dosya": "img/sanat/vexmoor-portre.jpg",
+    "ad": "Kızıl Gözlü Portre",
+    "yazar": "Discord üyemiz Vexmoor",
+    "lisans": "Topluluk katkısı (atıflı)",
+    "lisansUrl": "",
+    "kaynak": "https://rpgcommunity.live/profil/",
+    "boyut": 10798
+  },
+  {
+    "dosya": "img/sanat/vexmoor-balik.png",
+    "ad": "Kızıl Balık",
+    "yazar": "Discord üyemiz Vexmoor",
+    "lisans": "Topluluk katkısı (atıflı)",
+    "lisansUrl": "",
+    "kaynak": "https://rpgcommunity.live/profil/",
+    "boyut": 28832
   }
 ]

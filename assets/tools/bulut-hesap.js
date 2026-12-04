@@ -100,7 +100,13 @@ export function aktifKullanici() { return kullanici; }
 
 export const AVATARLAR = [
   { id: '', ad: 'Hesap / Baş harf' },
-  { id: 'img/sanat/efe-avatar.png', ad: "Efe'nin Çizimi (Genasi)" },
+  { id: 'img/sanat/efe-avatar.png', ad: "Discord üyemiz Efe'nin Çizimi" },
+  { id: 'img/sanat/vexmoor-goz.jpg', ad: 'Mistik Göz (Vexmoor)' },
+  { id: 'img/sanat/vexmoor-alev.jpg', ad: 'Alev Büyücüsü (Vexmoor)' },
+  { id: 'img/sanat/vexmoor-yildiz.jpg', ad: 'Yıldız Büyücüsü (Vexmoor)' },
+  { id: 'img/sanat/vexmoor-hilal.jpg', ad: 'Hilal Muhafızı (Vexmoor)' },
+  { id: 'img/sanat/vexmoor-portre.jpg', ad: 'Kızıl Gözlü Portre (Vexmoor)' },
+  { id: 'img/sanat/vexmoor-balik.png', ad: 'Kızıl Balık (Vexmoor)' },
   { id: 'img/sanat/yusufacar-sovalye.jpg', ad: 'Şövalye (Yusuf Açar)' },
   { id: 'img/sanat/yusufacar-zirh.jpg', ad: 'Savaşçı (Yusuf Açar)' },
   { id: 'img/sanat/yusufacar-demon.jpg', ad: 'Büyübağlı (Yusuf Açar)' },
