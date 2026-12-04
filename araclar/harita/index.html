@@ -214,6 +214,7 @@
         <div class="hr-kapsam">
           <div class="hr-bar">
             <button type="button" class="btn btn--primary" id="ktg-yeni">Yeni</button>
+            <label class="sr-only" for="ktg-kategori">Kategori</label><select id="ktg-kategori"></select>
             <label class="sr-only" for="ktg-stil">Çizim stili</label><select id="ktg-stil">
               <option value="parsomen" selected>Parşömen</option>
               <option value="blueprint">Blueprint</option>
@@ -236,6 +237,7 @@
             <label class="hr-chk" id="ktg-esya-alan" for="ktg-esya" hidden><input type="checkbox" id="ktg-esya" checked> Eşyalar</label>
             <label class="sr-only" for="ktg-seed">Tohum</label><input type="text" id="ktg-seed" placeholder="#Tohum">
             <span class="hr-bos"></span>
+            <button type="button" class="btn btn--secondary" id="ktg-vtt" title="Bu haritayı Mini-VTT token ve Savaş Sisi sahnesine aktar">VTT'de Oyna</button>
             <button type="button" class="btn btn--secondary" id="ktg-png">PNG</button>
             <button type="button" class="btn btn--secondary" id="ktg-svg">SVG</button>
             <button type="button" class="btn btn--secondary" id="ktg-yazdir">Yazdır</button>
@@ -272,7 +274,7 @@
 </footer>
 <script type="module">
 import { generateTopDownMap, INDOOR_THEMES } from '../../assets/tools/map.js';
-import { kartografiUret } from '../../assets/tools/kartografi.js';
+import { kartografiUret, MOD_KATEGORILER } from '../../assets/tools/kartografi.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const TEMALAR = [['dungeon', 'Zindan'], ['cave', 'Mağara'], ['castle', 'Kale'], ['tavern', 'Han / Taverna'], ['forest', 'Orman'], ['canyon', 'Kanyon'], ['ruins', 'Harabeler'], ['mountain', 'Dağ Geçidi'], ['coast', 'Sahil Koyu'], ['swamp', 'Bataklık'], ['town', 'Şehir Meydanı'], ['ship', 'Korsan Gemisi']];
@@ -368,6 +370,7 @@ function ktgCiz(yeniSeed) {
     seed,
     stil: $('ktg-stil').value,
     boyut: $('ktg-boyut').value,
+    kategori: $('ktg-kategori').value || 'rastgele',
     gorunum: $('ktg-gorunum').value,
     kat: $('ktg-kat').value,
     esya: $('ktg-esya').checked,
@@ -392,6 +395,8 @@ function modSec(mod) {
   $('harita-vtt-panel').hidden = !vttMi;
   $('kartografi-panel').hidden = vttMi;
   if (!vttMi) {
+    const kats = MOD_KATEGORILER[mod] || [['rastgele', 'Rastgele']];
+    $('ktg-kategori').innerHTML = kats.map(([k, ad]) => `<option value="${k}">${esc(ad)}</option>`).join('');
     $('ktg-boyut').hidden = !['zindan', 'sehir', 'koy', 'bina'].includes(mod);
     $('ktg-gorunum').hidden = mod !== 'magara';
     $('ktg-kat').hidden = mod !== 'bina';
@@ -402,8 +407,26 @@ function modSec(mod) {
 
 sekmeler.forEach((b) => b.addEventListener('click', () => modSec(b.dataset.mod)));
 $('ktg-yeni').addEventListener('click', () => ktgCiz(true));
-['ktg-stil', 'ktg-boyut', 'ktg-gorunum', 'ktg-kat', 'ktg-esya'].forEach((id) => {
+['ktg-kategori', 'ktg-stil', 'ktg-boyut', 'ktg-gorunum', 'ktg-kat', 'ktg-esya'].forEach((id) => {
   $(id)?.addEventListener('change', () => ktgCiz(false));
+});
+$('ktg-vtt').addEventListener('click', () => {
+  if (!sonKtg) return;
+  const blob = new Blob([sonKtg.svg], { type: 'image/svg+xml;charset=utf-8' });
+  const u = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = 1400; c.height = 924;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(u);
+    const pngUrl = c.toDataURL('image/png');
+    $('harita-kart').innerHTML = `<img class="harita-img" src="${pngUrl}" alt="${esc(sonKtg.baslik)} (Mini-VTT)" width="1400" height="924">`;
+    $('indir').href = pngUrl; $('indir').download = 'vtt-' + aktifMod + '-' + sonKtg.seed + '.png'; $('indir').hidden = false;
+    $('durum').textContent = sonKtg.baslik + ' · Mini-VTT sahnesine aktarıldı';
+    modSec('vtt');
+  };
+  img.onerror = () => URL.revokeObjectURL(u);
+  img.src = u;
 });
 $('ktg-seed').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ktgCiz(false); } });
 $('ktg-yazdir').addEventListener('click', () => window.print());
