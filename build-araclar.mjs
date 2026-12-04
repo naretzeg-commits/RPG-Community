@@ -700,48 +700,29 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
       <div class="section-head">
         <h2 id="katalog-h">Tüm araçlar.</h2>
       </div>
-      <details class="ui ui-panel" id="arac-secici" style="margin-bottom: var(--s-4);">
-        <summary style="cursor:pointer;font-weight:600;">Kararsız mısın? 2 soruda sana en uygun 3 aracı seçelim</summary>
-        <div style="margin-top: var(--s-3);">
-          <form id="secici-form" class="form" novalidate>
-            <div class="field"><label for="sc-rol">Rolüm</label>
-              <select id="sc-rol">
-                <option value="gm">Oyun Yöneticisi (GM)</option>
-                <option value="oyuncu">Oyuncu / Yeni Başlayan</option>
-                <option value="yazili">Text RP Yöneticisi</option>
-                <option value="kulup">Kulüp / Topluluk Yöneticisi</option>
-              </select></div>
-            <div class="field"><label for="sc-hedef">Şu an ne yapıyorum?</label>
-              <select id="sc-hedef">
-                <option value="hizli">Bu akşam oyun var, hızlı hazırlık</option>
-                <option value="baslangic">İlk kez başlıyorum / öğreniyorum</option>
-                <option value="cikti">A4 çıktı veya görsel hazırlıyorum</option>
-                <option value="evren">Evren, hikâye veya kampanya kuruyorum</option>
-              </select></div>
-          </form>
-          <div class="btn-row" id="sc-sonuc" style="margin-top: var(--s-3);" aria-live="polite"></div>
+      <div class="kat-bar">
+        <div class="btn-row" id="kat-sekmeler" role="tablist" aria-label="Araç kategorileri">
+          <button type="button" class="btn btn--primary" data-kat-sec="baslangic" role="tab" aria-selected="true">Yeni Başlayan &amp; Oyuncu</button>
+          <button type="button" class="btn btn--secondary" data-kat-sec="gm" role="tab" aria-selected="false">GM &amp; Masa Hazırlığı</button>
+          <button type="button" class="btn btn--secondary" data-kat-sec="yazili" role="tab" aria-selected="false">Text RP</button>
+          <button type="button" class="btn btn--secondary" data-kat-sec="kulup" role="tab" aria-selected="false">Kulüp &amp; Yedekleme</button>
+          <button type="button" class="btn btn--secondary" data-kat-sec="tumu" role="tab" aria-selected="false">Tümü</button>
         </div>
-      </details>
-      <form id="katalog-suz-form" class="form" style="margin-bottom: var(--s-3);" novalidate>
-        <div class="field field--full"><label for="kat-ara">Tüm araçlar içinde anında ara</label>
-          <input id="kat-ara" type="search" autocomplete="off" placeholder="Örn. ilk oyun, büyü, harita, npc, hazine, pathfinder, kulüp"></div>
-      </form>
-      <div class="btn-row" id="kat-sekmeler" role="tablist" aria-label="Araç kategorileri" style="margin-bottom: var(--s-4);">
-        <button type="button" class="btn btn--primary" data-kat-sec="baslangic" role="tab" aria-selected="true">Yeni Başlayan &amp; Oyuncu</button>
-        <button type="button" class="btn btn--secondary" data-kat-sec="gm" role="tab" aria-selected="false">GM &amp; Masa Hazırlığı</button>
-        <button type="button" class="btn btn--secondary" data-kat-sec="yazili" role="tab" aria-selected="false">Text RP</button>
-        <button type="button" class="btn btn--secondary" data-kat-sec="kulup" role="tab" aria-selected="false">Kulüp &amp; Yedekleme</button>
-        <button type="button" class="btn btn--secondary" data-kat-sec="tumu" role="tab" aria-selected="false">Tümünü Göster</button>
+        <form id="katalog-suz-form" class="kat-bar__ara" novalidate>
+          <label for="kat-ara" class="sr-only">Araç ara</label>
+          <input id="kat-ara" type="search" autocomplete="off" placeholder="Araç ara (büyü, harita, npc...)">
+        </form>
       </div>
       <div id="favori-araclar" style="margin-bottom: var(--s-4);" hidden>
-        <p class="t-small muted" style="margin-bottom: var(--s-2);">Sabitlediğin favori araçlar (tarayıcı belleğinden):</p>
+        <p class="t-small muted" style="margin-bottom: var(--s-2);">Sabitlediğin favori araçlar:</p>
         <div class="btn-row" id="favori-araclar-liste"></div>
       </div>
-      <div id="son-araclar" style="margin-bottom: var(--s-4);" hidden>
-        <p class="t-small muted" style="margin-bottom: var(--s-2);">Son kullandığın araçlar (tarayıcı belleğinden):</p>
-        <div class="btn-row" id="son-araclar-liste"></div>
-      </div>
       <style>
+        .kat-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: 14px; background: var(--surface, rgba(255,255,255,.03)); margin-bottom: var(--s-4); }
+        .kat-bar .btn-row { gap: 8px; }
+        .kat-bar__ara { flex: 1 1 240px; max-width: 320px; }
+        .kat-bar__ara input { width: 100%; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line, rgba(255,255,255,.18)); background: var(--paper, #121212); color: inherit; font: inherit; font-size: 14px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
                 .arac-vitrin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: var(--s-5); }
         @media (max-width: 900px) { .arac-vitrin { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 560px) { .arac-vitrin { grid-template-columns: 1fr; } }
