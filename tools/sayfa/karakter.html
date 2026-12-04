@@ -1,3 +1,19 @@
+  <style>
+    .kk-ekgrup{padding:12px 14px;border:1px solid var(--line,rgba(255,255,255,.13));border-radius:10px;background:rgba(255,255,255,.025);margin-bottom:10px;display:grid;gap:6px}
+    .kk-ekgrup__b{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#9f9b95);margin:0 0 2px}
+    .kk-kutu:has(input:disabled){opacity:.42;cursor:not-allowed;text-decoration:line-through}
+    .kk-modal{position:fixed;inset:0;z-index:9985;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+    .kk-modal.acik{display:flex}
+    .kk-modal__ic{width:min(880px,100%);max-height:calc(100svh - 36px);overflow-y:auto;background:var(--paper,#141414);color:var(--ink,#f6f4f0);border:1px solid var(--line,rgba(255,255,255,.16));border-radius:16px;padding:22px 24px}
+    .kk-modal__ust{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line,rgba(255,255,255,.12))}
+    @media print{
+      .span-5.prose,#kk-kayitli-b,#kk-kayitli,.kk-portre-kutu,.kk-modal{display:none!important}
+      .grid.grid--top{display:block!important}
+      .span-7{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+      #kk-kart .kk-kagit{border:1.5px solid #222!important;padding:10mm!important;margin:0!important;box-shadow:none!important;page-break-inside:auto!important}
+      #kk-kart .statblock__scores{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:6px!important}
+    }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -36,12 +52,25 @@
         <div class="span-7">
           <div id="kk-kart" aria-live="polite"></div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
-            <button class="btn btn--primary" type="button" id="kk-ai-oyna">AI Roleplay'de Oyna</button>
-            <button class="btn btn--secondary" type="button" id="kk-yazdir">A4 yazdır</button>
+            <button class="btn btn--primary" type="button" id="kk-onizle">Karakter Kâğıdını Görüntüle</button>
+            <button class="btn btn--secondary" type="button" id="kk-ai-oyna">AI Roleplay'de Oyna</button>
+            <button class="btn btn--secondary" type="button" id="kk-yazdir">A4 / PDF Yazdır</button>
             <button class="btn btn--secondary" type="button" id="kk-kopya">Metni kopyala</button>
             <button class="btn btn--secondary" type="button" id="kk-kaydet">Tarayıcıya kaydet</button>
             <button class="btn btn--secondary" type="button" id="kk-json">JSON indir</button>
             <label class="btn btn--secondary kk-yukle" for="kk-dosya">JSON yükle</label><input id="kk-dosya" type="file" accept="application/json,.json" hidden>
+          </div>
+          <div class="kk-modal" id="kk-modal" role="dialog" aria-modal="true" aria-label="Karakter Kâğıdı Önizleme">
+            <div class="kk-modal__ic">
+              <div class="kk-modal__ust">
+                <h2 style="margin:0;font-size:1.2rem;">Karakter Kâğıdı</h2>
+                <div class="btn-row">
+                  <button type="button" class="btn btn--primary" id="kk-modal-yazdir">A4 / PDF Yazdır</button>
+                  <button type="button" class="btn btn--secondary" id="kk-modal-kapat">Kapat ×</button>
+                </div>
+              </div>
+              <div id="kk-modal-govde"></div>
+            </div>
           </div>
           <p class="form__status" role="status" id="kk-durum"></p>
           <h2 class="t-h3" id="kk-kayitli-b">Kayıtlı karakterler</h2>

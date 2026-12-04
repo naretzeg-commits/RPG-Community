@@ -906,7 +906,8 @@ async function aiGonder(metin) {
   aiGecmis.push({ rol: 'user', metin });
   aiLogCiz();
   $('ai-gonder').disabled = true;
-  $('ai-durum').textContent = 'AI GM sahneyi yazıyor...';
+  const durumYaz = (m) => { if ($('ai-durum')) $('ai-durum').textContent = m; if ($('ai-sohbet-durum')) $('ai-sohbet-durum').textContent = m; };
+  durumYaz('AI GM sahneyi yazıyor...');
   try {
     const sistemTalimati = sistemTalimatiKur({
       sistemId: $('ai-sistem').value,
@@ -918,11 +919,11 @@ async function aiGonder(metin) {
     aiKaydet();
     aiLogCiz();
     sesliOku(yanit);
-    $('ai-durum').textContent = 'Sıra sende.';
+    durumYaz('Sıra sende.');
   } catch (err) {
     aiGecmis.pop();
     aiLogCiz();
-    $('ai-durum').textContent = `Hata: ${err.message}`;
+    durumYaz(`Hata: ${err.message}`);
   } finally {
     $('ai-gonder').disabled = false;
   }

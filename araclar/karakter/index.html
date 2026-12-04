@@ -97,6 +97,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/karakter/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -125,6 +126,22 @@
   </div>
 </header>
 <main id="top">
+  <style>
+    .kk-ekgrup{padding:12px 14px;border:1px solid var(--line,rgba(255,255,255,.13));border-radius:10px;background:rgba(255,255,255,.025);margin-bottom:10px;display:grid;gap:6px}
+    .kk-ekgrup__b{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#9f9b95);margin:0 0 2px}
+    .kk-kutu:has(input:disabled){opacity:.42;cursor:not-allowed;text-decoration:line-through}
+    .kk-modal{position:fixed;inset:0;z-index:9985;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+    .kk-modal.acik{display:flex}
+    .kk-modal__ic{width:min(880px,100%);max-height:calc(100svh - 36px);overflow-y:auto;background:var(--paper,#141414);color:var(--ink,#f6f4f0);border:1px solid var(--line,rgba(255,255,255,.16));border-radius:16px;padding:22px 24px}
+    .kk-modal__ust{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line,rgba(255,255,255,.12))}
+    @media print{
+      .span-5.prose,#kk-kayitli-b,#kk-kayitli,.kk-portre-kutu,.kk-modal{display:none!important}
+      .grid.grid--top{display:block!important}
+      .span-7{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+      #kk-kart .kk-kagit{border:1.5px solid #222!important;padding:10mm!important;margin:0!important;box-shadow:none!important;page-break-inside:auto!important}
+      #kk-kart .statblock__scores{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:6px!important}
+    }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sahne/vampire-beyoglu.jpg" alt="D&amp;D 5e karakter oluşturucu: 1. seviye, SRD | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:John_Atkinson_Grimshaw_-_Liverpool_Quay_by_Moonlight_(1887).jpg" target="_blank" rel="noopener">John Atkinson Grimshaw</a></figcaption></figure>
@@ -164,12 +181,25 @@
         <div class="span-7">
           <div id="kk-kart" aria-live="polite"></div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
-            <button class="btn btn--primary" type="button" id="kk-ai-oyna">AI Roleplay'de Oyna</button>
-            <button class="btn btn--secondary" type="button" id="kk-yazdir">A4 yazdır</button>
+            <button class="btn btn--primary" type="button" id="kk-onizle">Karakter Kâğıdını Görüntüle</button>
+            <button class="btn btn--secondary" type="button" id="kk-ai-oyna">AI Roleplay'de Oyna</button>
+            <button class="btn btn--secondary" type="button" id="kk-yazdir">A4 / PDF Yazdır</button>
             <button class="btn btn--secondary" type="button" id="kk-kopya">Metni kopyala</button>
             <button class="btn btn--secondary" type="button" id="kk-kaydet">Tarayıcıya kaydet</button>
             <button class="btn btn--secondary" type="button" id="kk-json">JSON indir</button>
             <label class="btn btn--secondary kk-yukle" for="kk-dosya">JSON yükle</label><input id="kk-dosya" type="file" accept="application/json,.json" hidden>
+          </div>
+          <div class="kk-modal" id="kk-modal" role="dialog" aria-modal="true" aria-label="Karakter Kâğıdı Önizleme">
+            <div class="kk-modal__ic">
+              <div class="kk-modal__ust">
+                <h2 style="margin:0;font-size:1.2rem;">Karakter Kâğıdı</h2>
+                <div class="btn-row">
+                  <button type="button" class="btn btn--primary" id="kk-modal-yazdir">A4 / PDF Yazdır</button>
+                  <button type="button" class="btn btn--secondary" id="kk-modal-kapat">Kapat ×</button>
+                </div>
+              </div>
+              <div id="kk-modal-govde"></div>
+            </div>
           </div>
           <p class="form__status" role="status" id="kk-durum"></p>
           <h2 class="t-h3" id="kk-kayitli-b">Kayıtlı karakterler</h2>
@@ -231,10 +261,11 @@ function secenekleriKur() {
   $('kk-serbest-set').hidden = !irk.serbest;
   $('kk-ek-set').hidden = !irk.ekBeceri;
   $('kk-ozel-set').hidden = $('kk-gecmis').value !== 'ozel';
-  // Ekipman: her grup bir radyo grubu, ilk seçenek varsayılan
+  // Ekipman: her grup ayrı çerçevede bir radyo grubu, ilk seçenek varsayılan
   const ek = EKIPMAN[sinif.id];
   $('kk-ekipman').innerHTML = (ek.sabit.length ? `<p class="t-small muted">Her zaman: ${esc(ek.sabit.map((x) => x.metin).join('; '))}.</p>` : '')
-    + ek.secimler.map((grup, i) => `<div class="kk-ekgrup" role="radiogroup" aria-label="Ekipman seçimi ${i + 1}">${grup.map((x, j) => `<label class="kk-kutu"><input type="radio" name="ek${i}" value="${j}"${j === 0 ? ' checked' : ''}> ${esc(x.metin)}</label>`).join('')}</div>`).join('');
+    + ek.secimler.map((grup, i) => `<div class="kk-ekgrup" role="radiogroup" aria-label="Ekipman seçimi ${i + 1}"><p class="kk-ekgrup__b">Seçim ${i + 1} (birini seç)</p>${grup.map((x, j) => `<label class="kk-kutu"><input type="radio" name="ek${i}" value="${j}"${j === 0 ? ' checked' : ''}> ${esc(x.metin)}</label>`).join('')}</div>`).join('');
+  beceriCakismaGuncelle();
   // Büyüler: yalnızca rehberde yeterli büyü listesi olan sınıflar için
   const spec = sinif.buyu ? { ...sinif.buyu, hazirla: sinif.buyu.hazirla ? 3 : null } : null;
   const sec = spec ? buyuSecenekleri(sinif.id, spec) : null;
@@ -278,6 +309,24 @@ function ciz() {
   $('kk-kart').innerHTML = portre + karakterHtml(son);
 }
 
+function beceriCakismaGuncelle() {
+  const gecmisSabit = $('kk-gecmis').value === 'acolyte' ? new Set(['İç Görü', 'Din']) : new Set();
+  const sbSecili = new Set(secili('sb'));
+  const obSecili = new Set(secili('ob'));
+  for (const inp of document.querySelectorAll('input[name="ob"]')) {
+    const kilitli = sbSecili.has(inp.value) || gecmisSabit.has(inp.value);
+    if (kilitli && inp.checked) { inp.checked = false; obSecili.delete(inp.value); }
+    inp.disabled = kilitli;
+    if (inp.parentElement) inp.parentElement.title = kilitli ? 'Bu beceri zaten sınıf veya geçmişten seçili' : '';
+  }
+  for (const inp of document.querySelectorAll('input[name="eb"]')) {
+    const kilitli = sbSecili.has(inp.value) || obSecili.has(inp.value) || gecmisSabit.has(inp.value);
+    if (kilitli && inp.checked) inp.checked = false;
+    inp.disabled = kilitli;
+    if (inp.parentElement) inp.parentElement.title = kilitli ? 'Bu beceri zaten yukarıda seçili' : '';
+  }
+}
+
 // Seçim sınırı: dolu gruplarda fazladan kutu işaretlenemez
 $('kk-form').addEventListener('change', (e) => {
   const t = e.target;
@@ -289,8 +338,19 @@ $('kk-form').addEventListener('change', (e) => {
     secenekleriKur();
     if (t.id === 'kk-sinif') puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value)));
   }
+  beceriCakismaGuncelle();
   ciz();
 });
+
+$('kk-onizle')?.addEventListener('click', () => {
+  if (!son) return;
+  $('kk-modal-govde').innerHTML = $('kk-kart').innerHTML;
+  $('kk-modal').classList.add('acik');
+});
+$('kk-modal-kapat')?.addEventListener('click', () => $('kk-modal').classList.remove('acik'));
+$('kk-modal-yazdir')?.addEventListener('click', () => { $('kk-modal').classList.remove('acik'); window.print(); });
+$('kk-modal')?.addEventListener('click', (e) => { if (e.target === $('kk-modal')) $('kk-modal').classList.remove('acik'); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('kk-modal')?.classList.remove('acik'); });
 $('kk-form').addEventListener('input', ciz);
 $('kk-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
 let zarHavuzu = [];

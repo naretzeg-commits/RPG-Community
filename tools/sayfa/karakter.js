@@ -33,10 +33,11 @@ function secenekleriKur() {
   $('kk-serbest-set').hidden = !irk.serbest;
   $('kk-ek-set').hidden = !irk.ekBeceri;
   $('kk-ozel-set').hidden = $('kk-gecmis').value !== 'ozel';
-  // Ekipman: her grup bir radyo grubu, ilk seçenek varsayılan
+  // Ekipman: her grup ayrı çerçevede bir radyo grubu, ilk seçenek varsayılan
   const ek = EKIPMAN[sinif.id];
   $('kk-ekipman').innerHTML = (ek.sabit.length ? `<p class="t-small muted">Her zaman: ${esc(ek.sabit.map((x) => x.metin).join('; '))}.</p>` : '')
-    + ek.secimler.map((grup, i) => `<div class="kk-ekgrup" role="radiogroup" aria-label="Ekipman seçimi ${i + 1}">${grup.map((x, j) => `<label class="kk-kutu"><input type="radio" name="ek${i}" value="${j}"${j === 0 ? ' checked' : ''}> ${esc(x.metin)}</label>`).join('')}</div>`).join('');
+    + ek.secimler.map((grup, i) => `<div class="kk-ekgrup" role="radiogroup" aria-label="Ekipman seçimi ${i + 1}"><p class="kk-ekgrup__b">Seçim ${i + 1} (birini seç)</p>${grup.map((x, j) => `<label class="kk-kutu"><input type="radio" name="ek${i}" value="${j}"${j === 0 ? ' checked' : ''}> ${esc(x.metin)}</label>`).join('')}</div>`).join('');
+  beceriCakismaGuncelle();
   // Büyüler: yalnızca rehberde yeterli büyü listesi olan sınıflar için
   const spec = sinif.buyu ? { ...sinif.buyu, hazirla: sinif.buyu.hazirla ? 3 : null } : null;
   const sec = spec ? buyuSecenekleri(sinif.id, spec) : null;
@@ -80,6 +81,24 @@ function ciz() {
   $('kk-kart').innerHTML = portre + karakterHtml(son);
 }
 
+function beceriCakismaGuncelle() {
+  const gecmisSabit = $('kk-gecmis').value === 'acolyte' ? new Set(['İç Görü', 'Din']) : new Set();
+  const sbSecili = new Set(secili('sb'));
+  const obSecili = new Set(secili('ob'));
+  for (const inp of document.querySelectorAll('input[name="ob"]')) {
+    const kilitli = sbSecili.has(inp.value) || gecmisSabit.has(inp.value);
+    if (kilitli && inp.checked) { inp.checked = false; obSecili.delete(inp.value); }
+    inp.disabled = kilitli;
+    if (inp.parentElement) inp.parentElement.title = kilitli ? 'Bu beceri zaten sınıf veya geçmişten seçili' : '';
+  }
+  for (const inp of document.querySelectorAll('input[name="eb"]')) {
+    const kilitli = sbSecili.has(inp.value) || obSecili.has(inp.value) || gecmisSabit.has(inp.value);
+    if (kilitli && inp.checked) inp.checked = false;
+    inp.disabled = kilitli;
+    if (inp.parentElement) inp.parentElement.title = kilitli ? 'Bu beceri zaten yukarıda seçili' : '';
+  }
+}
+
 // Seçim sınırı: dolu gruplarda fazladan kutu işaretlenemez
 $('kk-form').addEventListener('change', (e) => {
   const t = e.target;
@@ -91,8 +110,19 @@ $('kk-form').addEventListener('change', (e) => {
     secenekleriKur();
     if (t.id === 'kk-sinif') puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value)));
   }
+  beceriCakismaGuncelle();
   ciz();
 });
+
+$('kk-onizle')?.addEventListener('click', () => {
+  if (!son) return;
+  $('kk-modal-govde').innerHTML = $('kk-kart').innerHTML;
+  $('kk-modal').classList.add('acik');
+});
+$('kk-modal-kapat')?.addEventListener('click', () => $('kk-modal').classList.remove('acik'));
+$('kk-modal-yazdir')?.addEventListener('click', () => { $('kk-modal').classList.remove('acik'); window.print(); });
+$('kk-modal')?.addEventListener('click', (e) => { if (e.target === $('kk-modal')) $('kk-modal').classList.remove('acik'); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('kk-modal')?.classList.remove('acik'); });
 $('kk-form').addEventListener('input', ciz);
 $('kk-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
 let zarHavuzu = [];

@@ -6,7 +6,7 @@ export const AI_SAGLAYICILAR = {
   gemini: {
     id: 'gemini',
     ad: 'Google Gemini Flash (Ücretsiz · 1M Token Tam Hafıza)',
-    model: 'gemini-3.8-flash',
+    model: 'gemini-2.5-flash',
     keyIpucu: 'AIza... (aistudio.google.com ücretsiz anahtar)',
   },
   groq: {
@@ -94,28 +94,41 @@ function hataMesaji(ad, durum, ham) {
   return `${ad} hatası (${durum}): ${(msg || ham || 'Bilinmeyen hata').slice(0, 140)}`;
 }
 
-const GEMINI_YEDEKLER = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest'];
+const GEMINI_YEDEKLER = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-flash-latest'];
 let aktifGeminiModel = GEMINI_YEDEKLER[0];
+
+async function fetchZamanli(url, opts, ms = 28000) {
+  const ac = new AbortController();
+  const t = setTimeout(() => ac.abort(), ms);
+  try {
+    return await fetch(url, { ...opts, signal: ac.signal });
+  } catch (e) {
+    if (e?.name === 'AbortError') throw new Error('Sunucu 28 saniyede yanıt vermedi (zaman aşımı). Tekrar dene veya Groq (Ücretsiz) seç.');
+    throw e;
+  } finally {
+    clearTimeout(t);
+  }
+}
 
 async function geminiModellerBul(anahtar) {
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(anahtar)}`);
+    const r = await fetchZamanli(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(anahtar)}`, {}, 10000);
     if (!r.ok) return [];
     const d = await r.json();
     return (d.models || [])
       .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
       .map((m) => String(m.name || '').replace(/^models\//, ''))
-      .filter((n) => /^gemini-.*flash/i.test(n) && !/image|tts|audio|live|computer|robotics/i.test(n))
+      .filter((n) => /^gemini-.*flash/i.test(n) && !/image|tts|audio|live|computer|robotics|thinking/i.test(n))
       .sort().reverse();
   } catch { return []; }
 }
 
 async function geminiIstek(model, anahtar, body) {
-  return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(anahtar)}`, {
+  return fetchZamanli(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(anahtar)}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
-  });
+  }, 28000);
 }
 
 export async function aiYanitAl({ saglayici, anahtar, workerUrl, sistemTalimati, gecmis }) {
@@ -139,25 +152,36 @@ export async function aiYanitAl({ saglayici, anahtar, workerUrl, sistemTalimati,
     const body = {
       system_instruction: { parts: [{ text: sistemTalimati }] },
       contents,
-      generationConfig: { temperature: 0.85, maxOutputTokens: 700 },
+      generationConfig: { temperature: 0.85, maxOutputTokens: 1200 },
     };
     const adaylar = [...new Set([aktifGeminiModel, ...GEMINI_YEDEKLER])];
     let r = null;
     for (let i = 0; i < adaylar.length; i++) {
-      r = await geminiIstek(adaylar[i], anahtar, body);
-      if (r.ok) { aktifGeminiModel = adaylar[i]; break; }
-      if (r.status !== 404 && r.status !== 503) break;
+      const mAd = adaylar[i];
+      const istekGovde = /^gemini-2\.5/.test(mAd)
+        ? { ...body, generationConfig: { ...body.generationConfig, thinkingConfig: { thinkingBudget: 0 } } }
+        : body;
+      r = await geminiIstek(mAd, anahtar, istekGovde);
+      if (r.ok) { aktifGeminiModel = mAd; break; }
+      if (r.status === 400 && /^gemini-2\.5/.test(mAd)) {
+        r = await geminiIstek(mAd, anahtar, body);
+        if (r.ok) { aktifGeminiModel = mAd; break; }
+      }
+      if (r.status !== 404 && r.status !== 503 && r.status !== 429) break;
       if (i === adaylar.length - 1) {
         const kesif = (await geminiModellerBul(anahtar)).filter((m) => !adaylar.includes(m));
         if (kesif[0]) adaylar.push(kesif[0]);
       }
     }
-    if (!r.ok) {
-      const err = await r.text().catch(() => '');
-      throw new Error(hataMesaji('Gemini', r.status, err));
+    if (!r || !r.ok) {
+      const err = r ? await r.text().catch(() => '') : '';
+      throw new Error(hataMesaji('Gemini', r?.status || 0, err));
     }
     const d = await r.json();
-    return d.candidates?.[0]?.content?.parts?.[0]?.text || 'Gemini boş yanıt döndürdü.';
+    const parts = d.candidates?.[0]?.content?.parts || [];
+    const metin = parts.filter((p) => !p.thought && typeof p.text === 'string').map((p) => p.text).join('\n').trim();
+    if (!metin) throw new Error('Gemini boş veya filtrelenmiş yanıt döndürdü; hamleni biraz farklı yazıp tekrar dene.');
+    return metin;
   }
   const cfg = AI_SAGLAYICILAR[saglayici];
   if (!cfg?.url) throw new Error('Geçersiz sağlayıcı.');

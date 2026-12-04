@@ -49,6 +49,16 @@ function cantaSenkron(buyuObj, ekleMi) {
   dispatchEvent(new Event('storage'));
 }
 
+const SINIF_SINIR = {
+  Ozan: 6, Büyücü: 9, Rahip: 7, Druid: 6, Sihirbaz: 6, Büyübağlı: 4, Paladin: 4, Korucu: 4,
+};
+
+function aktifSinir() {
+  if (!$('bu-sinirla')?.checked) return null;
+  const s = $('bu-sinif')?.value;
+  return s && SINIF_SINIR[s] ? SINIF_SINIR[s] : null;
+}
+
 function toggleBuyu(ad) {
   const b = BUYULER.find((x) => x.en === ad);
   if (!b) return;
@@ -58,9 +68,14 @@ function toggleBuyu(ad) {
     cantaSenkron(b, false);
     durum(`${b.tr} listeden ve sepetten çıkarıldı.`);
   } else {
+    const sinir = aktifSinir();
+    if (sinir && secili.length >= sinir) {
+      durum(`${$('bu-sinif').value} için başlangıç sınırı (${sinir} büyü) doldu. Önce bir büyü çıkar veya "Sınıf büyü sınırını uygula" kutusunu kaldır.`);
+      return;
+    }
     secili.push(ad);
     cantaSenkron(b, true);
-    durum(`${b.tr} listene ve üstteki sepete eklendi.`);
+    durum(`${b.tr} listene ve üstteki sepete eklendi.${sinir ? ` (${secili.length}/${sinir})` : ''}`);
   }
   sakla();
   ciz();

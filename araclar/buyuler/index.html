@@ -97,6 +97,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/buyuler/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -172,6 +173,7 @@
           <select id="bu-sinif"></select></div>
         <div class="field"><label for="bu-odak"><input type="checkbox" id="bu-odak"> Yalnızca odaklanma (Concentration)</label></div>
         <div class="field"><label for="bu-rituel"><input type="checkbox" id="bu-rituel"> Yalnızca ritüel (Ritual)</label></div>
+        <div class="field"><label for="bu-sinirla"><input type="checkbox" id="bu-sinirla" checked> Sınıf büyü sınırını uygula</label></div>
       </form>
       <div class="grid grid--top" style="margin-top: var(--s-5);">
         <div class="span-7 rapor-araclar">
@@ -260,6 +262,16 @@ function cantaSenkron(buyuObj, ekleMi) {
   dispatchEvent(new Event('storage'));
 }
 
+const SINIF_SINIR = {
+  Ozan: 6, Büyücü: 9, Rahip: 7, Druid: 6, Sihirbaz: 6, Büyübağlı: 4, Paladin: 4, Korucu: 4,
+};
+
+function aktifSinir() {
+  if (!$('bu-sinirla')?.checked) return null;
+  const s = $('bu-sinif')?.value;
+  return s && SINIF_SINIR[s] ? SINIF_SINIR[s] : null;
+}
+
 function toggleBuyu(ad) {
   const b = BUYULER.find((x) => x.en === ad);
   if (!b) return;
@@ -269,9 +281,14 @@ function toggleBuyu(ad) {
     cantaSenkron(b, false);
     durum(`${b.tr} listeden ve sepetten çıkarıldı.`);
   } else {
+    const sinir = aktifSinir();
+    if (sinir && secili.length >= sinir) {
+      durum(`${$('bu-sinif').value} için başlangıç sınırı (${sinir} büyü) doldu. Önce bir büyü çıkar veya "Sınıf büyü sınırını uygula" kutusunu kaldır.`);
+      return;
+    }
     secili.push(ad);
     cantaSenkron(b, true);
-    durum(`${b.tr} listene ve üstteki sepete eklendi.`);
+    durum(`${b.tr} listene ve üstteki sepete eklendi.${sinir ? ` (${secili.length}/${sinir})` : ''}`);
   }
   sakla();
   ciz();

@@ -39,7 +39,7 @@ export const BUYULER = [
   { en: 'Pass without Trace', tr: 'İz Bırakmadan Geçiş', sev: 2, sinif: ['Druid', 'Korucu'], odak: true, rituel: false, ozet: '9 m içindeki müttefiklere 1 saat boyunca Gizlilik testlerinde +10 bonus.' },
   { en: 'Web', tr: 'Örümcek Ağı', sev: 2, sinif: ['Büyücü', 'Sihirbaz'], odak: true, rituel: false, ozet: '6 m küpte yapışkan ağ örer; ÇEV kurtarması başarısız olanlar kısıtlanır.' },
   { en: 'Shatter', tr: 'Parçalama', sev: 2, sinif: ['Büyücü', 'Ozan', 'Sihirbaz', 'Büyübağlı'], odak: false, rituel: false, ozet: '3 m yarıçaplı kürede DAY kurtarması başarısızsa 3d8 gök gürültüsü hasarı.' },
-  { en: 'Lesser Restoration', tr: 'Küçük İyileştirme', sev: 2, sinif: ['Rahip', 'Ozan', 'Druid', 'Paladin', 'Korucu'], odak: false, rituel: false, ozet: 'Dokunulan canlıdan bir hastalık ya da körlük, sağırlık, felç, zehirlenme durumunu kaldırır.' },
+  { en: 'Lesser Restoration', tr: 'Küçük Yenilenme', sev: 2, sinif: ['Rahip', 'Ozan', 'Druid', 'Paladin', 'Korucu'], odak: false, rituel: false, ozet: 'Dokunulan canlıdan bir hastalık ya da körlük, sağırlık, felç, zehirlenme durumunu kaldırır (can puanı yenilemez).' },
 
   // 3. Seviye
   { en: 'Fireball', tr: 'Ateş Topu', sev: 3, sinif: ['Büyücü', 'Sihirbaz'], odak: false, rituel: false, ozet: '45 m menzil, 6 m yarıçaplı kürede ÇEV kurtarması başarısızsa 8d6 ateş hasarı.' },
