@@ -164,34 +164,32 @@ const KART_KARTLAR = [
 ];
 
 const haritaHubGovde = `  <style>
-    .arc-ust{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px}
-    .arc-ust h1{font-size:clamp(26px,3vw,34px);margin:0}
-    .arc-ust p{margin:0;color:var(--p-muted);font-size:15px}
-    .arc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
-    .arc-kart{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--p-ink);background:var(--p-surface);border:1px solid var(--p-line);border-radius:var(--r-lg);padding:10px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-    .arc-kart:hover{transform:translateY(-4px);border-color:var(--p-accent);box-shadow:0 12px 28px rgba(0,0,0,.38)}
-    .arc-cerceve{position:relative;aspect-ratio:1000/660;border-radius:var(--r-md);overflow:hidden;background:#f4ecd8;border:2px solid rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+    .arc-baslik{text-align:center;margin:0 0 28px}
+    .arc-baslik h1{font-family:Georgia,serif;font-size:clamp(28px,3.4vw,40px);color:#e8dfc8;letter-spacing:.02em;margin:0 0 6px}
+    .arc-baslik p{margin:0;color:var(--p-muted);font-size:14px}
+    .arc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,245px));justify-content:center;gap:24px}
+    .arc-kart{position:relative;display:flex;flex-direction:column;text-decoration:none;background:#e4dfd1;color:#241c15;border-radius:14px;padding:11px 11px 12px;box-shadow:0 12px 28px rgba(0,0,0,.52),inset 0 0 0 1px rgba(255,255,255,.45);transition:transform .2s ease,box-shadow .2s ease}
+    .arc-kart:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 38px rgba(0,0,0,.68),0 0 0 2px var(--p-accent)}
+    .arc-cerceve{position:relative;aspect-ratio:2/3;border-radius:7px;overflow:hidden;background:#f4ecd8;border:1.6px solid #2b231b;box-shadow:inset 0 0 18px rgba(43,35,27,.18)}
     .arc-cerceve svg,.arc-cerceve img{display:block;width:100%;height:100%;object-fit:cover}
-    .arc-bilgi{padding:12px 6px 4px}
-    .arc-bilgi h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;justify-content:space-between;color:var(--p-ink)}
-    .arc-bilgi h2::after{content:'→';color:var(--p-accent);font-size:16px;transition:transform .15s}
-    .arc-kart:hover .arc-bilgi h2::after{transform:translateX(3px)}
-    .arc-bilgi p{margin:0;font-size:13.5px;line-height:1.45;color:var(--p-muted)}
+    .arc-cerceve svg > g:nth-last-of-type(1),.arc-cerceve svg > g:nth-last-of-type(2),.arc-cerceve svg > rect[fill="none"]{display:none}
+    .arc-ad{text-align:center;font-family:Georgia,serif;font-size:16px;font-weight:700;color:#241c15;padding-top:10px;letter-spacing:.02em}
+    .arc-alt-bar{text-align:center;margin-top:26px}
   </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <div class="arc-ust">
-        <div>
-          <h1 id="h">Kartografi Atölyesi</h1>
-          <p>Bir kart seç — her harita türü kendi tam ekran stüdyosunda açılır; üzerindeki tüm yazıları tıklayıp değiştirebilir, PNG/SVG indirebilir veya VTT'de oynayabilirsin.</p>
-        </div>
-        <button type="button" class="btn btn--secondary" id="arc-yenile">Önizlemeleri Yenile</button>
+      <div class="arc-baslik">
+        <h1 id="h">Bir kart seç...</h1>
+        <p>Her kart kendi tam ekran kartografi stüdyosunda açılır.</p>
       </div>
       <div class="arc-grid">
-        ${KART_KARTLAR.map((k) => `<a class="arc-kart" href="./${k.slug}/">
+        ${KART_KARTLAR.map((k) => `<a class="arc-kart" href="./${k.slug}/" title="${k.alt}">
           <div class="arc-cerceve" data-onizleme="${k.mod}"></div>
-          <div class="arc-bilgi"><h2>${k.ad}</h2><p>${k.alt}</p></div>
+          <span class="arc-ad">${k.ad}</span>
         </a>`).join('\n        ')}
+      </div>
+      <div class="arc-alt-bar">
+        <button type="button" class="btn btn--secondary" id="arc-yenile">Kartları Yeniden Çek</button>
       </div>
     </div>
   </section>`;
@@ -210,10 +208,10 @@ function onizle() {
     const seed = Math.floor(Math.random() * 899999 + 100000);
     if (mod === 'vtt') {
       const r = generateTopDownMap('dungeon', 'medium', 'close', 'torch', true, true, 'ground');
-      el.innerHTML = '<img src="' + r.dataUrl + '" alt="Savaş Haritası önizleme" loading="lazy">';
+      el.innerHTML = '<img src="' + r.dataUrl + '" alt="Savaş Haritası kartı" loading="lazy">';
     } else {
       const r = kartografiUret({ mod, seed, stil: 'parsomen', boyut: 'orta' });
-      el.innerHTML = r.svg;
+      el.innerHTML = r.svg.replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ');
     }
   });
 }
