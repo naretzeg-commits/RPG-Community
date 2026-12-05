@@ -82,9 +82,9 @@ const hakkindaGovde = `  <section class="section page-top" aria-labelledby="h">
       <div class="detay-hero" style="margin-bottom: var(--s-5);">
         <img class="detay-hero__img" src="../img/foto/hakkinda-kamp.jpg" alt="Nemrut Dağı günbatımı, RPG Community hakkında" width="640" height="480" loading="eager">
         <div class="detay-hero__ic">
-          <h1 id="h">RPG Community nedir?</h1>
-          <p class="t-lead">2.400+ üyeli Türkçe FRP ve RPG topluluğunun açık, ücretsiz ve kayıt gerektirmeyen yüzü.</p>
-          <div class="btn-row" style="margin-top: var(--s-3);">
+          <h1 id="h">RPG Community hakkında</h1>
+          <p class="t-lead">25 Eylül 2020'de Discord'da kurulan Türkçe FRP, masaüstü ve yazılı RP topluluğu.</p>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-3);">
             <a class="btn btn--primary" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a>
             <a class="btn btn--secondary" href="../araclar/baslangic/">İlk oyun başlangıç kiti</a>
           </div>
@@ -92,15 +92,16 @@ const hakkindaGovde = `  <section class="section page-top" aria-labelledby="h">
       </div>
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <p>Sunucuda masaüstü FRP, dijital RPG ve Text RP oynayan yaklaşık 2.400 üye var. Site bu üyelerin en çok sorduğu şeyleri ve hazırlık araçlarını tek yerde toplar.</p>
+          <p>RPG Community, <b>25 Eylül 2020</b>'de Discord'da kuruldu. Masaüstü FRP, dijital RPG ve yazılı RP oynayan oyuncuların masa bulmak, senaryo paylaşmak ve sohbet etmek için toplandığı sunucuda bugün 2.400'ün üzerinde üye var.</p>
+          <p>Bu siteyi sunucuda sık sorulan kuralları, masa hazırlığı araçlarını ve Türkçe mitoloji kaynaklarını bir arada tutmak için hazırladık. Reklam yok, hesap açma zorunluluğu yok; araçlara yazdığın notlar ve karakterler yalnızca kendi tarayıcında saklanır.</p>
         </div>
         <div class="span-6 start-7">
           <div class="ui ui-panel statblock">
-            <p class="statblock__name">Kısaca bu site</p>
-            <p class="statblock__type">Neyi yapıyor, neyi yapmıyor</p>
-            <p><b>Yapıyor.</b> Türk mitolojisi bestiyeri, D&amp;D 5e araçları, kulüp haritası, kulüpler için duyuru ve etkinlik defteri, Discord oyun ilanları.</p>
-            <p><b>Yapmıyor.</b> Hesap istemiyor, reklam göstermiyor, izleme çerezi kullanmıyor.</p>
-            <p><b>Veri.</b> Araçlara yazdıkların yalnızca tarayıcında kalır, bize ulaşmaz.</p>
+            <p class="statblock__name">25 Eylül 2020'den beri</p>
+            <p class="statblock__type">Discord'da başladı, toplulukla büyüdü</p>
+            <p><b>Kuruluş.</b> 25 Eylül 2020 · Discord üzerinden bağımsız Türkçe RPG topluluğu olarak açıldı.</p>
+            <p><b>Emek verenler.</b> Yusuf Açar (çizimler), Abdullah Zübeyr Akyüz, Efe, Vexmoor ve öneri, senaryo ya da hata bildirimiyle katkı sunan tüm üyeler.</p>
+            <p><b>Lisans.</b> Oyun kuralları açık lisanslı SRD ve CC kaynaklarından gelir; tüm araçlar ücretsizdir.</p>
           </div>
         </div>
       </div>
@@ -109,13 +110,12 @@ const hakkindaGovde = `  <section class="section page-top" aria-labelledby="h">
   <section class="section" id="icerik-ilkeleri" aria-labelledby="ilke-h">
     <div class="wrap">
       <details class="rehber-detay">
-        <summary id="ilke-h">İçerik ilkelerimiz (Kaynak, açık lisans ve hazırlama şeffaflığı)</summary>
+        <summary id="ilke-h">Kaynaklar ve açık lisans notları</summary>
         <div class="rehber-detay__ic">
           <ul class="rows">
-            <li><span class="rows__name">Kaynak göstermek</span><p>Kulüp ve efsane kayıtlarında herkese açık kaynak bağlantısı var. Bestiyerde ${bestiyerVeri.length} varlıktan ${bestiyerBaglantili} tanesinde kaynak bağlantısı var (${bestiyerVikipedi} tanesi genel tanım için Vikipedi maddesine gider). ${bestiyerUyarili} varlıkta açık kaynak uyarısı bulunur.</p><span class="rows__value">Kural</span></li>
-            <li><span class="rows__name">Açık lisans</span><p>Oyun kuralı içeriği yalnızca açık lisanslı SRD ve benzeri kaynaklardan gelir. Atıflar <a href="../gizlilik/">Gizlilik ve lisanslar</a> sayfasında.</p><span class="rows__value">Kural</span></li>
-            <li><span class="rows__name">Özgün metin</span><p>Mitoloji varlıklarının hikâyeleri ve macera kancaları bu site için yazıldı.</p><span class="rows__value">Kural</span></li>
-            <li><span class="rows__name">Kişisel veri yok</span><p>Kulüp haritasında yalnızca kulübün herkese açık bilgisi var. Üye adı, telefon ya da adres tutmuyoruz.</p><span class="rows__value">Kural</span></li>
+            <li><span class="rows__name">Kaynaklar</span><p>Kulüp ve efsane kayıtlarında açık kaynak bağlantıları yer alır. Bestiyerdeki ${bestiyerVeri.length} varlıktan ${bestiyerBaglantili} tanesinde doğrudan kaynak bağlantısı var (${bestiyerVikipedi} tanesi genel tanım için Vikipedi maddesine gider; ${bestiyerUyarili} varlıkta kaynak notu bulunur).</p><span class="rows__value">Kaynak</span></li>
+            <li><span class="rows__name">Açık lisans</span><p>Kural metinleri yalnızca açık lisanslı SRD ve benzeri belgelerden derlendi. Ayrıntılar <a href="../gizlilik/">Gizlilik ve lisanslar</a> sayfasında.</p><span class="rows__value">Lisans</span></li>
+            <li><span class="rows__name">Kişisel veri</span><p>Kulüp haritasında yalnızca kulüplerin herkese açık bağlantıları bulunur. Üye adı, telefon veya özel bilgi tutulmaz.</p><span class="rows__value">Gizlilik</span></li>
           </ul>
         </div>
       </details>
@@ -125,20 +125,20 @@ const hakkindaGovde = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
-          <h2 id="ulas-h">Hata mı gördün? Ekleme mi istiyorsun?</h2>
-          <p>Yanlış bir bilgi, kırık bir bağlantı ya da eksik bir kulüp gördüysen yaz. Düzeltmeleri doğrulayıp ekliyoruz.</p>
+          <h2 id="ulas-h">Bir eksik ya da hata mı gördün?</h2>
+          <p>Yanlış bir bilgi, çalışmayan bir bağlantı veya haritada eksik bir kulüp fark edersen bize yazabilirsin.</p>
           <ul>
             <li>E-posta: <a class="link" href="mailto:rpgcommunitytr@gmail.com">rpgcommunitytr@gmail.com</a></li>
-            <li>Kulüp eklemek ya da düzeltmek için: <a class="link" href="../kulupler/#ekle">kulüp formu</a></li>
-            <li>Hızlı soru için: <a class="link" href="https://discord.gg/W9HGQgy" rel="noopener">Discord sunucusu</a></li>
+            <li>Kulüp eklemek için: <a class="link" href="../kulupler/#ekle">kulüp formu</a></li>
+            <li>Sohbet ve oyun ilanı: <a class="link" href="https://discord.gg/W9HGQgy" rel="noopener">Discord sunucusu</a></li>
           </ul>
         </div>
         <div class="span-6 start-7 prose">
           <h2>Sitede neler var?</h2>
           <ul>
             <li><a class="link" href="../bestiyer/">Mitoloji bestiyeri</a>: ${bestiyerVeri.length} varlık, D&amp;D 5e istatistikleriyle</li>
-            <li><a class="link" href="../araclar/">Araçlar</a>: karakter, zar, harita, hazine, NPC ve daha fazlası</li>
-            <li><a class="link" href="../kulliyat/">Külliyat</a>: kült RPG'lere Türkçe giriş</li>
+            <li><a class="link" href="../araclar/">Araçlar</a>: karakter, zar, harita, hazine, NPC, inisiyatif ve güvenlik destesi</li>
+            <li><a class="link" href="../kulliyat/">Külliyat</a>: masaüstü ve dijital RPG rehberleri</li>
             <li><a class="link" href="../kulupler/">Kulüpler</a>: Türkiye FRP kulüpleri haritası</li>
             <li><a class="link" href="../duyurular/">Duyurular</a> ve <a class="link" href="../rp-arsivi/">RP Arşivi</a></li>
           </ul>
@@ -148,8 +148,8 @@ const hakkindaGovde = `  <section class="section page-top" aria-labelledby="h">
   </section>`;
 
 writeFileSync('hakkinda/index.html', kabuk({
-  baslik: 'Hakkında: RPG Community nedir? | RPG Community',
-  aciklama: 'RPG Community, Türkçe FRP ve RPG topluluğunun ücretsiz sitesi: ne yapar, içerik ilkeleri, veri politikası ve bize nasıl ulaşılır.',
+  baslik: 'Hakkında | RPG Community',
+  aciklama: '25 Eylül 2020\'de Discord\'da kurulan Türkçe FRP, masaüstü ve yazılı RP topluluğu RPG Community hakkında.',
   og: 'RPG Community hakkında',
   govde: hakkindaGovde,
   kok: '../',
