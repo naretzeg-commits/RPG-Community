@@ -10,12 +10,44 @@
     .kk-pb-satir{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line,rgba(255,255,255,.12));font-size:13px}
     .kk-pb-satir button{min-width:26px;height:26px;padding:0;border-radius:6px;border:1px solid var(--line,rgba(255,255,255,.2));background:transparent;color:inherit;font-weight:700;cursor:pointer}
     .kk-pb-satir button:disabled{opacity:.3;cursor:not-allowed}
+    /* PC on Parchment tarzı kâğıt temaları + canlı oyun çubuğu */
+    .kk-sheet-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:8px 10px;border-radius:10px;background:var(--p-surface);border:1px solid var(--line,rgba(255,255,255,.14))}
+    .kk-seg{display:inline-flex;gap:3px;padding:3px;border-radius:8px;background:rgba(0,0,0,.22)}
+    .kk-seg button{border:0;background:transparent;color:var(--p-muted);font:600 12px/1 var(--f-sans,sans-serif);padding:6px 10px;border-radius:6px;cursor:pointer}
+    .kk-seg button[aria-pressed="true"],.kk-seg button[aria-selected="true"]{background:var(--p-accent);color:#fff}
+    .kk-kagit-wrap{--kk-bg:linear-gradient(160deg,#f7efdc 0%,#efe1c4 100%);--kk-ink:#241911;--kk-muted:#614c37;--kk-baslik:#8b1e24;--kk-altin:#9a7438;--kk-border:#b89c72;--kk-card:rgba(255,252,244,.65);border-radius:14px;padding:18px 20px;background:var(--kk-bg);color:var(--kk-ink);border:1.5px solid var(--kk-border);box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 0 36px rgba(110,76,34,.14)}
+    .kk-kagit-wrap[data-tema="mum"]{--kk-bg:linear-gradient(160deg,#241a12 0%,#1a120c 100%);--kk-ink:#f2e2c8;--kk-muted:#bba27e;--kk-baslik:#e5a953;--kk-altin:#c99242;--kk-border:#594128;--kk-card:rgba(255,235,200,.06)}
+    .kk-kagit-wrap[data-tema="karanlik"]{--kk-bg:#151419;--kk-ink:#f1efec;--kk-muted:#9d98a4;--kk-baslik:#e4002b;--kk-altin:#d4a259;--kk-border:rgba(255,255,255,.16);--kk-card:rgba(255,255,255,.04)}
+    .kk-kagit-wrap .kk-kagit{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--kk-ink)!important}
+    .kk-kagit-wrap .statblock__name{font-family:Georgia,serif;color:var(--kk-baslik)!important;letter-spacing:.01em}
+    .kk-kagit-wrap .statblock__type,.kk-kagit-wrap .muted{color:var(--kk-muted)!important}
+    .kk-kagit-wrap .statblock__core>div,.kk-kagit-wrap .statblock__abil>div{background:var(--kk-card)!important;border:1px solid var(--kk-border)!important;border-radius:8px}
+    .kk-kagit-wrap .statblock__core dt,.kk-kagit-wrap .statblock__abil dt{color:var(--kk-muted)!important}
+    .kk-kagit-wrap .statblock__core dd,.kk-kagit-wrap .statblock__abil dd{color:var(--kk-ink)!important}
+    .kk-kagit-wrap .hz-chip{background:transparent!important;border:0!important;border-bottom:1.6px dotted var(--kk-altin)!important;border-radius:0!important;padding:1px 3px!important;color:var(--kk-ink)!important;font-weight:700}
+    .kk-kagit-wrap .hz-chip:hover{color:var(--kk-baslik)!important;border-bottom-color:var(--kk-baslik)!important}
+    .kk-kagit-wrap.zar-kapali .hz-chip{border-bottom-color:transparent!important;pointer-events:none}
+    .kk-kagit-wrap a{color:var(--kk-baslik)}
+    .kk-canli{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:0 0 14px;padding:12px;border-radius:10px;background:var(--kk-card);border:1px solid var(--kk-border)}
+    .kk-canli__kutu{display:grid;gap:4px;font-size:12.5px}
+    .kk-canli__b{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--kk-muted)}
+    .kk-canli__satir{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .kk-canli__btn{min-width:26px;height:26px;padding:0 7px;border-radius:6px;border:1px solid var(--kk-border);background:transparent;color:var(--kk-ink);font:700 13px/1 var(--f-sans,sans-serif);cursor:pointer}
+    .kk-canli__btn:hover{border-color:var(--kk-baslik);color:var(--kk-baslik)}
+    .kk-nokta{width:16px;height:16px;border-radius:50%;border:1.6px solid var(--kk-border);background:transparent;cursor:pointer;padding:0}
+    .kk-nokta.dolu{background:var(--kk-baslik);border-color:var(--kk-baslik)}
+    .kk-nokta.basari.dolu{background:#15803d;border-color:#15803d}
+    .kk-notlar-alan{width:100%;min-height:170px;padding:10px 12px;border-radius:8px;border:1px solid var(--kk-border);background:var(--kk-card);color:var(--kk-ink);font:400 14px/1.5 var(--f-sans,sans-serif);resize:vertical}
+    .kk-kalem-kutu{display:none}
     @media print{
-      .span-5.prose,#kk-kayitli-b,#kk-kayitli,.kk-portre-kutu,.kk-modal{display:none!important}
+      .span-5.prose,#kk-kayitli-b,#kk-kayitli,.kk-portre-kutu,.kk-modal,.kk-sheet-bar,.rapor-araclar,#kk-durum,.kk-canli__btn{display:none!important}
       .grid.grid--top{display:block!important}
       .span-7{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
-      #kk-kart .kk-kagit{border:1.5px solid #222!important;padding:10mm!important;margin:0!important;box-shadow:none!important;page-break-inside:auto!important}
-      #kk-kart .statblock__scores{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:6px!important}
+      body.kk-baski-sb .kk-kagit-wrap{background:#fff!important;color:#111!important;border:1.5px solid #222!important;box-shadow:none!important;--kk-ink:#111;--kk-muted:#444;--kk-baslik:#111;--kk-altin:#444;--kk-border:#444;--kk-card:#fff}
+      body.kk-baski-sb .kk-canli-deger{visibility:hidden!important}
+      body.kk-baski-sb .kk-nokta.dolu{background:transparent!important;border-color:#333!important}
+      body.kk-baski-parsomen .kk-kagit-wrap{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      #kk-kart .statblock__abil{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:6px!important}
     }
   </style>
   <section class="section page-top" aria-labelledby="h">
@@ -63,11 +95,34 @@
           </form>
         </div>
         <div class="span-7">
-          <div id="kk-kart" aria-live="polite"></div>
+          <div class="kk-sheet-bar">
+            <div class="kk-seg" role="tablist" aria-label="Karakter kâğıdı sekmeleri" id="kk-sekme-bar">
+              <button type="button" role="tab" data-ksekme="ana" aria-selected="true">Ana</button>
+              <button type="button" role="tab" data-ksekme="buyu" aria-selected="false">Büyü &amp; Ekipman</button>
+              <button type="button" role="tab" data-ksekme="notlar" aria-selected="false">Notlar</button>
+            </div>
+            <div class="kk-seg" role="group" aria-label="Kâğıt teması" id="kk-tema-bar">
+              <button type="button" data-ktema="parsomen" aria-pressed="true">Parşömen</button>
+              <button type="button" data-ktema="mum" aria-pressed="false">Mum Işığı</button>
+              <button type="button" data-ktema="karanlik" aria-pressed="false">Karanlık</button>
+            </div>
+            <div class="kk-seg">
+              <button type="button" id="kk-zar-mod" aria-pressed="true" title="Fiziksel zar kullanıyorsan kapatabilirsin">Zarlar: Açık</button>
+            </div>
+          </div>
+          <div class="kk-kagit-wrap" id="kk-kagit-wrap" data-tema="parsomen">
+            <div class="kk-canli" id="kk-canli" aria-label="Canlı oyun takibi"></div>
+            <div id="kk-kart" aria-live="polite"></div>
+            <div id="kk-sekme-notlar" hidden>
+              <label class="kk-canli__b" for="kk-notlar-txt" style="display:block;margin:0 0 6px;">Oturum Notları, Görünüş &amp; Geçmiş</label>
+              <textarea class="kk-notlar-alan" id="kk-notlar-txt" placeholder="Karakterinin geçmişi, müttefikleri, notların... (tarayıcıda otomatik saklanır)"></textarea>
+            </div>
+          </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
-            <button class="btn btn--primary" type="button" id="kk-onizle">Karakter Kâğıdını Görüntüle</button>
+            <button class="btn btn--primary" type="button" id="kk-onizle">Tam Ekran Kâğıt</button>
+            <button class="btn btn--secondary" type="button" id="kk-yazdir-sb">A4 S/B (Kalem Kutulu)</button>
+            <button class="btn btn--secondary" type="button" id="kk-yazdir">A4 Parşömen PDF</button>
             <button class="btn btn--secondary" type="button" id="kk-ai-oyna">AI Roleplay'de Oyna</button>
-            <button class="btn btn--secondary" type="button" id="kk-yazdir">A4 / PDF Yazdır</button>
             <button class="btn btn--secondary" type="button" id="kk-kopya">Metni kopyala</button>
             <button class="btn btn--secondary" type="button" id="kk-kaydet">Tarayıcıya kaydet</button>
             <button class="btn btn--secondary" type="button" id="kk-json">JSON indir</button>

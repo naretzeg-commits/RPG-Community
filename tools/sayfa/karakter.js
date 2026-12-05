@@ -70,15 +70,116 @@ const SINIF_GORSEL = {
   duzenbaz: 'duzenbaz.jpg', efsuncu: 'efsuncu.jpg', antlasmaci: 'kara-buyucu.jpg', buyucu: 'buyucu.jpg',
 };
 let son = null;
+let aktifSekme = 'ana';
+let canli = { cp: null, gecici: 0, ilham: false, kons: false, olumB: [false, false, false], olumK: [false, false, false], yuva: [false, false, false, false] };
+
+function canliCiz() {
+  const el = $('kk-canli');
+  if (!el || !son) return;
+  if (canli.cp === null || canli.cp > son.cp) canli.cp = son.cp;
+  const yuvaAdet = son.buyu?.yuva || 0;
+  el.innerHTML = `
+    <div class="kk-canli__kutu">
+      <span class="kk-canli__b">Can Puanı &amp; Geçici</span>
+      <div class="kk-canli__satir">
+        <button type="button" class="kk-canli__btn" data-cp="-1" aria-label="Can azalt">−</button>
+        <strong class="kk-canli-deger" style="font-size:15px;">${canli.cp} / ${son.cp}</strong>
+        <button type="button" class="kk-canli__btn" data-cp="1" aria-label="Can artır">+</button>
+        <span style="font-size:12px;opacity:.75;">Geçici:</span>
+        <button type="button" class="kk-canli__btn" data-gcp="-1">−</button>
+        <b class="kk-canli-deger">${canli.gecici}</b>
+        <button type="button" class="kk-canli__btn" data-gcp="1">+</button>
+      </div>
+    </div>
+    <div class="kk-canli__kutu">
+      <span class="kk-canli__b">Ölüm Kurtarma (3/3)</span>
+      <div class="kk-canli__satir">
+        <span style="font-size:11px;">✓</span>${canli.olumB.map((v, i) => `<button type="button" class="kk-nokta basari${v ? ' dolu' : ''}" data-ob="${i}" aria-label="Ölüm kurtarma başarı ${i + 1}"></button>`).join('')}
+        <span style="font-size:11px;margin-left:6px;">✕</span>${canli.olumK.map((v, i) => `<button type="button" class="kk-nokta${v ? ' dolu' : ''}" data-ok="${i}" aria-label="Ölüm kurtarma başarısızlık ${i + 1}"></button>`).join('')}
+      </div>
+    </div>
+    <div class="kk-canli__kutu">
+      <span class="kk-canli__b">Durum${yuvaAdet ? ' &amp; Büyü Yuvası' : ''}</span>
+      <div class="kk-canli__satir">
+        <button type="button" class="kk-canli__btn" data-toggle="ilham" style="${canli.ilham ? 'background:var(--kk-baslik);color:#fff;border-color:var(--kk-baslik);' : ''}">İlham</button>
+        <button type="button" class="kk-canli__btn" data-toggle="kons" style="${canli.kons ? 'background:var(--kk-baslik);color:#fff;border-color:var(--kk-baslik);' : ''}">Konsantrasyon</button>
+        ${yuvaAdet ? Array.from({ length: yuvaAdet }, (_, i) => `<button type="button" class="kk-nokta${canli.yuva[i] ? ' dolu' : ''}" data-yuva="${i}" title="1. sv büyü yuvası ${i + 1}"></button>`).join('') : ''}
+        <button type="button" class="kk-canli__btn" data-dinlen="1" title="Canı doldur, büyü yuvalarını ve ölüm kurtarmalarını sıfırla">Uzun Dinlenme</button>
+      </div>
+    </div>`;
+}
+
+function sekmeUygula() {
+  const kart = $('kk-kart');
+  const notlar = $('kk-sekme-notlar');
+  const canliEl = $('kk-canli');
+  if (!kart || !notlar) return;
+  notlar.hidden = aktifSekme !== 'notlar';
+  kart.hidden = aktifSekme === 'notlar';
+  if (canliEl) canliEl.hidden = aktifSekme === 'notlar';
+  if (aktifSekme === 'buyu') {
+    kart.querySelectorAll('.kk-kagit > p, .kk-kagit > dl').forEach((el) => {
+      const txt = el.textContent || '';
+      const goster = /Büyü|Hileli|1\. seviye|Ekipman|Eğitimler/.test(txt) || el.classList.contains('statblock__name') || el.classList.contains('statblock__type');
+      el.hidden = !goster;
+    });
+  } else {
+    kart.querySelectorAll('.kk-kagit > *').forEach((el) => { el.hidden = false; });
+  }
+}
+
 function ciz() {
+  const oncekiMax = son?.cp;
   son = karakterHesapla(girdi());
+  if (oncekiMax !== son.cp) canli.cp = son.cp;
   if (son.buyu?.secimVar) {
     $('kk-buyu-sev1').dataset.sinir = son.buyu.seviye1Adet;
     $('kk-sev1-b').textContent = `1. seviye büyüler: ${son.buyu.seviye1Adet} seç`;
   }
-  const pd = SINIF_GORSEL[son.sinif.id];
-  const portre = pd ? `<div class="kk-portre-kutu"><img class="sinif-gorsel sinif-gorsel--detay" src="../../img/pd/${pd}" alt="${esc(son.sinif.ad)} klasik kamu malı illüstrasyonu" width="520" height="220"></div>` : '';
-  $('kk-kart').innerHTML = portre + karakterHtml(son);
+  $('kk-kart').innerHTML = karakterHtml(son);
+  canliCiz();
+  sekmeUygula();
+}
+
+$('kk-canli')?.addEventListener('click', (e) => {
+  const t = e.target.closest('button');
+  if (!t || !son) return;
+  if (t.dataset.cp) canli.cp = Math.max(0, Math.min(son.cp, (canli.cp ?? son.cp) + Number(t.dataset.cp)));
+  else if (t.dataset.gcp) canli.gecici = Math.max(0, canli.gecici + Number(t.dataset.gcp));
+  else if (t.dataset.ob !== undefined) { const i = Number(t.dataset.ob); canli.olumB[i] = !canli.olumB[i]; }
+  else if (t.dataset.ok !== undefined) { const i = Number(t.dataset.ok); canli.olumK[i] = !canli.olumK[i]; }
+  else if (t.dataset.yuva !== undefined) { const i = Number(t.dataset.yuva); canli.yuva[i] = !canli.yuva[i]; }
+  else if (t.dataset.toggle) canli[t.dataset.toggle] = !canli[t.dataset.toggle];
+  else if (t.dataset.dinlen) { canli.cp = son.cp; canli.gecici = 0; canli.kons = false; canli.olumB = [false, false, false]; canli.olumK = [false, false, false]; canli.yuva = [false, false, false, false]; $('kk-durum').textContent = 'Uzun dinlenme tamamlandı: can puanı ve büyü yuvaları yenilendi.'; }
+  canliCiz();
+});
+
+$('kk-sekme-bar')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-ksekme]');
+  if (!b) return;
+  aktifSekme = b.dataset.ksekme;
+  $('kk-sekme-bar').querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+  sekmeUygula();
+});
+
+$('kk-tema-bar')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-ktema]');
+  if (!b) return;
+  $('kk-kagit-wrap').dataset.tema = b.dataset.ktema;
+  $('kk-tema-bar').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+});
+
+$('kk-zar-mod')?.addEventListener('click', () => {
+  const acik = $('kk-zar-mod').getAttribute('aria-pressed') === 'true';
+  $('kk-zar-mod').setAttribute('aria-pressed', String(!acik));
+  $('kk-zar-mod').textContent = !acik ? 'Zarlar: Açık' : 'Zarlar: Kapalı';
+  $('kk-kagit-wrap').classList.toggle('zar-kapali', acik);
+});
+
+const NOT_KEY = 'rpgcommunity-kk-notlar-v1';
+if ($('kk-notlar-txt')) {
+  try { $('kk-notlar-txt').value = localStorage.getItem(NOT_KEY) || ''; } catch {}
+  $('kk-notlar-txt').addEventListener('input', () => { try { localStorage.setItem(NOT_KEY, $('kk-notlar-txt').value); } catch {} });
 }
 
 function beceriCakismaGuncelle() {
@@ -238,7 +339,18 @@ $('kk-zar').addEventListener('click', () => {
   havuzCiz();
   ciz();
 });
-$('kk-yazdir').addEventListener('click', () => window.print());
+function a4Yazdir(sbMi) {
+  document.body.classList.toggle('kk-baski-sb', sbMi);
+  document.body.classList.toggle('kk-baski-parsomen', !sbMi);
+  const onceki = aktifSekme;
+  aktifSekme = 'ana';
+  sekmeUygula();
+  window.print();
+  aktifSekme = onceki;
+  sekmeUygula();
+}
+$('kk-yazdir').addEventListener('click', () => a4Yazdir(false));
+$('kk-yazdir-sb')?.addEventListener('click', () => a4Yazdir(true));
 $('kk-kopya').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(karakterMetni(son)); $('kk-durum').textContent = 'Karakter metni kopyalandı.'; }
   catch { $('kk-durum').textContent = 'Kopyalanamadı; tarayıcı izin vermedi.'; }
