@@ -19,8 +19,14 @@
     .kk-kagit-wrap[data-tema="mum"]{--kk-bg:linear-gradient(160deg,#241a12 0%,#1a120c 100%);--kk-ink:#f2e2c8;--kk-muted:#bba27e;--kk-baslik:#e5a953;--kk-altin:#c99242;--kk-border:#594128;--kk-card:rgba(255,235,200,.06)}
     .kk-kagit-wrap[data-tema="karanlik"]{--kk-bg:#151419;--kk-ink:#f1efec;--kk-muted:#9d98a4;--kk-baslik:#e4002b;--kk-altin:#d4a259;--kk-border:rgba(255,255,255,.16);--kk-card:rgba(255,255,255,.04)}
     .kk-kagit-wrap .kk-kagit{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--kk-ink)!important}
-    .kk-kagit-wrap .statblock__name{font-family:Georgia,serif;color:var(--kk-baslik)!important;letter-spacing:.01em}
+    .kk-kagit-wrap .statblock__name{font-family:Georgia,serif;font-variant:small-caps;font-size:clamp(24px,2.8vw,32px);color:var(--kk-baslik)!important;letter-spacing:.03em;margin-bottom:2px}
+    .kk-kagit-wrap .statblock__type{padding-bottom:10px;margin-bottom:12px;border-bottom:0;background:linear-gradient(90deg,var(--kk-baslik) 0%,var(--kk-altin) 55%,transparent 100%) bottom/100% 2px no-repeat}
     .kk-kagit-wrap .statblock__type,.kk-kagit-wrap .muted{color:var(--kk-muted)!important}
+    .kk-kagit-wrap .kk-kagit > p b{font-family:Georgia,serif;font-variant:small-caps;letter-spacing:.03em;color:var(--kk-baslik)}
+    .kk-roll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+    .kk-roll-kutu{padding:12px 10px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.16));background:rgba(255,255,255,.04);text-align:center}
+    .kk-roll-kutu b{display:block;font-size:24px;color:#facc15;font-family:Georgia,serif}
+    .kk-roll-kutu span{font-size:11px;color:var(--muted,#9f9b95)}
     .kk-kagit-wrap .statblock__core>div,.kk-kagit-wrap .statblock__abil>div{background:var(--kk-card)!important;border:1px solid var(--kk-border)!important;border-radius:8px}
     .kk-kagit-wrap .statblock__core dt,.kk-kagit-wrap .statblock__abil dt{color:var(--kk-muted)!important}
     .kk-kagit-wrap .statblock__core dd,.kk-kagit-wrap .statblock__abil dd{color:var(--kk-ink)!important}
@@ -68,7 +74,7 @@
           <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../siniflar/">12 Temel Sınıf</a> · <a class="link" href="../seviye/">Seviye atlama</a></p>
           <h1 id="h">D&amp;D 5e karakter oluşturucu (1–20. seviye)</h1>
           <p class="t-lead">Irk, sınıf ve yetenek puanlarını seç; zırh sınıfı, can puanı, kurtarma zarları ve beceri bonusları otomatik hesaplansın. Standart dizi, 27 puanlık Point Buy veya 4d6 zarla — kayıt gerekmez.</p>
-          <div class="btn-row"><button type="button" class="btn btn--primary" id="kk-rastgele">Rastgele karakter</button><a class="btn btn--secondary" href="#kk-kart">Karakter kartına git</a></div>
+          <div class="btn-row"><button type="button" class="btn btn--primary" id="kk-hizli-roll">Hızlı 4d6 ile Başla</button><button type="button" class="btn btn--secondary" id="kk-rastgele">Rastgele karakter</button><a class="btn btn--secondary" href="#kk-kart">Kâğıda git</a></div>
           <form id="kk-form" class="form" novalidate>
             <div class="field field--full"><label for="kk-ad">Karakter adı</label><input id="kk-ad" type="text" maxlength="60" autocomplete="off" placeholder="Örn. Torin Taşyürek"></div>
             <div class="field"><label for="kk-irk">Irk</label><select id="kk-irk"></select></div>
@@ -182,6 +188,20 @@
                 </div>
               </div>
               <div id="kk-modal-govde"></div>
+            </div>
+          </div>
+          <div class="kk-modal" id="kk-roll-modal" role="dialog" aria-modal="true" aria-label="Hızlı 4d6 Karakter Zarları">
+            <div class="kk-modal__ic" style="width:min(540px,100%);">
+              <div class="kk-modal__ust">
+                <h2 style="margin:0;font-size:1.2rem;">6× 4d6 Karakter Zarları</h2>
+                <button type="button" class="btn btn--secondary" id="kk-roll-kapat">Kapat ×</button>
+              </div>
+              <p class="t-small muted" style="margin:0;">4 zar atılır, en düşüğü çıkarılır — 5 saniyede oynanabilir parşömen kâğıdın hazır.</p>
+              <div class="kk-roll-grid" id="kk-roll-grid"></div>
+              <div class="btn-row" id="kk-roll-eylem">
+                <button type="button" class="btn btn--primary" id="kk-roll-uygula">Kâğıdımı Aç →</button>
+                <button type="button" class="btn btn--secondary" id="kk-roll-tekrar">Tekrar Zarla</button>
+              </div>
             </div>
           </div>
           <p class="form__status" role="status" id="kk-durum"></p>

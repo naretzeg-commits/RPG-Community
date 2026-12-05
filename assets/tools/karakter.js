@@ -143,25 +143,25 @@ export function karakterHesapla(g) {
   const zs = ekipman.zs;
   const algi = beceriler.find((b) => b.id === 'Perception').bonus;
 
-  // Ekipman ve sınıfa göre tıklanabilir saldırı ve hasar satırları
+  // Ekipman ve sınıfa göre tıklanabilir saldırı, hasar ve 2024 Silah Ustalığı (Weapon Mastery)
   const ekMetin = ekipman.liste.join(' ').toLowerCase();
   const saldirilar = [];
-  const ekleSaldiri = (ad, yet, zar, hasarTur) => {
+  const ekleSaldiri = (ad, yet, zar, hasarTur, ustalik) => {
     const m = modlar[yet];
-    saldirilar.push({ ad, saldiri: uzmanlik + m, hasarZar: zar, hasarMod: m, hasarTur });
+    saldirilar.push({ ad, saldiri: uzmanlik + m, hasarZar: zar, hasarMod: m, hasarTur, ustalik });
   };
-  if (/büyük balta|greataxe/.test(ekMetin)) ekleSaldiri('Büyük Balta', 'GÜÇ', '1d12', 'kesme');
-  else if (/büyük kılıç|greatsword/.test(ekMetin)) ekleSaldiri('Büyük Kılıç', 'GÜÇ', '2d6', 'kesme');
-  else if (/meç|rapier/.test(ekMetin)) ekleSaldiri('Meç', 'ÇEV', '1d8', 'delme');
-  else if (/kısa kılıç|shortsword|pala|scimitar/.test(ekMetin)) ekleSaldiri('Kısa Kılıç', modlar.ÇEV >= modlar.GÜÇ ? 'ÇEV' : 'GÜÇ', '1d6', 'delme');
-  else if (/gürz|mace|çekiç|warhammer/.test(ekMetin)) ekleSaldiri('Savaş Gürzü', 'GÜÇ', '1d6', 'ezme');
-  else if (/savaş silahı|uzun kılıç|longsword/.test(ekMetin)) ekleSaldiri('Uzun Kılıç', 'GÜÇ', '1d8', 'kesme');
-  else if (/asa|quarterstaff/.test(ekMetin)) ekleSaldiri('Asa', 'GÜÇ', '1d6', 'ezme');
-  else ekleSaldiri('Hançer', modlar.ÇEV >= modlar.GÜÇ ? 'ÇEV' : 'GÜÇ', '1d4', 'delme');
-  if (/uzun yay|longbow/.test(ekMetin)) ekleSaldiri('Uzun Yay', 'ÇEV', '1d8', 'delme');
-  else if (/kısa yay|shortbow/.test(ekMetin)) ekleSaldiri('Kısa Yay', 'ÇEV', '1d6', 'delme');
-  else if (/arbalet|crossbow/.test(ekMetin)) ekleSaldiri('Hafif Arbalet', 'ÇEV', '1d8', 'delme');
-  else if (/cirit|javelin|el baltası|handaxe/.test(ekMetin)) ekleSaldiri('Cirit (Fırlatma)', 'GÜÇ', '1d6', 'delme');
+  if (/büyük balta|greataxe/.test(ekMetin)) ekleSaldiri('Büyük Balta', 'GÜÇ', '1d12', 'kesme', 'Yarma (Cleave): Yakındaki 2. düşmana ek saldırı');
+  else if (/büyük kılıç|greatsword/.test(ekMetin)) ekleSaldiri('Büyük Kılıç', 'GÜÇ', '2d6', 'kesme', 'Sıyırma (Graze): Iskalasan da GÜÇ bonusu hasar');
+  else if (/meç|rapier/.test(ekMetin)) ekleSaldiri('Meç', 'ÇEV', '1d8', 'delme', 'Bunaltma (Vex): İsabet sonraki saldırına avantaj verir');
+  else if (/kısa kılıç|shortsword|pala|scimitar/.test(ekMetin)) ekleSaldiri('Kısa Kılıç', modlar.ÇEV >= modlar.GÜÇ ? 'ÇEV' : 'GÜÇ', '1d6', 'delme', 'Bunaltma (Vex): İsabet sonraki saldırına avantaj verir');
+  else if (/gürz|mace|çekiç|warhammer/.test(ekMetin)) ekleSaldiri('Savaş Gürzü', 'GÜÇ', '1d6', 'ezme', 'Zayıflatma (Sap): Düşmanın sonraki saldırısı dezavantajlı');
+  else if (/savaş silahı|uzun kılıç|longsword/.test(ekMetin)) ekleSaldiri('Uzun Kılıç', 'GÜÇ', '1d8', 'kesme', 'Zayıflatma (Sap): Düşmanın sonraki saldırısı dezavantajlı');
+  else if (/asa|quarterstaff/.test(ekMetin)) ekleSaldiri('Asa', 'GÜÇ', '1d6', 'ezme', 'Devirme (Topple): Düşman DAY kurtarmasında yere düşer');
+  else ekleSaldiri('Hançer', modlar.ÇEV >= modlar.GÜÇ ? 'ÇEV' : 'GÜÇ', '1d4', 'delme', 'Çentik (Nick): Ek eylem harcamadan ikinci hafif saldırı');
+  if (/uzun yay|longbow/.test(ekMetin)) ekleSaldiri('Uzun Yay', 'ÇEV', '1d8', 'delme', 'Yavaşlatma (Slow): Düşmanın hızı 3 m azalır');
+  else if (/kısa yay|shortbow/.test(ekMetin)) ekleSaldiri('Kısa Yay', 'ÇEV', '1d6', 'delme', 'Bunaltma (Vex): İsabet sonraki saldırına avantaj verir');
+  else if (/arbalet|crossbow/.test(ekMetin)) ekleSaldiri('Hafif Arbalet', 'ÇEV', '1d8', 'delme', 'Yavaşlatma (Slow): Düşmanın hızı 3 m azalır');
+  else if (/cirit|javelin|el baltası|handaxe/.test(ekMetin)) ekleSaldiri('Cirit (Fırlatma)', 'GÜÇ', '1d6', 'delme', 'Yavaşlatma (Slow): Düşmanın hızı 3 m azalır');
 
   let buyu = null;
   if (sinif.buyu) {
@@ -218,7 +218,7 @@ export function karakterHtml(k) {
   const sec = k.buyu?.secili;
   const buyuListesi = sec ? `<p><b>Hileli büyüler.</b> ${sec.hile.map((b) => `${e(b.tr)} (${e(b.en)})`).join(', ')}.</p><p><b>1. seviye büyüler.</b> ${sec.seviye1.map((b) => `${e(b.tr)} (${e(b.en)})`).join(', ')}.</p>` : (k.buyu && !k.buyu.secimVar ? `<p class="t-small muted">Bu sınıfın büyü listesi sitedeki rehberde tam değil. Büyülerini <a href="../buyuler/">büyü rehberinden</a> seç.</p>` : '');
   const saldiriSatir = (k.saldirilar || []).length
-    ? `<p><b>Saldırılar.</b> ${k.saldirilar.map((s) => `${e(s.ad)}: ${zarBtn('1d20' + isaret(s.saldiri), s.ad + ' Saldırı', isaret(s.saldiri))} · Hasar ${zarBtn(s.hasarZar + (s.hasarMod ? isaret(s.hasarMod) : ''), s.ad + ' Hasar', `${s.hasarZar}${s.hasarMod ? isaret(s.hasarMod) : ''} ${s.hasarTur}`)}`).join(' · ')}</p>`
+    ? `<p><b>Saldırılar.</b> ${k.saldirilar.map((s) => `${e(s.ad)}: ${zarBtn('1d20' + isaret(s.saldiri), s.ad + ' Saldırı', isaret(s.saldiri))} · Hasar ${zarBtn(s.hasarZar + (s.hasarMod ? isaret(s.hasarMod) : ''), s.ad + ' Hasar', `${s.hasarZar}${s.hasarMod ? isaret(s.hasarMod) : ''} ${s.hasarTur}`)}${s.ustalik ? ` <span class="muted" title="${e(s.ustalik)}" style="font-size:.86em;">[${e(s.ustalik.split(':')[0])}]</span>` : ''}`).join(' · ')}</p>`
     : '';
   return `${uyari}<article class="ui ui-panel statblock kk-kagit">
 <p class="statblock__name">${e(ad)}</p>

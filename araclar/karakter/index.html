@@ -149,8 +149,14 @@
     .kk-kagit-wrap[data-tema="mum"]{--kk-bg:linear-gradient(160deg,#241a12 0%,#1a120c 100%);--kk-ink:#f2e2c8;--kk-muted:#bba27e;--kk-baslik:#e5a953;--kk-altin:#c99242;--kk-border:#594128;--kk-card:rgba(255,235,200,.06)}
     .kk-kagit-wrap[data-tema="karanlik"]{--kk-bg:#151419;--kk-ink:#f1efec;--kk-muted:#9d98a4;--kk-baslik:#e4002b;--kk-altin:#d4a259;--kk-border:rgba(255,255,255,.16);--kk-card:rgba(255,255,255,.04)}
     .kk-kagit-wrap .kk-kagit{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--kk-ink)!important}
-    .kk-kagit-wrap .statblock__name{font-family:Georgia,serif;color:var(--kk-baslik)!important;letter-spacing:.01em}
+    .kk-kagit-wrap .statblock__name{font-family:Georgia,serif;font-variant:small-caps;font-size:clamp(24px,2.8vw,32px);color:var(--kk-baslik)!important;letter-spacing:.03em;margin-bottom:2px}
+    .kk-kagit-wrap .statblock__type{padding-bottom:10px;margin-bottom:12px;border-bottom:0;background:linear-gradient(90deg,var(--kk-baslik) 0%,var(--kk-altin) 55%,transparent 100%) bottom/100% 2px no-repeat}
     .kk-kagit-wrap .statblock__type,.kk-kagit-wrap .muted{color:var(--kk-muted)!important}
+    .kk-kagit-wrap .kk-kagit > p b{font-family:Georgia,serif;font-variant:small-caps;letter-spacing:.03em;color:var(--kk-baslik)}
+    .kk-roll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+    .kk-roll-kutu{padding:12px 10px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.16));background:rgba(255,255,255,.04);text-align:center}
+    .kk-roll-kutu b{display:block;font-size:24px;color:#facc15;font-family:Georgia,serif}
+    .kk-roll-kutu span{font-size:11px;color:var(--muted,#9f9b95)}
     .kk-kagit-wrap .statblock__core>div,.kk-kagit-wrap .statblock__abil>div{background:var(--kk-card)!important;border:1px solid var(--kk-border)!important;border-radius:8px}
     .kk-kagit-wrap .statblock__core dt,.kk-kagit-wrap .statblock__abil dt{color:var(--kk-muted)!important}
     .kk-kagit-wrap .statblock__core dd,.kk-kagit-wrap .statblock__abil dd{color:var(--kk-ink)!important}
@@ -199,7 +205,7 @@
           <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../siniflar/">12 Temel Sınıf</a> · <a class="link" href="../seviye/">Seviye atlama</a></p>
           <h1 id="h">D&amp;D 5e karakter oluşturucu (1–20. seviye)</h1>
           <p class="t-lead">Irk, sınıf ve yetenek puanlarını seç; zırh sınıfı, can puanı, kurtarma zarları ve beceri bonusları otomatik hesaplansın. Standart dizi, 27 puanlık Point Buy veya 4d6 zarla — kayıt gerekmez.</p>
-          <div class="btn-row"><button type="button" class="btn btn--primary" id="kk-rastgele">Rastgele karakter</button><a class="btn btn--secondary" href="#kk-kart">Karakter kartına git</a></div>
+          <div class="btn-row"><button type="button" class="btn btn--primary" id="kk-hizli-roll">Hızlı 4d6 ile Başla</button><button type="button" class="btn btn--secondary" id="kk-rastgele">Rastgele karakter</button><a class="btn btn--secondary" href="#kk-kart">Kâğıda git</a></div>
           <form id="kk-form" class="form" novalidate>
             <div class="field field--full"><label for="kk-ad">Karakter adı</label><input id="kk-ad" type="text" maxlength="60" autocomplete="off" placeholder="Örn. Torin Taşyürek"></div>
             <div class="field"><label for="kk-irk">Irk</label><select id="kk-irk"></select></div>
@@ -315,6 +321,20 @@
               <div id="kk-modal-govde"></div>
             </div>
           </div>
+          <div class="kk-modal" id="kk-roll-modal" role="dialog" aria-modal="true" aria-label="Hızlı 4d6 Karakter Zarları">
+            <div class="kk-modal__ic" style="width:min(540px,100%);">
+              <div class="kk-modal__ust">
+                <h2 style="margin:0;font-size:1.2rem;">6× 4d6 Karakter Zarları</h2>
+                <button type="button" class="btn btn--secondary" id="kk-roll-kapat">Kapat ×</button>
+              </div>
+              <p class="t-small muted" style="margin:0;">4 zar atılır, en düşüğü çıkarılır — 5 saniyede oynanabilir parşömen kâğıdın hazır.</p>
+              <div class="kk-roll-grid" id="kk-roll-grid"></div>
+              <div class="btn-row" id="kk-roll-eylem">
+                <button type="button" class="btn btn--primary" id="kk-roll-uygula">Kâğıdımı Aç →</button>
+                <button type="button" class="btn btn--secondary" id="kk-roll-tekrar">Tekrar Zarla</button>
+              </div>
+            </div>
+          </div>
           <p class="form__status" role="status" id="kk-durum"></p>
           <h2 class="t-h3" id="kk-kayitli-b">Kayıtlı karakterler</h2>
           <ul class="rows" id="kk-kayitli" aria-labelledby="kk-kayitli-b"></ul>
@@ -414,7 +434,28 @@ const SINIF_GORSEL = {
 let son = null;
 let aktifSeviye = 1;
 let aktifSekme = 'ana';
-let canli = { cp: null, gecici: 0, ilham: false, kons: false, olumB: [false, false, false], olumK: [false, false, false], yuva: [false, false, false, false], durumlar: new Set() };
+let canli = { cp: null, gecici: 0, canZari: 1, ilham: false, kons: false, olumB: [false, false, false], olumK: [false, false, false], yuva: [false, false, false, false], durumlar: new Set() };
+
+const AD_HAVUZ = ['Torin Taşyürek', 'Elara Gölge', 'Kaelen Demirkan', 'Mira Akpınar', 'Boran Kızılbalta', 'Sera Yıldızyolu', 'Altan Bozkır', 'Lyra Fırtına'];
+function gecmisUret(k) {
+  const sec = (a) => a[Math.floor(rng() * a.length)];
+  const koken = sec([
+    `${k.irk.ad} kökenli bir ${k.sinif.ad} olarak sınır kasabasında büyüdü ve erken yaşta kendi başının çaresine bakmayı öğrendi.`,
+    `Eski bir loncada çıraklık yaptıktan sonra ${k.sinif.ad} yolunu seçti; geçmişinden yanında yalnızca eski bir mühür taşıyor.`,
+    `Yıllarca yollarda kervanlara eşlik etti, sonunda kendi hikâyesini yazmak için ${k.sinif.ad} olarak yola çıktı.`,
+  ]);
+  const hedef = sec([
+    'Kayıp bir aile yadigârının izini sürüyor ve karşısına çıkan her handa yeni ipuçları topluyor.',
+    'Eski bir borcu kapatmadan geri dönmeyeceğine yemin etti; bu yüzden riskli işlerden kaçınmıyor.',
+    'Unutulmuş bir harabenin haritasını elinde tutuyor ve güvenebileceği bir grup arıyor.',
+  ]);
+  const kusur = sec([
+    'Tanımadığı insanlara kolay kolay güvenmez ama dostunu asla yarı yolda bırakmaz.',
+    'Merakı yüzünden sık sık başını belaya sokar; kilitli kapı görünce duramaz.',
+    'Sözünü tutmayı her şeyden üstün görür, bazen kendi zararına olsa bile.',
+  ]);
+  return `${koken}\n${hedef}\n${kusur}`;
+}
 
 const DURUM_LISTE = [
   ['Zehirli', 'Saldırı zarları ve yetenek denemelerinde dezavantaj.'],
@@ -473,7 +514,8 @@ function canliCiz() {
         <button type="button" class="kk-canli__btn" data-toggle="ilham" style="${canli.ilham ? 'background:var(--kk-baslik);color:#fff;border-color:var(--kk-baslik);' : ''}">İlham</button>
         <button type="button" class="kk-canli__btn" data-toggle="kons" style="${canli.kons ? 'background:var(--kk-baslik);color:#fff;border-color:var(--kk-baslik);' : ''}">Konsantrasyon</button>
         ${yuvaAdet ? Array.from({ length: yuvaAdet }, (_, i) => `<button type="button" class="kk-nokta${canli.yuva[i] ? ' dolu' : ''}" data-yuva="${i}" title="1. sv büyü yuvası ${i + 1}"></button>`).join('') : ''}
-        <button type="button" class="kk-canli__btn" data-dinlen="1" title="Canı doldur, büyü yuvalarını ve ölüm kurtarmalarını sıfırla">Uzun Dinlenme</button>
+        <button type="button" class="kk-canli__btn" data-kisa="1"${canli.canZari <= 0 ? ' disabled' : ''} title="1 Can Zarı (d${son.sinif.zar} + DAY) harcayarak can yenile">Kısa Dinlenme (${canli.canZari}/${aktifSeviye})</button>
+        <button type="button" class="kk-canli__btn" data-dinlen="1" title="Canı doldur, Can Zarlarını, büyü yuvalarını ve ölüm kurtarmalarını sıfırla">Uzun Dinlenme</button>
       </div>
     </div>`;
   durumlarCiz();
@@ -520,17 +562,26 @@ $('kk-canli')?.addEventListener('click', (e) => {
   if (!t || !son) return;
   if (t.dataset.sev) {
     aktifSeviye = Math.max(1, Math.min(20, aktifSeviye + Number(t.dataset.sev)));
+    canli.canZari = aktifSeviye;
     ciz();
     if ([4, 8, 12, 16, 19].includes(aktifSeviye)) $('kk-durum').textContent = `${aktifSeviye}. seviye: Yetenek Artışı (+2) veya Hüner (Feat) kazandın!`;
     return;
   }
-  if (t.dataset.cp) canli.cp = Math.max(0, Math.min(son.cp, (canli.cp ?? son.cp) + Number(t.dataset.cp)));
+  if (t.dataset.kisa) {
+    if (canli.canZari <= 0) return;
+    const z = rZar(son.sinif.zar);
+    const iyiles = Math.max(1, z + son.modlar.DAY);
+    canli.cp = Math.min(son.cp, (canli.cp ?? son.cp) + iyiles);
+    canli.canZari--;
+    $('kk-durum').textContent = `Kısa dinlenme: d${son.sinif.zar}(${z}) ${son.modlar.DAY >= 0 ? '+' : ''}${son.modlar.DAY} = +${iyiles} CP yenilendi (Kalan Can Zarı: ${canli.canZari}/${aktifSeviye}).`;
+  }
+  else if (t.dataset.cp) canli.cp = Math.max(0, Math.min(son.cp, (canli.cp ?? son.cp) + Number(t.dataset.cp)));
   else if (t.dataset.gcp) canli.gecici = Math.max(0, canli.gecici + Number(t.dataset.gcp));
   else if (t.dataset.ob !== undefined) { const i = Number(t.dataset.ob); canli.olumB[i] = !canli.olumB[i]; }
   else if (t.dataset.ok !== undefined) { const i = Number(t.dataset.ok); canli.olumK[i] = !canli.olumK[i]; }
   else if (t.dataset.yuva !== undefined) { const i = Number(t.dataset.yuva); canli.yuva[i] = !canli.yuva[i]; }
   else if (t.dataset.toggle) canli[t.dataset.toggle] = !canli[t.dataset.toggle];
-  else if (t.dataset.dinlen) { canli.cp = son.cp; canli.gecici = 0; canli.kons = false; canli.durumlar.clear(); canli.olumB = [false, false, false]; canli.olumK = [false, false, false]; canli.yuva = [false, false, false, false]; $('kk-durum').textContent = 'Uzun dinlenme tamamlandı: can puanı, durumlar ve büyü yuvaları yenilendi.'; }
+  else if (t.dataset.dinlen) { canli.cp = son.cp; canli.gecici = 0; canli.canZari = aktifSeviye; canli.kons = false; canli.durumlar.clear(); canli.olumB = [false, false, false]; canli.olumK = [false, false, false]; canli.yuva = [false, false, false, false]; $('kk-durum').textContent = 'Uzun dinlenme tamamlandı: can puanı, Can Zarları, durumlar ve büyü yuvaları yenilendi.'; }
   canliCiz();
 });
 
@@ -839,9 +890,57 @@ function formuDoldur(g) {
   ciz();
 }
 $('kk-rastgele').addEventListener('click', () => {
-  formuDoldur(rastgeleGirdi(rng));
-  $('kk-durum').textContent = 'Rastgele bir karakter üretildi. Adını yazıp kaydedebilirsin.';
+  const g = rastgeleGirdi(rng);
+  g.ad = AD_HAVUZ[Math.floor(rng() * AD_HAVUZ.length)];
+  formuDoldur(g);
+  if (son && $('kk-notlar-txt')) {
+    $('kk-notlar-txt').value = gecmisUret(son);
+    try { localStorage.setItem(NOT_KEY, $('kk-notlar-txt').value); } catch {}
+  }
+  $('kk-durum').textContent = `${g.ad} üretildi — geçmişi Notlar sekmesine eklendi.`;
 });
+
+// Hızlı /roll Akışı (6× 4d6-drop-lowest animasyonlu karakter kurulumu)
+let hizliGirdi = null;
+function hizliRollBaslat() {
+  const grid = $('kk-roll-grid');
+  if (!grid) return;
+  hizliGirdi = rastgeleGirdi(rng);
+  hizliGirdi.ad = AD_HAVUZ[Math.floor(rng() * AD_HAVUZ.length)];
+  const atislar = YETENEKLER.map((y) => {
+    const z = Array.from({ length: 4 }, () => rZar(6)).sort((a, b) => b - a);
+    const top = z[0] + z[1] + z[2];
+    return { y, z, top };
+  });
+  const sirali = [...atislar].sort((a, b) => b.top - a.top);
+  const sinif = bul(SINIFLAR, hizliGirdi.sinif);
+  const oncelik = [...(sinif.oncelik || YETENEKLER)];
+  const temel = {};
+  oncelik.forEach((y, i) => { temel[y] = sirali[i].top; });
+  hizliGirdi.temel = temel;
+  grid.innerHTML = YETENEKLER.map((y, i) => {
+    const a = atislar[i];
+    return `<div class="kk-roll-kutu"><span>${y}</span><b>${temel[y]}</b><span>${a.z.slice(0, 3).join('+')} <del>${a.z[3]}</del></span></div>`;
+  }).join('');
+  $('kk-roll-modal')?.classList.add('acik');
+}
+$('kk-hizli-roll')?.addEventListener('click', hizliRollBaslat);
+$('kk-roll-tekrar')?.addEventListener('click', hizliRollBaslat);
+$('kk-roll-kapat')?.addEventListener('click', () => $('kk-roll-modal')?.classList.remove('acik'));
+$('kk-roll-modal')?.addEventListener('click', (e) => { if (e.target === $('kk-roll-modal')) $('kk-roll-modal').classList.remove('acik'); });
+$('kk-roll-uygula')?.addEventListener('click', () => {
+  if (hizliGirdi) {
+    formuDoldur(hizliGirdi);
+    if (son && $('kk-notlar-txt')) {
+      $('kk-notlar-txt').value = gecmisUret(son);
+      try { localStorage.setItem(NOT_KEY, $('kk-notlar-txt').value); } catch {}
+    }
+    $('kk-durum').textContent = `${hizliGirdi.ad} (${son.irk.ad} ${son.sinif.ad}) 4d6 zarlarıyla hazır!`;
+  }
+  $('kk-roll-modal')?.classList.remove('acik');
+  $('kk-kagit-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+if (new URLSearchParams(location.search).get('hizli') === '1') setTimeout(hizliRollBaslat, 120);
 
 // Tarayıcıya kayıt (en çok 20 karakter)
 const ANAHTAR = 'rpgc.karakter.v1';

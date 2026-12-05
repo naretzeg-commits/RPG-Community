@@ -166,6 +166,78 @@ function hzSesCal(kritik = false) {
   } catch {}
 }
 
+let hzTuval = null, hzRaf = 0;
+function hzZarYuvarla(sonuc, kritik20, kritik1) {
+  try {
+    if (typeof window === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!hzTuval) {
+      hzTuval = document.createElement('canvas');
+      hzTuval.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9989;';
+      document.body.appendChild(hzTuval);
+    }
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = window.innerWidth, H = window.innerHeight;
+    hzTuval.width = W * dpr; hzTuval.height = H * dpr;
+    const ctx = hzTuval.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (hzRaf) cancelAnimationFrame(hzRaf);
+
+    const hedefX = Math.max(80, W - 220), hedefY = Math.max(120, H - 205);
+    let x = hedefX - 240 - Math.random() * 120, y = hedefY - 120;
+    let vx = 11 + Math.random() * 5, vy = -8 - Math.random() * 4;
+    let rot = Math.random() * 6.28, vrot = 0.28 + Math.random() * 0.16;
+    let frame = 0;
+    const renk = kritik20 ? '#15803d' : kritik1 ? '#991b1b' : '#8b1e24';
+    const kenar = kritik20 ? '#facc15' : '#e5c17b';
+
+    const ciz = () => {
+      frame++;
+      ctx.clearRect(0, 0, W, H);
+      vy += 0.65;
+      x += vx; y += vy; rot += vrot;
+      if (y > hedefY) { y = hedefY; vy = -Math.abs(vy) * 0.48; vx *= 0.82; vrot *= 0.78; }
+      if (x > W - 60) { x = W - 60; vx = -Math.abs(vx) * 0.6; }
+      const alpha = frame > 55 ? Math.max(0, 1 - (frame - 55) / 22) : 1;
+      const r = 34;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      // Gölge
+      ctx.fillStyle = 'rgba(0,0,0,0.32)';
+      ctx.beginPath(); ctx.ellipse(x + 6, hedefY + r * 0.85, r * 0.9, r * 0.28, 0, 0, Math.PI * 2); ctx.fill();
+      // 3D gölgeli ikozahedron (d20)
+      ctx.translate(x, y); ctx.rotate(rot);
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
+        ctx[i === 0 ? 'moveTo' : 'lineTo'](Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath();
+      const gr = ctx.createLinearGradient(-r, -r, r, r);
+      gr.addColorStop(0, '#c23a42'); gr.addColorStop(0.5, renk); gr.addColorStop(1, '#32090c');
+      ctx.fillStyle = gr; ctx.fill();
+      ctx.lineWidth = 2.2; ctx.strokeStyle = kenar; ctx.stroke();
+      // İç üçgen faset
+      ctx.beginPath();
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * Math.PI * 2 - Math.PI / 2;
+        ctx[i === 0 ? 'moveTo' : 'lineTo'](Math.cos(a) * r * 0.68, Math.sin(a) * r * 0.68);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(255,240,200,0.45)'; ctx.lineWidth = 1.2; ctx.stroke();
+      // Sayı
+      ctx.rotate(-rot * (frame > 30 ? 1 : 0));
+      ctx.fillStyle = '#fff9ec'; ctx.font = '800 20px Georgia,serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(frame < 24 ? String(1 + (frame * 7) % 20) : String(sonuc), 0, 1);
+      ctx.restore();
+
+      if (frame < 77) hzRaf = requestAnimationFrame(ciz);
+      else { ctx.clearRect(0, 0, W, H); hzRaf = 0; }
+    };
+    hzRaf = requestAnimationFrame(ciz);
+  } catch {}
+}
+
 export function hizliZarBagla(kok = document) {
   if (typeof document === 'undefined' || !kok) return;
   stilEkle();
@@ -176,6 +248,7 @@ export function hizliZarBagla(kok = document) {
     if (!btn) return;
     const s = zarGoster({ ad: btn.dataset.hzAd || btn.textContent.trim(), ifade: btn.dataset.hzZar });
     hzSesCal(!!(s && s.crit20));
+    if (s) hzZarYuvarla(s.toplam, !!s.crit20, !!s.crit1);
   });
   sistemDonusturucuKur();
 }
