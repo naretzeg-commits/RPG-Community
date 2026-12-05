@@ -343,29 +343,20 @@ function zarGorselHtml(r) {
   </svg>`;
 }
 
+const SENARYO_SANAT = {
+  'kis-hani': '../../img/sanat/yusufacar-anomaly-house.jpg',
+  'kayip-muhur': '../../img/sanat/yusufacar-devil-passage.jpg',
+  'kizkalesi': '../../img/sanat/yusufacar-antik-sutunlar.jpg',
+  'bozkir': '../../img/sanat/yusufacar-sovalye.jpg',
+  'pf2e-kopru': '../../img/sanat/yusufacar-zirh.jpg',
+  'fate-galata': '../../img/sanat/yusufacar-evergreen-files.jpg',
+  'cthulhu-fener': '../../img/sanat/yusufacar-post-apokaliptik.jpg',
+  'vampire-beyoglu': '../../img/sanat/yusufacar-vampir-kalesi.jpg',
+};
+
 function daktiloYaz(el, tamMetin) {
   if (daktiloTimer) { clearInterval(daktiloTimer); daktiloTimer = null; }
-  if (!el) return;
-  const portre = $('vn-npc-portre');
-  if (azHareketMi()) { el.textContent = tamMetin; portre?.classList.remove('konusuyor'); return; }
-  el.textContent = '';
-  portre?.classList.add('konusuyor');
-  let i = 0;
-  daktiloTimer = setInterval(() => {
-    i += 3;
-    if (i >= tamMetin.length) {
-      el.textContent = tamMetin;
-      clearInterval(daktiloTimer);
-      daktiloTimer = null;
-      portre?.classList.remove('konusuyor');
-    } else {
-      el.textContent = tamMetin.slice(0, i);
-      if (i % 6 === 0) daktiloSesi();
-    }
-  }, 18);
-  el.addEventListener('click', () => {
-    if (daktiloTimer) { clearInterval(daktiloTimer); daktiloTimer = null; el.textContent = tamMetin; portre?.classList.remove('konusuyor'); }
-  }, { once: true });
+  if (el) el.textContent = tamMetin;
 }
 
 function cizRolSecimi() {
@@ -380,34 +371,28 @@ function cizRolSecimi() {
   const sis = aktifSistem();
   const sen = aktifSenaryo();
   const roller = sistemRolleri(sis.id);
-  const kapak = sen.sahneler.giris.gorsel;
-  const sanatci = SANATCI_ATIF[senaryoId] || '';
-  $('io-sahne-kutu').innerHTML = `<div class="vn-sahne vn-sahne--secim io-atm--${esc(sen.sahneler.giris.atmosfer || 'kar')}">
-    <img class="vn-arka io-ken-burns" src="${esc(kapak)}" alt="${esc(sen.ad)}" width="960" height="540">
-    <canvas class="vn-parcacik" id="vn-parcacik" aria-hidden="true"></canvas>
-    <div class="io-atmosfer" aria-hidden="true"></div>
+  const kapak = SENARYO_SANAT[senaryoId] || sen.sahneler.giris.gorsel;
+  $('io-sahne-kutu').innerHTML = `<div class="vn-sahne vn-sahne--secim">
+    <img class="vn-arka" src="${esc(kapak)}" alt="${esc(sen.ad)}" width="960" height="540">
     <div class="vn-karartma" aria-hidden="true"></div>
     <div class="vn-katman">
       <div class="vn-ust-bar">
         <span class="vn-sistem-hap" style="--sis-renk:${sis.renk};">${esc(sis.ad)}</span>
-        <span class="t-small" style="opacity:.85;">${sanatci ? `Art by <a href="${esc(sanatci[1])}" target="_blank" rel="noopener" style="color:#facc15;text-decoration:underline;">${esc(sanatci[0])}</a>` : 'Karakterini seç ve sahneye gir'}</span>
+        <span class="t-small" style="opacity:.82;">Art by <a href="https://www.instagram.com/yusufacart/" target="_blank" rel="noopener" style="color:#facc15;text-decoration:underline;">Yusuf Açar (@yusufacart)</a></span>
       </div>
       <div style="margin:auto 0;">
         <h2 style="margin:0 0 6px;font-size:clamp(1.4rem,3vw,2rem);color:#fff;">${esc(sen.ad)}</h2>
-        <p style="margin:0 0 var(--s-4);color:rgba(241,239,236,.85);max-width:56ch;">${esc(sis.kuralOzet)}</p>
+        <p style="margin:0 0 var(--s-4);color:rgba(241,239,236,.85);max-width:58ch;">${esc(sis.kuralOzet)}</p>
         <div class="vn-rol-grid">
           ${roller.map((r) => `<button type="button" class="vn-rol-kart" data-rol="${esc(r.id)}">
-            <img src="${esc(r.gorsel)}" alt="${esc(r.ad)} portresi" width="220" height="220">
-            <div class="vn-rol-kart__alt">
-              <b>${esc(r.ad)}</b>
-              <span>${esc(r.unvan)}</span>
-            </div>
+            <div class="vn-rol-kart__ust"><b>${esc(r.ad)}</b><span>${esc(sis.kaynakAd.split(' ')[0])} ${r.cp}</span></div>
+            <span class="vn-rol-kart__alt-yazi">${esc(r.unvan.split(' · Art by')[0])}</span>
+            <div class="vn-stat-serit">${Object.entries(r.bonus || {}).filter(([, v]) => v > 0).map(([k, v]) => `<span class="vn-stat-hap">${esc((YETENEK_AD[k] || k).slice(0, 3).toUpperCase())} +${v}</span>`).join('')}</div>
           </button>`).join('')}
         </div>
       </div>
     </div>
   </div>`;
-  parcacikBaslat($('vn-parcacik'), sen.sahneler.giris.atmosfer || 'kar');
 }
 
 function cantaHtml() {
@@ -448,15 +433,13 @@ function cizSahne(id) {
     return `<span class="vn-yol-nokta ${cls}"></span>${n < topAdim ? '<span class="vn-yol-cizgi"></span>' : ''}`;
   }).join('')}</div>`;
 
-  $('io-sahne-kutu').innerHTML = `<div class="vn-sahne io-atm--${esc(s.atmosfer || 'kar')}" id="vn-sahne-kok">
-    <img class="vn-arka io-ken-burns" src="${esc(s.gorsel)}" alt="${esc(s.gorselAlt || s.baslik)}" width="960" height="540">
-    <canvas class="vn-parcacik" id="vn-parcacik" aria-hidden="true"></canvas>
-    <div class="io-atmosfer" aria-hidden="true"></div>
+  const arkaSanat = SENARYO_SANAT[senaryoId] || s.gorsel;
+  $('io-sahne-kutu').innerHTML = `<div class="vn-sahne" id="vn-sahne-kok">
+    <img class="vn-arka" src="${esc(arkaSanat)}" alt="${esc(s.baslik)}" width="960" height="540">
     <div class="vn-karartma" aria-hidden="true"></div>
     <div class="vn-katman">
       <div class="vn-ust-bar">
         <div class="vn-oyuncu-hud" id="io-hp-kutu">
-          <img class="vn-avatar" src="${esc(rol.gorsel)}" alt="${esc(rol.ad)}" width="44" height="44">
           <div class="vn-oyuncu-hud__bilgi">
             <b>${esc(rol.ad)}</b>
             <div class="vn-bar-satir"><span>${esc(sis.kaynakAd)}</span><b id="io-hp-yazi">${cp}/${rol.cp}</b></div>
@@ -473,14 +456,11 @@ function cizSahne(id) {
       ${cantaHtml()}
 
       <div class="vn-alt-alan">
-        ${sanatci ? `<p class="t-small" style="margin:0;text-align:right;opacity:.78;font-size:11px;color:#fff;">Art by <a href="${esc(sanatci[1])}" target="_blank" rel="noopener" style="color:#facc15;text-decoration:underline;">${esc(sanatci[0])}</a></p>` : ''}
-        <div class="vn-diyalog io-giris-anim">
-          <div class="vn-npc-portre" id="vn-npc-portre">
-            <img src="${esc(konusan.img)}" alt="${esc(konusan.ad)}" width="84" height="84">
-          </div>
+        <p class="t-small" style="margin:0;text-align:right;opacity:.75;font-size:11px;color:#fff;">Art by <a href="https://www.instagram.com/yusufacart/" target="_blank" rel="noopener" style="color:#facc15;text-decoration:underline;">Yusuf Açar (@yusufacart)</a></p>
+        <div class="vn-diyalog vn-diyalog--sade">
           <div class="vn-diyalog__metin">
-            <p class="vn-konusan"><b>${esc(konusan.ad)}</b> <span>${esc(konusan.rol)}</span></p>
-            <p class="vn-yazi" id="vn-diyalog-yazi" title="Tamamını görmek için tıkla"></p>
+            <p class="vn-konusan"><b>${esc(s.baslik)}</b> <span>${esc(konusan.rol)}</span></p>
+            <p class="vn-yazi" id="vn-diyalog-yazi"></p>
           </div>
         </div>
 
@@ -582,7 +562,6 @@ function zarCozVeGoster() {
       <p class="vn-zar-durum">${esc(durum)}</p>
       <p class="vn-zar-ozet">${esc(r.ozet)}${ek ? ` (+${ek} Eşya)` : ''}</p>
       <p class="vn-zar-metin">${esc(r.sonucMetin)}</p>
-      <p class="t-small muted" style="margin:0;">${esc(r.gmDers)}</p>
       <div class="btn-row" style="justify-content:center;margin-top:var(--s-3);">
         <button type="button" class="btn btn--primary" id="io-devam">${r.sonraki === 'son' ? 'Finali Gör' : 'Devam Et (Space)'}</button>
       </div>
