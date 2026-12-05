@@ -111,6 +111,8 @@ function durumlarCiz() {
   const bar = $('kk-durumlar');
   if (!bar) return;
   bar.innerHTML = DURUM_LISTE.map(([ad, ipucu]) => `<button type="button" class="kk-durum-hap" data-durum="${ad}" aria-pressed="${canli.durumlar.has(ad)}" title="${esc(ipucu)}">${ad}</button>`).join('');
+  const ozet = $('kk-durum-ozet');
+  if (ozet) ozet.textContent = canli.durumlar.size ? `Durumlar: ${[...canli.durumlar].join(', ')} ▾` : 'Durumlar (0) ▾';
 }
 
 function canliCiz() {
@@ -165,13 +167,13 @@ function sekmeUygula() {
   const kart = $('kk-kart');
   const notlar = $('kk-sekme-notlar');
   const canliEl = $('kk-canli');
-  const durumBar = $('kk-durumlar');
+  const durumAc = $('kk-durum-ac') || $('kk-durumlar');
   const eko = $('kk-eko');
   if (!kart || !notlar) return;
   notlar.hidden = aktifSekme !== 'notlar';
   kart.hidden = aktifSekme === 'notlar';
   if (canliEl) canliEl.hidden = aktifSekme === 'notlar';
-  if (durumBar) durumBar.hidden = aktifSekme !== 'ana';
+  if (durumAc) durumAc.hidden = aktifSekme !== 'ana';
   if (eko) eko.hidden = aktifSekme !== 'buyu';
   if (aktifSekme === 'buyu') {
     kart.querySelectorAll('.kk-kagit > p, .kk-kagit > dl').forEach((el) => {
