@@ -168,6 +168,17 @@
     .kk-nokta.dolu{background:var(--kk-baslik);border-color:var(--kk-baslik)}
     .kk-nokta.basari.dolu{background:#15803d;border-color:#15803d}
     .kk-notlar-alan{width:100%;min-height:170px;padding:10px 12px;border-radius:8px;border:1px solid var(--kk-border);background:var(--kk-card);color:var(--kk-ink);font:400 14px/1.5 var(--f-sans,sans-serif);resize:vertical}
+    .kk-durum-bar{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+    .kk-durum-hap{border:1px solid var(--kk-border);background:transparent;color:var(--kk-muted);border-radius:999px;padding:3px 9px;font:600 11.5px/1.2 var(--f-sans,sans-serif);cursor:pointer}
+    .kk-durum-hap[aria-pressed="true"]{background:var(--kk-baslik);color:#fff;border-color:var(--kk-baslik)}
+    .kk-eko{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px;padding:12px;border-radius:10px;background:var(--kk-card);border:1px solid var(--kk-border)}
+    .kk-sikke-satir{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+    .kk-sikke{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700}
+    .kk-sikke input{width:58px;height:28px;padding:0 6px;border-radius:6px;border:1px solid var(--kk-border);background:transparent;color:var(--kk-ink);font:700 13px/1 var(--font-mono,monospace)}
+    .kk-uyum-satir{display:flex;align-items:center;gap:6px;margin-top:5px}
+    .kk-uyum-satir input[type="text"]{flex:1;height:26px;padding:0 8px;border-radius:6px;border:1px solid var(--kk-border);background:transparent;color:var(--kk-ink);font-size:12.5px}
+    .kk-tur-adim{padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line,rgba(255,255,255,.14));margin-bottom:12px}
+    .kk-tur-sonuc{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:rgba(228,0,43,.12);border:1px solid rgba(228,0,43,.4);font-size:14px}
     .kk-kalem-kutu{display:none}
     @media print{
       .span-5.prose,#kk-kayitli-b,#kk-kayitli,.kk-portre-kutu,.kk-modal,.kk-sheet-bar,.rapor-araclar,#kk-durum,.kk-canli__btn{display:none!important}
@@ -186,7 +197,7 @@
       <div class="grid grid--top">
         <div class="span-5 prose">
           <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../siniflar/">12 Temel Sınıf</a> · <a class="link" href="../seviye/">Seviye atlama</a></p>
-          <h1 id="h">D&amp;D 5e karakter oluşturucu: 1. seviye</h1>
+          <h1 id="h">D&amp;D 5e karakter oluşturucu (1–20. seviye)</h1>
           <p class="t-lead">Irk, sınıf ve yetenek puanlarını seç; zırh sınıfı, can puanı, kurtarma zarları ve beceri bonusları otomatik hesaplansın. Standart dizi, 27 puanlık Point Buy veya 4d6 zarla — kayıt gerekmez.</p>
           <div class="btn-row"><button type="button" class="btn btn--primary" id="kk-rastgele">Rastgele karakter</button><a class="btn btn--secondary" href="#kk-kart">Karakter kartına git</a></div>
           <form id="kk-form" class="form" novalidate>
@@ -239,18 +250,42 @@
             </div>
             <div class="kk-seg">
               <button type="button" id="kk-zar-mod" aria-pressed="true" title="Fiziksel zar kullanıyorsan kapatabilirsin">Zarlar: Açık</button>
+              <label class="sr-only" for="kk-zar-ses">Zar sesi</label><select id="kk-zar-ses" style="height:26px;padding:0 6px;font-size:12px;border:0;border-radius:6px;background:rgba(255,255,255,.08);color:var(--p-ink);">
+                <option value="tahta">Tahta</option>
+                <option value="metal">Metal</option>
+                <option value="dijital">Dijital</option>
+                <option value="sessiz">Sessiz</option>
+              </select>
             </div>
           </div>
           <div class="kk-kagit-wrap" id="kk-kagit-wrap" data-tema="parsomen">
             <div class="kk-canli" id="kk-canli" aria-label="Canlı oyun takibi"></div>
+            <div class="kk-durum-bar" id="kk-durumlar" aria-label="Aktif durumlar"></div>
             <div id="kk-kart" aria-live="polite"></div>
+            <div class="kk-eko" id="kk-eko" hidden>
+              <div>
+                <span class="kk-canli__b">Sikke &amp; Altın</span>
+                <div class="kk-sikke-satir">
+                  <label class="kk-sikke" for="kk-ap">AP <input type="number" id="kk-ap" min="0" value="15"></label>
+                  <label class="kk-sikke" for="kk-gp">GP <input type="number" id="kk-gp" min="0" value="0"></label>
+                  <label class="kk-sikke" for="kk-bp">BP <input type="number" id="kk-bp" min="0" value="0"></label>
+                </div>
+              </div>
+              <div>
+                <span class="kk-canli__b">Uyumlanma (Attunement · 0/3)</span>
+                <div class="kk-uyum-satir"><label class="sr-only" for="kk-uy1">Uyumlanma 1</label><input type="checkbox" id="kk-uy1"><label class="sr-only" for="kk-uyt1">Eşya 1</label><input type="text" id="kk-uyt1" placeholder="Büyülü eşya 1..."></div>
+                <div class="kk-uyum-satir"><label class="sr-only" for="kk-uy2">Uyumlanma 2</label><input type="checkbox" id="kk-uy2"><label class="sr-only" for="kk-uyt2">Eşya 2</label><input type="text" id="kk-uyt2" placeholder="Büyülü eşya 2..."></div>
+                <div class="kk-uyum-satir"><label class="sr-only" for="kk-uy3">Uyumlanma 3</label><input type="checkbox" id="kk-uy3"><label class="sr-only" for="kk-uyt3">Eşya 3</label><input type="text" id="kk-uyt3" placeholder="Büyülü eşya 3..."></div>
+              </div>
+            </div>
             <div id="kk-sekme-notlar" hidden>
               <label class="kk-canli__b" for="kk-notlar-txt" style="display:block;margin:0 0 6px;">Oturum Notları, Görünüş &amp; Geçmiş</label>
               <textarea class="kk-notlar-alan" id="kk-notlar-txt" placeholder="Karakterinin geçmişi, müttefikleri, notların... (tarayıcıda otomatik saklanır)"></textarea>
             </div>
           </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
-            <button class="btn btn--primary" type="button" id="kk-onizle">Tam Ekran Kâğıt</button>
+            <button class="btn btn--primary" type="button" id="kk-savas-turu">Savaş Turu Dene</button>
+            <button class="btn btn--secondary" type="button" id="kk-onizle">Tam Ekran Kâğıt</button>
             <button class="btn btn--secondary" type="button" id="kk-yazdir-sb">A4 S/B (Kalem Kutulu)</button>
             <button class="btn btn--secondary" type="button" id="kk-yazdir">A4 Parşömen PDF</button>
             <button class="btn btn--secondary" type="button" id="kk-ai-oyna">AI Roleplay'de Oyna</button>
@@ -258,6 +293,15 @@
             <button class="btn btn--secondary" type="button" id="kk-kaydet">Tarayıcıya kaydet</button>
             <button class="btn btn--secondary" type="button" id="kk-json">JSON indir</button>
             <label class="btn btn--secondary kk-yukle" for="kk-dosya">JSON yükle</label><input id="kk-dosya" type="file" accept="application/json,.json" hidden>
+          </div>
+          <div class="kk-modal" id="kk-savas-modal" role="dialog" aria-modal="true" aria-label="Etkileşimli Savaş Turu Rehberi">
+            <div class="kk-modal__ic" style="width:min(620px,100%);">
+              <div class="kk-modal__ust">
+                <h2 style="margin:0;font-size:1.2rem;">Kendi Karakterinle 1 Savaş Turu</h2>
+                <button type="button" class="btn btn--secondary" id="kk-savas-kapat">Kapat ×</button>
+              </div>
+              <div id="kk-savas-govde"></div>
+            </div>
           </div>
           <div class="kk-modal" id="kk-modal" role="dialog" aria-modal="true" aria-label="Karakter Kâğıdı Önizleme">
             <div class="kk-modal__ic">
@@ -357,7 +401,7 @@ function girdi() {
   return {
     ekipmanSecim,
     ...(buyuAcik ? { buyuler: { hile: secili('bh'), seviye1: secili('bs') } } : {}),
-    ad: $('kk-ad').value, irk: $('kk-irk').value, sinif: $('kk-sinif').value, gecmis: $('kk-gecmis').value,
+    ad: $('kk-ad').value, seviye: aktifSeviye, irk: $('kk-irk').value, sinif: $('kk-sinif').value, gecmis: $('kk-gecmis').value,
     temel: Object.fromEntries(YETENEKLER.map((y) => [y, document.querySelector(`[data-y="${y}"]`).value])),
     serbest: secili('sy'), sinifBecerileri: secili('sb'), ozelBecerileri: secili('ob'), ekBecerileri: secili('eb'),
   };
@@ -368,15 +412,42 @@ const SINIF_GORSEL = {
   duzenbaz: 'duzenbaz.jpg', efsuncu: 'efsuncu.jpg', antlasmaci: 'kara-buyucu.jpg', buyucu: 'buyucu.jpg',
 };
 let son = null;
+let aktifSeviye = 1;
 let aktifSekme = 'ana';
-let canli = { cp: null, gecici: 0, ilham: false, kons: false, olumB: [false, false, false], olumK: [false, false, false], yuva: [false, false, false, false] };
+let canli = { cp: null, gecici: 0, ilham: false, kons: false, olumB: [false, false, false], olumK: [false, false, false], yuva: [false, false, false, false], durumlar: new Set() };
+
+const DURUM_LISTE = [
+  ['Zehirli', 'Saldırı zarları ve yetenek denemelerinde dezavantaj.'],
+  ['Kör', 'Görme gerektiren denemelerde başarısız; saldırıların dezavantajlı, sana yapılan saldırılar avantajlı.'],
+  ['Yere Devrilmiş', 'Kalkmak için hareketinin yarısını harcarsın; yakın saldırılar sana avantajlı, uzak saldırılar dezavantajlı.'],
+  ['Sersemlemiş', 'Eylem ve tepki kullanamazsın; GÜÇ ve ÇEV kurtarma zarlarında otomatik başarısızsın.'],
+  ['Büyülenmiş', 'Seni büyüleyen kişiye saldıramazsın; sana karşı sosyal zarlarda avantajlıdır.'],
+  ['Korkmuş', 'Korku kaynağını gördüğün sürece deneme ve saldırıların dezavantajlı; ona yaklaşamazsın.'],
+  ['Görünmez', 'Saldırıların avantajlı, sana yapılan saldırılar dezavantajlı.'],
+];
+
+function durumlarCiz() {
+  const bar = $('kk-durumlar');
+  if (!bar) return;
+  bar.innerHTML = DURUM_LISTE.map(([ad, ipucu]) => `<button type="button" class="kk-durum-hap" data-durum="${ad}" aria-pressed="${canli.durumlar.has(ad)}" title="${esc(ipucu)}">${ad}</button>`).join('');
+}
 
 function canliCiz() {
   const el = $('kk-canli');
   if (!el || !son) return;
   if (canli.cp === null || canli.cp > son.cp) canli.cp = son.cp;
   const yuvaAdet = son.buyu?.yuva || 0;
+  const asiMi = [4, 8, 12, 16, 19].includes(aktifSeviye);
   el.innerHTML = `
+    <div class="kk-canli__kutu">
+      <span class="kk-canli__b">Seviye &amp; Uzmanlık</span>
+      <div class="kk-canli__satir">
+        <button type="button" class="kk-canli__btn" data-sev="-1"${aktifSeviye <= 1 ? ' disabled' : ''} aria-label="Seviye azalt">−</button>
+        <strong style="font-size:15px;">Sv. ${aktifSeviye}</strong>
+        <button type="button" class="kk-canli__btn" data-sev="1"${aktifSeviye >= 20 ? ' disabled' : ''} aria-label="Seviye artır">+</button>
+        <span style="font-size:12px;opacity:.8;">Uzmanlık +${son.uzmanlik}${asiMi ? ' · <b>ASI!</b>' : ''}</span>
+      </div>
+    </div>
     <div class="kk-canli__kutu">
       <span class="kk-canli__b">Can Puanı &amp; Geçici</span>
       <div class="kk-canli__satir">
@@ -405,16 +476,21 @@ function canliCiz() {
         <button type="button" class="kk-canli__btn" data-dinlen="1" title="Canı doldur, büyü yuvalarını ve ölüm kurtarmalarını sıfırla">Uzun Dinlenme</button>
       </div>
     </div>`;
+  durumlarCiz();
 }
 
 function sekmeUygula() {
   const kart = $('kk-kart');
   const notlar = $('kk-sekme-notlar');
   const canliEl = $('kk-canli');
+  const durumBar = $('kk-durumlar');
+  const eko = $('kk-eko');
   if (!kart || !notlar) return;
   notlar.hidden = aktifSekme !== 'notlar';
   kart.hidden = aktifSekme === 'notlar';
   if (canliEl) canliEl.hidden = aktifSekme === 'notlar';
+  if (durumBar) durumBar.hidden = aktifSekme !== 'ana';
+  if (eko) eko.hidden = aktifSekme !== 'buyu';
   if (aktifSekme === 'buyu') {
     kart.querySelectorAll('.kk-kagit > p, .kk-kagit > dl').forEach((el) => {
       const txt = el.textContent || '';
@@ -442,14 +518,104 @@ function ciz() {
 $('kk-canli')?.addEventListener('click', (e) => {
   const t = e.target.closest('button');
   if (!t || !son) return;
+  if (t.dataset.sev) {
+    aktifSeviye = Math.max(1, Math.min(20, aktifSeviye + Number(t.dataset.sev)));
+    ciz();
+    if ([4, 8, 12, 16, 19].includes(aktifSeviye)) $('kk-durum').textContent = `${aktifSeviye}. seviye: Yetenek Artışı (+2) veya Hüner (Feat) kazandın!`;
+    return;
+  }
   if (t.dataset.cp) canli.cp = Math.max(0, Math.min(son.cp, (canli.cp ?? son.cp) + Number(t.dataset.cp)));
   else if (t.dataset.gcp) canli.gecici = Math.max(0, canli.gecici + Number(t.dataset.gcp));
   else if (t.dataset.ob !== undefined) { const i = Number(t.dataset.ob); canli.olumB[i] = !canli.olumB[i]; }
   else if (t.dataset.ok !== undefined) { const i = Number(t.dataset.ok); canli.olumK[i] = !canli.olumK[i]; }
   else if (t.dataset.yuva !== undefined) { const i = Number(t.dataset.yuva); canli.yuva[i] = !canli.yuva[i]; }
   else if (t.dataset.toggle) canli[t.dataset.toggle] = !canli[t.dataset.toggle];
-  else if (t.dataset.dinlen) { canli.cp = son.cp; canli.gecici = 0; canli.kons = false; canli.olumB = [false, false, false]; canli.olumK = [false, false, false]; canli.yuva = [false, false, false, false]; $('kk-durum').textContent = 'Uzun dinlenme tamamlandı: can puanı ve büyü yuvaları yenilendi.'; }
+  else if (t.dataset.dinlen) { canli.cp = son.cp; canli.gecici = 0; canli.kons = false; canli.durumlar.clear(); canli.olumB = [false, false, false]; canli.olumK = [false, false, false]; canli.yuva = [false, false, false, false]; $('kk-durum').textContent = 'Uzun dinlenme tamamlandı: can puanı, durumlar ve büyü yuvaları yenilendi.'; }
   canliCiz();
+});
+
+$('kk-durumlar')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-durum]');
+  if (!b) return;
+  const d = b.dataset.durum;
+  if (canli.durumlar.has(d)) canli.durumlar.delete(d); else canli.durumlar.add(d);
+  durumlarCiz();
+});
+
+// Zar sesi profili (araclar/zar/ ile ortak localStorage anahtarı)
+if ($('kk-zar-ses')) {
+  try { $('kk-zar-ses').value = localStorage.getItem('rpg-zar-ses') || 'tahta'; } catch {}
+  $('kk-zar-ses').addEventListener('change', () => { try { localStorage.setItem('rpg-zar-ses', $('kk-zar-ses').value); } catch {} });
+}
+
+// Sikke ve Uyumlanma (localStorage)
+const EKO_KEY = 'rpgcommunity-kk-eko-v1';
+const ekoIds = ['kk-ap', 'kk-gp', 'kk-bp', 'kk-uy1', 'kk-uy2', 'kk-uy3', 'kk-uyt1', 'kk-uyt2', 'kk-uyt3'];
+function ekoYukle() {
+  try {
+    const v = JSON.parse(localStorage.getItem(EKO_KEY) || '{}');
+    ekoIds.forEach((id) => { const el = $(id); if (!el || v[id] === undefined) return; if (el.type === 'checkbox') el.checked = !!v[id]; else el.value = v[id]; });
+  } catch {}
+}
+function ekoSakla() {
+  const v = {};
+  ekoIds.forEach((id) => { const el = $(id); if (!el) return; v[id] = el.type === 'checkbox' ? el.checked : el.value; });
+  try { localStorage.setItem(EKO_KEY, JSON.stringify(v)); } catch {}
+}
+ekoYukle();
+$('kk-eko')?.addEventListener('input', ekoSakla);
+$('kk-eko')?.addEventListener('change', ekoSakla);
+
+// Kendi Karakterinle 4 Adımlı Etkileşimli Savaş Turu Rehberi
+let turAdim = 1;
+const rZar = (n) => 1 + Math.floor(rng() * n);
+function savasTuruCiz(sonucHtml = '') {
+  if (!son) return;
+  const ad = son.ad || son.sinif.ad;
+  const s = son.saldirilar?.[0] || { ad: 'Silah', saldiri: son.uzmanlik, hasarZar: '1d6', hasarMod: 0, hasarTur: 'hasar' };
+  const body = $('kk-savas-govde');
+  if (turAdim === 1) {
+    body.innerHTML = `<div class="kk-tur-adim"><p class="t-small muted" style="margin:0 0 4px;">Adım 1 / 4 · Sıra Belirleme</p>
+      <p style="margin:0 0 10px;">Karşında <b>Goblin Gözcüsü</b> (Zırh Sınıfı 13, 7 Can) var! Savaş her zaman <b>İnisiyatif</b> zarıyla başlar: <b>${esc(ad)}</b> için 1d20 ${son.inisiyatif >= 0 ? '+' : ''}${son.inisiyatif}.</p>
+      <button type="button" class="btn btn--primary" id="tur-inisiyatif">İnisiyatif At (1d20 ${son.inisiyatif >= 0 ? '+' : ''}${son.inisiyatif})</button>${sonucHtml}</div>`;
+  } else if (turAdim === 2) {
+    body.innerHTML = `<div class="kk-tur-adim"><p class="t-small muted" style="margin:0 0 4px;">Adım 2 / 4 · Hareket</p>
+      <p style="margin:0 0 10px;">Senin turunda hızın kadar (<b>${son.hiz} metre / ${Math.round(son.hiz / 1.5)} kare</b>) yürüyüp pozisyon alabilirsin. Goblin'e yaklaşıp saldırmaya hazırsın.</p>
+      <button type="button" class="btn btn--primary" id="tur-ileri">Pozisyon Al ve Saldırıya Geç →</button></div>`;
+  } else if (turAdim === 3) {
+    body.innerHTML = `<div class="kk-tur-adim"><p class="t-small muted" style="margin:0 0 4px;">Adım 3 / 4 · Eylem (Saldırı &amp; Hasar)</p>
+      <p style="margin:0 0 10px;"><b>${esc(s.ad)}</b> ile Goblin'e (ZS 13) saldırıyorsun. Önce saldırı zarı (1d20 + ${s.saldiri}), isabet ederse hasar (${s.hasarZar}${s.hasarMod ? (s.hasarMod > 0 ? '+' + s.hasarMod : s.hasarMod) : ''}) atılır.</p>
+      <button type="button" class="btn btn--primary" id="tur-saldir">${esc(s.ad)} ile Saldır!</button>${sonucHtml}</div>`;
+  } else {
+    body.innerHTML = `<div class="kk-tur-adim"><p class="t-small muted" style="margin:0 0 4px;">Adım 4 / 4 · Ek Eylem &amp; Tepki</p>
+      <p style="margin:0 0 10px;">Tebrikler! <b>${esc(ad)}</b> ile bir D&amp;D 5e savaş turunu tamamladın. Sınıfının özelliği varsa bir <b>Ek Eylem</b> kullanabilir, düşman yanından kaçarsa <b>Tepki</b> (Fırsat Saldırısı) yapabilirsin.</p>
+      <div class="btn-row"><button type="button" class="btn btn--primary" id="tur-bitir">Kâğıda Dön</button><button type="button" class="btn btn--secondary" id="tur-basa">Tekrar Dene</button></div></div>`;
+  }
+}
+
+$('kk-savas-turu')?.addEventListener('click', () => { turAdim = 1; savasTuruCiz(); $('kk-savas-modal')?.classList.add('acik'); });
+$('kk-savas-kapat')?.addEventListener('click', () => $('kk-savas-modal')?.classList.remove('acik'));
+$('kk-savas-modal')?.addEventListener('click', (e) => { if (e.target === $('kk-savas-modal')) $('kk-savas-modal').classList.remove('acik'); });
+$('kk-savas-govde')?.addEventListener('click', (e) => {
+  if (e.target.id === 'tur-inisiyatif') {
+    const z = rZar(20), top = z + son.inisiyatif;
+    savasTuruCiz(`<div class="kk-tur-sonuc">Zar: <b>${z}</b> + (${son.inisiyatif}) = <b>${top}</b> · Goblin: 11 → ${top >= 11 ? '<b>Önce sen oynuyorsun!</b>' : 'Goblin hızlı davrandı ama ıskaladı, sıra sende!'}<div style="margin-top:8px;"><button type="button" class="btn btn--secondary" id="tur-ileri">Sonraki Adım →</button></div></div>`);
+  } else if (e.target.id === 'tur-ileri') {
+    turAdim++; savasTuruCiz();
+  } else if (e.target.id === 'tur-saldir') {
+    const s = son.saldirilar?.[0] || { ad: 'Silah', saldiri: son.uzmanlik, hasarZar: '1d6', hasarMod: 0, hasarTur: 'hasar' };
+    const z = rZar(20), top = z + s.saldiri;
+    const isabet = z === 20 || (z !== 1 && top >= 13);
+    const [, adet, yuz] = s.hasarZar.match(/(\d+)d(\d+)/) || [0, 1, 6];
+    let hasar = s.hasarMod;
+    for (let i = 0; i < Number(adet) * (z === 20 ? 2 : 1); i++) hasar += rZar(Number(yuz));
+    hasar = Math.max(1, hasar);
+    savasTuruCiz(`<div class="kk-tur-sonuc">Saldırı: d20(<b>${z}</b>) + ${s.saldiri} = <b>${top}</b> (ZS 13) → ${isabet ? `<b>${z === 20 ? 'KRİTİK İSABET! ' : 'İsabet! '}</b> ${hasar} ${s.hasarTur} hasarı verdin${hasar >= 7 ? ' ve Goblin düştü!' : '!'}` : 'Iskaladın — ama bir sonraki turda tekrar denersin!'}<div style="margin-top:8px;"><button type="button" class="btn btn--secondary" id="tur-ileri">Sonraki Adım →</button></div></div>`);
+  } else if (e.target.id === 'tur-bitir') {
+    $('kk-savas-modal')?.classList.remove('acik');
+  } else if (e.target.id === 'tur-basa') {
+    turAdim = 1; savasTuruCiz();
+  }
 });
 
 $('kk-sekme-bar')?.addEventListener('click', (e) => {

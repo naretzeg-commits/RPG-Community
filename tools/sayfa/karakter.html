@@ -38,6 +38,17 @@
     .kk-nokta.dolu{background:var(--kk-baslik);border-color:var(--kk-baslik)}
     .kk-nokta.basari.dolu{background:#15803d;border-color:#15803d}
     .kk-notlar-alan{width:100%;min-height:170px;padding:10px 12px;border-radius:8px;border:1px solid var(--kk-border);background:var(--kk-card);color:var(--kk-ink);font:400 14px/1.5 var(--f-sans,sans-serif);resize:vertical}
+    .kk-durum-bar{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+    .kk-durum-hap{border:1px solid var(--kk-border);background:transparent;color:var(--kk-muted);border-radius:999px;padding:3px 9px;font:600 11.5px/1.2 var(--f-sans,sans-serif);cursor:pointer}
+    .kk-durum-hap[aria-pressed="true"]{background:var(--kk-baslik);color:#fff;border-color:var(--kk-baslik)}
+    .kk-eko{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px;padding:12px;border-radius:10px;background:var(--kk-card);border:1px solid var(--kk-border)}
+    .kk-sikke-satir{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+    .kk-sikke{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700}
+    .kk-sikke input{width:58px;height:28px;padding:0 6px;border-radius:6px;border:1px solid var(--kk-border);background:transparent;color:var(--kk-ink);font:700 13px/1 var(--font-mono,monospace)}
+    .kk-uyum-satir{display:flex;align-items:center;gap:6px;margin-top:5px}
+    .kk-uyum-satir input[type="text"]{flex:1;height:26px;padding:0 8px;border-radius:6px;border:1px solid var(--kk-border);background:transparent;color:var(--kk-ink);font-size:12.5px}
+    .kk-tur-adim{padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line,rgba(255,255,255,.14));margin-bottom:12px}
+    .kk-tur-sonuc{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:rgba(228,0,43,.12);border:1px solid rgba(228,0,43,.4);font-size:14px}
     .kk-kalem-kutu{display:none}
     @media print{
       .span-5.prose,#kk-kayitli-b,#kk-kayitli,.kk-portre-kutu,.kk-modal,.kk-sheet-bar,.rapor-araclar,#kk-durum,.kk-canli__btn{display:none!important}
@@ -55,7 +66,7 @@
       <div class="grid grid--top">
         <div class="span-5 prose">
           <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../siniflar/">12 Temel Sınıf</a> · <a class="link" href="../seviye/">Seviye atlama</a></p>
-          <h1 id="h">D&amp;D 5e karakter oluşturucu: 1. seviye</h1>
+          <h1 id="h">D&amp;D 5e karakter oluşturucu (1–20. seviye)</h1>
           <p class="t-lead">Irk, sınıf ve yetenek puanlarını seç; zırh sınıfı, can puanı, kurtarma zarları ve beceri bonusları otomatik hesaplansın. Standart dizi, 27 puanlık Point Buy veya 4d6 zarla — kayıt gerekmez.</p>
           <div class="btn-row"><button type="button" class="btn btn--primary" id="kk-rastgele">Rastgele karakter</button><a class="btn btn--secondary" href="#kk-kart">Karakter kartına git</a></div>
           <form id="kk-form" class="form" novalidate>
@@ -108,18 +119,42 @@
             </div>
             <div class="kk-seg">
               <button type="button" id="kk-zar-mod" aria-pressed="true" title="Fiziksel zar kullanıyorsan kapatabilirsin">Zarlar: Açık</button>
+              <label class="sr-only" for="kk-zar-ses">Zar sesi</label><select id="kk-zar-ses" style="height:26px;padding:0 6px;font-size:12px;border:0;border-radius:6px;background:rgba(255,255,255,.08);color:var(--p-ink);">
+                <option value="tahta">Tahta</option>
+                <option value="metal">Metal</option>
+                <option value="dijital">Dijital</option>
+                <option value="sessiz">Sessiz</option>
+              </select>
             </div>
           </div>
           <div class="kk-kagit-wrap" id="kk-kagit-wrap" data-tema="parsomen">
             <div class="kk-canli" id="kk-canli" aria-label="Canlı oyun takibi"></div>
+            <div class="kk-durum-bar" id="kk-durumlar" aria-label="Aktif durumlar"></div>
             <div id="kk-kart" aria-live="polite"></div>
+            <div class="kk-eko" id="kk-eko" hidden>
+              <div>
+                <span class="kk-canli__b">Sikke &amp; Altın</span>
+                <div class="kk-sikke-satir">
+                  <label class="kk-sikke" for="kk-ap">AP <input type="number" id="kk-ap" min="0" value="15"></label>
+                  <label class="kk-sikke" for="kk-gp">GP <input type="number" id="kk-gp" min="0" value="0"></label>
+                  <label class="kk-sikke" for="kk-bp">BP <input type="number" id="kk-bp" min="0" value="0"></label>
+                </div>
+              </div>
+              <div>
+                <span class="kk-canli__b">Uyumlanma (Attunement · 0/3)</span>
+                <div class="kk-uyum-satir"><label class="sr-only" for="kk-uy1">Uyumlanma 1</label><input type="checkbox" id="kk-uy1"><label class="sr-only" for="kk-uyt1">Eşya 1</label><input type="text" id="kk-uyt1" placeholder="Büyülü eşya 1..."></div>
+                <div class="kk-uyum-satir"><label class="sr-only" for="kk-uy2">Uyumlanma 2</label><input type="checkbox" id="kk-uy2"><label class="sr-only" for="kk-uyt2">Eşya 2</label><input type="text" id="kk-uyt2" placeholder="Büyülü eşya 2..."></div>
+                <div class="kk-uyum-satir"><label class="sr-only" for="kk-uy3">Uyumlanma 3</label><input type="checkbox" id="kk-uy3"><label class="sr-only" for="kk-uyt3">Eşya 3</label><input type="text" id="kk-uyt3" placeholder="Büyülü eşya 3..."></div>
+              </div>
+            </div>
             <div id="kk-sekme-notlar" hidden>
               <label class="kk-canli__b" for="kk-notlar-txt" style="display:block;margin:0 0 6px;">Oturum Notları, Görünüş &amp; Geçmiş</label>
               <textarea class="kk-notlar-alan" id="kk-notlar-txt" placeholder="Karakterinin geçmişi, müttefikleri, notların... (tarayıcıda otomatik saklanır)"></textarea>
             </div>
           </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
-            <button class="btn btn--primary" type="button" id="kk-onizle">Tam Ekran Kâğıt</button>
+            <button class="btn btn--primary" type="button" id="kk-savas-turu">Savaş Turu Dene</button>
+            <button class="btn btn--secondary" type="button" id="kk-onizle">Tam Ekran Kâğıt</button>
             <button class="btn btn--secondary" type="button" id="kk-yazdir-sb">A4 S/B (Kalem Kutulu)</button>
             <button class="btn btn--secondary" type="button" id="kk-yazdir">A4 Parşömen PDF</button>
             <button class="btn btn--secondary" type="button" id="kk-ai-oyna">AI Roleplay'de Oyna</button>
@@ -127,6 +162,15 @@
             <button class="btn btn--secondary" type="button" id="kk-kaydet">Tarayıcıya kaydet</button>
             <button class="btn btn--secondary" type="button" id="kk-json">JSON indir</button>
             <label class="btn btn--secondary kk-yukle" for="kk-dosya">JSON yükle</label><input id="kk-dosya" type="file" accept="application/json,.json" hidden>
+          </div>
+          <div class="kk-modal" id="kk-savas-modal" role="dialog" aria-modal="true" aria-label="Etkileşimli Savaş Turu Rehberi">
+            <div class="kk-modal__ic" style="width:min(620px,100%);">
+              <div class="kk-modal__ust">
+                <h2 style="margin:0;font-size:1.2rem;">Kendi Karakterinle 1 Savaş Turu</h2>
+                <button type="button" class="btn btn--secondary" id="kk-savas-kapat">Kapat ×</button>
+              </div>
+              <div id="kk-savas-govde"></div>
+            </div>
           </div>
           <div class="kk-modal" id="kk-modal" role="dialog" aria-modal="true" aria-label="Karakter Kâğıdı Önizleme">
             <div class="kk-modal__ic">

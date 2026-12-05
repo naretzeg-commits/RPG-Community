@@ -108,8 +108,9 @@ export function karakterHesapla(g) {
     if (s.length !== irk.serbest) uyarilar.push(`Yarı-Elf için Karizma dışında ${irk.serbest} farklı yeteneğe +1 seç`);
     for (const y of s.slice(0, irk.serbest)) puan[y] += 1;
   }
+  const seviye = Math.max(1, Math.min(20, Number.isInteger(Number(g.seviye)) && Number(g.seviye) >= 1 ? Number(g.seviye) : 1));
   const modlar = Object.fromEntries(YETENEKLER.map((y) => [y, mod(puan[y])]));
-  const uzmanlik = 2;
+  const uzmanlik = Math.floor((seviye - 1) / 4) + 2;
 
   // Beceri bilgisi (uzman olduğun beceriler)
   const uzman = new Set(irk.beceri ?? []);
@@ -136,16 +137,40 @@ export function karakterHesapla(g) {
   });
   const kurtarma = YETENEKLER.map((y) => ({ yetenek: y, usta: sinif.kurtarma.includes(y), bonus: modlar[y] + (sinif.kurtarma.includes(y) ? uzmanlik : 0) }));
 
-  const cp = sinif.zar + modlar.DAY + (irk.cpYuzde ?? 0);
+  const seviyeBasiCp = Math.max(1, Math.floor(sinif.zar / 2) + 1 + modlar.DAY + (irk.cpYuzde ?? 0));
+  const cp = sinif.zar + modlar.DAY + (irk.cpYuzde ?? 0) + (seviye - 1) * seviyeBasiCp;
   const ekipman = ekipmanHesapla(sinif.id, g.ekipmanSecim, modlar.ÇEV, sinif.zirhsiz ? modlar[sinif.zirhsiz] : 0);
   const zs = ekipman.zs;
   const algi = beceriler.find((b) => b.id === 'Perception').bonus;
 
+  // Ekipman ve sınıfa göre tıklanabilir saldırı ve hasar satırları
+  const ekMetin = ekipman.liste.join(' ').toLowerCase();
+  const saldirilar = [];
+  const ekleSaldiri = (ad, yet, zar, hasarTur) => {
+    const m = modlar[yet];
+    saldirilar.push({ ad, saldiri: uzmanlik + m, hasarZar: zar, hasarMod: m, hasarTur });
+  };
+  if (/büyük balta|greataxe/.test(ekMetin)) ekleSaldiri('Büyük Balta', 'GÜÇ', '1d12', 'kesme');
+  else if (/büyük kılıç|greatsword/.test(ekMetin)) ekleSaldiri('Büyük Kılıç', 'GÜÇ', '2d6', 'kesme');
+  else if (/meç|rapier/.test(ekMetin)) ekleSaldiri('Meç', 'ÇEV', '1d8', 'delme');
+  else if (/kısa kılıç|shortsword|pala|scimitar/.test(ekMetin)) ekleSaldiri('Kısa Kılıç', modlar.ÇEV >= modlar.GÜÇ ? 'ÇEV' : 'GÜÇ', '1d6', 'delme');
+  else if (/gürz|mace|çekiç|warhammer/.test(ekMetin)) ekleSaldiri('Savaş Gürzü', 'GÜÇ', '1d6', 'ezme');
+  else if (/savaş silahı|uzun kılıç|longsword/.test(ekMetin)) ekleSaldiri('Uzun Kılıç', 'GÜÇ', '1d8', 'kesme');
+  else if (/asa|quarterstaff/.test(ekMetin)) ekleSaldiri('Asa', 'GÜÇ', '1d6', 'ezme');
+  else ekleSaldiri('Hançer', modlar.ÇEV >= modlar.GÜÇ ? 'ÇEV' : 'GÜÇ', '1d4', 'delme');
+  if (/uzun yay|longbow/.test(ekMetin)) ekleSaldiri('Uzun Yay', 'ÇEV', '1d8', 'delme');
+  else if (/kısa yay|shortbow/.test(ekMetin)) ekleSaldiri('Kısa Yay', 'ÇEV', '1d6', 'delme');
+  else if (/arbalet|crossbow/.test(ekMetin)) ekleSaldiri('Hafif Arbalet', 'ÇEV', '1d8', 'delme');
+  else if (/cirit|javelin|el baltası|handaxe/.test(ekMetin)) ekleSaldiri('Cirit (Fırlatma)', 'GÜÇ', '1d6', 'delme');
+
   let buyu = null;
   if (sinif.buyu) {
     const m = modlar[sinif.buyu.yetenek];
-    buyu = { yetenek: sinif.buyu.yetenek, zd: 8 + uzmanlik + m, saldiri: uzmanlik + m, hile: sinif.buyu.hile, yuva: sinif.buyu.yuva,
-      bilinen: sinif.buyu.bilinen ?? null, buyuKitabi: sinif.buyu.buyuKitabi ?? null, hazirla: sinif.buyu.hazirla ? Math.max(1, m + 1) : null };
+    const yuva = sinif.id === 'antlasmaci' ? (seviye >= 17 ? 4 : seviye >= 11 ? 3 : seviye >= 2 ? 2 : 1) : Math.min(4, sinif.buyu.yuva + (seviye >= 3 ? 2 : seviye >= 2 ? 1 : 0));
+    const maxSev = sinif.id === 'antlasmaci' ? Math.min(5, Math.ceil(seviye / 2)) : Math.min(9, Math.ceil(seviye / 2));
+    buyu = { yetenek: sinif.buyu.yetenek, zd: 8 + uzmanlik + m, saldiri: uzmanlik + m, hile: sinif.buyu.hile, yuva, maxSev,
+      bilinen: sinif.buyu.bilinen ?? null, buyuKitabi: sinif.buyu.buyuKitabi ?? null, hazirla: sinif.buyu.hazirla ? Math.max(1, m + seviye) : null };
+    saldirilar.push({ ad: 'Büyü Saldırısı', saldiri: uzmanlik + m, hasarZar: seviye >= 17 ? '4d10' : seviye >= 11 ? '3d10' : seviye >= 5 ? '2d10' : '1d10', hasarMod: 0, hasarTur: 'büyü' });
   }
 
   if (buyu) {
@@ -159,7 +184,7 @@ export function karakterHesapla(g) {
   }
 
   return {
-    ad: (g.ad ?? '').trim(), irk, sinif, puan, modlar, uzmanlik, cp, zs, ekipman, algi, beceriler, kurtarma, buyu, uyarilar,
+    ad: (g.ad ?? '').trim(), seviye, irk, sinif, puan, modlar, uzmanlik, cp, zs, ekipman, saldirilar, algi, beceriler, kurtarma, buyu, uyarilar,
     hiz: irk.hiz, karanlik: irk.karanlik, inisiyatif: modlar.ÇEV,
     diller: irk.diller, zirhEgitimi: sinif.zirh, gecmis: g.gecmis === 'acolyte' ? ACOLYTE.ad : 'Özel geçmiş',
   };
@@ -168,7 +193,7 @@ export function karakterHesapla(g) {
 const hiz = (m) => String(m).replace('.', ',') + ' m';
 export function karakterMetni(k) {
   const s = [];
-  s.push(`**${k.ad || 'Adsız karakter'}**: ${k.irk.ad}, ${k.sinif.ad}, 1. seviye`);
+  s.push(`**${k.ad || 'Adsız karakter'}**: ${k.irk.ad}, ${k.sinif.ad}, ${k.seviye || 1}. seviye`);
   s.push(`ZS ${k.zs} · CP ${k.cp} · İnisiyatif ${isaret(k.inisiyatif)} · Hız ${hiz(k.hiz)} · Uzmanlık bonusu +${k.uzmanlik} · Pasif Algı ${10 + k.algi}`);
   s.push(YETENEKLER.map((y) => `${y} ${k.puan[y]} (${isaret(k.modlar[y])})`).join(' · '));
   s.push('Kurtarma: ' + k.kurtarma.filter((x) => x.usta).map((x) => `${x.yetenek} ${isaret(x.bonus)}`).join(', '));
@@ -192,11 +217,15 @@ export function karakterHtml(k) {
   const buyu = k.buyu ? `<p><b>Büyü.</b> Büyü yeteneği ${k.buyu.yetenek}, kurtarma ZD ${k.buyu.zd}, saldırı ${zarBtn('1d20' + isaret(k.buyu.saldiri), 'Büyü Saldırısı', isaret(k.buyu.saldiri))}. ${k.buyu.hile} hileli büyü (cantrip), 1. seviye ${k.buyu.yuva} büyü yuvası${k.buyu.bilinen ? `, ${k.buyu.bilinen} bilinen büyü` : ''}${k.buyu.buyuKitabi ? `, büyü kitabında ${k.buyu.buyuKitabi} büyü` : ''}${k.buyu.hazirla ? `, her gün ${k.buyu.hazirla} büyü hazırlarsın` : ''}.</p>` : (k.sinif.buyuGec ? `<p><b>Büyü.</b> ${k.sinif.ad} ${k.sinif.buyuGec}. seviyede büyü kazanır.</p>` : '');
   const sec = k.buyu?.secili;
   const buyuListesi = sec ? `<p><b>Hileli büyüler.</b> ${sec.hile.map((b) => `${e(b.tr)} (${e(b.en)})`).join(', ')}.</p><p><b>1. seviye büyüler.</b> ${sec.seviye1.map((b) => `${e(b.tr)} (${e(b.en)})`).join(', ')}.</p>` : (k.buyu && !k.buyu.secimVar ? `<p class="t-small muted">Bu sınıfın büyü listesi sitedeki rehberde tam değil. Büyülerini <a href="../buyuler/">büyü rehberinden</a> seç.</p>` : '');
+  const saldiriSatir = (k.saldirilar || []).length
+    ? `<p><b>Saldırılar.</b> ${k.saldirilar.map((s) => `${e(s.ad)}: ${zarBtn('1d20' + isaret(s.saldiri), s.ad + ' Saldırı', isaret(s.saldiri))} · Hasar ${zarBtn(s.hasarZar + (s.hasarMod ? isaret(s.hasarMod) : ''), s.ad + ' Hasar', `${s.hasarZar}${s.hasarMod ? isaret(s.hasarMod) : ''} ${s.hasarTur}`)}`).join(' · ')}</p>`
+    : '';
   return `${uyari}<article class="ui ui-panel statblock kk-kagit">
 <p class="statblock__name">${e(ad)}</p>
-<p class="statblock__type">${e(k.irk.ad)} · ${e(k.sinif.ad)} · 1. seviye · ${e(k.gecmis)}</p>
+<p class="statblock__type">${e(k.irk.ad)} · ${e(k.sinif.ad)} · ${k.seviye || 1}. seviye · ${e(k.gecmis)}</p>
 <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>${k.zs}</dd></div><div><dt>Can puanı</dt><dd>${k.cp}</dd></div><div><dt>Hız</dt><dd>${hiz(k.hiz)}</dd></div></dl>
 ${yet}
+${saldiriSatir}
 <p><b>İnisiyatif.</b> ${zarBtn('1d20' + isaret(k.inisiyatif), 'İnisiyatif', isaret(k.inisiyatif))} · <b>Uzmanlık bonusu.</b> +${k.uzmanlik} · <b>Pasif Algı.</b> ${10 + k.algi}${k.karanlik ? ` · <b>Karanlık görüş.</b> ${k.karanlik} m` : ''}</p>
 <p><b>Kurtarma zarları.</b> ${k.kurtarma.filter((x) => x.usta).map((x) => zarBtn('1d20' + isaret(x.bonus), x.yetenek + ' Kurtarma', `${x.yetenek} ${isaret(x.bonus)}`)).join(' ')}</p>
 <p><b>Beceriler.</b> ${k.beceriler.filter((b) => b.usta).map((b) => zarBtn('1d20' + isaret(b.bonus), b.ad, `${e(b.ad)} ${isaret(b.bonus)}`)).join(' ') || 'Seçilmedi'}</p>

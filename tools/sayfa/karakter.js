@@ -59,7 +59,7 @@ function girdi() {
   return {
     ekipmanSecim,
     ...(buyuAcik ? { buyuler: { hile: secili('bh'), seviye1: secili('bs') } } : {}),
-    ad: $('kk-ad').value, irk: $('kk-irk').value, sinif: $('kk-sinif').value, gecmis: $('kk-gecmis').value,
+    ad: $('kk-ad').value, seviye: aktifSeviye, irk: $('kk-irk').value, sinif: $('kk-sinif').value, gecmis: $('kk-gecmis').value,
     temel: Object.fromEntries(YETENEKLER.map((y) => [y, document.querySelector(`[data-y="${y}"]`).value])),
     serbest: secili('sy'), sinifBecerileri: secili('sb'), ozelBecerileri: secili('ob'), ekBecerileri: secili('eb'),
   };
@@ -70,15 +70,42 @@ const SINIF_GORSEL = {
   duzenbaz: 'duzenbaz.jpg', efsuncu: 'efsuncu.jpg', antlasmaci: 'kara-buyucu.jpg', buyucu: 'buyucu.jpg',
 };
 let son = null;
+let aktifSeviye = 1;
 let aktifSekme = 'ana';
-let canli = { cp: null, gecici: 0, ilham: false, kons: false, olumB: [false, false, false], olumK: [false, false, false], yuva: [false, false, false, false] };
+let canli = { cp: null, gecici: 0, ilham: false, kons: false, olumB: [false, false, false], olumK: [false, false, false], yuva: [false, false, false, false], durumlar: new Set() };
+
+const DURUM_LISTE = [
+  ['Zehirli', 'Saldırı zarları ve yetenek denemelerinde dezavantaj.'],
+  ['Kör', 'Görme gerektiren denemelerde başarısız; saldırıların dezavantajlı, sana yapılan saldırılar avantajlı.'],
+  ['Yere Devrilmiş', 'Kalkmak için hareketinin yarısını harcarsın; yakın saldırılar sana avantajlı, uzak saldırılar dezavantajlı.'],
+  ['Sersemlemiş', 'Eylem ve tepki kullanamazsın; GÜÇ ve ÇEV kurtarma zarlarında otomatik başarısızsın.'],
+  ['Büyülenmiş', 'Seni büyüleyen kişiye saldıramazsın; sana karşı sosyal zarlarda avantajlıdır.'],
+  ['Korkmuş', 'Korku kaynağını gördüğün sürece deneme ve saldırıların dezavantajlı; ona yaklaşamazsın.'],
+  ['Görünmez', 'Saldırıların avantajlı, sana yapılan saldırılar dezavantajlı.'],
+];
+
+function durumlarCiz() {
+  const bar = $('kk-durumlar');
+  if (!bar) return;
+  bar.innerHTML = DURUM_LISTE.map(([ad, ipucu]) => `<button type="button" class="kk-durum-hap" data-durum="${ad}" aria-pressed="${canli.durumlar.has(ad)}" title="${esc(ipucu)}">${ad}</button>`).join('');
+}
 
 function canliCiz() {
   const el = $('kk-canli');
   if (!el || !son) return;
   if (canli.cp === null || canli.cp > son.cp) canli.cp = son.cp;
   const yuvaAdet = son.buyu?.yuva || 0;
+  const asiMi = [4, 8, 12, 16, 19].includes(aktifSeviye);
   el.innerHTML = `
+    <div class="kk-canli__kutu">
+      <span class="kk-canli__b">Seviye &amp; Uzmanlık</span>
+      <div class="kk-canli__satir">
+        <button type="button" class="kk-canli__btn" data-sev="-1"${aktifSeviye <= 1 ? ' disabled' : ''} aria-label="Seviye azalt">−</button>
+        <strong style="font-size:15px;">Sv. ${aktifSeviye}</strong>
+        <button type="button" class="kk-canli__btn" data-sev="1"${aktifSeviye >= 20 ? ' disabled' : ''} aria-label="Seviye artır">+</button>
+        <span style="font-size:12px;opacity:.8;">Uzmanlık +${son.uzmanlik}${asiMi ? ' · <b>ASI!</b>' : ''}</span>
+      </div>
+    </div>
     <div class="kk-canli__kutu">
       <span class="kk-canli__b">Can Puanı &amp; Geçici</span>
       <div class="kk-canli__satir">
@@ -107,16 +134,21 @@ function canliCiz() {
         <button type="button" class="kk-canli__btn" data-dinlen="1" title="Canı doldur, büyü yuvalarını ve ölüm kurtarmalarını sıfırla">Uzun Dinlenme</button>
       </div>
     </div>`;
+  durumlarCiz();
 }
 
 function sekmeUygula() {
   const kart = $('kk-kart');
   const notlar = $('kk-sekme-notlar');
   const canliEl = $('kk-canli');
+  const durumBar = $('kk-durumlar');
+  const eko = $('kk-eko');
   if (!kart || !notlar) return;
   notlar.hidden = aktifSekme !== 'notlar';
   kart.hidden = aktifSekme === 'notlar';
   if (canliEl) canliEl.hidden = aktifSekme === 'notlar';
+  if (durumBar) durumBar.hidden = aktifSekme !== 'ana';
+  if (eko) eko.hidden = aktifSekme !== 'buyu';
   if (aktifSekme === 'buyu') {
     kart.querySelectorAll('.kk-kagit > p, .kk-kagit > dl').forEach((el) => {
       const txt = el.textContent || '';
@@ -144,14 +176,104 @@ function ciz() {
 $('kk-canli')?.addEventListener('click', (e) => {
   const t = e.target.closest('button');
   if (!t || !son) return;
+  if (t.dataset.sev) {
+    aktifSeviye = Math.max(1, Math.min(20, aktifSeviye + Number(t.dataset.sev)));
+    ciz();
+    if ([4, 8, 12, 16, 19].includes(aktifSeviye)) $('kk-durum').textContent = `${aktifSeviye}. seviye: Yetenek Artışı (+2) veya Hüner (Feat) kazandın!`;
+    return;
+  }
   if (t.dataset.cp) canli.cp = Math.max(0, Math.min(son.cp, (canli.cp ?? son.cp) + Number(t.dataset.cp)));
   else if (t.dataset.gcp) canli.gecici = Math.max(0, canli.gecici + Number(t.dataset.gcp));
   else if (t.dataset.ob !== undefined) { const i = Number(t.dataset.ob); canli.olumB[i] = !canli.olumB[i]; }
   else if (t.dataset.ok !== undefined) { const i = Number(t.dataset.ok); canli.olumK[i] = !canli.olumK[i]; }
   else if (t.dataset.yuva !== undefined) { const i = Number(t.dataset.yuva); canli.yuva[i] = !canli.yuva[i]; }
   else if (t.dataset.toggle) canli[t.dataset.toggle] = !canli[t.dataset.toggle];
-  else if (t.dataset.dinlen) { canli.cp = son.cp; canli.gecici = 0; canli.kons = false; canli.olumB = [false, false, false]; canli.olumK = [false, false, false]; canli.yuva = [false, false, false, false]; $('kk-durum').textContent = 'Uzun dinlenme tamamlandı: can puanı ve büyü yuvaları yenilendi.'; }
+  else if (t.dataset.dinlen) { canli.cp = son.cp; canli.gecici = 0; canli.kons = false; canli.durumlar.clear(); canli.olumB = [false, false, false]; canli.olumK = [false, false, false]; canli.yuva = [false, false, false, false]; $('kk-durum').textContent = 'Uzun dinlenme tamamlandı: can puanı, durumlar ve büyü yuvaları yenilendi.'; }
   canliCiz();
+});
+
+$('kk-durumlar')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-durum]');
+  if (!b) return;
+  const d = b.dataset.durum;
+  if (canli.durumlar.has(d)) canli.durumlar.delete(d); else canli.durumlar.add(d);
+  durumlarCiz();
+});
+
+// Zar sesi profili (araclar/zar/ ile ortak localStorage anahtarı)
+if ($('kk-zar-ses')) {
+  try { $('kk-zar-ses').value = localStorage.getItem('rpg-zar-ses') || 'tahta'; } catch {}
+  $('kk-zar-ses').addEventListener('change', () => { try { localStorage.setItem('rpg-zar-ses', $('kk-zar-ses').value); } catch {} });
+}
+
+// Sikke ve Uyumlanma (localStorage)
+const EKO_KEY = 'rpgcommunity-kk-eko-v1';
+const ekoIds = ['kk-ap', 'kk-gp', 'kk-bp', 'kk-uy1', 'kk-uy2', 'kk-uy3', 'kk-uyt1', 'kk-uyt2', 'kk-uyt3'];
+function ekoYukle() {
+  try {
+    const v = JSON.parse(localStorage.getItem(EKO_KEY) || '{}');
+    ekoIds.forEach((id) => { const el = $(id); if (!el || v[id] === undefined) return; if (el.type === 'checkbox') el.checked = !!v[id]; else el.value = v[id]; });
+  } catch {}
+}
+function ekoSakla() {
+  const v = {};
+  ekoIds.forEach((id) => { const el = $(id); if (!el) return; v[id] = el.type === 'checkbox' ? el.checked : el.value; });
+  try { localStorage.setItem(EKO_KEY, JSON.stringify(v)); } catch {}
+}
+ekoYukle();
+$('kk-eko')?.addEventListener('input', ekoSakla);
+$('kk-eko')?.addEventListener('change', ekoSakla);
+
+// Kendi Karakterinle 4 Adımlı Etkileşimli Savaş Turu Rehberi
+let turAdim = 1;
+const rZar = (n) => 1 + Math.floor(rng() * n);
+function savasTuruCiz(sonucHtml = '') {
+  if (!son) return;
+  const ad = son.ad || son.sinif.ad;
+  const s = son.saldirilar?.[0] || { ad: 'Silah', saldiri: son.uzmanlik, hasarZar: '1d6', hasarMod: 0, hasarTur: 'hasar' };
+  const body = $('kk-savas-govde');
+  if (turAdim === 1) {
+    body.innerHTML = `<div class="kk-tur-adim"><p class="t-small muted" style="margin:0 0 4px;">Adım 1 / 4 · Sıra Belirleme</p>
+      <p style="margin:0 0 10px;">Karşında <b>Goblin Gözcüsü</b> (Zırh Sınıfı 13, 7 Can) var! Savaş her zaman <b>İnisiyatif</b> zarıyla başlar: <b>${esc(ad)}</b> için 1d20 ${son.inisiyatif >= 0 ? '+' : ''}${son.inisiyatif}.</p>
+      <button type="button" class="btn btn--primary" id="tur-inisiyatif">İnisiyatif At (1d20 ${son.inisiyatif >= 0 ? '+' : ''}${son.inisiyatif})</button>${sonucHtml}</div>`;
+  } else if (turAdim === 2) {
+    body.innerHTML = `<div class="kk-tur-adim"><p class="t-small muted" style="margin:0 0 4px;">Adım 2 / 4 · Hareket</p>
+      <p style="margin:0 0 10px;">Senin turunda hızın kadar (<b>${son.hiz} metre / ${Math.round(son.hiz / 1.5)} kare</b>) yürüyüp pozisyon alabilirsin. Goblin'e yaklaşıp saldırmaya hazırsın.</p>
+      <button type="button" class="btn btn--primary" id="tur-ileri">Pozisyon Al ve Saldırıya Geç →</button></div>`;
+  } else if (turAdim === 3) {
+    body.innerHTML = `<div class="kk-tur-adim"><p class="t-small muted" style="margin:0 0 4px;">Adım 3 / 4 · Eylem (Saldırı &amp; Hasar)</p>
+      <p style="margin:0 0 10px;"><b>${esc(s.ad)}</b> ile Goblin'e (ZS 13) saldırıyorsun. Önce saldırı zarı (1d20 + ${s.saldiri}), isabet ederse hasar (${s.hasarZar}${s.hasarMod ? (s.hasarMod > 0 ? '+' + s.hasarMod : s.hasarMod) : ''}) atılır.</p>
+      <button type="button" class="btn btn--primary" id="tur-saldir">${esc(s.ad)} ile Saldır!</button>${sonucHtml}</div>`;
+  } else {
+    body.innerHTML = `<div class="kk-tur-adim"><p class="t-small muted" style="margin:0 0 4px;">Adım 4 / 4 · Ek Eylem &amp; Tepki</p>
+      <p style="margin:0 0 10px;">Tebrikler! <b>${esc(ad)}</b> ile bir D&amp;D 5e savaş turunu tamamladın. Sınıfının özelliği varsa bir <b>Ek Eylem</b> kullanabilir, düşman yanından kaçarsa <b>Tepki</b> (Fırsat Saldırısı) yapabilirsin.</p>
+      <div class="btn-row"><button type="button" class="btn btn--primary" id="tur-bitir">Kâğıda Dön</button><button type="button" class="btn btn--secondary" id="tur-basa">Tekrar Dene</button></div></div>`;
+  }
+}
+
+$('kk-savas-turu')?.addEventListener('click', () => { turAdim = 1; savasTuruCiz(); $('kk-savas-modal')?.classList.add('acik'); });
+$('kk-savas-kapat')?.addEventListener('click', () => $('kk-savas-modal')?.classList.remove('acik'));
+$('kk-savas-modal')?.addEventListener('click', (e) => { if (e.target === $('kk-savas-modal')) $('kk-savas-modal').classList.remove('acik'); });
+$('kk-savas-govde')?.addEventListener('click', (e) => {
+  if (e.target.id === 'tur-inisiyatif') {
+    const z = rZar(20), top = z + son.inisiyatif;
+    savasTuruCiz(`<div class="kk-tur-sonuc">Zar: <b>${z}</b> + (${son.inisiyatif}) = <b>${top}</b> · Goblin: 11 → ${top >= 11 ? '<b>Önce sen oynuyorsun!</b>' : 'Goblin hızlı davrandı ama ıskaladı, sıra sende!'}<div style="margin-top:8px;"><button type="button" class="btn btn--secondary" id="tur-ileri">Sonraki Adım →</button></div></div>`);
+  } else if (e.target.id === 'tur-ileri') {
+    turAdim++; savasTuruCiz();
+  } else if (e.target.id === 'tur-saldir') {
+    const s = son.saldirilar?.[0] || { ad: 'Silah', saldiri: son.uzmanlik, hasarZar: '1d6', hasarMod: 0, hasarTur: 'hasar' };
+    const z = rZar(20), top = z + s.saldiri;
+    const isabet = z === 20 || (z !== 1 && top >= 13);
+    const [, adet, yuz] = s.hasarZar.match(/(\d+)d(\d+)/) || [0, 1, 6];
+    let hasar = s.hasarMod;
+    for (let i = 0; i < Number(adet) * (z === 20 ? 2 : 1); i++) hasar += rZar(Number(yuz));
+    hasar = Math.max(1, hasar);
+    savasTuruCiz(`<div class="kk-tur-sonuc">Saldırı: d20(<b>${z}</b>) + ${s.saldiri} = <b>${top}</b> (ZS 13) → ${isabet ? `<b>${z === 20 ? 'KRİTİK İSABET! ' : 'İsabet! '}</b> ${hasar} ${s.hasarTur} hasarı verdin${hasar >= 7 ? ' ve Goblin düştü!' : '!'}` : 'Iskaladın — ama bir sonraki turda tekrar denersin!'}<div style="margin-top:8px;"><button type="button" class="btn btn--secondary" id="tur-ileri">Sonraki Adım →</button></div></div>`);
+  } else if (e.target.id === 'tur-bitir') {
+    $('kk-savas-modal')?.classList.remove('acik');
+  } else if (e.target.id === 'tur-basa') {
+    turAdim = 1; savasTuruCiz();
+  }
 });
 
 $('kk-sekme-bar')?.addEventListener('click', (e) => {

@@ -141,6 +141,31 @@ export function zarGoster({ ad = 'Zar', ifade = '1d20' }) {
   return s;
 }
 
+let hzSesCtx = null;
+function hzSesCal(kritik = false) {
+  try {
+    const profil = (typeof localStorage !== 'undefined' && localStorage.getItem('rpg-zar-ses')) || 'tahta';
+    if (profil === 'sessiz') return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!hzSesCtx) hzSesCtx = new AC();
+    if (hzSesCtx.state === 'suspended') hzSesCtx.resume().catch(() => {});
+    const now = hzSesCtx.currentTime;
+    const vuruslar = profil === 'metal' ? [0, 0.045, 0.095, 0.15] : profil === 'dijital' ? [0, 0.06, 0.12] : [0, 0.055, 0.125];
+    vuruslar.forEach((dt, i) => {
+      const o = hzSesCtx.createOscillator();
+      const g = hzSesCtx.createGain();
+      o.type = profil === 'metal' ? 'triangle' : profil === 'dijital' ? 'sine' : 'square';
+      const base = profil === 'metal' ? 920 + i * 240 : profil === 'dijital' ? 420 + i * 160 : 140 + i * 45;
+      o.frequency.setValueAtTime(kritik && i === vuruslar.length - 1 ? base * 1.45 : base, now + dt);
+      g.gain.setValueAtTime(profil === 'tahta' ? 0.045 : 0.035, now + dt);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + dt + (profil === 'metal' ? 0.12 : 0.055));
+      o.connect(g); g.connect(hzSesCtx.destination);
+      o.start(now + dt); o.stop(now + dt + 0.14);
+    });
+  } catch {}
+}
+
 export function hizliZarBagla(kok = document) {
   if (typeof document === 'undefined' || !kok) return;
   stilEkle();
@@ -149,7 +174,8 @@ export function hizliZarBagla(kok = document) {
   kok.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-hz-zar]');
     if (!btn) return;
-    zarGoster({ ad: btn.dataset.hzAd || btn.textContent.trim(), ifade: btn.dataset.hzZar });
+    const s = zarGoster({ ad: btn.dataset.hzAd || btn.textContent.trim(), ifade: btn.dataset.hzZar });
+    hzSesCal(!!(s && s.crit20));
   });
   sistemDonusturucuKur();
 }
