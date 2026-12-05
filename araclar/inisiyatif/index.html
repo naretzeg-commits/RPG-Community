@@ -104,13 +104,12 @@
 
 
 
-
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/inisiyatif/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/inisiyatif/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Savaş & İnisiyatif Takipçisi","description":"D&D 5e ve FRP savaşları için canlı inisiyatif sırası, ZS, CP, konsantrasyon ve durum takipçisi; tam sayfa A4 ve yarım sayfa A5 baskı.","url":"https://rpgcommunity.live/araclar/inisiyatif/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Savaş & İnisiyatif Takipçisi","item":"https://rpgcommunity.live/araclar/inisiyatif/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -197,6 +196,7 @@
           <button type="button" class="btn btn--secondary" id="in-geri" title="Kısayol: Ctrl+Z" disabled>↶ Geri Al</button>
           <button type="button" class="btn btn--secondary" id="in-zarla">Düşmanlara d20 Zarla</button>
           <button type="button" class="btn btn--secondary" id="in-sirala">Sırala</button>
+          <button type="button" class="btn btn--secondary" id="in-olu-sil">Ölüleri Temizle</button>
           <button type="button" class="btn btn--secondary" id="in-ornek">Örnek Çatışma</button>
           <button type="button" class="btn btn--secondary" id="in-temizle">Temizle</button>
         </div>
@@ -336,7 +336,7 @@ function ciz() {
       <div class="in-hp-wrap">
         <button type="button" class="in-hp-btn" data-hp="-5" aria-label="5 hasar">-5</button>
         <button type="button" class="in-hp-btn" data-hp="-1" aria-label="1 hasar">-1</button>
-        <span class="in-hp-val">${x.cp}/${x.maxCp}</span>
+        <button type="button" class="in-hp-val" data-hp-elle="1" title="Büyük hasar/iyileşme için tıkla (örn. -24 veya +15)" style="border:0;background:transparent;color:inherit;cursor:pointer;padding:2px 4px;border-bottom:1px dotted #8b1e24;">${x.cp}/${x.maxCp}</button>
         <button type="button" class="in-hp-btn" data-hp="1" aria-label="1 iyileş">+1</button>
         <button type="button" class="in-hp-btn" data-hp="5" aria-label="5 iyileş">+5</button>
       </div>
@@ -375,6 +375,16 @@ $('in-liste')?.addEventListener('click', (e) => {
   if (hpBtn) {
     yedekAl();
     oge.cp = Math.max(0, Math.min(oge.maxCp + 50, oge.cp + Number(hpBtn.dataset.hp)));
+    sakla(); ciz(); return;
+  }
+  if (e.target.closest('button[data-hp-elle]')) {
+    const giris = prompt(`${oge.ad} — hasar için -sayı, iyileşme için +sayı veya doğrudan yeni CP yaz (şu an ${oge.cp}/${oge.maxCp}):`, '-10');
+    if (giris === null) return;
+    const t = giris.trim();
+    if (!t) return;
+    yedekAl();
+    if (t.startsWith('-') || t.startsWith('+')) oge.cp = Math.max(0, Math.min(oge.maxCp + 100, oge.cp + Number(t)));
+    else if (Number.isFinite(Number(t))) oge.cp = Math.max(0, Math.min(oge.maxCp + 100, Number(t)));
     sakla(); ciz(); return;
   }
   const dBtn = e.target.closest('button[data-durum]');
@@ -437,6 +447,14 @@ $('in-zarla')?.addEventListener('click', () => {
 });
 
 $('in-sirala')?.addEventListener('click', () => { sirala(); $('in-durum').textContent = 'İnisiyatif yüksekten düşüğe sıralandı.'; });
+$('in-olu-sil')?.addEventListener('click', () => {
+  const once = durum.liste.length;
+  yedekAl();
+  durum.liste = durum.liste.filter((x) => x.tur === 'oyuncu' || x.cp > 0);
+  const silinen = once - durum.liste.length;
+  sakla(); ciz();
+  $('in-durum').textContent = silinen ? `${silinen} düşmüş yaratık listeden temizlendi (oyuncular korundu).` : 'Temizlenecek 0 CP düşman yok.';
+});
 $('in-ornek')?.addEventListener('click', () => ornekDoldur(true));
 $('in-temizle')?.addEventListener('click', () => {
   durum = { tur: 1, aktifIdx: 0, liste: [] };

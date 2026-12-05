@@ -480,15 +480,20 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
   .btn-row > .btn--secondary { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
   .section-head--split > .btn { width: 100%; }
 }
-/* compact neutral toolbars and system-switcher strips across tool pages */
-.sis-gecis, .btn-row.rapor-araclar { flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px 8px !important; width: auto !important; }
-.sis-gecis .btn { height: 32px; min-height: 32px; padding: 0 12px; font-size: 12.5px; border-radius: 8px; width: auto !important; }
+/* compact neutral toolbars, filter strips, and system-switcher strips across tool pages */
+.sis-gecis, .btn-row.rapor-araclar, .btn-row:is([role="group"], [role="tablist"]) { flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px 8px !important; width: auto !important; }
+:is(.sis-gecis, .btn-row:is([role="group"], [role="tablist"])) .btn { height: 32px; min-height: 32px; padding: 0 12px; font-size: 12.5px; border-radius: 8px; width: auto !important; }
 .btn-row.rapor-araclar .btn { height: 38px; min-height: 38px; padding: 0 14px; font-size: 13px; border-radius: 8px; width: auto !important; }
-html:is([data-buttons="pill"], [data-buttons="tonal"]) :is(.sis-gecis, .btn-row.rapor-araclar) .btn--secondary { background: rgba(255, 255, 255, .04); border: 1px solid var(--line, rgba(255, 255, 255, .16)); color: var(--ink, #f6f4f0); }
-html:is([data-buttons="pill"], [data-buttons="tonal"]) .sis-gecis .btn--secondary { color: var(--muted, #a6a29d); }
-html:is([data-buttons="pill"], [data-buttons="tonal"]) :is(.sis-gecis, .btn-row.rapor-araclar) .btn--secondary:hover { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .34); color: var(--ink, #f6f4f0); }
-html.acik-tema:is([data-buttons="pill"], [data-buttons="tonal"]) :is(.sis-gecis, .btn-row.rapor-araclar) .btn--secondary { background: #fff; border-color: rgba(0, 0, 0, .16); color: #141414; }
-html.acik-tema:is([data-buttons="pill"], [data-buttons="tonal"]) :is(.sis-gecis, .btn-row.rapor-araclar) .btn--secondary:hover { background: #f5f3ef; border-color: rgba(0, 0, 0, .34); }
+html:is([data-buttons="pill"], [data-buttons="tonal"]) :is(.sis-gecis, .btn-row.rapor-araclar, .btn-row:is([role="group"], [role="tablist"])) .btn--secondary { background: rgba(255, 255, 255, .04); border: 1px solid var(--line, rgba(255, 255, 255, .16)); color: var(--ink, #f6f4f0); }
+html:is([data-buttons="pill"], [data-buttons="tonal"]) :is(.sis-gecis, .btn-row:is([role="group"], [role="tablist"])) .btn--secondary { color: var(--muted, #a6a29d); }
+html:is([data-buttons="pill"], [data-buttons="tonal"]) :is(.sis-gecis, .btn-row.rapor-araclar, .btn-row:is([role="group"], [role="tablist"])) .btn--secondary:hover { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .34); color: var(--ink, #f6f4f0); }
+html.acik-tema:is([data-buttons="pill"], [data-buttons="tonal"]) :is(.sis-gecis, .btn-row.rapor-araclar, .btn-row:is([role="group"], [role="tablist"])) .btn--secondary { background: #fff; border-color: rgba(0, 0, 0, .16); color: #141414; }
+html.acik-tema:is([data-buttons="pill"], [data-buttons="tonal"]) :is(.sis-gecis, .btn-row.rapor-araclar, .btn-row:is([role="group"], [role="tablist"])) .btn--secondary:hover { background: #f5f3ef; border-color: rgba(0, 0, 0, .34); }
+.prose > p:first-child:has(> a.link + a.link) .link::after { display: none; }
+@media (max-width: 639px) {
+  .rows li:has(button) { grid-template-columns: 1fr !important; gap: 6px; }
+  .rows li:has(button) .rows__value { justify-self: start; flex-wrap: wrap; }
+}
 .link { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 500; color: var(--ink);
         text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px;
         transition: text-decoration-color var(--dur) var(--ease); }

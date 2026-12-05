@@ -93,7 +93,7 @@ function ciz() {
       <div class="in-hp-wrap">
         <button type="button" class="in-hp-btn" data-hp="-5" aria-label="5 hasar">-5</button>
         <button type="button" class="in-hp-btn" data-hp="-1" aria-label="1 hasar">-1</button>
-        <span class="in-hp-val">${x.cp}/${x.maxCp}</span>
+        <button type="button" class="in-hp-val" data-hp-elle="1" title="Büyük hasar/iyileşme için tıkla (örn. -24 veya +15)" style="border:0;background:transparent;color:inherit;cursor:pointer;padding:2px 4px;border-bottom:1px dotted #8b1e24;">${x.cp}/${x.maxCp}</button>
         <button type="button" class="in-hp-btn" data-hp="1" aria-label="1 iyileş">+1</button>
         <button type="button" class="in-hp-btn" data-hp="5" aria-label="5 iyileş">+5</button>
       </div>
@@ -132,6 +132,16 @@ $('in-liste')?.addEventListener('click', (e) => {
   if (hpBtn) {
     yedekAl();
     oge.cp = Math.max(0, Math.min(oge.maxCp + 50, oge.cp + Number(hpBtn.dataset.hp)));
+    sakla(); ciz(); return;
+  }
+  if (e.target.closest('button[data-hp-elle]')) {
+    const giris = prompt(`${oge.ad} — hasar için -sayı, iyileşme için +sayı veya doğrudan yeni CP yaz (şu an ${oge.cp}/${oge.maxCp}):`, '-10');
+    if (giris === null) return;
+    const t = giris.trim();
+    if (!t) return;
+    yedekAl();
+    if (t.startsWith('-') || t.startsWith('+')) oge.cp = Math.max(0, Math.min(oge.maxCp + 100, oge.cp + Number(t)));
+    else if (Number.isFinite(Number(t))) oge.cp = Math.max(0, Math.min(oge.maxCp + 100, Number(t)));
     sakla(); ciz(); return;
   }
   const dBtn = e.target.closest('button[data-durum]');
@@ -194,6 +204,14 @@ $('in-zarla')?.addEventListener('click', () => {
 });
 
 $('in-sirala')?.addEventListener('click', () => { sirala(); $('in-durum').textContent = 'İnisiyatif yüksekten düşüğe sıralandı.'; });
+$('in-olu-sil')?.addEventListener('click', () => {
+  const once = durum.liste.length;
+  yedekAl();
+  durum.liste = durum.liste.filter((x) => x.tur === 'oyuncu' || x.cp > 0);
+  const silinen = once - durum.liste.length;
+  sakla(); ciz();
+  $('in-durum').textContent = silinen ? `${silinen} düşmüş yaratık listeden temizlendi (oyuncular korundu).` : 'Temizlenecek 0 CP düşman yok.';
+});
 $('in-ornek')?.addEventListener('click', () => ornekDoldur(true));
 $('in-temizle')?.addEventListener('click', () => {
   durum = { tur: 1, aktifIdx: 0, liste: [] };
