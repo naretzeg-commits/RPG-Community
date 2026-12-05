@@ -61,4 +61,22 @@ $('dk-oturum')?.addEventListener('click', () => {
   oturumaAktar({ alan: 'sirlar', metin: `${son.ad}: ${son.tuccar.sir}` });
   $('dk-durum').textContent = 'Oturum hazırlık kâğıdına aktarıldı.';
 });
+$('dk-pazarlik')?.addEventListener('click', () => {
+  if (!son) return;
+  const bonus = Number($('dk-ikna')?.value) || 0;
+  const z = 1 + Math.floor(Math.random() * 20);
+  const top = z + bonus;
+  const zd = Number(son.tuccar?.zd) || 13;
+  const el = $('dk-pazarlik-sonuc');
+  if (!el) return;
+  if (z === 20 || top >= zd + 5) {
+    el.innerHTML = `<b style="color:#4ade80;">d20(${z}) ${bonus >= 0 ? '+' : '−'} ${Math.abs(bonus)} = ${top} (ZD ${zd}) → %25 İndirim!</b>`;
+  } else if (top >= zd) {
+    el.innerHTML = `<b style="color:#4ade80;">d20(${z}) ${bonus >= 0 ? '+' : '−'} ${Math.abs(bonus)} = ${top} (ZD ${zd}) → %10 İndirim</b>`;
+  } else if (z === 1 || top <= zd - 5) {
+    el.innerHTML = `<b style="color:#f87171;">d20(${z}) ${bonus >= 0 ? '+' : '−'} ${Math.abs(bonus)} = ${top} (ZD ${zd}) → Tüccar alındı (+%15 Zam!)</b>`;
+  } else {
+    el.innerHTML = `d20(${z}) ${bonus >= 0 ? '+' : '−'} ${Math.abs(bonus)} = <b>${top}</b> (ZD ${zd}) → Liste fiyatı geçerli.`;
+  }
+});
 uret();

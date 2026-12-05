@@ -64,17 +64,20 @@ $('k-oner').addEventListener('click', () => {
   if (!bestiyer.length) return;
   const o = $('k-oyuncu').value, s = $('k-seviye').value;
   const esikler = hesapla({ oyuncuSayisi: o, seviye: s, dusmanlar: [] }).esikler;
+  const hedef = $('k-hedef-zor')?.value || 'orta';
+  const aralik = hedef === 'kolay' ? [esikler.kolay * 0.7, esikler.orta]
+    : hedef === 'zor' ? [esikler.zor, esikler.olumcul]
+    : hedef === 'olumcul' ? [esikler.olumcul, esikler.olumcul * 1.6]
+    : [esikler.orta, esikler.zor];
   const uygun = [];
-  // 1) Tek tür (1–3 adet)
   for (const v of bestiyer) {
     for (const adet of [1, 2, 3]) {
       const r = hesapla({ oyuncuSayisi: o, seviye: s, dusmanlar: [{ ad: v.ad, cr: v.cr, adet }] });
-      if (r.duzeltilmisTp >= esikler.kolay && r.duzeltilmisTp <= esikler.zor) {
+      if (r.duzeltilmisTp >= aralik[0] && r.duzeltilmisTp <= aralik[1]) {
         uygun.push([{ ad: v.ad, cr: v.cr, adet, slug: v.slug }]);
       }
     }
   }
-  // 2) Taktiksel Lider + Yardımcılar kombinasyonu (1 güçlü + 2-3 yardımcı)
   const havuz = [...bestiyer].sort(() => Math.random() - 0.5).slice(0, 36);
   for (let i = 0; i < havuz.length; i++) {
     for (let j = i + 1; j < Math.min(i + 8, havuz.length); j++) {
@@ -83,7 +86,7 @@ $('k-oner').addEventListener('click', () => {
       for (const yard of [2, 3]) {
         const grup = [{ ad: a.ad, cr: a.cr, adet: 1, slug: a.slug }, { ad: b.ad, cr: b.cr, adet: yard, slug: b.slug }];
         const r = hesapla({ oyuncuSayisi: o, seviye: s, dusmanlar: grup });
-        if (r.duzeltilmisTp >= esikler.orta && r.duzeltilmisTp <= esikler.zor) uygun.push(grup);
+        if (r.duzeltilmisTp >= aralik[0] && r.duzeltilmisTp <= aralik[1]) uygun.push(grup);
       }
     }
   }
@@ -92,7 +95,7 @@ $('k-oner').addEventListener('click', () => {
     : [{ ad: bestiyer[Math.floor(Math.random() * bestiyer.length)].ad, cr: '1', adet: 1, slug: '' }];
   dusmanlar = secim.map((x) => ({ id: Date.now() + Math.random(), ...x }));
   ciz();
-  $('k-durum').textContent = secim.length > 1 ? 'Taktiksel lider + yardımcı karşılaşması önerildi.' : 'Dengeli karşılaşma önerildi.';
+  $('k-durum').textContent = secim.length > 1 ? `Hedef (${hedef}) için taktiksel lider + yardımcı grubu önerildi.` : `Hedef (${hedef}) için dengeli karşılaşma önerildi.`;
 });
 $('k-inis-gonder')?.addEventListener('click', () => {
   if (!dusmanlar.length) { $('k-durum').textContent = 'Önce karşılaşmaya düşman ekle.'; return; }

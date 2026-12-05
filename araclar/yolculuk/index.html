@@ -104,6 +104,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/yolculuk/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -140,12 +141,22 @@
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">Anadolu ve bozkır yolculuk olayları</h1>
           <p class="t-lead">İki şehir arasındaki yolculuğu sadece "3 gün geçtiniz" diye atlama. Arazi ve mevsime göre savaş dışı sahne, hava koşulu ve oyuncu seçeneği üret.</p>
-          <div class="btn-row" id="y-arazi-hap" role="group" aria-label="Arazi hızlı seçimi" style="margin-bottom: var(--s-3);"></div>
+          <div class="btn-row sis-gecis" id="y-arazi-hap" role="group" aria-label="Arazi hızlı seçimi" style="margin-bottom: var(--s-3);"></div>
           <form id="yol-form" class="form" novalidate>
             <div class="field"><label for="y-arazi">Arazi</label><select id="y-arazi"></select></div>
             <div class="field"><label for="y-mevsim">Mevsim</label><select id="y-mevsim"></select></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Yeni olay üret</button></div>
+            <div class="btn-row rapor-araclar"><button class="btn btn--primary" type="submit">Yeni olay üret</button></div>
           </form>
+          <section style="margin-top:20px;padding:14px 16px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(255,255,255,.025);" aria-labelledby="y-hesap-b">
+            <h2 id="y-hesap-b" style="margin:0 0 8px;font-size:1.05rem;">Rota, Tempo &amp; Erzak Hesaplayıcı (Hexcrawl)</h2>
+            <div class="form" style="gap:10px;">
+              <div class="field"><label for="y-km">Mesafe (km)</label><input id="y-km" type="number" min="1" max="5000" value="120"></div>
+              <div class="field"><label for="y-kisi">Grup (kişi)</label><input id="y-kisi" type="number" min="1" max="20" value="4"></div>
+              <div class="field"><label for="y-tempo">Tempo</label><select id="y-tempo"><option value="27">Yavaş (27 km/gün · Gizlenebilir)</option><option value="36" selected>Normal (36 km/gün)</option><option value="48">Hızlı (48 km/gün · -5 Pasif Algı)</option></select></div>
+              <div class="field"><label for="y-binek">Ulaşım</label><select id="y-binek"><option value="1" selected>Yaya (×1)</option><option value="1.45">At / Kervan (×1.45)</option><option value="2.2">Yelkenli Gemi (×2.2)</option></select></div>
+            </div>
+            <div id="y-rota-ozet" class="t-small" style="margin-top:10px;line-height:1.55;" aria-live="polite"></div>
+          </section>
         </div>
         <div class="span-7">
           <div id="y-kart" aria-live="polite"></div>
@@ -222,6 +233,27 @@ $('y-kopyala').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(yolculukMetin(son)); $('y-durum').textContent = 'Yolculuk olayı panoya kopyalandı.'; }
   catch { $('y-durum').textContent = 'Pano izni yok.'; }
 });
+
+function rotaHesapla() {
+  const el = $('y-rota-ozet');
+  if (!el) return;
+  const km = Math.max(1, Number($('y-km')?.value) || 120);
+  const kisi = Math.max(1, Number($('y-kisi')?.value) || 4);
+  const tempo = Number($('y-tempo')?.value) || 36;
+  const binek = Number($('y-binek')?.value) || 1;
+  const gunluk = Math.round(tempo * binek);
+  const gun = Math.max(1, Math.ceil(km / gunluk));
+  const kumanya = gun * kisi;
+  const su = gun * kisi * 4;
+  const olaySay = Math.max(1, Math.round(gun * 0.65));
+  const not = tempo === 27 ? 'Grup gizlenerek ilerleyebilir.' : tempo === 48 ? 'Pasif Algı testlerinde −5 ceza uygulanır.' : 'Standart seyir; ek ceza yok.';
+  el.innerHTML = `<b>${gun} gün</b> (${gunluk} km/gün) · <b>${kumanya} günlük kumanya</b> · <b>${su} L su</b> · Tahmini <b>${olaySay} yol olayı</b><br><span class="muted">${not}</span>`;
+}
+['y-km', 'y-kisi', 'y-tempo', 'y-binek'].forEach((id) => {
+  $(id)?.addEventListener('input', rotaHesapla);
+  $(id)?.addEventListener('change', rotaHesapla);
+});
+rotaHesapla();
 uret();
 </script>
 <script type="module" src="../../assets/system.js"></script>

@@ -104,6 +104,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/inisiyatif/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -192,12 +193,21 @@
       <div class="in-ust-bar">
         <span class="in-tur-rozet" id="in-tur-goster">Tur 1</span>
         <div class="btn-row rapor-araclar">
-          <button type="button" class="btn btn--primary" id="in-sonraki">Sonraki Tur</button>
+          <button type="button" class="btn btn--primary" id="in-sonraki" title="Kısayol: N">Sonraki Tur (N)</button>
+          <button type="button" class="btn btn--secondary" id="in-geri" title="Kısayol: Ctrl+Z" disabled>↶ Geri Al</button>
           <button type="button" class="btn btn--secondary" id="in-zarla">Düşmanlara d20 Zarla</button>
           <button type="button" class="btn btn--secondary" id="in-sirala">Sırala</button>
           <button type="button" class="btn btn--secondary" id="in-ornek">Örnek Çatışma</button>
           <button type="button" class="btn btn--secondary" id="in-temizle">Temizle</button>
         </div>
+      </div>
+      <div class="btn-row sis-gecis rapor-araclar" id="in-hizli-cr" style="margin-bottom:10px;" aria-label="Hızlı ZD düşman ekle">
+        <span class="t-small muted" style="font-weight:600;margin-right:4px;">Hızlı düşman ekle:</span>
+        <button type="button" class="btn btn--secondary" data-hcr="1/4:13:12">+ ZD 1/4</button>
+        <button type="button" class="btn btn--secondary" data-hcr="1:14:32">+ ZD 1</button>
+        <button type="button" class="btn btn--secondary" data-hcr="3:15:60">+ ZD 3</button>
+        <button type="button" class="btn btn--secondary" data-hcr="5:16:95">+ ZD 5</button>
+        <button type="button" class="btn btn--secondary" data-hcr="8:17:135">+ ZD 8</button>
       </div>
 
       <div class="in-kagit" id="in-kagit" aria-live="polite">
@@ -239,6 +249,20 @@ const KEY = 'rpgc.inisiyatif.v1';
 const DURUMLAR = ['Kons.', 'Zehirli', 'Kör', 'Yere Dev.', 'Sersem', 'Kısıtlı'];
 
 let durum = { tur: 1, aktifIdx: 0, liste: [] };
+const gecmisYigin = [];
+function yedekAl() {
+  gecmisYigin.push(JSON.stringify(durum));
+  if (gecmisYigin.length > 25) gecmisYigin.shift();
+  if ($('in-geri')) $('in-geri').disabled = !gecmisYigin.length;
+}
+function geriAl() {
+  if (!gecmisYigin.length) return;
+  durum = JSON.parse(gecmisYigin.pop());
+  if ($('in-geri')) $('in-geri').disabled = !gecmisYigin.length;
+  sakla();
+  ciz();
+  if ($('in-durum')) $('in-durum').textContent = 'Son işlem geri alındı.';
+}
 
 function yukle() {
   try {
@@ -349,11 +373,13 @@ $('in-liste')?.addEventListener('click', (e) => {
   if (!oge) return;
   const hpBtn = e.target.closest('button[data-hp]');
   if (hpBtn) {
+    yedekAl();
     oge.cp = Math.max(0, Math.min(oge.maxCp + 50, oge.cp + Number(hpBtn.dataset.hp)));
     sakla(); ciz(); return;
   }
   const dBtn = e.target.closest('button[data-durum]');
   if (dBtn) {
+    yedekAl();
     const d = dBtn.dataset.durum;
     oge.durumlar = oge.durumlar || [];
     const idx = oge.durumlar.indexOf(d);
@@ -361,6 +387,7 @@ $('in-liste')?.addEventListener('click', (e) => {
     sakla(); ciz(); return;
   }
   if (e.target.closest('button[data-sil]')) {
+    yedekAl();
     durum.liste = durum.liste.filter((x) => x.id !== oge.id);
     sakla(); ciz();
   }
@@ -376,12 +403,29 @@ $('in-liste')?.addEventListener('change', (e) => {
 
 $('in-sonraki')?.addEventListener('click', () => {
   if (!durum.liste.length) return;
+  yedekAl();
   durum.aktifIdx++;
   if (durum.aktifIdx >= durum.liste.length) {
     durum.aktifIdx = 0;
     durum.tur++;
   }
   sakla(); ciz();
+});
+$('in-geri')?.addEventListener('click', geriAl);
+$('in-hizli-cr')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-hcr]');
+  if (!b) return;
+  yedekAl();
+  const [cr, zs, cp] = b.dataset.hcr.split(':');
+  const no = durum.liste.filter((x) => x.ad.startsWith(`ZD ${cr}`)).length + 1;
+  durum.liste.push({ id: `hcr-${Date.now()}`, ad: `ZD ${cr} Düşman ${no}`, tur: 'dusman', ini: 1 + Math.floor(Math.random() * 20), zs: Number(zs), cp: Number(cp), maxCp: Number(cp), durumlar: [] });
+  sirala();
+  $('in-durum').textContent = `ZD ${cr} düşman (ZS ${zs}, CP ${cp}) d20 inisiyatifle eklendi.`;
+});
+document.addEventListener('keydown', (e) => {
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
+  if (e.key === 'n' || e.key === 'N') { e.preventDefault(); $('in-sonraki')?.click(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); geriAl(); }
 });
 
 $('in-zarla')?.addEventListener('click', () => {

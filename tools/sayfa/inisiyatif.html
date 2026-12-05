@@ -57,12 +57,21 @@
       <div class="in-ust-bar">
         <span class="in-tur-rozet" id="in-tur-goster">Tur 1</span>
         <div class="btn-row rapor-araclar">
-          <button type="button" class="btn btn--primary" id="in-sonraki">Sonraki Tur</button>
+          <button type="button" class="btn btn--primary" id="in-sonraki" title="Kısayol: N">Sonraki Tur (N)</button>
+          <button type="button" class="btn btn--secondary" id="in-geri" title="Kısayol: Ctrl+Z" disabled>↶ Geri Al</button>
           <button type="button" class="btn btn--secondary" id="in-zarla">Düşmanlara d20 Zarla</button>
           <button type="button" class="btn btn--secondary" id="in-sirala">Sırala</button>
           <button type="button" class="btn btn--secondary" id="in-ornek">Örnek Çatışma</button>
           <button type="button" class="btn btn--secondary" id="in-temizle">Temizle</button>
         </div>
+      </div>
+      <div class="btn-row sis-gecis rapor-araclar" id="in-hizli-cr" style="margin-bottom:10px;" aria-label="Hızlı ZD düşman ekle">
+        <span class="t-small muted" style="font-weight:600;margin-right:4px;">Hızlı düşman ekle:</span>
+        <button type="button" class="btn btn--secondary" data-hcr="1/4:13:12">+ ZD 1/4</button>
+        <button type="button" class="btn btn--secondary" data-hcr="1:14:32">+ ZD 1</button>
+        <button type="button" class="btn btn--secondary" data-hcr="3:15:60">+ ZD 3</button>
+        <button type="button" class="btn btn--secondary" data-hcr="5:16:95">+ ZD 5</button>
+        <button type="button" class="btn btn--secondary" data-hcr="8:17:135">+ ZD 8</button>
       </div>
 
       <div class="in-kagit" id="in-kagit" aria-live="polite">

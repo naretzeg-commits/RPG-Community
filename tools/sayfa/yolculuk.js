@@ -44,4 +44,25 @@ $('y-kopyala').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(yolculukMetin(son)); $('y-durum').textContent = 'Yolculuk olayı panoya kopyalandı.'; }
   catch { $('y-durum').textContent = 'Pano izni yok.'; }
 });
+
+function rotaHesapla() {
+  const el = $('y-rota-ozet');
+  if (!el) return;
+  const km = Math.max(1, Number($('y-km')?.value) || 120);
+  const kisi = Math.max(1, Number($('y-kisi')?.value) || 4);
+  const tempo = Number($('y-tempo')?.value) || 36;
+  const binek = Number($('y-binek')?.value) || 1;
+  const gunluk = Math.round(tempo * binek);
+  const gun = Math.max(1, Math.ceil(km / gunluk));
+  const kumanya = gun * kisi;
+  const su = gun * kisi * 4;
+  const olaySay = Math.max(1, Math.round(gun * 0.65));
+  const not = tempo === 27 ? 'Grup gizlenerek ilerleyebilir.' : tempo === 48 ? 'Pasif Algı testlerinde −5 ceza uygulanır.' : 'Standart seyir; ek ceza yok.';
+  el.innerHTML = `<b>${gun} gün</b> (${gunluk} km/gün) · <b>${kumanya} günlük kumanya</b> · <b>${su} L su</b> · Tahmini <b>${olaySay} yol olayı</b><br><span class="muted">${not}</span>`;
+}
+['y-km', 'y-kisi', 'y-tempo', 'y-binek'].forEach((id) => {
+  $(id)?.addEventListener('input', rotaHesapla);
+  $(id)?.addEventListener('change', rotaHesapla);
+});
+rotaHesapla();
 uret();

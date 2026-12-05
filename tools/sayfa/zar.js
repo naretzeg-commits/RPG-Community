@@ -202,6 +202,56 @@ function sonuclariCiz() {
     : '';
 }
 
+let sonOrnekler = [];
+function olasilikCiz(ifade) {
+  const istatEl = $('zr-istat');
+  const grafikEl = $('zr-grafik');
+  const oranEl = $('zr-hedef-oran');
+  if (!istatEl || !grafikEl) return;
+  const N = 3000;
+  const sayilar = [];
+  try {
+    for (let i = 0; i < N; i++) sayilar.push(zarAt(ifade).toplam);
+  } catch { return; }
+  sayilar.sort((a, b) => a - b);
+  sonOrnekler = sayilar;
+  const min = sayilar[0], max = sayilar[N - 1];
+  const ort = (sayilar.reduce((s, x) => s + x, 0) / N).toFixed(2);
+  const med = sayilar[Math.floor(N / 2)];
+  istatEl.innerHTML = `<b>${ifade}</b> · En düşük: <b>${min}</b> · Ortalama: <b>${ort}</b> · Medyan: <b>${med}</b> · En yüksek: <b>${max}</b>`;
+  hedefOranCiz();
+  const aralik = Math.max(1, max - min + 1);
+  const kovaSay = Math.min(18, aralik);
+  const genislik = aralik / kovaSay;
+  const kovalar = Array.from({ length: kovaSay }, (_, i) => ({
+    bas: Math.floor(min + i * genislik),
+    son: Math.floor(min + (i + 1) * genislik - 0.001),
+    adet: 0,
+  }));
+  for (const v of sayilar) {
+    const idx = Math.min(kovaSay - 1, Math.floor((v - min) / genislik));
+    kovalar[idx].adet++;
+  }
+  const tepe = Math.max(...kovalar.map((k) => k.adet), 1);
+  grafikEl.innerHTML = kovalar.map((k) => {
+    const yuzde = Math.round((k.adet / N) * 1000) / 10;
+    const h = Math.max(6, Math.round((k.adet / tepe) * 62));
+    const etiket = k.bas === k.son ? String(k.bas) : `${k.bas}-${k.son}`;
+    return `<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;" title="${etiket}: %${yuzde}"><div style="width:100%;height:${h}px;border-radius:3px 3px 0 0;background:rgba(228,0,43,.65);"></div><span style="font-size:9.5px;opacity:.75;white-space:nowrap;overflow:hidden;max-width:100%;">${k.bas}</span></div>`;
+  }).join('');
+}
+function hedefOranCiz() {
+  const oranEl = $('zr-hedef-oran');
+  if (!oranEl || !sonOrnekler.length) return;
+  const hedef = Number($('zr-hedef')?.value);
+  if (!Number.isFinite(hedef)) { oranEl.textContent = ''; return; }
+  const gecen = sonOrnekler.filter((x) => x >= hedef).length;
+  const yuzde = Math.round((gecen / sonOrnekler.length) * 1000) / 10;
+  oranEl.textContent = `≥ ${hedef} tutturma: %${yuzde}`;
+  oranEl.style.color = yuzde >= 60 ? '#4ade80' : yuzde >= 35 ? '#facc15' : '#f87171';
+}
+$('zr-hedef')?.addEventListener('input', hedefOranCiz);
+
 function at(ifade) {
   $('zr-hata').hidden = true;
   try { son = zarAt(ifade); }
@@ -212,6 +262,7 @@ function at(ifade) {
   zarSesiCal(son.kritik === 'kritik');
   tepsiCiz(son, true);
   sonuclariCiz();
+  olasilikCiz(ifade);
 }
 
 $('zr-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); at($('zr-ifade').value); });
@@ -236,3 +287,4 @@ $('zr-temizle').addEventListener('click', () => {
   $('zr-durum').textContent = '';
 });
 guncelle3d();
+olasilikCiz($('zr-ifade')?.value || '2d20');
