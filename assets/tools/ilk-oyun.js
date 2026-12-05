@@ -842,7 +842,7 @@ export const SAHNELER_BOZKIR = {
     gorselAlt: 'Anadolu şafak ve bozkır ufku (Wikimedia Commons)',
     baslik: 'Kervan Obaya Döndü — Tulpar\'ın Dostu!',
     metin: 'Oba ateşleri yanarken tüm kervan alkışlarla karşılanıyor. Gümüş yeleli Tulpar ufkun üstünde son kez kanat çırpıp sana selam veriyor. Bozkır destanı tadındaki ilk FRP maceranı başarıyla tamamladın!',
-    gmGiris: 'Artık 4 farklı türde FRP deneyimini biliyorsun. Sertifikanı indirip Discord sunucumuzdaki gerçek masalara katılabilirsin!',
+    gmGiris: 'Artık 4 farklı türde FRP deneyimini biliyorsun. Şimdi kendi karakterini oluşturabilir veya Discord sunucumuzdaki gerçek masalara katılabilirsin!',
     secenekler: [],
   },
 };

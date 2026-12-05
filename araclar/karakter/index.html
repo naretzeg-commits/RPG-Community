@@ -101,11 +101,11 @@
 
 
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/karakter/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/karakter/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D 5e karakter oluşturucu: 1. seviye","description":"Irk, sınıf ve yetenek puanlarını seç; zırh sınıfı, can puanı, kurtarma zarı ve beceri bonuslarını otomatik hesapla. SRD 5.1, A4 yazdır.","url":"https://rpgcommunity.live/araclar/karakter/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D 5e karakter oluşturucu: 1. seviye","item":"https://rpgcommunity.live/araclar/karakter/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -136,6 +136,10 @@
     .kk-modal.acik{display:flex}
     .kk-modal__ic{width:min(880px,100%);max-height:calc(100svh - 36px);overflow-y:auto;background:var(--paper,#141414);color:var(--ink,#f6f4f0);border:1px solid var(--line,rgba(255,255,255,.16));border-radius:16px;padding:22px 24px}
     .kk-modal__ust{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line,rgba(255,255,255,.12))}
+    .kk-pb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-top:8px}
+    .kk-pb-satir{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line,rgba(255,255,255,.12));font-size:13px}
+    .kk-pb-satir button{min-width:26px;height:26px;padding:0;border-radius:6px;border:1px solid var(--line,rgba(255,255,255,.2));background:transparent;color:inherit;font-weight:700;cursor:pointer}
+    .kk-pb-satir button:disabled{opacity:.3;cursor:not-allowed}
     @media print{
       .span-5.prose,#kk-kayitli-b,#kk-kayitli,.kk-portre-kutu,.kk-modal{display:none!important}
       .grid.grid--top{display:block!important}
@@ -151,7 +155,7 @@
         <div class="span-5 prose">
           <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../siniflar/">12 Temel Sınıf</a> · <a class="link" href="../seviye/">Seviye atlama</a></p>
           <h1 id="h">D&amp;D 5e karakter oluşturucu: 1. seviye</h1>
-          <p class="t-lead">Irk, sınıf ve yetenek puanlarını seç; zırh sınıfı, can puanı, kurtarma zarları ve beceri bonuslarını sen hesaplamadan gör. D&amp;D 5e SRD 5.1 içeriğiyle, kayıt gerekmeden.</p>
+          <p class="t-lead">Irk, sınıf ve yetenek puanlarını seç; zırh sınıfı, can puanı, kurtarma zarları ve beceri bonusları otomatik hesaplansın. Standart dizi, 27 puanlık Point Buy veya 4d6 zarla — kayıt gerekmez.</p>
           <div class="btn-row"><button type="button" class="btn btn--primary" id="kk-rastgele">Rastgele karakter</button><a class="btn btn--secondary" href="#kk-kart">Karakter kartına git</a></div>
           <form id="kk-form" class="form" novalidate>
             <div class="field field--full"><label for="kk-ad">Karakter adı</label><input id="kk-ad" type="text" maxlength="60" autocomplete="off" placeholder="Örn. Torin Taşyürek"></div>
@@ -165,8 +169,17 @@
                 <p class="t-small" id="kk-havuz-not" style="margin:0 0 8px;">Atılan 4d6 zarlarını dağıt: bir zar seçip istediğin yeteneğe tıkla (veya iki yeteneğin değerini takas et).</p>
                 <div class="btn-row" id="kk-havuz-btnler"></div>
               </div>
+              <div id="kk-pb-kutu" hidden style="margin:10px 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(228,0,43,.45);background:rgba(228,0,43,.08);">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong id="kk-pb-kalan" style="font-size:14px;">Kalan Puan: 27 / 27</strong>
+                  <button type="button" class="btn btn--secondary" id="kk-pb-sifirla" style="padding:4px 10px;font-size:12px;">Hepsini 8 yap</button>
+                </div>
+                <p class="t-small muted" style="margin:4px 0 0;">D&amp;D 5e Point Buy (8–15 arası): 13'e kadar her +1 bir puan, 14 ve 15 ikişer puan harcar.</p>
+                <div class="kk-pb-grid" id="kk-pb-grid"></div>
+              </div>
               <div class="btn-row">
                 <button type="button" class="btn btn--secondary" id="kk-standart">Standart dizi (15, 14, 13, 12, 10, 8)</button>
+                <button type="button" class="btn btn--secondary" id="kk-pb">Point Buy (27 Puan)</button>
                 <button type="button" class="btn btn--secondary" id="kk-zar">4d6 at ve dağıt</button>
               </div></fieldset>
             <fieldset class="field field--full kk-set" id="kk-serbest-set" hidden><legend>Yarı-Elf: iki yeteneğe +1 (Karizma hariç)</legend><div class="kk-sec" id="kk-serbest"></div></fieldset>
@@ -407,8 +420,60 @@ $('kk-puanlar')?.addEventListener('click', (e) => {
   ciz();
 });
 
-$('kk-standart').addEventListener('click', () => { zarHavuzu = []; seciliHavuzIdx = -1; havuzCiz(); puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value))); ciz(); });
+// D&D 5e 27 Puanlık Point Buy (8..15)
+const PB_MALIYET = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
+let pbAcik = false;
+const pbDegerler = () => Object.fromEntries(YETENEKLER.map((y) => [y, Math.max(8, Math.min(15, Number(document.querySelector(`[data-y="${y}"]`).value) || 8))]));
+const pbKalan = (d) => 27 - YETENEKLER.reduce((t, y) => t + (PB_MALIYET[d[y]] ?? 0), 0);
+
+function pbCiz() {
+  const kutu = $('kk-pb-kutu');
+  const grid = $('kk-pb-grid');
+  if (!kutu || !grid) return;
+  if (!pbAcik) { kutu.hidden = true; return; }
+  kutu.hidden = false;
+  const d = pbDegerler();
+  const kalan = pbKalan(d);
+  $('kk-pb-kalan').textContent = `Kalan Puan: ${kalan} / 27`;
+  grid.innerHTML = YETENEKLER.map((y) => {
+    const v = d[y];
+    const artMaliyet = v < 15 ? (PB_MALIYET[v + 1] - PB_MALIYET[v]) : 99;
+    return `<div class="kk-pb-satir"><span><b>${y}</b> ${v}</span><span style="display:inline-flex;gap:4px;"><button type="button" data-pb="${y}" data-d="-1"${v <= 8 ? ' disabled' : ''} aria-label="${y} azalt">−</button><button type="button" data-pb="${y}" data-d="1"${v >= 15 || kalan < artMaliyet ? ' disabled' : ''} aria-label="${y} artır">+</button></span></div>`;
+  }).join('');
+}
+
+$('kk-pb')?.addEventListener('click', () => {
+  zarHavuzu = []; seciliHavuzIdx = -1; havuzCiz();
+  pbAcik = true;
+  const d = pbDegerler();
+  if (pbKalan(d) < 0) YETENEKLER.forEach((y) => { d[y] = 8; });
+  puanlariYaz(d);
+  pbCiz();
+  ciz();
+});
+$('kk-pb-sifirla')?.addEventListener('click', () => {
+  puanlariYaz(Object.fromEntries(YETENEKLER.map((y) => [y, 8])));
+  pbCiz();
+  ciz();
+});
+$('kk-pb-grid')?.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-pb]');
+  if (!btn || btn.disabled) return;
+  const y = btn.dataset.pb;
+  const delta = Number(btn.dataset.d);
+  const d = pbDegerler();
+  const yeni = d[y] + delta;
+  if (yeni < 8 || yeni > 15) return;
+  d[y] = yeni;
+  if (pbKalan(d) < 0) return;
+  puanlariYaz(d);
+  pbCiz();
+  ciz();
+});
+
+$('kk-standart').addEventListener('click', () => { pbAcik = false; pbCiz(); zarHavuzu = []; seciliHavuzIdx = -1; havuzCiz(); puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value))); ciz(); });
 $('kk-zar').addEventListener('click', () => {
+  pbAcik = false; pbCiz();
   const dagitim = rastgeleDagit(bul(SINIFLAR, $('kk-sinif').value), rng);
   zarHavuzu = Object.values(dagitim).sort((a, b) => b - a);
   seciliHavuzIdx = 0;

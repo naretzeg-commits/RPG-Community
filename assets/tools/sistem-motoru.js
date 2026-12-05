@@ -9,7 +9,7 @@ export const SISTEMLER = {
     zarEtiket: '1d20 + Bonus',
     renk: '#e4002b',
     kaynakAd: 'Can Puanı (CP)',
-    kuralOzet: 'd20 + bonus >= ZD başarıdır. 20 doğal kritik, 1 doğal felakettir.',
+    kuralOzet: '20\'lik zar (d20) atıp yetenek bonusunu eklersin; toplam zorluk puanını tutturursa başarırsın. Zarda 20 kritik başarı, 1 kritik başarısızlıktır.',
   },
   pf2e: {
     id: 'pf2e',
@@ -18,7 +18,7 @@ export const SISTEMLER = {
     zarEtiket: '1d20 · ±10 Kritik',
     renk: '#f97316',
     kaynakAd: 'Can Puanı (CP)',
-    kuralOzet: 'Her tur 3 eylem hakkın var. ZD\'yi 10+ aşarsan Kritik Başarı, 10 altında kalırsan Kritik Başarısızlık olur.',
+    kuralOzet: 'Her tur 3 eylem hakkın var. Zarın hedefin 10 üstüne çıkarsa Kritik Başarı, 10 altında kalırsa Kritik Başarısızlık sayılır.',
   },
   fate: {
     id: 'fate',
@@ -27,7 +27,7 @@ export const SISTEMLER = {
     zarEtiket: '4dF (+ / 0 / −)',
     renk: '#38bdf8',
     kaynakAd: 'Stres / Fate Puanı',
-    kuralOzet: '4 Fudge zarı (−4 ile +4 arası) + yetenek atılır. Fate Puanı harcayarak Yön (Aspect) tetikleyip +2 alabilirsin.',
+    kuralOzet: '4 özel Fate zarı (+, − veya 0 gelir) atılıp yeteneğine eklenir. Zorlandığında Fate Puanı harcayarak +2 bonus alabilirsin.',
   },
   d100: {
     id: 'd100',
@@ -36,7 +36,7 @@ export const SISTEMLER = {
     zarEtiket: '1d100 (Altında Kal)',
     renk: '#14b8a6',
     kaynakAd: 'Akıl Sağlığı (SAN)',
-    kuralOzet: '1d100 atıp beceri değerinin altında kalmaya çalışırsın. Beşte birinin altı Aşırı Başarıdır.',
+    kuralOzet: '100\'lük zar atıp karakterinin beceri puanının altında kalmaya çalışırsın. Zar ne kadar düşük gelirse başarı o kadar güçlü olur.',
   },
   vampire: {
     id: 'vampire',
@@ -45,7 +45,7 @@ export const SISTEMLER = {
     zarEtiket: 'd10 Havuzu + Açlık',
     renk: '#dc2626',
     kaynakAd: 'İnsanlık / Açlık',
-    kuralOzet: 'd10 havuzunda 6+ başarı sayılır, çift 10 kritiktir. Kırmızı Açlık Zarında 10 gelirse Vahşi Kritik, 1 gelirse Canavar Başarısızlığı olur.',
+    kuralOzet: 'Birden fazla 10\'luk zar atılır; 6 ve üzeri gelen her zar başarı sayılır. Kırmızı Açlık Zarında 10 veya 1 gelmesi vampir içgüdülerini tetikler.',
   },
 };
 

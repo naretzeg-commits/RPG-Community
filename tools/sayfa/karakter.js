@@ -177,8 +177,60 @@ $('kk-puanlar')?.addEventListener('click', (e) => {
   ciz();
 });
 
-$('kk-standart').addEventListener('click', () => { zarHavuzu = []; seciliHavuzIdx = -1; havuzCiz(); puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value))); ciz(); });
+// D&D 5e 27 Puanlık Point Buy (8..15)
+const PB_MALIYET = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
+let pbAcik = false;
+const pbDegerler = () => Object.fromEntries(YETENEKLER.map((y) => [y, Math.max(8, Math.min(15, Number(document.querySelector(`[data-y="${y}"]`).value) || 8))]));
+const pbKalan = (d) => 27 - YETENEKLER.reduce((t, y) => t + (PB_MALIYET[d[y]] ?? 0), 0);
+
+function pbCiz() {
+  const kutu = $('kk-pb-kutu');
+  const grid = $('kk-pb-grid');
+  if (!kutu || !grid) return;
+  if (!pbAcik) { kutu.hidden = true; return; }
+  kutu.hidden = false;
+  const d = pbDegerler();
+  const kalan = pbKalan(d);
+  $('kk-pb-kalan').textContent = `Kalan Puan: ${kalan} / 27`;
+  grid.innerHTML = YETENEKLER.map((y) => {
+    const v = d[y];
+    const artMaliyet = v < 15 ? (PB_MALIYET[v + 1] - PB_MALIYET[v]) : 99;
+    return `<div class="kk-pb-satir"><span><b>${y}</b> ${v}</span><span style="display:inline-flex;gap:4px;"><button type="button" data-pb="${y}" data-d="-1"${v <= 8 ? ' disabled' : ''} aria-label="${y} azalt">−</button><button type="button" data-pb="${y}" data-d="1"${v >= 15 || kalan < artMaliyet ? ' disabled' : ''} aria-label="${y} artır">+</button></span></div>`;
+  }).join('');
+}
+
+$('kk-pb')?.addEventListener('click', () => {
+  zarHavuzu = []; seciliHavuzIdx = -1; havuzCiz();
+  pbAcik = true;
+  const d = pbDegerler();
+  if (pbKalan(d) < 0) YETENEKLER.forEach((y) => { d[y] = 8; });
+  puanlariYaz(d);
+  pbCiz();
+  ciz();
+});
+$('kk-pb-sifirla')?.addEventListener('click', () => {
+  puanlariYaz(Object.fromEntries(YETENEKLER.map((y) => [y, 8])));
+  pbCiz();
+  ciz();
+});
+$('kk-pb-grid')?.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-pb]');
+  if (!btn || btn.disabled) return;
+  const y = btn.dataset.pb;
+  const delta = Number(btn.dataset.d);
+  const d = pbDegerler();
+  const yeni = d[y] + delta;
+  if (yeni < 8 || yeni > 15) return;
+  d[y] = yeni;
+  if (pbKalan(d) < 0) return;
+  puanlariYaz(d);
+  pbCiz();
+  ciz();
+});
+
+$('kk-standart').addEventListener('click', () => { pbAcik = false; pbCiz(); zarHavuzu = []; seciliHavuzIdx = -1; havuzCiz(); puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value))); ciz(); });
 $('kk-zar').addEventListener('click', () => {
+  pbAcik = false; pbCiz();
   const dagitim = rastgeleDagit(bul(SINIFLAR, $('kk-sinif').value), rng);
   zarHavuzu = Object.values(dagitim).sort((a, b) => b - a);
   seciliHavuzIdx = 0;

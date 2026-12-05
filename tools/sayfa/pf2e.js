@@ -52,7 +52,7 @@ function adimCiz() {
       <div class="pf-log" id="pf-map-log">1. saldırıda ceza yoktur (+7). 2. ve 3. saldırılarda ceza büyüdüğü için 3. eylemde kalkan kaldırmak veya hareket etmek genelde daha akıllıdır.</div>`;
   } else if (adim === 3) {
     sahne.innerHTML = `
-      <div><b>Adım 3 · ±10 Kritik Kuralı (4 Başarı Derecesi)</b><p class="t-small muted" style="margin:4px 0 0;">Hedef ZD 15 · Temel Bonus +6. +1 veya +2 ekip bonusu eklediğinde kritik aralığının nasıl büyüdüğünü gör:</p></div>
+      <div><b>Adım 3 · ±10 Kritik Kuralı (4 Başarı Derecesi)</b><p class="t-small muted" style="margin:4px 0 0;">Zorluk 15, temel bonusun +6. Takım arkadaşından +1 veya +2 bonus aldığında kritik ihtimalinin nasıl büyüdüğünü dene:</p></div>
       <div class="btn-row">
         <button type="button" class="btn ${kritikBuff === 0 ? 'btn--primary' : 'btn--secondary'}" data-kb="0">Bonussuz (+6)</button>
         <button type="button" class="btn ${kritikBuff === 1 ? 'btn--primary' : 'btn--secondary'}" data-kb="1">Ozan Şarkısı (+7)</button>
@@ -63,7 +63,7 @@ function adimCiz() {
         <span>Kritik Hata (≤5)</span><span>Başarısız (6–14)</span><span>Başarı (15–24)</span><span>Kritik! (25+)</span>
         <div class="pf-pin" id="pf-pin" style="left:50%;opacity:.35;"></div>
       </div>
-      <div class="pf-log" id="pf-k-log">Zar at düğmesine bas: ZD 15'i 10 aşarsan (25+) Doğal 20 gelmese bile <b>Kritik Başarı</b> yaparsın!</div>`;
+      <div class="pf-log" id="pf-k-log">Zar at düğmesine bas: hedefin 10 üstüne çıkarsan (25+) zarda 20 gelmese bile <b>Kritik Başarı</b> yaparsın!</div>`;
   } else {
     const zs = kusatmaAktif ? 14 : 16;
     sahne.innerHTML = `
