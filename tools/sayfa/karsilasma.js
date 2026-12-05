@@ -65,17 +65,49 @@ $('k-oner').addEventListener('click', () => {
   const o = $('k-oyuncu').value, s = $('k-seviye').value;
   const esikler = hesapla({ oyuncuSayisi: o, seviye: s, dusmanlar: [] }).esikler;
   const uygun = [];
+  // 1) Tek tür (1–3 adet)
   for (const v of bestiyer) {
     for (const adet of [1, 2, 3]) {
       const r = hesapla({ oyuncuSayisi: o, seviye: s, dusmanlar: [{ ad: v.ad, cr: v.cr, adet }] });
-      if (r.duzeltilmisTp >= esikler.kolay && r.duzeltilmisTp <= esikler.zor) uygun.push({ v, adet });
+      if (r.duzeltilmisTp >= esikler.kolay && r.duzeltilmisTp <= esikler.zor) {
+        uygun.push([{ ad: v.ad, cr: v.cr, adet, slug: v.slug }]);
+      }
+    }
+  }
+  // 2) Taktiksel Lider + Yardımcılar kombinasyonu (1 güçlü + 2-3 yardımcı)
+  const havuz = [...bestiyer].sort(() => Math.random() - 0.5).slice(0, 36);
+  for (let i = 0; i < havuz.length; i++) {
+    for (let j = i + 1; j < Math.min(i + 8, havuz.length); j++) {
+      const a = havuz[i], b = havuz[j];
+      if ((CR_TP[a.cr] || 0) <= (CR_TP[b.cr] || 0)) continue;
+      for (const yard of [2, 3]) {
+        const grup = [{ ad: a.ad, cr: a.cr, adet: 1, slug: a.slug }, { ad: b.ad, cr: b.cr, adet: yard, slug: b.slug }];
+        const r = hesapla({ oyuncuSayisi: o, seviye: s, dusmanlar: grup });
+        if (r.duzeltilmisTp >= esikler.orta && r.duzeltilmisTp <= esikler.zor) uygun.push(grup);
+      }
     }
   }
   const secim = uygun.length
     ? uygun[Math.floor(Math.random() * uygun.length)]
-    : { v: bestiyer[Math.floor(Math.random() * bestiyer.length)], adet: 1 };
-  dusmanlar = [{ id: Date.now() + Math.random(), ad: secim.v.ad, cr: secim.v.cr, adet: secim.adet, slug: secim.v.slug }];
+    : [{ ad: bestiyer[Math.floor(Math.random() * bestiyer.length)].ad, cr: '1', adet: 1, slug: '' }];
+  dusmanlar = secim.map((x) => ({ id: Date.now() + Math.random(), ...x }));
   ciz();
+  $('k-durum').textContent = secim.length > 1 ? 'Taktiksel lider + yardımcı karşılaşması önerildi.' : 'Dengeli karşılaşma önerildi.';
+});
+$('k-inis-gonder')?.addEventListener('click', () => {
+  if (!dusmanlar.length) { $('k-durum').textContent = 'Önce karşılaşmaya düşman ekle.'; return; }
+  const crNum = (c) => (c === '1/8' ? 0.125 : c === '1/4' ? 0.25 : c === '1/2' ? 0.5 : Number(c) || 1);
+  const aktar = [];
+  for (const d of dusmanlar) {
+    const cn = crNum(d.cr);
+    const zs = Math.min(20, Math.max(12, Math.round(12 + cn * 0.45)));
+    const cp = Math.max(6, Math.round(cn < 1 ? 10 + cn * 24 : 22 + cn * 14));
+    for (let i = 0; i < d.adet; i++) {
+      aktar.push({ ad: d.adet > 1 ? `${d.ad} ${i + 1}` : d.ad, tur: 'dusman', ini: 1 + Math.floor(Math.random() * 20), zs, cp, maxCp: cp, durumlar: [] });
+    }
+  }
+  try { localStorage.setItem('rpgc.inisiyatif.aktar.v1', JSON.stringify(aktar)); } catch {}
+  $('k-durum').innerHTML = `${aktar.length} düşman İnisiyatif Takipçisine aktarıldı · <a class="link" href="../inisiyatif/">İnisiyatif Takipçisini aç</a>`;
 });
 $('k-c-ekle').addEventListener('click', () => {
   const cr = $('k-cr').value;

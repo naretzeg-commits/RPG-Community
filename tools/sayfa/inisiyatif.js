@@ -10,9 +10,22 @@ let durum = { tur: 1, aktifIdx: 0, liste: [] };
 function yukle() {
   try {
     const k = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (k && Array.isArray(k.liste)) { durum = k; return; }
+    if (k && Array.isArray(k.liste)) durum = k;
+    else ornekDoldur(false);
+  } catch { ornekDoldur(false); }
+  // Karşılaşma Hesaplayıcı'dan aktarılan düşmanları otomatik al
+  try {
+    const aktar = JSON.parse(localStorage.getItem('rpgc.inisiyatif.aktar.v1') || 'null');
+    if (Array.isArray(aktar) && aktar.length) {
+      aktar.forEach((x, i) => {
+        durum.liste.push({ id: `akt-${Date.now()}-${i}`, ...x });
+      });
+      localStorage.removeItem('rpgc.inisiyatif.aktar.v1');
+      durum.liste.sort((a, b) => b.ini - a.ini);
+      sakla();
+      if ($('in-durum')) $('in-durum').textContent = `Karşılaşma Hesaplayıcı'dan ${aktar.length} düşman otomatik eklendi ve sıralandı.`;
+    }
   } catch {}
-  ornekDoldur(false);
 }
 
 function sakla() {

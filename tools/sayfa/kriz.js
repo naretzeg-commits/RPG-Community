@@ -41,7 +41,7 @@ $('kr-md').addEventListener('click', () => {
   mdIndir('kriz-olayi.md', krizMarkdown(son) + '\n');
   $('kr-durum').textContent = 'kriz-olayi.md indirildi.';
 });
-$('kr-png').addEventListener('click', () => {
+$('kr-png')?.addEventListener('click', () => {
   if (!son) return;
   kartPngIndir({ baslik: son.baslik, alt: `${son.tur} · ${son.ulke}`, satirlar: [son.ozet, ...son.secenekler], dosyaAdi: 'kriz-karti.png' });
   $('kr-durum').textContent = 'kriz-karti.png indirildi.';

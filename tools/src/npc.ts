@@ -629,10 +629,20 @@ export function generateDnd5eNpc(opts: Partial<NpcGeneratorOptions> = {}): Gener
     appearance: pick(APPEARANCES),
     mannerism: pick(MANNERISMS),
     temperament: `Sakinken ${pick(['sıcakkanlı', 'mesafeli', 'alaycı', 'sabırlı', 'meraklı', 'resmî', 'neşe dolu', 'ketum'])}, stresliyken ${pick(['aşırı korumacı', 'titiz ve sert', 'panikleyen', 'şüpheci', 'soğukkanlı ve sessiz', 'fevri', 'pazarlıkçı', 'inatçı'])}.`,
+    voice: pick(['Boğuk ve yavaş konuşur, cümle sonlarını yutar.', 'Hızlı, enerjik ve el kol hareketleriyle konuşur.', 'Fısıldar gibi alçak sesle ama net telaffuzla konuşur.', 'Derin, otoriter ve tok bir sesi vardır.', 'Sürekli eski deyimler ve atasözleri kullanır.', 'Resmî, mesafeli ve ölçülmüş kelimeler seçer.', 'Konuşurken sık sık hafifçe öksürür veya boğazını temizler.', 'Şakacı, alaycı tonla ama gözleri hep tetikte konuşur.']),
     secret: pick(SECRETS),
     plotHook: pick(PLOT_HOOKS),
     loot: pick(roleObj.lootPool),
     icon: roleObj.icon,
     accentColor: roleObj.color,
   };
+}
+
+export function rerollNpcTrait(field: 'appearance' | 'mannerism' | 'temperament' | 'voice' | 'secret' | 'plotHook'): string {
+  if (field === 'appearance') return pick(APPEARANCES);
+  if (field === 'mannerism') return pick(MANNERISMS);
+  if (field === 'secret') return pick(SECRETS);
+  if (field === 'plotHook') return pick(PLOT_HOOKS);
+  if (field === 'voice') return pick(['Boğuk ve yavaş konuşur, cümle sonlarını yutar.', 'Hızlı, enerjik ve el kol hareketleriyle konuşur.', 'Fısıldar gibi alçak sesle ama net telaffuzla konuşur.', 'Derin, otoriter ve tok bir sesi vardır.', 'Sürekli eski deyimler ve atasözleri kullanır.', 'Resmî, mesafeli ve ölçülmüş kelimeler seçer.', 'Konuşurken sık sık hafifçe öksürür veya boğazını temizler.', 'Şakacı, alaycı tonla ama gözleri hep tetikte konuşur.']);
+  return `Sakinken ${pick(['sıcakkanlı', 'mesafeli', 'alaycı', 'sabırlı', 'meraklı', 'resmî', 'neşe dolu', 'ketum'])}, stresliyken ${pick(['aşırı korumacı', 'titiz ve sert', 'panikleyen', 'şüpheci', 'soğukkanlı ve sessiz', 'fevri', 'pazarlıkçı', 'inatçı'])}.`;
 }

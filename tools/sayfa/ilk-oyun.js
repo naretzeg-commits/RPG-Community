@@ -75,7 +75,7 @@ $('io-mikro-bar')?.addEventListener('click', (e) => {
   const sis = SISTEMLER[sid];
   const atis = sistemZarAt(sid, 5, 2);
   zarSesiCal(atis.vahsiKritik || atis.deger === 20);
-  $('io-mikro-sonuc').innerHTML = `<b>${esc(sis.ad)}:</b> <code>${esc(atis.etiket)}</code> — ${esc(sis.kuralOzet)}`;
+  if ($('io-mikro-sonuc')) $('io-mikro-sonuc').innerHTML = `<b>${esc(sis.ad)}:</b> <code>${esc(atis.etiket)}</code> — ${esc(sis.kuralOzet)}`;
 });
 
 // Sahneye & sisteme göre NPC / Anlatıcı portresi

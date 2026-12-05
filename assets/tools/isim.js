@@ -107,17 +107,71 @@ const ESER_NOT = [
 
 const sec = (dizi, rnd) => dizi[Math.floor(rnd() * dizi.length)];
 
+// Kültür bazlı fonotaktik hece sentezleyici (binlerce özgün, telaffuz edilebilir isim)
+const HECE = {
+  gokturk: {
+    kalin: [['Al', 'Ay', 'Bo', 'Bu', 'Ka', 'Ku', 'Sa', 'Ta', 'To', 'Tu', 'Ya'], ['par', 'ba', 'ga', 'la', 'ra', 'tu', 'ya'], ['han', 'kan', 'luk', 'rak', 'şad', 'tay', 'tun', 'ya', 'gu']],
+    ince: [['Bil', 'Çi', 'De', 'Er', 'Gök', 'İl', 'Kür', 'Se', 'Ti', 'Ül'], ['ge', 'ke', 'le', 'mi', 'ri', 'te'], ['gin', 'kin', 'mir', 'riş', 'sel', 'tekin', 'yüz']],
+  },
+  anadolu: {
+    kalin: [['Ba', 'Ca', 'Da', 'Do', 'Ka', 'Ma', 'Or', 'Sa', 'Ta', 'Ya'], ['ba', 'ha', 'ra', 'su', 'va'], ['han', 'kan', 'lar', 'man', 'ran', 'sun', 'tar']],
+    ince: [['Be', 'Ce', 'De', 'E', 'Fe', 'Ge', 'Ke', 'Me', 'Ne', 'Se'], ['de', 'le', 'mi', 'ne', 're', 've'], ['cen', 'den', 'fen', 'ker', 'ler', 'men', 'ren', 'ver']],
+  },
+  fantezi: {
+    bas: ['Al', 'Bel', 'Ca', 'Dar', 'El', 'Fa', 'Gar', 'Hal', 'Ir', 'Jor', 'Ka', 'Lor', 'Mar', 'Nor', 'Or', 'Ren', 'Ser', 'Tor', 'Val', 'Zan'],
+    orta: ['a', 'e', 'i', 'o', 'an', 'el', 'ir', 'or', 'en', 'ar'],
+    son: ['den', 'ric', 'len', 'mir', 'orn', 'ras', 'sel', 'ten', 'ven', 'win', 'ya', 'ra', 'is', 'on'],
+  },
+  elf: {
+    bas: ['Ae', 'Cae', 'Elo', 'Fae', 'Gal', 'Ili', 'Lae', 'Lir', 'Nae', 'Sae', 'Syl', 'Thae', 'Vae', 'Zeph'],
+    orta: ['la', 'li', 'lo', 'ra', 'ri', 'na', 'ni', 'va', 'we'],
+    son: ['el', 'en', 'iel', 'ion', 'is', 'las', 'len', 'mir', 'or', 'riel', 'thas', 'wen'],
+  },
+  cuce: {
+    bas: ['Bal', 'Bor', 'Bryn', 'Dain', 'Dor', 'Dur', 'Far', 'Gim', 'Grim', 'Hel', 'Kaz', 'Kil', 'Nor', 'Or', 'Rur', 'Sig', 'Thra', 'Tor', 'Von'],
+    orta: ['a', 'i', 'o', 'u', 'ag', 'ar', 'in', 'or', 'ul'],
+    son: ['in', 'ir', 'ak', 'ar', 'ek', 'ik', 'im', 'ok', 'or', 'un', 'ur', 'ga', 'rid', 'dal'],
+  },
+  ork: {
+    bas: ['Az', 'Brug', 'Drog', 'Ghor', 'Grish', 'Grom', 'Karg', 'Krag', 'Lur', 'Maz', 'Morg', 'Ruk', 'Shau', 'Thok', 'Ug', 'Vol', 'Zug'],
+    orta: ['a', 'o', 'u', 'ag', 'og', 'ug', 'ar', 'or'],
+    son: ['g', 'k', 'ak', 'ok', 'uk', 'ash', 'osh', 'ush', 'gor', 'mak', 'nak', 'ruk', 'tha', 'zug'],
+  },
+  gotik: {
+    bas: ['Ala', 'Car', 'Cor', 'Dra', 'Eve', 'Iso', 'Kas', 'Len', 'Mal', 'Mor', 'Or', 'Ser', 'Val', 'Vik', 'Vla', 'Yel'],
+    orta: ['a', 'e', 'i', 'o', 'an', 'er', 'il', 'or', 'ov'],
+    son: ['ric', 'vus', 'ven', 'par', 'ore', 'kor', 'lov', 'ina', 'tor', 'ena', 'mir', 'drin', 'seth'],
+  },
+  uzay: {
+    bas: ['Ar', 'Bo', 'Ce', 'De', 'E', 'Fı', 'Gü', 'Ha', 'Ka', 'Li', 'Ma', 'Ne', 'O', 'Se', 'Tu', 'U', 'Ve', 'Za'],
+    orta: ['da', 'ra', 're', 'ni', 'ri', 'la', 'na', 'sa', 'va', 'ze'],
+    son: ['n', 'r', 's', 'x', 'an', 'en', 'in', 'or', 'is', 'ya', 'na', 'ra'],
+  },
+};
+
+function sentezAd(evren, rnd) {
+  const h = HECE[evren] || HECE.fantezi;
+  if (h.kalin) {
+    const [b, o, s] = rnd() < 0.5 ? h.kalin : h.ince;
+    const ortaVar = rnd() < 0.35 ? sec(o, rnd) : '';
+    return sec(b, rnd) + ortaVar + sec(s, rnd);
+  }
+  const ortaVar = rnd() < 0.45 ? sec(h.orta, rnd) : '';
+  return sec(h.bas, rnd) + ortaVar + sec(h.son, rnd);
+}
+
 export function uret({ evren = 'anadolu', tur = 'karakter', adet = 6, rnd = Math.random } = {}) {
   const h = HAVUZ[evren] || HAVUZ.anadolu;
   const n = Math.min(15, Math.max(1, Number(adet) || 6));
   const sonuclar = [];
   const gorulen = new Set();
 
-  for (let i = 0; i < n * 5 && sonuclar.length < n; i++) {
+  for (let i = 0; i < n * 6 && sonuclar.length < n; i++) {
     let ad = '';
     let not = '';
     if (tur === 'karakter') {
-      ad = `${sec(h.ad, rnd)} (${sec(h.lakap, rnd)})`;
+      const isim = rnd() < 0.42 ? sec(h.ad, rnd) : sentezAd(evren, rnd);
+      ad = `${isim} (${sec(h.lakap, rnd)})`;
     } else if (tur === 'mekan') {
       ad = `${sec(h.mekanOn, rnd)} ${sec(h.mekanAd, rnd)}`;
       not = sec(ATMOSFER, rnd);
@@ -128,7 +182,7 @@ export function uret({ evren = 'anadolu', tur = 'karakter', adet = 6, rnd = Math
       ad = `${sec(ESER_ON, rnd)} ${sec(ESER_AD, rnd)}`;
       not = sec(ESER_NOT, rnd);
     } else {
-      ad = sec(h.yer, rnd);
+      ad = rnd() < 0.55 ? sec(h.yer, rnd) : `${sec(h.mekanOn, rnd)}${sec(['hisar', 'kale', 'pınar', 'vadi', 'köprü', 'liman', 'geçit', 'tepe'], rnd)}`;
       not = sec(SOYLENTI, rnd);
     }
     if (gorulen.has(ad)) continue;

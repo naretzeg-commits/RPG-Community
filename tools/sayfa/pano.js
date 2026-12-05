@@ -50,7 +50,7 @@ $('pn-md').addEventListener('click', () => {
   mdIndir('ilan-panosu.md', panoMetin(son));
   $('pn-durum').textContent = 'ilan-panosu.md indirildi.';
 });
-$('pn-png').addEventListener('click', () => {
+$('pn-png')?.addEventListener('click', () => {
   if (!son) return;
   kartPngIndir({ baslik: `${son.ortam} — İlan Panosu`, alt: 'Güncel iş ilanları ve söylentiler', satirlar: son.ilanlar.map((x) => `[${x.tur}] ${x.baslik}: ${x.metin}`), dosyaAdi: 'ilan-panosu.png' });
   $('pn-durum').textContent = 'ilan-panosu.png indirildi.';

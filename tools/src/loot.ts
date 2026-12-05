@@ -138,3 +138,170 @@ export function generateEnemyLootDrop(enemyHpMax = 20, crTier?: number): ChestLo
   }
   return base;
 }
+
+// ---- Donjon Tarzı Profesyonel Çoklu Hazine Motoru (Seviye/ZD 1–20, Zar Tabanlı) ----
+const rollDice = (n: number, d: number) => {
+  let s = 0;
+  for (let i = 0; i < n; i++) s += randInt(1, d);
+  return s;
+};
+const pickOne = <T>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
+
+const TASLAR: Record<number, string[]> = {
+  10: ['Azurit', 'Şeritli akik', 'Mavi kuvars', 'Hematit', 'Lapis lazuli', 'Malakit', 'Obsidyen', 'Turkuaz'],
+  50: ['Kan taşı', 'Akik (Carnelian)', 'Sitrin', 'Yeşim (Jasper)', 'Ay taşı', 'Oniks', 'Zirkon'],
+  100: ['Kehribar', 'Ametist', 'Mercan', 'Lâl (Garnet)', 'Yeşim taşı (Jade)', 'İnci', 'Turmalin'],
+  500: ['Aleksandrit', 'Akuamarin', 'Siyah inci', 'Mavi spinel', 'Peridot', 'Topaz'],
+  1000: ['Siyah opal', 'Mavi safir', 'Zümrüt', 'Ateş opali', 'Sarı safir', 'Yıldız yakutu'],
+  5000: ['Siyah safir', 'Kusursuz elmas', 'Kraliyet yakutu', 'Zümrüt taç taşı'],
+};
+
+const SANAT: Record<number, string[]> = {
+  25: ['Gümüş ibrik', 'Oymalı kemik heykelcik', 'Altın bilezik', 'İşlemeli kadife maske', 'Gümüş kakmalı kadeh'],
+  250: ['Altın yüzük (kan taşlı)', 'Oymalı fildişi heykelcik', 'Altın gerdanlık', 'İpek duvar halısı', 'Gümüş kılıç kabzası'],
+  750: ['Gümüş kadeh (ay taşlı)', 'Altın kaplama uzun kılıç', 'Küçük altın müzik kutusu', 'Altın tören maskesi'],
+  2500: ['İnce altın zincir (ateş opali)', 'Antik şaheser tablo', 'İşlemeli kraliyet pelerini', 'Platin bilezik (safirli)'],
+  7500: ['Mücevherli altın taç', 'Elmas kakmalı hançer', 'Altın kadeh (zümrütlü)', 'Antik imparatorluk mührü'],
+};
+
+const TAKAS_MAL = [
+  { ad: 'İpek kervan kumaşı topu', gp: 25 },
+  { ad: 'Safran ve nadir baharat sandığı', gp: 50 },
+  { ad: 'İşlenmiş gümüş külçesi', gp: 50 },
+  { ad: 'Fıçı yıllanmış şarap', gp: 25 },
+  { ad: 'Dövme çelik kılıç balyası', gp: 100 },
+  { ad: 'Usta işi kürk balyası', gp: 100 },
+  { ad: 'Simya cıvası ve kristal şişeler', gp: 250 },
+];
+
+export interface DonjonHoardOptions {
+  level?: number;
+  count?: number;
+  mode?: 'hoard' | 'individual';
+  coinsMult?: number;
+  valuablesMult?: number;
+  itemsMult?: number;
+  includeGems?: boolean;
+  includeArt?: boolean;
+  tradeRatio?: number;
+  magicCategory?: string; // 'hepsi' | 'potion' | 'scroll' | 'item' | 'gear' | 'trinket'
+  maxItemGp?: number;
+}
+
+export interface DonjonHoardResult {
+  coins: Coins;
+  gems: { name: string; gp: number; count: number }[];
+  art: { name: string; gp: number; count: number }[];
+  trade: { name: string; gp: number; count: number }[];
+  items: { name: string; category: string; description: string; estGp: number }[];
+  totalGp: number;
+}
+
+const ITEM_EST_GP: Record<number, number> = { 1: 50, 2: 350, 3: 2500, 4: 15000 };
+
+export function generateDonjonHoard(opts: DonjonHoardOptions = {}): DonjonHoardResult {
+  const lvl = Math.max(1, Math.min(20, Math.round(opts.level ?? 3)));
+  const count = Math.max(1, Math.min(10, Math.round(opts.count ?? 1)));
+  const mode = opts.mode || 'hoard';
+  const cMult = opts.coinsMult ?? 1;
+  const vMult = opts.valuablesMult ?? 1;
+  const iMult = opts.itemsMult ?? 1;
+  const tier = lvl >= 17 ? 4 : lvl >= 11 ? 3 : lvl >= 5 ? 2 : 1;
+
+  const coins: Coins = { cp: 0, sp: 0, ep: 0, gp: 0, pp: 0 };
+  const gemMap = new Map<string, { name: string; gp: number; count: number }>();
+  const artMap = new Map<string, { name: string; gp: number; count: number }>();
+  const tradeMap = new Map<string, { name: string; gp: number; count: number }>();
+  const items: { name: string; category: string; description: string; estGp: number }[] = [];
+
+  for (let r = 0; r < count; r++) {
+    // 1. Zar tabanlı D&D 5e sikkeler
+    if (cMult > 0) {
+      if (mode === 'individual') {
+        if (tier === 1) { coins.cp += rollDice(4, 6); coins.sp += rollDice(3, 6); coins.gp += rollDice(2, 6); }
+        else if (tier === 2) { coins.sp += rollDice(4, 6) * 10; coins.gp += rollDice(3, 6) * 10; coins.pp += rollDice(1, 6); }
+        else if (tier === 3) { coins.gp += rollDice(4, 6) * 100; coins.pp += rollDice(2, 6) * 10; }
+        else { coins.gp += rollDice(2, 6) * 1000; coins.pp += rollDice(2, 6) * 100; }
+      } else {
+        if (tier === 1) { coins.cp += rollDice(6, 6) * 100; coins.sp += rollDice(3, 6) * 100; coins.gp += rollDice(2, 6) * 10; }
+        else if (tier === 2) { coins.cp += rollDice(2, 6) * 100; coins.sp += rollDice(2, 6) * 1000; coins.gp += rollDice(6, 6) * 100; coins.pp += rollDice(3, 6) * 10; }
+        else if (tier === 3) { coins.gp += rollDice(4, 6) * 1000; coins.pp += rollDice(5, 6) * 100; }
+        else { coins.gp += rollDice(12, 6) * 1000; coins.pp += rollDice(8, 6) * 1000; }
+      }
+    }
+
+    // 2. Değerli Taşlar & Sanat Eserleri (Hoard modu)
+    if (mode === 'hoard' && vMult > 0) {
+      if (opts.includeGems !== false) {
+        const gTier = tier === 1 ? pickOne([10, 50]) : tier === 2 ? pickOne([50, 100]) : tier === 3 ? pickOne([500, 1000]) : pickOne([1000, 5000]);
+        const gCount = Math.max(1, Math.round(rollDice(2, 4) * vMult));
+        for (let g = 0; g < gCount; g++) {
+          const ad = pickOne(TASLAR[gTier]);
+          const key = `${ad}-${gTier}`;
+          const cur = gemMap.get(key) || { name: ad, gp: gTier, count: 0 };
+          cur.count++;
+          gemMap.set(key, cur);
+        }
+      }
+      if (opts.includeArt !== false) {
+        const aTier = tier === 1 ? 25 : tier === 2 ? 250 : tier === 3 ? 750 : pickOne([2500, 7500]);
+        const aCount = Math.max(1, Math.round(rollDice(1, 3) * vMult));
+        for (let a = 0; a < aCount; a++) {
+          const ad = pickOne(SANAT[aTier]);
+          const key = `${ad}-${aTier}`;
+          const cur = artMap.get(key) || { name: ad, gp: aTier, count: 0 };
+          cur.count++;
+          artMap.set(key, cur);
+        }
+      }
+    }
+
+    // 3. Büyülü ve nadir eşyalar (kategori & GP üst sınır filtreli)
+    if (iMult > 0) {
+      const baseAdet = mode === 'individual' ? (tier >= 2 ? 1 : 0) : (tier >= 4 ? randInt(3, 5) : tier === 3 ? randInt(2, 4) : randInt(1, 3));
+      const adet = Math.round(baseAdet * iMult);
+      const kat = opts.magicCategory || 'hepsi';
+      const maxGp = opts.maxItemGp && opts.maxItemGp > 0 ? opts.maxItemGp : Infinity;
+      const havuz = BALANCED_5E_LOOT_POOL.filter((x) => {
+        const tOk = (x.minTier ?? 1) <= tier && (x.maxTier ?? 4) >= tier;
+        const kOk = kat === 'hepsi' || x.category === kat;
+        const gOk = (ITEM_EST_GP[x.minTier ?? 1] || 50) <= maxGp;
+        return tOk && kOk && gOk;
+      });
+      const gercekHavuz = havuz.length ? havuz : BALANCED_5E_LOOT_POOL.filter((x) => kat === 'hepsi' || x.category === kat);
+      for (let m = 0; m < adet && gercekHavuz.length; m++) {
+        const sec = pickOne(gercekHavuz);
+        items.push({ name: sec.name, category: sec.category, description: sec.description, estGp: ITEM_EST_GP[sec.minTier ?? 1] || 50 });
+      }
+    }
+  }
+
+  for (const k of Object.keys(coins) as (keyof Coins)[]) coins[k] = Math.round(coins[k] * cMult);
+
+  // 4. Sikkeyi takas malına çevirme (%)
+  const ratio = opts.tradeRatio ?? 0;
+  if (ratio > 0 && coins.gp >= 25) {
+    let butce = Math.floor(coins.gp * ratio);
+    coins.gp -= butce;
+    let guvenlik = 0;
+    while (butce >= 25 && guvenlik < 20) {
+      guvenlik++;
+      const uygun = TAKAS_MAL.filter((t) => t.gp <= butce);
+      if (!uygun.length) break;
+      const t = pickOne(uygun);
+      const cur = tradeMap.get(t.ad) || { name: t.ad, gp: t.gp, count: 0 };
+      cur.count++;
+      tradeMap.set(t.ad, cur);
+      butce -= t.gp;
+    }
+    coins.gp += butce;
+  }
+
+  const gems = [...gemMap.values()];
+  const art = [...artMap.values()];
+  const trade = [...tradeMap.values()];
+  const coinGp = coins.cp / 100 + coins.sp / 10 + coins.ep / 2 + coins.gp + coins.pp * 10;
+  const valGp = gems.reduce((s, x) => s + x.gp * x.count, 0) + art.reduce((s, x) => s + x.gp * x.count, 0) + trade.reduce((s, x) => s + x.gp * x.count, 0);
+  const itemGp = items.reduce((s, x) => s + x.estGp, 0);
+  return { coins, gems, art, trade, items, totalGp: Math.round(coinGp + valGp + itemGp) };
+}

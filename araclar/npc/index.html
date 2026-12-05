@@ -103,6 +103,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -172,7 +173,7 @@
   </div>
 </footer>
 <script type="module">
-import { generateDnd5eNpc, NPC_5E_RACES, NPC_5E_ROLES, NPC_CR_OPTIONS, NPC_ATTITUDE_LABELS } from '../../assets/tools/npc.js';
+import { generateDnd5eNpc, rerollNpcTrait, NPC_5E_RACES, NPC_5E_ROLES, NPC_CR_OPTIONS, NPC_ATTITUDE_LABELS } from '../../assets/tools/npc.js';
 import { terimle, trTerim } from '../../assets/tools/terimler.js';
 import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
 hizliZarBagla(document.getElementById('npc-card'));
@@ -217,15 +218,24 @@ function ciz(n) {
 <p><b>Zorluk.</b> ${esc(n.cr)} (${n.xp} TP), yeterlilik +${n.profBonus}</p>
 ${list('Özellikler', n.traits, n.name)}${list('Eylemler', n.attacks, n.name)}${list('Büyüler', n.spells, n.name)}
 </div>`;
+  const rz = (alan) => `<button type="button" data-npc-rz="${alan}" title="Sadece bu özelliği yeniden zarla" style="border:0;background:transparent;color:var(--muted,#a6a29d);cursor:pointer;font-size:13px;padding:0 4px;">↻</button>`;
   $('npc-story').innerHTML = `<h2>${esc(n.name)}, ${esc(n.race)}</h2>
 <p><b>${esc(n.roleLabel)}.</b> ${esc(n.attitudeLabel)}.</p>
-<p><b>Görünüş.</b> ${esc(n.appearance)}</p>
-${n.temperament ? `<p><b>Mizaç (Sakin / Stresli).</b> ${esc(n.temperament)}</p>` : ''}
-<p><b>Tavır.</b> ${esc(n.mannerism)}</p>
-<p><b>Sır.</b> ${esc(n.secret)}</p>
-<p><b>Macera kancası.</b> ${esc(n.plotHook)}</p>
+<p><b>Görünüş.</b> ${esc(n.appearance)} ${rz('appearance')}</p>
+${n.temperament ? `<p><b>Mizaç (Sakin / Stresli).</b> ${esc(n.temperament)} ${rz('temperament')}</p>` : ''}
+${n.voice ? `<p><b>Ses &amp; Konuşma.</b> ${esc(n.voice)} ${rz('voice')}</p>` : ''}
+<p><b>Tavır.</b> ${esc(n.mannerism)} ${rz('mannerism')}</p>
+<p><b>Sır.</b> ${esc(n.secret)} ${rz('secret')}</p>
+<p><b>Macera kancası.</b> ${esc(n.plotHook)} ${rz('plotHook')}</p>
 <p><b>Ganimet.</b> ${esc(n.loot)}</p>`;
 }
+$('npc-story').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-npc-rz]');
+  if (!b || !sonNpc) return;
+  const alan = b.dataset.npcRz;
+  sonNpc[alan] = trTerim(rerollNpcTrait(alan));
+  ciz(sonNpc);
+});
 $('npc-form').addEventListener('submit', (e) => {
   e.preventDefault();
   e.stopImmediatePropagation(); // sistemin form betiği bu formu göndermeye çalışmasın
