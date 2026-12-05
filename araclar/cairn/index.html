@@ -128,6 +128,13 @@
   </div>
 </header>
 <main id="top">
+  <style>
+    .pr-parsomen{background:linear-gradient(160deg,#f7efdc 0%,#efe1c4 100%);color:#241911;border:1.5px solid #b89c72;border-radius:14px;padding:18px 20px;box-shadow:0 12px 30px rgba(0,0,0,.32),inset 0 0 32px rgba(110,76,34,.14)}
+    .pr-parsomen .statblock,.pr-parsomen .rapor{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:#241911!important}
+    .pr-parsomen h2,.pr-parsomen .statblock__name{font-family:Georgia,serif;font-variant:small-caps;color:#8b1e24!important;padding-bottom:6px;background:linear-gradient(90deg,#8b1e24 0%,#9a7438 55%,transparent 100%) bottom/100% 2px no-repeat}
+    .pr-parsomen .muted,.pr-parsomen .statblock__type{color:#614c37!important}
+    @media print{.span-5.prose,.rapor-araclar,#cr-durum{display:none!important}.grid.grid--top{display:block!important}.span-7{width:100%!important;max-width:none!important}.pr-parsomen{background:#fff!important;color:#111!important;border:1.5px solid #222!important;box-shadow:none!important}}
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sanat/yusufacar-devil-passage.jpg" alt="Cairn 10 saniyelik karakter üretici | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://www.instagram.com/p/C2moWTYKopd/" target="_blank" rel="noopener">Yusuf Açar (@yusufacart)</a></figcaption></figure>
@@ -141,14 +148,14 @@
             <a class="btn btn--secondary" href="../solo/">Solo (Ironsworn)</a>
           </nav>
           <h1 id="h">Cairn 10 saniyelik karakter üretici</h1>
-          <p class="t-lead">Sınıfsız, hızlı ve ücretsiz OSR sistemi Cairn (CC BY-SA 4.0) için tek tıkla karakter çıkar: 3 nitelik (GÜÇ, ÇEV, İRA), 1d6 Koruma Puanı ve 10 yuvalık çanta.</p>
+          <p class="t-lead">Sınıfsız, hızlı ve ücretsiz OSR sistemi Cairn (CC BY-SA 4.0) için anında karakter çıkar: 3 nitelik (GÜÇ, ÇEV, İRA), 1d6 Koruma Puanı ve 10 yuvalık çanta.</p>
           <div class="btn-row" style="margin-top: var(--s-4);">
             <button class="btn btn--primary" type="button" id="cr-uret">Yeni karakter üret</button>
           </div>
           <p class="t-small muted" style="margin-top: var(--s-4);">Cairn'de saldırı zarı yoktur; doğrudan silah hasarı atılır. Hasar önce Koruma Puanını (KP), sonra GÜÇ değerini azaltır.</p>
         </div>
         <div class="span-7">
-          <div id="cr-kart" aria-live="polite"></div>
+          <div class="pr-parsomen"><div id="cr-kart" aria-live="polite"></div></div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--primary" type="button" id="cr-kopyala">Karakteri kopyala</button>
             <button class="btn btn--secondary" type="button" id="cr-yazdir">A4 yazdır</button>

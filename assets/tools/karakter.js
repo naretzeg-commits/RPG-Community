@@ -109,8 +109,11 @@ export function karakterHesapla(g) {
     for (const y of s.slice(0, irk.serbest)) puan[y] += 1;
   }
   const seviye = Math.max(1, Math.min(20, Number.isInteger(Number(g.seviye)) && Number(g.seviye) >= 1 ? Number(g.seviye) : 1));
+  const ekSinifObj = g.ekSinif && g.ekSinif !== sinif.id ? bul(SINIFLAR, g.ekSinif) : null;
+  const ekSeviye = ekSinifObj ? Math.max(0, Math.min(20 - seviye, Number(g.ekSeviye) || 0)) : 0;
+  const toplamSeviye = seviye + ekSeviye;
   const modlar = Object.fromEntries(YETENEKLER.map((y) => [y, mod(puan[y])]));
-  const uzmanlik = Math.floor((seviye - 1) / 4) + 2;
+  const uzmanlik = Math.floor((toplamSeviye - 1) / 4) + 2;
 
   // Beceri bilgisi (uzman olduğun beceriler)
   const uzman = new Set(irk.beceri ?? []);
@@ -138,7 +141,8 @@ export function karakterHesapla(g) {
   const kurtarma = YETENEKLER.map((y) => ({ yetenek: y, usta: sinif.kurtarma.includes(y), bonus: modlar[y] + (sinif.kurtarma.includes(y) ? uzmanlik : 0) }));
 
   const seviyeBasiCp = Math.max(1, Math.floor(sinif.zar / 2) + 1 + modlar.DAY + (irk.cpYuzde ?? 0));
-  const cp = sinif.zar + modlar.DAY + (irk.cpYuzde ?? 0) + (seviye - 1) * seviyeBasiCp;
+  const ekCp = ekSinifObj && ekSeviye > 0 ? ekSeviye * Math.max(1, Math.floor(ekSinifObj.zar / 2) + 1 + modlar.DAY + (irk.cpYuzde ?? 0)) : 0;
+  const cp = sinif.zar + modlar.DAY + (irk.cpYuzde ?? 0) + (seviye - 1) * seviyeBasiCp + ekCp;
   const ekipman = ekipmanHesapla(sinif.id, g.ekipmanSecim, modlar.ÇEV, sinif.zirhsiz ? modlar[sinif.zirhsiz] : 0);
   const zs = ekipman.zs;
   const algi = beceriler.find((b) => b.id === 'Perception').bonus;
@@ -184,7 +188,7 @@ export function karakterHesapla(g) {
   }
 
   return {
-    ad: (g.ad ?? '').trim(), seviye, irk, sinif, puan, modlar, uzmanlik, cp, zs, ekipman, saldirilar, algi, beceriler, kurtarma, buyu, uyarilar,
+    ad: (g.ad ?? '').trim(), seviye, ekSinif: ekSeviye > 0 ? ekSinifObj : null, ekSeviye, toplamSeviye, irk, sinif, puan, modlar, uzmanlik, cp, zs, ekipman, saldirilar, algi, beceriler, kurtarma, buyu, uyarilar,
     hiz: irk.hiz, karanlik: irk.karanlik, inisiyatif: modlar.ÇEV,
     diller: irk.diller, zirhEgitimi: sinif.zirh, gecmis: g.gecmis === 'acolyte' ? ACOLYTE.ad : 'Özel geçmiş',
   };
@@ -220,9 +224,11 @@ export function karakterHtml(k) {
   const saldiriSatir = (k.saldirilar || []).length
     ? `<p><b>Saldırılar.</b> ${k.saldirilar.map((s) => `${e(s.ad)}: ${zarBtn('1d20' + isaret(s.saldiri), s.ad + ' Saldırı', isaret(s.saldiri))} · Hasar ${zarBtn(s.hasarZar + (s.hasarMod ? isaret(s.hasarMod) : ''), s.ad + ' Hasar', `${s.hasarZar}${s.hasarMod ? isaret(s.hasarMod) : ''} ${s.hasarTur}`)}${s.ustalik ? ` <span class="muted kk-ustalik" title="${e(s.ustalik)}" style="font-size:.86em;">[${e(s.ustalik.split(':')[0])}]</span>` : ''}`).join(' · ')}</p>`
     : '';
+  const sinifEtiket = k.ekSinif && k.ekSeviye > 0 ? `${k.sinif.ad} ${k.seviye} / ${k.ekSinif.ad} ${k.ekSeviye}` : `${k.sinif.ad} · ${k.seviye || 1}. seviye`;
+  const ekOzellik = k.ekSinif && k.ekSeviye > 0 ? `<p><b>İkincil sınıf (${e(k.ekSinif.ad)} ${k.ekSeviye}).</b> ${e(k.ekSinif.ozellikler.join('; '))}.</p>` : '';
   return `${uyari}<article class="ui ui-panel statblock kk-kagit">
 <p class="statblock__name">${e(ad)}</p>
-<p class="statblock__type">${e(k.irk.ad)} · ${e(k.sinif.ad)} · ${k.seviye || 1}. seviye · ${e(k.gecmis)}</p>
+<p class="statblock__type">${e(k.irk.ad)} · ${e(sinifEtiket)} · ${e(k.gecmis)}</p>
 <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>${k.zs}</dd></div><div><dt>Can puanı</dt><dd>${k.cp}</dd></div><div><dt>Hız</dt><dd>${hiz(k.hiz)}</dd></div></dl>
 ${yet}
 ${saldiriSatir}
@@ -233,6 +239,7 @@ ${saldiriSatir}
 <p><b>Eğitimler.</b> Zırh: ${e(k.zirhEgitimi)}.</p>
 <p><b>Irk özellikleri.</b> ${e(k.irk.ozellikler.join('; '))}.</p>
 <p><b>Sınıf özellikleri.</b> ${e(k.sinif.ozellikler.join('; '))}.</p>
+${ekOzellik}
 ${buyu}
 ${buyuListesi}<p><b>Ekipman.</b> ${e(k.ekipman.liste.join('; '))}.</p>
 <p class="t-small muted">Zırh sınıfı, seçtiğin zırh ve kalkana göre hesaplandı. Ayrıntı için <a href="../ekipman/">ekipman rehberine</a> bak. Silah, zırh ve başlangıç eşyaları için <a href="../siniflar/">sınıf rehberi</a>. Kaynak: D&amp;D 5e SRD 5.1 (CC BY 4.0).</p>

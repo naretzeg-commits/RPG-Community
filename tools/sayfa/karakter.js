@@ -12,6 +12,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 $('kk-irk').innerHTML = IRKLAR.map((i) => `<option value="${i.id}">${i.ad}</option>`).join('');
 $('kk-sinif').innerHTML = SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</option>`).join('');
+if ($('kk-ek-sinif')) $('kk-ek-sinif').innerHTML = '<option value="">Yok (Tek sınıf)</option>' + SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</option>`).join('');
 const urlSinif = new URLSearchParams(location.search).get('sinif');
 if (urlSinif && SINIFLAR.some((s) => s.id === urlSinif)) $('kk-sinif').value = urlSinif;
 $('kk-puanlar').innerHTML = YETENEKLER.map((y) => `<label class="kk-puan">${y}<input type="number" min="3" max="18" data-y="${y}" value="10"></label>`).join('');
@@ -60,7 +61,7 @@ function girdi() {
   return {
     ekipmanSecim,
     ...(buyuAcik ? { buyuler: { hile: secili('bh'), seviye1: secili('bs') } } : {}),
-    ad: $('kk-ad').value, seviye: aktifSeviye, irk: $('kk-irk').value, sinif: $('kk-sinif').value, gecmis: $('kk-gecmis').value,
+    ad: $('kk-ad').value, seviye: aktifSeviye, ekSinif: $('kk-ek-sinif')?.value || '', ekSeviye: Number($('kk-ek-seviye')?.value || 0), irk: $('kk-irk').value, sinif: $('kk-sinif').value, gecmis: $('kk-gecmis').value,
     temel: Object.fromEntries(YETENEKLER.map((y) => [y, document.querySelector(`[data-y="${y}"]`).value])),
     serbest: secili('sy'), sinifBecerileri: secili('sb'), ozelBecerileri: secili('ob'), ekBecerileri: secili('eb'),
   };

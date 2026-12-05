@@ -128,6 +128,13 @@
   </div>
 </header>
 <main id="top">
+  <style>
+    .pr-parsomen{background:linear-gradient(160deg,#f7efdc 0%,#efe1c4 100%);color:#241911;border:1.5px solid #b89c72;border-radius:14px;padding:18px 20px;box-shadow:0 12px 30px rgba(0,0,0,.32),inset 0 0 32px rgba(110,76,34,.14)}
+    .pr-parsomen .statblock,.pr-parsomen .rapor{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:#241911!important}
+    .pr-parsomen h2,.pr-parsomen .statblock__name{font-family:Georgia,serif;font-variant:small-caps;color:#8b1e24!important;padding-bottom:6px;background:linear-gradient(90deg,#8b1e24 0%,#9a7438 55%,transparent 100%) bottom/100% 2px no-repeat}
+    .pr-parsomen .muted,.pr-parsomen .statblock__type{color:#614c37!important}
+    @media print{.span-5.prose,.rapor-araclar,#ft-durum{display:none!important}.grid.grid--top{display:block!important}.span-7{width:100%!important;max-width:none!important}.pr-parsomen{background:#fff!important;color:#111!important;border:1.5px solid #222!important;box-shadow:none!important}}
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sanat/yusufacar-post-apokaliptik.jpg" alt="Fate Condensed yön ve karakter hazırlayıcı | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://www.instagram.com/p/DIWnLq3saqv/" target="_blank" rel="noopener">Yusuf Açar (@yusufacart)</a></figcaption></figure>
@@ -159,7 +166,7 @@
           </form>
         </div>
         <div class="span-7">
-          <div id="ft-kart" aria-live="polite"></div>
+          <div class="pr-parsomen"><div id="ft-kart" aria-live="polite"></div></div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--primary" type="button" id="ft-kopyala">Karakteri kopyala</button>
             <button class="btn btn--secondary" type="button" id="ft-yazdir">A4 yazdır</button>
