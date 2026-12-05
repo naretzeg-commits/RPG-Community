@@ -153,7 +153,7 @@ function canliCiz() {
       <div class="kk-canli__satir">
         <button type="button" class="kk-canli__btn" data-toggle="ilham" style="${canli.ilham ? 'background:var(--kk-baslik);color:#fff;border-color:var(--kk-baslik);' : ''}">İlham</button>
         <button type="button" class="kk-canli__btn" data-toggle="kons" style="${canli.kons ? 'background:var(--kk-baslik);color:#fff;border-color:var(--kk-baslik);' : ''}">Konsantrasyon</button>
-        ${yuvaAdet ? Array.from({ length: yuvaAdet }, (_, i) => `<button type="button" class="kk-nokta${canli.yuva[i] ? ' dolu' : ''}" data-yuva="${i}" title="1. sv büyü yuvası ${i + 1}"></button>`).join('') : ''}
+        ${yuvaAdet ? `<span style="font-size:11px;opacity:.8;">Yuva:</span>` + Array.from({ length: yuvaAdet }, (_, i) => `<button type="button" class="kk-nokta${canli.yuva[i] ? ' dolu' : ''}" data-yuva="${i}" title="1. sv büyü yuvası ${i + 1}" aria-label="1. seviye büyü yuvası ${i + 1}"></button>`).join('') : ''}
         <button type="button" class="kk-canli__btn" data-kisa="1"${canli.canZari <= 0 ? ' disabled' : ''} title="1 Can Zarı (d${son.sinif.zar} + DAY) harcayarak can yenile">Kısa Dinlenme (${canli.canZari}/${aktifSeviye})</button>
         <button type="button" class="kk-canli__btn" data-dinlen="1" title="Canı doldur, Can Zarlarını, büyü yuvalarını ve ölüm kurtarmalarını sıfırla">Uzun Dinlenme</button>
       </div>
@@ -235,8 +235,13 @@ $('kk-durumlar')?.addEventListener('click', (e) => {
 
 // Zar sesi profili (araclar/zar/ ile ortak localStorage anahtarı)
 if ($('kk-zar-ses')) {
+  const zarSesUygula = (v) => {
+    const kapali = v === 'kapali';
+    $('kk-kagit-wrap')?.classList.toggle('zar-kapali', kapali);
+    if (!kapali) { try { localStorage.setItem('rpg-zar-ses', v); } catch {} }
+  };
   try { $('kk-zar-ses').value = localStorage.getItem('rpg-zar-ses') || 'tahta'; } catch {}
-  $('kk-zar-ses').addEventListener('change', () => { try { localStorage.setItem('rpg-zar-ses', $('kk-zar-ses').value); } catch {} });
+  $('kk-zar-ses').addEventListener('change', () => zarSesUygula($('kk-zar-ses').value));
 }
 
 // Sikke ve Uyumlanma (localStorage)
@@ -290,7 +295,7 @@ $('kk-savas-modal')?.addEventListener('click', (e) => { if (e.target === $('kk-s
 $('kk-savas-govde')?.addEventListener('click', (e) => {
   if (e.target.id === 'tur-inisiyatif') {
     const z = rZar(20), top = z + son.inisiyatif;
-    savasTuruCiz(`<div class="kk-tur-sonuc">Zar: <b>${z}</b> + (${son.inisiyatif}) = <b>${top}</b> · Goblin: 11 → ${top >= 11 ? '<b>Önce sen oynuyorsun!</b>' : 'Goblin hızlı davrandı ama ıskaladı, sıra sende!'}<div style="margin-top:8px;"><button type="button" class="btn btn--secondary" id="tur-ileri">Sonraki Adım →</button></div></div>`);
+    savasTuruCiz(`<div class="kk-tur-sonuc">Zar: <b>${z}</b> ${son.inisiyatif >= 0 ? '+' : '−'} ${Math.abs(son.inisiyatif)} = <b>${top}</b> · Goblin: 11 → ${top >= 11 ? '<b>Önce sen oynuyorsun!</b>' : 'Goblin hızlı davrandı ama ıskaladı, sıra sende!'}<div style="margin-top:8px;"><button type="button" class="btn btn--secondary" id="tur-ileri">Sonraki Adım →</button></div></div>`);
   } else if (e.target.id === 'tur-ileri') {
     turAdim++; savasTuruCiz();
   } else if (e.target.id === 'tur-saldir') {
@@ -317,19 +322,14 @@ $('kk-sekme-bar')?.addEventListener('click', (e) => {
   sekmeUygula();
 });
 
-$('kk-tema-bar')?.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-ktema]');
-  if (!b) return;
-  $('kk-kagit-wrap').dataset.tema = b.dataset.ktema;
-  $('kk-tema-bar').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+$('kk-tema-sec')?.addEventListener('change', () => {
+  $('kk-kagit-wrap').dataset.tema = $('kk-tema-sec').value;
 });
 
-$('kk-surum-bar')?.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-ksurum]');
-  if (!b) return;
-  $('kk-kagit-wrap').dataset.surum = b.dataset.ksurum;
-  $('kk-surum-bar').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  $('kk-durum').textContent = b.dataset.ksurum === '2024' ? 'D&D 2024 (5.5e) modu: Silah Ustalığı etiketleri açık.' : 'D&D 2014 klasik modu etkin.';
+$('kk-surum-sec')?.addEventListener('change', () => {
+  const v = $('kk-surum-sec').value;
+  $('kk-kagit-wrap').dataset.surum = v;
+  $('kk-durum').textContent = v === '2024' ? 'D&D 2024 (5.5e) modu: Silah Ustalığı etiketleri açık.' : 'D&D 2014 klasik modu etkin.';
 });
 
 // Özel Silah / Hüner / Yoldaş ekleme (localStorage)
@@ -393,13 +393,6 @@ if (linkVeri && linkVeri.sinif) {
   }, 60);
 }
 
-$('kk-zar-mod')?.addEventListener('click', () => {
-  const acik = $('kk-zar-mod').getAttribute('aria-pressed') === 'true';
-  $('kk-zar-mod').setAttribute('aria-pressed', String(!acik));
-  $('kk-zar-mod').textContent = !acik ? 'Zarlar: Açık' : 'Zarlar: Kapalı';
-  $('kk-kagit-wrap').classList.toggle('zar-kapali', acik);
-});
-
 const NOT_KEY = 'rpgcommunity-kk-notlar-v1';
 if ($('kk-notlar-txt')) {
   try { $('kk-notlar-txt').value = localStorage.getItem(NOT_KEY) || ''; } catch {}
@@ -448,7 +441,7 @@ $('kk-modal-kapat')?.addEventListener('click', () => $('kk-modal').classList.rem
 $('kk-modal-yazdir')?.addEventListener('click', () => { $('kk-modal').classList.remove('acik'); window.print(); });
 $('kk-modal')?.addEventListener('click', (e) => { if (e.target === $('kk-modal')) $('kk-modal').classList.remove('acik'); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('kk-modal')?.classList.remove('acik'); });
-$('kk-form').addEventListener('input', ciz);
+$('kk-form').addEventListener('input', () => { if (pbAcik) pbCiz(); ciz(); });
 $('kk-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
 let zarHavuzu = [];
 let seciliHavuzIdx = -1;
@@ -625,10 +618,11 @@ function hizliRollBaslat() {
   const sinif = bul(SINIFLAR, hizliGirdi.sinif);
   const oncelik = [...(sinif.oncelik || YETENEKLER)];
   const temel = {};
-  oncelik.forEach((y, i) => { temel[y] = sirali[i].top; });
+  const atisMap = {};
+  oncelik.forEach((y, i) => { temel[y] = sirali[i].top; atisMap[y] = sirali[i]; });
   hizliGirdi.temel = temel;
-  grid.innerHTML = YETENEKLER.map((y, i) => {
-    const a = atislar[i];
+  grid.innerHTML = YETENEKLER.map((y) => {
+    const a = atisMap[y];
     return `<div class="kk-roll-kutu"><span>${y}</span><b>${temel[y]}</b><span>${a.z.slice(0, 3).join('+')} <del>${a.z[3]}</del></span></div>`;
   }).join('');
   $('kk-roll-modal')?.classList.add('acik');
@@ -644,7 +638,8 @@ $('kk-roll-uygula')?.addEventListener('click', () => {
       $('kk-notlar-txt').value = gecmisUret(son);
       try { localStorage.setItem(NOT_KEY, $('kk-notlar-txt').value); } catch {}
     }
-    $('kk-durum').textContent = `${hizliGirdi.ad} (${son.irk.ad} ${son.sinif.ad}) 4d6 zarlarıyla hazır!`;
+    const temizIrk = son.irk.ad.replace(/\s*\([^)]*\)/g, '').trim();
+    $('kk-durum').textContent = `${hizliGirdi.ad} (${temizIrk} ${son.sinif.ad}) 4d6 zarlarıyla hazır!`;
   }
   $('kk-roll-modal')?.classList.remove('acik');
   $('kk-kagit-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
