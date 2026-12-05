@@ -331,7 +331,7 @@ function sistemDonusturucuKur() {
         const vAtk = idx === 0 ? pfAtk : Math.max(4, pfAtk - 1);
         return `<p style="margin:0;"><b>${simge} ${esc(s.isim)}:</b> ${ozel ? `ZD ${14 + Math.round(lvl * 1.35)} kurtarma · ${esc(s.acik.slice(0, 120))}` : `<button type="button" class="hz-zar" data-hz-zar="1d20${sgn(vAtk)}" data-hz-ad="${esc(ad)} · ${esc(s.isim)}">${sgn(vAtk)}</button> isabet · Hasar: <button type="button" class="hz-zar" data-hz-zar="${pfDmg}" data-hz-ad="${esc(s.isim)} Hasar">${pfDmg}</button>`}</p>`;
       }).join('');
-      const ozHtml = ozellikler.slice(0, 2).map((o) => `<p style="margin:0;"><b>[Pasif] ${esc(o.isim)}:</b> ${esc(o.acik.slice(0, 140))}</p>`).join('');
+      const ozHtml = ozellikler.slice(0, 2).map((o) => `<p style="margin:0;"><b>Pasif · ${esc(o.isim)}:</b> ${esc(o.acik.slice(0, 140))}</p>`).join('');
       sonKopyaMetin = `**${ad}** — Pathfinder 2e (Yaratık ${lvl})\nZS ${pfAc} · CP ${pfHp} · Algı ${sgn(algi)}\nDay ${sgn(fort)} · Ref ${sgn(ref)} · İrd ${sgn(will)}\n${(saldirilar.length ? saldirilar : [{ isim: 'Vuruş' }]).map((s) => `• ${s.isim}: ${sgn(pfAtk)} (${pfDmg})`).join('\n')}${ozellikler.length ? '\n' + ozellikler.slice(0, 2).map((o) => `• ${o.isim}: ${o.acik.slice(0, 120)}`).join('\n') : ''}`;
       return `
         <p style="margin:0;"><b>${esc(ad)}</b> · <b>Yaratık ${lvl}</b> <span class="muted">(${esc(tur)})</span></p>
