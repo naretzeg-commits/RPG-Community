@@ -150,7 +150,7 @@
     .kk-puanlar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
     .kk-sag-sutun{position:sticky;top:82px;align-self:start}
     @media (max-width:960px){.kk-sag-sutun{position:static}}
-    .kk-diger{position:relative;display:block;margin-top:10px}
+    .kk-diger{position:relative;display:block;margin:10px 0 22px}
     .kk-diger summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 2px;font:600 12.5px/1.2 var(--f-sans,sans-serif);color:var(--muted,#9f9b95)}
     .kk-diger summary:hover{color:var(--ink,#f6f4f0)}
     .kk-diger summary::-webkit-details-marker{display:none}
@@ -159,8 +159,13 @@
     .kk-eylem-bar .btn--primary{height:36px;padding:0 16px;font-size:13px;min-height:36px}
     .kk-arac-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.16));background:rgba(255,255,255,.04);color:var(--ink,#f6f4f0);font:600 12.5px/1 var(--f-sans,sans-serif);cursor:pointer;text-decoration:none;white-space:nowrap;transition:border-color .15s,background .15s}
     .kk-arac-btn:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.09)}
+    .kk-arac-btn[aria-pressed="true"]{border-color:var(--p-accent,#e4002b);background:rgba(228,0,43,.14)}
     html.acik-tema .kk-arac-btn{background:#fff;border-color:rgba(0,0,0,.16);color:#141414}
     html.acik-tema .kk-arac-btn:hover{border-color:rgba(0,0,0,.38);background:#f5f3ef}
+    .kk-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13.5px;color:var(--muted,#9f9b95);margin:0 0 10px}
+    .kk-crumb a{color:var(--ink,#f6f4f0);text-decoration:none;border-bottom:1px solid transparent}
+    .kk-crumb a:hover{border-bottom-color:currentColor}
+    .kk-ustalik{display:inline-block;font-size:11px;font-weight:600;color:var(--kk-muted);background:var(--kk-card);border:1px solid var(--kk-border);border-radius:4px;padding:0 5px;margin-left:3px;vertical-align:baseline}
     .kk-katla{border:1px solid var(--line,rgba(255,255,255,.12));border-radius:10px;padding:8px 12px;background:rgba(255,255,255,.02)}
     .kk-katla summary{list-style:none;cursor:pointer;font:600 12.5px/1.3 var(--f-sans,sans-serif);color:var(--muted,#9f9b95)}
     .kk-katla summary::-webkit-details-marker{display:none}
@@ -186,8 +191,8 @@
     .kk-kagit-wrap .statblock__core>div,.kk-kagit-wrap .statblock__abil>div{background:var(--kk-card)!important;border:1px solid var(--kk-border)!important;border-radius:8px}
     .kk-kagit-wrap .statblock__core dt,.kk-kagit-wrap .statblock__abil dt{color:var(--kk-muted)!important}
     .kk-kagit-wrap .statblock__core dd,.kk-kagit-wrap .statblock__abil dd{color:var(--kk-ink)!important}
-    .kk-kagit-wrap .hz-chip{background:transparent!important;border:0!important;border-bottom:1.6px dotted var(--kk-altin)!important;border-radius:0!important;padding:1px 3px!important;color:var(--kk-ink)!important;font-weight:700}
-    .kk-kagit-wrap .hz-chip:hover{color:var(--kk-baslik)!important;border-bottom-color:var(--kk-baslik)!important}
+    .kk-kagit-wrap button.hz-chip{appearance:none!important;-webkit-appearance:none!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;border-bottom:1.6px dotted var(--kk-altin)!important;border-radius:0!important;padding:1px 3px!important;color:var(--kk-ink)!important;font-weight:700}
+    .kk-kagit-wrap button.hz-chip:hover{color:var(--kk-baslik)!important;border-bottom-color:var(--kk-baslik)!important;background:transparent!important}
     .kk-kagit-wrap.zar-kapali .hz-chip{border-bottom-color:transparent!important;pointer-events:none}
     .kk-kagit-wrap[data-surum="2014"] .kk-ustalik{display:none}
     .kk-ozel-ekle{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -236,7 +241,7 @@
       <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sanat/yusufacar-antik-sutunlar.jpg" alt="D&amp;D 5e karakter oluşturucu (1–20. seviye) | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://www.instagram.com/p/C7MEhWrKy9V/" target="_blank" rel="noopener">Yusuf Açar (@yusufacart)</a></figcaption></figure>
       <div class="grid grid--top">
         <div class="span-5 prose">
-          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../siniflar/">12 Temel Sınıf</a> · <a class="link" href="../seviye/">Seviye atlama</a></p>
+          <nav class="kk-crumb" aria-label="Araç gezintisi"><a href="../">← Tüm araçlar</a><span>·</span><a href="../siniflar/">12 Temel Sınıf</a><span>·</span><a href="../seviye/">Seviye atlama</a></nav>
           <h1 id="h">D&amp;D 5e karakter oluşturucu</h1>
           <p class="t-lead">Irk, sınıf ve yetenek puanlarını seç; parşömen karakter kâğıdın anında hesaplansın. Kayıt gerekmez.</p>
           <div class="kk-eylem-bar" style="margin:0 0 18px;"><button type="button" class="btn btn--primary" id="kk-hizli-roll">Hızlı 4d6 ile Başla</button><button type="button" class="kk-arac-btn" id="kk-rastgele">Rastgele</button></div>
@@ -336,7 +341,7 @@
                 <span class="kk-canli__b">Özel Silah · Hüner (Feat) · Yoldaş Ekle</span>
                 <div class="kk-ozel-ekle">
                   <label class="sr-only" for="kk-oz-ad">Ad</label><input type="text" id="kk-oz-ad" placeholder="Örn. +1 Alevli Kılıç veya Baykuş Yoldaş" style="flex:2 1 160px;">
-                  <label class="sr-only" for="kk-oz-sal">Saldırı bonusu</label><input type="text" id="kk-oz-sal" placeholder="+6 (isteğe bağlı)" style="width:92px;">
+                  <label class="sr-only" for="kk-oz-sal">Saldırı bonusu</label><input type="text" id="kk-oz-sal" placeholder="+6" style="width:76px;">
                   <label class="sr-only" for="kk-oz-has">Hasar zarı</label><input type="text" id="kk-oz-has" placeholder="1d8+4" style="width:82px;">
                   <button type="button" class="kk-canli__btn" id="kk-oz-ekle">+ Ekle</button>
                 </div>
@@ -933,6 +938,7 @@ const pbKalan = (d) => 27 - YETENEKLER.reduce((t, y) => t + (PB_MALIYET[d[y]] ??
 function pbCiz() {
   const kutu = $('kk-pb-kutu');
   const grid = $('kk-pb-grid');
+  $('kk-pb')?.setAttribute('aria-pressed', String(pbAcik));
   if (!kutu || !grid) return;
   if (!pbAcik) { kutu.hidden = true; return; }
   kutu.hidden = false;
@@ -1052,7 +1058,7 @@ function hizliRollBaslat() {
   hizliGirdi.temel = temel;
   grid.innerHTML = YETENEKLER.map((y) => {
     const a = atisMap[y];
-    return `<div class="kk-roll-kutu"><span>${y}</span><b>${temel[y]}</b><span>${a.z.slice(0, 3).join('+')} <del>${a.z[3]}</del></span></div>`;
+    return `<div class="kk-roll-kutu"><span>${y}</span><b>${temel[y]}</b><span>${a.z.slice(0, 3).join('+')} <span style="opacity:.4;margin:0 2px;">·</span> <del style="opacity:.55;">${a.z[3]}</del></span></div>`;
   }).join('');
   $('kk-roll-modal')?.classList.add('acik');
 }

@@ -133,6 +133,11 @@
     .pr-parsomen .statblock,.pr-parsomen .rapor{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:#241911!important}
     .pr-parsomen h2,.pr-parsomen .statblock__name{font-family:Georgia,serif;font-variant:small-caps;color:#8b1e24!important;padding-bottom:6px;background:linear-gradient(90deg,#8b1e24 0%,#9a7438 55%,transparent 100%) bottom/100% 2px no-repeat}
     .pr-parsomen .muted,.pr-parsomen .statblock__type{color:#614c37!important}
+    .pr-eylem-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:var(--s-4)}
+    .pr-eylem-bar .btn--primary{height:38px;padding:0 16px;font-size:13.5px;min-height:38px}
+    .pr-arac-btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.18));background:rgba(255,255,255,.04);color:var(--ink,#f6f4f0);font:600 13px/1 var(--f-sans,sans-serif);cursor:pointer;white-space:nowrap}
+    .pr-arac-btn:hover{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.09)}
+    html.acik-tema .pr-arac-btn{background:#fff;border-color:rgba(0,0,0,.18);color:#141414}
     @media print{.span-5.prose,.rapor-araclar,#cr-durum{display:none!important}.grid.grid--top{display:block!important}.span-7{width:100%!important;max-width:none!important}.pr-parsomen{background:#fff!important;color:#111!important;border:1.5px solid #222!important;box-shadow:none!important}}
   </style>
   <section class="section page-top" aria-labelledby="h">
@@ -149,16 +154,16 @@
           </nav>
           <h1 id="h">Cairn 10 saniyelik karakter üretici</h1>
           <p class="t-lead">Sınıfsız, hızlı ve ücretsiz OSR sistemi Cairn (CC BY-SA 4.0) için anında karakter çıkar: 3 nitelik (GÜÇ, ÇEV, İRA), 1d6 Koruma Puanı ve 10 yuvalık çanta.</p>
-          <div class="btn-row" style="margin-top: var(--s-4);">
+          <div class="pr-eylem-bar">
             <button class="btn btn--primary" type="button" id="cr-uret">Yeni karakter üret</button>
           </div>
           <p class="t-small muted" style="margin-top: var(--s-4);">Cairn'de saldırı zarı yoktur; doğrudan silah hasarı atılır. Hasar önce Koruma Puanını (KP), sonra GÜÇ değerini azaltır.</p>
         </div>
         <div class="span-7">
           <div class="pr-parsomen"><div id="cr-kart" aria-live="polite"></div></div>
-          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+          <div class="pr-eylem-bar rapor-araclar">
             <button class="btn btn--primary" type="button" id="cr-kopyala">Karakteri kopyala</button>
-            <button class="btn btn--secondary" type="button" id="cr-yazdir">A4 yazdır</button>
+            <button class="pr-arac-btn" type="button" id="cr-yazdir">A4 yazdır</button>
           </div>
           <p class="form__status" role="status" id="cr-durum"></p>
         </div>

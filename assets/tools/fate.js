@@ -77,7 +77,7 @@ export function fateMetin(k) {
 export function fateHtml(k) {
   return `<article class="rapor">
 <h1>${esc(k.ad)} <small>(Fate Condensed)</small></h1>
-<p><b>Yenileme:</b> ${k.yenileme} · <b>Fiziksel Stres:</b> [1] [1] [1] · <b>Zihinsel Stres:</b> [1] [1] [1]</p>
+<p><b>Yenileme:</b> ${k.yenileme} · <b>Fiziksel Stres:</b> <span class="ft-stres">1</span><span class="ft-stres">1</span><span class="ft-stres">1</span> · <b>Zihinsel Stres:</b> <span class="ft-stres">1</span><span class="ft-stres">1</span><span class="ft-stres">1</span></p>
 <h2>Yönler (Aspects)</h2>
 <ul>
   <li><b>Ana Kavram:</b> ${esc(k.anaKavram)}</li>

@@ -506,6 +506,7 @@ const pbKalan = (d) => 27 - YETENEKLER.reduce((t, y) => t + (PB_MALIYET[d[y]] ??
 function pbCiz() {
   const kutu = $('kk-pb-kutu');
   const grid = $('kk-pb-grid');
+  $('kk-pb')?.setAttribute('aria-pressed', String(pbAcik));
   if (!kutu || !grid) return;
   if (!pbAcik) { kutu.hidden = true; return; }
   kutu.hidden = false;
@@ -625,7 +626,7 @@ function hizliRollBaslat() {
   hizliGirdi.temel = temel;
   grid.innerHTML = YETENEKLER.map((y) => {
     const a = atisMap[y];
-    return `<div class="kk-roll-kutu"><span>${y}</span><b>${temel[y]}</b><span>${a.z.slice(0, 3).join('+')} <del>${a.z[3]}</del></span></div>`;
+    return `<div class="kk-roll-kutu"><span>${y}</span><b>${temel[y]}</b><span>${a.z.slice(0, 3).join('+')} <span style="opacity:.4;margin:0 2px;">·</span> <del style="opacity:.55;">${a.z[3]}</del></span></div>`;
   }).join('');
   $('kk-roll-modal')?.classList.add('acik');
 }
