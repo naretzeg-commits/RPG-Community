@@ -1,0 +1,105 @@
+  <style>
+    .gv-ust{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+    .gv-mod-bar{display:inline-flex;gap:4px;padding:3px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--line,rgba(255,255,255,.14))}
+    .gv-mod-bar button{border:0;background:transparent;color:var(--muted,#a6a29d);font:600 12.5px/1 var(--f-sans,sans-serif);padding:7px 12px;border-radius:6px;cursor:pointer}
+    .gv-mod-bar button[aria-selected="true"]{background:var(--p-accent,#e4002b);color:#fff}
+    .gv-xkart-btn{height:34px;padding:0 13px;border-radius:8px;border:1.5px solid #e4002b;background:rgba(228,0,43,.14);color:#fff;font:700 12.5px/1 var(--f-sans,sans-serif);cursor:pointer}
+    .gv-xkart-btn:hover{background:#e4002b}
+    html.acik-tema .gv-xkart-btn{color:#8b1e24;background:rgba(228,0,43,.08)}
+    html.acik-tema .gv-xkart-btn:hover{background:#e4002b;color:#fff}
+    .gv-kat-b{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#a6a29d);margin:16px 0 8px}
+    .gv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:8px}
+    .gv-kart{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(255,255,255,.03);transition:border-color .15s,background .15s}
+    .gv-kart[data-durum="perde"]{border-color:#d97706;background:rgba(217,119,6,.12)}
+    .gv-kart[data-durum="cizgi"]{border-color:#dc2626;background:rgba(220,38,38,.16)}
+    .gv-kart__ad{font-size:13.5px;font-weight:600;line-height:1.3}
+    .gv-sec{display:inline-flex;gap:3px;flex:none}
+    .gv-sec button{min-width:28px;height:26px;padding:0 6px;border-radius:6px;border:1px solid var(--line,rgba(255,255,255,.16));background:transparent;color:var(--muted,#a6a29d);font:700 11px/1 var(--f-sans,sans-serif);cursor:pointer}
+    .gv-sec button[aria-pressed="true"][data-d="acik"]{background:#15803d;border-color:#15803d;color:#fff}
+    .gv-sec button[aria-pressed="true"][data-d="perde"]{background:#d97706;border-color:#d97706;color:#fff}
+    .gv-sec button[aria-pressed="true"][data-d="cizgi"]{background:#dc2626;border-color:#dc2626;color:#fff}
+    .gv-ozel-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .gv-ozel-row input{flex:1 1 200px;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.16));background:rgba(255,255,255,.04);color:inherit;font-size:13.5px}
+    .gv-anon-bar{padding:14px 16px;border-radius:12px;border:1px solid rgba(228,0,43,.4);background:rgba(228,0,43,.08);margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+    .gv-ozet-kutu{background:linear-gradient(160deg,#f7efdc 0%,#efe1c4 100%);color:#241911;border:1.5px solid #b89c72;border-radius:14px;padding:18px 20px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+    .gv-ozet-kutu h2{font-family:Georgia,serif;font-variant:small-caps;color:#8b1e24;margin:0 0 8px;padding-bottom:6px;background:linear-gradient(90deg,#8b1e24 0%,#9a7438 55%,transparent 100%) bottom/100% 2px no-repeat}
+    .gv-ozet-grup{margin:10px 0 0}
+    .gv-ozet-grup h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px}
+    .gv-ozet-haplar{display:flex;flex-wrap:wrap;gap:6px}
+    .gv-hap{display:inline-flex;align-items:center;padding:3px 9px;border-radius:6px;font-size:12.5px;font-weight:600}
+    .gv-hap--cizgi{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+    .gv-hap--perde{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+    .gv-xmodal{position:fixed;inset:0;z-index:9995;background:rgba(10,10,14,.92);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+    .gv-xmodal.acik{display:flex}
+    .gv-xmodal__ic{max-width:460px;padding:30px 26px;border-radius:18px;border:2px solid #e4002b;background:#16151a;color:#f6f4f0}
+    .gv-xmodal__x{font-size:64px;font-weight:800;line-height:1;color:#e4002b;margin:0 0 12px}
+    @media print{.rapor-araclar,.gv-ust,.gv-anon-bar,.gv-ozel-row,#gv-deste-alan,#gv-durum{display:none!important}.gv-ozet-kutu{background:#fff!important;color:#111!important;border:1.5px solid #222!important;box-shadow:none!important}}
+  </style>
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <nav class="btn-row sis-gecis rapor-araclar" aria-label="GM araçları" style="margin-bottom: var(--s-3);">
+        <a class="btn btn--secondary" href="../gm-ekrani/">GM Ekranı</a>
+        <a class="btn btn--secondary" href="../oturum/">Oturum Kâğıdı</a>
+        <a class="btn btn--secondary" href="../inisiyatif/">İnisiyatif</a>
+        <a class="btn btn--primary" href="./" aria-current="page">Güvenlik Destesi</a>
+        <a class="btn btn--secondary" href="../karsilasma/">Karşılaşma</a>
+      </nav>
+      <div class="gv-ust">
+        <div>
+          <h1 id="h" style="margin:0 0 6px;">Oyuncu Güvenlik Destesi (Oturum 0)</h1>
+          <p class="t-lead" style="margin:0;">3 dakikada anonim Çizgiler ve Perdeler belirle — kimseyi zor durumda bırakmadan masa sınırlarını kur.</p>
+        </div>
+        <button type="button" class="gv-xkart-btn" id="gv-xkart">✕ X-Kartı (Mola / Atla)</button>
+      </div>
+
+      <div class="gv-ust rapor-araclar">
+        <div class="gv-mod-bar" role="tablist" aria-label="Güvenlik destesi modu" id="gv-mod-bar">
+          <button type="button" role="tab" data-mod="hizli" aria-selected="true">Hızlı Seçim</button>
+          <button type="button" role="tab" data-mod="anonim" aria-selected="false">Anonim Masa Sırası</button>
+        </div>
+        <div class="btn-row rapor-araclar">
+          <button type="button" class="btn btn--secondary" id="gv-herseye-acik">Her şeye açığım</button>
+          <button type="button" class="btn btn--secondary" id="gv-sifirla">Sıfırla</button>
+        </div>
+      </div>
+
+      <div class="gv-anon-bar" id="gv-anon-bar" hidden>
+        <div>
+          <strong id="gv-anon-bilgi">Anonim Sıra: 0 oyuncu seçimini teslim etti</strong>
+          <p class="t-small muted" style="margin:2px 0 0;">Her oyuncu gizlice kartlarını seçip teslim eder; ekran anında temizlenir. GM yalnızca birleştirilmiş ortak sınırı görür.</p>
+        </div>
+        <div class="btn-row rapor-araclar">
+          <button type="button" class="btn btn--primary" id="gv-anon-teslim">Seçimimi Gizle &amp; Sıradaki Oyuncu</button>
+          <button type="button" class="btn btn--secondary" id="gv-anon-ac">Kilitle ve Özeti Aç</button>
+        </div>
+      </div>
+
+      <div id="gv-deste-alan">
+        <p class="t-small muted" style="margin:0 0 6px;"><b>Açık:</b> Oyunda yer alabilir · <b>Perde:</b> Sahne dışında / ima edilerek geçilsin · <b>Çizgi:</b> Oturumda hiç yer almasın.</p>
+        <div id="gv-kartlar"></div>
+        <div class="gv-ozel-row">
+          <label class="sr-only" for="gv-ozel-ad">Özel konu ekle</label>
+          <input type="text" id="gv-ozel-ad" maxlength="60" placeholder="Listede olmayan özel bir konu yaz (örn. deniz kazası, diş hekimi)...">
+          <button type="button" class="btn btn--secondary" id="gv-ozel-ekle">+ Boş Kart Ekle</button>
+        </div>
+      </div>
+
+      <div class="gv-ozet-kutu" id="gv-ozet" style="margin-top:20px;" aria-live="polite"></div>
+
+      <div class="btn-row rapor-araclar" style="margin-top:14px;">
+        <button type="button" class="btn btn--primary" id="gv-kopyala">Özeti Kopyala (Discord)</button>
+        <button type="button" class="btn btn--secondary" id="gv-link">Paylaşım Linki Kopyala</button>
+        <button type="button" class="btn btn--secondary" id="gv-yazdir">A4 Yazdır</button>
+      </div>
+      <p class="form__status" role="status" id="gv-durum"></p>
+    </div>
+  </section>
+
+  <div class="gv-xmodal" id="gv-xmodal" role="dialog" aria-modal="true" aria-label="X-Kartı Mola Ekranı">
+    <div class="gv-xmodal__ic">
+      <p class="gv-xmodal__x" aria-hidden="true">✕</p>
+      <h2 style="margin:0 0 10px;">X-Kartı Kaldırıldı</h2>
+      <p style="margin:0 0 18px;line-height:1.55;">Bu sahneyi duraklatıp geri saralım veya perdeleyerek atlayalım. <b>Hiçbir açıklama gerekmez</b> — herkesin keyfi hikâyeden önemlidir.</p>
+      <button type="button" class="btn btn--primary" id="gv-xkapat">Oyuna Devam Et</button>
+    </div>
+  </div>

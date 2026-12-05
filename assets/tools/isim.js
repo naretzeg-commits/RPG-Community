@@ -3,7 +3,11 @@
 export const EVRENLER = {
   gokturk: 'Göktürk / Eski Türkçe',
   anadolu: 'Anadolu / Orta Çağ',
-  fantezi: 'Klasik Fantezi',
+  fantezi: 'Klasik Fantezi (İnsan)',
+  elf: 'Elf / Orman Diyarı',
+  cuce: 'Cüce / Dağ Ocakları',
+  ork: 'Ork / Yaban Klanı',
+  gotik: 'Gotik / Karanlık',
   uzay: 'Bilimkurgu / Koloni',
 };
 
@@ -28,6 +32,34 @@ const HAVUZ = {
     mekanOn: ['Kızıl', 'Paslı', 'Gümüş', 'Kör', 'Uykulu', 'Kırık', 'Altın', 'Sisli'],
     mekanAd: ['Fener Hanı', 'Ejderha Kadehi', 'Çapa Meyhanesi', 'Kuzgun Yuvası', 'Kalkanlı Han', 'Kuyu Başı', 'Mühürlü Kapı', 'Sarkaç'],
     yer: ['Sisliman', 'Kuzguntepe', 'Demirgeçit', 'Söğütçay', 'Karanlıkdere', 'Gümüşkale', 'Taşkemer', 'Yelköy'],
+  },
+  elf: {
+    ad: ['Aelar', 'Caelia', 'Elowen', 'Faelar', 'Galin', 'Lia', 'Lirael', 'Naeris', 'Sariel', 'Sylvar', 'Theren', 'Vaela', 'Yelena', 'Zephira'],
+    lakap: ['Aydalı', 'Yıldızizi', 'Yaprakfısıltı', 'Gümüşyay', 'Şafakgöz', 'Söğütgölge', 'Rüzgârşarkı', 'Berraksu'],
+    mekanOn: ['Ayışığı', 'Gümüş', 'Söğüt', 'Zümrüt', 'Yıldız', 'Kristal', 'Fısıltı', 'Çiy'],
+    mekanAd: ['Kemerli Köşk', 'Yaprak Salonu', 'Pınar Bahçesi', 'Kule', 'Gölge Kıyısı', 'Şarkı Avlusu'],
+    yer: ['Elenor Korusu', 'Ayvadisi', 'Söğütlü Doruk', 'Gümüşpınar', 'Yıldızsınırı', 'Zümrüt Kıyı'],
+  },
+  cuce: {
+    ad: ['Balin', 'Brynja', 'Dain', 'Duerin', 'Fargrim', 'Helga', 'Kildrak', 'Nori', 'Orsik', 'Rurik', 'Sigrid', 'Thrain', 'Torbera', 'Vondal'],
+    lakap: ['Demirsakal', 'Örsdöven', 'Taşyumruk', 'Közgöz', 'Madenkıran', 'Altınçekiç', 'Kayaomuz', 'Tunçkalkan'],
+    mekanOn: ['Kızgın', 'Derin', 'Tunç', 'Örs', 'Kömür', 'Altın', 'Granit', 'Dumanlı'],
+    mekanAd: ['Örs Meyhanesi', 'Maden Salonu', 'Közlü Ocak', 'Çekiç Hanı', 'Tünel Durağı', 'Kaya Mahzeni'],
+    yer: ['Demirgeçit', 'Kazma Kalesi', 'Kızılocak', 'Derinkaya', 'Altındamar', 'Örsvadi'],
+  },
+  ork: {
+    ad: ['Brug', 'Drog', 'Ghorza', 'Grish', 'Karg', 'Lurtz', 'Mazoga', 'Morg', 'Ruk', 'Shautha', 'Thokk', 'Ugluk', 'Vola', 'Zug'],
+    lakap: ['Kemikkıran', 'Kızıldiş', 'Demirçene', 'Külavuç', 'Fırtınayara', 'Taşbalta', 'Savaşçığlığı', 'Kargagöz'],
+    mekanOn: ['Kırık', 'Kızıl', 'Kül', 'Demir', 'Kemik', 'Sert', 'Kara', 'Vahşi'],
+    mekanAd: ['Diş Kampı', 'Ateş Çukuru', 'Balta Durağı', 'Savaş Çadırı', 'Kaya Sığınağı', 'Kül Meydanı'],
+    yer: ['Kızıl Bozkır', 'Kırıkdiş Geçidi', 'Külovası', 'Kara Yamaç', 'Demir Uçurum', 'Yaban Vadi'],
+  },
+  gotik: {
+    ad: ['Alaric', 'Carmilla', 'Corvus', 'Draven', 'Evelyn', 'Isolde', 'Kaspar', 'Lenore', 'Malakor', 'Morgana', 'Orlov', 'Seraphina', 'Viktor', 'Yelena'],
+    lakap: ['Sisli', 'Kuzgun', 'Kül', 'Gölge', 'Solgun', 'Gecebekçisi', 'Kırık Çan', 'Suskun'],
+    mekanOn: ['Solgun', 'Kırık', 'Suskun', 'Kara', 'Sisli', 'Paslı', 'Gece', 'Kül'],
+    mekanAd: ['Fener Hanı', 'Çan Kulesi', 'Kuzgun Konağı', 'Mahzen', 'Köprübaşı', 'Mum Odası'],
+    yer: ['Sislihisar', 'Kuzgunovası', 'Solgun Liman', 'Kırıkçan Köyü', 'Gecevadisi', 'Kültepe'],
   },
   uzay: {
     ad: ['Arda', 'Bora', 'Ceren', 'Deniz', 'Ege', 'Fırat', 'Güneş', 'Hazar', 'Işık', 'Kaan', 'Lina', 'Maya', 'Nehir', 'Ozan', 'Seda', 'Tuna', 'Uras', 'Zeynep'],
@@ -56,15 +88,32 @@ const SOYLENTI = [
   'Halkın bir kısmı yaklaşan şenliği iptal etmek istiyor ama nedenini açıkça söylemiyor.',
 ];
 
+const LONCA_ON = ['Kızıl', 'Demir', 'Gümüş', 'Suskun', 'Kuzgun', 'Altın', 'Kırık', 'Gölge', 'Şafak', 'Boz'];
+const LONCA_AD = ['Fener Loncası', 'Tüccarlar Birliği', 'Kılıç Kardeşliği', 'Arşivciler Cemiyeti', 'Mühür Muhafızları', 'Kervan Yoldaşlığı', 'Yıldız Tarikatı', 'Çekiç Ocağı'];
+const LONCA_NOT = [
+  'Üyeler birbirini sol bilekteki bakır yüzükten tanır.',
+  'Borcunu ödemeyenlere ikinci uyarı yapılmaz.',
+  'Şehir meclisinde gizli bir oy hakları olduğu söylenir.',
+  'Yalnızca üç kefille yeni üye kabul ederler.',
+];
+const ESER_ON = ['Şafak', 'Kül', 'Fırtına', 'Ay', 'Demir', 'Kuzgun', 'Bozkır', 'Yıldız', 'Kızıl', 'Suskun'];
+const ESER_AD = ['Kılıcı', 'Mızrağı', 'Kalkanı', 'Yüzüğü', 'Feneri', 'Pelerini', 'Kadehi', 'Baltası', 'Yayı', 'Mührü'];
+const ESER_NOT = [
+  'Karanlıkta kabzası hafifçe ısınır ve tehlikeyi haber verir.',
+  'Üzerinde okunamayan eski bir yemin kazılıdır.',
+  'İlk sahibinin adını bilmeden tam gücü açılmaz.',
+  'Su altında veya yağmurda pas tutmaz, ıslanmaz.',
+];
+
 const sec = (dizi, rnd) => dizi[Math.floor(rnd() * dizi.length)];
 
 export function uret({ evren = 'anadolu', tur = 'karakter', adet = 6, rnd = Math.random } = {}) {
   const h = HAVUZ[evren] || HAVUZ.anadolu;
-  const n = Math.min(12, Math.max(1, Number(adet) || 6));
+  const n = Math.min(15, Math.max(1, Number(adet) || 6));
   const sonuclar = [];
   const gorulen = new Set();
 
-  for (let i = 0; i < n * 4 && sonuclar.length < n; i++) {
+  for (let i = 0; i < n * 5 && sonuclar.length < n; i++) {
     let ad = '';
     let not = '';
     if (tur === 'karakter') {
@@ -72,6 +121,12 @@ export function uret({ evren = 'anadolu', tur = 'karakter', adet = 6, rnd = Math
     } else if (tur === 'mekan') {
       ad = `${sec(h.mekanOn, rnd)} ${sec(h.mekanAd, rnd)}`;
       not = sec(ATMOSFER, rnd);
+    } else if (tur === 'lonca') {
+      ad = `${sec(LONCA_ON, rnd)} ${sec(LONCA_AD, rnd)}`;
+      not = sec(LONCA_NOT, rnd);
+    } else if (tur === 'eser') {
+      ad = `${sec(ESER_ON, rnd)} ${sec(ESER_AD, rnd)}`;
+      not = sec(ESER_NOT, rnd);
     } else {
       ad = sec(h.yer, rnd);
       not = sec(SOYLENTI, rnd);

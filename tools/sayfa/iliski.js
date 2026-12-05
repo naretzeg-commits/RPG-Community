@@ -62,4 +62,52 @@ $('il-png')?.addEventListener('click', () => {
   };
   img.src = url;
 });
+
+// d100 Karakter & Parti Bağları (Oturum 0)
+const BAGLAR = [
+  'Biriniz diğerinin hayatını eski bir pusuda kurtardı; bu borç hâlâ ödenmedi.',
+  'İkiniz aynı başarısız soygundan son anda kaçtınız ve ganimeti birlikte sakladınız.',
+  'Aynı ustanın veya loncanın çırağıydınız ama farklı nedenlerle ayrıldınız.',
+  'Birinizin cebinde diğerinin kaybettiğini sandığı bir yadigâr duruyor.',
+  'Çocuklukta aynı köyde büyüdünüz; köyün başına gelen felaketi yalnızca ikiniz biliyorsunuz.',
+  'Biriniz diğerine yüklü bir kumar veya kervan borcu ödüyor.',
+  'Aynı kişiye (veya düşmana) karşı gizli bir yemin ettiniz.',
+  'Biriniz diğerinin gerçek kimliğini veya sakladığı sırrı yanlışlıkla öğrendi.',
+  'Geçmişte rakip iki hanedanın/loncanın tarafındaydınız, şimdi zorunlu müttefiksiniz.',
+  'İkiniz de aynı kayıp akrabanın veya eski dostun izini sürüyorsunuz.',
+  'Biriniz diğerini haksız bir suçlamadan aklayıp hapisten kurtardı.',
+  'Bir handa çıkan kavgada sırt sırta dövüşüp şehirden birlikte sürüldünüz.',
+  'Aynı kehanette veya lanette ikinizin de adı geçiyor.',
+  'Biriniz diğerinin eski bir hatasını örtbas etti; ama izler yeniden ortaya çıkıyor.',
+  'Aynı haritanın iki yarısına sahipsiniz ve tek başınıza okuyamıyorsunuz.',
+  'Biriniz diğerine okuma-yazma, kılıç veya büyü temellerini öğretti.',
+  'Birlikte bir tüccara eşlik ederken saldırıya uğradınız ve yalnızca ikiniz sağ çıktınız.',
+  'Biriniz diğerinin kardeşi veya yakınıyla geçmişte gönül bağı kurdu.',
+  'İkiniz de aynı gizemli rüyayı üç gecedir üst üste görüyorsunuz.',
+  'Biriniz diğerinin bir canavara veya tuzağa yakalanmasına istemeden sebep oldu.',
+  'İkiniz de aynı yerel yöneticinin arananlar listesinde yan yana yer alıyorsunuz.',
+  'Biriniz diğerinin iyileşmesi için nadir bir iksire tüm birikimini harcadı.',
+  'Eski bir mezardan çıkardığınız mühür ikinizi birbirine bağladı.',
+  'Biriniz diğerinin sessiz koruyucusu olarak tutuldu ama henüz bunu söylemedi.',
+  'Aynı sahte kimlikle farklı şehirlerde iş çevirmişsiniz — şimdi fatura ikinize kesiliyor.',
+  'İkiniz de aynı gizli tarikatın eski bir işaretini tanıyorsunuz.',
+  'Biriniz diğerinin elindeki silahı veya zırhı kendi elleriyle dövdü/onardı.',
+  'Bir kış fırtınasında aynı mağaraya sığınıp son erzağınızı paylaştınız.',
+  'İkiniz de aynı mektubu — farklı imzalarla — aynı sabah aldınız.',
+  'Biriniz diğerine bir sır emanet etti; açılması gereken gün neredeyse geldi.',
+];
+let sonBaglar = [];
+function bagCiz(adet) {
+  const havuz = [...BAGLAR].sort(() => Math.random() - 0.5).slice(0, adet);
+  sonBaglar = havuz.map((b) => ({ no: 1 + Math.floor(Math.random() * 100), metin: b }));
+  const ul = $('il-bag-liste');
+  if (ul) ul.innerHTML = sonBaglar.map((x) => `<li><span class="rows__name">d100 · #${x.no}</span><p>${x.metin}</p></li>`).join('');
+}
+$('il-bag-1')?.addEventListener('click', () => bagCiz(1));
+$('il-bag-4')?.addEventListener('click', () => bagCiz(4));
+$('il-bag-kopya')?.addEventListener('click', async () => {
+  if (!sonBaglar.length) bagCiz(4);
+  try { await navigator.clipboard.writeText(sonBaglar.map((x) => `- (#${x.no}) ${x.metin}`).join('\n')); $('il-bilgi').textContent = 'Karakter bağları kopyalandı.'; } catch {}
+});
+bagCiz(2);
 ciz();

@@ -100,6 +100,9 @@
 
 
 
+
+
+
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -162,7 +165,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 4 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 5 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -217,6 +220,7 @@ ${list('Özellikler', n.traits, n.name)}${list('Eylemler', n.attacks, n.name)}${
   $('npc-story').innerHTML = `<h2>${esc(n.name)}, ${esc(n.race)}</h2>
 <p><b>${esc(n.roleLabel)}.</b> ${esc(n.attitudeLabel)}.</p>
 <p><b>Görünüş.</b> ${esc(n.appearance)}</p>
+${n.temperament ? `<p><b>Mizaç (Sakin / Stresli).</b> ${esc(n.temperament)}</p>` : ''}
 <p><b>Tavır.</b> ${esc(n.mannerism)}</p>
 <p><b>Sır.</b> ${esc(n.secret)}</p>
 <p><b>Macera kancası.</b> ${esc(n.plotHook)}</p>

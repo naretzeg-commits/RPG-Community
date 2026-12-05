@@ -28,6 +28,14 @@ function ciz() {
     : r.derece.includes('Zor') ? '#f97316'
     : r.derece.includes('Orta') ? '#eab308'
     : '#22c55e';
+  const crSayi = (c) => (c === '1/8' ? 0.125 : c === '1/4' ? 0.25 : c === '1/2' ? 0.5 : Number(c) || 0);
+  const toplamCr = dusmanlar.reduce((t, d) => t + crSayi(d.cr) * d.adet, 0);
+  const maksCr = dusmanlar.reduce((m, d) => Math.max(m, crSayi(d.cr)), 0);
+  const sfEsik = (r.oyuncuSayisi * r.seviye) * (r.seviye <= 4 ? 0.25 : 0.5);
+  const sfUyari = toplamCr > sfEsik || (r.seviye >= 2 && maksCr > r.seviye * 1.5);
+  const sfHtml = dusmanlar.length
+    ? `<p class="t-small" style="margin:8px 0 0;padding:8px 10px;border-radius:8px;border:1px solid ${sfUyari ? 'rgba(228,0,43,.45)' : 'rgba(34,197,94,.38)'};background:${sfUyari ? 'rgba(228,0,43,.09)' : 'rgba(34,197,94,.08)'};"><b>Tembel GM (Sly Flourish) Ölümcül Sınırı:</b> Toplam ZD <b>${Math.round(toplamCr * 100) / 100}</b> / Eşik <b>${sfEsik}</b> → ${sfUyari ? '<b style="color:#f87171;">Ölümcül olabilir!</b> (Tek yaratık veya toplam ZD eşiği aştı)' : '<b style="color:#4ade80;">Dengeli aralıkta</b>'}</p>`
+    : '';
   $('k-ozet').innerHTML = `
 <p class="statblock__name">${esc(r.derece)}</p>
 <p class="statblock__type">${r.oyuncuSayisi} oyuncu · Seviye ${r.seviye} · ${r.toplamAdet} düşman (çarpan ×${r.carpan})</p>
@@ -37,7 +45,7 @@ function ciz() {
   <div><dt>Ham TP</dt><dd>${r.hamTp.toLocaleString('tr-TR')}</dd></div>
   <div><dt>Kişi başı TP</dt><dd>${r.kisiBasiTp.toLocaleString('tr-TR')}</dd></div>
 </dl>
-<p class="t-small muted">Grup eşikleri — Kolay: ${r.esikler.kolay} · Orta: ${r.esikler.orta} · Zor: ${r.esikler.zor} · Ölümcül: ${r.esikler.olumcul} TP</p>`;
+<p class="t-small muted">Grup eşikleri — Kolay: ${r.esikler.kolay} · Orta: ${r.esikler.orta} · Zor: ${r.esikler.zor} · Ölümcül: ${r.esikler.olumcul} TP</p>${sfHtml}`;
 
   $('k-liste').innerHTML = dusmanlar.length
     ? dusmanlar.map((d, i) => `<li>

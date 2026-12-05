@@ -100,12 +100,15 @@
 
 
 
+
+
+
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/ilk-oyun/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/ilk-oyun/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"FRP Dene","description":"FRP hiç oynamadıysan 10 dakikalık interaktif mini one-shot oynayarak d20, ZD ve rol yapma mantığını öğren; isteğe bağlı AI GM modu.","url":"https://rpgcommunity.live/araclar/ilk-oyun/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"FRP Dene","item":"https://rpgcommunity.live/araclar/ilk-oyun/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -271,8 +274,17 @@
                 <label for="ai-worker">Cloudflare Worker URL</label>
                 <input id="ai-worker" type="url" autocomplete="off" placeholder="https://rpg-ai-gm.<kullanici>.workers.dev">
               </div>
+              <div class="field field--full">
+                <label for="ai-tempo">Oyun Temposu</label>
+                <select id="ai-tempo">
+                  <option value="dengeli" selected>Dengeli (Keşif + Çatışma + Rol Yapma)</option>
+                  <option value="hikaye">Hikâye Odaklı (Derin diyalog, düşük ölüm riski)</option>
+                  <option value="savas">Savaşçı / Zorlu (Taktiksel çatışma, yüksek risk)</option>
+                  <option value="gunluk">Günlük Yaşam (Han, kasaba, sakin rol yapma)</option>
+                </select>
+              </div>
               <input type="checkbox" id="ai-bestiyer-ek" checked hidden>
-              <div class="btn-row">
+              <div class="btn-row rapor-araclar">
                 <button type="submit" class="btn btn--primary">Maceraya Başla</button>
                 <button type="button" class="btn btn--secondary" id="ai-paket-kopyala">Anahtarsız Kopyala (ChatGPT/Gemini)</button>
               </div>
@@ -289,8 +301,9 @@
         <div class="ui ui-panel" id="ai-sahne-wrap" style="max-width:960px;margin:0 auto;padding:var(--s-4);">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:var(--s-3);padding-bottom:var(--s-2);border-bottom:1px solid var(--line,rgba(241,239,236,.12));">
             <span class="t-small muted" id="ai-tur-sayac">Tam Hafıza Aktif · 0 tur</span>
-            <div class="btn-row">
-              <button type="button" class="btn btn--primary" id="ai-tam-ekran" aria-pressed="false" style="min-height:34px;padding:0 12px;font-size:13px;">⛶ Tam Ekran Sohbet</button>
+            <div class="btn-row rapor-araclar">
+              <button type="button" class="btn btn--primary" id="ai-tam-ekran" aria-pressed="false" style="min-height:34px;padding:0 12px;font-size:13px;">⛶ Tam Ekran</button>
+              <button type="button" class="btn btn--secondary" id="ai-geri-al" style="min-height:34px;padding:0 12px;font-size:13px;" title="Son oyuncu + GM turunu geri sar">↶ Son Turu Geri Al</button>
               <button type="button" class="btn btn--secondary" id="ai-tts-btn" aria-pressed="false" style="min-height:34px;padding:0 12px;font-size:13px;">Sesli: Kapalı</button>
               <button type="button" class="btn btn--secondary" id="ai-md-indir" style="min-height:34px;padding:0 12px;font-size:13px;">.md İndir</button>
               <button type="button" class="btn btn--secondary" id="ai-json-indir" style="min-height:34px;padding:0 12px;font-size:13px;">JSON</button>
@@ -338,7 +351,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 4 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 5 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -1234,11 +1247,18 @@ async function aiGonder(metin) {
   const durumYaz = (m) => { if ($('ai-durum')) $('ai-durum').textContent = m; if ($('ai-sohbet-durum')) $('ai-sohbet-durum').textContent = m; };
   durumYaz('AI GM sahneyi yazıyor...');
   try {
+    const TEMPO_NOT = {
+      dengeli: 'Tempo: Dengeli keşif, diyalog ve çatışma.',
+      hikaye: 'Tempo: Hikâye ve karakter etkileşimi odaklı, dramatik ama adil.',
+      savas: 'Tempo: Taktiksel çatışma ve yüksek gerilim odaklı.',
+      gunluk: 'Tempo: Sakin han/kasaba yaşamı, zanaat ve ilişkiler odaklı.',
+    };
+    const tempoEk = `\n${TEMPO_NOT[$('ai-tempo')?.value] || TEMPO_NOT.dengeli} Başarısızlık ihtimali olan eylemlerde oyuncudan görünür ZD (5–30) ile zar iste.`;
     const sistemTalimati = sistemTalimatiKur({
       sistemId: $('ai-sistem').value,
       defter: defterOku(),
       bestiyerBaglam: $('ai-bestiyer-ek').checked ? bestiyerOzet : '',
-    });
+    }) + tempoEk;
     const yanit = await aiYanitAl({ saglayici, anahtar, workerUrl, sistemTalimati, gecmis: aiGecmis });
     aiGecmis.push({ rol: 'assistant', metin: yanit });
     aiKaydet();
@@ -1260,6 +1280,15 @@ $('ai-ayar-form')?.addEventListener('submit', (e) => {
   aiKaydet();
   const sis = $('ai-sistem').options[$('ai-sistem').selectedIndex]?.text || 'FRP';
   aiGonder(`Merhaba GM! ${sis} sistemiyle yeni bir macera başlatmak istiyorum. Karakterim: ${defterOku().karakter}. Bana atmosferik bir açılış sahnesi ve 3 seçenek sun.`);
+});
+
+$('ai-geri-al')?.addEventListener('click', () => {
+  if (!aiGecmis.length) return;
+  if (aiGecmis[aiGecmis.length - 1].rol === 'assistant') aiGecmis.pop();
+  if (aiGecmis.length && aiGecmis[aiGecmis.length - 1].rol === 'user') aiGecmis.pop();
+  aiKaydet();
+  aiLogCiz();
+  if ($('ai-sohbet-durum')) $('ai-sohbet-durum').textContent = 'Son tur geri alındı — farklı bir hamle deneyebilirsin.';
 });
 
 $('ai-sohbet-form')?.addEventListener('submit', (e) => {

@@ -100,12 +100,15 @@
 
 
 
+
+
+
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/isim/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/isim/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Türkçe isim, han ve mekân üretici","description":"Göktürk, Anadolu, Klasik Fantezi ve Bilimkurgu evrenleri için karakter adı, han atmosferi ve yerleşim söylentisi üretici. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/isim/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Türkçe isim, han ve mekân üretici","item":"https://rpgcommunity.live/araclar/isim/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -136,27 +139,31 @@
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">Türkçe isim, han ve mekân üretici</h1>
           <p class="t-lead">Masaüstü FRP veya yazılı RP hazırlığı için tek tıkla dönemine uygun karakter adı, han/mekân atmosferi ve yerleşim söylentisi üret.</p>
-          <div class="btn-row" id="i-tur-hap" role="group" aria-label="Üretim türü hızlı seçimi" style="margin-bottom: var(--s-3);">
-            <button type="button" class="btn btn--primary" data-i-tur="karakter" aria-pressed="true">Karakter adı</button>
-            <button type="button" class="btn btn--secondary" data-i-tur="mekan" aria-pressed="false">Han / mekân</button>
+          <div class="btn-row sis-gecis" id="i-tur-hap" role="group" aria-label="Üretim türü hızlı seçimi" style="margin-bottom: var(--s-3);">
+            <button type="button" class="btn btn--primary" data-i-tur="karakter" aria-pressed="true">Karakter</button>
+            <button type="button" class="btn btn--secondary" data-i-tur="mekan" aria-pressed="false">Han / Mekân</button>
             <button type="button" class="btn btn--secondary" data-i-tur="yer" aria-pressed="false">Yerleşim</button>
+            <button type="button" class="btn btn--secondary" data-i-tur="lonca" aria-pressed="false">Lonca</button>
+            <button type="button" class="btn btn--secondary" data-i-tur="eser" aria-pressed="false">Eser / Silah</button>
           </div>
           <form id="isim-form" class="form" novalidate>
-            <div class="field"><label for="i-evren">Evren / dönem</label>
+            <div class="field"><label for="i-evren">Kültür / evren</label>
               <select id="i-evren" name="evren"></select></div>
             <div class="field"><label for="i-tur">Ne üretilsin?</label>
               <select id="i-tur" name="tur">
                 <option value="karakter">Karakter adı ve lakap</option>
                 <option value="mekan">Han / mekân ve atmosfer</option>
                 <option value="yer">Yerleşim ve söylenti</option>
+                <option value="lonca">Lonca, tarikat veya şirket</option>
+                <option value="eser">Efsanevi silah veya yadigâr</option>
               </select></div>
             <div class="field"><label for="i-adet">Adet</label>
               <select id="i-adet" name="adet">
                 <option value="5">5 öneri</option>
-                <option value="8" selected>8 öneri</option>
-                <option value="12">12 öneri</option>
+                <option value="10" selected>10 öneri</option>
+                <option value="15">15 öneri</option>
               </select></div>
-            <div class="btn-row">
+            <div class="btn-row rapor-araclar">
               <button class="btn btn--primary" type="submit">Yeni liste üret</button>
               <button class="btn btn--secondary" type="button" id="i-kopyala">Listeyi kopyala</button>
             </div>
@@ -164,6 +171,13 @@
           </form>
         </div>
         <div class="span-7">
+          <div id="i-fav-kutu" hidden style="margin-bottom:14px;padding:12px 14px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.16));background:rgba(255,255,255,.03);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <strong style="font-size:13px;">★ Favori İsimler (<span id="i-fav-say">0</span>)</strong>
+              <span style="display:inline-flex;gap:6px;"><button type="button" class="btn btn--secondary btn--sm" id="i-fav-kopya">Kopyala</button><button type="button" class="btn btn--secondary btn--sm" id="i-fav-sil">Temizle</button></span>
+            </div>
+            <div id="i-fav-liste" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          </div>
           <ul id="i-liste" class="rows" aria-live="polite"></ul>
         </div>
       </div>
@@ -180,7 +194,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 4 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 5 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -191,6 +205,22 @@ import { EVRENLER, uret, esc, listeMetin } from '../../assets/tools/isim.js';
 
 const $ = (id) => document.getElementById(id);
 $('i-evren').innerHTML = Object.entries(EVRENLER).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+
+const FAV_KEY = 'rpgc.isim.fav.v1';
+let favoriler = [];
+try { favoriler = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { favoriler = []; }
+if (!Array.isArray(favoriler)) favoriler = [];
+
+function favSakla() { try { localStorage.setItem(FAV_KEY, JSON.stringify(favoriler)); } catch {} }
+function favCiz() {
+  const kutu = $('i-fav-kutu');
+  if (!kutu) return;
+  kutu.hidden = !favoriler.length;
+  if ($('i-fav-say')) $('i-fav-say').textContent = String(favoriler.length);
+  if ($('i-fav-liste')) {
+    $('i-fav-liste').innerHTML = favoriler.map((ad, i) => `<button type="button" class="btn btn--secondary btn--sm" data-fav-cikar="${i}" title="Favorilerden çıkar">${esc(ad)} ×</button>`).join('');
+  }
+}
 
 let son = [];
 function hapGuncelle() {
@@ -204,7 +234,11 @@ function hapGuncelle() {
 function ciz() {
   hapGuncelle();
   son = uret({ evren: $('i-evren').value, tur: $('i-tur').value, adet: $('i-adet').value });
-  $('i-liste').innerHTML = son.map((x) => `<li><span class="rows__name">${esc(x.ad)}</span>${x.not ? `<p>${esc(x.not)}</p>` : ''}<span class="rows__value"><button type="button" class="btn btn--secondary btn--sm" data-isim-kopya="${esc(x.ad)}">Kopyala</button></span></li>`).join('');
+  $('i-liste').innerHTML = son.map((x) => {
+    const fav = favoriler.includes(x.ad);
+    return `<li><span class="rows__name">${esc(x.ad)}</span>${x.not ? `<p>${esc(x.not)}</p>` : ''}<span class="rows__value" style="display:inline-flex;gap:6px;"><button type="button" class="btn btn--secondary btn--sm" data-isim-fav="${esc(x.ad)}" aria-pressed="${fav}" title="Favorilere ekle/çıkar">${fav ? '★' : '☆'}</button><button type="button" class="btn btn--secondary btn--sm" data-isim-kopya="${esc(x.ad)}">Kopyala</button></span></li>`;
+  }).join('');
+  favCiz();
 }
 
 $('i-tur-hap')?.addEventListener('click', (e) => {
@@ -214,6 +248,17 @@ $('i-tur-hap')?.addEventListener('click', (e) => {
   ciz();
 });
 $('i-liste')?.addEventListener('click', async (e) => {
+  const fb = e.target.closest('button[data-isim-fav]');
+  if (fb) {
+    const ad = fb.dataset.isimFav;
+    const idx = favoriler.indexOf(ad);
+    if (idx >= 0) favoriler.splice(idx, 1); else favoriler.unshift(ad);
+    favSakla();
+    fb.textContent = idx >= 0 ? '☆' : '★';
+    fb.setAttribute('aria-pressed', String(idx < 0));
+    favCiz();
+    return;
+  }
   const b = e.target.closest('button[data-isim-kopya]');
   if (!b) return;
   try {
@@ -223,6 +268,16 @@ $('i-liste')?.addEventListener('click', async (e) => {
     $('i-durum').textContent = 'Pano izni yok.';
   }
 });
+$('i-fav-liste')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-fav-cikar]');
+  if (!b) return;
+  favoriler.splice(Number(b.dataset.favCikar), 1);
+  favSakla(); favCiz();
+});
+$('i-fav-kopya')?.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(favoriler.join('\n')); $('i-durum').textContent = 'Favori isimler kopyalandı.'; } catch {}
+});
+$('i-fav-sil')?.addEventListener('click', () => { favoriler = []; favSakla(); favCiz(); $('i-durum').textContent = 'Favoriler temizlendi.'; });
 
 $('isim-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); $('i-durum').textContent = ''; });
 $('isim-form').addEventListener('change', ciz);

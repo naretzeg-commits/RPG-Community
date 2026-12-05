@@ -100,12 +100,15 @@
 
 
 
+
+
+
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/karsilasma/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/karsilasma/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Karşılaşma Hesaplayıcı","description":"Grup seviyesi ve oyuncu sayısına göre D&D 5e SRD karşılaşma zorluğunu (Kolay, Orta, Zor, Ölümcül) ve TP ödülünü hesapla; Türk mitolojisi bestiyerinden tek tıkla varlık ekle.","url":"https://rpgcommunity.live/araclar/karsilasma/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Karşılaşma Hesaplayıcı","item":"https://rpgcommunity.live/araclar/karsilasma/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -181,7 +184,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 4 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 5 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -219,6 +222,14 @@ function ciz() {
     : r.derece.includes('Zor') ? '#f97316'
     : r.derece.includes('Orta') ? '#eab308'
     : '#22c55e';
+  const crSayi = (c) => (c === '1/8' ? 0.125 : c === '1/4' ? 0.25 : c === '1/2' ? 0.5 : Number(c) || 0);
+  const toplamCr = dusmanlar.reduce((t, d) => t + crSayi(d.cr) * d.adet, 0);
+  const maksCr = dusmanlar.reduce((m, d) => Math.max(m, crSayi(d.cr)), 0);
+  const sfEsik = (r.oyuncuSayisi * r.seviye) * (r.seviye <= 4 ? 0.25 : 0.5);
+  const sfUyari = toplamCr > sfEsik || (r.seviye >= 2 && maksCr > r.seviye * 1.5);
+  const sfHtml = dusmanlar.length
+    ? `<p class="t-small" style="margin:8px 0 0;padding:8px 10px;border-radius:8px;border:1px solid ${sfUyari ? 'rgba(228,0,43,.45)' : 'rgba(34,197,94,.38)'};background:${sfUyari ? 'rgba(228,0,43,.09)' : 'rgba(34,197,94,.08)'};"><b>Tembel GM (Sly Flourish) Ölümcül Sınırı:</b> Toplam ZD <b>${Math.round(toplamCr * 100) / 100}</b> / Eşik <b>${sfEsik}</b> → ${sfUyari ? '<b style="color:#f87171;">Ölümcül olabilir!</b> (Tek yaratık veya toplam ZD eşiği aştı)' : '<b style="color:#4ade80;">Dengeli aralıkta</b>'}</p>`
+    : '';
   $('k-ozet').innerHTML = `
 <p class="statblock__name">${esc(r.derece)}</p>
 <p class="statblock__type">${r.oyuncuSayisi} oyuncu · Seviye ${r.seviye} · ${r.toplamAdet} düşman (çarpan ×${r.carpan})</p>
@@ -228,7 +239,7 @@ function ciz() {
   <div><dt>Ham TP</dt><dd>${r.hamTp.toLocaleString('tr-TR')}</dd></div>
   <div><dt>Kişi başı TP</dt><dd>${r.kisiBasiTp.toLocaleString('tr-TR')}</dd></div>
 </dl>
-<p class="t-small muted">Grup eşikleri — Kolay: ${r.esikler.kolay} · Orta: ${r.esikler.orta} · Zor: ${r.esikler.zor} · Ölümcül: ${r.esikler.olumcul} TP</p>`;
+<p class="t-small muted">Grup eşikleri — Kolay: ${r.esikler.kolay} · Orta: ${r.esikler.orta} · Zor: ${r.esikler.zor} · Ölümcül: ${r.esikler.olumcul} TP</p>${sfHtml}`;
 
   $('k-liste').innerHTML = dusmanlar.length
     ? dusmanlar.map((d, i) => `<li>

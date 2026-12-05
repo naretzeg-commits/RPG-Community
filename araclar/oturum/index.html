@@ -100,12 +100,15 @@
 
 
 
+
+
+
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/oturum/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/oturum/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"GM oturum hazırlık kâğıdı","description":"FRP oyun yöneticileri için 6 bloklu oturum hazırlık kâğıdı: güçlü başlangıç, sahneler, sırlar, NPC'ler, mekânlar ve karşılaşmalar. Tarayıcıda saklanır, yazdırılır.","url":"https://rpgcommunity.live/araclar/oturum/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"GM oturum hazırlık kâğıdı","item":"https://rpgcommunity.live/araclar/oturum/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -136,12 +139,17 @@
           <nav class="btn-row sis-gecis rapor-araclar" aria-label="GM araçları" style="margin-bottom: var(--s-3);">
             <a class="btn btn--secondary" href="../calisma-masasi/">Çalışma Masası</a>
             <a class="btn btn--primary" href="./" aria-current="page">Oturum Kâğıdı</a>
+            <a class="btn btn--secondary" href="../inisiyatif/">İnisiyatif</a>
+            <a class="btn btn--secondary" href="../guvenlik/">Güvenlik</a>
             <a class="btn btn--secondary" href="../gm-ekrani/">GM Ekranı</a>
-            <a class="btn btn--secondary" href="../ambiyans/">Ambiyans</a>
-            <a class="btn btn--secondary" href="../zar/">Zar Atıcı</a>
           </nav>
           <h1 id="h">GM oturum hazırlık kâğıdı</h1>
-          <p class="t-lead">Masa öncesi hazırlığını 6 kısa blokta topla: güçlü başlangıç, sahneler, sırlar, NPC'ler, mekânlar ve karşılaşmalar. Tarayıcında saklanır, tek tıkla yazdırılır.</p>
+          <p class="t-lead">Tembel GM (Sly Flourish) 8 adım yöntemiyle 15 dakikada oturum hazırla: güçlü başlangıç, sahneler, 10 sır/ipucu, NPC, mekân ve ödül.</p>
+          <details class="rapor-araclar" style="margin:0 0 16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(255,255,255,.025);">
+            <summary style="cursor:pointer;font:600 13px/1.3 var(--f-sans,sans-serif);">Tembel GM 8 Adımlık Hazırlık Kontrol Listesi (<span id="o-tgm-say">0/8</span>)</summary>
+            <div id="o-tgm-liste" style="display:grid;gap:5px;margin:10px 0 8px;font-size:13px;"></div>
+            <button type="button" class="btn btn--secondary" id="o-tgm-sablon" style="height:32px;min-height:32px;padding:0 12px;font-size:12.5px;">8 Adım Şablonunu Forma Doldur</button>
+          </details>
           <form id="oturum-form" class="form" novalidate>
             <div class="field"><label for="o-ad">Oturum adı</label>
               <input id="o-ad" type="text" maxlength="90" placeholder="Örn. 4. Oturum — Sarnıçtaki Mühür"></div>
@@ -193,7 +201,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 4 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 5 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -260,6 +268,49 @@ $('oturum-form').addEventListener('submit', (e) => {
 });
 
 $('o-yeni').addEventListener('click', () => { yaz({}); $('o-durum').textContent = 'Yeni boş kâğıt açıldı.'; });
+
+// Tembel GM (Sly Flourish) 8 Adımlık Hazırlık Kontrol Listesi
+const TGM_KEY = 'rpgc.tembelgm.v1';
+const TGM_ADIM = [
+  '1. Oyuncu karakterlerini gözden geçir (hedefler, zayıflıklar)',
+  '2. Güçlü bir başlangıç sahnesi kur',
+  '3. Olası 3–5 sahneyi taslakla',
+  '4. 10 sır ve ipucu yaz (bulunabilecekleri yeri sabitleme)',
+  '5. 2–3 fantastik mekân belirle',
+  '6. Önemli NPC’lerin adını ve amacını not et',
+  '7. İlgili canavarları seç (Karşılaşma aracıyla kontrol et)',
+  '8. Hazine ve anlamlı ödülleri hazırla',
+];
+let tgmDurum = [];
+try { tgmDurum = JSON.parse(localStorage.getItem(TGM_KEY) || '[]'); } catch { tgmDurum = []; }
+function tgmCiz() {
+  const kutu = $('o-tgm-liste');
+  if (!kutu) return;
+  kutu.innerHTML = TGM_ADIM.map((ad, i) => `<label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" data-tgm="${i}"${tgmDurum[i] ? ' checked' : ''}><span>${ad}</span></label>`).join('');
+  const say = tgmDurum.filter(Boolean).length;
+  if ($('o-tgm-say')) $('o-tgm-say').textContent = `${say}/8`;
+}
+$('o-tgm-liste')?.addEventListener('change', (e) => {
+  const cb = e.target.closest('input[data-tgm]');
+  if (!cb) return;
+  tgmDurum[Number(cb.dataset.tgm)] = cb.checked;
+  try { localStorage.setItem(TGM_KEY, JSON.stringify(tgmDurum)); } catch {}
+  tgmCiz();
+});
+$('o-tgm-sablon')?.addEventListener('click', () => {
+  yaz({
+    ad: $('o-ad').value || 'Yeni Oturum — Tembel GM Planı',
+    tarih: $('o-tarih').value || new Date().toISOString().slice(0, 10),
+    baslangic: $('o-baslangic').value || 'Oturumu doğrudan aksiyonun veya acil bir kararın ortasında başlat...',
+    sahneler: $('o-sahneler').value || 'Sahne 1: İlk gerilim / haberci\nSahne 2: Keşif ve ipucu toplama\nSahne 3: Dönüm noktası / yüzleşme',
+    sirlar: $('o-sirlar').value || '1. \n2. \n3. \n4. \n5. \n6. \n7. \n8. \n9. \n10. ',
+    npcler: $('o-npcler').value || 'NPC 1 — Amaç / Tavır\nNPC 2 — Amaç / Sır',
+    mekanlar: $('o-mekanlar').value || 'Fantastik Mekân 1 (3 duyu detayı)\nFantastik Mekân 2 (tehlike veya gizem)',
+    karsilasma: $('o-karsilasma').value || 'İlgili canavarlar: ...\nÖdül / Hazine: ...',
+  });
+  $('o-durum').textContent = 'Tembel GM 8 adım şablonu (10 sır/ipucu yuvasıyla) forma dolduruldu.';
+});
+tgmCiz();
 $('o-kopyala').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(oturumMetin(oku())); $('o-durum').textContent = 'Markdown panoya kopyalandı.'; }
   catch { $('o-durum').textContent = 'Pano izni yok; ekrandan kopyalayabilirsin.'; }

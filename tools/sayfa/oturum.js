@@ -58,6 +58,49 @@ $('oturum-form').addEventListener('submit', (e) => {
 });
 
 $('o-yeni').addEventListener('click', () => { yaz({}); $('o-durum').textContent = 'Yeni boş kâğıt açıldı.'; });
+
+// Tembel GM (Sly Flourish) 8 Adımlık Hazırlık Kontrol Listesi
+const TGM_KEY = 'rpgc.tembelgm.v1';
+const TGM_ADIM = [
+  '1. Oyuncu karakterlerini gözden geçir (hedefler, zayıflıklar)',
+  '2. Güçlü bir başlangıç sahnesi kur',
+  '3. Olası 3–5 sahneyi taslakla',
+  '4. 10 sır ve ipucu yaz (bulunabilecekleri yeri sabitleme)',
+  '5. 2–3 fantastik mekân belirle',
+  '6. Önemli NPC’lerin adını ve amacını not et',
+  '7. İlgili canavarları seç (Karşılaşma aracıyla kontrol et)',
+  '8. Hazine ve anlamlı ödülleri hazırla',
+];
+let tgmDurum = [];
+try { tgmDurum = JSON.parse(localStorage.getItem(TGM_KEY) || '[]'); } catch { tgmDurum = []; }
+function tgmCiz() {
+  const kutu = $('o-tgm-liste');
+  if (!kutu) return;
+  kutu.innerHTML = TGM_ADIM.map((ad, i) => `<label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" data-tgm="${i}"${tgmDurum[i] ? ' checked' : ''}><span>${ad}</span></label>`).join('');
+  const say = tgmDurum.filter(Boolean).length;
+  if ($('o-tgm-say')) $('o-tgm-say').textContent = `${say}/8`;
+}
+$('o-tgm-liste')?.addEventListener('change', (e) => {
+  const cb = e.target.closest('input[data-tgm]');
+  if (!cb) return;
+  tgmDurum[Number(cb.dataset.tgm)] = cb.checked;
+  try { localStorage.setItem(TGM_KEY, JSON.stringify(tgmDurum)); } catch {}
+  tgmCiz();
+});
+$('o-tgm-sablon')?.addEventListener('click', () => {
+  yaz({
+    ad: $('o-ad').value || 'Yeni Oturum — Tembel GM Planı',
+    tarih: $('o-tarih').value || new Date().toISOString().slice(0, 10),
+    baslangic: $('o-baslangic').value || 'Oturumu doğrudan aksiyonun veya acil bir kararın ortasında başlat...',
+    sahneler: $('o-sahneler').value || 'Sahne 1: İlk gerilim / haberci\nSahne 2: Keşif ve ipucu toplama\nSahne 3: Dönüm noktası / yüzleşme',
+    sirlar: $('o-sirlar').value || '1. \n2. \n3. \n4. \n5. \n6. \n7. \n8. \n9. \n10. ',
+    npcler: $('o-npcler').value || 'NPC 1 — Amaç / Tavır\nNPC 2 — Amaç / Sır',
+    mekanlar: $('o-mekanlar').value || 'Fantastik Mekân 1 (3 duyu detayı)\nFantastik Mekân 2 (tehlike veya gizem)',
+    karsilasma: $('o-karsilasma').value || 'İlgili canavarlar: ...\nÖdül / Hazine: ...',
+  });
+  $('o-durum').textContent = 'Tembel GM 8 adım şablonu (10 sır/ipucu yuvasıyla) forma dolduruldu.';
+});
+tgmCiz();
 $('o-kopyala').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(oturumMetin(oku())); $('o-durum').textContent = 'Markdown panoya kopyalandı.'; }
   catch { $('o-durum').textContent = 'Pano izni yok; ekrandan kopyalayabilirsin.'; }

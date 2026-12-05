@@ -5,27 +5,31 @@
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">Türkçe isim, han ve mekân üretici</h1>
           <p class="t-lead">Masaüstü FRP veya yazılı RP hazırlığı için tek tıkla dönemine uygun karakter adı, han/mekân atmosferi ve yerleşim söylentisi üret.</p>
-          <div class="btn-row" id="i-tur-hap" role="group" aria-label="Üretim türü hızlı seçimi" style="margin-bottom: var(--s-3);">
-            <button type="button" class="btn btn--primary" data-i-tur="karakter" aria-pressed="true">Karakter adı</button>
-            <button type="button" class="btn btn--secondary" data-i-tur="mekan" aria-pressed="false">Han / mekân</button>
+          <div class="btn-row sis-gecis" id="i-tur-hap" role="group" aria-label="Üretim türü hızlı seçimi" style="margin-bottom: var(--s-3);">
+            <button type="button" class="btn btn--primary" data-i-tur="karakter" aria-pressed="true">Karakter</button>
+            <button type="button" class="btn btn--secondary" data-i-tur="mekan" aria-pressed="false">Han / Mekân</button>
             <button type="button" class="btn btn--secondary" data-i-tur="yer" aria-pressed="false">Yerleşim</button>
+            <button type="button" class="btn btn--secondary" data-i-tur="lonca" aria-pressed="false">Lonca</button>
+            <button type="button" class="btn btn--secondary" data-i-tur="eser" aria-pressed="false">Eser / Silah</button>
           </div>
           <form id="isim-form" class="form" novalidate>
-            <div class="field"><label for="i-evren">Evren / dönem</label>
+            <div class="field"><label for="i-evren">Kültür / evren</label>
               <select id="i-evren" name="evren"></select></div>
             <div class="field"><label for="i-tur">Ne üretilsin?</label>
               <select id="i-tur" name="tur">
                 <option value="karakter">Karakter adı ve lakap</option>
                 <option value="mekan">Han / mekân ve atmosfer</option>
                 <option value="yer">Yerleşim ve söylenti</option>
+                <option value="lonca">Lonca, tarikat veya şirket</option>
+                <option value="eser">Efsanevi silah veya yadigâr</option>
               </select></div>
             <div class="field"><label for="i-adet">Adet</label>
               <select id="i-adet" name="adet">
                 <option value="5">5 öneri</option>
-                <option value="8" selected>8 öneri</option>
-                <option value="12">12 öneri</option>
+                <option value="10" selected>10 öneri</option>
+                <option value="15">15 öneri</option>
               </select></div>
-            <div class="btn-row">
+            <div class="btn-row rapor-araclar">
               <button class="btn btn--primary" type="submit">Yeni liste üret</button>
               <button class="btn btn--secondary" type="button" id="i-kopyala">Listeyi kopyala</button>
             </div>
@@ -33,6 +37,13 @@
           </form>
         </div>
         <div class="span-7">
+          <div id="i-fav-kutu" hidden style="margin-bottom:14px;padding:12px 14px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.16));background:rgba(255,255,255,.03);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <strong style="font-size:13px;">★ Favori İsimler (<span id="i-fav-say">0</span>)</strong>
+              <span style="display:inline-flex;gap:6px;"><button type="button" class="btn btn--secondary btn--sm" id="i-fav-kopya">Kopyala</button><button type="button" class="btn btn--secondary btn--sm" id="i-fav-sil">Temizle</button></span>
+            </div>
+            <div id="i-fav-liste" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          </div>
           <ul id="i-liste" class="rows" aria-live="polite"></ul>
         </div>
       </div>

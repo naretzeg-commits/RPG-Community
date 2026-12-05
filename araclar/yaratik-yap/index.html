@@ -100,12 +100,15 @@
 
 
 
+
+
+
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/yaratik-yap/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/yaratik-yap/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Özel homebrew yaratık ve statblock oluşturucu","description":"Kendi özgün yaratığını D&D 5e SRD biçiminde oluştur; bestiyer stilinde A4 yazdır, PNG kart veya .md indir.","url":"https://rpgcommunity.live/araclar/yaratik-yap/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Özel homebrew yaratık ve statblock oluşturucu","item":"https://rpgcommunity.live/araclar/yaratik-yap/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -135,7 +138,12 @@
         <div class="span-5 prose">
           <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../../bestiyer/">Bestiyer</a></p>
           <h1 id="h">Özel homebrew yaratık ve statblock oluşturucu</h1>
-          <p class="t-lead">Kendi özgün yaratığını D&amp;D 5e SRD biçiminde yaz; anında bestiyer stilinde önizle, A4 yazdır veya Obsidian (.md) indir.</p>
+          <p class="t-lead">Kendi özgün yaratığını D&amp;D 5e biçiminde yaz veya ZD matrisinden tek tıkla doldur; anında önizle, A4 yazdır veya .md indir.</p>
+          <details class="rapor-araclar" style="margin:0 0 14px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(255,255,255,.025);">
+            <summary style="cursor:pointer;font:600 13px/1.3 var(--f-sans,sans-serif);">ZD'ye Göre Hızlı Canavar Matrisi (Tek Tıkla Doldur) ▾</summary>
+            <p class="t-small muted" style="margin:6px 0 8px;">Doğaçlama yaratık için bir Zorluk (CR) seç; ZS, CP, isabet, saldırı sayısı ve 6 temel yetenek otomatik yerleşsin.</p>
+            <div id="yy-cr-matris" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          </details>
           <form id="yaratik-form" class="form" novalidate>
             <div class="field field--full"><label for="yy-ad">Varlık adı</label><input id="yy-ad" type="text" maxlength="60" value="Kül Bekçisi"></div>
             <div class="field field--full"><label for="yy-tur">Boyut, tür ve yönelim</label><input id="yy-tur" type="text" maxlength="80" value="Orta boy yapay varlık, yasal tarafsız"></div>
@@ -179,7 +187,7 @@ Köz Fırlat: Menzilli saldırı (18 m), +5 isabet, 9 (2d8) ateş hasarı.</text
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 4 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 5 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -215,11 +223,44 @@ $('yy-md').addEventListener('click', () => {
   mdIndir('homebrew-varlik.md', `# ${y.ad}\n\n~~~\n${yaratikMetin(y)}\n~~~\n`);
   $('yy-durum').textContent = 'homebrew-varlik.md indirildi.';
 });
-$('yy-png').addEventListener('click', () => {
+$('yy-png')?.addEventListener('click', () => {
   const y = oku();
   kartPngIndir({ baslik: y.ad || 'Homebrew Varlık', alt: `${y.tur} · Zorluk ${y.zorluk}`, satirlar: yaratikMetin(y).split('\n').slice(1, 9), dosyaAdi: 'homebrew-kart.png' });
   $('yy-durum').textContent = 'homebrew-kart.png indirildi.';
 });
+
+// Simple Monster Stats by CR (Tek Tıkla Doğaçlama Yaratık Matrisi)
+const CR_MATRIS = [
+  { cr: '0', tp: 10, zs: 12, cp: 4, isabet: 2, sal: 1, hasar: '1d4', guc: 8, cev: 11, day: 10, zek: 8, bil: 10, kar: 8 },
+  { cr: '1/4', tp: 50, zs: 13, cp: 12, isabet: 3, sal: 1, hasar: '1d6+1', guc: 11, cev: 13, day: 11, zek: 9, bil: 10, kar: 9 },
+  { cr: '1/2', tp: 100, zs: 13, cp: 22, isabet: 3, sal: 1, hasar: '1d8+2', guc: 12, cev: 13, day: 12, zek: 10, bil: 11, kar: 10 },
+  { cr: '1', tp: 200, zs: 14, cp: 32, isabet: 4, sal: 1, hasar: '2d6+2', guc: 14, cev: 13, day: 13, zek: 10, bil: 11, kar: 10 },
+  { cr: '2', tp: 450, zs: 14, cp: 45, isabet: 5, sal: 2, hasar: '1d8+3', guc: 15, cev: 13, day: 14, zek: 10, bil: 12, kar: 10 },
+  { cr: '3', tp: 700, zs: 15, cp: 60, isabet: 5, sal: 2, hasar: '2d6+3', guc: 16, cev: 14, day: 15, zek: 11, bil: 12, kar: 11 },
+  { cr: '5', tp: 1800, zs: 16, cp: 95, isabet: 6, sal: 2, hasar: '2d8+4', guc: 18, cev: 14, day: 16, zek: 11, bil: 13, kar: 12 },
+  { cr: '8', tp: 3900, zs: 17, cp: 135, isabet: 7, sal: 2, hasar: '3d8+4', guc: 19, cev: 15, day: 18, zek: 12, bil: 14, kar: 13 },
+  { cr: '10', tp: 5900, zs: 17, cp: 165, isabet: 8, sal: 3, hasar: '2d10+5', guc: 20, cev: 15, day: 18, zek: 14, bil: 15, kar: 14 },
+  { cr: '13', tp: 10000, zs: 18, cp: 205, isabet: 9, sal: 3, hasar: '3d10+5', guc: 21, cev: 16, day: 20, zek: 15, bil: 16, kar: 16 },
+  { cr: '17', tp: 18000, zs: 19, cp: 265, isabet: 11, sal: 3, hasar: '4d10+6', guc: 23, cev: 16, day: 22, zek: 16, bil: 17, kar: 18 },
+  { cr: '20', tp: 25000, zs: 20, cp: 320, isabet: 12, sal: 4, hasar: '4d10+7', guc: 25, cev: 17, day: 24, zek: 18, bil: 18, kar: 20 },
+];
+const matrisEl = $('yy-cr-matris');
+if (matrisEl) {
+  matrisEl.innerHTML = CR_MATRIS.map((m, i) => `<button type="button" class="btn btn--secondary btn--sm" data-crm="${i}" title="ZS ${m.zs} · CP ${m.cp} · +${m.isabet} isabet">ZD ${m.cr}</button>`).join('');
+  matrisEl.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-crm]');
+    if (!b) return;
+    const m = CR_MATRIS[Number(b.dataset.crm)];
+    $('yy-zs').value = `${m.zs} (doğal zırh)`;
+    $('yy-cp').value = `${m.cp}`;
+    $('yy-zorluk').value = `${m.cr} (${m.tp.toLocaleString('tr-TR')} TP)`;
+    $('yy-guc').value = m.guc; $('yy-cev').value = m.cev; $('yy-day').value = m.day;
+    $('yy-zek').value = m.zek; $('yy-bil').value = m.bil; $('yy-kar').value = m.kar;
+    $('yy-ey').value = `${m.sal > 1 ? `Çoklu Saldırı: Turunda ${m.sal} saldırı yapar.\n` : ''}Ana Saldırı: Yakın saldırı, +${m.isabet} isabet, (${m.hasar}) hasar.`;
+    ciz();
+    $('yy-durum').textContent = `ZD ${m.cr} temel canavar değerleri (ZS ${m.zs}, CP ${m.cp}, +${m.isabet} isabet) dolduruldu.`;
+  });
+}
 ciz();
 </script>
 <script type="module" src="../../assets/system.js"></script>

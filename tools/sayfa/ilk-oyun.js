@@ -887,11 +887,18 @@ async function aiGonder(metin) {
   const durumYaz = (m) => { if ($('ai-durum')) $('ai-durum').textContent = m; if ($('ai-sohbet-durum')) $('ai-sohbet-durum').textContent = m; };
   durumYaz('AI GM sahneyi yazıyor...');
   try {
+    const TEMPO_NOT = {
+      dengeli: 'Tempo: Dengeli keşif, diyalog ve çatışma.',
+      hikaye: 'Tempo: Hikâye ve karakter etkileşimi odaklı, dramatik ama adil.',
+      savas: 'Tempo: Taktiksel çatışma ve yüksek gerilim odaklı.',
+      gunluk: 'Tempo: Sakin han/kasaba yaşamı, zanaat ve ilişkiler odaklı.',
+    };
+    const tempoEk = `\n${TEMPO_NOT[$('ai-tempo')?.value] || TEMPO_NOT.dengeli} Başarısızlık ihtimali olan eylemlerde oyuncudan görünür ZD (5–30) ile zar iste.`;
     const sistemTalimati = sistemTalimatiKur({
       sistemId: $('ai-sistem').value,
       defter: defterOku(),
       bestiyerBaglam: $('ai-bestiyer-ek').checked ? bestiyerOzet : '',
-    });
+    }) + tempoEk;
     const yanit = await aiYanitAl({ saglayici, anahtar, workerUrl, sistemTalimati, gecmis: aiGecmis });
     aiGecmis.push({ rol: 'assistant', metin: yanit });
     aiKaydet();
@@ -913,6 +920,15 @@ $('ai-ayar-form')?.addEventListener('submit', (e) => {
   aiKaydet();
   const sis = $('ai-sistem').options[$('ai-sistem').selectedIndex]?.text || 'FRP';
   aiGonder(`Merhaba GM! ${sis} sistemiyle yeni bir macera başlatmak istiyorum. Karakterim: ${defterOku().karakter}. Bana atmosferik bir açılış sahnesi ve 3 seçenek sun.`);
+});
+
+$('ai-geri-al')?.addEventListener('click', () => {
+  if (!aiGecmis.length) return;
+  if (aiGecmis[aiGecmis.length - 1].rol === 'assistant') aiGecmis.pop();
+  if (aiGecmis.length && aiGecmis[aiGecmis.length - 1].rol === 'user') aiGecmis.pop();
+  aiKaydet();
+  aiLogCiz();
+  if ($('ai-sohbet-durum')) $('ai-sohbet-durum').textContent = 'Son tur geri alındı — farklı bir hamle deneyebilirsin.';
 });
 
 $('ai-sohbet-form')?.addEventListener('submit', (e) => {

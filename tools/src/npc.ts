@@ -628,6 +628,7 @@ export function generateDnd5eNpc(opts: Partial<NpcGeneratorOptions> = {}): Gener
     traits: roleObj.traits,
     appearance: pick(APPEARANCES),
     mannerism: pick(MANNERISMS),
+    temperament: `Sakinken ${pick(['sıcakkanlı', 'mesafeli', 'alaycı', 'sabırlı', 'meraklı', 'resmî', 'neşe dolu', 'ketum'])}, stresliyken ${pick(['aşırı korumacı', 'titiz ve sert', 'panikleyen', 'şüpheci', 'soğukkanlı ve sessiz', 'fevri', 'pazarlıkçı', 'inatçı'])}.`,
     secret: pick(SECRETS),
     plotHook: pick(PLOT_HOOKS),
     loot: pick(roleObj.lootPool),

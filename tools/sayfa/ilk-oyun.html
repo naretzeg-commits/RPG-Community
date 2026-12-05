@@ -141,8 +141,17 @@
                 <label for="ai-worker">Cloudflare Worker URL</label>
                 <input id="ai-worker" type="url" autocomplete="off" placeholder="https://rpg-ai-gm.<kullanici>.workers.dev">
               </div>
+              <div class="field field--full">
+                <label for="ai-tempo">Oyun Temposu</label>
+                <select id="ai-tempo">
+                  <option value="dengeli" selected>Dengeli (Keşif + Çatışma + Rol Yapma)</option>
+                  <option value="hikaye">Hikâye Odaklı (Derin diyalog, düşük ölüm riski)</option>
+                  <option value="savas">Savaşçı / Zorlu (Taktiksel çatışma, yüksek risk)</option>
+                  <option value="gunluk">Günlük Yaşam (Han, kasaba, sakin rol yapma)</option>
+                </select>
+              </div>
               <input type="checkbox" id="ai-bestiyer-ek" checked hidden>
-              <div class="btn-row">
+              <div class="btn-row rapor-araclar">
                 <button type="submit" class="btn btn--primary">Maceraya Başla</button>
                 <button type="button" class="btn btn--secondary" id="ai-paket-kopyala">Anahtarsız Kopyala (ChatGPT/Gemini)</button>
               </div>
@@ -159,8 +168,9 @@
         <div class="ui ui-panel" id="ai-sahne-wrap" style="max-width:960px;margin:0 auto;padding:var(--s-4);">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:var(--s-3);padding-bottom:var(--s-2);border-bottom:1px solid var(--line,rgba(241,239,236,.12));">
             <span class="t-small muted" id="ai-tur-sayac">Tam Hafıza Aktif · 0 tur</span>
-            <div class="btn-row">
-              <button type="button" class="btn btn--primary" id="ai-tam-ekran" aria-pressed="false" style="min-height:34px;padding:0 12px;font-size:13px;">⛶ Tam Ekran Sohbet</button>
+            <div class="btn-row rapor-araclar">
+              <button type="button" class="btn btn--primary" id="ai-tam-ekran" aria-pressed="false" style="min-height:34px;padding:0 12px;font-size:13px;">⛶ Tam Ekran</button>
+              <button type="button" class="btn btn--secondary" id="ai-geri-al" style="min-height:34px;padding:0 12px;font-size:13px;" title="Son oyuncu + GM turunu geri sar">↶ Son Turu Geri Al</button>
               <button type="button" class="btn btn--secondary" id="ai-tts-btn" aria-pressed="false" style="min-height:34px;padding:0 12px;font-size:13px;">Sesli: Kapalı</button>
               <button type="button" class="btn btn--secondary" id="ai-md-indir" style="min-height:34px;padding:0 12px;font-size:13px;">.md İndir</button>
               <button type="button" class="btn btn--secondary" id="ai-json-indir" style="min-height:34px;padding:0 12px;font-size:13px;">JSON</button>

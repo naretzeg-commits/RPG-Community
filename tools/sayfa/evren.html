@@ -56,6 +56,20 @@
             <button class="btn btn--secondary" type="button" id="ev-yazdir">PDF / Yazdır</button>
           </div>
           <p class="form__status rapor-araclar" role="status" id="ev-durum"></p>
+          <section class="rapor-araclar" style="margin-top:22px;padding:14px 16px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(255,255,255,.025);" aria-labelledby="ev-kart-b">
+            <h2 id="ev-kart-b" style="margin:0 0 6px;font-size:1.1rem;">Modüler Evren Kartları (<code>@etiket</code> Bağlantılı)</h2>
+            <p class="t-small muted" style="margin:0 0 10px;">Karakter, mekân, örgüt ve eşya kartları aç; not içinde <code>@KartAdı</code> yazdığında otomatik bağlantıya dönüşür.</p>
+            <div style="display:grid;grid-template-columns:1fr 140px;gap:8px;margin-bottom:8px;">
+              <div><label class="sr-only" for="ev-k-ad">Kart adı</label><input id="ev-k-ad" type="text" maxlength="50" placeholder="Kart adı (örn. Kızılhisar veya Bey Orhan)"></div>
+              <div><label class="sr-only" for="ev-k-tur">Kart türü</label><select id="ev-k-tur"><option value="Karakter">Karakter</option><option value="Mekân">Mekân</option><option value="Örgüt">Örgüt</option><option value="Eşya">Eşya</option><option value="Olay">Olay</option></select></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+              <label class="sr-only" for="ev-k-not">Kart notu</label>
+              <input id="ev-k-not" type="text" maxlength="240" placeholder="Not yaz (örn. @Kızılhisar kalesinin gizli mahzeninde saklanıyor)..." style="flex:1;">
+              <button type="button" class="btn btn--primary" id="ev-k-ekle" style="height:38px;min-height:38px;padding:0 14px;">+ Kart Ekle</button>
+            </div>
+            <div id="ev-k-liste" style="display:grid;gap:8px;" aria-live="polite"></div>
+          </section>
         </div>
       </div>
     </div>

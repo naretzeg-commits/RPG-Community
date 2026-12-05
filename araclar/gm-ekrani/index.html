@@ -100,12 +100,15 @@
 
 
 
+
+
+
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/gm-ekrani/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/gm-ekrani/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"3 panelli yatay A4 Türkçe GM ekranı","description":"D&D 5e SRD 5.1 temel tabloları (ZD, siper, eylemler, durumlar, dinlenme, ışık) tek yatay A4 sayfasında.","url":"https://rpgcommunity.live/araclar/gm-ekrani/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"3 panelli yatay A4 Türkçe GM ekranı","item":"https://rpgcommunity.live/araclar/gm-ekrani/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -147,22 +150,26 @@
         <nav class="btn-row sis-gecis rapor-araclar" aria-label="GM araçları" style="margin-bottom: var(--s-3);">
           <a class="btn btn--secondary" href="../calisma-masasi/">Çalışma Masası</a>
           <a class="btn btn--secondary" href="../oturum/">Oturum Kâğıdı</a>
+          <a class="btn btn--secondary" href="../inisiyatif/">İnisiyatif</a>
+          <a class="btn btn--secondary" href="../guvenlik/">Güvenlik</a>
           <a class="btn btn--primary" href="./" aria-current="page">GM Ekranı</a>
-          <a class="btn btn--secondary" href="../ambiyans/">Ambiyans</a>
-          <a class="btn btn--secondary" href="../zar/">Zar Atıcı</a>
         </nav>
         <h1 id="h">3 panelli yatay A4 Türkçe GM ekranı</h1>
-        <p class="t-lead">D&amp;D 5e SRD 5.1 (CC BY 4.0) kurallarının en sık bakılan tabloları tek yatay A4 sayfasında. Yazdır, üç parçaya katla ve masaya dik.</p>
-        <div class="btn-row" style="margin-top: var(--s-4); align-items: center;">
+        <p class="t-lead">D&amp;D 5e (2014 &amp; 2024) en sık bakılan kuralları tek yatay A4 sayfasında. Yazdır, üç parçaya katla ve masaya dik.</p>
+        <div class="btn-row rapor-araclar" style="margin-top: var(--s-4); align-items: center;">
           <button class="btn btn--primary" type="button" onclick="window.print()">Yatay A4 GM ekranını yazdır</button>
+          <button class="btn btn--secondary" type="button" id="gm-surum-btn" aria-pressed="true">Sürüm: 2024 (5.5e)</button>
           <button class="btn btn--secondary" type="button" data-hz-zar="1d20" data-hz-ad="GM Hızlı d20">d20 At</button>
           <button class="btn btn--secondary" type="button" data-hz-zar="1d100" data-hz-ad="GM Yüzdelik d100">d100 At</button>
           <label for="gm-ara" class="sr-only">GM ekranında kural ara</label>
-          <input id="gm-ara" type="search" autocomplete="off" placeholder="Kural ara (örn. siper, felç, düşme, ışık)..." style="max-width:300px;min-height:42px;">
+          <input id="gm-ara" type="search" autocomplete="off" placeholder="Kural ara (örn. siper, felç, düşme, ışık)..." style="max-width:260px;min-height:38px;">
         </div>
       </div>
       <article class="rapor" id="gm-rapor" style="margin-top: var(--s-5);">
-        <h2 style="font-size:1.1rem; margin-bottom:.6rem;">Türkçe SRD 5.1 GM Ekranı — 3 Panel</h2>
+        <h2 id="gm-rapor-baslik" style="font-size:1.1rem; margin-bottom:.6rem;">Türkçe D&amp;D 2024 (5.5e) GM Ekranı — 3 Panel</h2>
+        <div id="gm-2024-not" style="margin:0 0 12px;padding:8px 12px;border-radius:8px;border:1px solid #b89c72;background:rgba(154,116,56,.12);font-size:.86rem;">
+          <b>2024 (5.5e) Hızlı Farklar:</b> İyileştirme İksiri içmek <b>Bonus Eylem</b> · <b>Şaşırtma:</b> İnisiyatif zarında dezavantaj · <b>Tükenmişlik:</b> Her seviye −2 d20 testi ve −1,5 m hız (6'da ölüm) · <b>Saklan:</b> ZD 15 Gizlilik · <b>Silah Ustalığı:</b> Yarma, İtme, Yavaşlatma, Devirme vb.
+        </div>
         <div class="gm-paneller">
           <div class="gm-panel">
             <h2>Panel 1 · Zorluk ve Eylemler</h2>
@@ -210,6 +217,16 @@
       const q = katla(ara.value);
       for (const li of maddeler) li.hidden = !!q && !katla(li.textContent).includes(q);
     });
+    const surumBtn = document.getElementById('gm-surum-btn');
+    const not2024 = document.getElementById('gm-2024-not');
+    const baslik = document.getElementById('gm-rapor-baslik');
+    surumBtn?.addEventListener('click', () => {
+      const acik = surumBtn.getAttribute('aria-pressed') === 'true';
+      surumBtn.setAttribute('aria-pressed', String(!acik));
+      surumBtn.textContent = !acik ? 'Sürüm: 2024 (5.5e)' : 'Sürüm: 2014 (5e)';
+      if (not2024) not2024.hidden = acik;
+      if (baslik) baslik.textContent = !acik ? 'Türkçe D&D 2024 (5.5e) GM Ekranı — 3 Panel' : 'Türkçe SRD 5.1 (2014) GM Ekranı — 3 Panel';
+    });
   </script>
 </main>
 <footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
@@ -222,7 +239,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 4 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 5 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>

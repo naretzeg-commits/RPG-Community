@@ -100,12 +100,15 @@
 
 
 
+
+
+
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/iliski/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/iliski/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Yazılı RP ilişki ve fraksiyon matrisi","description":"Devletler ve loncalar arasındaki ittifak, ticaret, gerginlik ve savaş ilişkilerini tek listede tut ve kopyala.","url":"https://rpgcommunity.live/araclar/iliski/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Yazılı RP ilişki ve fraksiyon matrisi","item":"https://rpgcommunity.live/araclar/iliski/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -167,6 +170,16 @@
           <p class="form__status" role="status" id="il-bilgi"></p>
           <div id="il-svg" style="margin-bottom: var(--s-4);" aria-live="polite"></div>
           <ul class="rows" id="il-liste" aria-live="polite"></ul>
+          <section style="margin-top:22px;padding:14px 16px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(255,255,255,.025);" aria-labelledby="il-d100-b">
+            <h2 id="il-d100-b" style="margin:0 0 6px;font-size:1.1rem;">d100 Karakter &amp; Parti Bağları (Oturum 0)</h2>
+            <p class="t-small muted" style="margin:0 0 10px;">Oyuncu karakterlerini veya NPC'leri ilk oturumdan birbirine bağlayan rastgele hikâye kancaları.</p>
+            <div class="btn-row rapor-araclar" style="margin-bottom:10px;">
+              <button type="button" class="btn btn--primary" id="il-bag-1">1 Bağ Zarla (d100)</button>
+              <button type="button" class="btn btn--secondary" id="il-bag-4">Parti İçin 4 Bağ Üret</button>
+              <button type="button" class="btn btn--secondary" id="il-bag-kopya">Bağları Kopyala</button>
+            </div>
+            <ul class="rows" id="il-bag-liste" aria-live="polite"></ul>
+          </section>
         </div>
       </div>
     </div>
@@ -182,7 +195,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 4 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 5 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -253,6 +266,54 @@ $('il-png')?.addEventListener('click', () => {
   };
   img.src = url;
 });
+
+// d100 Karakter & Parti Bağları (Oturum 0)
+const BAGLAR = [
+  'Biriniz diğerinin hayatını eski bir pusuda kurtardı; bu borç hâlâ ödenmedi.',
+  'İkiniz aynı başarısız soygundan son anda kaçtınız ve ganimeti birlikte sakladınız.',
+  'Aynı ustanın veya loncanın çırağıydınız ama farklı nedenlerle ayrıldınız.',
+  'Birinizin cebinde diğerinin kaybettiğini sandığı bir yadigâr duruyor.',
+  'Çocuklukta aynı köyde büyüdünüz; köyün başına gelen felaketi yalnızca ikiniz biliyorsunuz.',
+  'Biriniz diğerine yüklü bir kumar veya kervan borcu ödüyor.',
+  'Aynı kişiye (veya düşmana) karşı gizli bir yemin ettiniz.',
+  'Biriniz diğerinin gerçek kimliğini veya sakladığı sırrı yanlışlıkla öğrendi.',
+  'Geçmişte rakip iki hanedanın/loncanın tarafındaydınız, şimdi zorunlu müttefiksiniz.',
+  'İkiniz de aynı kayıp akrabanın veya eski dostun izini sürüyorsunuz.',
+  'Biriniz diğerini haksız bir suçlamadan aklayıp hapisten kurtardı.',
+  'Bir handa çıkan kavgada sırt sırta dövüşüp şehirden birlikte sürüldünüz.',
+  'Aynı kehanette veya lanette ikinizin de adı geçiyor.',
+  'Biriniz diğerinin eski bir hatasını örtbas etti; ama izler yeniden ortaya çıkıyor.',
+  'Aynı haritanın iki yarısına sahipsiniz ve tek başınıza okuyamıyorsunuz.',
+  'Biriniz diğerine okuma-yazma, kılıç veya büyü temellerini öğretti.',
+  'Birlikte bir tüccara eşlik ederken saldırıya uğradınız ve yalnızca ikiniz sağ çıktınız.',
+  'Biriniz diğerinin kardeşi veya yakınıyla geçmişte gönül bağı kurdu.',
+  'İkiniz de aynı gizemli rüyayı üç gecedir üst üste görüyorsunuz.',
+  'Biriniz diğerinin bir canavara veya tuzağa yakalanmasına istemeden sebep oldu.',
+  'İkiniz de aynı yerel yöneticinin arananlar listesinde yan yana yer alıyorsunuz.',
+  'Biriniz diğerinin iyileşmesi için nadir bir iksire tüm birikimini harcadı.',
+  'Eski bir mezardan çıkardığınız mühür ikinizi birbirine bağladı.',
+  'Biriniz diğerinin sessiz koruyucusu olarak tutuldu ama henüz bunu söylemedi.',
+  'Aynı sahte kimlikle farklı şehirlerde iş çevirmişsiniz — şimdi fatura ikinize kesiliyor.',
+  'İkiniz de aynı gizli tarikatın eski bir işaretini tanıyorsunuz.',
+  'Biriniz diğerinin elindeki silahı veya zırhı kendi elleriyle dövdü/onardı.',
+  'Bir kış fırtınasında aynı mağaraya sığınıp son erzağınızı paylaştınız.',
+  'İkiniz de aynı mektubu — farklı imzalarla — aynı sabah aldınız.',
+  'Biriniz diğerine bir sır emanet etti; açılması gereken gün neredeyse geldi.',
+];
+let sonBaglar = [];
+function bagCiz(adet) {
+  const havuz = [...BAGLAR].sort(() => Math.random() - 0.5).slice(0, adet);
+  sonBaglar = havuz.map((b) => ({ no: 1 + Math.floor(Math.random() * 100), metin: b }));
+  const ul = $('il-bag-liste');
+  if (ul) ul.innerHTML = sonBaglar.map((x) => `<li><span class="rows__name">d100 · #${x.no}</span><p>${x.metin}</p></li>`).join('');
+}
+$('il-bag-1')?.addEventListener('click', () => bagCiz(1));
+$('il-bag-4')?.addEventListener('click', () => bagCiz(4));
+$('il-bag-kopya')?.addEventListener('click', async () => {
+  if (!sonBaglar.length) bagCiz(4);
+  try { await navigator.clipboard.writeText(sonBaglar.map((x) => `- (#${x.no}) ${x.metin}`).join('\n')); $('il-bilgi').textContent = 'Karakter bağları kopyalandı.'; } catch {}
+});
+bagCiz(2);
 ciz();
 </script>
 <script type="module" src="../../assets/system.js"></script>

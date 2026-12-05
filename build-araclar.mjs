@@ -77,16 +77,16 @@ const menuDuzelt = (h, dizinSayfasi) => h
     ? '<a class="nav__link" href="./" aria-current="page">Araçlar</a>' : '<a class="nav__link" href="../">Araçlar</a>')
   .replace(/<li><a href="[^"]*">Araçlar<\/a><\/li>/, dizinSayfasi ? '<li><a href="./">Araçlar</a></li>' : '<li><a href="../">Araçlar</a></li>');
 
-// ---- Hazine üretici
+// ---- Hazine üretici (Donjon tarzı çoklu yığın, sikke çarpanı ve takas/mücevher çevirimi)
 const hazineGovde = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
           <h1 id="h">D&amp;D hazine üretici</h1>
-          <p class="t-lead">Sandık ya da düşman ganimeti üret: bozuk paralar, birkaç eşya ve açıklamaları.</p>
+          <p class="t-lead">Sandık ya da düşman ganimeti üret: çoklu yığın birleştirme, sikke çarpanı, mücevher/takas malı çevirimi ve büyülü eşyalar.</p>
           <form id="hazine-form" class="form" novalidate>
             <div class="field"><label for="f-mod">Hazine türü</label>
-              <select id="f-mod" name="mode"><option value="sandik">Zindan sandığı</option><option value="dusman">Düşman ganimeti</option></select></div>
+              <select id="f-mod" name="mode"><option value="sandik">Zindan sandığı (Yığın)</option><option value="dusman">Düşman ganimeti (Bireysel)</option></select></div>
             <div class="field"><label for="f-cr">Zorluk / CR Kademesi</label>
               <select id="f-cr" name="cr">
                 <option value="1">CR 0–4 (Başlangıç)</option>
@@ -94,12 +94,38 @@ const hazineGovde = `  <section class="section page-top" aria-labelledby="h">
                 <option value="3">CR 11–16 (Yüksek — +2 / Rare)</option>
                 <option value="4">CR 17+ (Boss / Efsanevi)</option>
               </select></div>
-            <div class="field" id="f-can-alan" hidden><label for="f-can">Düşmanın can puanı (opsiyonel)</label>
+            <div class="field"><label for="f-adet">Yığın adedi (birleştir)</label>
+              <select id="f-adet" name="adet">
+                <option value="1" selected>1 yığın</option>
+                <option value="2">2 yığın birleştir</option>
+                <option value="3">3 yığın birleştir</option>
+                <option value="5">5 yığın (Ejderha Hazinesi)</option>
+              </select></div>
+            <div class="field"><label for="f-sikke">Sikke çarpanı</label>
+              <select id="f-sikke" name="sikke">
+                <option value="0">Sikke yok</option>
+                <option value="0.5">Yarım (×0.5)</option>
+                <option value="1" selected>Standart (×1)</option>
+                <option value="2">Çift (×2)</option>
+                <option value="3">Üç katı (×3)</option>
+              </select></div>
+            <div class="field field--full"><label for="f-takas">Sikkeleri mücevher / takas malına çevir</label>
+              <select id="f-takas" name="takas">
+                <option value="0" selected>Çevirme (yalnızca sikke)</option>
+                <option value="0.25">%25 mücevher ve sanat eserine çevir</option>
+                <option value="0.5">%50 mücevher ve kervan malına çevir</option>
+              </select></div>
+            <div class="field field--full" id="f-can-alan" hidden><label for="f-can">Düşmanın can puanı (opsiyonel)</label>
               <input id="f-can" name="hp" type="text" inputmode="numeric" autocomplete="off" value="120" aria-describedby="f-can-hata">
               <p class="field__error" id="f-can-hata" hidden>Can puanını sayıyla yaz, örneğin 120.</p></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Hazine üret</button></div>
+            <div class="btn-row rapor-araclar">
+              <button class="btn btn--primary" type="submit">Hazine üret</button>
+              <button class="btn btn--secondary" type="button" id="h-kopya">Kopyala</button>
+              <button class="btn btn--secondary" type="button" id="h-yazdir">A4 Yazdır</button>
+            </div>
           </form>
-          <p class="t-small muted">Altın, platin ve büyülü eşyalar seçilen CR kademesine (veya yüksek can puanlı düşmanlarda HP ölçeğine) göre dengeli üretilir.</p>
+          <p class="form__status" role="status" id="h-durum"></p>
+          <p class="t-small muted">Altın, platin, değerli taşlar ve büyülü eşyalar seçilen CR kademesine ve yığın sayısına göre dengeli üretilir.</p>
         </div>
         <div class="span-6 start-7"><div id="hazine-kart" aria-live="polite"></div></div>
       </div>
@@ -110,38 +136,86 @@ import { generateBalanced5eChestLoot, generateEnemyLootDrop, COIN_NAMES } from '
 import { terimle } from '../../assets/tools/terimler.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-function ciz(h, baslik) {
+const TAKAS_HAVUZ = [
+  ['Yontulmuş akik taşları', 10], ['Gümüş kakmalı mühür yüzüğü', 25], ['İpek kervan kumaşı topu', 25],
+  ['Koyu lâl (garnet) kesesi', 50], ['Altın kaplama şarap kadehi', 50], ['Oymalı fildişi satranç takımı', 100],
+  ['Nadir baharat ve safran sandığı', 100], ['Zümrüt işlemeli broş', 250], ['Antik hanedan mühürlü kolye', 500],
+];
+let sonMetin = '';
+function ciz(h, baslik, takasList = []) {
   const paralar = Object.entries(h.coins).filter(([, n]) => n > 0);
-  const gorsel = baslik === 'Zindan sandığı' ? '../../img/hazine-sandik.jpg' : '../../img/hazine-ganimet.jpg';
-  const gorselAlt = baslik === 'Zindan sandığı'
+  const gorsel = baslik.startsWith('Zindan') ? '../../img/hazine-sandik.jpg' : '../../img/hazine-ganimet.jpg';
+  const gorselAlt = baslik.startsWith('Zindan')
     ? 'Arthur Rackham kamu malı fantezi illüstrasyonu: hazine koruyucusu sahnesi'
     : 'Pieter van der Heyden (1558) kamu malı gravürü: para keseleri ve sandıklar mücadelesi';
+  sonMetin = [
+    '**' + baslik + '**',
+    paralar.length ? 'Paralar: ' + paralar.map(([k, n]) => n + ' ' + COIN_NAMES[k]).join(', ') : 'Para yok',
+    ...(takasList.length ? ['Değerli Taş / Takas: ' + takasList.join(', ')] : []),
+    ...(h.items.length ? ['Eşyalar:', ...h.items.map((i) => '- ' + i.name + ': ' + i.description)] : []),
+  ].join('\\n');
   $('hazine-kart').innerHTML = \`<div class="ui ui-panel statblock">
 <img class="hazine-gorsel" src="\${gorsel}" alt="\${gorselAlt}" width="800" height="450">
 <p class="statblock__name">\${esc(baslik)}</p>
 <h3>Paralar</h3>
 \${paralar.length ? \`<dl class="statblock__coins">\${paralar.map(([k, n]) => \`<div><dt>\${esc(COIN_NAMES[k])}</dt><dd>\${n}</dd></div>\`).join('')}</dl>\` : '<p>Para yok.</p>'}
+\${takasList.length ? \`<h3>Mücevher &amp; Takas Malları</h3><p>\${takasList.map((t) => esc(t)).join(' · ')}</p>\` : ''}
 <h3>Eşyalar</h3>
 \${h.items.length ? h.items.map((i) => \`<p><b>\${esc(i.name)}.</b> \${esc(i.description)}</p>\`).join('') : '<p>Eşya yok.</p>'}
 </div>\`;
 }
-const mod = $('f-mod');
-const crSel = $('f-cr');
-mod.addEventListener('change', () => { $('f-can-alan').hidden = mod.value !== 'dusman'; });
-$('hazine-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  e.stopImmediatePropagation(); // sistemin form betiği bu formu göndermeye çalışmasın
-  const crTier = Number(crSel?.value || 1);
-  const crEtiket = crSel?.options[crSel.selectedIndex]?.textContent || '';
-  if (mod.value === 'sandik') return ciz(terimle(generateBalanced5eChestLoot(crTier)), 'Zindan sandığı · ' + crEtiket);
-  const hp = Number($('f-can').value);
-  const hata = $('f-can-hata');
-  if (!Number.isFinite(hp) || hp < 1) { hata.hidden = false; $('f-can').setAttribute('aria-invalid', 'true'); $('f-can').focus(); return; }
-  hata.hidden = true; $('f-can').removeAttribute('aria-invalid');
-  const efektifTier = Math.max(crTier, hp >= 350 ? 4 : hp >= 150 ? 3 : hp >= 55 ? 2 : 1);
-  ciz(terimle(generateEnemyLootDrop(hp, efektifTier)), 'Düşman ganimeti (' + hp + ' HP)');
+function uretVeCiz() {
+  const crTier = Number($('f-cr')?.value || 1);
+  const adet = Math.max(1, Number($('f-adet')?.value || 1));
+  const sikkeCarp = Number($('f-sikke')?.value ?? 1);
+  const takasOran = Number($('f-takas')?.value || 0);
+  const crEtiket = $('f-cr')?.options[$('f-cr').selectedIndex]?.textContent || '';
+  const birlesik = { coins: { pp: 0, gp: 0, ep: 0, sp: 0, cp: 0 }, items: [] };
+  let baslik = '';
+  if ($('f-mod').value === 'sandik') {
+    for (let i = 0; i < adet; i++) {
+      const h = terimle(generateBalanced5eChestLoot(crTier));
+      for (const [k, v] of Object.entries(h.coins)) birlesik.coins[k] = (birlesik.coins[k] || 0) + v;
+      birlesik.items.push(...h.items);
+    }
+    baslik = (adet > 1 ? adet + '× Zindan sandığı · ' : 'Zindan sandığı · ') + crEtiket;
+  } else {
+    const hp = Number($('f-can').value);
+    const hata = $('f-can-hata');
+    if (!Number.isFinite(hp) || hp < 1) { hata.hidden = false; $('f-can').setAttribute('aria-invalid', 'true'); $('f-can').focus(); return; }
+    hata.hidden = true; $('f-can').removeAttribute('aria-invalid');
+    const efektifTier = Math.max(crTier, hp >= 350 ? 4 : hp >= 150 ? 3 : hp >= 55 ? 2 : 1);
+    for (let i = 0; i < adet; i++) {
+      const h = terimle(generateEnemyLootDrop(hp, efektifTier));
+      for (const [k, v] of Object.entries(h.coins)) birlesik.coins[k] = (birlesik.coins[k] || 0) + v;
+      birlesik.items.push(...h.items);
+    }
+    baslik = (adet > 1 ? adet + '× Düşman ganimeti (' : 'Düşman ganimeti (') + hp + ' HP)';
+  }
+  for (const k of Object.keys(birlesik.coins)) birlesik.coins[k] = Math.round(birlesik.coins[k] * sikkeCarp);
+  const takasList = [];
+  if (takasOran > 0 && birlesik.coins.gp >= 20) {
+    let butce = Math.floor(birlesik.coins.gp * takasOran);
+    birlesik.coins.gp -= butce;
+    while (butce >= 10 && takasList.length < 6) {
+      const uygun = TAKAS_HAVUZ.filter(([, d]) => d <= butce);
+      if (!uygun.length) break;
+      const [ad, d] = uygun[Math.floor(Math.random() * uygun.length)];
+      takasList.push(ad + ' (' + d + ' AP)');
+      butce -= d;
+    }
+    birlesik.coins.gp += butce;
+  }
+  ciz(birlesik, baslik, takasList);
+}
+$('f-mod').addEventListener('change', () => { $('f-can-alan').hidden = $('f-mod').value !== 'dusman'; });
+$('hazine-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); uretVeCiz(); });
+$('h-kopya')?.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(sonMetin); $('h-durum').textContent = 'Hazine panoya kopyalandı.'; }
+  catch { $('h-durum').textContent = 'Kopyalanamadı.'; }
 });
-ciz(terimle(generateBalanced5eChestLoot(1)), 'Zindan sandığı · CR 0–4 (Başlangıç)');
+$('h-yazdir')?.addEventListener('click', () => window.print());
+uretVeCiz();
 </script>
 `;
 mkdirSync('araclar/hazine', { recursive: true });
@@ -844,6 +918,8 @@ const YENI_ARACLAR = [
   { slug: 'kulup-kurma', baslik: 'Üniversitede veya şehrinde FRP kulübü kurma rehberi | RPG Community', aciklama: 'Sıfır bütçeyle üniversite FRP kulübü kurma adımları, ilk tanışma etkinliği akışı ve ücretsiz A4 başlangıç araçları.', og: 'FRP Kulübü Kurma Rehberi', js: false },
   { slug: 'ilk-oyun', baslik: 'FRP Dene: 5 Sistemli Oynanabilir RPG & AI GM | RPG Community', aciklama: 'FRP hiç oynamadıysan 10 dakikalık interaktif mini one-shot oynayarak d20, ZD ve rol yapma mantığını öğren; isteğe bağlı AI GM modu.', og: '10 Dakikalık İlk FRP Deneyimi', js: true },
   { slug: 'kisilik-testi', baslik: 'D&amp;D Sınıf, Alt Sınıf ve Alignment Kişilik Testi | RPG Community', aciklama: '10 gerçekçi senaryo ikilemiyle hangi D&amp;D 5e sınıfı, alt sınıfı ve alignment\'ısın öğren; linkini arkadaşınla paylaşıp parti uyumunuzu karşılaştır.', og: 'D&amp;D Kişilik ve Alignment Testi', js: true },
+  { slug: 'guvenlik', baslik: 'Oyuncu Güvenlik Destesi (Anonim Oturum 0 ve X-Kartı) | RPG Community', aciklama: '3 dakikada anonim Çizgiler ve Perdeler belirle, özel konu kartı ekle, canlı X-Kartı kullan ve A4 masa güvenlik özeti yazdır.', og: 'Oyuncu Güvenlik Destesi', js: true },
+  { slug: 'inisiyatif', baslik: 'Savaş ve İnisiyatif Takipçisi (A4 &amp; A5 Yazdırılabilir) | RPG Community', aciklama: 'D&amp;D 5e ve FRP savaşları için canlı inisiyatif sırası, ZS, CP, konsantrasyon ve durum takipçisi; tam sayfa A4 ve yarım sayfa A5 baskı.', og: 'Savaş ve İnisiyatif Takipçisi', js: true },
 ];
 
 for (const a of YENI_ARACLAR) {
@@ -1137,7 +1213,9 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
             <li><span class="rows__name"><a href="harita/">Harita üretici ve Mini-VTT</a></span><p>Zindan, han, kale, orman ve 12 mekânda kare ızgaralı savaş haritası üret; sürükle-bırak piyon ve savaş sisi, PNG indir.</p><span class="rows__value">Harita</span></li>
             <li><span class="rows__name"><a href="npc/">D&amp;D 5e NPC üretici</a></span><p>11 meslek, portre, istatistik bloğu, sır ve macera kancasıyla anında oyuncu olmayan karakter üret.</p><span class="rows__value">NPC</span></li>
             <li><span class="rows__name"><a href="hazine/">Hazine ve düşman ganimeti üretici</a></span><p>Zindan sandığı ya da can puanına göre dengeli düşman ganimeti, para ve eşya üret.</p><span class="rows__value">Hazine</span></li>
-            <li><span class="rows__name"><a href="oturum/">Tek sayfalık oturum hazırlık kâğıdı</a></span><p>Başlangıç sahnesi, NPC, karşılaşma ve ipuçlarını tek A4 kâğıdında topla.</p><span class="rows__value">Oturum</span></li>
+            <li><span class="rows__name"><a href="oturum/">Tek sayfalık oturum hazırlık kâğıdı</a></span><p>Başlangıç sahnesi, Tembel GM 8 adım, 10 sır/ipucu, NPC ve karşılaşma; tek A4.</p><span class="rows__value">Oturum</span></li>
+            <li><span class="rows__name"><a href="inisiyatif/">Savaş ve inisiyatif takipçisi</a></span><p>İnisiyatif sırası, ZS, CP, konsantrasyon ve durum takibi; A4 ve A5 baskı.</p><span class="rows__value">Savaş</span></li>
+            <li><span class="rows__name"><a href="guvenlik/">Oyuncu Güvenlik Destesi (Oturum 0)</a></span><p>Anonim Çizgiler ve Perdeler, 30 konu kartı, X-Kartı ve paylaşılabilir özet.</p><span class="rows__value">Oturum 0</span></li>
             <li><span class="rows__name"><a href="senaryolar/">Hazır Türkçe macera ve senaryo kütüphanesi</a></span><p>Cairn için açık lisanslı dört macera (İkiz Göller&#39;de Dert, Kan Olm&#39;larının Yükselişi, Tegny Ormanı Şöleni, Lockwood Konağı) Türkçe çeviriyle; A4 ve .md.</p><span class="rows__value">4 macera</span></li>
             <li><span class="rows__name"><a href="senaryo-gonder/">İçerik ve senaryo gönder</a></span><p>Senaryo, homebrew, efsane veya önerini tek tıkla doğrudan e-postayla gönder.</p><span class="rows__value">Topluluk</span></li>
             <li><span class="rows__name"><a href="karsilasma/">Karşılaşma zorluğu hesaplayıcı</a></span><p>SRD TP eşikleri, 178 bestiyer varlığı ve rastgele dengeli önerici.</p><span class="rows__value">D&amp;D 5e</span></li>
