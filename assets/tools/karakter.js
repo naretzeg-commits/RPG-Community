@@ -218,7 +218,7 @@ export function karakterHtml(k) {
   const sec = k.buyu?.secili;
   const buyuListesi = sec ? `<p><b>Hileli büyüler.</b> ${sec.hile.map((b) => `${e(b.tr)} (${e(b.en)})`).join(', ')}.</p><p><b>1. seviye büyüler.</b> ${sec.seviye1.map((b) => `${e(b.tr)} (${e(b.en)})`).join(', ')}.</p>` : (k.buyu && !k.buyu.secimVar ? `<p class="t-small muted">Bu sınıfın büyü listesi sitedeki rehberde tam değil. Büyülerini <a href="../buyuler/">büyü rehberinden</a> seç.</p>` : '');
   const saldiriSatir = (k.saldirilar || []).length
-    ? `<p><b>Saldırılar.</b> ${k.saldirilar.map((s) => `${e(s.ad)}: ${zarBtn('1d20' + isaret(s.saldiri), s.ad + ' Saldırı', isaret(s.saldiri))} · Hasar ${zarBtn(s.hasarZar + (s.hasarMod ? isaret(s.hasarMod) : ''), s.ad + ' Hasar', `${s.hasarZar}${s.hasarMod ? isaret(s.hasarMod) : ''} ${s.hasarTur}`)}${s.ustalik ? ` <span class="muted" title="${e(s.ustalik)}" style="font-size:.86em;">[${e(s.ustalik.split(':')[0])}]</span>` : ''}`).join(' · ')}</p>`
+    ? `<p><b>Saldırılar.</b> ${k.saldirilar.map((s) => `${e(s.ad)}: ${zarBtn('1d20' + isaret(s.saldiri), s.ad + ' Saldırı', isaret(s.saldiri))} · Hasar ${zarBtn(s.hasarZar + (s.hasarMod ? isaret(s.hasarMod) : ''), s.ad + ' Hasar', `${s.hasarZar}${s.hasarMod ? isaret(s.hasarMod) : ''} ${s.hasarTur}`)}${s.ustalik ? ` <span class="muted kk-ustalik" title="${e(s.ustalik)}" style="font-size:.86em;">[${e(s.ustalik.split(':')[0])}]</span>` : ''}`).join(' · ')}</p>`
     : '';
   return `${uyari}<article class="ui ui-panel statblock kk-kagit">
 <p class="statblock__name">${e(ad)}</p>

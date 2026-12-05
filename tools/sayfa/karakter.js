@@ -3,9 +3,10 @@ import { EKIPMAN, buyuSecenekleri } from '../../assets/tools/karakter-ekipman.js
 import { RENK, satirlaraBol, zeminCiz, kilimCiz, pngIndir, dosyaAdi } from '../../assets/tools/kart-ciz.js';
 
 import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
+import { oturumaAktar, linkKodla, linkCoz } from '../../assets/tools/disa-aktar.js';
 
 const $ = (id) => document.getElementById(id);
-hizliZarBagla($('kk-kart'));
+hizliZarBagla($('kk-kagit-wrap'));
 const rng = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -321,6 +322,75 @@ $('kk-tema-bar')?.addEventListener('click', (e) => {
   $('kk-kagit-wrap').dataset.tema = b.dataset.ktema;
   $('kk-tema-bar').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
 });
+
+$('kk-surum-bar')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-ksurum]');
+  if (!b) return;
+  $('kk-kagit-wrap').dataset.surum = b.dataset.ksurum;
+  $('kk-surum-bar').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $('kk-durum').textContent = b.dataset.ksurum === '2024' ? 'D&D 2024 (5.5e) modu: Silah Ustalığı etiketleri açık.' : 'D&D 2014 klasik modu etkin.';
+});
+
+// Özel Silah / Hüner / Yoldaş ekleme (localStorage)
+const OZEL_KEY = 'rpgcommunity-kk-ozel-v1';
+let ozelOge = [];
+try { const k = JSON.parse(localStorage.getItem(OZEL_KEY) || '[]'); if (Array.isArray(k)) ozelOge = k; } catch {}
+function ozelCiz() {
+  const kutu = $('kk-ozel-kagit');
+  if (!kutu) return;
+  if (!ozelOge.length || aktifSekme === 'notlar') { kutu.hidden = true; return; }
+  kutu.hidden = false;
+  kutu.innerHTML = '<b>Özel Silah, Hüner &amp; Yoldaşlar.</b> ' + ozelOge.map((o, i) => {
+    const sal = o.sal ? ` <button type="button" class="hz-chip" data-hz-zar="1d20${esc(o.sal.startsWith('+') || o.sal.startsWith('-') ? o.sal : '+' + o.sal)}" data-hz-ad="${esc(o.ad)} Saldırı">${esc(o.sal)}</button>` : '';
+    const has = o.has ? ` · Hasar <button type="button" class="hz-chip" data-hz-zar="${esc(o.has)}" data-hz-ad="${esc(o.ad)} Hasar">${esc(o.has)}</button>` : '';
+    return `<span style="display:inline-flex;align-items:center;gap:3px;margin-right:10px;">${esc(o.ad)}${sal}${has}<button type="button" class="kk-ozel-sil" data-oz-sil="${i}" title="Kaldır">×</button></span>`;
+  }).join('');
+}
+$('kk-oz-ekle')?.addEventListener('click', () => {
+  const ad = $('kk-oz-ad')?.value.trim();
+  if (!ad) return;
+  ozelOge.push({ ad, sal: $('kk-oz-sal')?.value.trim() || '', has: $('kk-oz-has')?.value.trim() || '' });
+  try { localStorage.setItem(OZEL_KEY, JSON.stringify(ozelOge)); } catch {}
+  $('kk-oz-ad').value = ''; $('kk-oz-sal').value = ''; $('kk-oz-has').value = '';
+  ozelCiz();
+});
+$('kk-ozel-kagit')?.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-oz-sil]');
+  if (!b) return;
+  ozelOge.splice(Number(b.dataset.ozSil), 1);
+  try { localStorage.setItem(OZEL_KEY, JSON.stringify(ozelOge)); } catch {}
+  ozelCiz();
+});
+ozelCiz();
+
+// Paylaşılabilir Karakter Linki (#veri=...) + Oturuma Gönder
+$('kk-link-kopya')?.addEventListener('click', async () => {
+  const paket = { ...girdi(), ozelOge, notlar: $('kk-notlar-txt')?.value || '' };
+  const url = linkKodla(paket);
+  try {
+    await navigator.clipboard.writeText(url);
+    $('kk-durum').textContent = 'Karakter paylaşım linki kopyalandı — Discord\'da GM\'e veya arkadaşlarına gönderebilirsin.';
+  } catch {
+    $('kk-durum').textContent = 'Link oluşturuldu (adres çubuğuna yazıldı).';
+    location.hash = url.split('#')[1] || '';
+  }
+});
+$('kk-oturum-gonder')?.addEventListener('click', () => {
+  if (!son) return;
+  const ozet = `${son.ad || son.sinif.ad} (${son.irk.ad} ${son.sinif.ad} Sv.${son.seviye}) · ZS ${son.zs} · CP ${canli.cp ?? son.cp}/${son.cp} · İnisiyatif ${son.inisiyatif >= 0 ? '+' : ''}${son.inisiyatif}`;
+  oturumaAktar({ alan: 'notlar', metin: ozet });
+  $('kk-durum').innerHTML = 'Oturum Kâğıdına eklendi · <a class="link" href="../oturum/">Oturum Kâğıdını aç →</a>';
+});
+const linkVeri = linkCoz();
+if (linkVeri && linkVeri.sinif) {
+  setTimeout(() => {
+    if (linkVeri.seviye) aktifSeviye = Math.max(1, Math.min(20, Number(linkVeri.seviye)));
+    if (Array.isArray(linkVeri.ozelOge)) { ozelOge = linkVeri.ozelOge; ozelCiz(); }
+    if (linkVeri.notlar && $('kk-notlar-txt')) $('kk-notlar-txt').value = linkVeri.notlar;
+    formuDoldur(linkVeri);
+    $('kk-durum').textContent = 'Paylaşılan karakter linkten yüklendi.';
+  }, 60);
+}
 
 $('kk-zar-mod')?.addEventListener('click', () => {
   const acik = $('kk-zar-mod').getAttribute('aria-pressed') === 'true';

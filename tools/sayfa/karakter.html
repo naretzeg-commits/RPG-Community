@@ -33,6 +33,13 @@
     .kk-kagit-wrap .hz-chip{background:transparent!important;border:0!important;border-bottom:1.6px dotted var(--kk-altin)!important;border-radius:0!important;padding:1px 3px!important;color:var(--kk-ink)!important;font-weight:700}
     .kk-kagit-wrap .hz-chip:hover{color:var(--kk-baslik)!important;border-bottom-color:var(--kk-baslik)!important}
     .kk-kagit-wrap.zar-kapali .hz-chip{border-bottom-color:transparent!important;pointer-events:none}
+    .kk-kagit-wrap[data-surum="2014"] .kk-ustalik{display:none}
+    .kk-ozel-ekle{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .kk-ozel-ekle input{height:28px;padding:0 8px;border-radius:6px;border:1px solid var(--kk-border);background:transparent;color:var(--kk-ink);font-size:12.5px}
+    .kk-ozel-kagit{margin-top:8px;padding-top:8px;border-top:1px dashed var(--kk-border);font-size:13.5px}
+    .kk-ozel-kagit[hidden]{display:none}
+    .kk-ozel-sil{border:0;background:transparent;color:var(--kk-muted);cursor:pointer;font-weight:700;padding:0 4px}
+    .kk-ozel-sil:hover{color:var(--kk-baslik)}
     .kk-kagit-wrap a{color:var(--kk-baslik)}
     .kk-canli{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:0 0 14px;padding:12px;border-radius:10px;background:var(--kk-card);border:1px solid var(--kk-border)}
     .kk-canli__kutu{display:grid;gap:4px;font-size:12.5px}
@@ -123,6 +130,10 @@
               <button type="button" data-ktema="mum" aria-pressed="false">Mum Işığı</button>
               <button type="button" data-ktema="karanlik" aria-pressed="false">Karanlık</button>
             </div>
+            <div class="kk-seg" role="group" aria-label="D&amp;D sürümü" id="kk-surum-bar">
+              <button type="button" data-ksurum="2024" aria-pressed="true" title="2024 (5.5e) Silah Ustalığı açık">2024</button>
+              <button type="button" data-ksurum="2014" aria-pressed="false" title="2014 klasik 5e">2014</button>
+            </div>
             <div class="kk-seg">
               <button type="button" id="kk-zar-mod" aria-pressed="true" title="Fiziksel zar kullanıyorsan kapatabilirsin">Zarlar: Açık</button>
               <label class="sr-only" for="kk-zar-ses">Zar sesi</label><select id="kk-zar-ses" style="height:26px;padding:0 6px;font-size:12px;border:0;border-radius:6px;background:rgba(255,255,255,.08);color:var(--p-ink);">
@@ -133,10 +144,11 @@
               </select>
             </div>
           </div>
-          <div class="kk-kagit-wrap" id="kk-kagit-wrap" data-tema="parsomen">
+          <div class="kk-kagit-wrap" id="kk-kagit-wrap" data-tema="parsomen" data-surum="2024">
             <div class="kk-canli" id="kk-canli" aria-label="Canlı oyun takibi"></div>
             <div class="kk-durum-bar" id="kk-durumlar" aria-label="Aktif durumlar"></div>
             <div id="kk-kart" aria-live="polite"></div>
+            <div class="kk-ozel-kagit" id="kk-ozel-kagit" hidden></div>
             <div class="kk-eko" id="kk-eko" hidden>
               <div>
                 <span class="kk-canli__b">Sikke &amp; Altın</span>
@@ -152,6 +164,15 @@
                 <div class="kk-uyum-satir"><label class="sr-only" for="kk-uy2">Uyumlanma 2</label><input type="checkbox" id="kk-uy2"><label class="sr-only" for="kk-uyt2">Eşya 2</label><input type="text" id="kk-uyt2" placeholder="Büyülü eşya 2..."></div>
                 <div class="kk-uyum-satir"><label class="sr-only" for="kk-uy3">Uyumlanma 3</label><input type="checkbox" id="kk-uy3"><label class="sr-only" for="kk-uyt3">Eşya 3</label><input type="text" id="kk-uyt3" placeholder="Büyülü eşya 3..."></div>
               </div>
+              <div style="grid-column:1 / -1;">
+                <span class="kk-canli__b">Özel Silah · Hüner (Feat) · Yoldaş Ekle</span>
+                <div class="kk-ozel-ekle">
+                  <label class="sr-only" for="kk-oz-ad">Ad</label><input type="text" id="kk-oz-ad" placeholder="Örn. +1 Alevli Kılıç veya Baykuş Yoldaş" style="flex:2 1 160px;">
+                  <label class="sr-only" for="kk-oz-sal">Saldırı bonusu</label><input type="text" id="kk-oz-sal" placeholder="+6 (isteğe bağlı)" style="width:92px;">
+                  <label class="sr-only" for="kk-oz-has">Hasar zarı</label><input type="text" id="kk-oz-has" placeholder="1d8+4" style="width:82px;">
+                  <button type="button" class="kk-canli__btn" id="kk-oz-ekle">+ Ekle</button>
+                </div>
+              </div>
             </div>
             <div id="kk-sekme-notlar" hidden>
               <label class="kk-canli__b" for="kk-notlar-txt" style="display:block;margin:0 0 6px;">Oturum Notları, Görünüş &amp; Geçmiş</label>
@@ -161,6 +182,8 @@
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--primary" type="button" id="kk-savas-turu">Savaş Turu Dene</button>
             <button class="btn btn--secondary" type="button" id="kk-onizle">Tam Ekran Kâğıt</button>
+            <button class="btn btn--secondary" type="button" id="kk-link-kopya">Linki Kopyala</button>
+            <button class="btn btn--secondary" type="button" id="kk-oturum-gonder">Oturuma Gönder</button>
             <button class="btn btn--secondary" type="button" id="kk-yazdir-sb">A4 S/B (Kalem Kutulu)</button>
             <button class="btn btn--secondary" type="button" id="kk-yazdir">A4 Parşömen PDF</button>
             <button class="btn btn--secondary" type="button" id="kk-ai-oyna">AI Roleplay'de Oyna</button>
