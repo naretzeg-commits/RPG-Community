@@ -226,7 +226,7 @@ function sonHesapla(sisId) {
   if (sisId === 'vampire') {
     if (karanlik) return { tip: 'Karanlık Son · Canavar Uyandı', unvan: 'Kanlı Şafak', yazi: 'Maskeli Balo bu gece kıl payı ayakta kaldı ama içindeki Açlık artık fısıldamıyor — haykırıyor. Şehirde adını duyanlar sokağını değiştirecek.' };
     if (bayraklar.has('prensBorcu')) return { tip: "Siyasi Son · Prens'in Borçlusu", unvan: 'Saray Piyonu', yazi: "Fotoğraflar yok edildi ve şafak güvenle geldi. Ama Prens'e verdiğin kan borcu bir sonraki gecede seni çok daha tehlikeli bir masaya çağıracak." };
-    if (altin) return { tip: 'Altın Son · Kusursuz Maskeli Balo', unvan: 'Gecenin Efendisi', yazi: 'Ne bir damla gereksiz kan, ne tek bir iz! Gazeteci güvende, kart elinde ve Beyoğlu gecesi tamamen senin kontrolünde.' };
+    if (altin) return { tip: 'Altın Son · İz Bırakmadan', unvan: 'Gecenin Efendisi', yazi: 'Ne bir damla gereksiz kan, ne tek bir iz! Gazeteci güvende, kart elinde ve Beyoğlu gecesi tamamen senin kontrolünde.' };
     return { tip: 'Gölge Son · Sessiz Kurtuluş', unvan: 'Gece Yürüyeni', yazi: 'Zorlu bir geceyi atlatıp şafaktan önce sığınağına ulaştın. Sırların şimdilik güvende.' };
   }
   if (karanlik) return { tip: 'Karanlık Son · Ağır Bedel', unvan: 'Yaralı Kurtulan', yazi: 'Hayatta kaldın ama bu gece izini bıraktı. Verilen kararların bedeli bir sonraki macerada karşına yeniden çıkacak.' };

@@ -106,7 +106,7 @@ $('pf-sim')?.addEventListener('click', (e) => {
     mapSayac = Math.min(2, mapSayac + 1);
     adimCiz();
     const log = $('pf-map-log');
-    if (log) log.innerHTML = `<b>Saldırı sonucu:</b> d20(<b>${z}</b>) + 7 ${ceza < 0 ? ceza : ''} = <b>${top}</b> (vs ZS 16) → <b>${sonuc}</b>`;
+    if (log) log.innerHTML = `<b>Saldırı sonucu:</b> Zar <b>${z}</b> + 7${ceza < 0 ? ` ${ceza}` : ''} = <b>${top}</b> (Zırh Sınıfı 16) → <b>${sonuc}</b>`;
     return;
   }
   const kb = e.target.closest('[data-kb]');
@@ -117,14 +117,14 @@ $('pf-sim')?.addEventListener('click', (e) => {
     const top = z + bonus;
     let deg = top >= 25 ? 3 : top >= 15 ? 2 : top > 5 ? 1 : 0;
     let not = '';
-    if (z === 20 && deg < 3) { deg++; not = ' (Doğal 20 dereceyi 1 yükseltti!)'; }
-    if (z === 1 && deg > 0) { deg--; not = ' (Doğal 1 dereceyi 1 düşürdü!)'; }
+    if (z === 20 && deg < 3) { deg++; not = ' (Zarda 20 geldiği için sonuç bir kademe yükseldi!)'; }
+    if (z === 1 && deg > 0) { deg--; not = ' (Zarda 1 geldiği için sonuç bir kademe düştü!)'; }
     const etiketler = ['Kritik Başarısızlık', 'Başarısızlık', 'Başarı', 'KRİTİK BAŞARI!'];
     const sol = Math.max(4, Math.min(96, Math.round((top / 30) * 100)));
     const pin = $('pf-pin');
     if (pin) { pin.style.left = sol + '%'; pin.style.opacity = '1'; }
     const log = $('pf-k-log');
-    if (log) log.innerHTML = `d20(<b>${z}</b>) + ${bonus} = <b>${top}</b> (vs ZD 15) → <b>${etiketler[deg]}</b>${not}`;
+    if (log) log.innerHTML = `Zar <b>${z}</b> + ${bonus} = <b>${top}</b> (Zorluk 15) → <b>${etiketler[deg]}</b>${not}`;
     return;
   }
   if (e.target.closest('[data-kusat]')) { kusatmaAktif = !kusatmaAktif; adimCiz(); return; }
@@ -134,7 +134,7 @@ $('pf-sim')?.addEventListener('click', (e) => {
     const top = z + 7;
     const sonuc = top >= zs + 10 ? 'KRİTİK BAŞARI!' : top >= zs ? 'İsabet!' : 'Iskaladı!';
     const log = $('pf-kusat-log');
-    if (log) log.innerHTML = `d20(<b>${z}</b>) + 7 = <b>${top}</b> (vs ZS ${zs}) → <b>${sonuc}</b>${kusatmaAktif && top >= 14 && top < 16 ? ' — Kuşatma olmasaydı ıskalayacaktın!' : kusatmaAktif && top >= 24 && top < 26 ? ' — Kuşatma sayesinde KRİTİK oldu!' : ''}`;
+    if (log) log.innerHTML = `Zar <b>${z}</b> + 7 = <b>${top}</b> (Zırh Sınıfı ${zs}) → <b>${sonuc}</b>${kusatmaAktif && top >= 14 && top < 16 ? ' — Kuşatma olmasaydı ıskalayacaktın!' : kusatmaAktif && top >= 24 && top < 26 ? ' — Kuşatma sayesinde KRİTİK oldu!' : ''}`;
   }
 });
 adimCiz();
@@ -144,10 +144,10 @@ const ORNEK_U = (t) => {
   const k = t.en.toLowerCase();
   if (k.includes('three-action')) return 'Örnek: Turunda 1 eylemle düşmana yürü (◆), 1 eylemle saldır (◆), 3. eylemle kalkanını kaldır (◆).';
   if (k.includes('multiple attack')) return 'Örnek: 1. kılıç darbesi +7, 2. darbe +2 (-5), 3. darbe -3 (-10) ile atılır.';
-  if (k.includes('four degrees') || k.includes('natural')) return 'Örnek: ZD 15 olan bir testte 25 atarsan Doğal 20 gelmese bile Kritik Başarı sayılır.';
-  if (k.includes('off-guard')) return 'Örnek: İki oyuncu bir orc\'u karşıt taraflardan kuşattığında orc Savunmasız olur ve ZS\'si 2 düşer.';
+  if (k.includes('four degrees') || k.includes('natural')) return 'Örnek: Zorluğu 15 olan bir denemede toplamda 25\'e ulaşırsan zarda 20 gelmese bile Kritik Başarı sayılır.';
+  if (k.includes('off-guard')) return 'Örnek: İki oyuncu bir düşmanı karşıt taraflardan kuşattığında düşman Savunmasız kalır ve Zırh Sınıfı 2 düşer.';
   if (k.includes('hero point')) return 'Örnek: Kritik bir kurtarma zarında 2 attığında 1 Kahramanlık Puanı harcayıp zarı baştan atarsın.';
-  if (k.includes('medicine') || k.includes('treat')) return 'Örnek: Savaştan sonra 10 dakikalık molada Tıp testi (ZD 15) ile müttefikine 2d8 can iyileştirirsin.';
+  if (k.includes('medicine') || k.includes('treat')) return 'Örnek: Savaştan sonra 10 dakikalık molada Tıp denemesiyle (Zorluk 15) takım arkadaşının 2d8 canını yenilersin.';
   return `Masada kullanım: "${t.tr}" (${t.en}) kuralı devreye girdiğinde ${t.aciklama.charAt(0).toLowerCase() + t.aciklama.slice(1)}`;
 };
 
