@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-06T23:09:32.583Z",
+  "guncelleme": "2026-12-06T23:13:51.868Z",
   "etkinlikler": [
     {
       "id": "fabisad-ortaklik-2026",
@@ -282,6 +282,26 @@
   ],
   "videolar": [
     {
+      "id": "AgAIAJksTFc",
+      "baslik": "Warhammer Slums of Estalia 7.Bölüm RPG/FRP",
+      "kanal": "NeonateRPG",
+      "kanalId": "neonaterpg",
+      "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
+      "url": "https://www.youtube.com/watch?v=AgAIAJksTFc",
+      "kapak": "https://i.ytimg.com/vi/AgAIAJksTFc/hqdefault.jpg",
+      "tarih": "2026-12-06T19:36:31.000Z"
+    },
+    {
+      "id": "IQ5h7m2Z2yI",
+      "baslik": "Portus Griseus | Grayhaven #11 D&D 5.5e",
+      "kanal": "Blazedyr",
+      "kanalId": "blazedyr",
+      "kanalUrl": "https://www.youtube.com/channel/UCWgYHvvUazJkbK_VnyU4NUQ",
+      "url": "https://www.youtube.com/watch?v=IQ5h7m2Z2yI",
+      "kapak": "https://i.ytimg.com/vi/IQ5h7m2Z2yI/hqdefault.jpg",
+      "tarih": "2026-12-06T17:22:51.000Z"
+    },
+    {
       "id": "U1nbDFPApsM",
       "baslik": "Elder Scrolls Evreninde DND OYNAMAK! Birlikte Supplement yazıyoruz | Bölüm 1: Irklar",
       "kanal": "Help Action",
@@ -292,14 +312,14 @@
       "tarih": "2026-12-06T13:56:03.000Z"
     },
     {
-      "id": "zUUn3YSUKSA",
-      "baslik": "Bazı oyuncular ve KEÇİ İNATLARI",
-      "kanal": "Help Action",
-      "kanalId": "help-action",
-      "kanalUrl": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q",
-      "url": "https://www.youtube.com/watch?v=zUUn3YSUKSA",
-      "kapak": "https://i.ytimg.com/vi/zUUn3YSUKSA/hqdefault.jpg",
-      "tarih": "2026-12-06T13:23:35.000Z"
+      "id": "HwxVqJr3T9Y",
+      "baslik": "EFSANE CUMARTESİ BÖLÜM #1 - Waterdeep Dragon Heist (Türkçe Dnd)",
+      "kanal": "SayginSS",
+      "kanalId": "sayginss",
+      "kanalUrl": "https://www.youtube.com/channel/UCwpyNZAmVJcVuKbZPYG8IUA",
+      "url": "https://www.youtube.com/watch?v=HwxVqJr3T9Y",
+      "kapak": "https://i.ytimg.com/vi/HwxVqJr3T9Y/hqdefault.jpg",
+      "tarih": "2026-12-06T01:39:23.000Z"
     },
     {
       "id": "7Sxliji-AAI",
@@ -322,14 +342,24 @@
       "tarih": "2026-12-05T09:16:12.000Z"
     },
     {
-      "id": "O7KZatonjfU",
-      "baslik": "Divinity Yanında BG3 Çizgisel mi Kalacak?",
-      "kanal": "Charisma Check",
-      "kanalId": "charisma-check",
-      "kanalUrl": "https://www.youtube.com/channel/UCTH8zKy08VOKEax7R1tU8Eg",
-      "url": "https://www.youtube.com/watch?v=O7KZatonjfU",
-      "kapak": "https://i.ytimg.com/vi/O7KZatonjfU/hqdefault.jpg",
-      "tarih": "2026-12-05T07:32:18.000Z"
+      "id": "DbEODPDbXc4",
+      "baslik": "FRP - Trama - Fantastiko - 1. Bölüm",
+      "kanal": "Seyirci Notları",
+      "kanalId": "seyirci-notlari",
+      "kanalUrl": "https://www.youtube.com/channel/UC4aAZtEHwUENxB8yW35zrDQ",
+      "url": "https://www.youtube.com/watch?v=DbEODPDbXc4",
+      "kapak": "https://i.ytimg.com/vi/DbEODPDbXc4/hqdefault.jpg",
+      "tarih": "2026-12-05T08:27:47.000Z"
+    },
+    {
+      "id": "DcSpvYrxue0",
+      "baslik": "Kırık Taç DnD 5.5e 1.bölüm",
+      "kanal": "SanatAyısı FRP",
+      "kanalId": "sanatayisi-frp",
+      "kanalUrl": "https://www.youtube.com/channel/UCagoRQNjT3VbRBfzWJzB1wA",
+      "url": "https://www.youtube.com/watch?v=DcSpvYrxue0",
+      "kapak": "https://i.ytimg.com/vi/DcSpvYrxue0/hqdefault.jpg",
+      "tarih": "2026-12-04T23:43:17.000Z"
     },
     {
       "id": "nly3KQcZiyE",
@@ -340,6 +370,16 @@
       "url": "https://www.youtube.com/watch?v=nly3KQcZiyE",
       "kapak": "https://i.ytimg.com/vi/nly3KQcZiyE/hqdefault.jpg",
       "tarih": "2026-12-04T17:15:25.000Z"
+    },
+    {
+      "id": "zxIIddzt7Cw",
+      "baslik": "Sızma Planı! | Tartaria: Yeni Sefer | S1 B15",
+      "kanal": "Roll 101",
+      "kanalId": "roll-101",
+      "kanalUrl": "https://www.youtube.com/channel/UCSNlV2pVWLk7CdIay-khwgw",
+      "url": "https://www.youtube.com/watch?v=zxIIddzt7Cw",
+      "kapak": "https://i.ytimg.com/vi/zxIIddzt7Cw/hqdefault.jpg",
+      "tarih": "2026-12-04T17:10:05.000Z"
     },
     {
       "id": "GvjAW3mTGFU",
@@ -372,16 +412,6 @@
       "tarih": "2026-12-04T15:00:14.000Z"
     },
     {
-      "id": "8KPnPXWlbqE",
-      "baslik": "Uzun Gecede Handan Kaçtık… ve Cadının Kulübesine Düştük 🕯️ | Tutulma Prolog | D&D Türkçe FRP",
-      "kanal": "Hibernia",
-      "kanalId": "hibernia",
-      "kanalUrl": "https://www.youtube.com/channel/UCBulGxjbj08hfbKJHuo8AoA",
-      "url": "https://www.youtube.com/watch?v=8KPnPXWlbqE",
-      "kapak": "https://i.ytimg.com/vi/8KPnPXWlbqE/hqdefault.jpg",
-      "tarih": "2026-12-04T14:00:01.000Z"
-    },
-    {
       "id": "0Ep8IoCmL30",
       "baslik": "Yayının Adı Yok| Kyphlos Kıskacı S3B33 | Kyphlos Kıskacı Canlı D&D Dizisi",
       "kanal": "Gezginler Kulübü",
@@ -402,34 +432,14 @@
       "tarih": "2026-12-03T15:00:10.000Z"
     },
     {
-      "id": "E7pUvopU4BA",
-      "baslik": "Vampire: The Masquerade (Dark Ages)- Hedeby Geceleri -S1B5- Alameşe'nin Yeni Efendileri (FRP Türkçe)",
-      "kanal": "Takım Elbiseli St",
-      "kanalId": "takim-elbiseli-st",
-      "kanalUrl": "https://www.youtube.com/channel/UCruuaPBu4Vbz-fRM2_Kkofg",
-      "url": "https://www.youtube.com/watch?v=E7pUvopU4BA",
-      "kapak": "https://i.ytimg.com/vi/E7pUvopU4BA/hqdefault.jpg",
-      "tarih": "2026-12-03T09:00:16.000Z"
-    },
-    {
-      "id": "dZ2wisfULzM",
-      "baslik": "ODADA BİRİ VAR | B40 | DIE VECNA DIE",
-      "kanal": "FRP Oynuyoruz",
-      "kanalId": "frp-oynuyoruz",
-      "kanalUrl": "https://www.youtube.com/channel/UCg3ehhLXkW3nFxIMbrqpDyA",
-      "url": "https://www.youtube.com/watch?v=dZ2wisfULzM",
-      "kapak": "https://i.ytimg.com/vi/dZ2wisfULzM/hqdefault.jpg",
-      "tarih": "2026-12-02T15:00:31.000Z"
-    },
-    {
-      "id": "TpKmQijHSfY",
-      "baslik": "Baldurs Gate de araba kazası",
-      "kanal": "PurpleGob",
-      "kanalId": "purplegob",
-      "kanalUrl": "https://www.youtube.com/channel/UCVh50vH1XuIMG5Ob8Ps8QCA",
-      "url": "https://www.youtube.com/watch?v=TpKmQijHSfY",
-      "kapak": "https://i.ytimg.com/vi/TpKmQijHSfY/hqdefault.jpg",
-      "tarih": "2026-12-02T13:15:34.000Z"
+      "id": "gQsvdIT1RcM",
+      "baslik": "Eversundered Aurenia: The Exodus of Stars - Part 3 | Türkçe D&D One-Shot",
+      "kanal": "Pembroll Adventures",
+      "kanalId": "pembroll-adventures",
+      "kanalUrl": "https://www.youtube.com/channel/UCPt_pYmYI-C4qhxGQn3Vl4g",
+      "url": "https://www.youtube.com/watch?v=gQsvdIT1RcM",
+      "kapak": "https://i.ytimg.com/vi/gQsvdIT1RcM/hqdefault.jpg",
+      "tarih": "2026-12-03T09:00:08.000Z"
     },
     {
       "id": "op2-4WO3yVY",
@@ -442,14 +452,14 @@
       "tarih": "2026-12-01T15:00:25.000Z"
     },
     {
-      "id": "_OR3yoH9SNw",
-      "baslik": "Cahr Kalesi - D&D - Son Adım - Act 3 - Bölüm 3",
-      "kanal": "alpisala D&D",
-      "kanalId": "alpisala-dnd",
-      "kanalUrl": "https://www.youtube.com/channel/UCRiWkR_15KTfHYl_8yCXyuw",
-      "url": "https://www.youtube.com/watch?v=_OR3yoH9SNw",
-      "kapak": "https://i.ytimg.com/vi/_OR3yoH9SNw/hqdefault.jpg",
-      "tarih": "2026-11-30T15:00:03.000Z"
+      "id": "wKmIxK_xFSU",
+      "baslik": "Modern D&D’nin Unuttuğu İki Zar: Tepki ve Moral",
+      "kanal": "Savaş Masası",
+      "kanalId": "savas-masasi",
+      "kanalUrl": "https://www.youtube.com/channel/UC8r3aBLL_cjJ_WQI8lGD0-w",
+      "url": "https://www.youtube.com/watch?v=wKmIxK_xFSU",
+      "kapak": "https://i.ytimg.com/vi/wKmIxK_xFSU/hqdefault.jpg",
+      "tarih": "2026-11-30T20:19:27.000Z"
     },
     {
       "id": "-A4avw4XtrE",
@@ -462,16 +472,6 @@
       "tarih": "2026-11-28T08:34:02.000Z"
     },
     {
-      "id": "Xviq4Wg7ynI",
-      "baslik": "🩸 Kan ve Kontrat #27: Kuzgunun Borcu | D&D 5e Türkçe FRP",
-      "kanal": "Leyami",
-      "kanalId": "leyami",
-      "kanalUrl": "https://www.youtube.com/channel/UCyBOc-aau0_9rMjU75edaAQ",
-      "url": "https://www.youtube.com/watch?v=Xviq4Wg7ynI",
-      "kapak": "https://i.ytimg.com/vi/Xviq4Wg7ynI/hqdefault.jpg",
-      "tarih": "2026-11-27T15:47:41.000Z"
-    },
-    {
       "id": "qwNa0EsXdew",
       "baslik": "Lord Azher Bull? | Yeni Dünya 2. Sezon 2. Bölüm | Türkçe D&D 5e",
       "kanal": "FRP Sever",
@@ -480,10 +480,30 @@
       "url": "https://www.youtube.com/watch?v=qwNa0EsXdew",
       "kapak": "https://i.ytimg.com/vi/qwNa0EsXdew/hqdefault.jpg",
       "tarih": "2026-11-27T13:51:32.000Z"
+    },
+    {
+      "id": "PYdOvvkzCRs",
+      "baslik": "KAMUYA AÇIK TASAVVUR - DİSİPLİNSİZ FRPCİLER, FRPCİLİK",
+      "kanal": "Bajur",
+      "kanalId": "bajur",
+      "kanalUrl": "https://www.youtube.com/channel/UCAXSAv-wpdAGpZF9bX-W1kQ",
+      "url": "https://www.youtube.com/watch?v=PYdOvvkzCRs",
+      "kapak": "https://i.ytimg.com/vi/PYdOvvkzCRs/hqdefault.jpg",
+      "tarih": "2026-11-25T07:00:27.000Z"
+    },
+    {
+      "id": "qMlj1eqIfTg",
+      "baslik": "FRP | 2. Bölüm 2. Parça | The Second Voyage",
+      "kanal": "DM4DnD",
+      "kanalId": "dm4dnd",
+      "kanalUrl": "https://www.youtube.com/channel/UCIKLc25O7OY3bxP68OtloaA",
+      "url": "https://www.youtube.com/watch?v=qMlj1eqIfTg",
+      "kapak": "https://i.ytimg.com/vi/qMlj1eqIfTg/hqdefault.jpg",
+      "tarih": "2026-11-24T18:30:10.000Z"
     }
   ],
   "kaynakSayisi": {
     "web": 3,
-    "youtube": 12
+    "youtube": 22
   }
 }

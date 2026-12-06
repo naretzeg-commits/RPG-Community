@@ -6,7 +6,8 @@ const manuelEtkinlikler = JSON.parse(readFileSync('data/bulten-etkinlikler.json'
 
 const SIMDI = Date.now();
 const GUN_MS = 24 * 60 * 60 * 1000;
-const VIDEO_MAX_GUN = 10;   // Yalnızca bu haftanın (<=10 gün) bağımsız Türkçe FRP videoları
+const VIDEO_MAX_GUN = 14;   // Yalnızca son 2 haftanın bağımsız Türkçe FRP videoları
+const FRP_VIDEO_RE = /(?:frp|d&d|dnd|dungeons|pathfinder|cthulhu|vampire|vtm|daggerheart|ttrpg|müryo|masaüstü|rol yapma|zindan|one[\s-]?shot|kampanya|dungeon master|dm|warhammer|cyberpunk red|world of darkness)/i;
 const HABER_MAX_GUN = 14;   // Yalnızca son 2 haftanın haberleri
 
 const ENTITIES = {
@@ -122,8 +123,10 @@ function youtubeOku(xml, kanal) {
     const baslik = temizle(tagAl(b, 'title'), 140);
     const ts = tarihMs(tagAl(b, 'published') || tagAl(b, 'updated'));
     if (!vid || !/^[a-zA-Z0-9_-]{8,16}$/.test(vid) || !baslik || !ts) continue;
-    // Kesin haftalık filtre: 10 günden eski videoları ASLA ekleme
+    // Kesin haftalık filtre: 14 günden eski videoları ASLA ekleme
     if ((SIMDI - ts) > VIDEO_MAX_GUN * GUN_MS) continue;
+    // Karma kanallarda yalnızca gerçek FRP/TTRPG başlıklarını al
+    if (kanal.frpFiltre && !FRP_VIDEO_RE.test(baslik)) continue;
     items.push({
       id: vid,
       baslik,
