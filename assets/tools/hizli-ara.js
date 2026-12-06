@@ -1,4 +1,4 @@
-import { bulutHesapBaslat } from "./bulut-hesap.js?v=2";
+import { bulutHesapBaslat } from "./bulut-hesap.js?v=3";
 import "./kisalt.js";
 import "./canta.js";
 // Site geneli hızlı arama (Ctrl+K + Enter ile /araclar/ara/), güneş/ay tema geçişi, sağ alt erişilebilirlik düğmesi ve Discord rozeti.
@@ -37,7 +37,11 @@ for (const a of document.querySelectorAll('a.btn[href*="discord.gg"]')) {
 // 2b. Üst menüde Bülten bağlantısı yoksa Duyurular'ın yanına ekle (tüm alt sayfalar)
 (() => {
   const navLinks = document.querySelector('.nav__links');
-  if (!navLinks || navLinks.querySelector('a[href*="bulten/"]')) return;
+  if (!navLinks) return;
+  const zatenVar = Array.from(navLinks.querySelectorAll('a')).some(
+    (x) => /\/bulten\/?$/i.test(x.pathname || '') || x.textContent.trim().toLocaleLowerCase('tr') === 'bülten',
+  );
+  if (zatenVar) return;
   const duyuruItem = navLinks.querySelector('a[href*="duyurular/"]')?.closest('.nav__item');
   const item = document.createElement('div');
   item.className = 'nav__item';

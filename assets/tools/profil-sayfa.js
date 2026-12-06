@@ -36,6 +36,9 @@ function profilCiz(user) {
   const avSrc = ozelAv || (/^https:\/\//.test(meta.avatar_url || '') ? meta.avatar_url : '');
   if (avSrc) {
     av.innerHTML = `<img src="${esc(avSrc)}" alt="" style="width:100%;height:100%;border-radius:999px;object-fit:cover;">`;
+    av.querySelector('img')?.addEventListener('error', () => {
+      av.textContent = ad.trim().charAt(0).toUpperCase() || 'R';
+    }, { once: true });
   } else {
     av.textContent = ad.trim().charAt(0).toUpperCase() || 'R';
   }

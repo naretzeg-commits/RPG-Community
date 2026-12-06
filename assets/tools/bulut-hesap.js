@@ -722,6 +722,16 @@ export async function oyuncuKartiPngIndir() {
   durumYaz('✓ Koleksiyonluk oyuncu kartın PNG (1200×630) olarak indirildi.');
 }
 
+function kirikAvatarKoru(kapsayici) {
+  if (!kapsayici) return;
+  const img = kapsayici.querySelector('img');
+  if (!img) return;
+  img.addEventListener('error', () => {
+    img.insertAdjacentHTML('afterend', USER_SVG);
+    img.remove();
+  }, { once: true });
+}
+
 function navGuncelle() {
   if (!navBtn) return;
   const mobilAyarla = (html, etiket) => {
@@ -729,6 +739,7 @@ function navGuncelle() {
     mobilNavBtn.innerHTML = html;
     mobilNavBtn.setAttribute('aria-label', etiket);
     mobilNavBtn.title = etiket;
+    kirikAvatarKoru(mobilNavBtn);
   };
   if (!kullanici) {
     const ozet = okuJson('rpgc-oturum-ozet-v1', null);
@@ -736,6 +747,7 @@ function navGuncelle() {
       const av = /^https:\/\//.test(ozet.avatar || '') ? `<img src="${esc(ozet.avatar)}" alt="" width="22" height="22">` : USER_SVG;
       navBtn.innerHTML = `${av}<span>${esc(String(ozet.ad).slice(0, 16))}</span>`;
       navBtn.setAttribute('aria-label', ozet.ad + ' · Oyuncu profili');
+      kirikAvatarKoru(navBtn);
       mobilAyarla(av, ozet.ad + ' · Oyuncu profili');
       return;
     }
@@ -753,6 +765,7 @@ function navGuncelle() {
   const avatar = avatarUrl ? `<img src="${esc(avatarUrl)}" alt="" width="22" height="22">` : USER_SVG;
   navBtn.innerHTML = `${avatar}<span>${esc(ad.slice(0, 16))}</span>`;
   navBtn.setAttribute('aria-label', ad + ' · Oyuncu profili');
+  kirikAvatarKoru(navBtn);
   mobilAyarla(avatar, ad + ' · Oyuncu profili');
 }
 
@@ -813,6 +826,7 @@ function modalCiz() {
       <button type="button" class="bh-tehlike" data-bh-act="hesap-sil">Hesabımı Sil</button>
     </div>
     <p class="bh-durum" id="bh-durum" role="status">Değişikliklerin oturum açıkken otomatik buluta eşitlenir.</p>`;
+  kirikAvatarKoru(ic.querySelector('.bh-profil'));
 }
 
 function modalKur() {
