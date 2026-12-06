@@ -28,7 +28,47 @@
       "izinli": false,
       "site": "https://kayiprihtim.com/",
       "rss": "https://kayiprihtim.com/feed/",
-      "limit": 8
+      "limit": 6
+    },
+    {
+      "id": "bilimkurgu-kulubu",
+      "ad": "Bilimkurgu Kulübü",
+      "tur": "Topluluk",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://bilimkurgukulubu.com/",
+      "rss": "https://bilimkurgukulubu.com/feed/",
+      "limit": 5
+    },
+    {
+      "id": "yerli-bilimkurgu",
+      "ad": "Yerli Bilimkurgu Yükseliyor",
+      "tur": "Topluluk",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://yerlibilimkurguyukseliyor.com/",
+      "rss": "https://yerlibilimkurguyukseliyor.com/feed/",
+      "limit": 4
+    },
+    {
+      "id": "fantastik-canavarlar",
+      "ad": "Fantastik Canavarlar",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://fantastikcanavarlar.com/",
+      "rss": "https://fantastikcanavarlar.com/feed/",
+      "limit": 4
+    },
+    {
+      "id": "ozgen-berkol",
+      "ad": "Özgen Berkol Kütüphanesi",
+      "tur": "Dernek",
+      "sehir": "İstanbul",
+      "izinli": false,
+      "site": "https://ozgenberkoldogan.com/",
+      "rss": "https://ozgenberkoldogan.com/feed/",
+      "limit": 3
     }
   ],
   "youtube": [
