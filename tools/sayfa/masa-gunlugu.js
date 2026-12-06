@@ -34,7 +34,7 @@ $('mg-kopya').addEventListener('click', async () => {
 });
 $('mg-indir').addEventListener('click', () => {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([metin], { type: 'text/markdown' }));
+  a.href = URL.createObjectURL(new Blob([metin], { type: 'text/markdown;charset=utf-8' }));
   a.download = 'masa-gunlugu.md';
   a.click();
   URL.revokeObjectURL(a.href);

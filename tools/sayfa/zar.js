@@ -1,6 +1,7 @@
 import { zarAt, sonucMetni } from '../../assets/tools/zar.js';
 
 const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const gecmis = [];
 let son = null;
 const TEMEL_ZARLAR = [4, 6, 8, 10, 12, 20, 100];
@@ -195,10 +196,10 @@ function tepsiCiz(s, anim = true) {
 function sonuclariCiz() {
   if (son) {
     const ek = son.kritik === 'kritik' ? ' <b class="zr-k" style="color:#facc15;">Kritik!</b>' : son.kritik === 'felaket' ? ' <b class="zr-k" style="color:#ef4444;">Felaket!</b>' : '';
-    $('zr-sonuc').innerHTML = `<p class="zr-toplam">${son.toplam}${ek}</p><p class="muted">${son.ifade}</p><p class="t-small">${sonucMetni(son).replace(/^🎲 [^=]+= \d+\s*/, '')}</p>`;
+    $('zr-sonuc').innerHTML = `<p class="zr-toplam">${Number(son.toplam) || 0}${ek}</p><p class="muted">${esc(son.ifade)}</p><p class="t-small">${esc(sonucMetni(son).replace(/^🎲 [^=]+= \d+\s*/, ''))}</p>`;
   }
   $('zr-gecmis').innerHTML = gecmis.length
-    ? gecmis.map((g) => `<li><button type="button" data-tekrar="${g.ifade}" style="background:none;border:0;color:inherit;font:inherit;padding:2px 0;cursor:pointer;text-align:left;">${g.ifade}: <b>${g.toplam}</b> <span class="t-small muted">(tekrar at)</span></button></li>`).join('')
+    ? gecmis.map((g) => `<li><button type="button" data-tekrar="${esc(g.ifade)}" style="background:none;border:0;color:inherit;font:inherit;padding:2px 0;cursor:pointer;text-align:left;">${esc(g.ifade)}: <b>${Number(g.toplam) || 0}</b> <span class="t-small muted">(tekrar at)</span></button></li>`).join('')
     : '';
 }
 
@@ -218,7 +219,7 @@ function olasilikCiz(ifade) {
   const min = sayilar[0], max = sayilar[N - 1];
   const ort = (sayilar.reduce((s, x) => s + x, 0) / N).toFixed(2);
   const med = sayilar[Math.floor(N / 2)];
-  istatEl.innerHTML = `<b>${ifade}</b> · En düşük: <b>${min}</b> · Ortalama: <b>${ort}</b> · Medyan: <b>${med}</b> · En yüksek: <b>${max}</b>`;
+  istatEl.innerHTML = `<b>${esc(ifade)}</b> · En düşük: <b>${min}</b> · Ortalama: <b>${ort}</b> · Medyan: <b>${med}</b> · En yüksek: <b>${max}</b>`;
   hedefOranCiz();
   const aralik = Math.max(1, max - min + 1);
   const kovaSay = Math.min(18, aralik);

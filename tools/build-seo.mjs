@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE_URL, SITE_AD, DISCORD_URL } from './site-config.mjs';
 
-const KOKLER = ['index.html', 'araclar', 'bestiyer', 'duyurular', 'rp-arsivi', 'kulliyat', 'kulupler', 'gizlilik', 'hakkinda', 'efsaneler', 'site-haritasi'];
+const KOKLER = ['index.html', 'araclar', 'bestiyer', 'duyurular', 'homebrew', 'misir-mitleri', 'profil', 'rp-arsivi', 'kulliyat', 'kulupler', 'gizlilik', 'hakkinda', 'efsaneler', 'site-haritasi'];
 const BUGUN = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
 
 function topla(yol, sonuc = []) {
@@ -163,7 +163,15 @@ function semalar(dosya, html, url) {
     : norm.startsWith('araclar/') ? 'Araçlar'
       : norm.startsWith('kulliyat/') ? 'RPG Külliyatı'
         : norm.startsWith('kulupler/') ? 'Kulüpler'
-          : 'Gizlilik ve lisanslar';
+          : norm.startsWith('duyurular/') ? 'Duyurular'
+            : norm.startsWith('homebrew/') ? 'Homebrew'
+              : norm.startsWith('misir-mitleri/') ? 'Mısır Mitleri'
+                : norm.startsWith('profil/') ? 'Oyuncu Profili'
+                  : norm.startsWith('rp-arsivi/') ? 'RP Arşivi'
+                    : norm.startsWith('efsaneler/') ? 'Anadolu Efsaneleri'
+                      : norm.startsWith('hakkinda/') ? 'Hakkında'
+                        : norm.startsWith('site-haritasi/') ? 'Site Haritası'
+                          : 'Gizlilik ve lisanslar';
   return [
     {
       '@type': 'CollectionPage',

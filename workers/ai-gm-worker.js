@@ -109,9 +109,12 @@ export default {
       const gecmis = gecmisiTemizle(body?.gecmis);
       if (!gecmis) return jsonYanit({ hata: 'Geçerli bir oyuncu mesajı gerekli.' }, 400, origin);
 
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`, {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': env.GEMINI_API_KEY,
+        },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SISTEM }] },
           contents: gecmis,

@@ -98,8 +98,9 @@ function profilCiz(user) {
       const rutbeHtml = rutbe >= 0
         ? `<div style="display:flex;align-items:center;gap:10px;margin:10px 0 0;"><img src="../img/sanat/rutbe-${rutbe + 1}.png" alt="${esc(RUTBE[rutbe])} rütbe nişanı" width="44" height="36" style="height:36px;width:auto;object-fit:contain;"><div><p class="t-small" style="margin:0;"><b>Discord Rütbesi:</b> ${esc(RUTBE[rutbe])} <span class="muted">(${rutbe + 1}/${RUTBE.length})</span></p></div></div><div style="height:6px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden;"><div style="height:100%;width:${Math.round(((rutbe + 1) / RUTBE.length) * 100)}%;background:#e4002b;"></div></div><p class="t-small muted" style="margin:4px 0 0;">Rütbe, sunucudaki Arcane seviye rolünden gelir; tam seviye sayın için Arcane sıralamasına bak.</p>`
         : '';
+      const gecerliRenk = (c, yedek) => (/^#[0-9a-f]{6}$/i.test(c || '') ? c : yedek);
       const rozetHtml = eslesen.length
-        ? eslesen.map((r) => `<span class="pr-chip" style="border-color:${esc(r.renk || '#5865F2')};color:${esc(r.renk || '#f1efec')};font-weight:700;">${esc(r.ad)}</span>`).join('')
+        ? eslesen.map((r) => `<span class="pr-chip" style="border-color:${gecerliRenk(r.renk, '#5865F2')};color:${gecerliRenk(r.renk, '#f1efec')};font-weight:700;">${esc(r.ad)}</span>`).join('')
         : `<span class="pr-chip">✓ Doğrulanmış Sunucu Üyesi (${(du.roller || []).length} Discord rolü)</span>`;
       dk.innerHTML = `<p style="margin:0;font-size:14px;"><b>${esc(du.nick || ad)}</b>${katilim ? ` <span class="t-small muted">· ${esc(katilim)}</span>` : ''}</p><div class="pr-chipler" style="margin-top:8px;">${rozetHtml}<a class="pr-chip" href="${ARCANE_URL}" target="_blank" rel="noopener">Arcane XP Sıralamamı Gör ↗</a></div>${rutbeHtml}${baglaBtnler}`;
     } else if (du && du.uye === false) {
@@ -123,7 +124,7 @@ function profilCiz(user) {
   const deste = okuJson('rpgcommunity-bestiyer-deste-v1', []);
   const karma = [
     ...(Array.isArray(canta) ? canta.slice(0, 6).map((c) => `<a class="pr-chip" href="../araclar/canta/">${esc(c.ad || c.id)}</a>`) : []),
-    ...(Array.isArray(deste) ? deste.slice(0, 6).map((sl) => `<a class="pr-chip" href="../bestiyer/${esc(sl)}/">${esc(sl)}</a>`) : []),
+    ...(Array.isArray(deste) ? deste.filter((sl) => typeof sl === 'string' && /^[a-z0-9-]+$/.test(sl)).slice(0, 6).map((sl) => `<a class="pr-chip" href="../bestiyer/${esc(sl)}/">${esc(sl)}</a>`) : []),
   ];
   $('pr-canta').innerHTML = karma.length ? karma.join('') : '<span class="t-small muted">Masa Çantam ve Bestiyer desten boş.</span>';
 }

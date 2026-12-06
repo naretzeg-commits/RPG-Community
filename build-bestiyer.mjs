@@ -95,7 +95,7 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
 <title>${esc(v.ad)}: ${esc(v.mitoloji || 'Türk')} mitolojisi varlığı, D&amp;D 5e | RPG Community</title>
 <meta name="description" content="${esc(v.ozet)}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="${esc(v.ad)}: Türk mitolojisi varlığı">
+<meta property="og:title" content="${esc(v.ad)}: ${esc(v.mitoloji || 'Türk')} mitolojisi varlığı">
 <meta property="og:description" content="${esc(v.ozet)}">
 <meta property="og:image" content="${R}share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -437,10 +437,6 @@ fetch('../data/varliklar.json').then((r) => (r.ok ? r.json() : [])).then((arr) =
           return `<li data-cevre="${esc(cev)}" data-zor="${crNum}" data-ad="${esc(v.ad + ' ' + v.ozet + ' ' + cev)}"><a class="varlik-kart varlik-kart--kapak" href="../../${v.slug}/">${kapak}<div class="vk-govde"><span class="varlik-kart__ust"><b>${esc(v.ad)}</b><span class="varlik-kart__rozet">CR ${crTxt}</span></span><span class="t-small muted">${esc(cev)}</span></div></a></li>`;
         }).join('\n        ')}
       </ul>
-      <div class="btn-row" id="mit-sayfalama" style="margin-top: var(--s-4);" hidden>
-        <button type="button" class="btn btn--primary" id="mit-daha">12 daha göster</button>
-        <button type="button" class="btn btn--secondary" id="mit-tumu">Tümünü göster</button>
-      </div>
       <div style="margin-top: var(--s-6);">
         <h2>Diğer mitoloji kategorileri</h2>
         <div class="btn-row" style="margin-top: var(--s-3);">${diger}</div>
@@ -455,31 +451,20 @@ const sayac = document.getElementById('mit-sayac');
 const ogeler = [...(grid?.children || [])];
 let cev = 'hepsi', zor = 'hepsi';
 const katla = (x) => String(x || '').replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı:'i', İ:'i', ş:'s', Ş:'s', ğ:'g', Ğ:'g', ü:'u', Ü:'u', ö:'o', Ö:'o', ç:'c', Ç:'c' }[c])).toLowerCase().trim();
-let limit = 12;
-const sayfaBar = document.getElementById('mit-sayfalama');
-const btnDaha = document.getElementById('mit-daha');
 function suz() {
   const q = katla(ara?.value);
-  const filtreAktif = !!(q || cev !== 'hepsi' || zor !== 'hepsi');
-  const eslesen = [];
+  let gorunen = 0;
   for (const li of ogeler) {
     const z = Number(li.dataset.zor) || 0;
     const cOk = cev === 'hepsi' || li.dataset.cevre === cev;
     const zOk = zor === 'hepsi' || (zor === 'dusuk' && z <= 3) || (zor === 'orta' && z >= 4 && z <= 6) || (zor === 'yuksek' && z >= 7);
     const qOk = !q || katla(li.dataset.ad).includes(q);
-    if (cOk && zOk && qOk) eslesen.push(li);
-    else li.hidden = true;
+    const ok = cOk && zOk && qOk;
+    li.hidden = !ok;
+    if (ok) gorunen++;
   }
-  const goster = filtreAktif ? eslesen.length : Math.min(limit, eslesen.length);
-  eslesen.forEach((li, i) => { li.hidden = i >= goster; });
-  if (sayac) sayac.textContent = goster < eslesen.length ? goster + ' / ' + eslesen.length + ' varlık gösteriliyor' : eslesen.length + ' varlık';
-  if (sayfaBar) {
-    sayfaBar.hidden = filtreAktif || goster >= eslesen.length;
-    if (btnDaha) btnDaha.textContent = Math.min(12, eslesen.length - goster) + ' daha göster';
-  }
+  if (sayac) sayac.textContent = gorunen === ogeler.length ? gorunen + ' varlık' : gorunen + ' / ' + ogeler.length + ' varlık';
 }
-btnDaha?.addEventListener('click', () => { limit += 12; suz(); });
-document.getElementById('mit-tumu')?.addEventListener('click', () => { limit = ogeler.length; suz(); });
 suz();
 document.getElementById('mit-cevre-hap')?.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-cevre]'); if (!b) return;

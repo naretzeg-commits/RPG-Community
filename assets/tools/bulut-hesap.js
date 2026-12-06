@@ -288,11 +288,15 @@ export async function buildKoduUret() {
 
 export async function buildKoduYukle(girdi) {
   const temiz = String(girdi || '').trim().replace(/\s+/g, '');
+  if (temiz.length > 65536) {
+    return { ok: false, mesaj: 'Build kodu boyut sınırını (64 KB) aşıyor.' };
+  }
   if (!/^RPGC[01]-[A-Za-z0-9_-]{4,}$/.test(temiz)) {
     return { ok: false, mesaj: 'Geçersiz kod biçimi. Kod RPGC1- veya RPGC0- ile başlamalı.' };
   }
   try {
     const bytes = b64uDec(temiz.slice(6));
+    const MAX_ACILMIS = 262144;
     let jsonStr = '';
     if (temiz.startsWith('RPGC1-')) {
       if (typeof DecompressionStream === 'undefined') return { ok: false, mesaj: 'Tarayıcı bu sıkıştırılmış kodu desteklemiyor.' };
@@ -300,8 +304,25 @@ export async function buildKoduYukle(girdi) {
       const w = ds.writable.getWriter();
       w.write(bytes);
       w.close();
-      jsonStr = await new Response(ds.readable).text();
+      const reader = ds.readable.getReader();
+      const parcalar = [];
+      let toplam = 0;
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        toplam += value.byteLength;
+        if (toplam > MAX_ACILMIS) {
+          await reader.cancel().catch(() => {});
+          return { ok: false, mesaj: 'Kod açıldığında güvenlik boyut sınırını (256 KB) aşıyor.' };
+        }
+        parcalar.push(value);
+      }
+      const birlesik = new Uint8Array(toplam);
+      let konum = 0;
+      for (const p of parcalar) { birlesik.set(p, konum); konum += p.byteLength; }
+      jsonStr = new TextDecoder().decode(birlesik);
     } else {
+      if (bytes.byteLength > MAX_ACILMIS) return { ok: false, mesaj: 'Kod boyut sınırını aşıyor.' };
       jsonStr = new TextDecoder().decode(bytes);
     }
     const veri = JSON.parse(jsonStr);

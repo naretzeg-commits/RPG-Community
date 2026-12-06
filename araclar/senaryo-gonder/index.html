@@ -106,6 +106,9 @@
 
 
 
+
+
+
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/senaryo-gonder/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -261,7 +264,8 @@ $('sg-form').addEventListener('submit', async (e) => {
     $('sg-sonuc').hidden = false;
   } catch (err) {
     $('sg-hata').hidden = false;
-    $('sg-hata').innerHTML = `<b>Şu an doğrudan gönderilemedi:</b> ${esc(err.message || 'Bağlantı hatası')}. Kısa süre sonra tekrar dene ya da <a class="link" href="mailto:${esc(EPOSTA)}?subject=${encodeURIComponent(`[${tur}] ${baslik}`)}">e-posta ile gönder</a>.`;
+    const yedekGovde = [`Yazar: ${yazar}`, `Tür: ${tur}`, `Başlık: ${baslik}`, `Sistem: ${sistem || 'Belirtilmedi'}`, `İletişim: ${iletisim || 'Belirtilmedi'}`, '', icerik].join('\n').slice(0, 1400);
+    $('sg-hata').innerHTML = `<b>Şu an doğrudan gönderilemedi:</b> ${esc(err.message || 'Bağlantı hatası')}. Kısa süre sonra tekrar dene ya da <a class="link" href="mailto:${esc(EPOSTA)}?subject=${encodeURIComponent(`[${tur}] ${baslik}`)}&body=${encodeURIComponent(yedekGovde)}">e-posta ile gönder</a>.`;
   } finally {
     btn.disabled = false;
     btn.textContent = 'Doğrudan Gönder';

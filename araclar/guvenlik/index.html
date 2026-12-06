@@ -106,6 +106,9 @@
 
 
 
+
+
+
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/guvenlik/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -288,15 +291,27 @@ function sakla() {
   try { localStorage.setItem(KEY, JSON.stringify({ secim, ozelKonular })); } catch {}
 }
 
+const GECERLI_DURUM = new Set(['acik', 'perde', 'cizgi']);
+const YASAKLI_ANAHTAR = new Set(['__proto__', 'constructor', 'prototype']);
+
 function yukle() {
   const hash = location.hash.match(/veri=([^&]+)/);
-  if (hash) {
+  if (hash && hash[1].length <= 16384) {
     try {
       const json = decodeURIComponent(escape(atob(hash[1].replace(/-/g, '+').replace(/_/g, '/'))));
       const d = JSON.parse(json);
-      if (d && typeof d === 'object') {
-        secim = d.s || {};
-        ozelKonular = Array.isArray(d.o) ? d.o.slice(0, 20) : [];
+      if (d && typeof d === 'object' && !Array.isArray(d)) {
+        const temizSecim = {};
+        if (d.s && typeof d.s === 'object' && !Array.isArray(d.s)) {
+          for (const [k, v] of Object.entries(d.s)) {
+            if (YASAKLI_ANAHTAR.has(k) || typeof k !== 'string' || k.length > 100) continue;
+            if (GECERLI_DURUM.has(v)) temizSecim[k] = v;
+          }
+        }
+        secim = temizSecim;
+        ozelKonular = Array.isArray(d.o)
+          ? d.o.filter((x) => typeof x === 'string' && x.trim()).map((x) => x.trim().slice(0, 80)).slice(0, 20)
+          : [];
         $('gv-durum').textContent = 'Paylaşılan güvenlik özeti linkten yüklendi.';
         return;
       }
@@ -304,8 +319,16 @@ function yukle() {
   }
   try {
     const k = JSON.parse(localStorage.getItem(KEY) || '{}');
-    if (k.secim) secim = k.secim;
-    if (Array.isArray(k.ozelKonular)) ozelKonular = k.ozelKonular;
+    if (k.secim && typeof k.secim === 'object' && !Array.isArray(k.secim)) {
+      const temizSecim = {};
+      for (const [anahtar, deger] of Object.entries(k.secim)) {
+        if (!YASAKLI_ANAHTAR.has(anahtar) && GECERLI_DURUM.has(deger)) temizSecim[anahtar] = deger;
+      }
+      secim = temizSecim;
+    }
+    if (Array.isArray(k.ozelKonular)) {
+      ozelKonular = k.ozelKonular.filter((x) => typeof x === 'string' && x.trim()).map((x) => x.trim().slice(0, 80)).slice(0, 20);
+    }
   } catch {}
 }
 
@@ -317,8 +340,8 @@ function kartlariCiz() {
   kutu.innerHTML = gruplar.map((g) => `
     <p class="gv-kat-b">${esc(g.ad)}</p>
     <div class="gv-grid">${g.konular.map((k) => {
-      const d = secim[k] || 'acik';
-      return `<div class="gv-kart" data-durum="${d}" data-konu="${esc(k)}">
+      const d = GECERLI_DURUM.has(secim[k]) ? secim[k] : 'acik';
+      return `<div class="gv-kart" data-durum="${esc(d)}" data-konu="${esc(k)}">
         <span class="gv-kart__ad">${esc(k)}</span>
         <div class="gv-sec" role="group" aria-label="${esc(k)} sınır seçimi">
           <button type="button" data-d="acik" aria-pressed="${d === 'acik'}" title="Açık">Açık</button>

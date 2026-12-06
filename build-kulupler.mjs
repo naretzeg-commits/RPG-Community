@@ -159,7 +159,7 @@ ${yollar}
           <p class="t-small muted">GitHub hesabın varsa yukarıdaki formdan doğrudan kayıt açabilir, yoksa sağdaki formu doldurup kopyalayabilirsin.</p>
         </div>
         <div class="span-6 start-7">
-          <form class="form" action="mailto:${EPOSTA}" method="post" enctype="text/plain" data-endpoint="" data-sent="Kulüp başvurun alındı. İncelenince haritada görünür." novalidate>
+          <form id="kulup-ekle-form" class="form" novalidate>
             <div class="field"><label for="k-ad">Kulüp adı</label>
               <input id="k-ad" name="Kulüp adı" type="text" autocomplete="off" required aria-describedby="k-ad-h">
               <p class="field__error" id="k-ad-h" hidden>Kulübün adını yaz.</p></div>
@@ -272,7 +272,7 @@ function sec(plaka) {
   const bag = document.getElementById('bu-il-ekle');
   if (bag) bag.addEventListener('click', () => { document.getElementById('k-il').value = String(plaka); });
 }
-// "Bilgiyi düzelt": formu o kulübün adı ve iliyle doldurur
+// "Bilgiyi düzelt": formu o kulübün mevcut bilgileriyle doldurur
 function duzeltDoldur(id) {
   const k = veri.find((x) => x.id === id);
   if (!k) return;
@@ -280,6 +280,10 @@ function duzeltDoldur(id) {
   document.getElementById('k-il').value = String(k.il);
   document.getElementById('k-ilce').value = k.ilce || '';
   document.getElementById('k-tur').value = k.tur;
+  document.getElementById('k-oyun').value = Array.isArray(k.oyunlar) ? k.oyunlar.join(', ') : '';
+  document.getElementById('k-bulus').value = k.bulusma || '';
+  document.getElementById('k-iletisim').value = k.iletisim || '';
+  document.getElementById('k-yeni').checked = !!k.yeniOyuncu;
 }
 document.addEventListener('click', (e) => { const a = e.target.closest('a[data-duzelt]'); if (a) duzeltDoldur(a.dataset.duzelt); });
 const dz = new URLSearchParams(location.search).get('duzelt');
@@ -297,23 +301,68 @@ turSecici?.addEventListener('change', yenile);
 yeniSecici?.addEventListener('change', yenile);
 const m = location.hash.match(/il=(\\d+)/);
 if (m && yollar.some((p) => p.dataset.plaka === m[1])) sec(Number(m[1])); else genel();
-document.getElementById('k-kopyala')?.addEventListener('click', async () => {
+function basvuruBilgisi() {
   const ilEl = document.getElementById('k-il');
-  const ilMetin = ilEl?.selectedOptions?.[0]?.textContent || '';
+  const ilAd = ilEl?.value ? (ilEl.selectedOptions?.[0]?.textContent || '').trim() : '';
+  const ad = (document.getElementById('k-ad')?.value || '').trim();
+  const ilce = (document.getElementById('k-ilce')?.value || '').trim();
+  const tur = (document.getElementById('k-tur')?.value || '').trim();
+  const oyun = (document.getElementById('k-oyun')?.value || '').trim();
+  const bulus = (document.getElementById('k-bulus')?.value || '').trim();
+  const iletisim = (document.getElementById('k-iletisim')?.value || '').trim();
+  const yeni = document.getElementById('k-yeni')?.checked ? 'Evet' : 'Hayır';
+  const not = (document.getElementById('k-not')?.value || '').trim();
   const satirlar = [
     'RPG Community — Kulüp Başvurusu',
-    'Kulüp adı: ' + (document.getElementById('k-ad')?.value || ''),
-    'İl: ' + ilMetin,
-    'İlçe: ' + (document.getElementById('k-ilce')?.value || ''),
-    'Tür: ' + (document.getElementById('k-tur')?.value || ''),
-    'Sistemler: ' + (document.getElementById('k-oyun')?.value || ''),
-    'Buluşma: ' + (document.getElementById('k-bulus')?.value || ''),
-    'İletişim: ' + (document.getElementById('k-iletisim')?.value || ''),
-    'Yeni başlayan: ' + (document.getElementById('k-yeni')?.checked ? 'Evet' : 'Hayır'),
-    'Not: ' + (document.getElementById('k-not')?.value || ''),
+    '',
+    'Kulüp adı: ' + ad,
+    'İl: ' + ilAd,
+    'İlçe: ' + (ilce || '-'),
+    'Tür: ' + tur,
+    'Oynanan sistemler: ' + (oyun || '-'),
+    'Buluşma düzeni: ' + (bulus || '-'),
+    'İletişim bağlantısı: ' + iletisim,
+    'Yeni başlayanları bekliyor: ' + yeni,
+    'Not: ' + (not || '-'),
   ].join('\\n');
+  const konu = 'Kulüp başvurusu: ' + (ad || 'Yeni kulüp') + (ilAd ? ' (' + ilAd + ')' : '');
+  return { ad, ilAd, tur, iletisim, konu, satirlar };
+}
+document.getElementById('kulup-ekle-form')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const alanlar = [
+    ['k-ad', 'k-ad-h'],
+    ['k-il', 'k-il-h'],
+    ['k-tur', 'k-tur-h'],
+    ['k-iletisim', 'k-iletisim-h'],
+  ];
+  let ilkHata = null;
+  for (const [id, hid] of alanlar) {
+    const el = document.getElementById(id);
+    const h = document.getElementById(hid);
+    const bos = !String(el?.value || '').trim();
+    if (h) h.hidden = !bos;
+    if (el) {
+      if (bos) { el.setAttribute('aria-invalid', 'true'); if (!ilkHata) ilkHata = el; }
+      else el.removeAttribute('aria-invalid');
+    }
+  }
   const d = document.getElementById('k-durum');
-  try { await navigator.clipboard.writeText(satirlar); if (d) d.textContent = 'Başvuru metni panoya kopyalandı; Discord veya e-posta ile iletebilirsin.'; }
+  if (ilkHata) {
+    ilkHata.focus();
+    if (d) d.textContent = 'Zorunlu alanları doldurup tekrar dene.';
+    return;
+  }
+  const b = basvuruBilgisi();
+  const href = 'mailto:${EPOSTA}?subject=' + encodeURIComponent(b.konu) + '&body=' + encodeURIComponent(b.satirlar);
+  location.href = href;
+  if (d) d.textContent = 'E-posta taslağı açıldı. Uygulama açılmadıysa "Başvuruyu panoya kopyala" ile metni kopyalayıp ${EPOSTA} adresine gönderebilirsin.';
+});
+document.getElementById('k-kopyala')?.addEventListener('click', async () => {
+  const b = basvuruBilgisi();
+  const d = document.getElementById('k-durum');
+  try { await navigator.clipboard.writeText(b.satirlar); if (d) d.textContent = 'Başvuru metni panoya kopyalandı; Discord veya e-posta ile iletebilirsin.'; }
   catch { if (d) d.textContent = 'Pano izni yok; formu e-posta ile gönderebilirsin.'; }
 });
 </script>

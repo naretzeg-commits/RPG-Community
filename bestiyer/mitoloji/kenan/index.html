@@ -113,10 +113,6 @@
         <li data-cevre="Dağ ve Kaya" data-zor="13" data-ad="Anat Kenan mitolojisinin amansız savaş, av ve intikam tanrıçası; kardeşi Baal&#39;ı kurtarmak için ölüm tanrısı Mot&#39;u kılıcıyla biçen kanatlı savaşçı. Dağ ve Kaya"><a class="varlik-kart varlik-kart--kapak" href="../../anat/"><div class="vk-kapak"><img src="../../../img/varlik/anat.jpg" alt="Anat" width="400" height="240" loading="lazy"></div><div class="vk-govde"><span class="varlik-kart__ust"><b>Anat</b><span class="varlik-kart__rozet">CR 13</span></span><span class="t-small muted">Dağ ve Kaya</span></div></a></li>
         <li data-cevre="Deniz ve Su" data-zor="13" data-ad="Yam (Yamm) Kenan mitolojisinde hırçın denizlerin, nehirlerin ve kaos sularının tanrısı; Baal Hadad&#39;ın kadim deniz rakibi. Deniz ve Su"><a class="varlik-kart varlik-kart--kapak" href="../../yam/"><div class="vk-kapak"><img src="../../../img/varlik/yam.jpg" alt="Yam (Yamm)" width="400" height="240" loading="lazy"></div><div class="vk-govde"><span class="varlik-kart__ust"><b>Yam (Yamm)</b><span class="varlik-kart__rozet">CR 13</span></span><span class="t-small muted">Deniz ve Su</span></div></a></li>
       </ul>
-      <div class="btn-row" id="mit-sayfalama" style="margin-top: var(--s-4);" hidden>
-        <button type="button" class="btn btn--primary" id="mit-daha">12 daha göster</button>
-        <button type="button" class="btn btn--secondary" id="mit-tumu">Tümünü göster</button>
-      </div>
       <div style="margin-top: var(--s-6);">
         <h2>Diğer mitoloji kategorileri</h2>
         <div class="btn-row" style="margin-top: var(--s-3);"><a class="btn btn--secondary" href="../turk/">Türk</a> <a class="btn btn--secondary" href="../mezopotamya/">Mezopotamya</a> <a class="btn btn--secondary" href="../yunan/">Yunan</a> <a class="btn btn--secondary" href="../iskandinav/">İskandinav</a> <a class="btn btn--secondary" href="../slav/">Slav</a> <a class="btn btn--secondary" href="../misir/">Mısır</a> <a class="btn btn--secondary" href="../japon-yokai/">Japon (Yokai)</a> <a class="btn btn--secondary" href="../kelt/">Kelt</a> <a class="btn btn--secondary" href="../pers/">Pers</a> <a class="btn btn--secondary" href="../afrika/">Afrika</a> <a class="btn btn--secondary" href="../maya/">Maya</a> <a class="btn btn--secondary" href="../aztek/">Aztek</a> <a class="btn btn--secondary" href="../anadolu/">Anadolu</a> <a class="btn btn--secondary" href="../klasik-fantastik/">Klasik Fantastik</a></div>
@@ -151,31 +147,20 @@ const sayac = document.getElementById('mit-sayac');
 const ogeler = [...(grid?.children || [])];
 let cev = 'hepsi', zor = 'hepsi';
 const katla = (x) => String(x || '').replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı:'i', İ:'i', ş:'s', Ş:'s', ğ:'g', Ğ:'g', ü:'u', Ü:'u', ö:'o', Ö:'o', ç:'c', Ç:'c' }[c])).toLowerCase().trim();
-let limit = 12;
-const sayfaBar = document.getElementById('mit-sayfalama');
-const btnDaha = document.getElementById('mit-daha');
 function suz() {
   const q = katla(ara?.value);
-  const filtreAktif = !!(q || cev !== 'hepsi' || zor !== 'hepsi');
-  const eslesen = [];
+  let gorunen = 0;
   for (const li of ogeler) {
     const z = Number(li.dataset.zor) || 0;
     const cOk = cev === 'hepsi' || li.dataset.cevre === cev;
     const zOk = zor === 'hepsi' || (zor === 'dusuk' && z <= 3) || (zor === 'orta' && z >= 4 && z <= 6) || (zor === 'yuksek' && z >= 7);
     const qOk = !q || katla(li.dataset.ad).includes(q);
-    if (cOk && zOk && qOk) eslesen.push(li);
-    else li.hidden = true;
+    const ok = cOk && zOk && qOk;
+    li.hidden = !ok;
+    if (ok) gorunen++;
   }
-  const goster = filtreAktif ? eslesen.length : Math.min(limit, eslesen.length);
-  eslesen.forEach((li, i) => { li.hidden = i >= goster; });
-  if (sayac) sayac.textContent = goster < eslesen.length ? goster + ' / ' + eslesen.length + ' varlık gösteriliyor' : eslesen.length + ' varlık';
-  if (sayfaBar) {
-    sayfaBar.hidden = filtreAktif || goster >= eslesen.length;
-    if (btnDaha) btnDaha.textContent = Math.min(12, eslesen.length - goster) + ' daha göster';
-  }
+  if (sayac) sayac.textContent = gorunen === ogeler.length ? gorunen + ' varlık' : gorunen + ' / ' + ogeler.length + ' varlık';
 }
-btnDaha?.addEventListener('click', () => { limit += 12; suz(); });
-document.getElementById('mit-tumu')?.addEventListener('click', () => { limit = ogeler.length; suz(); });
 suz();
 document.getElementById('mit-cevre-hap')?.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-cevre]'); if (!b) return;

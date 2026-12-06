@@ -251,7 +251,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
             <li><a class="link" href="../araclar/rp-masasi/">RP Masası (Ülke &amp; Karakter RP)</a></li>
             <li><a class="link" href="../araclar/karsilasma/">Karşılaşma Zorluğu Hesaplayıcı</a></li>
             <li><a class="link" href="../araclar/buyuler/">144 SRD Büyü Rehberi (0–9. sv)</a></li>
-            <li><a class="link" href="../araclar/sozluk/">120 Terimli FRP ve Text RP Sözlüğü</a></li>
+            <li><a class="link" href="../araclar/sozluk/">127 Terimli FRP ve Text RP Sözlüğü</a></li>
             <li><a class="link" href="../araclar/yedek/">Merkezi Veri Yedekleme (JSON)</a></li>
           </ul>
           <h2>Klavye Kısayolları</h2>

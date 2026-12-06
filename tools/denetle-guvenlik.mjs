@@ -176,6 +176,9 @@ if (existsSync(workerYolu)) {
   if (!/Cache-Control['"]\s*:\s*['"]no-store['"]/.test(wKod)) {
     hatalar.push('[WORKER] Cache-Control: no-store başlığı eksik');
   }
+  if (/\?key=\$\{.*GEMINI_API_KEY/.test(wKod)) {
+    hatalar.push('[WORKER] GEMINI_API_KEY URL query string içinde gönderilmemeli (x-goog-api-key başlığı kullan)');
+  }
 
   const workerMod = await import(pathToFileURL(workerYolu).href);
   const worker = workerMod.default;

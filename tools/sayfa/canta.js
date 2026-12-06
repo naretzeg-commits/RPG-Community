@@ -33,7 +33,7 @@ $('cn-liste').addEventListener('click', (e) => {
 $('cn-yazdir').addEventListener('click', () => window.print());
 $('cn-md').addEventListener('click', () => {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([markdown(oku())], { type: 'text/markdown' }));
+  a.href = URL.createObjectURL(new Blob([markdown(oku())], { type: 'text/markdown;charset=utf-8' }));
   a.download = 'masa-cantam.md';
   a.click();
   URL.revokeObjectURL(a.href);

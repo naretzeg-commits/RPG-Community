@@ -112,7 +112,9 @@ async function fetchZamanli(url, opts, ms = 28000) {
 
 async function geminiModellerBul(anahtar) {
   try {
-    const r = await fetchZamanli(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(anahtar)}`, {}, 10000);
+    const r = await fetchZamanli('https://generativelanguage.googleapis.com/v1beta/models', {
+      headers: { 'x-goog-api-key': anahtar },
+    }, 10000);
     if (!r.ok) return [];
     const d = await r.json();
     return (d.models || [])
@@ -124,9 +126,9 @@ async function geminiModellerBul(anahtar) {
 }
 
 async function geminiIstek(model, anahtar, body) {
-  return fetchZamanli(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(anahtar)}`, {
+  return fetchZamanli(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': anahtar },
     body: JSON.stringify(body),
   }, 28000);
 }
@@ -134,6 +136,9 @@ async function geminiIstek(model, anahtar, body) {
 export async function aiYanitAl({ saglayici, anahtar, workerUrl, sistemTalimati, gecmis }) {
   if (saglayici === 'worker') {
     if (!workerUrl) throw new Error('Cloudflare Worker URL girilmedi.');
+    if (!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(String(workerUrl).trim())) {
+      throw new Error('Worker URL yalnızca https:// (veya yerel localhost) olabilir.');
+    }
     const r = await fetch(workerUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
