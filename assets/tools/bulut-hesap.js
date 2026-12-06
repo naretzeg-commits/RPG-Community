@@ -764,9 +764,10 @@ function modalCiz() {
         </label>
       </div>
       <div class="bh-saglayici">
-        <button type="button" class="bh-oauth bh-oauth--discord" data-bh-giris="discord">${DISCORD_SVG} Discord ile Devam Et</button>
         <button type="button" class="bh-oauth bh-oauth--google" data-bh-giris="google">${GOOGLE_SVG} Google (Gmail) ile Devam Et</button>
+        <button type="button" class="bh-oauth bh-oauth--discord" data-bh-giris="discord">${DISCORD_SVG} Discord ile Devam Et</button>
       </div>
+      <p class="t-small muted" style="margin:0;font-size:12px;">Discord erişimi bölgenizde kısıtlıysa Google ile sorunsuz devam edebilirsiniz.</p>
       <p class="bh-durum" id="bh-durum" role="status"></p>`;
     return;
   }
