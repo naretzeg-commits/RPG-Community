@@ -41,7 +41,11 @@ for (const a of document.querySelectorAll('a.btn[href*="discord.gg"]')) {
   const duyuruItem = navLinks.querySelector('a[href*="duyurular/"]')?.closest('.nav__item');
   const item = document.createElement('div');
   item.className = 'nav__item';
-  item.innerHTML = `<a class="nav__link" href="${esc(kok)}bulten/">Bülten</a>`;
+  const a = document.createElement('a');
+  a.className = 'nav__link';
+  a.href = `${kok}bulten/`;
+  a.textContent = 'Bülten';
+  item.appendChild(a);
   if (duyuruItem) duyuruItem.after(item);
   else navLinks.appendChild(item);
 })();
