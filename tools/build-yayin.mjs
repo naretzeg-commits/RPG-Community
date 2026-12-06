@@ -32,15 +32,16 @@ const gizlilikGovde = `  <section class="section page-top" aria-labelledby="h">
       <div class="grid grid--top">
         <div class="span-6 prose">
           <h1 id="h">Gizlilik ve lisanslar</h1>
-          <p class="t-lead">Bu site tamamen statiktir: hesap sistemi, izleme çerezi ve sunucu tarafında veri tabanı yoktur.</p>
-          <h2>Veri ve gizlilik notu</h2>
+          <p class="t-lead">RPG Community hesap açmadan tamamen yerel tarayıcı belleğiyle çalışır; isteğe bağlı Discord/Google girişiyle bulut eşitleme sunar ve reklam takip çerezi kullanmaz.</p>
+          <h2>Veri ve gizlilik özeti</h2>
           <ul>
-            <li><b>Veriler tarayıcıda kalır:</b> Etkinlik defteri, duyuru formu ve güvenlik sözleşmesine yazdığın bilgiler yalnızca kendi tarayıcının yerel belleğinde (<code>localStorage</code>) saklanır; hiçbir sunucuya gönderilmez.</li>
-            <li><b>Kişisel veri toplanmaz:</b> Kulüp haritasında yalnızca kulüplerin herkese açık iletişim bağlantıları, il ve ilçe bilgisi yer alır. Üye adı ya da ev adresi tutulmaz.</li>
-            <li><b>Üçüncü taraf yazı tipleri:</b> Sayfalarda Google Fonts (Archivo ve Martian Mono) bağlantısı kullanılır.</li>
-            <li><b>Düzeltme ve silme:</b> Haritadaki bir kulüp kaydının düzeltilmesi veya kaldırılması için <a class="link" href="../kulupler/#ekle">kulüp formunu</a> kullanabilirsin.</li>
+            <li><b>Hesapsız kullanımda veriler tarayıcıda kalır:</b> Karakterler, Masa Çantam, Büyü Kitabı, etkinlik defteri ve araç kayıtları kendi tarayıcının yerel belleğinde (<code>localStorage</code>) saklanır.</li>
+            <li><b>İsteğe bağlı bulut hesabı (Supabase):</b> Discord veya Google ile giriş yaparsan eşitleme verilerin RLS korumalı Supabase veritabanında, 5651 sayılı Kanun kapsamındaki işlem güvenliği logları ise 2 yıl süreyle değiştirilemez şekilde saklanır. Hesabını <a class="link" href="../profil/">profil sayfandan</a> dilediğin an kalıcı olarak silebilirsin.</li>
+            <li><b>İçerik gönderim formu:</b> Senaryo/içerik gönderim formu, iletini <code>FormSubmit</code> aracılığıyla <code>rpgcommunitytr@gmail.com</code> adresine aktarır.</li>
+            <li><b>Kulüp haritası:</b> Yalnızca kulüplerin herkese açık iletişim bağlantıları, il ve ilçe bilgisi yer alır; özel kişi adresi veya kişisel telefon tutulmaz. Düzeltme/kaldırma için <a class="link" href="../kulupler/#ekle">kulüp formunu</a> veya <a class="link" href="../kunye/">Uyar-Kaldır</a> sayfasını kullanabilirsin.</li>
+            <li><b>Üçüncü taraf yazı tipleri:</b> Sayfalarda Google Fonts (Archivo ve Martian Mono) kullanılır; reklam veya üçüncü taraf izleme çerezi yoktur.</li>
           </ul>
-          <p class="t-small muted">Bu metin bilgilendirme taslağıdır; yayına geçmeden önce güncel KVKK değerlendirmesi yapılacaktır.</p>
+          <p class="t-small muted">Ayrıntılı yasal metinler: <a class="link" href="../kvkk/">KVKK Aydınlatma Metni</a> · <a class="link" href="../kullanim-sartlari/">Üyelik ve Kullanım Sözleşmesi</a> · <a class="link" href="../kunye/">Künye ve Uyar-Kaldır</a> · <a class="link" href="../cerez-ve-bulten/">Çerez ve Bülten Politikası</a>.</p>
         </div>
         <div class="span-6 start-7 prose">
           <h2>Lisanslar ve kaynak atıfları</h2>
@@ -65,7 +66,7 @@ const gizlilikGovde = `  <section class="section page-top" aria-labelledby="h">
 
 writeFileSync('gizlilik/index.html', kabuk({
   baslik: 'Gizlilik ve lisanslar | RPG Community',
-  aciklama: 'RPG Community gizlilik notu (yalnızca yerel tarayıcı belleği, izleme yok) ve SRD CC BY 4.0, Natural Earth, X-Kartı lisans atıfları.',
+  aciklama: 'RPG Community gizlilik özeti, KVKK/5651 yasal bağlantıları ve SRD CC BY 4.0, Natural Earth, X-Kartı lisans atıfları.',
   og: 'Gizlilik ve lisanslar',
   govde: gizlilikGovde,
   kok: '../',

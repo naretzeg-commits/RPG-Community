@@ -19,6 +19,7 @@ $('sg-form').addEventListener('submit', async (e) => {
   if (yazar.length < 2) hatalar.push('Adın veya Discord rumuzun gerekli.');
   if (baslik.length < 3) hatalar.push('Kısa bir başlık yaz.');
   if (icerik.length < 10) hatalar.push('İçerik ya da dosya linkini yaz (en az 10 karakter).');
+  if ($('sg-onay') && !$('sg-onay').checked) hatalar.push('Telif hakkı (FSEK) ve KVKK onay kutucuğunu işaretlemelisin.');
 
   $('sg-hata').hidden = !hatalar.length;
   if (hatalar.length) {

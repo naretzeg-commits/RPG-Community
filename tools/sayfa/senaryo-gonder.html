@@ -6,9 +6,9 @@
           <h1 id="h">İçerik ve senaryo gönder</h1>
           <p class="t-lead">Oynattığın bir senaryoyu, homebrew varlığı, efsaneyi ya da site önerini doğrudan buradan gönder — kopyala-yapıştırla uğraşmadan tek tıkla bize ulaşsın.</p>
           <ul>
-            <li><b>Kısa ve serbest:</b> İster doğrudan metni yapıştır, ister Google Docs / PDF / Discord linkini bırak.</li>
+            <li><b>Kısa ve serbest:</b> Kendi özgün metnini doğrudan yapıştırabilir ya da Google Docs bağlantısı bırakabilirsin. <b>Telifli kural kitabı PDF'i veya izinsiz çeviri paylaşımı yasaktır (5846 FSEK).</b></li>
             <li><b>Rumuz yeter:</b> Gerçek adın şart değil; yayınlanırken seçtiğin isimle yer alırsın.</li>
-            <li><b>İnceleme:</b> Gönderilenler doğrudan <code>rpgcommunitytr@gmail.com</code> adresine iletilir; okuyup onayladıktan sonra siteye ekleriz.</li>
+            <li><b>İnceleme:</b> Gönderilenler <code>FormSubmit</code> üzerinden doğrudan <code>rpgcommunitytr@gmail.com</code> adresine iletilir; okuyup onayladıktan sonra siteye ekleriz.</li>
           </ul>
         </div>
         <div class="span-7 start-6">
@@ -27,7 +27,13 @@
             <div class="field field--full"><label for="sg-baslik">Başlık *</label><input id="sg-baslik" type="text" maxlength="120" placeholder="Örn. Sisli Han'ın Sırrı (Tek Oturumluk)" autocomplete="off" required></div>
             <div class="field"><label for="sg-sistem">Oyun sistemi (isteğe bağlı)</label><input id="sg-sistem" type="text" maxlength="60" placeholder="Örn. D&amp;D 5e, PF2e, CoC" autocomplete="off"></div>
             <div class="field"><label for="sg-iletisim">Geri dönüş e-postası (isteğe bağlı)</label><input id="sg-iletisim" type="email" maxlength="90" placeholder="Cevap istersen e-postan" autocomplete="email"></div>
-            <div class="field field--full"><label for="sg-icerik">İçerik, senaryo özeti veya dosya linki *</label><textarea id="sg-icerik" rows="7" maxlength="6000" placeholder="Metnini doğrudan buraya yazabilir ya da Google Docs / PDF bağlantısı bırakabilirsin..." required></textarea></div>
+            <div class="field field--full"><label for="sg-icerik">İçerik, senaryo özeti veya dosya linki *</label><textarea id="sg-icerik" rows="7" maxlength="6000" placeholder="Kendi özgün metnini buraya yazabilir ya da Google Docs bağlantısı bırakabilirsin (telifli kural kitabı PDF'i paylaşmayın)..." required></textarea></div>
+            <div class="field field--full">
+              <label for="sg-onay" style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:13px;line-height:1.45;">
+                <input type="checkbox" id="sg-onay" style="margin-top:3px;flex:none;" required>
+                <span>Gönderdiğim içeriğin telif hakkı ihlali içermediğini (5846 FSEK) ve <a class="link" href="../../kvkk/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında <code>rpgcommunitytr@gmail.com</code> adresine iletilmesini onaylıyorum. *</span>
+              </label>
+            </div>
             <div class="btn-row">
               <button class="btn btn--primary" type="submit" id="sg-gonder-btn">Doğrudan Gönder</button>
             </div>
