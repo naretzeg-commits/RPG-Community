@@ -110,7 +110,7 @@ export function linkKodla(veri) {
 export function linkCoz() {
   try {
     const m = location.hash.match(/veri=([^&]+)/);
-    if (!m) return null;
+    if (!m || m[1].length > 65536) return null;
     const bin = atob(decodeURIComponent(m[1]));
     const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
     return JSON.parse(new TextDecoder().decode(bytes));
