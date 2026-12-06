@@ -43,8 +43,8 @@ function stilEkle() {
 .bh-nav-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;min-height:38px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.18));background:color-mix(in srgb,var(--p-surface,#1a1a1a) 88%,transparent);color:var(--p-ink,#f1efec);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
 .bh-nav-btn:hover{border-color:var(--p-accent,#e4002b)}
 .bh-nav-btn img{width:22px;height:22px;border-radius:999px;object-fit:cover}
-@media(max-width:1023px){.nav:not(.is-open) .nav__actions{display:flex;align-items:center;gap:8px;margin-left:auto}.nav:not(.is-open) .nav__actions>.bh-nav-btn{display:inline-flex!important;height:40px;padding:6px 12px}.nav:not(.is-open) .nav__actions+.nav__toggle{margin-left:0}.nav.is-open .nav__actions>.bh-nav-btn{width:100%;justify-content:center;height:46px;font-size:15px}}
-@media(max-width:639px){.nav:not(.is-open) .nav__actions>.btn--discord{display:none!important}.nav:not(.is-open) .nav__actions>.bh-nav-btn{max-width:140px;overflow:hidden;text-overflow:ellipsis}}
+.bh-mobil-btn{display:none}
+@media(max-width:1023px){.nav:not(.is-open) .nav__actions{display:none!important}.bh-mobil-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:999px;border:1px solid rgba(228,0,43,.55);background:rgba(228,0,43,.14);color:var(--p-ink,#f1efec);cursor:pointer;flex:none;margin-left:auto}.bh-mobil-btn img{width:28px;height:28px;border-radius:999px;object-fit:cover}.nav__bar:has(.bh-mobil-btn) .mobil-ara-btn,.nav__bar:has(.bh-mobil-btn) .nav__toggle{margin-left:0}.nav.is-open .nav__actions>.bh-nav-btn{width:100%;justify-content:center;height:46px;font-size:15px}}
 .bh-modal{position:fixed;inset:0;z-index:9995;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
 .bh-modal.acik{display:flex}
 .bh-kutu{width:min(520px,100%);max-height:90vh;overflow-y:auto;padding:22px 24px;border-radius:16px;border:1px solid var(--line,rgba(255,255,255,.16));background:var(--p-surface,#18181b);color:var(--p-ink,#f1efec);box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:14px}
@@ -93,6 +93,7 @@ let sb = null;
 let kullanici = null;
 let modal = null;
 let navBtn = null;
+let mobilNavBtn = null;
 let otoZaman = null;
 let yerelKancaKuruldu = false;
 const dinleyiciler = new Set();
@@ -723,17 +724,25 @@ export async function oyuncuKartiPngIndir() {
 
 function navGuncelle() {
   if (!navBtn) return;
+  const mobilAyarla = (html, etiket) => {
+    if (!mobilNavBtn) return;
+    mobilNavBtn.innerHTML = html;
+    mobilNavBtn.setAttribute('aria-label', etiket);
+    mobilNavBtn.title = etiket;
+  };
   if (!kullanici) {
     const ozet = okuJson('rpgc-oturum-ozet-v1', null);
     if (ozet && ozet.ad && sb === null) {
       const av = /^https:\/\//.test(ozet.avatar || '') ? `<img src="${esc(ozet.avatar)}" alt="" width="22" height="22">` : USER_SVG;
       navBtn.innerHTML = `${av}<span>${esc(String(ozet.ad).slice(0, 16))}</span>`;
       navBtn.setAttribute('aria-label', ozet.ad + ' · Oyuncu profili');
+      mobilAyarla(av, ozet.ad + ' · Oyuncu profili');
       return;
     }
     navBtn.innerHTML = `${USER_SVG}<span>Giriş</span>`;
     navBtn.setAttribute('aria-label', 'Giriş yap veya hesap oluştur');
     navBtn.title = 'Hesap oluştur / Giriş yap';
+    mobilAyarla(USER_SVG, 'Giriş yap veya hesap oluştur');
     return;
   }
   const meta = kullanici.user_metadata || {};
@@ -744,6 +753,7 @@ function navGuncelle() {
   const avatar = avatarUrl ? `<img src="${esc(avatarUrl)}" alt="" width="22" height="22">` : USER_SVG;
   navBtn.innerHTML = `${avatar}<span>${esc(ad.slice(0, 16))}</span>`;
   navBtn.setAttribute('aria-label', ad + ' · Oyuncu profili');
+  mobilAyarla(avatar, ad + ' · Oyuncu profili');
 }
 
 function modalCiz() {
@@ -874,6 +884,17 @@ export async function bulutHesapBaslat() {
   navBtn.className = 'bh-nav-btn';
   navBtn.addEventListener('click', () => { modalCiz(); modal.classList.add('acik'); });
   actions.prepend(navBtn);
+  const navBar = document.querySelector('.nav__bar');
+  if (navBar && !document.getElementById('bh-mobil-btn')) {
+    mobilNavBtn = document.createElement('button');
+    mobilNavBtn.id = 'bh-mobil-btn';
+    mobilNavBtn.type = 'button';
+    mobilNavBtn.className = 'bh-mobil-btn';
+    mobilNavBtn.addEventListener('click', () => { modalCiz(); modal.classList.add('acik'); });
+    const hedef = navBar.querySelector('.mobil-ara-btn, .nav__toggle');
+    if (hedef) navBar.insertBefore(mobilNavBtn, hedef);
+    else navBar.appendChild(mobilNavBtn);
+  }
   navGuncelle();
   icerikBildirButonuKur(async () => {
     if (!sb) return null;
