@@ -156,5 +156,444 @@
     "aciklama": "Sağlık Kültür ve Spor Daire Başkanlığı bünyesinde çalışır. Mayıs 2025'te Motto Kafe'de yaklaşık 10 katılımcılı bir FRP tanıtım gecesi düzenledi.",
     "iletisim": "https://sks.dpu.edu.tr/tr/index/sayfa/16352/frp-gecesi",
     "kaynak": "https://sks.dpu.edu.tr/tr/index/sayfa/16352/frp-gecesi"
+  },
+  {
+    "id": "oyunopya-kutu-oyunu-hobi-mekani",
+    "ad": "Oyunopya (Kutu Oyunu & Hobi Mekanı)",
+    "il": 1,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Kutu oyunu ve hobi mekanı",
+    "iletisim": "https://oyunopya.com/",
+    "kaynak": "https://oyunopya.com/"
+  },
+  {
+    "id": "adana-roleplay-arp",
+    "ad": "Adana Roleplay (ARP)",
+    "il": 1,
+    "tur": "Topluluk ya da arkadaş grubu",
+    "aciklama": "Yerel FRP topluluğu, etkinlikler sosyal medya/Discord üzerinden",
+    "iletisim": "https://www.instagram.com/adanaroleplay/",
+    "kaynak": "https://reddit.com/"
+  },
+  {
+    "id": "ankara-alternatif-kultur-dernegi-aakd",
+    "ad": "Ankara Alternatif Kültür Derneği (AAKD)",
+    "il": 6,
+    "tur": "Dernek ya da vakıf",
+    "aciklama": "FRP ve kutu oyunu etkinlikleri düzenleyen dernek",
+    "iletisim": "https://ankalt.org/",
+    "kaynak": "https://ankalt.org/"
+  },
+  {
+    "id": "bam-board-game-cafe",
+    "ad": "BAM Board Game Cafe",
+    "il": 6,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Kutu oyunu kafesi",
+    "iletisim": "https://bamboardgame.com/",
+    "kaynak": "https://bamboardgame.com/"
+  },
+  {
+    "id": "da-vinci-board-game-cafe-kutuoyunual-com",
+    "ad": "Da Vinci Board Game Cafe & KutuOyunuAl.com",
+    "il": 6,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Ankara'nın en köklü ve geniş kütüphaneli kutu oyunu kafesi",
+    "iletisim": "https://davinciboardgame.com/",
+    "kaynak": "https://davinciboardgame.com/"
+  },
+  {
+    "id": "misthios-board-game-cafe",
+    "ad": "Misthios Board Game Cafe",
+    "il": 6,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Antik temalı popüler kutu oyunu kafesi",
+    "iletisim": "https://www.instagram.com/misthiosstore/",
+    "kaynak": "https://misthios.com.tr/"
+  },
+  {
+    "id": "runik-board-game-cafe",
+    "ad": "Runik Board Game Cafe",
+    "il": 6,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Etimesgut/Eryaman bölgesi kutu oyunu kafesi",
+    "iletisim": "https://runik.com.tr/",
+    "kaynak": "https://runik.com.tr/"
+  },
+  {
+    "id": "ankara-universitesi-bilimkurgu-korku-ve-fantezi",
+    "ad": "Ankara Üniversitesi – Bilimkurgu, Korku ve Fantezi Topluluğu (KÜLT / AnkaBKFT)",
+    "il": 6,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Aktif topluluk, resmi web sitesi üzerinden iletişim",
+    "iletisim": "https://ankarakult.com/",
+    "kaynak": "https://ankarakult.com/"
+  },
+  {
+    "id": "hacettepe-universitesi-masaustu-kutu-ve-zeka-oyu",
+    "ad": "Hacettepe Üniversitesi – Masaüstü Kutu ve Zeka Oyunları Topluluğu (HÜMOT)",
+    "il": 6,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Masaüstü kutu ve zeka oyunları resmi topluluğu",
+    "iletisim": "https://hacettepe.edu.tr/",
+    "kaynak": "https://hacettepe.edu.tr/"
+  },
+  {
+    "id": "tobb-etu-bilim-kurgu-ve-frp-toplulugu-conetu",
+    "ad": "TOBB ETÜ – Bilim Kurgu ve FRP Topluluğu (CONETÜ)",
+    "il": 6,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Geleneksel CONETÜ organizatörü; açık e-posta listelenmemiş",
+    "iletisim": "https://etu.edu.tr/",
+    "kaynak": "https://etu.edu.tr/"
+  },
+  {
+    "id": "baska-ol-kitap-kafe-kutu-oyunu-etkinlik-mekani",
+    "ad": "Başka Ol (Kitap, Kafe & Kutu Oyunu Etkinlik Mekânı)",
+    "il": 7,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Kutu oyunları ve sosyal etkinlik mekanı",
+    "iletisim": "https://baskaol.com/",
+    "kaynak": "https://baskaol.com/"
+  },
+  {
+    "id": "kutu-plus-bistro-lounge",
+    "ad": "Kutu Plus Bistro & Lounge",
+    "il": 7,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Kutu oyunları ve eğlence odaklı lounge",
+    "iletisim": "https://yandex.com.tr/",
+    "kaynak": "https://yandex.com.tr/"
+  },
+  {
+    "id": "lorekeepers-guild-frp-d-d-mekani",
+    "ad": "Lorekeepers Guild (FRP & D&D Mekanı)",
+    "il": 7,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Masaüstü rol yapma oyunları (D&D/FRP) deneyim mekanı",
+    "iletisim": "https://yandex.com.tr/",
+    "kaynak": "https://yandex.com.tr/"
+  },
+  {
+    "id": "caddeplus-coffee-game-lounge",
+    "ad": "CaddePlus Coffee & Game Lounge",
+    "il": 16,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Masaüstü oyunları ve kafe konseptli buluşma noktası",
+    "iletisim": "https://yandex.com.tr/",
+    "kaynak": "https://yandex.com.tr/"
+  },
+  {
+    "id": "fink-games-dijital-oyun-masalari-kafe-cozumleri",
+    "ad": "Fink Games (Dijital Oyun Masaları & Kafe Çözümleri)",
+    "il": 16,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Kafe konseptli oyun masaları merkezi",
+    "iletisim": "https://fink.games/",
+    "kaynak": "https://fink.games/"
+  },
+  {
+    "id": "gaga-game-gorukle-kutu-oyunu-eglence-merkezi",
+    "ad": "GAGA GAME (Görükle Kutu Oyunu & Eğlence Merkezi)",
+    "il": 16,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "60+ kutu oyunu arşivi bulunan eğlence merkezi",
+    "iletisim": "https://gagagame.com.tr/",
+    "kaynak": "https://gagagame.com.tr/"
+  },
+  {
+    "id": "canakkale-onsekiz-mart-universitesi-comu-bilim-k",
+    "ad": "Çanakkale Onsekiz Mart Üniversitesi (ÇOMÜ) – Bilim Kurgu ve Fantastik Edebiyat Kulübü (BİKFET / TROYCON)",
+    "il": 17,
+    "tur": "Üniversite kulübü",
+    "aciklama": "TROYCON etkinliğini düzenleyen aktif topluluk",
+    "iletisim": "https://comu.edu.tr/",
+    "kaynak": "https://comu.edu.tr/"
+  },
+  {
+    "id": "meeple-board-game-cafe",
+    "ad": "Meeple Board Game & Cafe",
+    "il": 26,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Eskişehir'in aktif kutu oyunu kafesi",
+    "kaynak": "https://esnafatlasi.com/"
+  },
+  {
+    "id": "thevortex-etkinlik-odasi-kutu-oyunlari",
+    "ad": "TheVortex Etkinlik Odası & Kutu Oyunları",
+    "il": 27,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Kutu oyunları ve etkinlik mekanı",
+    "iletisim": "https://thevortex.com.tr/",
+    "kaynak": "https://thevortex.com.tr/"
+  },
+  {
+    "id": "suleyman-demirel-universitesi-sdu-bilim-kurgu-ve",
+    "ad": "Süleyman Demirel Üniversitesi (SDÜ) – Bilim, Kurgu ve Fantazya Topluluğu",
+    "il": 32,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Resmi topluluk kurumsal e-postası",
+    "iletisim": "https://sdu.edu.tr/",
+    "kaynak": "https://sdu.edu.tr/"
+  },
+  {
+    "id": "fabisad-fantazya-ve-bilimkurgu-sanatlari-dernegi",
+    "ad": "FABİSAD (Fantazya ve Bilimkurgu Sanatları Derneği)",
+    "il": 34,
+    "tur": "Dernek ya da vakıf",
+    "aciklama": "Türkiye'nin en önemli fantazya ve bilimkurgu sanatları derneği",
+    "iletisim": "https://fabisad.org/",
+    "kaynak": "https://fabisad.org/"
+  },
+  {
+    "id": "ozgen-berkol-dogan-bilimkurgu-kutuphanesi-ve-der",
+    "ad": "Özgen Berkol Doğan Bilimkurgu Kütüphanesi ve Derneği",
+    "il": 34,
+    "tur": "Dernek ya da vakıf",
+    "aciklama": "Türkiye'nin ilk bilimkurgu kütüphanesi ve derneği",
+    "iletisim": "https://ozgenberkoldogan.com/",
+    "kaynak": "https://ozgenberkoldogan.com/"
+  },
+  {
+    "id": "boardgame-store-cafe",
+    "ad": "BoardGame Store & Cafe",
+    "il": 34,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Masa oyunları mağazası ve kafe alanı",
+    "iletisim": "https://boardgamestore.store/",
+    "kaynak": "https://boardgamestore.store/"
+  },
+  {
+    "id": "kutu-live-besiktas",
+    "ad": "Kutu Live (Beşiktaş)",
+    "il": 34,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Kutu oyunu kafesi",
+    "iletisim": "https://yandex.com.tr/",
+    "kaynak": "https://yandex.com.tr/"
+  },
+  {
+    "id": "the-game-for-big-kids",
+    "ad": "The Game for Big Kids",
+    "il": 34,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Yetişkin oyun ve eğlence merkezi",
+    "iletisim": "https://thegame.com.tr/",
+    "kaynak": "https://thegame.com.tr/"
+  },
+  {
+    "id": "the-locals-coffee-and-board-game",
+    "ad": "The Locals Coffee and Board Game",
+    "il": 34,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Kahve & kutu oyunu kafesi",
+    "iletisim": "https://menu-tr.com/",
+    "kaynak": "https://menu-tr.com/"
+  },
+  {
+    "id": "the-long-table-meeple-loft",
+    "ad": "The Long Table / Meeple Loft",
+    "il": 34,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Geniş oyun kütüphaneli board game kafe-lounge",
+    "iletisim": "https://meepleloft.com.tr/",
+    "kaynak": "https://meepleloft.com.tr/"
+  },
+  {
+    "id": "bahcesehir-universitesi-bau-bilim-ve-fantastik-k",
+    "ad": "Bahçeşehir Üniversitesi (BAU) – Bilim ve Fantastik Kurgu Kulübü (BFKK)",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Resmi kulüp e-postası",
+    "iletisim": "https://bau.edu.tr/",
+    "kaynak": "https://bau.edu.tr/"
+  },
+  {
+    "id": "beykoz-universitesi-bilim-ve-fantastik-kurgu-kul",
+    "ad": "Beykoz Üniversitesi – Bilim ve Fantastik Kurgu Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Resmi sitede listelenen kulüp başkanı öğrenci e-postası",
+    "iletisim": "https://beykoz.edu.tr/",
+    "kaynak": "https://beykoz.edu.tr/"
+  },
+  {
+    "id": "kadir-has-universitesi-hasgeeknmore-kulubu",
+    "ad": "Kadir Has Üniversitesi – HasGeeknMore Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "aciklama": "FRP, D&D, FATE atölyeleri ve geek kültürü kulübü",
+    "iletisim": "https://khas.edu.tr/",
+    "kaynak": "https://khas.edu.tr/"
+  },
+  {
+    "id": "maltepe-universitesi-bilim-kurgu-ve-fantastik-ku",
+    "ad": "Maltepe Üniversitesi – Bilim Kurgu ve Fantastik Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Resmi kulüp e-postası",
+    "iletisim": "https://maltepe.edu.tr/",
+    "kaynak": "https://maltepe.edu.tr/"
+  },
+  {
+    "id": "mimar-sinan-guzel-sanatlar-universitesi-msgsu-bi",
+    "ad": "Mimar Sinan Güzel Sanatlar Üniversitesi (MSGSÜ) – Bilim Kurgu ve Fantazya Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Resmi kulüp listesinde yer alan kulüp başkanı e-postası",
+    "iletisim": "https://msgsu.edu.tr/",
+    "kaynak": "https://msgsu.edu.tr/"
+  },
+  {
+    "id": "sabanci-universitesi-pandora-bilim-kurgu-ve-fant",
+    "ad": "Sabancı Üniversitesi – Pandora Bilim Kurgu ve Fantezi Kulübü (Pandora BKFK)",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Köklü FRP ve bilim kurgu kulübü",
+    "iletisim": "https://sabanciuniv.edu/",
+    "kaynak": "https://sabanciuniv.edu/"
+  },
+  {
+    "id": "yeditepe-universitesi-bilim-kurgu-kulubu-yubkk-y",
+    "ad": "Yeditepe Üniversitesi – Bilim Kurgu Kulübü (YUBKK / YUCON)",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Geleneksel YUCON organizatörü",
+    "iletisim": "https://yubkk.com.tr/",
+    "kaynak": "https://yubkk.com.tr/"
+  },
+  {
+    "id": "uskudar-universitesi-bilim-kurgu-ve-fantastik-ku",
+    "ad": "Üsküdar Üniversitesi – Bilim Kurgu ve Fantastik Kültür Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Resmi kulüp e-postası",
+    "iletisim": "https://uskudar.edu.tr/",
+    "kaynak": "https://uskudar.edu.tr/"
+  },
+  {
+    "id": "istanbul-bilgi-universitesi-bilgi-bilim-kurgu-ve",
+    "ad": "İstanbul Bilgi Üniversitesi – BİLGİ Bilim Kurgu ve Fantezya Kulübü (BBKB)",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Masa oyunları ve fantastik edebiyat kulübü",
+    "iletisim": "https://event.university/",
+    "kaynak": "https://event.university/"
+  },
+  {
+    "id": "istanbul-medipol-universitesi-bilim-kurgu-ve-fan",
+    "ad": "İstanbul Medipol Üniversitesi – Bilim Kurgu ve Fantazya Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Resmi kulüp listesinde kayıtlı öğrenci e-postası",
+    "iletisim": "https://medipol.edu.tr/",
+    "kaynak": "https://medipol.edu.tr/"
+  },
+  {
+    "id": "istanbul-nisantasi-universitesi-bilim-kurgu-ve-f",
+    "ad": "İstanbul Nişantaşı Üniversitesi – Bilim Kurgu ve Fantastik Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Resmi kulüp e-postası",
+    "iletisim": "https://nisantasi.edu.tr/",
+    "kaynak": "https://nisantasi.edu.tr/"
+  },
+  {
+    "id": "istanbul-universitesi-bilim-kurgu-ve-fantazya-ku",
+    "ad": "İstanbul Üniversitesi – Bilim Kurgu ve Fantazya Kulübü (İÜBKFK)",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Akademik Danışman Prof. Dr. İbrahim Hakan Gürvit (resmi İÜ sayfası)",
+    "iletisim": "https://istanbul.edu.tr/",
+    "kaynak": "https://istanbul.edu.tr/"
+  },
+  {
+    "id": "d20-masaustu-oyun-kulubu",
+    "ad": "D20 Masaüstü Oyun Kulübü",
+    "il": 35,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "FRP, TCG ve kutu oyunları kulübü/kafesi",
+    "iletisim": "https://d20tabletopgames.com/",
+    "kaynak": "https://d20tabletopgames.com/"
+  },
+  {
+    "id": "kahvr-lounge-kahve-vr-oyun",
+    "ad": "KAHVR Lounge (Kahve, VR & Oyun)",
+    "il": 35,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Oyun & kafe alanı",
+    "iletisim": "https://kahvr.com/",
+    "kaynak": "https://kahvr.com/"
+  },
+  {
+    "id": "limon-board-game-kafe",
+    "ad": "Limon Board Game Kafe",
+    "il": 35,
+    "tur": "Kafe ya da mekân",
+    "aciklama": "Karşıyaka kutu oyunu kafesi",
+    "iletisim": "https://limonboardgame.com/",
+    "kaynak": "https://limonboardgame.com/"
+  },
+  {
+    "id": "dokuz-eylul-universitesi-deu-bilim-kurgu-fantezi",
+    "ad": "Dokuz Eylül Üniversitesi (DEÜ) – Bilim Kurgu, Fantezi ve Zeka Oyunları Topluluğu (DEUFBKT)",
+    "il": 35,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Resmi topluluk e-postası",
+    "iletisim": "https://www.instagram.com/dokuzeylulfbkt/",
+    "kaynak": "https://deu.edu.tr/"
+  },
+  {
+    "id": "yasar-universitesi-bilim-kurgu-ve-fantezi-toplul",
+    "ad": "Yaşar Üniversitesi – Bilim Kurgu ve Fantezi Topluluğu",
+    "il": 35,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Resmi topluluk e-postası",
+    "iletisim": "https://yasar.edu.tr/",
+    "kaynak": "https://yasar.edu.tr/"
+  },
+  {
+    "id": "izmir-yuksek-teknoloji-enstitusu-iyte-bilim-kurg",
+    "ad": "İzmir Yüksek Teknoloji Enstitüsü (İYTE) – Bilim Kurgu ve Fantastik Kurgu Topluluğu",
+    "il": 35,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Resmi topluluk kurumsal e-postası",
+    "iletisim": "https://iyte.edu.tr/",
+    "kaynak": "https://iyte.edu.tr/"
+  },
+  {
+    "id": "erciyes-universitesi-bilim-kurgu-sanat-ve-fantas",
+    "ad": "Erciyes Üniversitesi – Bilim Kurgu Sanat ve Fantastik Evrenler Topluluğu",
+    "il": 38,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Resmi topluluk akademik danışman e-postası",
+    "iletisim": "https://erciyes.edu.tr/",
+    "kaynak": "https://erciyes.edu.tr/"
+  },
+  {
+    "id": "kocaeli-universitesi-kou-bilim-kurgu-ve-fantasti",
+    "ad": "Kocaeli Üniversitesi (KOÜ) – Bilim Kurgu ve Fantastik Kurgu Kulübü (KOUCON)",
+    "il": 41,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Aktif kulüp; açık e-posta dizinlenmemiş",
+    "iletisim": "https://kocaeli.edu.tr/",
+    "kaynak": "https://kocaeli.edu.tr/"
+  },
+  {
+    "id": "mugla-sitki-kocman-universitesi-bilim-kurgu-ve-f",
+    "ad": "Muğla Sıtkı Koçman Üniversitesi – Bilim Kurgu ve Fantazya Topluluğu (MSKÜ BKFT)",
+    "il": 48,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Aktif kulüp doğrudan e-postası",
+    "kaynak": "https://linktr.ee/"
+  },
+  {
+    "id": "kirikkale-universitesi-bilim-kurgu-ve-fantastik",
+    "ad": "Kırıkkale Üniversitesi – Bilim Kurgu ve Fantastik Topluluğu (KKÜ BKFT)",
+    "il": 71,
+    "tur": "Üniversite kulübü",
+    "aciklama": "Resmi topluluk listesinde yer alan başkan iletişim e-postası",
+    "iletisim": "https://kku.edu.tr/",
+    "kaynak": "https://kku.edu.tr/"
   }
 ]
