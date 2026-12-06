@@ -57,7 +57,7 @@ function sekmeleriKur() {
   }
   const btn = (id, ad, aktif) =>
     `<button type="button" class="gz-tab" data-kaynak="${esc(id)}" aria-pressed="${aktif ? 'true' : 'false'}">${esc(ad)}</button>`;
-  const liste = [btn('tumu', 'Tüm Baskı', aktifKaynak === 'tumu'), btn('etkinlik', 'Onaylı Duyurular', aktifKaynak === 'etkinlik')];
+  const liste = [btn('tumu', 'Tüm Baskı', aktifKaynak === 'tumu')];
   for (const [id, ad] of kaynaklar) {
     const kisa = ad === 'Yerli Bilimkurgu Yükseliyor' ? 'YBY' : ad;
     liste.push(btn(id, kisa, aktifKaynak === id));
@@ -70,34 +70,18 @@ function gazeteCiz() {
   if (!alan) return;
   const q = arama.toLocaleLowerCase('tr').trim();
 
-  const dernekNotlari = [
-    ...(veri.etkinlikler || []).map((e) => ({
-      ...e,
-      kaynak: e.kurum || 'Topluluk',
-      kaynakId: 'etkinlik',
-      izinli: true,
-    })),
-    ...(veri.haberler || []).filter((h) => h.izinli),
-  ];
-
-  let haberhavuzu = dengeliSirala((veri.haberler || []).filter((h) => !h.izinli));
-  if (aktifKaynak === 'etkinlik') {
-    haberhavuzu = [...dernekNotlari];
-  } else if (aktifKaynak === 'fabisad') {
-    haberhavuzu = [...dernekNotlari.filter((x) => /fabisad/i.test(x.kaynak || x.kaynakId || ''))];
-  } else if (aktifKaynak !== 'tumu') {
-    haberhavuzu = (veri.haberler || []).filter((h) => h.kaynakId === aktifKaynak);
-  }
+  let haberhavuzu = aktifKaynak === 'tumu'
+    ? dengeliSirala(veri.haberler || [])
+    : (veri.haberler || []).filter((h) => h.kaynakId === aktifKaynak);
 
   if (q) {
-    haberhavuzu = [...dernekNotlari, ...haberhavuzu].filter((x, i, arr) =>
-      arr.findIndex((y) => y.url === x.url && y.baslik === x.baslik) === i &&
+    haberhavuzu = (veri.haberler || []).filter((x) =>
       `${x.baslik || ''} ${x.ozet || ''} ${x.kaynak || ''}`.toLocaleLowerCase('tr').includes(q)
     );
   }
 
   if (!haberhavuzu.length) {
-    alan.innerHTML = '<p class="t-small muted">Bu seçime uyan güncel haber veya duyuru bulunamadı.</p>';
+    alan.innerHTML = '<p class="t-small muted">Bu seçime uyan güncel haber bulunamadı.</p>';
     return;
   }
 
@@ -106,13 +90,14 @@ function gazeteCiz() {
   const manset = mansetIdx >= 0 ? haberhavuzu[mansetIdx] : haberhavuzu[0];
   const kalan = haberhavuzu.filter((_, i) => i !== (mansetIdx >= 0 ? mansetIdx : 0));
   const altMansetler = kalan.slice(0, 2);
-  const gosterAdet = tumHaberAcik ? 15 : 6;
-  const sutunHaberleri = kalan.slice(2, 2 + gosterAdet);
-  const kalanSayi = Math.max(0, kalan.length - (2 + sutunHaberleri.length));
+  const yanNotlar = kalan.slice(2, 6);
+  const gosterAdet = tumHaberAcik ? 24 : 6;
+  const sutunHaberleri = kalan.slice(6, 6 + gosterAdet);
+  const kalanSayi = Math.max(0, kalan.length - (6 + sutunHaberleri.length));
 
-  const yanNotHtml = dernekNotlari.slice(0, 4).map((n) => `
+  const yanNotHtml = yanNotlar.map((n) => `
     <a class="gz-not" href="${esc(n.url)}" target="_blank" rel="noopener">
-      <div class="gz-kicker gz-kicker--onay">✓ ${esc(n.tur || n.kaynak)} <span>· ${esc(goreliGun(n.tarih))}</span></div>
+      <div class="gz-kicker">${esc(n.kaynak)} <span>· ${esc(goreliGun(n.tarih))}</span></div>
       <h3>${esc(n.baslik)}</h3>
     </a>
   `).join('');
@@ -152,9 +137,9 @@ function gazeteCiz() {
         </a>
         ${altMansetHtml}
       </div>
-      <aside class="gz-yan" aria-label="Onaylı dernek ve kulüp duyuruları">
-        <h2 class="gz-yan__baslik"><span>Dernek &amp; Kulüp Notları</span><span>Onaylı</span></h2>
-        ${yanNotHtml || '<p class="t-small muted">Yeni duyuru eklendikçe burada yer alır.</p>'}
+      <aside class="gz-yan" aria-label="Öne çıkan kısa başlıklar">
+        <h2 class="gz-yan__baslik"><span>Kısa Başlıklar</span><span>Güncel</span></h2>
+        ${yanNotHtml || '<p class="t-small muted">Yeni başlık eklendikçe burada yer alır.</p>'}
       </aside>
     </div>
     ${sutunHtml}
@@ -215,7 +200,7 @@ $('bl-ara')?.addEventListener('input', (e) => {
   gazeteCiz();
 });
 
-fetch('../data/bulten.json?v=8', { cache: 'no-store' })
+fetch('../data/bulten.json?v=9', { cache: 'no-store' })
   .then((r) => (r.ok ? r.json() : null))
   .then((d) => {
     if (!d) throw new Error('okunamadı');
