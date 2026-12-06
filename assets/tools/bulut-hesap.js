@@ -43,6 +43,8 @@ function stilEkle() {
 .bh-nav-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;min-height:38px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.18));background:color-mix(in srgb,var(--p-surface,#1a1a1a) 88%,transparent);color:var(--p-ink,#f1efec);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
 .bh-nav-btn:hover{border-color:var(--p-accent,#e4002b)}
 .bh-nav-btn img{width:22px;height:22px;border-radius:999px;object-fit:cover}
+@media(max-width:1023px){.nav:not(.is-open) .nav__actions{display:flex;align-items:center;gap:8px;margin-left:auto}.nav:not(.is-open) .nav__actions>.bh-nav-btn{display:inline-flex!important;height:40px;padding:6px 12px}.nav:not(.is-open) .nav__actions+.nav__toggle{margin-left:0}.nav.is-open .nav__actions>.bh-nav-btn{width:100%;justify-content:center;height:46px;font-size:15px}}
+@media(max-width:639px){.nav:not(.is-open) .nav__actions>.btn--discord{display:none!important}.nav:not(.is-open) .nav__actions>.bh-nav-btn{max-width:140px;overflow:hidden;text-overflow:ellipsis}}
 .bh-modal{position:fixed;inset:0;z-index:9995;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
 .bh-modal.acik{display:flex}
 .bh-kutu{width:min(520px,100%);max-height:90vh;overflow-y:auto;padding:22px 24px;border-radius:16px;border:1px solid var(--line,rgba(255,255,255,.16));background:var(--p-surface,#18181b);color:var(--p-ink,#f1efec);box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:14px}
