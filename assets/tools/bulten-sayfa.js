@@ -124,41 +124,33 @@ function ekranCiz() {
   const videolar = veri.videolar || [];
 
   if ($('bl-yt-say')) {
-    $('bl-yt-say').textContent = `SON 10 GÜNDE YAYINLANAN ${videolar.length} VİDEO`;
+    $('bl-yt-say').textContent = `${videolar.length} GÜNCEL BAĞIMSIZ VİDEO`;
   }
 
   if (!videolar.length) {
-    alan.innerHTML = '<p class="t-small muted">Bu hafta yeni YouTube FRP videosu düşmedi — yeni videolar yayınlandıkça otomatik eklenir.</p>';
+    alan.innerHTML = '<p class="t-small muted">Son haftalarda yeni bağımsız YouTube FRP videosu düşmedi — yeni kanallar ve videolar eklendikçe burada görünür.</p>';
     return;
   }
 
-  const [ana, ...diger] = videolar;
-  const listeHtml = diger.map((v) => `
-    <a class="gz-yt-satir" href="${esc(v.url)}" target="_blank" rel="noopener">
-      <img src="${esc(v.kapak)}" alt="${esc(v.baslik)}" width="126" height="71" loading="lazy">
-      <div>
-        <div class="gz-kicker" style="margin-bottom:2px;">${esc(v.kanal)} <span>· ${esc(goreliGun(v.tarih))}</span></div>
-        <h3>${esc(v.baslik)}</h3>
+  alan.innerHTML = `<div class="gz-yt-ray" id="bl-yt-ray" tabindex="0" aria-label="Haftalık Türkçe FRP videoları">${videolar.map((v) => `
+    <a class="gz-yt-kart" href="${esc(v.url)}" target="_blank" rel="noopener">
+      <div class="gz-yt-cerceve">
+        <img src="${esc(v.kapak)}" alt="${esc(v.baslik)}" width="320" height="180" loading="lazy">
+        <span class="gz-yt-etiket">▶ ${esc(goreliGun(v.tarih))}</span>
       </div>
+      <div class="gz-kicker" style="margin-bottom:2px;">${esc(v.kanal)}</div>
+      <h3>${esc(v.baslik)}</h3>
     </a>
-  `).join('');
-
-  alan.innerHTML = `
-    <div class="gz-yt-split">
-      <a class="gz-yt-ana" href="${esc(ana.url)}" target="_blank" rel="noopener">
-        <div class="gz-yt-cerceve">
-          <img src="${esc(ana.kapak)}" alt="${esc(ana.baslik)}" width="640" height="360" loading="lazy">
-          <span class="gz-yt-etiket">▶ Haftanın Videosu · ${esc(goreliGun(ana.tarih))}</span>
-        </div>
-        <div class="gz-kicker" style="margin-bottom:4px;">${esc(ana.kanal)}</div>
-        <h3>${esc(ana.baslik)}</h3>
-      </a>
-      <div class="gz-yt-liste">
-        ${listeHtml}
-      </div>
-    </div>
-  `;
+  `).join('')}</div>`;
 }
+
+const kaydir = (yon) => {
+  const ray = $('bl-yt-ray');
+  if (!ray) return;
+  ray.scrollBy({ left: yon * 340, behavior: 'smooth' });
+};
+$('bl-yt-sol')?.addEventListener('click', () => kaydir(-1));
+$('bl-yt-sag')?.addEventListener('click', () => kaydir(1));
 
 $('bl-haber-filtre')?.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-kaynak]');
@@ -175,7 +167,7 @@ $('bl-ara')?.addEventListener('input', (e) => {
   gazeteCiz();
 });
 
-fetch('../data/bulten.json?v=2', { cache: 'no-store' })
+fetch('../data/bulten.json?v=3', { cache: 'no-store' })
   .then((r) => (r.ok ? r.json() : null))
   .then((d) => {
     if (!d) throw new Error('okunamadı');

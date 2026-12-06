@@ -99,27 +99,24 @@
 .gz-yazi h3{margin:4px 0 8px;font:600 18.5px/1.25 var(--font-serif);transition:color .15s}
 .gz-yazi:hover h3{color:var(--p-accent)}
 .gz-yazi p{margin:0;font:400 13.5px/1.55 var(--font-text);color:var(--p-muted)}
-/* Alt Bölüm: Bu Haftanın Ekranı (YouTube) */
-.gz-ekran-ust{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--gz-line-strong);margin-bottom:22px}
+/* Alt Bölüm: Bu Haftanın Ekranı (Yatay Ok Tuşlu Film Şeridi) */
+.gz-ekran-ust{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--gz-line-strong);margin-bottom:20px}
 .gz-ekran-ust h2{margin:0;font:700 clamp(22px,2.8vw,30px)/1.1 var(--font-serif)}
-.gz-ekran-ust span{font:500 11.5px/1 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--p-muted)}
-.gz-yt-split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:900px){.gz-yt-split{grid-template-columns:1fr}}
-.gz-yt-ana{display:block;text-decoration:none;color:inherit}
-.gz-yt-ana:hover h3{color:var(--p-accent)}
-.gz-yt-cerceve{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;border:1px solid var(--gz-line);background:#0c0c0e;margin-bottom:14px}
-.gz-yt-cerceve img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
-.gz-yt-ana:hover .gz-yt-cerceve img{transform:scale(1.03)}
-.gz-yt-etiket{position:absolute;left:12px;bottom:12px;padding:4px 10px;background:rgba(16,16,16,.88);border:1px solid rgba(255,255,255,.2);color:#fff;font:600 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
-.gz-yt-ana h3{margin:6px 0 0;font:700 clamp(20px,2.4vw,26px)/1.2 var(--font-serif);transition:color .15s}
-.gz-yt-liste{display:flex;flex-direction:column;border-left:1px solid var(--gz-line);padding-left:24px}
-@media(max-width:900px){.gz-yt-liste{border-left:0;padding-left:0;border-top:1px solid var(--gz-line);padding-top:12px}}
-.gz-yt-satir{display:grid;grid-template-columns:126px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--gz-line);text-decoration:none;color:inherit}
-.gz-yt-satir:first-child{padding-top:0}
-.gz-yt-satir:last-child{border-bottom:0}
-.gz-yt-satir:hover h3{color:var(--p-accent)}
-.gz-yt-satir img{width:126px;height:71px;object-fit:cover;border-radius:3px;border:1px solid var(--gz-line);display:block;background:#0c0c0e}
-.gz-yt-satir h3{margin:4px 0 0;font:600 15.5px/1.28 var(--font-serif);transition:color .15s}
+.gz-ekran-sag{display:flex;align-items:center;gap:12px}
+.gz-ekran-sag span{font:500 11.5px/1 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--p-muted)}
+.gz-oklar{display:inline-flex;gap:6px}
+.gz-ok{width:38px;height:38px;border-radius:999px;border:1px solid var(--gz-line-strong);background:var(--gz-paper);color:var(--gz-ink);font-size:20px;line-height:1;display:inline-grid;place-items:center;cursor:pointer;transition:border-color .15s,background .15s}
+.gz-ok:hover{border-color:var(--p-accent);background:rgba(228,0,43,.16)}
+.gz-yt-ray{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 12px;scrollbar-width:thin;scrollbar-color:rgba(244,239,230,.28) transparent}
+.gz-yt-kart{flex:0 0 320px;scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;color:inherit;border-right:1px solid var(--gz-line);padding-right:18px}
+.gz-yt-kart:last-child{border-right:0;padding-right:0}
+@media(max-width:639px){.gz-yt-kart{flex:0 0 82vw}}
+.gz-yt-cerceve{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:3px;border:1px solid var(--gz-line);background:#0c0c0e;margin-bottom:10px}
+.gz-yt-cerceve img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.gz-yt-kart:hover .gz-yt-cerceve img{transform:scale(1.04)}
+.gz-yt-etiket{position:absolute;left:8px;bottom:8px;padding:3px 8px;background:rgba(16,16,16,.88);border:1px solid rgba(255,255,255,.2);color:#fff;font:600 10.5px/1 var(--font-mono);letter-spacing:.05em;text-transform:uppercase}
+.gz-yt-kart h3{margin:5px 0 0;font:600 17px/1.26 var(--font-serif);transition:color .15s}
+.gz-yt-kart:hover h3{color:var(--p-accent)}
 .gz-dip{margin-top:34px;padding:18px 0;border-top:1px solid var(--gz-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 </style>
 <link rel="stylesheet" href="../page.css">
@@ -195,7 +192,13 @@
     <div class="wrap">
       <div class="gz-ekran-ust">
         <h2 id="yt-h">Bu Haftanın Ekranı</h2>
-        <span id="bl-yt-say">SON 10 GÜNÜN TÜRKÇE FRP VİDEOLARI</span>
+        <div class="gz-ekran-sag">
+          <span id="bl-yt-say">BAĞIMSIZ TÜRKÇE FRP VİDEOLARI</span>
+          <div class="gz-oklar" role="group" aria-label="Videoları kaydır">
+            <button type="button" class="gz-ok" id="bl-yt-sol" aria-label="Önceki videolar">‹</button>
+            <button type="button" class="gz-ok" id="bl-yt-sag" aria-label="Sonraki videolar">›</button>
+          </div>
+        </div>
       </div>
       <div id="bl-yt-alan" aria-live="polite">
         <p class="t-small muted">Bu haftanın videoları yükleniyor...</p>
@@ -227,7 +230,7 @@
     </div>
   </div>
 </footer>
-<script type="module" src="../assets/tools/bulten-sayfa.js?v=2"></script>
+<script type="module" src="../assets/tools/bulten-sayfa.js?v=3"></script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>

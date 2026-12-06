@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-06T22:54:33.167Z",
+  "guncelleme": "2026-12-06T23:05:37.225Z",
   "etkinlikler": [
     {
       "id": "fabisad-ortaklik-2026",
@@ -282,26 +282,6 @@
   ],
   "videolar": [
     {
-      "id": "QpbHk8aApSE",
-      "baslik": "1938'den 2026'ya: Superman'in Politik Tarihi",
-      "kanal": "Can Sungur ve Yakın Evren",
-      "kanalId": "csnaber",
-      "kanalUrl": "https://www.youtube.com/@csnaber",
-      "url": "https://www.youtube.com/watch?v=QpbHk8aApSE",
-      "kapak": "https://i.ytimg.com/vi/QpbHk8aApSE/hqdefault.jpg",
-      "tarih": "2026-12-06T20:38:26.000Z"
-    },
-    {
-      "id": "Eu8PWuid0JY",
-      "baslik": "DnD: EJDER SOFRASI 32 - KISMET",
-      "kanal": "Can Sungur ve Yakın Evren",
-      "kanalId": "csnaber",
-      "kanalUrl": "https://www.youtube.com/@csnaber",
-      "url": "https://www.youtube.com/watch?v=Eu8PWuid0JY",
-      "kapak": "https://i.ytimg.com/vi/Eu8PWuid0JY/hqdefault.jpg",
-      "tarih": "2026-12-06T15:23:23.000Z"
-    },
-    {
       "id": "htuETZqZLLY",
       "baslik": "Uzayda Kimse Çığlığınızı Duyamaz - Doğuş Üniversitesi Alien Paneli @SeyirciNotlari ​",
       "kanal": "FRPNET Video",
@@ -312,16 +292,6 @@
       "tarih": "2026-12-05T10:15:30.000Z"
     },
     {
-      "id": "Z60WXhbLXJE",
-      "baslik": "Evvel Zaman (Take Time) Oynuyoruz!",
-      "kanal": "Can Sungur ve Yakın Evren",
-      "kanalId": "csnaber",
-      "kanalUrl": "https://www.youtube.com/@csnaber",
-      "url": "https://www.youtube.com/watch?v=Z60WXhbLXJE",
-      "kapak": "https://i.ytimg.com/vi/Z60WXhbLXJE/hqdefault.jpg",
-      "tarih": "2026-12-05T10:00:00.000Z"
-    },
-    {
       "id": "sLGbAxUOQg8",
       "baslik": "FilmBuddy - Blade İncelemesi @SeyirciNotlari ​",
       "kanal": "FRPNET Video",
@@ -330,16 +300,6 @@
       "url": "https://www.youtube.com/watch?v=sLGbAxUOQg8",
       "kapak": "https://i.ytimg.com/vi/sLGbAxUOQg8/hqdefault.jpg",
       "tarih": "2026-11-29T11:30:03.000Z"
-    },
-    {
-      "id": "9ouYgXH-kms",
-      "baslik": "DnD: EJDER SOFRASI 31 - KADER",
-      "kanal": "Can Sungur ve Yakın Evren",
-      "kanalId": "csnaber",
-      "kanalUrl": "https://www.youtube.com/@csnaber",
-      "url": "https://www.youtube.com/watch?v=9ouYgXH-kms",
-      "kapak": "https://i.ytimg.com/vi/9ouYgXH-kms/hqdefault.jpg",
-      "tarih": "2026-11-29T10:00:11.000Z"
     },
     {
       "id": "qwNa0EsXdew",
@@ -354,6 +314,6 @@
   ],
   "kaynakSayisi": {
     "web": 3,
-    "youtube": 5
+    "youtube": 4
   }
 }

@@ -6,7 +6,7 @@ const manuelEtkinlikler = JSON.parse(readFileSync('data/bulten-etkinlikler.json'
 
 const SIMDI = Date.now();
 const GUN_MS = 24 * 60 * 60 * 1000;
-const VIDEO_MAX_GUN = 10;   // Yalnızca son haftanın (<=10 gün) yeni videoları
+const VIDEO_MAX_GUN = 21;   // Yalnızca güncel (<=21 gün) bağımsız/topluluk FRP videoları
 const HABER_MAX_GUN = 14;   // Yalnızca son 2 haftanın haberleri
 
 const ENTITIES = {
