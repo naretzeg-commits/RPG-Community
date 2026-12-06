@@ -33,32 +33,88 @@
   ],
   "youtube": [
     {
-      "id": "frpnet-video",
-      "ad": "FRPNET Video",
-      "channelId": "UCY5YwQRqKqjFoaMhtzsBmdg",
-      "url": "https://www.youtube.com/@FRPNETVideo",
-      "limit": 6
+      "id": "help-action",
+      "ad": "Help Action",
+      "channelId": "UCYOu9CZ84RNoGGBS3ccd81Q",
+      "url": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q",
+      "limit": 2
+    },
+    {
+      "id": "charisma-check",
+      "ad": "Charisma Check",
+      "channelId": "UCTH8zKy08VOKEax7R1tU8Eg",
+      "url": "https://www.youtube.com/channel/UCTH8zKy08VOKEax7R1tU8Eg",
+      "limit": 2
+    },
+    {
+      "id": "leyami",
+      "ad": "Leyami",
+      "channelId": "UCyBOc-aau0_9rMjU75edaAQ",
+      "url": "https://www.youtube.com/channel/UCyBOc-aau0_9rMjU75edaAQ",
+      "limit": 2
+    },
+    {
+      "id": "alpisala-dnd",
+      "ad": "alpisala D&D",
+      "channelId": "UCRiWkR_15KTfHYl_8yCXyuw",
+      "url": "https://www.youtube.com/channel/UCRiWkR_15KTfHYl_8yCXyuw",
+      "limit": 2
+    },
+    {
+      "id": "hibernia",
+      "ad": "Hibernia",
+      "channelId": "UCBulGxjbj08hfbKJHuo8AoA",
+      "url": "https://www.youtube.com/channel/UCBulGxjbj08hfbKJHuo8AoA",
+      "limit": 2
+    },
+    {
+      "id": "takim-elbiseli-st",
+      "ad": "Takım Elbiseli St",
+      "channelId": "UCruuaPBu4Vbz-fRM2_Kkofg",
+      "url": "https://www.youtube.com/channel/UCruuaPBu4Vbz-fRM2_Kkofg",
+      "limit": 2
+    },
+    {
+      "id": "gezginler-kulubu",
+      "ad": "Gezginler Kulübü",
+      "channelId": "UC2O0uwOskF-XJb3J9p2yK_w",
+      "url": "https://www.youtube.com/channel/UC2O0uwOskF-XJb3J9p2yK_w",
+      "limit": 2
+    },
+    {
+      "id": "frp-oynuyoruz",
+      "ad": "FRP Oynuyoruz",
+      "channelId": "UCg3ehhLXkW3nFxIMbrqpDyA",
+      "url": "https://www.youtube.com/channel/UCg3ehhLXkW3nFxIMbrqpDyA",
+      "limit": 2
+    },
+    {
+      "id": "galahad",
+      "ad": "Galahad",
+      "channelId": "UCjSAVgaPsNJPqOadjUIqJRQ",
+      "url": "https://www.youtube.com/channel/UCjSAVgaPsNJPqOadjUIqJRQ",
+      "limit": 2
+    },
+    {
+      "id": "purplegob",
+      "ad": "PurpleGob",
+      "channelId": "UCVh50vH1XuIMG5Ob8Ps8QCA",
+      "url": "https://www.youtube.com/channel/UCVh50vH1XuIMG5Ob8Ps8QCA",
+      "limit": 2
     },
     {
       "id": "frp-sever",
       "ad": "FRP Sever",
       "channelId": "UCBrusw_XBB6DbdYiEzBHqWw",
-      "url": "https://www.youtube.com/@frpsever",
-      "limit": 6
+      "url": "https://www.youtube.com/channel/UCBrusw_XBB6DbdYiEzBHqWw",
+      "limit": 2
     },
     {
-      "id": "fabisad-yt",
-      "ad": "FABİSAD",
-      "channelId": "UCzJLgvBdLyPvF0CYXxxWxsQ",
-      "url": "https://www.youtube.com/@Fabisad",
-      "limit": 6
-    },
-    {
-      "id": "kayip-rihtim-yt",
-      "ad": "Kayıp Rıhtım",
-      "channelId": "UC4Sa5v34MFR8bGopKCQQ54A",
-      "url": "https://www.youtube.com/@KayipRihtim",
-      "limit": 6
+      "id": "mythical-merchant",
+      "ad": "Mythical Merchant",
+      "channelId": "UCnctINAOuKxfU4BX4OzJH8w",
+      "url": "https://www.youtube.com/channel/UCnctINAOuKxfU4BX4OzJH8w",
+      "limit": 2
     }
   ]
 }
