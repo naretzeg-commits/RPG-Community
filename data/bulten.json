@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-06T23:30:08.455Z",
+  "guncelleme": "2026-12-06T23:36:40.323Z",
   "etkinlikler": [
     {
       "id": "fabisad-ortaklik-2026",
@@ -238,26 +238,26 @@
       "izinli": false
     },
     {
+      "id": "gamer-com-tr-1",
+      "baslik": "2.600 TL değerindeki 3 oyun bu hafta sonu Steam'de ücretsiz [3-7 Aralık]",
+      "ozet": "Fallout 76, Starship Troopers: Extermination ve Across the Obelisk bu hafta sonu Steam'de ücretsiz oynanabiliyor (bitiş: 7 Aralık 21.00); normal…",
+      "url": "https://www.gamer.com.tr/haber/steam-ucretsiz-oyunlar-2026-12-03",
+      "gorsel": "https://www.gamer.com.tr/storage/games/fallout-76/hero.jpg",
+      "tarih": "2026-12-05T21:03:22.000Z",
+      "kaynak": "Gamer.com.tr",
+      "kaynakId": "gamer-com-tr",
+      "kaynakUrl": "https://www.gamer.com.tr/",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false
+    },
+    {
       "id": "kayip-rihtim-5",
       "baslik": "4.400 Yıllık Piramitte Firavunun Kayıp Mezar Odası Ortaya Çıkarıldı",
       "ozet": "Mısır’daki Abusir Nekropolü’nde bulunan yaklaşık 4.400 yıllık Sahure Piramidi’nde yürütülen araştırmalar, firavunun gerçek mezar odasının yerini ortaya çıkardı. Yaklaşık 190 yıldır mezar odası olduğu düşünülen…",
       "url": "https://kayiprihtim.com/haber/misir-piramidi-firavun-kayip-mezar-odasi/",
       "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Piramit-Firavunun-Kayip-Mezar-Odasi-Bulundu.jpg",
       "tarih": "2026-12-05T19:41:25.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
-    },
-    {
-      "id": "kayip-rihtim-6",
-      "baslik": "Jane Austen’ın İkna Romanı Büyülü Bir Fantastik Hikâyeye Dönüşüyor",
-      "ozet": "İngiliz yazar Wren James, Jane Austen’ın klasik romanlarından esinlenen üç kitaplık yeni bir fantastik seriye imza atmaya hazırlanıyor. Bloomsbury’nin yayınevi Head of Zeus tarafından yayımlanacak serinin ilk…",
-      "url": "https://kayiprihtim.com/haber/jane-austen-ikna-romani-fantastik-uyarlama/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Ikna-Romani-Buyulu-Fantastik-Roman-Olarak-Yeniden-Yorumlaniyor.jpg",
-      "tarih": "2026-12-05T17:49:07.000Z",
       "kaynak": "Kayıp Rıhtım",
       "kaynakId": "kayip-rihtim",
       "kaynakUrl": "https://kayiprihtim.com/",
@@ -280,43 +280,85 @@
       "izinli": false
     },
     {
-      "id": "frpnet-6",
-      "baslik": "2026 Oyun Sektörü Yatırımları: Satın Almalar Artarken Stüdyolara Sermaye Azaldı",
-      "ozet": "2026 oyun sektörü yatırımları büyük satın almalarda toparlandı ancak VC finansmanı 750 milyon dolarda kaldı. Aream & Co verileri sektördeki değişimi gösteriyor. 2026 Oyun Sektörü Yatırımları: Satın Almalar Art…",
-      "url": "https://frpnet.net/haberler/oyun-haberleri/2026-oyun-sektoru-yatirimlari-satin-almalar-artarken-studyolara-sermaye-azaldi",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/oyun-sektoru-yatirimlari-2026-aream-wiggin.jpg",
-      "tarih": "2026-12-05T13:58:00.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
+      "id": "gamer-com-tr-2",
+      "baslik": "Hollow Knight Silksong Sea of Sorrow DLC 2026'da Geliyor",
+      "ozet": "Hollow Knight: Silksong'un ücretsiz Sea of Sorrow DLC'si 2026'da çıkıyor. Deniz temalı yeni coğrafya, iki katmanlı keşif sistemi ve singleplayer macera sizi bekliyor.",
+      "url": "https://www.gamer.com.tr/haber/hollow-knight-silksong-sea-of-sorrow-dlc-2026",
+      "gorsel": "https://www.gamer.com.tr/storage/games/hollow-knight-silksong-sea-of-sorrow/cover.jpg",
+      "tarih": "2026-12-05T06:10:16.000Z",
+      "kaynak": "Gamer.com.tr",
+      "kaynakId": "gamer-com-tr",
+      "kaynakUrl": "https://www.gamer.com.tr/",
       "tur": "Portal",
       "sehir": "Ulusal",
       "izinli": false
     },
     {
-      "id": "frpnet-7",
-      "baslik": "George R. R. Martin, Game of Thrones: The Mad King’i Övdü: Londra Gösterimi 2027’de",
-      "ozet": "George R. R. Martin'in övgüsünü alan Game of Thrones: The Mad King tiyatro oyunu, 2026'daki Stratford gösterimlerinden sonra 2027'de Londra'ya geliyor. George R. R. Martin, Game of Thrones: The Mad King’i Övdü…",
-      "url": "https://frpnet.net/haberler/edebiyat-haberleri/george-r-r-martin-game-of-thrones-the-mad-kingi-ovdu-londra-gosterimi-2027de",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/11/george-rr-martin-game-of-thrones-the-mad-king-2026.jpg.webp",
-      "tarih": "2026-12-05T12:21:00.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
+      "id": "gamer-com-tr-3",
+      "baslik": "Warframe Tau Bölümü: 13 Yıllık Oyunun En Büyük Genişlemesi",
+      "ozet": "Warframe'in en büyük genişlemesi Tau bölümü geliyor. Yeni Warframe Brysko, sinematik görevler ve Sentient dünyasını keşfedin.",
+      "url": "https://www.gamer.com.tr/haber/warframe-tau-bolumu-yeni-donemi-basliyor",
+      "gorsel": "https://www.gamer.com.tr/storage/games/warframe/hero.jpg",
+      "tarih": "2026-12-04T20:10:33.000Z",
+      "kaynak": "Gamer.com.tr",
+      "kaynakId": "gamer-com-tr",
+      "kaynakUrl": "https://www.gamer.com.tr/",
       "tur": "Portal",
       "sehir": "Ulusal",
       "izinli": false
     },
     {
-      "id": "frpnet-8",
-      "baslik": "Metro 2039 Gold Statüsüne Ulaştı: 4 Şubat 2027 Çıkışına Hazır",
-      "ozet": "Metro 2039 Gold statüsüne ulaştı. 4A Games, oyunun tüm platformlarda ana geliştirme sürecinin tamamlandığını ve 4 Şubat 2027 çıkışını doğruladı. Metro 2039 Gold Statüsüne Ulaştı: 4 Şubat 2027 Çıkışına Hazır il…",
-      "url": "https://frpnet.net/haberler/oyun-haberleri/metro-2039-gold-statusune-ulasti-4-subat-2027-cikisina-hazir",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/04/metro-2039-1.jpg",
-      "tarih": "2026-12-05T10:08:00.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
+      "id": "playtusu-1",
+      "baslik": "robert pattinson, oyunculuğu bırakıp mobilya tasarımcısı olmayı düşünmüş",
+      "ozet": "Robert Pattinson, Esquire dergisine verdiği röportajda, COVID-19 pandemisinin ardından oyunculuğu bırakmanın eşiğine geldiğini açıkladı. O dönemde yeni projelerde rol bulmakta zorlandığını belirten oyuncu, kar…",
+      "url": "https://playtusu.com/haber/2026/12/robert-pattinson-oyunculugu-birakip-mobilya-tasarimcisi-olmayi-dusunmus/",
+      "gorsel": "",
+      "tarih": "2026-12-04T09:50:47.000Z",
+      "kaynak": "Playtuşu",
+      "kaynakId": "playtusu",
+      "kaynakUrl": "https://playtusu.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false
+    },
+    {
+      "id": "playtusu-2",
+      "baslik": "david jonsson ve paul dano, i am the river uyarlamasında buluşuyor",
+      "ozet": "David Jonsson, T.E. Grau’nun psikolojik korku türündeki romanı I Am the River’ın sinema uyarlamasında hem yapımcı hem de başrol oyuncusu olarak yer alacak. Paul Dano da filmin oyuncu kadrosuna katıldı. Yapım,…",
+      "url": "https://playtusu.com/haber/2026/12/david-jonsson-ve-paul-dano-i-am-the-river-uyarlamasinda-bulusuyor/",
+      "gorsel": "",
+      "tarih": "2026-12-04T09:12:46.000Z",
+      "kaynak": "Playtuşu",
+      "kaynakId": "playtusu",
+      "kaynakUrl": "https://playtusu.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false
+    },
+    {
+      "id": "playtusu-3",
+      "baslik": "pedro pascal, tony gilroy’un ‘behemoth!’ filminin hikâyesini övmeye doyamadı",
+      "ozet": "Pedro Pascal, Tony Gilroy’un yönetmenliğini üstlendiği Behemoth! filminin hikâye anlatımına ilişkin değerlendirmelerde bulundu. Gilroy’nin izleyiciyi alışılmış anlatı kalıplarının dışına çıkaran bir yapı kurdu…",
+      "url": "https://playtusu.com/haber/2026/12/pedro-pascal-tony-gilroyun-behemoth-filminin-hikayesini-ovmeye-doyamadi/",
+      "gorsel": "",
+      "tarih": "2026-12-04T08:57:22.000Z",
+      "kaynak": "Playtuşu",
+      "kaynakId": "playtusu",
+      "kaynakUrl": "https://playtusu.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false
+    },
+    {
+      "id": "playtusu-4",
+      "baslik": "robert pattinson, zendaya’nın dune 3 performansını övdü",
+      "ozet": "Robert Pattinson, Denis Villeneuve imzalı Dune 3 filminde Zendaya’nın sergilediği performansa ilişkin açıklamalarda bulundu. Filmden herhangi bir ayrıntıyı veya sürprizi açığa çıkarmak istemediğini belirten oy…",
+      "url": "https://playtusu.com/haber/2026/12/robert-pattinson-zendayanin-dune-3-performansini-ovdu/",
+      "gorsel": "",
+      "tarih": "2026-12-04T08:50:32.000Z",
+      "kaynak": "Playtuşu",
+      "kaynakId": "playtusu",
+      "kaynakUrl": "https://playtusu.com/",
       "tur": "Portal",
       "sehir": "Ulusal",
       "izinli": false
@@ -332,6 +374,20 @@
       "kaynakId": "bilimkurgu-kulubu",
       "kaynakUrl": "https://bilimkurgukulubu.com/",
       "tur": "Topluluk",
+      "sehir": "Ulusal",
+      "izinli": false
+    },
+    {
+      "id": "gamer-com-tr-4",
+      "baslik": "World of Tanks Holiday Ops 2027: Tier X Premium Tanklar İlk Kez Kutularda",
+      "ozet": "World of Tanks Holiday Ops 2027 etkinliğinde ilk kez Tier X Premium tanklar kutu içinde. FV4602 Victorious, AMX 29 Bélier ve 6 yeni tank ödülü.",
+      "url": "https://www.gamer.com.tr/haber/world-of-tanks-holiday-ops-2027-tier-x-premium",
+      "gorsel": "https://www.gamer.com.tr/storage/games/world-of-tanks/hero.jpg",
+      "tarih": "2026-12-04T07:50:56.000Z",
+      "kaynak": "Gamer.com.tr",
+      "kaynakId": "gamer-com-tr",
+      "kaynakUrl": "https://www.gamer.com.tr/",
+      "tur": "Portal",
       "sehir": "Ulusal",
       "izinli": false
     },
@@ -402,20 +458,6 @@
       "kaynakId": "savebutonu",
       "kaynakUrl": "https://www.savebutonu.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
-    },
-    {
-      "id": "bilimkurgu-kulubu-5",
-      "baslik": "Astronomi ve Mitoloji #16: Yılancı (Ophiuchos) Takımyıldızı",
-      "ozet": "Güneş’in bir yıllık yolculuğu sırasında önünden geçtiği takımyıldızlar arasında Yılancı, Latince adıyla Ophiuchos Takımyıldızı da var. Yılancı’nın ölüm ve ölümsüzlükle iç içe geçmiş mitolojik öyküsünde Apollon…",
-      "url": "https://www.bilimkurgukulubu.com/genel/inceleme/astronomi-ve-mitoloji-16-yilanci-ophiuchos-takimyildizi/",
-      "gorsel": "",
-      "tarih": "2026-11-30T08:58:11.000Z",
-      "kaynak": "Bilimkurgu Kulübü",
-      "kaynakId": "bilimkurgu-kulubu",
-      "kaynakUrl": "https://bilimkurgukulubu.com/",
-      "tur": "Topluluk",
       "sehir": "Ulusal",
       "izinli": false
     },
@@ -564,6 +606,26 @@
       "tarih": "2026-12-06T13:56:03.000Z"
     },
     {
+      "id": "siwglQVaduo",
+      "baslik": "Titus Neden Artık Bir Ultramarine Değil? #warhammer40k #spacemarine2 #lore",
+      "kanal": "Engizitör Kelemvor",
+      "kanalId": "engizitor-kelemvor",
+      "kanalUrl": "https://www.youtube.com/channel/UCznvaheOfZG29ZcJBNU5Hwg",
+      "url": "https://www.youtube.com/watch?v=siwglQVaduo",
+      "kapak": "https://i.ytimg.com/vi/siwglQVaduo/hqdefault.jpg",
+      "tarih": "2026-12-06T12:40:36.000Z"
+    },
+    {
+      "id": "aa-hOGQCXHY",
+      "baslik": "Işın Kılıçlı Örümceklerle Birbirimize Girdik! | 3 Kişi Spiderheck Keyfi",
+      "kanal": "Keepers of Fun",
+      "kanalId": "keepers-of-fun",
+      "kanalUrl": "https://www.youtube.com/channel/UCu_bHID0cdvtnzEj5kq4gmg",
+      "url": "https://www.youtube.com/watch?v=aa-hOGQCXHY",
+      "kapak": "https://i.ytimg.com/vi/aa-hOGQCXHY/hqdefault.jpg",
+      "tarih": "2026-12-06T07:30:34.000Z"
+    },
+    {
       "id": "HwxVqJr3T9Y",
       "baslik": "EFSANE CUMARTESİ BÖLÜM #1 - Waterdeep Dragon Heist (Türkçe Dnd)",
       "kanal": "SayginSS",
@@ -572,6 +634,36 @@
       "url": "https://www.youtube.com/watch?v=HwxVqJr3T9Y",
       "kapak": "https://i.ytimg.com/vi/HwxVqJr3T9Y/hqdefault.jpg",
       "tarih": "2026-12-06T01:39:23.000Z"
+    },
+    {
+      "id": "8w811T28c1s",
+      "baslik": "Thronebreakers IV : Umut",
+      "kanal": "Zindanlar ve Türkler",
+      "kanalId": "zindanlar-ve-turkler",
+      "kanalUrl": "https://www.youtube.com/channel/UCK9pXZp4_t8s23bHotLULDA",
+      "url": "https://www.youtube.com/watch?v=8w811T28c1s",
+      "kapak": "https://i.ytimg.com/vi/8w811T28c1s/hqdefault.jpg",
+      "tarih": "2026-12-05T20:58:53.000Z"
+    },
+    {
+      "id": "v_12PWyz7Sk",
+      "baslik": "Japonya'da Kutu Oyunları 🇯🇵 | Yodobashi",
+      "kanal": "Masadaki Kutu",
+      "kanalId": "masadaki-kutu",
+      "kanalUrl": "https://www.youtube.com/channel/UCMUDpKoMqRdZRlpzg2mUBDA",
+      "url": "https://www.youtube.com/watch?v=v_12PWyz7Sk",
+      "kapak": "https://i.ytimg.com/vi/v_12PWyz7Sk/hqdefault.jpg",
+      "tarih": "2026-12-05T12:29:39.000Z"
+    },
+    {
+      "id": "SqnboQNgKFM",
+      "baslik": "2 PnP Tüyosu! Çeviri Nasıl Yapılır? Kolay Kesim Nasıl Yapılır? @ButtonShy",
+      "kanal": "GameSensei",
+      "kanalId": "gamesensei",
+      "kanalUrl": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A",
+      "url": "https://www.youtube.com/watch?v=SqnboQNgKFM",
+      "kapak": "https://i.ytimg.com/vi/SqnboQNgKFM/hqdefault.jpg",
+      "tarih": "2026-12-05T10:30:22.000Z"
     },
     {
       "id": "7Sxliji-AAI",
@@ -644,6 +736,16 @@
       "tarih": "2026-12-04T17:00:35.000Z"
     },
     {
+      "id": "_ygKH9SeI5g",
+      "baslik": "Efsane Kutu Oyunu Sanatçıları #1: Weberson Santiago - Karanlığın Büyülü Rengi",
+      "kanal": "Meepled",
+      "kanalId": "meepled",
+      "kanalUrl": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ",
+      "url": "https://www.youtube.com/watch?v=_ygKH9SeI5g",
+      "kapak": "https://i.ytimg.com/vi/_ygKH9SeI5g/hqdefault.jpg",
+      "tarih": "2026-12-04T15:54:32.000Z"
+    },
+    {
       "id": "R36xFscKV0E",
       "baslik": "Son Saniye Fedakarlığı ''Ölürsün Yapmazsam!''",
       "kanal": "PurpleGob",
@@ -662,6 +764,16 @@
       "url": "https://www.youtube.com/watch?v=CNcdd3C8PRA",
       "kapak": "https://i.ytimg.com/vi/CNcdd3C8PRA/hqdefault.jpg",
       "tarih": "2026-12-04T15:00:14.000Z"
+    },
+    {
+      "id": "iidHENY7uCU",
+      "baslik": "Gerçeklik Çatlıyor! Zifirikaranlık Paradoks Bölüm 1",
+      "kanal": "Zifirikaranlık Hikayeler",
+      "kanalId": "zifirikaranlik",
+      "kanalUrl": "https://www.youtube.com/@zifirikaranlikhikayeler",
+      "url": "https://www.youtube.com/watch?v=iidHENY7uCU",
+      "kapak": "https://i.ytimg.com/vi/iidHENY7uCU/hqdefault.jpg",
+      "tarih": "2026-12-04T13:00:31.000Z"
     },
     {
       "id": "0Ep8IoCmL30",
@@ -694,6 +806,26 @@
       "tarih": "2026-12-03T09:00:08.000Z"
     },
     {
+      "id": "Xfa0oxBYZ-8",
+      "baslik": "Ferrus Manus: Medusa'nın Gorgon'u ve Isstvan'daki İhanet | Warhammer 40K Lore Türkçe | Primarch'lar",
+      "kanal": "Titusinyt",
+      "kanalId": "titusinyt",
+      "kanalUrl": "https://www.youtube.com/channel/UC7lInRHM0OV4oXgbWKSdkNQ",
+      "url": "https://www.youtube.com/watch?v=Xfa0oxBYZ-8",
+      "kapak": "https://i.ytimg.com/vi/Xfa0oxBYZ-8/hqdefault.jpg",
+      "tarih": "2026-12-02T10:00:00.000Z"
+    },
+    {
+      "id": "QTETGltJQ3k",
+      "baslik": "Yeni dünya günlükleri: Son deve kuşu bükücü | Bölüm 5",
+      "kanal": "Napıyosun? DnD",
+      "kanalId": "napiyosun-dnd",
+      "kanalUrl": "https://www.youtube.com/channel/UC1xgremTmrMkxlA4KWYFIng",
+      "url": "https://www.youtube.com/watch?v=QTETGltJQ3k",
+      "kapak": "https://i.ytimg.com/vi/QTETGltJQ3k/hqdefault.jpg",
+      "tarih": "2026-12-01T16:30:10.000Z"
+    },
+    {
       "id": "op2-4WO3yVY",
       "baslik": "KALDERON Bölüm #7 FİNAL | TÜRKÇE FRP / RPG",
       "kanal": "Galahad",
@@ -714,6 +846,16 @@
       "tarih": "2026-11-30T20:19:27.000Z"
     },
     {
+      "id": "VfHNlGxQFH0",
+      "baslik": "Dune Kutu Oyunu: İttifak, İhanet ve Arrakis",
+      "kanal": "Zarcanist",
+      "kanalId": "zarcanist",
+      "kanalUrl": "https://www.youtube.com/@zarcanist",
+      "url": "https://www.youtube.com/watch?v=VfHNlGxQFH0",
+      "kapak": "https://i.ytimg.com/vi/VfHNlGxQFH0/hqdefault.jpg",
+      "tarih": "2026-11-28T14:36:52.000Z"
+    },
+    {
       "id": "-A4avw4XtrE",
       "baslik": "5e Dördüncü Seviye Abjuration Büyü Rehberi | Koruma Sanatının Zirvesi",
       "kanal": "Mythical Merchant",
@@ -732,6 +874,16 @@
       "url": "https://www.youtube.com/watch?v=qwNa0EsXdew",
       "kapak": "https://i.ytimg.com/vi/qwNa0EsXdew/hqdefault.jpg",
       "tarih": "2026-11-27T13:51:32.000Z"
+    },
+    {
+      "id": "3gYvMTczECE",
+      "baslik": "\"Theren'in Eli\" | Shadows of Suzail (D&D 5.5e) | Klip: 19",
+      "kanal": "+2 Intelligence",
+      "kanalId": "plus2-intelligence",
+      "kanalUrl": "https://www.youtube.com/channel/UCWyjUzoau2iJQvX9ZXWMF3w",
+      "url": "https://www.youtube.com/watch?v=3gYvMTczECE",
+      "kapak": "https://i.ytimg.com/vi/3gYvMTczECE/hqdefault.jpg",
+      "tarih": "2026-11-25T09:16:12.000Z"
     },
     {
       "id": "PYdOvvkzCRs",
@@ -755,7 +907,7 @@
     }
   ],
   "kaynakSayisi": {
-    "web": 11,
-    "youtube": 22
+    "web": 14,
+    "youtube": 36
   }
 }

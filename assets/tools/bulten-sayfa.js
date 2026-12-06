@@ -200,7 +200,7 @@ $('bl-ara')?.addEventListener('input', (e) => {
   gazeteCiz();
 });
 
-fetch('../data/bulten.json?v=9', { cache: 'no-store' })
+fetch('../data/bulten.json?v=10', { cache: 'no-store' })
   .then((r) => (r.ok ? r.json() : null))
   .then((d) => {
     if (!d) throw new Error('okunamadı');
