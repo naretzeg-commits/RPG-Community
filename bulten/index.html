@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Türkiye RPG &amp; FRP Bülteni: Etkinlikler, Haberler ve YouTube Videoları | RPG Community</title>
-<meta name="description" content="Türkiye'deki RPG/FRP dernekleri, kulüpleri ve web kaynaklarından güncel etkinlikler ve haberler; altta Türkçe FRP YouTube içerik üreticilerinin son videoları.">
+<title>RPG Community Gazetesi · Haftalık Türkiye RPG &amp; FRP Bülteni</title>
+<meta name="description" content="Haftalık Türkiye RPG ve FRP gazetesi: onaylı dernek ve kulüp duyuruları, güncel haberler ve bu haftanın Türkçe FRP YouTube videoları.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Türkiye RPG & FRP Bülteni">
-<meta property="og:description" content="Dernekler, kulüpler ve web sitelerinden güncel RPG/FRP haberleri, etkinlikler ve Türkçe FRP YouTube videoları.">
+<meta property="og:title" content="RPG Community Gazetesi · Haftalık Bülten">
+<meta property="og:description" content="Haftalık Türkiye RPG/FRP haberleri, onaylı dernek duyuruları ve son haftanın YouTube FRP videoları.">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/ana.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/favicon.png" type="image/png">
@@ -16,7 +16,7 @@
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Martian+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Martian+Mono:wght@400..500&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/system.css">
 <link rel="stylesheet" href="../assets/ui/cards.css">
 <link rel="stylesheet" href="../assets/motion/motion.css">
@@ -32,37 +32,86 @@
   --p-inv-accent: #e4002b; --p-inv-accent-ink: #ffffff; --p-inv-action: #e4002b; --p-inv-action-ink: #ffffff;
   --font-display: "Archivo", system-ui, sans-serif;
   --font-text: "Archivo", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
+  --gz-line: rgba(241,239,236,.16);
+  --gz-line-strong: rgba(241,239,236,.34);
 }
-.bl-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line,rgba(255,255,255,.12))}
-.bl-hero h1{margin:0 0 8px;font-size:clamp(28px,4vw,42px)}
-.bl-filtre{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0}
-.bl-filtre input{margin-left:auto;min-width:220px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);color:var(--p-ink,#f1efec);font-size:14px}
-@media(max-width:639px){.bl-filtre input{width:100%;margin-left:0}}
-.bl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:820px){.bl-grid{grid-template-columns:1fr}}
-.bl-kart{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-radius:14px;border:1px solid var(--line,rgba(255,255,255,.12));background:color-mix(in srgb,var(--p-surface,#1a1a1a) 92%,transparent);text-decoration:none;color:inherit;transition:border-color .15s,transform .12s}
-.bl-kart:hover{border-color:var(--p-accent,#e4002b);transform:translateY(-2px)}
-.bl-kart--etkinlik{border-color:rgba(34,197,94,.42);background:linear-gradient(135deg,rgba(34,197,94,.11),color-mix(in srgb,var(--p-surface,#1a1a1a) 94%,transparent))}
-.bl-ust{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:12px}
-.bl-rozet{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-weight:700;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
-.bl-rozet--onay{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.14);color:#bbf7d0}
-.bl-kart h3{margin:0;font-size:17px;line-height:1.3}
-.bl-kart p{margin:0;font-size:14px;line-height:1.5;color:var(--p-muted,#a6a29d)}
-.bl-alt{margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:600;color:var(--p-accent,#e4002b)}
-.yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:960px){.yt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:639px){.yt-grid{grid-template-columns:1fr}}
-.yt-kart{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--line,rgba(255,255,255,.12));background:color-mix(in srgb,var(--p-surface,#1a1a1a) 92%,transparent);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
-.yt-kart:hover{border-color:var(--p-accent,#e4002b);transform:translateY(-2px)}
-.yt-kapak{position:relative;aspect-ratio:16/9;background:#0c0c0e;overflow:hidden}
-.yt-kapak img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
-.yt-kart:hover .yt-kapak img{transform:scale(1.04)}
-.yt-oynat{position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(228,0,43,.92);color:#fff;font-size:11.5px;font-weight:700}
-.yt-govde{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.yt-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--p-muted,#a6a29d)}
-.yt-govde h3{margin:0;font-size:15.5px;line-height:1.35}
+/* Gazete Masthead */
+.gz-masthead{text-align:center;border-top:2px solid var(--gz-line-strong);border-bottom:4px double var(--gz-line-strong);padding:12px 0 18px;margin-bottom:18px}
+.gz-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font:500 11.5px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--p-muted);padding-bottom:12px;border-bottom:1px solid var(--gz-line);margin-bottom:16px}
+.gz-title{margin:0;font:700 clamp(32px,5.4vw,62px)/1.02 var(--font-serif);letter-spacing:-.02em;color:var(--p-ink)}
+.gz-slogan{margin:10px auto 0;max-width:58ch;font:italic 400 16px/1.45 var(--font-serif);color:var(--p-muted)}
+/* Filtre Şeridi */
+.gz-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 14px;border-bottom:1px solid var(--gz-line);margin-bottom:26px}
+.gz-sekmeler{display:flex;flex-wrap:wrap;gap:4px}
+.gz-tab{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--p-muted);font:600 12.5px/1 var(--font-mono);text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;cursor:pointer;transition:color .15s,border-color .15s}
+.gz-tab:hover{color:var(--p-ink)}
+.gz-tab[aria-pressed="true"]{color:var(--p-ink);border-bottom-color:var(--p-accent)}
+.gz-ara{min-width:210px;height:36px;padding:0 10px;border:0;border-bottom:1px solid var(--gz-line-strong);background:transparent;color:var(--p-ink);font:400 13.5px/1 var(--font-text)}
+.gz-ara:focus{outline:none;border-bottom-color:var(--p-accent)}
+@media(max-width:639px){.gz-ara{width:100%}}
+/* Birinci Sayfa: 8 + 4 Asimetrik Gazete Mizanpajı */
+.gz-front{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;padding-bottom:28px;border-bottom:1px solid var(--gz-line-strong)}
+@media(max-width:900px){.gz-front{grid-template-columns:1fr;gap:24px}}
+.gz-manset{display:block;text-decoration:none;color:inherit;padding-bottom:22px;border-bottom:1px solid var(--gz-line)}
+.gz-manset:hover .gz-manset__h{color:var(--p-accent)}
+.gz-kicker{display:inline-flex;align-items:center;gap:8px;font:600 11px/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--p-accent);margin-bottom:10px}
+.gz-kicker--onay{color:#4ade80}
+.gz-kicker span{color:var(--p-muted);font-weight:400}
+.gz-manset__img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:16px;border-radius:4px;border:1px solid var(--gz-line);background:#151517}
+.gz-manset__h{margin:0 0 10px;font:700 clamp(25px,3.2vw,38px)/1.12 var(--font-serif);letter-spacing:-.015em;transition:color .15s}
+.gz-manset__ozet{margin:0 0 12px;font:400 16px/1.6 var(--font-serif);color:color-mix(in srgb,var(--p-ink) 80%,transparent)}
+.gz-oku{font:600 12px/1 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--p-ink)}
+.gz-altmanset{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:20px}
+@media(max-width:639px){.gz-altmanset{grid-template-columns:1fr;gap:18px}}
+.gz-altmanset .gz-yazi:first-child{padding-right:22px;border-right:1px solid var(--gz-line)}
+@media(max-width:639px){.gz-altmanset .gz-yazi:first-child{padding-right:0;border-right:0;padding-bottom:18px;border-bottom:1px solid var(--gz-line)}}
+/* Sağ Sütun: Dernek & Kulüp Notları */
+.gz-yan{border-left:1px solid var(--gz-line);padding-left:26px;display:flex;flex-direction:column}
+@media(max-width:900px){.gz-yan{border-left:0;padding-left:0;border-top:2px solid var(--p-accent);padding-top:18px}}
+.gz-yan__baslik{margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--p-accent);font:700 12px/1 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--p-ink);display:flex;justify-content:space-between;align-items:center}
+.gz-not{display:block;text-decoration:none;color:inherit;padding:13px 0;border-bottom:1px solid var(--gz-line)}
+.gz-not:last-child{border-bottom:0}
+.gz-not:hover h3{color:var(--p-accent)}
+.gz-not h3{margin:5px 0 6px;font:600 17px/1.28 var(--font-serif);transition:color .15s}
+.gz-not p{margin:0;font:400 13.5px/1.5 var(--font-text);color:var(--p-muted)}
+/* 3 Sütunlu Broadsheet Haber Akışı */
+.gz-sutunlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:26px;border-bottom:4px double var(--gz-line-strong);padding-bottom:26px}
+@media(max-width:900px){.gz-sutunlar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:639px){.gz-sutunlar{grid-template-columns:1fr}}
+.gz-yazi{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.gz-sutunlar .gz-yazi{padding:16px 20px;border-right:1px solid var(--gz-line);border-bottom:1px solid var(--gz-line)}
+.gz-sutunlar .gz-yazi:nth-child(3n){border-right:0}
+.gz-sutunlar .gz-yazi:nth-child(3n+1){padding-left:0}
+@media(max-width:900px){.gz-sutunlar .gz-yazi{padding:14px 16px}.gz-sutunlar .gz-yazi:nth-child(3n){border-right:1px solid var(--gz-line)}.gz-sutunlar .gz-yazi:nth-child(2n){border-right:0}.gz-sutunlar .gz-yazi:nth-child(2n+1){padding-left:0}}
+@media(max-width:639px){.gz-sutunlar .gz-yazi{padding:14px 0;border-right:0!important}}
+.gz-yazi h3{margin:4px 0 8px;font:600 18.5px/1.25 var(--font-serif);transition:color .15s}
+.gz-yazi:hover h3{color:var(--p-accent)}
+.gz-yazi p{margin:0;font:400 13.5px/1.55 var(--font-text);color:var(--p-muted)}
+/* Alt Bölüm: Bu Haftanın Ekranı (YouTube) */
+.gz-ekran-ust{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--gz-line-strong);margin-bottom:22px}
+.gz-ekran-ust h2{margin:0;font:700 clamp(22px,2.8vw,30px)/1.1 var(--font-serif)}
+.gz-ekran-ust span{font:500 11.5px/1 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--p-muted)}
+.gz-yt-split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.gz-yt-split{grid-template-columns:1fr}}
+.gz-yt-ana{display:block;text-decoration:none;color:inherit}
+.gz-yt-ana:hover h3{color:var(--p-accent)}
+.gz-yt-cerceve{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;border:1px solid var(--gz-line);background:#0c0c0e;margin-bottom:14px}
+.gz-yt-cerceve img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.gz-yt-ana:hover .gz-yt-cerceve img{transform:scale(1.03)}
+.gz-yt-etiket{position:absolute;left:12px;bottom:12px;padding:4px 10px;background:rgba(16,16,16,.88);border:1px solid rgba(255,255,255,.2);color:#fff;font:600 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.gz-yt-ana h3{margin:6px 0 0;font:700 clamp(20px,2.4vw,26px)/1.2 var(--font-serif);transition:color .15s}
+.gz-yt-liste{display:flex;flex-direction:column;border-left:1px solid var(--gz-line);padding-left:24px}
+@media(max-width:900px){.gz-yt-liste{border-left:0;padding-left:0;border-top:1px solid var(--gz-line);padding-top:12px}}
+.gz-yt-satir{display:grid;grid-template-columns:126px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--gz-line);text-decoration:none;color:inherit}
+.gz-yt-satir:first-child{padding-top:0}
+.gz-yt-satir:last-child{border-bottom:0}
+.gz-yt-satir:hover h3{color:var(--p-accent)}
+.gz-yt-satir img{width:126px;height:71px;object-fit:cover;border-radius:3px;border:1px solid var(--gz-line);display:block;background:#0c0c0e}
+.gz-yt-satir h3{margin:4px 0 0;font:600 15.5px/1.28 var(--font-serif);transition:color .15s}
+.gz-dip{margin-top:34px;padding:18px 0;border-top:1px solid var(--gz-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 </style>
 <link rel="stylesheet" href="../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -87,6 +136,7 @@
       <div class="nav__item"><a class="nav__link" href="../kulliyat/">Külliyat</a></div>
       <div class="nav__item"><a class="nav__link" href="../kulupler/">Kulüpler</a></div>
       <div class="nav__item"><a class="nav__link" href="../duyurular/">Duyurular</a></div>
+      <div class="nav__item"><a class="nav__link" href="./" aria-current="page">Bülten</a></div>
       <div class="nav__item"><a class="nav__link" href="../araclar/">Araçlar</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary btn--discord" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl</a></div>
@@ -96,61 +146,49 @@
 <main id="top">
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <div class="bl-hero">
-        <div>
-          <p class="t-small muted" style="margin:0 0 6px;" id="bl-guncelleme">Otomatik güncellenen Türkiye RPG/FRP akışı</p>
-          <h1 id="h">Türkiye RPG &amp; FRP Bülteni</h1>
-          <p class="t-lead" style="margin:0;max-width:62ch;">İzinli dernekler, kulüpler ve web sitelerinden güncel etkinlikler ile haberler; altta Türkçe FRP YouTube içerik üreticilerinin son videoları.</p>
+      <header class="gz-masthead">
+        <div class="gz-meta">
+          <span>TÜRKİYE RPG &amp; FRP HAFTALIK BASKISI</span>
+          <span id="bl-tarih">ARALIK 2026</span>
+          <span id="bl-guncelleme">OTOMATİK YAYIN</span>
         </div>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="../araclar/senaryo-gonder/">Etkinlik / Kanal Öner</a>
-          <a class="btn btn--secondary" href="../kulupler/">Kulüp Haritası</a>
+        <h1 class="gz-title" id="h">RPG Community Gazetesi</h1>
+        <p class="gz-slogan">Derneklerden, kulüplerden ve Türkçe fantastik kurgu sahnesinden haftanın haberleri ile ekran seçkisi.</p>
+      </header>
+
+      <div class="gz-bar">
+        <div class="gz-sekmeler" id="bl-haber-filtre" role="group" aria-label="Bülten bölümü">
+          <button type="button" class="gz-tab" data-kaynak="tumu" aria-pressed="true">Tüm Baskı</button>
+          <button type="button" class="gz-tab" data-kaynak="etkinlik" aria-pressed="false">Onaylı Duyurular</button>
+          <button type="button" class="gz-tab" data-kaynak="fabisad" aria-pressed="false">FABİSAD</button>
+          <button type="button" class="gz-tab" data-kaynak="frpnet" aria-pressed="false">FRPNET</button>
+          <button type="button" class="gz-tab" data-kaynak="kayip-rihtim" aria-pressed="false">Kayıp Rıhtım</button>
         </div>
+        <label class="skip-link" for="bl-ara">Gazetede ara</label>
+        <input id="bl-ara" class="gz-ara" type="search" placeholder="Haberlerde ara...">
       </div>
 
-      <div style="margin-top:28px;">
-        <div class="section-head" style="margin-bottom:8px;">
-          <h2 id="haber-h" style="margin:0;">Etkinlikler &amp; Haberler <span class="muted t-small" id="bl-haber-say"></span></h2>
-        </div>
-        <div class="bl-filtre" id="bl-haber-filtre" role="group" aria-label="Haber kaynağı filtresi">
-          <button type="button" class="btn btn--primary" data-kaynak="tumu" aria-pressed="true">Tümü</button>
-          <button type="button" class="btn btn--secondary" data-kaynak="etkinlik" aria-pressed="false">Onaylı Duyurular</button>
-          <button type="button" class="btn btn--secondary" data-kaynak="fabisad" aria-pressed="false">FABİSAD</button>
-          <button type="button" class="btn btn--secondary" data-kaynak="frpnet" aria-pressed="false">FRPNET</button>
-          <button type="button" class="btn btn--secondary" data-kaynak="kayip-rihtim" aria-pressed="false">Kayıp Rıhtım</button>
-          <label class="skip-link" for="bl-ara">Bültende ara</label>
-          <input id="bl-ara" type="search" placeholder="Başlık, kurum veya konu ara...">
-        </div>
-        <div class="bl-grid" id="bl-haber-liste" aria-live="polite">
-          <p class="t-small muted">Bülten yükleniyor...</p>
-        </div>
+      <div id="bl-gazete" aria-live="polite">
+        <p class="t-small muted">Haftalık baskı hazırlanıyor...</p>
       </div>
     </div>
   </section>
 
   <section class="section" aria-labelledby="yt-h" style="padding-top:0;">
     <div class="wrap">
-      <div class="section-head" style="margin-bottom:8px;">
-        <h2 id="yt-h" style="margin:0;">Türkçe FRP YouTube Videoları <span class="muted t-small" id="bl-yt-say"></span></h2>
+      <div class="gz-ekran-ust">
+        <h2 id="yt-h">Bu Haftanın Ekranı</h2>
+        <span id="bl-yt-say">SON 10 GÜNÜN TÜRKÇE FRP VİDEOLARI</span>
       </div>
-      <div class="bl-filtre" id="bl-yt-filtre" role="group" aria-label="YouTube kanalı filtresi">
-        <button type="button" class="btn btn--primary" data-kanal="tumu" aria-pressed="true">Tüm Kanallar</button>
+      <div id="bl-yt-alan" aria-live="polite">
+        <p class="t-small muted">Bu haftanın videoları yükleniyor...</p>
       </div>
-      <div class="yt-grid" id="bl-yt-liste" aria-live="polite">
-        <p class="t-small muted">Videolar yükleniyor...</p>
-      </div>
-    </div>
-  </section>
 
-  <section class="section" aria-labelledby="katki-h" style="padding-top:0;">
-    <div class="wrap">
-      <div class="ui ui-panel" style="padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
-        <div style="max-width:60ch;">
-          <h2 id="katki-h" style="margin:0 0 6px;font-size:20px;">Kulübün, kafen veya YouTube kanalın burada olsun mu?</h2>
-          <p class="t-small muted" style="margin:0;">Açık etkinlik duyurularını ve YouTube FRP kanallarını kaynak bağlantısıyla ücretsiz paylaşıyoruz. Etkinlik göndermek veya içerik kaldırmak için bize yazabilirsin.</p>
-        </div>
+      <div class="gz-dip">
+        <p class="t-small muted" style="margin:0;max-width:64ch;">Kulübünün, derneğinin veya YouTube kanalının haftalık baskıda ücretsiz yer almasını ister misin? Açık etkinlik duyurularını kaynak bağlantısıyla yayınlıyoruz.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="../araclar/senaryo-gonder/">Etkinlik / Kanal Gönder</a>
+          <a class="btn btn--primary" href="../araclar/senaryo-gonder/">Etkinlik / Kanal Bildir</a>
+          <a class="btn btn--secondary" href="../kulupler/">Kulüp Haritası</a>
           <a class="btn btn--secondary" href="../cerez-ve-bulten/">Bülten Politikası</a>
         </div>
       </div>

@@ -1,108 +1,163 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
 const fmtTarih = (iso) => {
   if (!iso) return '';
   try {
-    return new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));
+    return new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
   } catch {
     return '';
   }
 };
 
+const goreliGun = (iso) => {
+  if (!iso) return '';
+  const fark = Math.floor((Date.now() - Date.parse(iso)) / 86400000);
+  if (!Number.isFinite(fark) || fark < 0) return fmtTarih(iso);
+  if (fark === 0) return 'Bugün';
+  if (fark === 1) return 'Dün';
+  if (fark <= 10) return `${fark} gün önce`;
+  return fmtTarih(iso);
+};
+
 let veri = { etkinlikler: [], haberler: [], videolar: [] };
 let aktifKaynak = 'tumu';
-let aktifKanal = 'tumu';
 let arama = '';
 
-function haberleriCiz() {
-  const liste = $('bl-haber-liste');
-  if (!liste) return;
+function gazeteCiz() {
+  const alan = $('bl-gazete');
+  if (!alan) return;
   const q = arama.toLocaleLowerCase('tr').trim();
 
-  const etkinlikKartlar = (veri.etkinlikler || []).map((e) => ({
-    ...e,
-    _tip: 'etkinlik',
-    kaynak: e.kurum || 'Topluluk',
-    kaynakId: 'etkinlik',
-    izinli: true,
-  }));
+  const dernekNotlari = [
+    ...(veri.etkinlikler || []).map((e) => ({
+      ...e,
+      kaynak: e.kurum || 'Topluluk',
+      kaynakId: 'etkinlik',
+      izinli: true,
+    })),
+    ...(veri.haberler || []).filter((h) => h.izinli),
+  ];
 
-  let birlesik = [];
-  if (aktifKaynak === 'tumu') {
-    birlesik = [...etkinlikKartlar, ...(veri.haberler || [])];
-  } else if (aktifKaynak === 'etkinlik') {
-    birlesik = [...etkinlikKartlar, ...(veri.haberler || []).filter((h) => h.izinli)];
-  } else {
-    birlesik = (veri.haberler || []).filter((h) => h.kaynakId === aktifKaynak);
+  let haberhavuzu = (veri.haberler || []).filter((h) => !h.izinli);
+  if (aktifKaynak === 'etkinlik') {
+    haberhavuzu = [...dernekNotlari];
+  } else if (aktifKaynak === 'fabisad') {
+    haberhavuzu = [...dernekNotlari.filter((x) => /fabisad/i.test(x.kaynak || x.kaynakId || ''))];
+  } else if (aktifKaynak !== 'tumu') {
+    haberhavuzu = (veri.haberler || []).filter((h) => h.kaynakId === aktifKaynak);
   }
 
   if (q) {
-    birlesik = birlesik.filter((x) =>
-      `${x.baslik || ''} ${x.ozet || ''} ${x.kaynak || ''} ${x.sehir || ''}`.toLocaleLowerCase('tr').includes(q)
+    haberhavuzu = [...dernekNotlari, ...haberhavuzu].filter((x, i, arr) =>
+      arr.findIndex((y) => y.url === x.url && y.baslik === x.baslik) === i &&
+      `${x.baslik || ''} ${x.ozet || ''} ${x.kaynak || ''}`.toLocaleLowerCase('tr').includes(q)
     );
   }
 
-  if ($('bl-haber-say')) $('bl-haber-say').textContent = `(${birlesik.length})`;
-  if (!birlesik.length) {
-    liste.innerHTML = '<p class="t-small muted">Bu filtreye uyan duyuru veya haber bulunamadı.</p>';
+  if (!haberhavuzu.length) {
+    alan.innerHTML = '<p class="t-small muted">Bu seçime uyan güncel haber veya duyuru bulunamadı.</p>';
     return;
   }
 
-  liste.innerHTML = birlesik.map((x) => {
-    const etkinlikMi = x._tip === 'etkinlik' || x.izinli;
-    const rozetSinif = etkinlikMi ? 'bl-rozet bl-rozet--onay' : 'bl-rozet';
-    const rozetMetin = x._tip === 'etkinlik'
-      ? `✓ ${x.tur || 'Onaylı Duyuru'}`
-      : (x.izinli ? `✓ ${x.kaynak}` : x.kaynak);
-    return `<a class="bl-kart${x._tip === 'etkinlik' ? ' bl-kart--etkinlik' : ''}" href="${esc(x.url)}" target="_blank" rel="noopener">
-      <div class="bl-ust">
-        <span class="${rozetSinif}">${esc(rozetMetin)}</span>
-        <span class="muted">${esc(fmtTarih(x.tarih))}${x.sehir ? ' · ' + esc(x.sehir) : ''}</span>
+  // Manşet: mümkünse görseli olan en güncel haber
+  const mansetIdx = haberhavuzu.findIndex((h) => h.gorsel);
+  const manset = mansetIdx >= 0 ? haberhavuzu[mansetIdx] : haberhavuzu[0];
+  const kalan = haberhavuzu.filter((_, i) => i !== (mansetIdx >= 0 ? mansetIdx : 0));
+  const altMansetler = kalan.slice(0, 2);
+  const sutunHaberleri = kalan.slice(2, 11);
+
+  const yanNotHtml = dernekNotlari.slice(0, 5).map((n) => `
+    <a class="gz-not" href="${esc(n.url)}" target="_blank" rel="noopener">
+      <div class="gz-kicker gz-kicker--onay">✓ ${esc(n.tur || n.kaynak)} <span>· ${esc(goreliGun(n.tarih))}</span></div>
+      <h3>${esc(n.baslik)}</h3>
+      ${n.ozet ? `<p>${esc(n.ozet)}</p>` : ''}
+    </a>
+  `).join('');
+
+  const altMansetHtml = altMansetler.length ? `
+    <div class="gz-altmanset">
+      ${altMansetler.map((h) => `
+        <a class="gz-yazi" href="${esc(h.url)}" target="_blank" rel="noopener">
+          <div class="gz-kicker">${esc(h.kaynak)} <span>· ${esc(goreliGun(h.tarih))}</span></div>
+          <h3>${esc(h.baslik)}</h3>
+          ${h.ozet ? `<p>${esc(h.ozet)}</p>` : ''}
+        </a>
+      `).join('')}
+    </div>` : '';
+
+  const sutunHtml = sutunHaberleri.length ? `
+    <div class="gz-sutunlar">
+      ${sutunHaberleri.map((h) => `
+        <a class="gz-yazi" href="${esc(h.url)}" target="_blank" rel="noopener">
+          <div class="gz-kicker">${esc(h.kaynak)} <span>· ${esc(goreliGun(h.tarih))}</span></div>
+          <h3>${esc(h.baslik)}</h3>
+          ${h.ozet ? `<p>${esc(h.ozet)}</p>` : ''}
+        </a>
+      `).join('')}
+    </div>` : '';
+
+  alan.innerHTML = `
+    <div class="gz-front">
+      <div>
+        <a class="gz-manset" href="${esc(manset.url)}" target="_blank" rel="noopener">
+          <div class="gz-kicker">MANŞET · ${esc(manset.kaynak)} <span>· ${esc(goreliGun(manset.tarih))}</span></div>
+          ${manset.gorsel ? `<img class="gz-manset__img" src="${esc(manset.gorsel)}" alt="${esc(manset.baslik)}" loading="eager">` : ''}
+          <h2 class="gz-manset__h">${esc(manset.baslik)}</h2>
+          ${manset.ozet ? `<p class="gz-manset__ozet">${esc(manset.ozet)}</p>` : ''}
+          <span class="gz-oku">Haberi kaynağında oku ↗</span>
+        </a>
+        ${altMansetHtml}
       </div>
-      <h3>${esc(x.baslik)}</h3>
-      ${x.ozet ? `<p>${esc(x.ozet)}</p>` : ''}
-      <span class="bl-alt">Kaynağa git ↗</span>
-    </a>`;
-  }).join('');
+      <aside class="gz-yan" aria-label="Onaylı dernek ve kulüp duyuruları">
+        <h2 class="gz-yan__baslik"><span>Dernek &amp; Kulüp Notları</span><span>Onaylı</span></h2>
+        ${yanNotHtml || '<p class="t-small muted">Yeni duyuru eklendikçe burada yer alır.</p>'}
+      </aside>
+    </div>
+    ${sutunHtml}
+  `;
 }
 
-function videolariCiz() {
-  const liste = $('bl-yt-liste');
-  if (!liste) return;
-  const secili = aktifKanal === 'tumu'
-    ? (veri.videolar || [])
-    : (veri.videolar || []).filter((v) => v.kanalId === aktifKanal);
+function ekranCiz() {
+  const alan = $('bl-yt-alan');
+  if (!alan) return;
+  const videolar = veri.videolar || [];
 
-  if ($('bl-yt-say')) $('bl-yt-say').textContent = `(${secili.length})`;
-  if (!secili.length) {
-    liste.innerHTML = '<p class="t-small muted">Video bulunamadı.</p>';
+  if ($('bl-yt-say')) {
+    $('bl-yt-say').textContent = `SON 10 GÜNDE YAYINLANAN ${videolar.length} VİDEO`;
+  }
+
+  if (!videolar.length) {
+    alan.innerHTML = '<p class="t-small muted">Bu hafta yeni YouTube FRP videosu düşmedi — yeni videolar yayınlandıkça otomatik eklenir.</p>';
     return;
   }
 
-  liste.innerHTML = secili.map((v) => `<a class="yt-kart" href="${esc(v.url)}" target="_blank" rel="noopener">
-    <div class="yt-kapak">
-      <img src="${esc(v.kapak)}" alt="${esc(v.baslik)}" width="480" height="270" loading="lazy">
-      <span class="yt-oynat">▶ YouTube</span>
-    </div>
-    <div class="yt-govde">
-      <div class="yt-meta"><b>${esc(v.kanal)}</b><span>${esc(fmtTarih(v.tarih))}</span></div>
-      <h3>${esc(v.baslik)}</h3>
-    </div>
-  </a>`).join('');
-}
+  const [ana, ...diger] = videolar;
+  const listeHtml = diger.map((v) => `
+    <a class="gz-yt-satir" href="${esc(v.url)}" target="_blank" rel="noopener">
+      <img src="${esc(v.kapak)}" alt="${esc(v.baslik)}" width="126" height="71" loading="lazy">
+      <div>
+        <div class="gz-kicker" style="margin-bottom:2px;">${esc(v.kanal)} <span>· ${esc(goreliGun(v.tarih))}</span></div>
+        <h3>${esc(v.baslik)}</h3>
+      </div>
+    </a>
+  `).join('');
 
-function ytFiltreKur() {
-  const kutu = $('bl-yt-filtre');
-  if (!kutu) return;
-  const kanallar = new Map();
-  for (const v of veri.videolar || []) {
-    if (v.kanalId && !kanallar.has(v.kanalId)) kanallar.set(v.kanalId, v.kanal);
-  }
-  const butonlar = ['<button type="button" class="btn btn--primary" data-kanal="tumu" aria-pressed="true">Tüm Kanallar</button>'];
-  for (const [id, ad] of kanallar) {
-    butonlar.push(`<button type="button" class="btn btn--secondary" data-kanal="${esc(id)}" aria-pressed="false">${esc(ad)}</button>`);
-  }
-  kutu.innerHTML = butonlar.join('');
+  alan.innerHTML = `
+    <div class="gz-yt-split">
+      <a class="gz-yt-ana" href="${esc(ana.url)}" target="_blank" rel="noopener">
+        <div class="gz-yt-cerceve">
+          <img src="${esc(ana.kapak)}" alt="${esc(ana.baslik)}" width="640" height="360" loading="lazy">
+          <span class="gz-yt-etiket">▶ Haftanın Videosu · ${esc(goreliGun(ana.tarih))}</span>
+        </div>
+        <div class="gz-kicker" style="margin-bottom:4px;">${esc(ana.kanal)}</div>
+        <h3>${esc(ana.baslik)}</h3>
+      </a>
+      <div class="gz-yt-liste">
+        ${listeHtml}
+      </div>
+    </div>
+  `;
 }
 
 $('bl-haber-filtre')?.addEventListener('click', (e) => {
@@ -110,28 +165,14 @@ $('bl-haber-filtre')?.addEventListener('click', (e) => {
   if (!b) return;
   aktifKaynak = b.dataset.kaynak;
   for (const btn of $('bl-haber-filtre').querySelectorAll('button[data-kaynak]')) {
-    const sec = btn === b;
-    btn.className = `btn ${sec ? 'btn--primary' : 'btn--secondary'}`;
-    btn.setAttribute('aria-pressed', String(sec));
+    btn.setAttribute('aria-pressed', String(btn === b));
   }
-  haberleriCiz();
+  gazeteCiz();
 });
 
 $('bl-ara')?.addEventListener('input', (e) => {
   arama = e.target.value || '';
-  haberleriCiz();
-});
-
-$('bl-yt-filtre')?.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-kanal]');
-  if (!b) return;
-  aktifKanal = b.dataset.kanal;
-  for (const btn of $('bl-yt-filtre').querySelectorAll('button[data-kanal]')) {
-    const sec = btn === b;
-    btn.className = `btn ${sec ? 'btn--primary' : 'btn--secondary'}`;
-    btn.setAttribute('aria-pressed', String(sec));
-  }
-  videolariCiz();
+  gazeteCiz();
 });
 
 fetch('../data/bulten.json')
@@ -139,14 +180,16 @@ fetch('../data/bulten.json')
   .then((d) => {
     if (!d) throw new Error('okunamadı');
     veri = d;
-    if ($('bl-guncelleme') && d.guncelleme) {
-      $('bl-guncelleme').textContent = `Son otomatik güncelleme: ${fmtTarih(d.guncelleme)} · ${(d.haberler?.length || 0) + (d.etkinlikler?.length || 0)} haber/duyuru · ${d.videolar?.length || 0} YouTube videosu`;
+    if ($('bl-tarih') && d.guncelleme) {
+      $('bl-tarih').textContent = fmtTarih(d.guncelleme).toLocaleUpperCase('tr');
     }
-    ytFiltreKur();
-    haberleriCiz();
-    videolariCiz();
+    if ($('bl-guncelleme')) {
+      $('bl-guncelleme').textContent = `${(d.haberler?.length || 0) + (d.etkinlikler?.length || 0)} HABER · ${d.videolar?.length || 0} HAFTALIK VİDEO`;
+    }
+    gazeteCiz();
+    ekranCiz();
   })
   .catch(() => {
-    if ($('bl-haber-liste')) $('bl-haber-liste').innerHTML = '<p class="t-small muted">Bülten verisi şu an yüklenemedi.</p>';
-    if ($('bl-yt-liste')) $('bl-yt-liste').innerHTML = '';
+    if ($('bl-gazete')) $('bl-gazete').innerHTML = '<p class="t-small muted">Haftalık baskı şu an yüklenemedi.</p>';
+    if ($('bl-yt-alan')) $('bl-yt-alan').innerHTML = '';
   });
