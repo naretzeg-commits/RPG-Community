@@ -23,6 +23,7 @@ const goreliGun = (iso) => {
 let veri = { etkinlikler: [], haberler: [], videolar: [] };
 let aktifKaynak = 'tumu';
 let arama = '';
+let tumHaberAcik = false;
 
 function gazeteCiz() {
   const alan = $('bl-gazete');
@@ -65,13 +66,14 @@ function gazeteCiz() {
   const manset = mansetIdx >= 0 ? haberhavuzu[mansetIdx] : haberhavuzu[0];
   const kalan = haberhavuzu.filter((_, i) => i !== (mansetIdx >= 0 ? mansetIdx : 0));
   const altMansetler = kalan.slice(0, 2);
-  const sutunHaberleri = kalan.slice(2, 11);
+  const gosterAdet = tumHaberAcik ? 15 : 6;
+  const sutunHaberleri = kalan.slice(2, 2 + gosterAdet);
+  const kalanSayi = Math.max(0, kalan.length - (2 + sutunHaberleri.length));
 
-  const yanNotHtml = dernekNotlari.slice(0, 5).map((n) => `
+  const yanNotHtml = dernekNotlari.slice(0, 4).map((n) => `
     <a class="gz-not" href="${esc(n.url)}" target="_blank" rel="noopener">
       <div class="gz-kicker gz-kicker--onay">✓ ${esc(n.tur || n.kaynak)} <span>· ${esc(goreliGun(n.tarih))}</span></div>
       <h3>${esc(n.baslik)}</h3>
-      ${n.ozet ? `<p>${esc(n.ozet)}</p>` : ''}
     </a>
   `).join('');
 
@@ -81,7 +83,6 @@ function gazeteCiz() {
         <a class="gz-yazi" href="${esc(h.url)}" target="_blank" rel="noopener">
           <div class="gz-kicker">${esc(h.kaynak)} <span>· ${esc(goreliGun(h.tarih))}</span></div>
           <h3>${esc(h.baslik)}</h3>
-          ${h.ozet ? `<p>${esc(h.ozet)}</p>` : ''}
         </a>
       `).join('')}
     </div>` : '';
@@ -92,20 +93,22 @@ function gazeteCiz() {
         <a class="gz-yazi" href="${esc(h.url)}" target="_blank" rel="noopener">
           <div class="gz-kicker">${esc(h.kaynak)} <span>· ${esc(goreliGun(h.tarih))}</span></div>
           <h3>${esc(h.baslik)}</h3>
-          ${h.ozet ? `<p>${esc(h.ozet)}</p>` : ''}
         </a>
       `).join('')}
-    </div>` : '';
+    </div>
+    ${kalanSayi > 0 ? `<div class="gz-daha"><button type="button" id="bl-daha-btn">+ ${kalanSayi} haberi daha göster</button></div>` : ''}` : '';
 
   alan.innerHTML = `
     <div class="gz-front">
       <div>
-        <a class="gz-manset" href="${esc(manset.url)}" target="_blank" rel="noopener">
-          <div class="gz-kicker">MANŞET · ${esc(manset.kaynak)} <span>· ${esc(goreliGun(manset.tarih))}</span></div>
+        <a class="gz-manset${manset.gorsel ? '' : ' gz-manset--gorselsiz'}" href="${esc(manset.url)}" target="_blank" rel="noopener">
           ${manset.gorsel ? `<img class="gz-manset__img" src="${esc(manset.gorsel)}" alt="${esc(manset.baslik)}" loading="eager">` : ''}
-          <h2 class="gz-manset__h">${esc(manset.baslik)}</h2>
-          ${manset.ozet ? `<p class="gz-manset__ozet">${esc(manset.ozet)}</p>` : ''}
-          <span class="gz-oku">Haberi kaynağında oku ↗</span>
+          <div>
+            <div class="gz-kicker">MANŞET · ${esc(manset.kaynak)} <span>· ${esc(goreliGun(manset.tarih))}</span></div>
+            <h2 class="gz-manset__h">${esc(manset.baslik)}</h2>
+            ${manset.ozet ? `<p class="gz-manset__ozet">${esc(manset.ozet)}</p>` : ''}
+            <span class="gz-oku">Kaynağa git ↗</span>
+          </div>
         </a>
         ${altMansetHtml}
       </div>
@@ -116,6 +119,11 @@ function gazeteCiz() {
     </div>
     ${sutunHtml}
   `;
+
+  $('bl-daha-btn')?.addEventListener('click', () => {
+    tumHaberAcik = true;
+    gazeteCiz();
+  });
 }
 
 function ekranCiz() {
