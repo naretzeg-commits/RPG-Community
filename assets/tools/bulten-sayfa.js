@@ -129,9 +129,9 @@ function gazeteCiz() {
   const kalan = haberhavuzu.filter((_, i) => i !== (mansetIdx >= 0 ? mansetIdx : 0));
   const altMansetler = kalan.slice(0, 2);
   const yanNotlar = kalan.slice(2, 6);
-  const gosterAdet = tumHaberAcik ? 24 : 6;
-  const sutunHaberleri = kalan.slice(6, 6 + gosterAdet);
-  const kalanSayi = Math.max(0, kalan.length - (6 + sutunHaberleri.length));
+  const sutunHavuz = kalan.slice(6);
+  const sutunHaberleri = tumHaberAcik ? sutunHavuz : sutunHavuz.slice(0, 6);
+  const kalanSayi = Math.max(0, sutunHavuz.length - sutunHaberleri.length);
 
   const yanNotHtml = yanNotlar.map((n) => `
     <a class="gz-not" href="${esc(n.url)}" target="_blank" rel="noopener">
@@ -159,7 +159,7 @@ function gazeteCiz() {
         </a>
       `).join('')}
     </div>
-    ${kalanSayi > 0 ? `<div class="gz-daha"><button type="button" id="bl-daha-btn">+ ${kalanSayi} haberi daha göster</button></div>` : ''}` : '';
+    ${sutunHavuz.length > 6 ? `<div class="gz-daha"><button type="button" id="bl-daha-btn">${tumHaberAcik ? '− Daha az göster' : `+ ${kalanSayi} haberi daha göster`}</button></div>` : ''}` : '';
 
   alan.innerHTML = `
     <div class="gz-front">
@@ -184,7 +184,7 @@ function gazeteCiz() {
   `;
 
   $('bl-daha-btn')?.addEventListener('click', () => {
-    tumHaberAcik = true;
+    tumHaberAcik = !tumHaberAcik;
     gazeteCiz();
   });
 }
@@ -230,13 +230,13 @@ function ekranCiz() {
         </a>
       `).join('')}
     </div>
-    ${kalan > 0 ? `<div class="gz-daha"><button type="button" id="bl-yt-tumu-btn">+ Kalan ${kalan} kanalı da göster (${havuz.length})</button></div>` : ''}`
+    ${havuz.length > 6 ? `<div class="gz-daha"><button type="button" id="bl-yt-tumu-btn">${tumVideoAcik ? '− Daha az göster (6)' : `+ Kalan ${kalan} kanalı da göster (${havuz.length})`}</button></div>` : ''}`
     : '<p class="t-small muted">Bu kategoride son 2 haftada yeni video bulunamadı.</p>';
 
   alan.innerHTML = kesifHtml + gridHtml;
 
   $('bl-yt-tumu-btn')?.addEventListener('click', () => {
-    tumVideoAcik = true;
+    tumVideoAcik = !tumVideoAcik;
     ekranCiz();
   });
 }
