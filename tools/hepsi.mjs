@@ -72,6 +72,7 @@ const ADIMLAR = [
   'tools/baglanti-kontrol.mjs',
   'tools/denetle.mjs',
   'tools/denetle-a11y.mjs',
+  'tools/denetle-guvenlik.mjs',
   'tools/boyut-kontrol.mjs',
 ];
 

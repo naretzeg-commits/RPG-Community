@@ -17,5 +17,5 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Derleme, test, bağlantı, a11y ve boyut denetimi
+      - name: Derleme, test, bağlantı, a11y, güvenlik ve boyut denetimi
         run: node tools/hepsi.mjs
