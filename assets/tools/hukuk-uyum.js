@@ -81,6 +81,21 @@ export async function icerikBildirGonder({
   }
 }
 
+export async function discordAvatarYenileIstegi(accessToken) {
+  if (!bulutHazir() || !accessToken) return { ok: false };
+  try {
+    const res = await fetch(`${LEGAL_BASE_URL}/discord-avatar`, {
+      method: 'POST',
+      headers: basliklar(accessToken),
+      body: '{}',
+    });
+    const data = await res.json().catch(() => ({}));
+    return res.ok && data?.ok ? data : { ok: false };
+  } catch {
+    return { ok: false };
+  }
+}
+
 export async function hesapSilIstegi(accessToken) {
   if (!bulutHazir()) return { ok: false, error: 'Sunucu bağlantısı hazır değil.' };
   if (!accessToken) return { ok: false, error: 'Önce giriş yapmalısınız.' };

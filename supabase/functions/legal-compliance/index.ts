@@ -387,5 +387,42 @@ Deno.serve(async (req: Request) => {
     );
   }
 
+  // 5. GET /discord-avatar — Değişen Discord avatar hash'ini çıkış-giriş olmadan yenile
+  if ((req.method === 'GET' || req.method === 'POST') && route === '/discord-avatar') {
+    const user = await getAuthenticatedUser(req, supabaseAdmin);
+    if (!user) {
+      return jsonResponse(req, 401, { ok: false, error: 'Oturum gerekli.' });
+    }
+    const botToken = Deno.env.get('DISCORD_BOT_TOKEN') || '';
+    if (!botToken) {
+      return jsonResponse(req, 503, { ok: false, error: 'DISCORD_BOT_TOKEN tanımlı değil.' });
+    }
+    const discordIdentity = (user.identities || []).find((i: { provider?: string }) => i.provider === 'discord');
+    const discordId = String(discordIdentity?.id || user.user_metadata?.provider_id || user.user_metadata?.sub || '').trim();
+    if (!/^\d{17,22}$/.test(discordId)) {
+      return jsonResponse(req, 400, { ok: false, error: 'Discord kimliği bulunamadı.' });
+    }
+    const dr = await fetch(`https://discord.com/api/v10/users/${discordId}`, {
+      headers: { Authorization: `Bot ${botToken}` },
+    });
+    if (!dr.ok) {
+      return jsonResponse(req, 502, { ok: false, error: 'Discord API yanıt vermedi.' });
+    }
+    const du = await dr.json();
+    const avatarHash = typeof du?.avatar === 'string' && /^[a-zA-Z0-9_]+$/.test(du.avatar) ? du.avatar : '';
+    const freshUrl = avatarHash
+      ? `https://cdn.discordapp.com/avatars/${discordId}/${avatarHash}.${avatarHash.startsWith('a_') ? 'gif' : 'png'}?size=128`
+      : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(discordId) >> 22n) % 6n)}.png`;
+
+    await supabaseAdmin.auth.admin.updateUserById(user.id, {
+      user_metadata: {
+        ...(user.user_metadata || {}),
+        avatar_url: freshUrl,
+        picture: freshUrl,
+      },
+    });
+    return jsonResponse(req, 200, { ok: true, avatar_url: freshUrl });
+  }
+
   return jsonResponse(req, 404, { ok: false, error: 'Bilinmeyen uç nokta.' });
 });

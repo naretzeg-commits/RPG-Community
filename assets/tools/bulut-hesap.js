@@ -1,6 +1,6 @@
 // İsteğe bağlı Discord & Google ile Giriş + RPG Oyuncu Profili + Seviye/XP + Otomatik Bulut Eşitleme (Supabase Auth + RLS)
 import { SUPABASE_URL, SUPABASE_ANON_KEY, bulutHazir } from './bulut-ayar.js';
-import { yasalLogGonder, hesapSilIstegi, icerikBildirButonuKur } from './hukuk-uyum.js';
+import { yasalLogGonder, hesapSilIstegi, icerikBildirButonuKur, discordAvatarYenileIstegi } from './hukuk-uyum.js?v=2';
 
 const STIL_ID = 'bh-stil';
 export const PROFIL_ANAHTAR = 'rpgcommunity-oyuncu-profili-v1';
@@ -722,13 +722,43 @@ export async function oyuncuKartiPngIndir() {
   durumYaz('✓ Koleksiyonluk oyuncu kartın PNG (1200×630) olarak indirildi.');
 }
 
+let avatarTazelemeDeneniyor = false;
+
+async function discordAvatarOtomatikTazele() {
+  if (avatarTazelemeDeneniyor || !sb || !kullanici) return;
+  try {
+    if (sessionStorage.getItem('rpgc-av-taze-v1')) return;
+    sessionStorage.setItem('rpgc-av-taze-v1', '1');
+  } catch {}
+  avatarTazelemeDeneniyor = true;
+  try {
+    const { data } = await sb.auth.getSession();
+    const token = data?.session?.access_token;
+    if (!token) return;
+    const res = await discordAvatarYenileIstegi(token);
+    if (res?.ok && /^https:\/\//.test(res.avatar_url || '')) {
+      kullanici = {
+        ...kullanici,
+        user_metadata: { ...(kullanici.user_metadata || {}), avatar_url: res.avatar_url, picture: res.avatar_url },
+      };
+      navGuncelle();
+      bildir();
+      if (modal?.classList.contains('acik')) modalCiz();
+    }
+  } finally {
+    avatarTazelemeDeneniyor = false;
+  }
+}
+
 function kirikAvatarKoru(kapsayici) {
   if (!kapsayici) return;
   const img = kapsayici.querySelector('img');
   if (!img) return;
   img.addEventListener('error', () => {
+    const eskiSrc = img.getAttribute('src') || '';
     img.insertAdjacentHTML('afterend', USER_SVG);
     img.remove();
+    if (/cdn\.discordapp\.com/i.test(eskiSrc)) discordAvatarOtomatikTazele();
   }, { once: true });
 }
 
