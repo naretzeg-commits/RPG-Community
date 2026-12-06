@@ -20,16 +20,25 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Web RSS ve YouTube videolarını çek
+      - name: Günlük yeni bağımsız Türkçe FRP kanallarını keşfet
+        run: |
+          SAAT=$(date -u +%H)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$SAAT" = "00" ]; then
+            node tools/bulten-kanal-kesfet.mjs
+          else
+            echo "Kanal keşfi günlük (00:00 UTC) çalışır; bu turda atlandı."
+          fi
+
+      - name: Güncel haberleri ve son 14 günün FRP videolarını çek
         run: node tools/bulten-cek.mjs
 
       - name: Değişiklik varsa kaydet
         run: |
-          if [ -n "$(git status --porcelain data/bulten.json)" ]; then
+          if [ -n "$(git status --porcelain data/bulten.json data/bulten-kaynaklar.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/bulten.json
-            git commit -m "chore(bulten): güncel haber ve YouTube videolarını çek"
+            git add data/bulten.json data/bulten-kaynaklar.json
+            git commit -m "chore(bulten): güncel haberleri, videoları ve yeni FRP kanallarını güncelle"
             git push
           else
             echo "Bültende yeni kayıt yok."

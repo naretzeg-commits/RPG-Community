@@ -1,17 +1,5 @@
 {
-  "guncelleme": "2026-12-06T23:45:22.928Z",
-  "etkinlikler": [
-    {
-      "id": "fabisad-ortaklik-2026",
-      "baslik": "FABİSAD etkinlik duyuruları artık RPG Community Bülteni'nde",
-      "kurum": "FABİSAD (Fantazya ve Bilimkurgu Sanatları Derneği)",
-      "sehir": "İstanbul / Ulusal",
-      "tur": "Dernek Duyurusu",
-      "tarih": "2026-12-06",
-      "ozet": "FABİSAD'ın kamuya açık etkinlikleri, söyleşileri ve GİO Ödülleri duyuruları dernek izni ve kaynak bağlantısıyla bültenimizde paylaşılıyor.",
-      "url": "https://fabisad.org/"
-    }
-  ],
+  "guncelleme": "2026-12-06T23:53:40.253Z",
   "haberler": [
     {
       "id": "merlinin-kazani-1",
@@ -24,8 +12,7 @@
       "kaynakId": "merlinin-kazani",
       "kaynakUrl": "https://www.merlininkazani.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "frpnet-1",
@@ -38,8 +25,7 @@
       "kaynakId": "frpnet",
       "kaynakUrl": "https://frpnet.net/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "merlinin-kazani-2",
@@ -52,8 +38,7 @@
       "kaynakId": "merlinin-kazani",
       "kaynakUrl": "https://www.merlininkazani.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "merlinin-kazani-3",
@@ -66,8 +51,7 @@
       "kaynakId": "merlinin-kazani",
       "kaynakUrl": "https://www.merlininkazani.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "merlinin-kazani-4",
@@ -80,8 +64,7 @@
       "kaynakId": "merlinin-kazani",
       "kaynakUrl": "https://www.merlininkazani.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "geekyapar-1",
@@ -94,8 +77,7 @@
       "kaynakId": "geekyapar",
       "kaynakUrl": "https://geekyapar.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "kayip-rihtim-1",
@@ -108,8 +90,7 @@
       "kaynakId": "kayip-rihtim",
       "kaynakUrl": "https://kayiprihtim.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "kayip-rihtim-2",
@@ -122,8 +103,7 @@
       "kaynakId": "kayip-rihtim",
       "kaynakUrl": "https://kayiprihtim.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "kayip-rihtim-3",
@@ -136,8 +116,7 @@
       "kaynakId": "kayip-rihtim",
       "kaynakUrl": "https://kayiprihtim.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "kayip-rihtim-4",
@@ -150,8 +129,7 @@
       "kaynakId": "kayip-rihtim",
       "kaynakUrl": "https://kayiprihtim.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "frpnet-2",
@@ -164,8 +142,7 @@
       "kaynakId": "frpnet",
       "kaynakUrl": "https://frpnet.net/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "frpnet-3",
@@ -178,8 +155,7 @@
       "kaynakId": "frpnet",
       "kaynakUrl": "https://frpnet.net/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "geekyapar-2",
@@ -192,8 +168,7 @@
       "kaynakId": "geekyapar",
       "kaynakUrl": "https://geekyapar.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "geekyapar-3",
@@ -206,8 +181,7 @@
       "kaynakId": "geekyapar",
       "kaynakUrl": "https://geekyapar.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "frpnet-4",
@@ -220,8 +194,7 @@
       "kaynakId": "frpnet",
       "kaynakUrl": "https://frpnet.net/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "frpnet-5",
@@ -234,8 +207,7 @@
       "kaynakId": "frpnet",
       "kaynakUrl": "https://frpnet.net/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "gamer-com-tr-1",
@@ -248,8 +220,7 @@
       "kaynakId": "gamer-com-tr",
       "kaynakUrl": "https://www.gamer.com.tr/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "kayip-rihtim-5",
@@ -262,8 +233,7 @@
       "kaynakId": "kayip-rihtim",
       "kaynakUrl": "https://kayiprihtim.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "geekyapar-4",
@@ -276,8 +246,7 @@
       "kaynakId": "geekyapar",
       "kaynakUrl": "https://geekyapar.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "gamer-com-tr-2",
@@ -290,8 +259,7 @@
       "kaynakId": "gamer-com-tr",
       "kaynakUrl": "https://www.gamer.com.tr/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "gamer-com-tr-3",
@@ -304,8 +272,7 @@
       "kaynakId": "gamer-com-tr",
       "kaynakUrl": "https://www.gamer.com.tr/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "playtusu-1",
@@ -318,8 +285,7 @@
       "kaynakId": "playtusu",
       "kaynakUrl": "https://playtusu.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "playtusu-2",
@@ -332,8 +298,7 @@
       "kaynakId": "playtusu",
       "kaynakUrl": "https://playtusu.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "playtusu-3",
@@ -346,8 +311,7 @@
       "kaynakId": "playtusu",
       "kaynakUrl": "https://playtusu.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "playtusu-4",
@@ -360,8 +324,7 @@
       "kaynakId": "playtusu",
       "kaynakUrl": "https://playtusu.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "bilimkurgu-kulubu-1",
@@ -374,8 +337,7 @@
       "kaynakId": "bilimkurgu-kulubu",
       "kaynakUrl": "https://bilimkurgukulubu.com/",
       "tur": "Topluluk",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "gamer-com-tr-4",
@@ -388,8 +350,7 @@
       "kaynakId": "gamer-com-tr",
       "kaynakUrl": "https://www.gamer.com.tr/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "savebutonu-1",
@@ -402,8 +363,7 @@
       "kaynakId": "savebutonu",
       "kaynakUrl": "https://www.savebutonu.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "bilimkurgu-kulubu-2",
@@ -416,8 +376,7 @@
       "kaynakId": "bilimkurgu-kulubu",
       "kaynakUrl": "https://bilimkurgukulubu.com/",
       "tur": "Topluluk",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "bilimkurgu-kulubu-3",
@@ -430,8 +389,7 @@
       "kaynakId": "bilimkurgu-kulubu",
       "kaynakUrl": "https://bilimkurgukulubu.com/",
       "tur": "Topluluk",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "bilimkurgu-kulubu-4",
@@ -444,8 +402,7 @@
       "kaynakId": "bilimkurgu-kulubu",
       "kaynakUrl": "https://bilimkurgukulubu.com/",
       "tur": "Topluluk",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "savebutonu-2",
@@ -458,8 +415,7 @@
       "kaynakId": "savebutonu",
       "kaynakUrl": "https://www.savebutonu.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "yerli-bilimkurgu-1",
@@ -472,8 +428,7 @@
       "kaynakId": "yerli-bilimkurgu",
       "kaynakUrl": "https://yerlibilimkurguyukseliyor.com/",
       "tur": "Topluluk",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "savebutonu-3",
@@ -486,8 +441,7 @@
       "kaynakId": "savebutonu",
       "kaynakUrl": "https://www.savebutonu.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "savebutonu-4",
@@ -500,8 +454,7 @@
       "kaynakId": "savebutonu",
       "kaynakUrl": "https://www.savebutonu.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "fantastik-canavarlar-1",
@@ -514,8 +467,7 @@
       "kaynakId": "fantastik-canavarlar",
       "kaynakUrl": "https://fantastikcanavarlar.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
+      "sehir": "Ulusal"
     },
     {
       "id": "fantastik-canavarlar-2",
@@ -528,50 +480,7 @@
       "kaynakId": "fantastik-canavarlar",
       "kaynakUrl": "https://fantastikcanavarlar.com/",
       "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
-    },
-    {
-      "id": "fabisad-1",
-      "baslik": "11. GİO Ödülleri Sahiplerini Buldu",
-      "ozet": "FABİSAD’ın Giovanni Scognamillo’nun anısını yaşatmak amacıyla düzenlediği 11. GİO Ödülleri, İstanbul’daki tarihi Atlas Sineması’nda düzenlenen törenle kazananlarını açıkladı. Fantazya ve Bilimkurgu Sanatları D…",
-      "url": "https://fabisad.org/11-gio-odulleri-sahiplerini-buldu/",
-      "gorsel": "",
-      "tarih": "2025-12-04T08:59:00.000Z",
-      "kaynak": "FABİSAD",
-      "kaynakId": "fabisad",
-      "kaynakUrl": "https://fabisad.org/",
-      "tur": "Dernek",
-      "sehir": "İstanbul / Ulusal",
-      "izinli": true
-    },
-    {
-      "id": "fabisad-2",
-      "baslik": "11. Gio Ödülleri Kısa Listeleri Yayımlandı",
-      "ozet": "Fantazya ve Bilimkurgu Sanatları Derneği (FABİSAD), 11. GİO Ödülleri için kısa listeye kalan eserleri ve isimleri açıkladı. Türkiye’de fantazya, bilimkurgu ve korku kültürünün gelişimine önemli katkılar sunan…",
-      "url": "https://fabisad.org/11-gio-odulleri-kisa-listeleri-yayimlandi/",
-      "gorsel": "",
-      "tarih": "2025-11-21T08:54:00.000Z",
-      "kaynak": "FABİSAD",
-      "kaynakId": "fabisad",
-      "kaynakUrl": "https://fabisad.org/",
-      "tur": "Dernek",
-      "sehir": "İstanbul / Ulusal",
-      "izinli": true
-    },
-    {
-      "id": "fabisad-3",
-      "baslik": "11. GİO Ödülleri İçin Başvurular Sona Erdi!",
-      "ozet": "Fantazya ve Bilimkurgu Sanatları Derneği (FABİSAD) olarak 11. kez düzenlediğimiz GİO Ödülleri için başvurular sona erdi. Fantazya, bilimkurgu ve korku türlerini kapsayan en köklü ve prestijli ödüllerden biri o…",
-      "url": "https://fabisad.org/11-gio-odulleri-icin-basvurular-acildi2024/",
-      "gorsel": "",
-      "tarih": "2025-06-03T13:56:18.000Z",
-      "kaynak": "FABİSAD",
-      "kaynakId": "fabisad",
-      "kaynakUrl": "https://fabisad.org/",
-      "tur": "Dernek",
-      "sehir": "İstanbul / Ulusal",
-      "izinli": true
+      "sehir": "Ulusal"
     }
   ],
   "videolar": [
@@ -807,15 +716,15 @@
       "tarih": "2026-12-03T22:10:25.000Z"
     },
     {
-      "id": "V9x-UxyWvlg",
-      "baslik": "ELEKTRİK ALDIM |BALDUR'S GATE 3 | B5 (FİNAL)",
-      "kanal": "FRP Oynuyoruz",
-      "kanalId": "frp-oynuyoruz",
-      "kanalUrl": "https://www.youtube.com/channel/UCg3ehhLXkW3nFxIMbrqpDyA",
+      "id": "1RQ9qIw4PNY",
+      "baslik": "Dungeons & Dragons: Dark Alliance SİZ İSTEDİNİZ BEN OYNUYORUM hayatımdaki en kötü oyun BÖLÜM 3",
+      "kanal": "AloraL",
+      "kanalId": "aloral",
+      "kanalUrl": "https://www.youtube.com/channel/UCsauj-6d_OHpJNVt-JBDlsA",
       "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=V9x-UxyWvlg",
-      "kapak": "https://i.ytimg.com/vi/V9x-UxyWvlg/hqdefault.jpg",
-      "tarih": "2026-12-03T15:00:10.000Z"
+      "url": "https://www.youtube.com/watch?v=1RQ9qIw4PNY",
+      "kapak": "https://i.ytimg.com/vi/1RQ9qIw4PNY/hqdefault.jpg",
+      "tarih": "2026-12-03T20:50:28.000Z"
     },
     {
       "id": "gQsvdIT1RcM",
@@ -827,6 +736,17 @@
       "url": "https://www.youtube.com/watch?v=gQsvdIT1RcM",
       "kapak": "https://i.ytimg.com/vi/gQsvdIT1RcM/hqdefault.jpg",
       "tarih": "2026-12-03T09:00:08.000Z"
+    },
+    {
+      "id": "dZ2wisfULzM",
+      "baslik": "ODADA BİRİ VAR | B40 | DIE VECNA DIE",
+      "kanal": "FRP Oynuyoruz",
+      "kanalId": "frp-oynuyoruz",
+      "kanalUrl": "https://www.youtube.com/channel/UCg3ehhLXkW3nFxIMbrqpDyA",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=dZ2wisfULzM",
+      "kapak": "https://i.ytimg.com/vi/dZ2wisfULzM/hqdefault.jpg",
+      "tarih": "2026-12-02T15:00:31.000Z"
     },
     {
       "id": "Xfa0oxBYZ-8",
@@ -941,6 +861,6 @@
   ],
   "kaynakSayisi": {
     "web": 14,
-    "youtube": 36
+    "youtube": 37
   }
 }

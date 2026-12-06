@@ -1,14 +1,15 @@
-// Kullanım: node tools/bulten-cek.mjs  →  Web RSS + YouTube Atom akışlarından haftalık data/bulten.json üretir.
+// Kullanım: node tools/bulten-cek.mjs  →  Web RSS + YouTube Atom akışlarından kesin tarih filtreli data/bulten.json üretir.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const kaynaklar = JSON.parse(readFileSync('data/bulten-kaynaklar.json', 'utf8'));
-const manuelEtkinlikler = JSON.parse(readFileSync('data/bulten-etkinlikler.json', 'utf8'));
 
 const SIMDI = Date.now();
 const GUN_MS = 24 * 60 * 60 * 1000;
-const VIDEO_MAX_GUN = 14;   // Yalnızca son 2 haftanın bağımsız Türkçe FRP videoları
-const FRP_VIDEO_RE = /(?:frp|d&d|dnd|dungeons|pathfinder|cthulhu|vampire|vtm|daggerheart|ttrpg|müryo|masaüstü|rol yapma|zindan|one[\s-]?shot|kampanya|dungeon master|dm|warhammer|cyberpunk red|world of darkness)/i;
-const HABER_MAX_GUN = 14;   // Yalnızca son 2 haftanın haberleri
+const HABER_MAX_GUN = 14;   // HİÇBİR KAYNAKTA İSTİSNA YOK: 14 günden eski haber asla alınmaz
+const VIDEO_MAX_GUN = 14;   // HİÇBİR KANALDA İSTİSNA YOK: 14 günden eski video asla alınmaz
+
+const FRP_VIDEO_RE = /(?:frp|d&d|dnd|dungeons|pathfinder|cthulhu|vampire|vtm|daggerheart|ttrpg|müryo|masaüstü|rol yapma|zindan|one[\s-]?shot|kampanya|dungeon master|dm |warhammer|cyberpunk red|world of darkness|kutu oyun|board ?game)/i;
+const YASAKLI_VIDEO_RE = /(?:bypass|google lock|android|samsung|xiaomi|redmi|tecno|infinix|vivo|oppo|mipo|factory reset|tmt pro|unlock tool|fivem|gta\s*rp|minecraft|roblox|baldur'?s\s*gate\s*3|bg3|skyrim|elden ring|metin2|knight online|valorant|league of legends|pubg|fortnite|cs2|fc\s*25|fc\s*26)/i;
 
 const ENTITIES = {
   '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&apos;': "'", '&nbsp;': ' ',
@@ -43,9 +44,13 @@ function guvenliUrl(u) {
   }
 }
 
-function tarihMs(raw) {
+function gecerliTarihMs(raw, maxGun) {
   const ts = Date.parse(String(raw || '').trim());
-  return Number.isFinite(ts) ? ts : 0;
+  if (!Number.isFinite(ts) || ts <= 0) return 0;
+  // Gelecek tarihli bozuk kayıtları (>2 gün ileride) ve maxGun'dan eski kayıtları kesin reddet
+  if (ts > SIMDI + 2 * GUN_MS) return 0;
+  if ((SIMDI - ts) > maxGun * GUN_MS) return 0;
+  return ts;
 }
 
 function tagAl(blok, tag) {
@@ -86,14 +91,13 @@ function rssOku(xml, kaynak) {
   const items = [];
   const bloklar = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
   for (const b of bloklar) {
-    if (items.length >= (kaynak.limit || 8)) break;
+    if (items.length >= (kaynak.limit || 5)) break;
     const baslik = temizle(tagAl(b, 'title'), 140);
     const url = guvenliUrl(temizle(tagAl(b, 'link'), 500));
     if (!baslik || !url) continue;
-    const ts = tarihMs(tagAl(b, 'pubDate') || tagAl(b, 'dc:date'));
-    // Onaylı dernek (FABİSAD) dışındaki haberlerde 14 günden eskileri alma
-    if (!kaynak.izinli && ts && (SIMDI - ts) > HABER_MAX_GUN * GUN_MS) continue;
-    if (kaynak.izinli && items.length >= 3) break;
+    // KESİN TARİH KURALI: Tarihi olmayan veya 14 günden eski HİÇBİR haber alınmaz (sıfır istisna)
+    const ts = gecerliTarihMs(tagAl(b, 'pubDate') || tagAl(b, 'dc:date'), HABER_MAX_GUN);
+    if (!ts) continue;
     const ozet = temizle(tagAl(b, 'description'), 210);
     const gorsel = gorselBul(b);
     items.push({
@@ -102,13 +106,12 @@ function rssOku(xml, kaynak) {
       ozet,
       url,
       gorsel,
-      tarih: ts ? new Date(ts).toISOString() : '',
+      tarih: new Date(ts).toISOString(),
       kaynak: kaynak.ad,
       kaynakId: kaynak.id,
       kaynakUrl: kaynak.site,
       tur: kaynak.tur || 'Haber',
       sehir: kaynak.sehir || 'Ulusal',
-      izinli: Boolean(kaynak.izinli),
     });
   }
   return items;
@@ -118,14 +121,12 @@ function youtubeOku(xml, kanal) {
   const items = [];
   const bloklar = xml.match(/<entry\b[\s\S]*?<\/entry>/gi) || [];
   for (const b of bloklar) {
-    if (items.length >= (kanal.limit || 6)) break;
+    if (items.length >= (kanal.limit || 1)) break;
     const vid = temizle(tagAl(b, 'yt:videoId'), 32);
     const baslik = temizle(tagAl(b, 'title'), 140);
-    const ts = tarihMs(tagAl(b, 'published') || tagAl(b, 'updated'));
+    const ts = gecerliTarihMs(tagAl(b, 'published') || tagAl(b, 'updated'), VIDEO_MAX_GUN);
     if (!vid || !/^[a-zA-Z0-9_-]{8,16}$/.test(vid) || !baslik || !ts) continue;
-    // Kesin haftalık filtre: 14 günden eski videoları ASLA ekleme
-    if ((SIMDI - ts) > VIDEO_MAX_GUN * GUN_MS) continue;
-    // Karma kanallarda yalnızca gerçek FRP/TTRPG başlıklarını al
+    if (YASAKLI_VIDEO_RE.test(baslik)) continue;
     if (kanal.frpFiltre && !FRP_VIDEO_RE.test(baslik)) continue;
     items.push({
       id: vid,
@@ -143,24 +144,34 @@ function youtubeOku(xml, kanal) {
 }
 
 const haberler = [];
+const gorulenUrl = new Set();
 for (const k of kaynaklar.web || []) {
   try {
     const xml = await xmlCek(k.rss);
-    const okunan = rssOku(xml, k);
+    const okunan = rssOku(xml, k).filter((h) => {
+      if (gorulenUrl.has(h.url)) return false;
+      gorulenUrl.add(h.url);
+      return true;
+    });
     haberler.push(...okunan);
-    console.log(`WEB OK: ${k.ad} (${okunan.length} kayıt)`);
+    console.log(`WEB OK: ${k.ad} (${okunan.length} güncel haber)`);
   } catch (err) {
     console.warn(`WEB ATLANDI: ${k.ad} -> ${err.message}`);
   }
 }
 
 const videolar = [];
+const gorulenVid = new Set();
 for (const y of kaynaklar.youtube || []) {
   try {
     const xml = await xmlCek(`https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(y.channelId)}`);
-    const okunan = youtubeOku(xml, y);
+    const okunan = youtubeOku(xml, y).filter((v) => {
+      if (gorulenVid.has(v.id)) return false;
+      gorulenVid.add(v.id);
+      return true;
+    });
     videolar.push(...okunan);
-    console.log(`YT  OK: ${y.ad} (${okunan.length} güncel video)`);
+    if (okunan.length) console.log(`YT  OK: ${y.ad} (${okunan.length} güncel video)`);
   } catch (err) {
     console.warn(`YT  ATLANDI: ${y.ad} -> ${err.message}`);
   }
@@ -169,9 +180,11 @@ for (const y of kaynaklar.youtube || []) {
 haberler.sort((a, b) => (b.tarih || '').localeCompare(a.tarih || ''));
 videolar.sort((a, b) => (b.tarih || '').localeCompare(a.tarih || ''));
 
+const enEskiHaberGun = haberler.length ? Math.floor((SIMDI - Date.parse(haberler[haberler.length - 1].tarih)) / GUN_MS) : 0;
+const enEskiVideoGun = videolar.length ? Math.floor((SIMDI - Date.parse(videolar[videolar.length - 1].tarih)) / GUN_MS) : 0;
+
 const cikti = {
   guncelleme: new Date().toISOString(),
-  etkinlikler: Array.isArray(manuelEtkinlikler) ? manuelEtkinlikler : [],
   haberler,
   videolar,
   kaynakSayisi: {
@@ -181,4 +194,4 @@ const cikti = {
 };
 
 writeFileSync('data/bulten.json', JSON.stringify(cikti, null, 2) + '\n', 'utf8');
-console.log(`\ndata/bulten.json yazıldı: ${cikti.etkinlikler.length} etkinlik, ${haberler.length} haber, ${videolar.length} haftalık video.`);
+console.log(`\ndata/bulten.json yazıldı: ${haberler.length} haber (en eski: ${enEskiHaberGun} gün), ${videolar.length} video (en eski: ${enEskiVideoGun} gün).`);
