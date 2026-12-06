@@ -1,0 +1,71 @@
+{
+  "web": [
+    {
+      "id": "fabisad",
+      "ad": "FABİSAD",
+      "tur": "Dernek",
+      "sehir": "İstanbul / Ulusal",
+      "izinli": true,
+      "site": "https://fabisad.org/",
+      "rss": "https://fabisad.org/feed/",
+      "limit": 8
+    },
+    {
+      "id": "frpnet",
+      "ad": "FRPNET",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://frpnet.net/",
+      "rss": "https://frpnet.net/feed",
+      "limit": 8
+    },
+    {
+      "id": "kayip-rihtim",
+      "ad": "Kayıp Rıhtım",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://kayiprihtim.com/",
+      "rss": "https://kayiprihtim.com/feed/",
+      "limit": 8
+    }
+  ],
+  "youtube": [
+    {
+      "id": "frpnet-video",
+      "ad": "FRPNET Video",
+      "channelId": "UCY5YwQRqKqjFoaMhtzsBmdg",
+      "url": "https://www.youtube.com/@FRPNETVideo",
+      "limit": 6
+    },
+    {
+      "id": "frp-sever",
+      "ad": "FRP Sever",
+      "channelId": "UCBrusw_XBB6DbdYiEzBHqWw",
+      "url": "https://www.youtube.com/@frpsever",
+      "limit": 6
+    },
+    {
+      "id": "fabisad-yt",
+      "ad": "FABİSAD",
+      "channelId": "UCzJLgvBdLyPvF0CYXxxWxsQ",
+      "url": "https://www.youtube.com/@Fabisad",
+      "limit": 6
+    },
+    {
+      "id": "kayip-rihtim-yt",
+      "ad": "Kayıp Rıhtım",
+      "channelId": "UC4Sa5v34MFR8bGopKCQQ54A",
+      "url": "https://www.youtube.com/@KayipRihtim",
+      "limit": 6
+    },
+    {
+      "id": "csnaber",
+      "ad": "Can Sungur ve Yakın Evren",
+      "channelId": "UC6q0eGHt5euC8aYLDjhaHpA",
+      "url": "https://www.youtube.com/@csnaber",
+      "limit": 4
+    }
+  ]
+}
