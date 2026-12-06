@@ -1,56 +1,437 @@
 {
   "web": [
-    { "id": "fabisad", "ad": "FABİSAD", "tur": "Dernek", "sehir": "İstanbul / Ulusal", "izinli": true, "site": "https://fabisad.org/", "rss": "https://fabisad.org/feed/", "limit": 5 },
-    { "id": "frpnet", "ad": "FRPNET", "tur": "Portal", "sehir": "Ulusal", "izinli": false, "site": "https://frpnet.net/", "rss": "https://frpnet.net/feed", "limit": 5 },
-    { "id": "kayip-rihtim", "ad": "Kayıp Rıhtım", "tur": "Portal", "sehir": "Ulusal", "izinli": false, "site": "https://kayiprihtim.com/", "rss": "https://kayiprihtim.com/feed/", "limit": 5 },
-    { "id": "bilimkurgu-kulubu", "ad": "Bilimkurgu Kulübü", "tur": "Topluluk", "sehir": "Ulusal", "izinli": false, "site": "https://bilimkurgukulubu.com/", "rss": "https://bilimkurgukulubu.com/feed/", "limit": 4 },
-    { "id": "yerli-bilimkurgu", "ad": "Yerli Bilimkurgu Yükseliyor", "tur": "Topluluk", "sehir": "Ulusal", "izinli": false, "site": "https://yerlibilimkurguyukseliyor.com/", "rss": "https://yerlibilimkurguyukseliyor.com/feed/", "limit": 4 },
-    { "id": "fantastik-canavarlar", "ad": "Fantastik Canavarlar", "tur": "Portal", "sehir": "Ulusal", "izinli": false, "site": "https://fantastikcanavarlar.com/", "rss": "https://fantastikcanavarlar.com/feed/", "limit": 4 },
-    { "id": "mahzen-dergi", "ad": "Mahzen Dergi", "tur": "Dergi", "sehir": "Ulusal", "izinli": false, "site": "https://mahzendergi.com/", "rss": "https://mahzendergi.com/feed/", "limit": 4 },
-    { "id": "ozgen-berkol", "ad": "Özgen Berkol Kütüphanesi", "tur": "Dernek", "sehir": "İstanbul", "izinli": false, "site": "https://ozgenberkoldogan.com/", "rss": "https://ozgenberkoldogan.com/feed/", "limit": 3 },
-    { "id": "geekyapar", "ad": "Geekyapar", "tur": "Portal", "sehir": "Ulusal", "izinli": false, "site": "https://geekyapar.com/", "rss": "https://geekyapar.com/feed/", "limit": 4 },
-    { "id": "savebutonu", "ad": "SaveButonu", "tur": "Portal", "sehir": "Ulusal", "izinli": false, "site": "https://www.savebutonu.com/", "rss": "https://www.savebutonu.com/feed/", "limit": 4 },
-    { "id": "merlinin-kazani", "ad": "Merlin'in Kazanı", "tur": "Portal", "sehir": "Ulusal", "izinli": false, "site": "https://www.merlininkazani.com/", "rss": "https://www.merlininkazani.com/rss", "limit": 4 },
-    { "id": "playtusu", "ad": "Playtuşu", "tur": "Portal", "sehir": "Ulusal", "izinli": false, "site": "https://playtusu.com/", "rss": "https://playtusu.com/feed/", "limit": 4 },
-    { "id": "gamer-com-tr", "ad": "Gamer.com.tr", "tur": "Portal", "sehir": "Ulusal", "izinli": false, "site": "https://www.gamer.com.tr/", "rss": "https://www.gamer.com.tr/feed/", "limit": 4 },
-    { "id": "orta-dunya", "ad": "Orta Dünya", "tur": "Topluluk", "sehir": "Ulusal", "izinli": false, "site": "https://ortadunya.com/", "rss": "https://ortadunya.com/feed/", "limit": 3 }
+    {
+      "id": "fabisad",
+      "ad": "FABİSAD",
+      "tur": "Dernek",
+      "sehir": "İstanbul / Ulusal",
+      "izinli": true,
+      "site": "https://fabisad.org/",
+      "rss": "https://fabisad.org/feed/",
+      "limit": 5
+    },
+    {
+      "id": "frpnet",
+      "ad": "FRPNET",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://frpnet.net/",
+      "rss": "https://frpnet.net/feed",
+      "limit": 5
+    },
+    {
+      "id": "kayip-rihtim",
+      "ad": "Kayıp Rıhtım",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://kayiprihtim.com/",
+      "rss": "https://kayiprihtim.com/feed/",
+      "limit": 5
+    },
+    {
+      "id": "bilimkurgu-kulubu",
+      "ad": "Bilimkurgu Kulübü",
+      "tur": "Topluluk",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://bilimkurgukulubu.com/",
+      "rss": "https://bilimkurgukulubu.com/feed/",
+      "limit": 4
+    },
+    {
+      "id": "yerli-bilimkurgu",
+      "ad": "Yerli Bilimkurgu Yükseliyor",
+      "tur": "Topluluk",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://yerlibilimkurguyukseliyor.com/",
+      "rss": "https://yerlibilimkurguyukseliyor.com/feed/",
+      "limit": 4
+    },
+    {
+      "id": "fantastik-canavarlar",
+      "ad": "Fantastik Canavarlar",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://fantastikcanavarlar.com/",
+      "rss": "https://fantastikcanavarlar.com/feed/",
+      "limit": 4
+    },
+    {
+      "id": "mahzen-dergi",
+      "ad": "Mahzen Dergi",
+      "tur": "Dergi",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://mahzendergi.com/",
+      "rss": "https://mahzendergi.com/feed/",
+      "limit": 4
+    },
+    {
+      "id": "ozgen-berkol",
+      "ad": "Özgen Berkol Kütüphanesi",
+      "tur": "Dernek",
+      "sehir": "İstanbul",
+      "izinli": false,
+      "site": "https://ozgenberkoldogan.com/",
+      "rss": "https://ozgenberkoldogan.com/feed/",
+      "limit": 3
+    },
+    {
+      "id": "geekyapar",
+      "ad": "Geekyapar",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://geekyapar.com/",
+      "rss": "https://geekyapar.com/feed/",
+      "limit": 4
+    },
+    {
+      "id": "savebutonu",
+      "ad": "SaveButonu",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://www.savebutonu.com/",
+      "rss": "https://www.savebutonu.com/feed/",
+      "limit": 4
+    },
+    {
+      "id": "merlinin-kazani",
+      "ad": "Merlin'in Kazanı",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://www.merlininkazani.com/",
+      "rss": "https://www.merlininkazani.com/rss",
+      "limit": 4
+    },
+    {
+      "id": "playtusu",
+      "ad": "Playtuşu",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://playtusu.com/",
+      "rss": "https://playtusu.com/feed/",
+      "limit": 4
+    },
+    {
+      "id": "gamer-com-tr",
+      "ad": "Gamer.com.tr",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://www.gamer.com.tr/",
+      "rss": "https://www.gamer.com.tr/feed/",
+      "limit": 4
+    },
+    {
+      "id": "orta-dunya",
+      "ad": "Orta Dünya",
+      "tur": "Topluluk",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://ortadunya.com/",
+      "rss": "https://ortadunya.com/feed/",
+      "limit": 3
+    }
   ],
   "youtube": [
-    { "id": "zifirikaranlik", "ad": "Zifirikaranlık Hikayeler", "channelId": "UCkVWDNZ2Tki__iPBNNGEUKg", "url": "https://www.youtube.com/@zifirikaranlikhikayeler", "limit": 1 },
-    { "id": "help-action", "ad": "Help Action", "channelId": "UCYOu9CZ84RNoGGBS3ccd81Q", "url": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q", "limit": 1 },
-    { "id": "neonaterpg", "ad": "NeonateRPG", "channelId": "UC0bB5u4_LRBkJGbT1Q4zRLg", "url": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg", "limit": 1 },
-    { "id": "blazedyr", "ad": "Blazedyr", "channelId": "UCWgYHvvUazJkbK_VnyU4NUQ", "url": "https://www.youtube.com/channel/UCWgYHvvUazJkbK_VnyU4NUQ", "limit": 1 },
-    { "id": "sayginss", "ad": "SayginSS", "channelId": "UCwpyNZAmVJcVuKbZPYG8IUA", "url": "https://www.youtube.com/channel/UCwpyNZAmVJcVuKbZPYG8IUA", "limit": 1, "frpFiltre": true },
-    { "id": "leyami", "ad": "Leyami", "channelId": "UCyBOc-aau0_9rMjU75edaAQ", "url": "https://www.youtube.com/channel/UCyBOc-aau0_9rMjU75edaAQ", "limit": 1 },
-    { "id": "charisma-check", "ad": "Charisma Check", "channelId": "UCTH8zKy08VOKEax7R1tU8Eg", "url": "https://www.youtube.com/channel/UCTH8zKy08VOKEax7R1tU8Eg", "limit": 1 },
-    { "id": "seyirci-notlari", "ad": "Seyirci Notları", "channelId": "UC4aAZtEHwUENxB8yW35zrDQ", "url": "https://www.youtube.com/channel/UC4aAZtEHwUENxB8yW35zrDQ", "limit": 1, "frpFiltre": true },
-    { "id": "alpisala-dnd", "ad": "alpisala D&D", "channelId": "UCRiWkR_15KTfHYl_8yCXyuw", "url": "https://www.youtube.com/channel/UCRiWkR_15KTfHYl_8yCXyuw", "limit": 1 },
-    { "id": "hibernia", "ad": "Hibernia", "channelId": "UCBulGxjbj08hfbKJHuo8AoA", "url": "https://www.youtube.com/channel/UCBulGxjbj08hfbKJHuo8AoA", "limit": 1 },
-    { "id": "sanatayisi-frp", "ad": "SanatAyısı FRP", "channelId": "UCagoRQNjT3VbRBfzWJzB1wA", "url": "https://www.youtube.com/channel/UCagoRQNjT3VbRBfzWJzB1wA", "limit": 1 },
-    { "id": "takim-elbiseli-st", "ad": "Takım Elbiseli St", "channelId": "UCruuaPBu4Vbz-fRM2_Kkofg", "url": "https://www.youtube.com/channel/UCruuaPBu4Vbz-fRM2_Kkofg", "limit": 1 },
-    { "id": "gezginler-kulubu", "ad": "Gezginler Kulübü", "channelId": "UC2O0uwOskF-XJb3J9p2yK_w", "url": "https://www.youtube.com/channel/UC2O0uwOskF-XJb3J9p2yK_w", "limit": 1 },
-    { "id": "pembroll-adventures", "ad": "Pembroll Adventures", "channelId": "UCPt_pYmYI-C4qhxGQn3Vl4g", "url": "https://www.youtube.com/channel/UCPt_pYmYI-C4qhxGQn3Vl4g", "limit": 1 },
-    { "id": "frp-oynuyoruz", "ad": "FRP Oynuyoruz", "channelId": "UCg3ehhLXkW3nFxIMbrqpDyA", "url": "https://www.youtube.com/channel/UCg3ehhLXkW3nFxIMbrqpDyA", "limit": 1 },
-    { "id": "galahad", "ad": "Galahad", "channelId": "UCjSAVgaPsNJPqOadjUIqJRQ", "url": "https://www.youtube.com/channel/UCjSAVgaPsNJPqOadjUIqJRQ", "limit": 1 },
-    { "id": "roll-101", "ad": "Roll 101", "channelId": "UCSNlV2pVWLk7CdIay-khwgw", "url": "https://www.youtube.com/channel/UCSNlV2pVWLk7CdIay-khwgw", "limit": 1 },
-    { "id": "savas-masasi", "ad": "Savaş Masası", "channelId": "UC8r3aBLL_cjJ_WQI8lGD0-w", "url": "https://www.youtube.com/channel/UC8r3aBLL_cjJ_WQI8lGD0-w", "limit": 1 },
-    { "id": "purplegob", "ad": "PurpleGob", "channelId": "UCVh50vH1XuIMG5Ob8Ps8QCA", "url": "https://www.youtube.com/channel/UCVh50vH1XuIMG5Ob8Ps8QCA", "limit": 1 },
-    { "id": "napiyosun-dnd", "ad": "Napıyosun? DnD", "channelId": "UC1xgremTmrMkxlA4KWYFIng", "url": "https://www.youtube.com/channel/UC1xgremTmrMkxlA4KWYFIng", "limit": 1 },
-    { "id": "frp-sever", "ad": "FRP Sever", "channelId": "UCBrusw_XBB6DbdYiEzBHqWw", "url": "https://www.youtube.com/channel/UCBrusw_XBB6DbdYiEzBHqWw", "limit": 1 },
-    { "id": "plus2-intelligence", "ad": "+2 Intelligence", "channelId": "UCWyjUzoau2iJQvX9ZXWMF3w", "url": "https://www.youtube.com/channel/UCWyjUzoau2iJQvX9ZXWMF3w", "limit": 1 },
-    { "id": "mythical-merchant", "ad": "Mythical Merchant", "channelId": "UCnctINAOuKxfU4BX4OzJH8w", "url": "https://www.youtube.com/channel/UCnctINAOuKxfU4BX4OzJH8w", "limit": 1 },
-    { "id": "bajur", "ad": "Bajur", "channelId": "UCAXSAv-wpdAGpZF9bX-W1kQ", "url": "https://www.youtube.com/channel/UCAXSAv-wpdAGpZF9bX-W1kQ", "limit": 1, "frpFiltre": true },
-    { "id": "dm4dnd", "ad": "DM4DnD", "channelId": "UCIKLc25O7OY3bxP68OtloaA", "url": "https://www.youtube.com/channel/UCIKLc25O7OY3bxP68OtloaA", "limit": 1 },
-    { "id": "shadowstar-chronicles", "ad": "Shadowstar Chronicles", "channelId": "UC3JOY6VaC8I9GWR0iloq-NQ", "url": "https://www.youtube.com/channel/UC3JOY6VaC8I9GWR0iloq-NQ", "limit": 1 },
-    { "id": "cthulhu-frp-reborn", "ad": "Cthulhu FRP Reborn", "channelId": "UCJSdEEVewPE6qaDwmA5DwJA", "url": "https://www.youtube.com/channel/UCJSdEEVewPE6qaDwmA5DwJA", "limit": 1 },
-    { "id": "zindanlar-ve-turkler", "ad": "Zindanlar ve Türkler", "channelId": "UCK9pXZp4_t8s23bHotLULDA", "url": "https://www.youtube.com/channel/UCK9pXZp4_t8s23bHotLULDA", "limit": 1 },
-    { "id": "zarcanist", "ad": "Zarcanist", "channelId": "UCIZzdTLf9u7KlwOnLCj0QOw", "url": "https://www.youtube.com/@zarcanist", "limit": 1 },
-    { "id": "meepled", "ad": "Meepled", "channelId": "UC3jZWPB_Yk0q5kFIMGoXlbQ", "url": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ", "limit": 1 },
-    { "id": "masadaki-kutu", "ad": "Masadaki Kutu", "channelId": "UCMUDpKoMqRdZRlpzg2mUBDA", "url": "https://www.youtube.com/channel/UCMUDpKoMqRdZRlpzg2mUBDA", "limit": 1 },
-    { "id": "keepers-of-fun", "ad": "Keepers of Fun", "channelId": "UCu_bHID0cdvtnzEj5kq4gmg", "url": "https://www.youtube.com/channel/UCu_bHID0cdvtnzEj5kq4gmg", "limit": 1 },
-    { "id": "gamesensei", "ad": "GameSensei", "channelId": "UCk3uWKFkR-wg7zN580Q_h2A", "url": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A", "limit": 1 },
-    { "id": "engizitor-kelemvor", "ad": "Engizitör Kelemvor", "channelId": "UCznvaheOfZG29ZcJBNU5Hwg", "url": "https://www.youtube.com/channel/UCznvaheOfZG29ZcJBNU5Hwg", "limit": 1 },
-    { "id": "titusinyt", "ad": "Titusinyt", "channelId": "UC7lInRHM0OV4oXgbWKSdkNQ", "url": "https://www.youtube.com/channel/UC7lInRHM0OV4oXgbWKSdkNQ", "limit": 1 },
-    { "id": "commiser-vox", "ad": "Commiser Vox", "channelId": "UCEpISMXK1CIzFNfowLiWOuA", "url": "https://www.youtube.com/channel/UCEpISMXK1CIzFNfowLiWOuA", "limit": 1 }
+    {
+      "id": "zifirikaranlik",
+      "ad": "Zifirikaranlık Hikayeler",
+      "channelId": "UCkVWDNZ2Tki__iPBNNGEUKg",
+      "url": "https://www.youtube.com/@zifirikaranlikhikayeler",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "help-action",
+      "ad": "Help Action",
+      "channelId": "UCYOu9CZ84RNoGGBS3ccd81Q",
+      "url": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q",
+      "limit": 1,
+      "kategori": "rehber"
+    },
+    {
+      "id": "neonaterpg",
+      "ad": "NeonateRPG",
+      "channelId": "UC0bB5u4_LRBkJGbT1Q4zRLg",
+      "url": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "blazedyr",
+      "ad": "Blazedyr",
+      "channelId": "UCWgYHvvUazJkbK_VnyU4NUQ",
+      "url": "https://www.youtube.com/channel/UCWgYHvvUazJkbK_VnyU4NUQ",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "sayginss",
+      "ad": "SayginSS",
+      "channelId": "UCwpyNZAmVJcVuKbZPYG8IUA",
+      "url": "https://www.youtube.com/channel/UCwpyNZAmVJcVuKbZPYG8IUA",
+      "limit": 1,
+      "frpFiltre": true,
+      "kategori": "oturum"
+    },
+    {
+      "id": "leyami",
+      "ad": "Leyami",
+      "channelId": "UCyBOc-aau0_9rMjU75edaAQ",
+      "url": "https://www.youtube.com/channel/UCyBOc-aau0_9rMjU75edaAQ",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "charisma-check",
+      "ad": "Charisma Check",
+      "channelId": "UCTH8zKy08VOKEax7R1tU8Eg",
+      "url": "https://www.youtube.com/channel/UCTH8zKy08VOKEax7R1tU8Eg",
+      "limit": 1,
+      "kategori": "rehber"
+    },
+    {
+      "id": "seyirci-notlari",
+      "ad": "Seyirci Notları",
+      "channelId": "UC4aAZtEHwUENxB8yW35zrDQ",
+      "url": "https://www.youtube.com/channel/UC4aAZtEHwUENxB8yW35zrDQ",
+      "limit": 1,
+      "frpFiltre": true,
+      "kategori": "oturum"
+    },
+    {
+      "id": "alpisala-dnd",
+      "ad": "alpisala D&D",
+      "channelId": "UCRiWkR_15KTfHYl_8yCXyuw",
+      "url": "https://www.youtube.com/channel/UCRiWkR_15KTfHYl_8yCXyuw",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "hibernia",
+      "ad": "Hibernia",
+      "channelId": "UCBulGxjbj08hfbKJHuo8AoA",
+      "url": "https://www.youtube.com/channel/UCBulGxjbj08hfbKJHuo8AoA",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "sanatayisi-frp",
+      "ad": "SanatAyısı FRP",
+      "channelId": "UCagoRQNjT3VbRBfzWJzB1wA",
+      "url": "https://www.youtube.com/channel/UCagoRQNjT3VbRBfzWJzB1wA",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "takim-elbiseli-st",
+      "ad": "Takım Elbiseli St",
+      "channelId": "UCruuaPBu4Vbz-fRM2_Kkofg",
+      "url": "https://www.youtube.com/channel/UCruuaPBu4Vbz-fRM2_Kkofg",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "gezginler-kulubu",
+      "ad": "Gezginler Kulübü",
+      "channelId": "UC2O0uwOskF-XJb3J9p2yK_w",
+      "url": "https://www.youtube.com/channel/UC2O0uwOskF-XJb3J9p2yK_w",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "pembroll-adventures",
+      "ad": "Pembroll Adventures",
+      "channelId": "UCPt_pYmYI-C4qhxGQn3Vl4g",
+      "url": "https://www.youtube.com/channel/UCPt_pYmYI-C4qhxGQn3Vl4g",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "frp-oynuyoruz",
+      "ad": "FRP Oynuyoruz",
+      "channelId": "UCg3ehhLXkW3nFxIMbrqpDyA",
+      "url": "https://www.youtube.com/channel/UCg3ehhLXkW3nFxIMbrqpDyA",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "galahad",
+      "ad": "Galahad",
+      "channelId": "UCjSAVgaPsNJPqOadjUIqJRQ",
+      "url": "https://www.youtube.com/channel/UCjSAVgaPsNJPqOadjUIqJRQ",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "roll-101",
+      "ad": "Roll 101",
+      "channelId": "UCSNlV2pVWLk7CdIay-khwgw",
+      "url": "https://www.youtube.com/channel/UCSNlV2pVWLk7CdIay-khwgw",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "savas-masasi",
+      "ad": "Savaş Masası",
+      "channelId": "UC8r3aBLL_cjJ_WQI8lGD0-w",
+      "url": "https://www.youtube.com/channel/UC8r3aBLL_cjJ_WQI8lGD0-w",
+      "limit": 1,
+      "kategori": "rehber"
+    },
+    {
+      "id": "purplegob",
+      "ad": "PurpleGob",
+      "channelId": "UCVh50vH1XuIMG5Ob8Ps8QCA",
+      "url": "https://www.youtube.com/channel/UCVh50vH1XuIMG5Ob8Ps8QCA",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "napiyosun-dnd",
+      "ad": "Napıyosun? DnD",
+      "channelId": "UC1xgremTmrMkxlA4KWYFIng",
+      "url": "https://www.youtube.com/channel/UC1xgremTmrMkxlA4KWYFIng",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "frp-sever",
+      "ad": "FRP Sever",
+      "channelId": "UCBrusw_XBB6DbdYiEzBHqWw",
+      "url": "https://www.youtube.com/channel/UCBrusw_XBB6DbdYiEzBHqWw",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "plus2-intelligence",
+      "ad": "+2 Intelligence",
+      "channelId": "UCWyjUzoau2iJQvX9ZXWMF3w",
+      "url": "https://www.youtube.com/channel/UCWyjUzoau2iJQvX9ZXWMF3w",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "mythical-merchant",
+      "ad": "Mythical Merchant",
+      "channelId": "UCnctINAOuKxfU4BX4OzJH8w",
+      "url": "https://www.youtube.com/channel/UCnctINAOuKxfU4BX4OzJH8w",
+      "limit": 1,
+      "kategori": "rehber"
+    },
+    {
+      "id": "bajur",
+      "ad": "Bajur",
+      "channelId": "UCAXSAv-wpdAGpZF9bX-W1kQ",
+      "url": "https://www.youtube.com/channel/UCAXSAv-wpdAGpZF9bX-W1kQ",
+      "limit": 1,
+      "frpFiltre": true,
+      "kategori": "rehber"
+    },
+    {
+      "id": "dm4dnd",
+      "ad": "DM4DnD",
+      "channelId": "UCIKLc25O7OY3bxP68OtloaA",
+      "url": "https://www.youtube.com/channel/UCIKLc25O7OY3bxP68OtloaA",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "shadowstar-chronicles",
+      "ad": "Shadowstar Chronicles",
+      "channelId": "UC3JOY6VaC8I9GWR0iloq-NQ",
+      "url": "https://www.youtube.com/channel/UC3JOY6VaC8I9GWR0iloq-NQ",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "cthulhu-frp-reborn",
+      "ad": "Cthulhu FRP Reborn",
+      "channelId": "UCJSdEEVewPE6qaDwmA5DwJA",
+      "url": "https://www.youtube.com/channel/UCJSdEEVewPE6qaDwmA5DwJA",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "zindanlar-ve-turkler",
+      "ad": "Zindanlar ve Türkler",
+      "channelId": "UCK9pXZp4_t8s23bHotLULDA",
+      "url": "https://www.youtube.com/channel/UCK9pXZp4_t8s23bHotLULDA",
+      "limit": 1,
+      "kategori": "oturum"
+    },
+    {
+      "id": "zarcanist",
+      "ad": "Zarcanist",
+      "channelId": "UCIZzdTLf9u7KlwOnLCj0QOw",
+      "url": "https://www.youtube.com/@zarcanist",
+      "limit": 1,
+      "kategori": "kutu"
+    },
+    {
+      "id": "meepled",
+      "ad": "Meepled",
+      "channelId": "UC3jZWPB_Yk0q5kFIMGoXlbQ",
+      "url": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ",
+      "limit": 1,
+      "kategori": "kutu"
+    },
+    {
+      "id": "masadaki-kutu",
+      "ad": "Masadaki Kutu",
+      "channelId": "UCMUDpKoMqRdZRlpzg2mUBDA",
+      "url": "https://www.youtube.com/channel/UCMUDpKoMqRdZRlpzg2mUBDA",
+      "limit": 1,
+      "kategori": "kutu"
+    },
+    {
+      "id": "keepers-of-fun",
+      "ad": "Keepers of Fun",
+      "channelId": "UCu_bHID0cdvtnzEj5kq4gmg",
+      "url": "https://www.youtube.com/channel/UCu_bHID0cdvtnzEj5kq4gmg",
+      "limit": 1,
+      "kategori": "kutu"
+    },
+    {
+      "id": "gamesensei",
+      "ad": "GameSensei",
+      "channelId": "UCk3uWKFkR-wg7zN580Q_h2A",
+      "url": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A",
+      "limit": 1,
+      "kategori": "kutu"
+    },
+    {
+      "id": "engizitor-kelemvor",
+      "ad": "Engizitör Kelemvor",
+      "channelId": "UCznvaheOfZG29ZcJBNU5Hwg",
+      "url": "https://www.youtube.com/channel/UCznvaheOfZG29ZcJBNU5Hwg",
+      "limit": 1,
+      "kategori": "rehber"
+    },
+    {
+      "id": "titusinyt",
+      "ad": "Titusinyt",
+      "channelId": "UC7lInRHM0OV4oXgbWKSdkNQ",
+      "url": "https://www.youtube.com/channel/UC7lInRHM0OV4oXgbWKSdkNQ",
+      "limit": 1,
+      "kategori": "rehber"
+    },
+    {
+      "id": "commiser-vox",
+      "ad": "Commiser Vox",
+      "channelId": "UCEpISMXK1CIzFNfowLiWOuA",
+      "url": "https://www.youtube.com/channel/UCEpISMXK1CIzFNfowLiWOuA",
+      "limit": 1,
+      "kategori": "rehber"
+    }
   ]
 }

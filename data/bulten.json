@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-06T23:36:40.323Z",
+  "guncelleme": "2026-12-06T23:45:22.928Z",
   "etkinlikler": [
     {
       "id": "fabisad-ortaklik-2026",
@@ -13,6 +13,20 @@
     }
   ],
   "haberler": [
+    {
+      "id": "merlinin-kazani-1",
+      "baslik": "Resident Evil: Veronica Çıkış Aralığı Beklenenden Geç Olabilir",
+      "ozet": "Resident Evil: Veronica çıkış aralığı, Rockfort Island'a gidişimizi epey ileriye atabilir. Güvenilir bir kaynaktan gelen bilgiye göre, bekleyişimiz uzun olacak.",
+      "url": "https://www.merlininkazani.com/resident-evil-veronica-cikis-araligi-beklenenden-gec-olabilir-haber-264882",
+      "gorsel": "",
+      "tarih": "2026-12-06T23:22:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false
+    },
     {
       "id": "frpnet-1",
       "baslik": "Cryptozoo İncelemesi",
@@ -28,7 +42,7 @@
       "izinli": false
     },
     {
-      "id": "merlinin-kazani-1",
+      "id": "merlinin-kazani-2",
       "baslik": "Rockstady Studios'un Yeni Batman Oyunu İçin Bekleyiş Uzun Olacak",
       "ozet": "Güvenilir bir kaynak üzerinden gelen bilgilere bakılırsa, Rockstady Studios'un yeni Batman oyunu ile ne zaman buluşacağımız ortaya çıkmış gibi görünüyor.",
       "url": "https://www.merlininkazani.com/rockstady-studios-un-yeni-batman-oyunu-icin-bekleyis-uzun-olacak-haber-264881",
@@ -42,7 +56,7 @@
       "izinli": false
     },
     {
-      "id": "merlinin-kazani-2",
+      "id": "merlinin-kazani-3",
       "baslik": "Fallout New Vegas New Vegas Drivables Modu Yeni Araçlar Ekliyor",
       "ozet": "Yeni yayınlanan Fallout: New Vegas New Vegas Drivables modu ile oyunun dünyasına çok çeşitli ve çılgın araçlar ekleniyor. Modu kaçırmamanızı öneriyoruz.",
       "url": "https://www.merlininkazani.com/fallout-new-vegas-new-vegas-drivables-modu-yeni-araclar-ekliyor-haber-264880",
@@ -56,26 +70,12 @@
       "izinli": false
     },
     {
-      "id": "merlinin-kazani-3",
+      "id": "merlinin-kazani-4",
       "baslik": "PlayStation 2 Portable Pro Hayali Gerçeğe Dönüştü",
       "ozet": "PlayStation 2 Portable Pro, yıllar süren çalışmaların ardından gerçeğe dönüştü. El konsolu, orijinal Sony işlemcileriyle oyunları emülatör olmadan çalıştırıyor.",
       "url": "https://www.merlininkazani.com/playstation-2-portable-pro-hayali-gercege-donustu-teknoloji-264879",
       "gorsel": "",
       "tarih": "2026-12-06T21:07:00.000Z",
-      "kaynak": "Merlin'in Kazanı",
-      "kaynakId": "merlinin-kazani",
-      "kaynakUrl": "https://www.merlininkazani.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false
-    },
-    {
-      "id": "merlinin-kazani-4",
-      "baslik": "Star Wars'ın Efsane Oyunu 23 Yıl Sonra PC'ye Geldi",
-      "ozet": "Star Wars Rogue Squadron III: Rebel Strike, 23 yıl sonra hayran yapımı bir projeyle PC'ye taşındı. Klasik oyun artık 4K ve 60 FPS desteğiyle oynanabiliyor.",
-      "url": "https://www.merlininkazani.com/star-wars-in-efsane-oyunu-23-yil-sonra-pc-ye-geldi-haber-264878",
-      "gorsel": "",
-      "tarih": "2026-12-06T21:03:00.000Z",
       "kaynak": "Merlin'in Kazanı",
       "kaynakId": "merlinin-kazani",
       "kaynakUrl": "https://www.merlininkazani.com/",
@@ -581,6 +581,7 @@
       "kanal": "NeonateRPG",
       "kanalId": "neonaterpg",
       "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=AgAIAJksTFc",
       "kapak": "https://i.ytimg.com/vi/AgAIAJksTFc/hqdefault.jpg",
       "tarih": "2026-12-06T19:36:31.000Z"
@@ -591,6 +592,7 @@
       "kanal": "Blazedyr",
       "kanalId": "blazedyr",
       "kanalUrl": "https://www.youtube.com/channel/UCWgYHvvUazJkbK_VnyU4NUQ",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=IQ5h7m2Z2yI",
       "kapak": "https://i.ytimg.com/vi/IQ5h7m2Z2yI/hqdefault.jpg",
       "tarih": "2026-12-06T17:22:51.000Z"
@@ -601,6 +603,7 @@
       "kanal": "Help Action",
       "kanalId": "help-action",
       "kanalUrl": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q",
+      "kategori": "rehber",
       "url": "https://www.youtube.com/watch?v=U1nbDFPApsM",
       "kapak": "https://i.ytimg.com/vi/U1nbDFPApsM/hqdefault.jpg",
       "tarih": "2026-12-06T13:56:03.000Z"
@@ -611,6 +614,7 @@
       "kanal": "Engizitör Kelemvor",
       "kanalId": "engizitor-kelemvor",
       "kanalUrl": "https://www.youtube.com/channel/UCznvaheOfZG29ZcJBNU5Hwg",
+      "kategori": "rehber",
       "url": "https://www.youtube.com/watch?v=siwglQVaduo",
       "kapak": "https://i.ytimg.com/vi/siwglQVaduo/hqdefault.jpg",
       "tarih": "2026-12-06T12:40:36.000Z"
@@ -621,6 +625,7 @@
       "kanal": "Keepers of Fun",
       "kanalId": "keepers-of-fun",
       "kanalUrl": "https://www.youtube.com/channel/UCu_bHID0cdvtnzEj5kq4gmg",
+      "kategori": "kutu",
       "url": "https://www.youtube.com/watch?v=aa-hOGQCXHY",
       "kapak": "https://i.ytimg.com/vi/aa-hOGQCXHY/hqdefault.jpg",
       "tarih": "2026-12-06T07:30:34.000Z"
@@ -631,6 +636,7 @@
       "kanal": "SayginSS",
       "kanalId": "sayginss",
       "kanalUrl": "https://www.youtube.com/channel/UCwpyNZAmVJcVuKbZPYG8IUA",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=HwxVqJr3T9Y",
       "kapak": "https://i.ytimg.com/vi/HwxVqJr3T9Y/hqdefault.jpg",
       "tarih": "2026-12-06T01:39:23.000Z"
@@ -641,6 +647,7 @@
       "kanal": "Zindanlar ve Türkler",
       "kanalId": "zindanlar-ve-turkler",
       "kanalUrl": "https://www.youtube.com/channel/UCK9pXZp4_t8s23bHotLULDA",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=8w811T28c1s",
       "kapak": "https://i.ytimg.com/vi/8w811T28c1s/hqdefault.jpg",
       "tarih": "2026-12-05T20:58:53.000Z"
@@ -651,6 +658,7 @@
       "kanal": "Masadaki Kutu",
       "kanalId": "masadaki-kutu",
       "kanalUrl": "https://www.youtube.com/channel/UCMUDpKoMqRdZRlpzg2mUBDA",
+      "kategori": "kutu",
       "url": "https://www.youtube.com/watch?v=v_12PWyz7Sk",
       "kapak": "https://i.ytimg.com/vi/v_12PWyz7Sk/hqdefault.jpg",
       "tarih": "2026-12-05T12:29:39.000Z"
@@ -661,6 +669,7 @@
       "kanal": "GameSensei",
       "kanalId": "gamesensei",
       "kanalUrl": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A",
+      "kategori": "kutu",
       "url": "https://www.youtube.com/watch?v=SqnboQNgKFM",
       "kapak": "https://i.ytimg.com/vi/SqnboQNgKFM/hqdefault.jpg",
       "tarih": "2026-12-05T10:30:22.000Z"
@@ -671,6 +680,7 @@
       "kanal": "Charisma Check",
       "kanalId": "charisma-check",
       "kanalUrl": "https://www.youtube.com/channel/UCTH8zKy08VOKEax7R1tU8Eg",
+      "kategori": "rehber",
       "url": "https://www.youtube.com/watch?v=7Sxliji-AAI",
       "kapak": "https://i.ytimg.com/vi/7Sxliji-AAI/hqdefault.jpg",
       "tarih": "2026-12-05T09:30:11.000Z"
@@ -681,6 +691,7 @@
       "kanal": "Leyami",
       "kanalId": "leyami",
       "kanalUrl": "https://www.youtube.com/channel/UCyBOc-aau0_9rMjU75edaAQ",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=xW-sh5nk6dw",
       "kapak": "https://i.ytimg.com/vi/xW-sh5nk6dw/hqdefault.jpg",
       "tarih": "2026-12-05T09:16:12.000Z"
@@ -691,6 +702,7 @@
       "kanal": "Seyirci Notları",
       "kanalId": "seyirci-notlari",
       "kanalUrl": "https://www.youtube.com/channel/UC4aAZtEHwUENxB8yW35zrDQ",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=DbEODPDbXc4",
       "kapak": "https://i.ytimg.com/vi/DbEODPDbXc4/hqdefault.jpg",
       "tarih": "2026-12-05T08:27:47.000Z"
@@ -701,6 +713,7 @@
       "kanal": "SanatAyısı FRP",
       "kanalId": "sanatayisi-frp",
       "kanalUrl": "https://www.youtube.com/channel/UCagoRQNjT3VbRBfzWJzB1wA",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=DcSpvYrxue0",
       "kapak": "https://i.ytimg.com/vi/DcSpvYrxue0/hqdefault.jpg",
       "tarih": "2026-12-04T23:43:17.000Z"
@@ -711,6 +724,7 @@
       "kanal": "Takım Elbiseli St",
       "kanalId": "takim-elbiseli-st",
       "kanalUrl": "https://www.youtube.com/channel/UCruuaPBu4Vbz-fRM2_Kkofg",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=nly3KQcZiyE",
       "kapak": "https://i.ytimg.com/vi/nly3KQcZiyE/hqdefault.jpg",
       "tarih": "2026-12-04T17:15:25.000Z"
@@ -721,6 +735,7 @@
       "kanal": "Roll 101",
       "kanalId": "roll-101",
       "kanalUrl": "https://www.youtube.com/channel/UCSNlV2pVWLk7CdIay-khwgw",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=zxIIddzt7Cw",
       "kapak": "https://i.ytimg.com/vi/zxIIddzt7Cw/hqdefault.jpg",
       "tarih": "2026-12-04T17:10:05.000Z"
@@ -731,6 +746,7 @@
       "kanal": "Hibernia",
       "kanalId": "hibernia",
       "kanalUrl": "https://www.youtube.com/channel/UCBulGxjbj08hfbKJHuo8AoA",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=GvjAW3mTGFU",
       "kapak": "https://i.ytimg.com/vi/GvjAW3mTGFU/hqdefault.jpg",
       "tarih": "2026-12-04T17:00:35.000Z"
@@ -741,6 +757,7 @@
       "kanal": "Meepled",
       "kanalId": "meepled",
       "kanalUrl": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ",
+      "kategori": "kutu",
       "url": "https://www.youtube.com/watch?v=_ygKH9SeI5g",
       "kapak": "https://i.ytimg.com/vi/_ygKH9SeI5g/hqdefault.jpg",
       "tarih": "2026-12-04T15:54:32.000Z"
@@ -751,6 +768,7 @@
       "kanal": "PurpleGob",
       "kanalId": "purplegob",
       "kanalUrl": "https://www.youtube.com/channel/UCVh50vH1XuIMG5Ob8Ps8QCA",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=R36xFscKV0E",
       "kapak": "https://i.ytimg.com/vi/R36xFscKV0E/hqdefault.jpg",
       "tarih": "2026-12-04T15:15:36.000Z"
@@ -761,6 +779,7 @@
       "kanal": "alpisala D&D",
       "kanalId": "alpisala-dnd",
       "kanalUrl": "https://www.youtube.com/channel/UCRiWkR_15KTfHYl_8yCXyuw",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=CNcdd3C8PRA",
       "kapak": "https://i.ytimg.com/vi/CNcdd3C8PRA/hqdefault.jpg",
       "tarih": "2026-12-04T15:00:14.000Z"
@@ -771,6 +790,7 @@
       "kanal": "Zifirikaranlık Hikayeler",
       "kanalId": "zifirikaranlik",
       "kanalUrl": "https://www.youtube.com/@zifirikaranlikhikayeler",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=iidHENY7uCU",
       "kapak": "https://i.ytimg.com/vi/iidHENY7uCU/hqdefault.jpg",
       "tarih": "2026-12-04T13:00:31.000Z"
@@ -781,6 +801,7 @@
       "kanal": "Gezginler Kulübü",
       "kanalId": "gezginler-kulubu",
       "kanalUrl": "https://www.youtube.com/channel/UC2O0uwOskF-XJb3J9p2yK_w",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=0Ep8IoCmL30",
       "kapak": "https://i.ytimg.com/vi/0Ep8IoCmL30/hqdefault.jpg",
       "tarih": "2026-12-03T22:10:25.000Z"
@@ -791,6 +812,7 @@
       "kanal": "FRP Oynuyoruz",
       "kanalId": "frp-oynuyoruz",
       "kanalUrl": "https://www.youtube.com/channel/UCg3ehhLXkW3nFxIMbrqpDyA",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=V9x-UxyWvlg",
       "kapak": "https://i.ytimg.com/vi/V9x-UxyWvlg/hqdefault.jpg",
       "tarih": "2026-12-03T15:00:10.000Z"
@@ -801,6 +823,7 @@
       "kanal": "Pembroll Adventures",
       "kanalId": "pembroll-adventures",
       "kanalUrl": "https://www.youtube.com/channel/UCPt_pYmYI-C4qhxGQn3Vl4g",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=gQsvdIT1RcM",
       "kapak": "https://i.ytimg.com/vi/gQsvdIT1RcM/hqdefault.jpg",
       "tarih": "2026-12-03T09:00:08.000Z"
@@ -811,6 +834,7 @@
       "kanal": "Titusinyt",
       "kanalId": "titusinyt",
       "kanalUrl": "https://www.youtube.com/channel/UC7lInRHM0OV4oXgbWKSdkNQ",
+      "kategori": "rehber",
       "url": "https://www.youtube.com/watch?v=Xfa0oxBYZ-8",
       "kapak": "https://i.ytimg.com/vi/Xfa0oxBYZ-8/hqdefault.jpg",
       "tarih": "2026-12-02T10:00:00.000Z"
@@ -821,6 +845,7 @@
       "kanal": "Napıyosun? DnD",
       "kanalId": "napiyosun-dnd",
       "kanalUrl": "https://www.youtube.com/channel/UC1xgremTmrMkxlA4KWYFIng",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=QTETGltJQ3k",
       "kapak": "https://i.ytimg.com/vi/QTETGltJQ3k/hqdefault.jpg",
       "tarih": "2026-12-01T16:30:10.000Z"
@@ -831,6 +856,7 @@
       "kanal": "Galahad",
       "kanalId": "galahad",
       "kanalUrl": "https://www.youtube.com/channel/UCjSAVgaPsNJPqOadjUIqJRQ",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=op2-4WO3yVY",
       "kapak": "https://i.ytimg.com/vi/op2-4WO3yVY/hqdefault.jpg",
       "tarih": "2026-12-01T15:00:25.000Z"
@@ -841,6 +867,7 @@
       "kanal": "Savaş Masası",
       "kanalId": "savas-masasi",
       "kanalUrl": "https://www.youtube.com/channel/UC8r3aBLL_cjJ_WQI8lGD0-w",
+      "kategori": "rehber",
       "url": "https://www.youtube.com/watch?v=wKmIxK_xFSU",
       "kapak": "https://i.ytimg.com/vi/wKmIxK_xFSU/hqdefault.jpg",
       "tarih": "2026-11-30T20:19:27.000Z"
@@ -851,6 +878,7 @@
       "kanal": "Zarcanist",
       "kanalId": "zarcanist",
       "kanalUrl": "https://www.youtube.com/@zarcanist",
+      "kategori": "kutu",
       "url": "https://www.youtube.com/watch?v=VfHNlGxQFH0",
       "kapak": "https://i.ytimg.com/vi/VfHNlGxQFH0/hqdefault.jpg",
       "tarih": "2026-11-28T14:36:52.000Z"
@@ -861,6 +889,7 @@
       "kanal": "Mythical Merchant",
       "kanalId": "mythical-merchant",
       "kanalUrl": "https://www.youtube.com/channel/UCnctINAOuKxfU4BX4OzJH8w",
+      "kategori": "rehber",
       "url": "https://www.youtube.com/watch?v=-A4avw4XtrE",
       "kapak": "https://i.ytimg.com/vi/-A4avw4XtrE/hqdefault.jpg",
       "tarih": "2026-11-28T08:34:02.000Z"
@@ -871,6 +900,7 @@
       "kanal": "FRP Sever",
       "kanalId": "frp-sever",
       "kanalUrl": "https://www.youtube.com/channel/UCBrusw_XBB6DbdYiEzBHqWw",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=qwNa0EsXdew",
       "kapak": "https://i.ytimg.com/vi/qwNa0EsXdew/hqdefault.jpg",
       "tarih": "2026-11-27T13:51:32.000Z"
@@ -881,6 +911,7 @@
       "kanal": "+2 Intelligence",
       "kanalId": "plus2-intelligence",
       "kanalUrl": "https://www.youtube.com/channel/UCWyjUzoau2iJQvX9ZXWMF3w",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=3gYvMTczECE",
       "kapak": "https://i.ytimg.com/vi/3gYvMTczECE/hqdefault.jpg",
       "tarih": "2026-11-25T09:16:12.000Z"
@@ -891,6 +922,7 @@
       "kanal": "Bajur",
       "kanalId": "bajur",
       "kanalUrl": "https://www.youtube.com/channel/UCAXSAv-wpdAGpZF9bX-W1kQ",
+      "kategori": "rehber",
       "url": "https://www.youtube.com/watch?v=PYdOvvkzCRs",
       "kapak": "https://i.ytimg.com/vi/PYdOvvkzCRs/hqdefault.jpg",
       "tarih": "2026-11-25T07:00:27.000Z"
@@ -901,6 +933,7 @@
       "kanal": "DM4DnD",
       "kanalId": "dm4dnd",
       "kanalUrl": "https://www.youtube.com/channel/UCIKLc25O7OY3bxP68OtloaA",
+      "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=qMlj1eqIfTg",
       "kapak": "https://i.ytimg.com/vi/qMlj1eqIfTg/hqdefault.jpg",
       "tarih": "2026-11-24T18:30:10.000Z"

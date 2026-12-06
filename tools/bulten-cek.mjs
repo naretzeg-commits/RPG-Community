@@ -133,6 +133,7 @@ function youtubeOku(xml, kanal) {
       kanal: kanal.ad,
       kanalId: kanal.id,
       kanalUrl: kanal.url,
+      kategori: kanal.kategori || 'oturum',
       url: `https://www.youtube.com/watch?v=${vid}`,
       kapak: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
       tarih: new Date(ts).toISOString(),
