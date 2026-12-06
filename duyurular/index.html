@@ -109,6 +109,7 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/duyurular/">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -158,6 +159,7 @@
           <p class="t-lead">Sunucudaki <code>#oyun-duyurusu</code> kanalından otomatik çekilen güncel masa ve one-shot ilanları.</p>
           <div class="btn-row" style="margin-top: var(--s-3);">
             <a class="btn btn--primary btn--discord" href="https://discord.gg/W9HGQgy" rel="noopener">Discord'a katıl ve başvur</a>
+            <a class="btn btn--secondary" href="#ilan-ekle">Oyun duyurusu gönder</a>
             <a class="btn btn--secondary" href="../araclar/senaryolar/">Hazır Senaryo</a>
           </div>
         </div>
@@ -171,6 +173,66 @@
       </form>
       <p class="t-small muted" id="dy-durum" style="margin-bottom: var(--s-3);" aria-live="polite">İlanlar yükleniyor...</p>
       <div class="dc" role="region" aria-label="Discord #oyun-duyurusu kanalı"><div class="dc__bas"><span class="dc__hash" aria-hidden="true">#</span><b>oyun-duyurusu</b><span class="dc__alt">Açık masalar ve one-shot ilanları</span></div><ul class="dc__liste" id="dy-liste" aria-live="polite"></ul></div>
+    </div>
+  </section>
+  <section class="section" id="ilan-ekle" aria-labelledby="ilan-ekle-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <h2 id="ilan-ekle-h">Oyun duyurusu gönder</h2>
+          <p class="t-lead">Masa açıyorsan veya oyuncu arıyorsan ilanını buradan doğrudan gönderebilir ya da Discord <code>#oyun-duyurusu</code> biçiminde kopyalayıp paylaşabilirsin.</p>
+          <p class="t-small muted">Gönderilen ilanlar incelendikten sonra yayınlanır. Kişisel telefon numarası yerine Discord rumuzu, sunucu bağlantısı veya herkese açık bir iletişim yolu yaz.</p>
+        </div>
+        <div class="span-6 start-7">
+          <form id="ilan-form" class="form" novalidate>
+            <input type="text" id="il-honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;">
+            <div class="field field--full"><label for="il-baslik">Oyun / masa başlığı</label>
+              <input id="il-baslik" type="text" autocomplete="off" required placeholder="Örn. Kayıp Mühür — 1. Seviye One-Shot" aria-describedby="il-baslik-h">
+              <p class="field__error" id="il-baslik-h" hidden>Kısa bir oyun veya masa başlığı yaz.</p></div>
+            <div class="field"><label for="il-sistem">Oyun sistemi</label>
+              <select id="il-sistem" required>
+                <option value="D&amp;D 5e">D&amp;D 5e</option>
+                <option value="Pathfinder 2e">Pathfinder 2e</option>
+                <option value="Call of Cthulhu">Call of Cthulhu</option>
+                <option value="Vampire / WoD">Vampire / WoD</option>
+                <option value="Fate Condensed">Fate Condensed</option>
+                <option value="Cairn / OSR">Cairn / OSR</option>
+                <option value="Shadowdark">Shadowdark</option>
+                <option value="Cyberpunk">Cyberpunk</option>
+                <option value="Yazılı RP">Yazılı RP</option>
+                <option value="Diğer">Diğer</option>
+              </select></div>
+            <div class="field"><label for="il-format">Format</label>
+              <select id="il-format" required>
+                <option value="One-Shot">One-Shot</option>
+                <option value="Kampanya">Kampanya</option>
+                <option value="Yazılı RP">Yazılı RP</option>
+                <option value="Yüz Yüze Masa">Yüz Yüze Masa</option>
+              </select></div>
+            <div class="field"><label for="il-kontenjan">Oyuncu sayısı / boş yer</label>
+              <input id="il-kontenjan" type="text" autocomplete="off" placeholder="Örn. 4 oyuncu (2 boş yer)"></div>
+            <div class="field"><label for="il-zaman">Gün ve saat</label>
+              <input id="il-zaman" type="text" autocomplete="off" placeholder="Örn. Cumartesi 20:00 (UTC+3)"></div>
+            <div class="field"><label for="il-yer">Platform / şehir</label>
+              <input id="il-yer" type="text" autocomplete="off" placeholder="Örn. Discord + Roll20 veya İstanbul / Kadıköy"></div>
+            <div class="field"><label for="il-gm">GM adı / rumuzu</label>
+              <input id="il-gm" type="text" autocomplete="off" required placeholder="Örn. @rumuz" aria-describedby="il-gm-h">
+              <p class="field__error" id="il-gm-h" hidden>GM adını veya Discord rumuzunu yaz.</p></div>
+            <div class="field field--full"><label for="il-iletisim">Başvuru / iletişim bağlantısı</label>
+              <input id="il-iletisim" type="text" autocomplete="off" required placeholder="Discord rumuzu, davet bağlantısı veya e-posta" aria-describedby="il-iletisim-h">
+              <p class="field__error" id="il-iletisim-h" hidden>Oyuncuların sana ulaşabileceği bir iletişim bilgisi yaz.</p></div>
+            <div class="field field--full"><label for="il-ozet">Oyun özeti ve beklentiler</label>
+              <textarea id="il-ozet" rows="4" required placeholder="Tema, seviye, güvenlik kuralları ve oyunun tonu..." aria-describedby="il-ozet-h"></textarea>
+              <p class="field__error" id="il-ozet-h" hidden>En az birkaç cümlelik oyun özeti yaz.</p></div>
+            <div class="field field--full"><label for="il-yeni"><input type="checkbox" id="il-yeni" checked> Yeni başlayanlara açık</label></div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit" id="il-gonder-btn">Oyun duyurusunu gönder</button>
+              <button class="btn btn--secondary" type="button" id="il-kopyala">Discord için kopyala</button>
+            </div>
+            <p class="form__status" role="status" id="il-durum" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -249,6 +311,108 @@ $('dy-haplar')?.addEventListener('click', (e) => {
 $('dy-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); });
 $('dy-sistem').addEventListener('change', () => { dyHapGuncelle(); ciz(); });
 $('dy-ara').addEventListener('input', ciz);
+
+const EPOSTA_ILAN = 'rpgcommunitytr@gmail.com';
+function ilanOku() {
+  return {
+    baslik: ($('il-baslik')?.value || '').trim(),
+    sistem: ($('il-sistem')?.value || '').trim(),
+    format: ($('il-format')?.value || '').trim(),
+    kontenjan: ($('il-kontenjan')?.value || '').trim(),
+    zaman: ($('il-zaman')?.value || '').trim(),
+    yer: ($('il-yer')?.value || '').trim(),
+    gm: ($('il-gm')?.value || '').trim(),
+    iletisim: ($('il-iletisim')?.value || '').trim(),
+    ozet: ($('il-ozet')?.value || '').trim(),
+    yeni: !!$('il-yeni')?.checked,
+  };
+}
+function ilanDiscordMetni(v) {
+  return [
+    '**[' + v.sistem + ' · ' + v.format + '] ' + (v.baslik || 'Yeni Oyun İlanı') + '**',
+    v.gm ? '**GM:** ' + v.gm : '',
+    v.kontenjan ? '**Kontenjan:** ' + v.kontenjan : '',
+    v.zaman ? '**Gün / Saat:** ' + v.zaman : '',
+    v.yer ? '**Platform / Yer:** ' + v.yer : '',
+    '**Yeni başlayanlara açık:** ' + (v.yeni ? 'Evet' : 'Hayır'),
+    v.iletisim ? '**Başvuru / İletişim:** ' + v.iletisim : '',
+    v.ozet ? '\n' + v.ozet : '',
+  ].filter(Boolean).join('\n');
+}
+function ilanDogrula() {
+  const kurallar = [
+    ['il-baslik', 'il-baslik-h', 3],
+    ['il-gm', 'il-gm-h', 2],
+    ['il-iletisim', 'il-iletisim-h', 3],
+    ['il-ozet', 'il-ozet-h', 10],
+  ];
+  let ilk = null;
+  for (const [id, hid, min] of kurallar) {
+    const el = $(id), h = $(hid);
+    const hata = (el?.value || '').trim().length < min;
+    if (h) h.hidden = !hata;
+    if (el) {
+      if (hata) { el.setAttribute('aria-invalid', 'true'); if (!ilk) ilk = el; }
+      else el.removeAttribute('aria-invalid');
+    }
+  }
+  return ilk;
+}
+$('ilan-form')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  if ($('il-honey')?.value) return;
+  const ilk = ilanDogrula();
+  if (ilk) { ilk.focus(); $('il-durum').textContent = 'Zorunlu alanları doldurup tekrar dene.'; return; }
+  const v = ilanOku();
+  const btn = $('il-gonder-btn');
+  btn.disabled = true;
+  btn.textContent = 'Gönderiliyor...';
+  $('il-durum').textContent = '';
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(EPOSTA_ILAN), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: '[RPG Community · Oyun Duyurusu] ' + v.baslik + ' (' + v.sistem + ')',
+        _template: 'table',
+        _captcha: 'false',
+        Baslik: v.baslik,
+        Sistem: v.sistem,
+        Format: v.format,
+        Kontenjan: v.kontenjan || '-',
+        Zaman: v.zaman || '-',
+        Platform: v.yer || '-',
+        GM: v.gm,
+        Iletisim: v.iletisim,
+        YeniBaslayan: v.yeni ? 'Evet' : 'Hayır',
+        Ozet: v.ozet,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === 'false') throw new Error(data.message || 'Sunucu yanıt vermedi.');
+    $('ilan-form').reset();
+    if ($('il-yeni')) $('il-yeni').checked = true;
+    $('il-durum').textContent = '✓ Oyun duyurun iletildi! İncelendikten sonra paylaşılacak.';
+  } catch (err) {
+    const konu = 'Oyun duyurusu: ' + v.baslik + ' (' + v.sistem + ')';
+    const govde = ilanDiscordMetni(v).replace(/\*\*/g, '');
+    $('il-durum').innerHTML = 'Doğrudan gönderilemedi (' + esc(err.message || 'bağlantı hatası') + '). <a class="link" href="mailto:' + EPOSTA_ILAN + '?subject=' + encodeURIComponent(konu) + '&body=' + encodeURIComponent(govde) + '">E-posta taslağıyla gönder</a> ya da "Discord için kopyala" düğmesini kullan.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Oyun duyurusunu gönder';
+  }
+});
+$('il-kopyala')?.addEventListener('click', async () => {
+  const v = ilanOku();
+  if (!v.baslik && !v.ozet) { $('il-durum').textContent = 'Önce en azından başlık ve özet alanlarını doldur.'; return; }
+  try {
+    await navigator.clipboard.writeText(ilanDiscordMetni(v));
+    $('il-durum').textContent = '✓ Duyuru Discord #oyun-duyurusu biçiminde panoya kopyalandı.';
+  } catch {
+    $('il-durum').textContent = 'Pano izni yok; formu doğrudan gönderebilirsin.';
+  }
+});
 </script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
