@@ -1,5 +1,6 @@
 // İsteğe bağlı Discord & Google ile Giriş + RPG Oyuncu Profili + Seviye/XP + Otomatik Bulut Eşitleme (Supabase Auth + RLS)
 import { SUPABASE_URL, SUPABASE_ANON_KEY, bulutHazir } from './bulut-ayar.js';
+import { yasalLogGonder, hesapSilIstegi, icerikBildirButonuKur } from './hukuk-uyum.js';
 
 const STIL_ID = 'bh-stil';
 export const PROFIL_ANAHTAR = 'rpgcommunity-oyuncu-profili-v1';
@@ -413,6 +414,33 @@ export async function bulutSil() {
   return m;
 }
 
+export async function hesabiKaliciSil() {
+  if (!sb || !kullanici) return 'Önce giriş yap.';
+  const onay = typeof window === 'undefined' || window.confirm(
+    'Hesabın ve buluttaki kişisel verilerin kalıcı olarak silinecek (5651 sayılı Kanun kapsamındaki yasal işlem logları anonimleştirilerek saklanır). Devam etmek istiyor musun?'
+  );
+  if (!onay) return 'Hesap silme işlemi iptal edildi.';
+  const { data } = await sb.auth.getSession();
+  const token = data?.session?.access_token;
+  if (!token) return 'Aktif oturum bulunamadı; tekrar giriş yap.';
+  durumYaz('Hesabın siliniyor...');
+  const res = await hesapSilIstegi(token);
+  if (!res.ok) {
+    const m = 'Hesap silinemedi: ' + (res.error || 'Bilinmeyen hata');
+    durumYaz(m);
+    return m;
+  }
+  await sb.auth.signOut().catch(() => {});
+  kullanici = null;
+  try { localStorage.removeItem('rpgc-oturum-ozet-v1'); } catch {}
+  navGuncelle();
+  modalCiz();
+  bildir();
+  const m = '✓ ' + (res.message || 'Hesabın kalıcı olarak silindi.');
+  durumYaz(m);
+  return m;
+}
+
 export async function hesapBagla(saglayici) {
   const client = await sbYukle();
   if (!client || !kullanici) return 'Önce giriş yap.';
@@ -725,6 +753,16 @@ function modalCiz() {
     if (baslik) baslik.textContent = 'Hesap Oluştur / Giriş Yap';
     ic.innerHTML = `
       <p style="margin:0;font-size:14px;line-height:1.5;">Hesap açmadan da Masa Çantam, karakterlerin ve araç kayıtların bu tarayıcıda <b>otomatik saklanır</b>. Giriş yaparsan oturumun açık kalır ve verilerin tüm cihazlarında eşitlenir.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);font-size:12.5px;line-height:1.45;">
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+          <input type="checkbox" id="bh-onay-zorunlu" style="margin-top:3px;flex:none;">
+          <span><a class="link" href="${esc(kok)}kullanim-sartlari/" target="_blank" rel="noopener">Üyelik Sözleşmesi</a>'ni kabul ediyorum ve <a class="link" href="${esc(kok)}kvkk/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum. <b>(Zorunlu)</b></span>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--p-muted,#a6a29d);">
+          <input type="checkbox" id="bh-onay-bulten" style="margin-top:3px;flex:none;">
+          <span>Haftalık RPG/FRP etkinlik bültenini e-posta ile almak istiyorum. <i>(İsteğe bağlı — <a class="link" href="${esc(kok)}cerez-ve-bulten/" target="_blank" rel="noopener">Bülten Politikası</a>)</i></span>
+        </label>
+      </div>
       <div class="bh-saglayici">
         <button type="button" class="bh-oauth bh-oauth--discord" data-bh-giris="discord">${DISCORD_SVG} Discord ile Devam Et</button>
         <button type="button" class="bh-oauth bh-oauth--google" data-bh-giris="google">${GOOGLE_SVG} Google (Gmail) ile Devam Et</button>
@@ -759,6 +797,7 @@ function modalCiz() {
       <a class="ana" href="${esc(kok)}profil/">Tam Profil Sayfamı Aç</a>
       <button type="button" data-bh-act="kaydet">Buluta Eşitle</button>
       <button type="button" data-bh-act="cikis">Çıkış Yap</button>
+      <button type="button" class="bh-tehlike" data-bh-act="hesap-sil">Hesabımı Sil</button>
     </div>
     <p class="bh-durum" id="bh-durum" role="status">Değişikliklerin oturum açıkken otomatik buluta eşitlenir.</p>`;
 }
@@ -775,6 +814,20 @@ function modalKur() {
     if (e.target === modal || e.target.closest('.bh-kapat')) { modal.classList.remove('acik'); return; }
     const g = e.target.closest('[data-bh-giris]');
     if (g) {
+      const zorunlu = modal.querySelector('#bh-onay-zorunlu');
+      if (zorunlu && !zorunlu.checked) {
+        durumYaz('Devam etmek için Üyelik Sözleşmesi ve KVKK Aydınlatma Metni kutucuğunu işaretlemelisin.');
+        zorunlu.focus();
+        return;
+      }
+      const bultenOnay = Boolean(modal.querySelector('#bh-onay-bulten')?.checked);
+      try {
+        localStorage.setItem('rpgc-bekleyen-onay-v1', JSON.stringify({
+          policy_version: 'v1.0-2026-12',
+          bulten: bultenOnay,
+          ts: Date.now(),
+        }));
+      } catch {}
       if (!bulutHazir()) { durumYaz('Bulut girişi bekleniyor.'); return; }
       const client = await sbYukle();
       if (!client) return;
@@ -799,6 +852,7 @@ function modalKur() {
       catch { durumYaz(r.kod.slice(0, 48) + '...'); }
     }
     else if (act === 'cikis') await cikisYap();
+    else if (act === 'hesap-sil') await hesabiKaliciSil();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal?.classList.remove('acik'); });
   document.body.appendChild(modal);
@@ -818,6 +872,11 @@ export async function bulutHesapBaslat() {
   navBtn.addEventListener('click', () => { modalCiz(); modal.classList.add('acik'); });
   actions.prepend(navBtn);
   navGuncelle();
+  icerikBildirButonuKur(async () => {
+    if (!sb) return null;
+    const { data } = await sb.auth.getSession();
+    return data?.session?.access_token || null;
+  }, kokBul());
 
   if (!bulutHazir()) return;
   try {
@@ -837,7 +896,47 @@ export async function bulutHesapBaslat() {
           discordSunucuSenkron(session.provider_token);
         }
       }
-      if (ev === 'SIGNED_IN') buluttanIndir(false);
+      if (ev === 'SIGNED_IN') {
+        buluttanIndir(false);
+        try {
+          const onayHam = localStorage.getItem('rpgc-bekleyen-onay-v1');
+          if (onayHam && session?.user) {
+            localStorage.removeItem('rpgc-bekleyen-onay-v1');
+            const onay = JSON.parse(onayHam);
+            const pv = onay.policy_version || 'v1.0-2026-12';
+            const ua = (navigator.userAgent || '').slice(0, 500);
+            const satirlar = [
+              { user_id: session.user.id, consent_type: 'kvkk_aydinlatma', policy_version: pv, accepted: true, user_agent: ua },
+              { user_id: session.user.id, consent_type: 'uyelik_sozlesmesi', policy_version: pv, accepted: true, user_agent: ua },
+            ];
+            if (onay.bulten) {
+              satirlar.push({ user_id: session.user.id, consent_type: 'bulten_opt_in', policy_version: pv, accepted: true, user_agent: ua });
+            }
+            client.from('user_consents').insert(satirlar).then(() => {}).catch(() => {});
+            if (onay.bulten && session.user.email) {
+              client.from('newsletter_subscribers').upsert(
+                { user_id: session.user.id, email: session.user.email, is_subscribed: true, opt_in_source: 'oauth_signup' },
+                { onConflict: 'email' },
+              ).then(() => {}).catch(() => {});
+            }
+          }
+        } catch {}
+        try {
+          const logAnahtar = `rpgc-log-${session?.user?.id || ''}`;
+          if (session?.user && !sessionStorage.getItem(logAnahtar)) {
+            sessionStorage.setItem(logAnahtar, '1');
+            const olusturma = Date.parse(session.user.created_at || '');
+            const sonGiris = Date.parse(session.user.last_sign_in_at || '');
+            const yeniKayit = Number.isFinite(olusturma) && Number.isFinite(sonGiris) && Math.abs(sonGiris - olusturma) < 60000;
+            yasalLogGonder(yeniKayit ? 'signup' : 'login', {
+              target_type: 'profile',
+              target_id: session.user.id,
+              metadata: { provider: session.user.app_metadata?.provider || null },
+              accessToken: session.access_token || null,
+            });
+          }
+        } catch {}
+      }
     });
   } catch {}
 }

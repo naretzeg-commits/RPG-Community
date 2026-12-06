@@ -53,6 +53,7 @@ $('sg-form').addEventListener('submit', async (e) => {
     $('sg-hata').hidden = true;
     $('sg-durum').textContent = `✓ Gönderildi! "${baslik}" doğrudan ${EPOSTA} adresine iletildi. İnceleyip en kısa sürede siteye ekleyeceğiz.`;
     $('sg-sonuc').hidden = false;
+    window.rpgYasalLog?.('post_create', { target_type: 'post', metadata: { tur, sistem: sistem || null } });
   } catch (err) {
     $('sg-hata').hidden = false;
     const yedekGovde = [`Yazar: ${yazar}`, `Tür: ${tur}`, `Başlık: ${baslik}`, `Sistem: ${sistem || 'Belirtilmedi'}`, `İletişim: ${iletisim || 'Belirtilmedi'}`, '', icerik].join('\n').slice(0, 1400);

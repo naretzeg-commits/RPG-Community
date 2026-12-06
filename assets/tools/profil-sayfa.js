@@ -2,7 +2,7 @@ import {
   ROLLER, SISTEMLER, AVATARLAR, ARCANE_URL, aktifKullanici, okuJson, profilOku, profilYaz,
   discordUyeOku, istatistikTopla, seviyeHesapla, rozetlerHesapla, oyuncuKartiPngIndir,
   discordProfilMetni, bulutDurumDinle, bulutaKaydet, buluttanIndir,
-  bulutSil, cikisYap, girisModaliAc, hesapBagla, buildKoduUret, buildKoduYukle,
+  bulutSil, hesabiKaliciSil, cikisYap, girisModaliAc, hesapBagla, buildKoduUret, buildKoduYukle,
 } from './bulut-hesap.js';
 
 const $ = (id) => document.getElementById(id);
@@ -54,6 +54,7 @@ function profilCiz(user) {
   $('pr-giris-btn').dataset.mod = user ? 'cikis' : 'giris';
   $('pr-indir').hidden = !user;
   $('pr-sil').hidden = !user;
+  if ($('pr-hesap-sil')) $('pr-hesap-sil').hidden = !user;
   $('pr-rol').value = pr.rol;
   $('pr-sistem').value = pr.sistem;
   $('pr-not').value = pr.not;
@@ -163,6 +164,7 @@ $('pr-kaydet')?.addEventListener('click', async () => {
 });
 $('pr-indir')?.addEventListener('click', async () => { $('pr-durum').textContent = await buluttanIndir(true); });
 $('pr-sil')?.addEventListener('click', async () => { $('pr-durum').textContent = await bulutSil(); });
+$('pr-hesap-sil')?.addEventListener('click', async () => { $('pr-durum').textContent = await hesabiKaliciSil(); });
 $('pr-discord-kutu')?.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-pr-bagla]');
   if (!b) return;
