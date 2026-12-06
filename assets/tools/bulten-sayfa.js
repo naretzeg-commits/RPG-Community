@@ -185,6 +185,15 @@ const kaydir = (yon) => {
 $('bl-yt-sol')?.addEventListener('click', () => kaydir(-1));
 $('bl-yt-sag')?.addEventListener('click', () => kaydir(1));
 
+$('gz-d20')?.addEventListener('click', () => {
+  const n = 1 + Math.floor(Math.random() * 20);
+  const el = $('gz-d20-num');
+  if (el) el.textContent = String(n);
+  if (typeof window.rpgToast === 'function') {
+    window.rpgToast(n === 20 ? '🎲 Kritik 20! Bülten şansı seninle.' : n === 1 ? '🎲 Kritik 1… Zarlar bugün huysuz.' : `🎲 d20: ${n}`);
+  }
+});
+
 $('bl-haber-filtre')?.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-kaynak]');
   if (!b) return;

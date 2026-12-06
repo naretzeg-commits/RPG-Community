@@ -44,7 +44,10 @@
 /* Gazete Sayfa Kağıdı & Sıkı Masthead */
 .gz-sheet{background:var(--gz-paper);border:1px solid var(--gz-line);padding:18px clamp(16px,2.6vw,28px) 22px;box-shadow:0 18px 44px rgba(0,0,0,.38)}
 .gz-masthead{border-top:2px solid var(--gz-line-strong);border-bottom:3px double var(--gz-line-strong);padding:10px 0 12px;margin-bottom:10px}
-.gz-mast-ust{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.gz-mast-ust{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.gz-brand{display:inline-flex;align-items:center;gap:12px}
+.gz-d20{width:42px;height:42px;flex:none;padding:0;border:0;background:transparent;color:var(--gz-gold);cursor:pointer;transition:transform .28s ease,color .15s}
+.gz-d20:hover{transform:rotate(18deg) scale(1.06);color:var(--p-accent)}
 .gz-title{margin:0;font:700 clamp(26px,3.6vw,42px)/1.05 var(--font-serif);letter-spacing:-.02em;color:var(--gz-ink)}
 .gz-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font:500 11px/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--p-muted)}
 .gz-meta b{color:var(--gz-gold)}
@@ -155,7 +158,25 @@
       <div class="gz-sheet">
       <header class="gz-masthead">
         <div class="gz-mast-ust">
-          <h1 class="gz-title" id="h">RPG Community Bülteni</h1>
+          <div class="gz-brand">
+            <button type="button" class="gz-d20" id="gz-d20" aria-label="20'lik zar at" title="Günün 20'lik zarını at">
+              <svg viewBox="0 0 64 64" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="32,4 58,19 58,45 32,60 6,45 6,19"/>
+                <polygon points="32,14 48,42 16,42" stroke-width="1.6"/>
+                <line x1="32" y1="4" x2="32" y2="14" stroke-width="1.4"/>
+                <line x1="58" y1="19" x2="32" y2="14" stroke-width="1.2" opacity=".7"/>
+                <line x1="6" y1="19" x2="32" y2="14" stroke-width="1.2" opacity=".7"/>
+                <line x1="58" y1="19" x2="48" y2="42" stroke-width="1.2" opacity=".7"/>
+                <line x1="6" y1="19" x2="16" y2="42" stroke-width="1.2" opacity=".7"/>
+                <line x1="58" y1="45" x2="48" y2="42" stroke-width="1.4"/>
+                <line x1="6" y1="45" x2="16" y2="42" stroke-width="1.4"/>
+                <line x1="32" y1="60" x2="48" y2="42" stroke-width="1.2" opacity=".7"/>
+                <line x1="32" y1="60" x2="16" y2="42" stroke-width="1.2" opacity=".7"/>
+                <text id="gz-d20-num" x="32" y="36" text-anchor="middle" fill="#e4002b" stroke="none" font-family="Georgia,serif" font-weight="700" font-size="14">20</text>
+              </svg>
+            </button>
+            <h1 class="gz-title" id="h">RPG Community Bülteni</h1>
+          </div>
           <div class="gz-meta">
             <b>HAFTALIK BASKI</b>
             <span id="bl-tarih">ARALIK 2026</span>
@@ -227,7 +248,7 @@
     </div>
   </div>
 </footer>
-<script type="module" src="../assets/tools/bulten-sayfa.js?v=10"></script>
+<script type="module" src="../assets/tools/bulten-sayfa.js?v=11"></script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
