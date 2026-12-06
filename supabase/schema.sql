@@ -48,7 +48,7 @@ create policy "kendi_verisini_sil"
 create or replace function public.guncelleme_zamani_yenile()
 returns trigger
 language plpgsql
-security definer
+security invoker
 set search_path = ''
 as $$
 begin
@@ -56,6 +56,8 @@ begin
   return new;
 end;
 $$;
+
+revoke all on function public.guncelleme_zamani_yenile() from public, anon, authenticated;
 
 drop trigger if exists trg_kullanici_verisi_guncelleme on public.kullanici_verisi;
 create trigger trg_kullanici_verisi_guncelleme
