@@ -1,0 +1,37 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <nav class="btn-row sis-gecis rapor-araclar" aria-label="Yolculuk ve kamp araçları" style="margin-bottom: var(--s-3);">
+            <a class="btn btn--primary" href="./" aria-current="page">Kamp &amp; Nöbet</a>
+            <a class="btn btn--secondary" href="../yolculuk/">Yolculuk</a>
+            <a class="btn btn--secondary" href="../inisiyatif/">İnisiyatif</a>
+            <a class="btn btn--secondary" href="../oturum/">Oturum</a>
+          </nav>
+          <h1 id="h">Kamp, nöbet vardiyası ve dinlenme yöneticisi</h1>
+          <p class="t-lead">8 saatlik uzun dinlenmeyi 2'şer saatlik nöbetlere böl; bölge riskine göre her vardiya için gece olayı zarla.</p>
+          <form id="kamp-form" class="form" novalidate>
+            <div class="field field--full"><label for="kp-oyuncular">Parti üyeleri (her satıra bir ad)</label>
+              <textarea id="kp-oyuncular" rows="4">Torin
+Elara
+Kaya
+Defne</textarea></div>
+            <div class="field field--full"><label for="kp-bolge">Kamp bölgesi</label><select id="kp-bolge"></select></div>
+            <div class="btn-row rapor-araclar">
+              <button class="btn btn--primary" type="submit">Geceyi zarla</button>
+            </div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="kp-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="kp-kopyala">Planı kopyala</button>
+            <button class="btn btn--secondary" type="button" id="kp-md">.md indir</button>
+            <button class="btn btn--secondary" type="button" id="kp-oturum">Oturuma aktar</button>
+            <button class="btn btn--secondary" type="button" id="kp-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="kp-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

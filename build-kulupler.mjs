@@ -120,7 +120,7 @@ ${yollar}
       <div class="grid grid--top">
         <div class="span-6 prose">
           <h2 id="yeni-h">FRP'ye yeni mi başlıyorsun?</h2>
-          <p>İlk oyun için bir kulübe yazman yeterli: haritadan ilini seç, kulübün bağlantısından "ilk oyunu sor". İlinde kulüp yoksa ya da yazmaya çekiniyorsan Discord sunucumuzda 2.400 oyuncu var.</p>
+          <p>İlk oyun için bir kulübe yazman yeterli: haritadan ilini seç, kulübün bağlantısından "ilk oyunu sor". İlinde kulüp yoksa ya da yazmaya çekiniyorsan 25 Eylül 2020'den beri açık olan Discord sunucumuzda 2.400+ üye var.</p>
           <div class="btn-row"><a class="btn btn--primary" href="${DISCORD}" rel="noopener">Discord'a katıl</a></div>
         </div>
         <div class="span-6 start-7 prose">
@@ -348,7 +348,7 @@ for (const [plaka, liste] of ilGruplari) {
         <div class="span-4">
           <div class="ui ui-panel il-panel">
             <p class="statblock__name">Yeni misin?</p>
-            <p>Kulübün bağlantısından ilk oyunu sorabilirsin. Ya da 2.400 oyunculu Discord sunucumuza gel.</p>
+            <p>Kulübün bağlantısından ilk oyunu sorabilirsin. Ya da 2.400+ üyeli Discord sunucumuza gel.</p>
             <p><a class="btn btn--primary" href="${DISCORD}" rel="noopener">Discord'a katıl</a></p>
             <p class="t-small muted">${esc(ad)}'de başka bir kulüp mü biliyorsun? <a class="link" href="../#ekle">Haritaya ekle</a>.</p>
             <p class="t-small muted">Diğer iller: ${[...ilGruplari.keys()].filter((p2) => p2 !== plaka).sort((x, y) => ilAd.get(x).localeCompare(ilAd.get(y), 'tr')).map((p2) => `<a class="link" href="../${ilSlug.get(p2)}/">${esc(ilAd.get(p2))}</a>`).join(', ')}.</p>

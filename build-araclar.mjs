@@ -736,7 +736,7 @@ writeFileSync('araclar/sozluk/index.html', menuDuzelt(kabuk({
 mkdirSync('araclar/rp-masasi', { recursive: true });
 writeFileSync('araclar/rp-masasi/index.html', menuDuzelt(kabuk({
   baslik: 'RP Masası: Text RP (Text RP) ve ülke yönetimi aracı | RPG Community',
-  aciklama: 'Discord, Telegram ve Facebook Text RP (ülke yönetimi, simülasyon ve edebi karakter RP) oyunları için ücretsiz tarayıcı tabanlı GM masası. Hazırlayan: Abdullah Zubeyr Akyüz (Tullag).',
+  aciklama: 'Discord, Telegram ve Facebook Text RP (ülke yönetimi, simülasyon ve edebi karakter RP) oyunları için ücretsiz tarayıcı tabanlı GM masası. Hazırlayan: Abdullah Zübeyr Akyüz (Tullag).',
   og: 'RP Masası: Text RP yönetim aracı',
   govde: readFileSync('tools/sayfa/rp-masasi.html', 'utf8').trimEnd(),
 }), false));
@@ -828,7 +828,7 @@ writeFileSync('araclar/evren/index.html', menuDuzelt(kabuk({
 mkdirSync('araclar/ara', { recursive: true });
 writeFileSync('araclar/ara/index.html', menuDuzelt(kabuk({
   baslik: 'Sitede ara: bestiyer, büyü, sözlük, kulüp ve araçlar | RPG Community',
-  aciklama: 'RPG Community içinde anında ara: 30 Türk mitolojisi varlığı, 80 SRD büyüsü, 72 sözlük terimi, kulüpler ve tüm ücretsiz araçlar.',
+  aciklama: 'RPG Community içinde anında ara: 178 mitoloji varlığı, 144 SRD büyüsü, 120 sözlük terimi, kulüpler ve tüm ücretsiz araçlar.',
   og: 'Sitede ara',
   govde: readFileSync('tools/sayfa/ara.html', 'utf8').trimEnd(),
   script: `<script type="module">\n${readFileSync('tools/sayfa/ara.js', 'utf8')}</script>\n`,
@@ -903,6 +903,11 @@ const YENI_ARACLAR = [
   { slug: 'kisilik-testi', baslik: 'D&amp;D Sınıf, Alt Sınıf ve Alignment Kişilik Testi | RPG Community', aciklama: '10 gerçekçi senaryo ikilemiyle hangi D&amp;D 5e sınıfı, alt sınıfı ve alignment\'ısın öğren; linkini arkadaşınla paylaşıp parti uyumunuzu karşılaştır.', og: 'D&amp;D Kişilik ve Alignment Testi', js: true },
   { slug: 'guvenlik', baslik: 'Oyuncu Güvenlik Destesi (Anonim Oturum 0 ve X-Kartı) | RPG Community', aciklama: '3 dakikada anonim Çizgiler ve Perdeler belirle, özel konu kartı ekle, canlı X-Kartı kullan ve A4 masa güvenlik özeti yazdır.', og: 'Oyuncu Güvenlik Destesi', js: true },
   { slug: 'inisiyatif', baslik: 'Savaş ve İnisiyatif Takipçisi (A4 &amp; A5 Yazdırılabilir) | RPG Community', aciklama: 'D&amp;D 5e ve FRP savaşları için canlı inisiyatif sırası, ZS, CP, konsantrasyon ve durum takipçisi; tam sayfa A4 ve yarım sayfa A5 baskı.', og: 'Savaş ve İnisiyatif Takipçisi', js: true },
+  { slug: 'han', baslik: 'Han Menüsü, Oda ve Müdavim Üretici | RPG Community', aciklama: 'Bölge ve kaliteye göre han menüsü, konaklama fiyatları, üç müdavim ve anlık han olayı üret; A4 yazdır veya oturuma aktar.', og: 'Han Menüsü ve Müdavim Üretici', js: true },
+  { slug: 'tuzak', baslik: 'Zindan Tuzağı, Bilmece ve Kilit Üretici | RPG Community', aciklama: 'Parti seviyesine göre mekanik tuzak, büyülü rün ve Türkçe kapı bilmeceleri üret; Algı ZD, etki ve çözüm tek kartta.', og: 'Zindan Tuzağı ve Bilmece Üretici', js: true },
+  { slug: 'kamp', baslik: 'Kamp, Nöbet Vardiyası ve Dinlenme Yöneticisi | RPG Community', aciklama: '8 saatlik uzun dinlenmeyi 2 saatlik nöbetlere böl, bölge riskine göre gece olaylarını zarla ve kumanya/su hesabını gör.', og: 'Kamp ve Nöbet Yöneticisi', js: true },
+  { slug: 'kritik', baslik: 'Kritik Vuruş, Iskalama ve Yaban Büyü Masası | RPG Community', aciklama: 'Doğal 20, Doğal 1 ve Yaban Büyü anları için dengeli, oyunun hızını kesmeyen sonuçlar çek.', og: 'Kritik Vuruş ve Yaban Büyü Masası', js: true },
+  { slug: 'gizem', baslik: 'Soruşturma, İpucu Ağı ve Suç Mahalli Üretici | RPG Community', aciklama: 'Üç İpucu Kuralına göre vaka, üç şüpheli, üç bağımsız ipucu ve bir yanıltıcı iz kur; dedektiflik oturumunu hazırla.', og: 'Soruşturma ve İpucu Ağı Üretici', js: true },
 ];
 
 for (const a of YENI_ARACLAR) {
@@ -1199,6 +1204,11 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
             <li><span class="rows__name"><a href="oturum/">Tek sayfalık oturum hazırlık kâğıdı</a></span><p>Başlangıç sahnesi, Tembel GM 8 adım, 10 sır/ipucu, NPC ve karşılaşma; tek A4.</p><span class="rows__value">Oturum</span></li>
             <li><span class="rows__name"><a href="inisiyatif/">Savaş ve inisiyatif takipçisi</a></span><p>İnisiyatif sırası, ZS, CP, konsantrasyon ve durum takibi; A4 ve A5 baskı.</p><span class="rows__value">Savaş</span></li>
             <li><span class="rows__name"><a href="guvenlik/">Oyuncu Güvenlik Destesi (Oturum 0)</a></span><p>Anonim Çizgiler ve Perdeler, 30 konu kartı, X-Kartı ve paylaşılabilir özet.</p><span class="rows__value">Oturum 0</span></li>
+            <li><span class="rows__name"><a href="han/">Han menüsü, oda ve müdavim üretici</a></span><p>Bölgesel menü, oda fiyatları, üç müdavim ve anlık han olayı.</p><span class="rows__value">Han</span></li>
+            <li><span class="rows__name"><a href="tuzak/">Zindan tuzağı, bilmece ve kilit üretici</a></span><p>Seviyeye göre mekanik/büyülü tuzaklar ve Türkçe kapı bilmeceleri.</p><span class="rows__value">Zindan</span></li>
+            <li><span class="rows__name"><a href="kamp/">Kamp, nöbet vardiyası ve dinlenme yöneticisi</a></span><p>2 saatlik nöbet dağılımı, bölge riskine göre gece olayı ve erzak hesabı.</p><span class="rows__value">Kamp</span></li>
+            <li><span class="rows__name"><a href="kritik/">Kritik vuruş, iskalama ve yaban büyü masası</a></span><p>Doğal 20, Doğal 1 ve Yaban Büyü anları için hızlı sonuç tabloları.</p><span class="rows__value">Savaş</span></li>
+            <li><span class="rows__name"><a href="gizem/">Soruşturma, ipucu ağı ve suç mahalli üretici</a></span><p>Üç İpucu Kuralına göre vaka, şüpheliler, üç ipucu ve yanıltıcı iz.</p><span class="rows__value">Gizem</span></li>
             <li><span class="rows__name"><a href="senaryolar/">Hazır Türkçe macera ve senaryo kütüphanesi</a></span><p>Cairn için açık lisanslı dört macera (İkiz Göller&#39;de Dert, Kan Olm&#39;larının Yükselişi, Tegny Ormanı Şöleni, Lockwood Konağı) Türkçe çeviriyle; A4 ve .md.</p><span class="rows__value">4 macera</span></li>
             <li><span class="rows__name"><a href="senaryo-gonder/">İçerik ve senaryo gönder</a></span><p>Senaryo, homebrew, efsane veya önerini tek tıkla doğrudan e-postayla gönder.</p><span class="rows__value">Topluluk</span></li>
             <li><span class="rows__name"><a href="karsilasma/">Karşılaşma zorluğu hesaplayıcı</a></span><p>SRD TP eşikleri, 178 bestiyer varlığı ve rastgele dengeli önerici.</p><span class="rows__value">D&amp;D 5e</span></li>
@@ -1263,7 +1273,7 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
           </ul>
         </div>
       </div>
-      <p id="kat-bos" class="t-small muted" role="status" hidden style="padding:18px;border:1px dashed var(--line,rgba(255,255,255,.18));border-radius:12px;text-align:center;margin-top:var(--s-3);">Aradığın terimle eşleşen araç bulunamadı. Başka bir anahtar kelime dene veya "Tümünü Göster" sekmesine geç.</p>
+      <p id="kat-bos" class="t-small muted" role="status" hidden style="padding:18px;border:1px dashed var(--line,rgba(255,255,255,.18));border-radius:12px;text-align:center;margin-top:var(--s-3);">Aradığın terimle eşleşen araç bulunamadı. Başka bir anahtar kelime dene veya "Tümü" sekmesine geç.</p>
     </div>
   </section>`;
 let dizin = kabuk({

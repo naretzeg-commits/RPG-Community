@@ -1,0 +1,34 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <nav class="btn-row sis-gecis rapor-araclar" aria-label="GM araçları" style="margin-bottom: var(--s-3);">
+            <a class="btn btn--primary" href="./" aria-current="page">Han Menüsü</a>
+            <a class="btn btn--secondary" href="../dukkan/">Dükkân</a>
+            <a class="btn btn--secondary" href="../kasaba/">Kasaba</a>
+            <a class="btn btn--secondary" href="../pano/">İlan Panosu</a>
+            <a class="btn btn--secondary" href="../oturum/">Oturum</a>
+          </nav>
+          <h1 id="h">Han menüsü, oda ve müdavim üretici</h1>
+          <p class="t-lead">Oyuncular hana girdiğinde menü, oda fiyatları, üç müdavim ve anlık bir han olayı tek tıkla hazır olsun.</p>
+          <form id="han-form" class="form" novalidate>
+            <div class="field"><label for="hn-bolge">Bölge</label><select id="hn-bolge"></select></div>
+            <div class="field"><label for="hn-kalite">Han seviyesi</label><select id="hn-kalite"></select></div>
+            <div class="btn-row rapor-araclar">
+              <button class="btn btn--primary" type="submit">Yeni han üret</button>
+            </div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="hn-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="hn-kopyala">Metni kopyala</button>
+            <button class="btn btn--secondary" type="button" id="hn-md">.md indir</button>
+            <button class="btn btn--secondary" type="button" id="hn-oturum">Oturuma aktar</button>
+            <button class="btn btn--secondary" type="button" id="hn-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="hn-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

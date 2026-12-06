@@ -1,0 +1,33 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <nav class="btn-row sis-gecis rapor-araclar" aria-label="Zindan araçları" style="margin-bottom: var(--s-3);">
+            <a class="btn btn--primary" href="./" aria-current="page">Tuzak &amp; Bilmece</a>
+            <a class="btn btn--secondary" href="../bes-oda/">5 Odalı Zindan</a>
+            <a class="btn btn--secondary" href="../hazine/">Hazine</a>
+            <a class="btn btn--secondary" href="../karsilasma/">Karşılaşma</a>
+          </nav>
+          <h1 id="h">Zindan tuzağı, bilmece ve kilit üretici</h1>
+          <p class="t-lead">Parti seviyesine göre Algı ZD'si, etkisizleştirme yolu, hasar ve Türkçe kapı bilmeceleri üret.</p>
+          <form id="tuzak-form" class="form" novalidate>
+            <div class="field"><label for="tz-tur">Tuzak türü</label><select id="tz-tur"></select></div>
+            <div class="field"><label for="tz-kademe">Parti seviyesi</label><select id="tz-kademe"></select></div>
+            <div class="btn-row rapor-araclar">
+              <button class="btn btn--primary" type="submit">Yeni tuzak üret</button>
+            </div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="tz-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="tz-kopyala">Metni kopyala</button>
+            <button class="btn btn--secondary" type="button" id="tz-md">.md indir</button>
+            <button class="btn btn--secondary" type="button" id="tz-oturum">Oturuma aktar</button>
+            <button class="btn btn--secondary" type="button" id="tz-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="tz-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

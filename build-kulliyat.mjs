@@ -370,7 +370,7 @@ const OZEL_NOTLAR = {
     ipucu: 'İlk saatlerde turnuva ve kervan görevleriyle ekip kur; kendi feodal hikâyeni yazılı RP\'ye taşımak için RP Masası ve Bölge Defteri\'ni deneyebilirsin.',
   },
   'disco-elysium': {
-    neden: ['Savaş mekaniği olmadan, 24 farklı iç ses ve beceriyle tamamen diyalog ve dedektiflik üzerine kuruludur.', 'Başarısız zar atışları bile hikâyeyi tıkatmaz; çoğu zaman en unutulmaz sahneleri açar.'],
+    neden: ['Savaş mekaniği olmadan, 24 farklı iç ses ve beceriyle tamamen diyalog ve dedektiflik üzerine kuruludur.', 'Başarısız zar atışları bile hikâyeyi tıkatmaz; çoğu zaman en akılda kalıcı sahneleri açar.'],
     ipucu: 'Mükemmel karakter kurmaya çalışma; kusurlu bir dedektif seçmek ve başarısız zarlara gülmek oyunun en keyifli yanıdır.',
   },
   'dnd-5e': {
@@ -386,11 +386,11 @@ const OZEL_NOTLAR = {
     ipucu: 'İlk gecede klan politikasına boğulma; tek bir gece görevi, 1–2 Açlık Zarı ve net bir Maskeli Balo ikilemiyle başla.',
   },
   'call-of-cthulhu': {
-    neden: ['d100 altında kal beceri sistemi sayesinde yeni oyuncular zarın mantığını 1 dakikada anlar.', 'Kahramanların güçlenip canavar avladığı değil, kırılgan dedektiflerin gizem çözdüğü ve Akıl Sağlığı kaybettiği benzersiz bir gerilim sunar.'],
+    neden: ['d100 altında kal beceri sistemi sayesinde yeni oyuncular zarın mantığını 1 dakikada anlar.', 'Kahramanların güçlenip canavar avladığı değil, kırılgan dedektiflerin gizem çözdüğü ve Akıl Sağlığı kaybettiği yüksek bir gerilim kurar.'],
     ipucu: 'Savaş bu oyunda son çaredir; ipuçlarını birleştir, kütüphaneye git ve Akıl Sağlığı testlerinden çekinme.',
   },
   tyov: {
-    neden: ['Grup beklemeden tek başına, yalnızca bir defter ve zarla yüzyıllar süren unutulmaz bir vampir günlüğü yazmanı sağlar.', 'Yeni anılar kazandıkça eski anılarını silmek zorunda kalmak oyuna gerçek bir hüzün ve derinlik katar.'],
+    neden: ['Grup beklemeden tek başına, yalnızca bir defter ve zarla yüzyıllar süren akılda kalıcı bir vampir günlüğü yazmanı sağlar.', 'Yeni anılar kazandıkça eski anılarını silmek zorunda kalmak oyuna gerçek bir hüzün ve ağırlık verir.'],
     ipucu: 'Her oturumda 3–4 kayıt yazıp bırak; kısa, çarpıcı günlük cümleleri uzun paragraflardan daha etkili olur.',
   },
   'ironsworn': {
@@ -406,7 +406,7 @@ const OZEL_NOTLAR = {
     ipucu: 'İlk saatte haritadaki işaretlere takılma; yolda gördüğün bir mağaraya ya da kasabaya sapmak oyunun asıl büyüsüdür.',
   },
   'fallout-new-vegas': {
-    neden: ['Her görevin diplomasi, gizlilik, bilim veya çatışma gibi bambaşka yollarla çözülebildiği modern CRPG zirvesi.', 'Fraksiyonlar arası gri ahlaki seçimler oyunun sonunu tamamen değiştirir.'],
+    neden: ['Her görevin diplomasi, gizlilik, bilim veya çatışma gibi bambaşka yollarla çözülebildiği modern CRPG örneği.', 'Fraksiyonlar arası gri ahlaki seçimler oyunun sonunu tamamen değiştirir.'],
     ipucu: 'Yüksek Konuşma (Speech) veya Bilim becerisi açmak savaşmadan çözülen harika diyalogların kapısını açar.',
   },
   'elden-ring': {
@@ -563,15 +563,15 @@ const TARIHCE = [
   { yil: '1981', baslik: 'Call of Cthulhu: Araştırma ve Kozmik Korku', metin: 'Güçlenen kahramanlar yerine kırılgan araştırmacılar, Akıl Sağlığı puanı ve yüzde (d100) beceri sistemi yaygınlaştı.', baglar: ['call-of-cthulhu'] },
   { yil: '1986', baslik: 'Warhammer FRP & GURPS: Karanlık Fantezi ve Evrensel Sistemler', metin: 'Çamurlu, tehlikeli Avrupa esintili karanlık fantezi ve tek kuralla her evreni oynatmayı hedefleyen evrensel sistemler sahneye çıktı.', baglar: ['warhammer-frp', 'gurps'] },
   { yil: '1991', baslik: 'Vampire: The Masquerade ve Hikâye Anlatıcılığı', metin: 'Zindan taramasından şehir içi siyasete, kişisel ikilemlere ve "Storyteller" yaklaşımına büyük bir kırılma yaşandı.', baglar: ['vampire-v5'] },
-  { yil: '1994–1995', baslik: 'Final Fantasy VI & Chrono Trigger: JRPG\'nin Altın Çağı', metin: 'Sinematik anlatım, unutulmaz müzikler ve çoklu sonlu zaman yolculuğu kurgusu konsol RPG\'lerini ana akıma taşıdı.', baglar: ['final-fantasy-6', 'chrono-trigger'] },
-  { yil: '1997–1998', baslik: 'Fallout & Baldur\'s Gate: İzometrik CRPG Devrimi', metin: 'Sıra tabanlı kıyamet sonrası seçim özgürlüğü ve Infinity Engine ile masaüstü hissini bilgisayara getiren altın çağ başladı.', baglar: ['fallout-1-2', 'baldurs-gate-1-2'] },
-  { yil: '1999', baslik: 'Planescape: Torment: Edebiyat Düzeyinde Diyalog', metin: 'Savaş yerine kimlik, hafıza ve felsefi diyalogları merkeze alan unutulmaz CRPG standardı belirlendi.', baglar: ['planescape-torment'] },
+  { yil: '1994–1995', baslik: 'Final Fantasy VI & Chrono Trigger: JRPG\'nin Altın Çağı', metin: 'Sinematik anlatım, akılda kalıcı müzikler ve çoklu sonlu zaman yolculuğu kurgusu konsol RPG\'lerini ana akıma taşıdı.', baglar: ['final-fantasy-6', 'chrono-trigger'] },
+  { yil: '1997–1998', baslik: 'Fallout & Baldur\'s Gate: İzometrik CRPG Dönemi', metin: 'Sıra tabanlı kıyamet sonrası seçim özgürlüğü ve Infinity Engine ile masaüstü hissini bilgisayara getiren altın çağ başladı.', baglar: ['fallout-1-2', 'baldurs-gate-1-2'] },
+  { yil: '1999', baslik: 'Planescape: Torment: Edebiyat Düzeyinde Diyalog', metin: 'Savaş yerine kimlik, hafıza ve felsefi diyalogları merkeze alan kalıcı CRPG standardı belirlendi.', baglar: ['planescape-torment'] },
   { yil: '2001–2002', baslik: 'Gothic, Morrowind & Neverwinter Nights: Açık Dünya ve Mod Kültürü', metin: 'Yaşayan 3B açık dünyalar ve Neverwinter Nights\'ın araç setiyle toplulukların kendi senaryolarını yazdığı dönem açıldı.', baglar: ['gothic', 'morrowind', 'neverwinter-nights'] },
   { yil: '2009–2010', baslik: 'Mount & Blade: Warband, Fallout: New Vegas & Dragon Age', metin: 'Türkiye\'den dünyaya açılan açık uçlu Orta Çağ sandbox RPG\'si ile fraksiyon seçimi yüksek modern CRPG\'ler buluştu.', baglar: ['mount-and-blade', 'fallout-new-vegas', 'dragon-age-origins'] },
   { yil: '2011', baslik: 'Skyrim & Dark Souls: Özgür Keşif ve Çevresel Anlatım', metin: 'Bir yanda sınırsız açık dünya özgürlüğü, diğer yanda eşya açıklamaları ve mimariyle hikâye anlatan zorlu aksiyon RPG ekolü.', baglar: ['skyrim', 'dark-souls'] },
   { yil: '2014', baslik: 'D&D 5e: Modern Masaüstü Patlaması', metin: 'Avantaj/Dezavantaj kuralı, akıcı karakter yaratımı ve çevrimiçi yayınlarla masaüstü FRP tarihin en geniş oyuncu kitlesine ulaştı.', baglar: ['dnd-5e'] },
-  { yil: '2015', baslik: 'The Witcher 3, Pillars of Eternity & Undertale', metin: 'Açık dünyada güçlü yan görev yazarlığı, izometrik CRPG\'nin yeniden doğuşu ve bağımsız oyunlarda meta-anlatı zirve yaptı.', baglar: ['witcher-3', 'pillars-of-eternity', 'undertale'] },
-  { yil: '2017–2018', baslik: 'Blades in the Dark, Ironsworn & Divinity: Original Sin 2', metin: 'İlerleme saatleri ve geri dönüş (flashback) mekanikleri, ücretsiz solo FRP devrimi ve çevresel etkileşimli co-op taktik.', baglar: ['blades-in-the-dark', 'ironsworn', 'divinity-os2'] },
+  { yil: '2015', baslik: 'The Witcher 3, Pillars of Eternity & Undertale', metin: 'Açık dünyada güçlü yan görev yazarlığı, izometrik CRPG\'nin yeniden doğuşu ve bağımsız oyunlarda meta-anlatı geniş kitlelere ulaştı.', baglar: ['witcher-3', 'pillars-of-eternity', 'undertale'] },
+  { yil: '2017–2018', baslik: 'Blades in the Dark, Ironsworn & Divinity: Original Sin 2', metin: 'İlerleme saatleri ve geri dönüş (flashback) mekanikleri, ücretsiz solo FRP dalgası ve çevresel etkileşimli co-op taktik.', baglar: ['blades-in-the-dark', 'ironsworn', 'divinity-os2'] },
   { yil: '2019', baslik: 'Disco Elysium & Pathfinder 2e: Yeni Tasarım Dili', metin: 'Savaşsız dedektiflik başyapıtı ile Üç Eylem Ekonomisi ve ±10 kritik kuralını getiren dengeli taktiksel masaüstü sistemi.', baglar: ['disco-elysium', 'pathfinder-2e'] },
   { yil: '2020', baslik: 'Fate Condensed, Cairn & Mörk Borg: Hafif ve Açık Lisanslı Dalga', metin: 'Hızlı öğrenilen anlatısal sistemler ve sınıfsız, kısa kurallı OSR/NSR oyunları yeni masaların gözdesi oldu.', baglar: ['fate-condensed', 'cairn', 'mork-borg'] },
   { yil: '2022', baslik: 'Elden Ring & Pentiment: Devasa Keşif ve Tarihsel Anlatı', metin: 'İşaretsiz açık dünya keşfinin zirvesi ile 16. yüzyıl el yazması estetiğinde saf rol yapma ve dedektiflik.', baglar: ['elden-ring', 'pentiment'] },

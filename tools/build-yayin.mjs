@@ -53,9 +53,9 @@ const gizlilikGovde = `  <section class="section page-top" aria-labelledby="h">
             <li><b>Türkiye il haritası:</b> Harita geometrisi Natural Earth (kamu malı) verisinden üretilmiştir.</li>
             <li><b>X-Kartı (CC BY-SA 3.0):</b> John Stavropoulos tarafından geliştirilen X-Card güvenlik aracının Türkçe özeti kullanılmıştır.</li>
             <li><b>Çizgiler ve Perdeler:</b> Ron Edwards'ın Lines and Veils kavramının Türkçe özetidir.</li>
-            <li><b>RP Masası (Text RP aracı):</b> Abdullah Zubeyr Akyüz (Tullag) tarafından geliştirilmiştir; açık izniyle siteye eklenmiştir.</li>
-            <li><b>Dünya ve Türk mitolojisi bestiyeri:</b> 100 varlığın hikâye ve macera kancaları özgün olarak yazılmıştır; oyun istatistikleri SRD uyumlu homebrew olup oyun testinden geçmemiştir.</li>
-            <li><b>Fotoğraflar (Wikimedia Commons, serbest lisans):</b> ${fotoAtiflari.map((f) => `${f.ad.replace(/&/g, '&amp;')} (${f.yazar.replace(/&/g, '&amp;')}, <a class="link" href="${f.kaynak}" rel="noopener">${f.lisans}</a>)`).join('; ')}.</li>
+            <li><b>RP Masası (Text RP aracı):</b> Abdullah Zübeyr Akyüz (Tullag) tarafından geliştirilmiştir; açık izniyle siteye eklenmiştir.</li>
+            <li><b>Dünya ve Türk mitolojisi bestiyeri:</b> Tüm varlıkların hikâye ve macera kancaları site için özgün olarak yazılmıştır; oyun istatistikleri SRD uyumlu homebrew olup oyun testinden geçmemiştir.</li>
+            <li style="overflow-wrap:anywhere;"><b>Fotoğraflar (Wikimedia Commons, serbest lisans):</b> ${fotoAtiflari.map((f) => `${f.ad.replace(/&/g, '&amp;').replace(/\[([^\]]+)\]/g, '($1)')} (${f.yazar.replace(/&/g, '&amp;').replace(/\[([^\]]+)\]/g, '($1)')}, <a class="link" href="${f.kaynak}" rel="noopener">${f.lisans}</a>)`).join('; ')}.</li>
             <li><b>Klasik gravür ve illüstrasyonlar (Kamu Malı / CC0):</b> 12 sınıf kartı, NPC portreleri, hazine ve vitrin görsellerinde Howard Pyle, Arthur Rackham, Gustave Doré, Ivan Bilibin, Albrecht Dürer ve Pieter van der Heyden'in Wikimedia Commons kamu malı eserleri kullanılmıştır (tam liste: <code>data/pd-atiflar.json</code>).</li>
           </ul>
         </div>
@@ -187,7 +187,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
     <div class="wrap">
       <div class="section-head">
         <h1 id="h">Site haritası ve tam dizin</h1>
-        <p class="t-lead">${bestiyerVeri.length} mitoloji varlığı (11 kategori), 61 RPG Külliyatı yapımı (4 dal + tarihçe), 57 ücretsiz araç ve Türkiye FRP kulüpleri tek sayfada.</p>
+        <p class="t-lead">${bestiyerVeri.length} mitoloji varlığı (15 kategori), 61 RPG Külliyatı yapımı (4 dal + tarihçe), 65+ ücretsiz araç ve Türkiye FRP kulüpleri tek sayfada.</p>
       </div>
       <div class="grid grid--top">
         <div class="span-6 prose">
@@ -198,11 +198,11 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
             <li><a class="link" href="../rp-arsivi/">Text RP Arşivi ve Vitrini (Discord / Telegram / Facebook)</a></li>
             <li><a class="link" href="../homebrew/">Topluluk Homebrew Vitrini (Kategorili)</a></li>
             <li><a class="link" href="../bestiyer/">Dünya ve Türk Mitolojisi Bestiyeri (${bestiyerVeri.length} varlık)</a></li>
-            <li><a class="link" href="../kulliyat/">RPG Külliyatı (60 yapım + 4 dal)</a></li>
+            <li><a class="link" href="../kulliyat/">RPG Külliyatı (61 yapım + 4 dal)</a></li>
             <li><a class="link" href="../kulliyat/tarihce/">RPG Tarihi Zaman Çizelgesi (1974–2025)</a></li>
             <li><a class="link" href="../kulupler/">Türkiye FRP Kulüpleri Haritası</a></li>
-            <li><a class="link" href="../araclar/">57 Ücretsiz FRP ve Text RP Aracı</a></li>
-            <li><a class="link" href="../araclar/ara/">Sitede Ara (595+ kayıt)</a></li>
+            <li><a class="link" href="../araclar/">65+ Ücretsiz FRP ve Text RP Aracı</a></li>
+            <li><a class="link" href="../araclar/ara/">Sitede Ara (750+ kayıt)</a></li>
             <li><a class="link" href="../hakkinda/">Hakkında</a></li>
             <li><a class="link" href="../efsaneler/">Anadolu efsane haritası</a></li>
 <li><a class="link" href="../misir-mitleri/">Mısır mitleri</a></li>
@@ -238,6 +238,13 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
           <h2>Öne Çıkan Hızlı Araçlar</h2>
           <ul>
             <li><a class="link" href="../araclar/senaryolar/">Hazır Türkçe Macera ve Senaryo Kütüphanesi</a></li>
+            <li><a class="link" href="../araclar/guvenlik/">Oyuncu Güvenlik Destesi (Anonim Oturum 0 &amp; X-Kartı)</a></li>
+            <li><a class="link" href="../araclar/inisiyatif/">Savaş ve İnisiyatif Takipçisi (A4 / A5)</a></li>
+            <li><a class="link" href="../araclar/han/">Han Menüsü, Oda ve Müdavim Üretici</a></li>
+            <li><a class="link" href="../araclar/tuzak/">Zindan Tuzağı, Bilmece ve Kilit Üretici</a></li>
+            <li><a class="link" href="../araclar/kamp/">Kamp, Nöbet Vardiyası ve Dinlenme Yöneticisi</a></li>
+            <li><a class="link" href="../araclar/kritik/">Kritik Vuruş, Iskalama ve Yaban Büyü Masası</a></li>
+            <li><a class="link" href="../araclar/gizem/">Soruşturma, İpucu Ağı ve Suç Mahalli Üretici</a></li>
             <li><a class="link" href="../araclar/paket/">Tek tıkla Hazır Tema Paketi</a></li>
             <li><a class="link" href="../araclar/calisma-masasi/">Tek Ekranda GM Çalışma Masası</a></li>
             <li><a class="link" href="../araclar/gm-cantasi/">İlk Oyun 4 Sayfalık A4 GM Çantası</a></li>
@@ -256,7 +263,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
 
 writeFileSync('site-haritasi/index.html', kabuk({
   baslik: 'Site haritası ve tam dizin | RPG Community',
-  aciklama: 'RPG Community tam dizini: 15 mitoloji kategorisinde 178 varlık, 4 RPG Külliyatı dalı, 49 ücretsiz araç, kulüpler ve klavye kısayolları.',
+  aciklama: 'RPG Community tam dizini: 15 mitoloji kategorisinde 178 varlık, 4 RPG Külliyatı dalı, 65+ ücretsiz araç, kulüpler ve klavye kısayolları.',
   og: 'Site haritası',
   govde: siteHaritasiGovde,
   kok: '../',

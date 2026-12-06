@@ -1,0 +1,30 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <nav class="btn-row sis-gecis rapor-araclar" aria-label="Savaş araçları" style="margin-bottom: var(--s-3);">
+            <a class="btn btn--primary" href="./" aria-current="page">Kritik &amp; Yaban Büyü</a>
+            <a class="btn btn--secondary" href="../inisiyatif/">İnisiyatif</a>
+            <a class="btn btn--secondary" href="../zar/">Zar Atıcı</a>
+            <a class="btn btn--secondary" href="../durumlar/">Durumlar</a>
+          </nav>
+          <h1 id="h">Kritik vuruş, iskalama ve yaban büyü masası</h1>
+          <p class="t-lead">Doğal 20, Doğal 1 veya Yaban Büyü anlarında masaya dengeli ve oyunun hızını kesmeyen sonuçlar çek.</p>
+          <form id="kritik-form" class="form" novalidate>
+            <div class="field field--full"><label for="kr-mod">Tablo seçimi</label><select id="kr-mod"></select></div>
+            <div class="btn-row rapor-araclar">
+              <button class="btn btn--primary" type="submit">Sonuç çek</button>
+            </div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="kr-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="kr-kopyala">Metni kopyala</button>
+            <button class="btn btn--secondary" type="button" id="kr-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="kr-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

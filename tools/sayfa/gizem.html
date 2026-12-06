@@ -1,0 +1,32 @@
+  <section class="section page-top" aria-labelledby="h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 prose">
+          <nav class="btn-row sis-gecis rapor-araclar" aria-label="Hikâye ve GM araçları" style="margin-bottom: var(--s-3);">
+            <a class="btn btn--primary" href="./" aria-current="page">Soruşturma &amp; Gizem</a>
+            <a class="btn btn--secondary" href="../kanca/">Macera İskeleti</a>
+            <a class="btn btn--secondary" href="../oturum/">Oturum Kâğıdı</a>
+            <a class="btn btn--secondary" href="../npc/">NPC</a>
+          </nav>
+          <h1 id="h">Soruşturma, ipucu ağı ve suç mahalli üretici</h1>
+          <p class="t-lead">Dedektiflik ve gizem oturumları için Üç İpucu Kuralına göre vaka, üç şüpheli, üç bağımsız ipucu ve bir yanıltıcı iz kur.</p>
+          <form id="gizem-form" class="form" novalidate>
+            <div class="field field--full"><label for="gz-tur">Soruşturma türü</label><select id="gz-tur"></select></div>
+            <div class="btn-row rapor-araclar">
+              <button class="btn btn--primary" type="submit">Yeni dosya üret</button>
+            </div>
+          </form>
+        </div>
+        <div class="span-7">
+          <div id="gz-kart" aria-live="polite"></div>
+          <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
+            <button class="btn btn--primary" type="button" id="gz-kopyala">Dosyayı kopyala</button>
+            <button class="btn btn--secondary" type="button" id="gz-md">.md indir</button>
+            <button class="btn btn--secondary" type="button" id="gz-oturum">Oturuma aktar</button>
+            <button class="btn btn--secondary" type="button" id="gz-yazdir">A4 yazdır</button>
+          </div>
+          <p class="form__status" role="status" id="gz-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>

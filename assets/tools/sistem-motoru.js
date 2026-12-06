@@ -271,7 +271,7 @@ export const EK_SENARYOLAR = {
         gmGiris: 'Fate\'te karakterin değerleri ve Yönleri finali belirler.',
         secenekler: [
           { id: 'ft-ikna', etiket: 'Gerçeği dinleyip saatçiyle adil bir anlaşma kur (Karizma · Hedef 2)', yetenek: 'kar', zd: 2, basari: 'Hırsız saati indiriyor; iki taraf da şafakta barışla el sıkışıyor!', basarisiz: 'Gergin bir pazarlık oluyor ama saat zarar görmeden kurtuluyor.', gmDers: 'Harika! Fate\'te dramatik çatışmalar konuşarak da epik biter.', sonraki: 'son' },
-          { id: 'ft-kap', etiket: 'Tek çevik hamleyle saati elinden kap (Çeviklik · Hedef 2)', yetenek: 'cev', zd: 2, basari: 'Saat havada dönüp avucuna düşüyor — kusursuz final!', basarisiz: 'Saati yakalarken omzun sıyrılıyor (-1 Stres) ama görev tamam.', hasarBasarisiz: 1, gmDers: 'Stres puanları sahne sonunda yenilenir; risk almaktan korkma.', sonraki: 'son' },
+          { id: 'ft-kap', etiket: 'Tek çevik hamleyle saati elinden kap (Çeviklik · Hedef 2)', yetenek: 'cev', zd: 2, basari: 'Saat havada dönüp avucuna düşüyor — tam isabet!', basarisiz: 'Saati yakalarken omzun sıyrılıyor (-1 Stres) ama görev tamam.', hasarBasarisiz: 1, gmDers: 'Stres puanları sahne sonunda yenilenir; risk almaktan korkma.', sonraki: 'son' },
         ],
       },
       son: {
@@ -331,7 +331,7 @@ export const EK_SENARYOLAR = {
         metin: 'Ufukta bir yolcu vapuru kayalıklara yaklaşıyor! Fenerin büyük aynasını yakıp gemiyi kurtarmalısın.',
         gmGiris: 'Son d100 testi — soğukkanlılığını koru.',
         secenekler: [
-          { id: 'cc-yak', etiket: 'Gaz lambasını tamir edip aynayı döndür (Zekâ · d100)', yetenek: 'zek', zd: 60, basari: 'Güçlü ışık huzmesi sisi yarıyor! Vapur düdük çalıp rotasını çeviriyor.', basarisiz: 'Ellerin titriyor (-1 Akıl Sağlığı) ama son saniyede alev harlanıyor!', hasarBasarisiz: 1, gmDers: 'Gerilimin doruğunda gelen başarı unutulmaz bir masa anısıdır.', sonraki: 'son' },
+          { id: 'cc-yak', etiket: 'Gaz lambasını tamir edip aynayı döndür (Zekâ · d100)', yetenek: 'zek', zd: 60, basari: 'Güçlü ışık huzmesi sisi yarıyor! Vapur düdük çalıp rotasını çeviriyor.', basarisiz: 'Ellerin titriyor (-1 Akıl Sağlığı) ama son saniyede alev harlanıyor!', hasarBasarisiz: 1, gmDers: 'Gerilimin doruğunda gelen başarı akılda kalıcı bir masa anısıdır.', sonraki: 'son' },
           { id: 'cc-isaret', etiket: 'Çatıdan el feneriyle mors işareti ver (Bilgelik · d100)', yetenek: 'bil', zd: 60, basari: 'Kaptan sinyalini alıyor ve gemi güvenle açığa çıkıyor!', basarisiz: 'Rüzgâr seni sarsıyor (-1 Akıl Sağlığı) ama gemi kayalıklardan dönüyor.', hasarBasarisiz: 1, gmDers: 'Yaratıcı çözümler her sistemde çalışır.', sonraki: 'son' },
         ],
       },
@@ -359,7 +359,7 @@ export const EK_SENARYOLAR = {
         gmGiris: 'Vampire: The Masquerade\'de asıl düşman canavarlar değil, içindeki Açlık ve şehrin siyasetidir.',
         secenekler: [
           { id: 'vt-iz', etiket: 'Gece kulübünün arka kapısından gölgeler içinde süzül (Çeviklik · 2 Başarı)', yetenek: 'cev', zd: 2, basari: 'Kameraların kör noktasından kimseye görünmeden VIP katına çıktın!', basarisiz: 'Güvenlik görevlisi seni fark etti ama bakışınla onu tereddütte bırakıp geçtin.', gmDers: 'd10 zar havuzunda her 6+ bir başarı, çift 10 ise Kritik Başarı (+2 ekstra) verir!', sonraki: 'ikilem' },
-          { id: 'vt-karizma', etiket: 'Kapıdaki korumayı büyüleyici bir sohbetle ikna et (Karizma · 2 Başarı)', yetenek: 'kar', zd: 2, basari: 'Koruma "Buyurun efendim" deyip kadife halatı açıyor — zahmetsiz giriş!', basarisiz: 'Koruma şüpheleniyor ama ufak bir rüşvetle içeri giriyorsun.', gmDers: 'Vampire\'da sosyal hamleler ve nüfuz, kaba kuvvetten çok daha güvenlidir.', sonraki: 'ikilem' },
+          { id: 'vt-karizma', etiket: 'Kapıdaki korumayı sıcak bir sohbetle ikna et (Karizma · 2 Başarı)', yetenek: 'kar', zd: 2, basari: 'Koruma "Buyurun efendim" deyip kadife halatı açıyor — rahatça giriş!', basarisiz: 'Koruma şüpheleniyor ama ufak bir rüşvetle içeri giriyorsun.', gmDers: 'Vampire\'da sosyal hamleler ve nüfuz, kaba kuvvetten çok daha güvenlidir.', sonraki: 'ikilem' },
         ],
       },
       ikilem: {
@@ -370,7 +370,7 @@ export const EK_SENARYOLAR = {
         gmGiris: 'Kırmızı Açlık Zarında 10 gelirse Vahşi Kritik (hedefe ulaşır ama iz bırakırsın), 1 gelirse Canavar Başarısızlığı olur.',
         secenekler: [
           { bayrak: 'insanlikKorundu', etki: 'Gazeteci İkna Edildi', id: 'vt-pazarlik', etiket: 'Açlığını bastırıp gazeteciyle soğukkanlı bir anlaşma yap (Karizma · 2 Başarı)', yetenek: 'kar', zd: 2, basari: 'Gazeteciyi kimseye zarar vermeden ikna edip hafıza kartını alıyorsun — İnsanlığın korundu!', basarisiz: 'Sesin bir an soğuklaşıyor (-1 İnsanlık/CP) ama gazeteci korkup kartı bırakıyor.', hasarBasarisiz: 1, gmDers: 'İnsanlığını korumak, ölümsüzlük boyunca canavara dönüşmemenin tek yoludur.', sonraki: 'sokak' },
-          { bayrak: 'sessizCaldi', etki: 'Sessiz Takas', id: 'vt-cal', etiket: 'Dikkatini dağıtıp makineyi sessizce değiştir (Zekâ · 2 Başarı)', yetenek: 'zek', zd: 2, basari: 'Gazeteci ne olduğunu bile anlamadan boş kartla çıkıp gidiyor — kusursuz Maskeli Balo!', basarisiz: 'Fark ediyor (-1 CP) ama kapıdan çıkmadan kartı almayı başarıyorsun.', hasarBasarisiz: 1, gmDers: 'Maskeli Balo\'yu sessizce korumak Prens\'in gözünde büyük itibar kazandırır.', sonraki: 'sokak' },
+          { bayrak: 'sessizCaldi', etki: 'Sessiz Takas', id: 'vt-cal', etiket: 'Dikkatini dağıtıp makineyi sessizce değiştir (Zekâ · 2 Başarı)', yetenek: 'zek', zd: 2, basari: 'Gazeteci ne olduğunu bile anlamadan boş kartla çıkıp gidiyor — temiz Maskeli Balo!', basarisiz: 'Fark ediyor (-1 CP) ama kapıdan çıkmadan kartı almayı başarıyorsun.', hasarBasarisiz: 1, gmDers: 'Maskeli Balo\'yu sessizce korumak Prens\'in gözünde büyük itibar kazandırır.', sonraki: 'sokak' },
         ],
       },
       sokak: {
@@ -380,9 +380,9 @@ export const EK_SENARYOLAR = {
         metin: "Kulüpten çıktığında yağmur hızlanmış. Hafıza kartının bir yedeği gazetecinin Taksim'deki karanlık odasında olabilir! Yağmurun altında üç yolun var.",
         gmGiris: 'Buradaki kararın gecenin hangi sonla biteceğini belirleyecek.',
         secenekler: [
-          { id: 'vt-yedek-yak', etiket: 'Karanlık odaya sızıp tüm yedek negatifleri sessizce yok et (Çeviklik · 2 Başarı)', yetenek: 'cev', zd: 2, bayrak: 'izSilindi', etki: 'Tüm Kanıtlar Yok Edildi', basari: 'Hiçbir kamera seni görmeden tüm yedekler küle dönüyor — kusursuz bir gölge operasyonu.', basarisiz: 'Alarm çalıyor (-1 İnsanlık/CP), polis sirenleri duyulmadan çatıya kaçıyorsun.', hasarBasarisiz: 1, gmDers: "İz bırakmamak Maskeli Balo'nun birinci yasasıdır.", sonraki: 'balo' },
+          { id: 'vt-yedek-yak', etiket: 'Karanlık odaya sızıp tüm yedek negatifleri sessizce yok et (Çeviklik · 2 Başarı)', yetenek: 'cev', zd: 2, bayrak: 'izSilindi', etki: 'Tüm Kanıtlar Yok Edildi', basari: 'Hiçbir kamera seni görmeden tüm yedekler küle dönüyor — temiz bir gölge operasyonu.', basarisiz: 'Alarm çalıyor (-1 İnsanlık/CP), polis sirenleri duyulmadan çatıya kaçıyorsun.', hasarBasarisiz: 1, gmDers: "İz bırakmamak Maskeli Balo'nun birinci yasasıdır.", sonraki: 'balo' },
           { id: 'vt-prens-ara', etiket: "Şehrin Prensi'ne doğrudan haber verip destek iste (Karizma · 2 Başarı)", yetenek: 'kar', zd: 2, bayrak: 'prensBorcu', etki: "Prens'e Kan Borcu", basari: "Prens'in adamları sokağı 3 dakikada kapatıyor — sorun çözüldü ama artık ona büyük bir iyilik borçlusun.", basarisiz: "Prens'in temsilcisi soğukça 'Kendi pisliğini kendin temizle' deyip telefonu kapatıyor.", gmDers: 'Vampire siyasetinde hiçbir yardım bedava değildir.', sonraki: 'balo' },
-          { id: 'vt-avlan', etiket: 'Açlığını bastırmak için karanlık geçitte bir ölümlüden beslen (Güç · 2 Başarı)', yetenek: 'guc', zd: 2, bayrak: 'kanDoktu', etki: 'Açlık Bastırıldı (Karanlık Yol)', basari: 'Taze kan damarlarını yakıyor; tüm gücün yerine geldi ama ölümlü seni bulanık da olsa hatırlayabilir.', basarisiz: 'Kontrolü neredeyse kaybediyorsun (-2 İnsanlık/CP), içindeki Canavar fısıldıyor!', hasarBasarisiz: 2, gmDers: 'Güç uğruna İnsanlıktan vazgeçmek karanlık bir sonun kapısını aralar.', sonraki: 'balo' },
+          { id: 'vt-avlan', etiket: 'Açlığını bastırmak için karanlık geçitte bir ölümlüden beslen (Güç · 2 Başarı)', yetenek: 'guc', zd: 2, bayrak: 'kanDoktu', etki: 'Açlık Bastırıldı (Karanlık Yol)', basari: 'Taze kan damarlarını yakıyor; tüm gücün yerine geldi ama ölümlü seni bulanık da olsa hatırlayabilir.', basarisiz: 'Kontrolü neredeyse kaybediyorsun (-2 İnsanlık/CP), içindeki Canavar fısıldıyor!', hasarBasarisiz: 2, gmDers: 'Güç uğruna İnsanlıktan vazgeçmek karanlık bir sonun yolunu açar.', sonraki: 'balo' },
         ],
       },
       balo: {

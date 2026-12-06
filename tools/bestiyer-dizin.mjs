@@ -24,7 +24,7 @@ export const MITOLOJI_OZET = {
   'Afrika': 'Batı, Orta, Doğu ve Güney Afrika sözlü geleneğinden 10 varlık: Anansi, Grootslang, Tikoloshe, Asanbosam, Popobawa ve dahası.',
   'Maya': 'Yucatán ormanları ve Popol Vuh destanından Camazotz, Alux, Xtabay, Balam ve Zipacna.',
   'Aztek': 'Tenochtitlan göl ve gök mitolojisinden Quetzalcoatl Elçisi, Ahuizotl, Cipactli, Chaneque ve Tzitzimime.',
-  'Klasik Fantastik': 'Masaüstü FRP zindanlarının vazgeçilmez klasikleri: Kızıl Ejderha, Lich, Vampir, Trol, Ogre, Mimic, Kan Tazısı, Ork, İskelet, Zombi, Goblin ve Kobold (SRD 5.1 uyumlu).',
+  'Klasik Fantastik': 'Masaüstü FRP zindanlarının tanıdık yaratıkları: Kızıl Ejderha, Lich, Vampir, Trol, Ogre, Mimic, Kan Tazısı, Ork, İskelet, Zombi, Goblin ve Kobold (SRD 5.1 uyumlu).',
 };
 
 const MIT_KAPAK_ES = {
@@ -75,7 +75,7 @@ ${(v.istatistik.ozellikler ?? []).slice(0, 2).map(([a, m]) => `<p><b>${esc(a)}.<
           <p class="t-lead">${mitolojiler.length} mitoloji kategorisinde ${varliklar.length} özgün varlık: hikâyesi, macera kancaları ve D&amp;D 5e istatistikleriyle.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="#mitolojiler">Mitoloji kategorileri${OK}</a>
-            <button class="btn btn--secondary" type="button" id="b-rastgele">Rastgele varlık keşfet</button>
+            <button class="btn btn--secondary" type="button" id="b-rastgele">Rastgele varlık getir</button>
           </div>
           <dl class="hero-facts">
             <div><dt>Varlık</dt><dd>${varliklar.length}</dd></div>

@@ -7,9 +7,9 @@ const mitSayi = new Set(varliklar.map((v) => v.mitoloji || 'Türk')).size;
 const kulliyatSayi = JSON.parse(readFileSync('data/kulliyat.json', 'utf8')).length;
 
 const KARTLAR = [
-  { ad: 'ana', ust: 'RPG COMMUNITY · TÜRKÇE FRP VE TEXT RP', baslik: `${varliklar.length} Varlık, ${kulliyatSayi} RPG, 49 Araç`, alt: 'Türk ve dünya mitolojisi bestiyeri, RPG Külliyatı, hazır senaryolar, D&D 5e SRD araçları ve Text RP.' },
+  { ad: 'ana', ust: 'RPG COMMUNITY · TÜRKÇE FRP VE TEXT RP', baslik: `${varliklar.length} Varlık, ${kulliyatSayi} RPG, 65+ Araç`, alt: 'Türk ve dünya mitolojisi bestiyeri, RPG Külliyatı, hazır senaryolar, D&D 5e SRD araçları ve Text RP.' },
   { ad: 'bestiyer', ust: 'RPG COMMUNITY · BESTİYER', baslik: `${varliklar.length} Varlıklı Mitoloji Bestiyeri`, alt: `${mitSayi} mitoloji kategorisi, 7 çevre ve D&D 5e istatistik blokları.` },
-  { ad: 'araclar', ust: 'RPG COMMUNITY · ÜCRETSİZ ARAÇLAR', baslik: '49 Ücretsiz FRP ve Text RP Aracı', alt: 'Hazır Senaryo, RP Masası, GM Çalışma Masası, SRD, PF2e, Fate, Cairn ve Text RP.' },
+  { ad: 'araclar', ust: 'RPG COMMUNITY · ÜCRETSİZ ARAÇLAR', baslik: '65+ Ücretsiz FRP ve Text RP Aracı', alt: 'Karakter, harita, hazine, inisiyatif, güvenlik destesi, han, tuzak ve Text RP.' },
   { ad: 'kulupler', ust: 'RPG COMMUNITY · TÜRKİYE KULÜP HARİTASI', baslik: 'İl İl Türkiye FRP Kulüpleri', alt: 'Üniversite kulüpleri, masa kafeleri ve dernekler. Kulübünü ücretsiz haritaya ekle.' },
   { ad: 'kulliyat', ust: 'RPG COMMUNITY · RPG KÜLLİYATI', baslik: `${kulliyatSayi} Kült Masaüstü, Dijital ve Text RPG`, alt: 'Masaüstü FRP, CRPG, Text RP, solo oyunlar ve 1974–2025 RPG tarihi zaman çizelgesi.' },
 ];

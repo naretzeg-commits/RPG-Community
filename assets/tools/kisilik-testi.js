@@ -24,17 +24,17 @@ export const SINIFLAR = {
     ozet: 'Baskı altında soğukkanlılığını koruyan, işi lafta bırakmayıp sahada çözen güvenilir bir uygulayıcısın.',
     guclu: ['Belirsizlikte paniklemez, somut ilk adımı hemen atarsın.', 'Pratik tekrar ve disiplinle ustalaşır, ekibin sırtını yasladığı kişi olursun.'],
     kor: ['Her sorunu doğrudan yüklenip çözmeye çalışırken tükenebilirsin.', 'Uzun teorik tartışmalar ve dolaylı iletişim seni çabuk sabırsızlandırır.'],
-    masaRol: 'Kriz anında cepheyi tutan, planı gerçeğe dönüştüren omurga.',
+    masaRol: 'Kriz anında cepheyi tutan, planı sahada uygulayan omurga.',
     altSiniflar: [
       { ad: 'Savaş Ustası', en: 'Battle Master', ozet: 'Ham güçten çok zamanlama, pozisyon ve taktik üstünlükle kazanırsın.' },
-      { ad: 'Şampiyon', en: 'Champion', ozet: 'Karmaşık oyunlar yerine temelini kusursuzlaştırıp istikrarla öne geçersin.' },
+      { ad: 'Şampiyon', en: 'Champion', ozet: 'Karmaşık oyunlar yerine temelini sağlamlaştırıp istikrarla öne geçersin.' },
     ],
   },
   buyucu: {
     id: 'buyucu', ad: 'Büyücü', en: 'Wizard', gorsel: 'buyucu.jpg', karakterId: 'buyucu', rol: 'strateji',
     ozet: 'Dünyayı sistemler, neden-sonuç bağları ve hazırlık üzerinden okuyan analitik bir problem çözücüsün.',
     guclu: ['Karmaşık bir konuyu hızla parçalara ayırıp görünmeyen çözümü bulursun.', 'Önceden araştırıp hazırlandığın hiçbir ortamda hazırlıksız yakalanmazsın.'],
-    kor: ['Kusursuz planı beklerken harekete geçmekte geç kalabilirsin (analiz felci).', 'Duygusal kararları küçümseme veya fazla mesafeli görünme eğilimin olabilir.'],
+    kor: ['Sağlam planı beklerken harekete geçmekte geç kalabilirsin (analiz felci).', 'Duygusal kararları küçümseme veya fazla mesafeli görünme eğilimin olabilir.'],
     masaRol: 'Büyük resmi kuran, kritik anda oyunun kuralını değiştiren stratejist.',
     altSiniflar: [
       { ad: 'Kehanet Okulu', en: 'School of Divination', ozet: 'Olasılıkları önceden hesaplar, sürprizleri başlamadan yönetirsin.' },
@@ -48,7 +48,7 @@ export const SINIFLAR = {
     kor: ['Herkesi memnun etmeye çalışırken kendi sınırlarını erteleyebilirsin.', 'Aynı anda çok fazla şeye ilgi duyup tek bir alana derinleşmekte zorlanabilirsin.'],
     masaRol: 'Ekibi bir arada tutan, sosyal kilitleri açan ve moral veren katalizör.',
     altSiniflar: [
-      { ad: 'Bilgi Koleji', en: 'College of Lore', ozet: 'Merak, kültür ve keskin gözlemle her sohbete derinlik katarsın.' },
+      { ad: 'Bilgi Koleji', en: 'College of Lore', ozet: 'Merak, kültür ve keskin gözlemle sohbeti iyi yönlendirirsin.' },
       { ad: 'Cesaret Koleji', en: 'College of Valor', ozet: 'Sadece anlatmakla kalmaz, ilham verdiğin insanların yanında öne çıkarsın.' },
     ],
   },
@@ -101,7 +101,7 @@ export const SINIFLAR = {
     ozet: 'Olaylara kısa vadeli hırslardan değil, döngüler ve büyük denge açısından bakan derin bir gözlemcisin.',
     guclu: ['Farklı bakış açılarına kolayca bürünür, gergin durumlara sakin bir perspektif getirirsin.', 'Sürdürülebilir çözümler üretir, yüzeysel gösterişten çok öze değer verirsin.'],
     kor: ['Günlük acil detaylardan veya bürokrasiden kopup kendi dünyana dalabilirsin.', 'Çatışmayı doğrudan çözmek yerine uzaklaşmayı tercih etme eğilimin olabilir.'],
-    masaRol: 'Ortamı dönüştüren, dengeyi koruyan ve beklenmedik çözümler getiren bilge.',
+    masaRol: 'Ortamı hareketlendiren, dengeyi koruyan ve beklenmedik çözümler getiren bilge.',
     altSiniflar: [
       { ad: 'Toprak Çemberi', en: 'Circle of the Land', ozet: 'Köklerine, gözleme ve uzun vadeli birikime dayanan sakin bir gücün var.' },
       { ad: 'Ay Çemberi', en: 'Circle of the Moon', ozet: 'Gerektiğinde bambaşka bir role bürünüp en ön safta sorumluluk alırsın.' },
@@ -143,7 +143,7 @@ export const SINIFLAR = {
   buyubagli: {
     id: 'buyubagli', ad: 'Büyübağlı', en: 'Warlock', gorsel: 'kara-buyucu.jpg', karakterId: 'antlasmaci', rol: 'strateji',
     ozet: 'Büyük bir hedefin veya tutkunun peşinden alışılmadık yollarla giden, bedel ödemekten korkmayan kararlı bir zihnin var.',
-    guclu: ['Herkesin yürüdüğü güvenli yol yerine yüksek kaldıraçlı, cesur anlaşmalar yaparsın.', 'Az ama çok etkili araçlara odaklanıp hedefine saplantılı bir netlikle yürürsün.'],
+    guclu: ['Herkesin yürüdüğü güvenli yol yerine yüksek riskli ama kazançlı anlaşmalar yaparsın.', 'Az ama çok etkili araçlara odaklanıp hedefine saplantılı bir netlikle yürürsün.'],
     kor: ['Hedef uğruna kısa yollara veya ağır bedelli tercihlere fazla kolay evet diyebilirsin.', 'İç dünyanı ve gerçek motivasyonlarını çoğu kişiden gizli tutarsın.'],
     masaRol: 'Karanlık veya karmaşık pazarlıkları yöneten, keskin odaklı stratejist.',
     altSiniflar: [
