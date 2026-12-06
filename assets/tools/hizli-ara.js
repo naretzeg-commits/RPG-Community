@@ -34,6 +34,18 @@ for (const a of document.querySelectorAll('a.btn[href*="discord.gg"]')) {
   }
 }
 
+// 2b. Üst menüde Bülten bağlantısı yoksa Duyurular'ın yanına ekle (tüm alt sayfalar)
+(() => {
+  const navLinks = document.querySelector('.nav__links');
+  if (!navLinks || navLinks.querySelector('a[href*="bulten/"]')) return;
+  const duyuruItem = navLinks.querySelector('a[href*="duyurular/"]')?.closest('.nav__item');
+  const item = document.createElement('div');
+  item.className = 'nav__item';
+  item.innerHTML = `<a class="nav__link" href="${esc(kok)}bulten/">Bülten</a>`;
+  if (duyuruItem) duyuruItem.after(item);
+  else navLinks.appendChild(item);
+})();
+
 // 3. Ctrl+K Hızlı Arama Modalı (Enter'a basınca tam arama sayfasına gider!)
 const katla = (s) => String(s || '')
   .replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı: 'i', İ: 'i', ş: 's', Ş: 's', ğ: 'g', Ğ: 'g', ü: 'u', Ü: 'u', ö: 'o', Ö: 'o', ç: 'c', Ç: 'c' }[c]))
