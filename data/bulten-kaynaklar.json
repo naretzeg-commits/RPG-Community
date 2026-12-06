@@ -432,15 +432,6 @@
       "url": "https://www.youtube.com/channel/UCEpISMXK1CIzFNfowLiWOuA",
       "limit": 1,
       "kategori": "rehber"
-    },
-    {
-      "id": "aloral",
-      "ad": "AloraL",
-      "channelId": "UCsauj-6d_OHpJNVt-JBDlsA",
-      "url": "https://www.youtube.com/channel/UCsauj-6d_OHpJNVt-JBDlsA",
-      "limit": 1,
-      "kategori": "oturum",
-      "frpFiltre": true
     }
   ]
 }

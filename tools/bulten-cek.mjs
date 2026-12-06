@@ -9,7 +9,7 @@ const HABER_MAX_GUN = 14;   // HİÇBİR KAYNAKTA İSTİSNA YOK: 14 günden eski
 const VIDEO_MAX_GUN = 14;   // HİÇBİR KANALDA İSTİSNA YOK: 14 günden eski video asla alınmaz
 
 const FRP_VIDEO_RE = /(?:frp|d&d|dnd|dungeons|pathfinder|cthulhu|vampire|vtm|daggerheart|ttrpg|müryo|masaüstü|rol yapma|zindan|one[\s-]?shot|kampanya|dungeon master|dm |warhammer|cyberpunk red|world of darkness|kutu oyun|board ?game)/i;
-const YASAKLI_VIDEO_RE = /(?:bypass|google lock|android|samsung|xiaomi|redmi|tecno|infinix|vivo|oppo|mipo|factory reset|tmt pro|unlock tool|fivem|gta\s*rp|minecraft|roblox|baldur'?s\s*gate\s*3|bg3|skyrim|elden ring|metin2|knight online|valorant|league of legends|pubg|fortnite|cs2|fc\s*25|fc\s*26)/i;
+const YASAKLI_VIDEO_RE = /(?:bypass|google lock|android|samsung|xiaomi|redmi|tecno|infinix|vivo|oppo|mipo|factory reset|tmt pro|unlock tool|fivem|gta\s*rp|minecraft|roblox|baldur'?s\s*gate\s*3|bg3|dark alliance|skyrim|elden ring|metin2|knight online|valorant|league of legends|pubg|fortnite|cs2|fc\s*25|fc\s*26)/i;
 
 const ENTITIES = {
   '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&apos;': "'", '&nbsp;': ' ',

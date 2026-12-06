@@ -39,7 +39,7 @@ const SIMDI = Date.now();
 const MAX_MS = 14 * 24 * 60 * 60 * 1000;
 
 const FRP_RE = /(?:frp|d&amp;d|d&d|dnd|dungeons|pathfinder|cthulhu|vampire|vtm|daggerheart|ttrpg|müryo|masaüstü|rol yapma|zindan|one[\s-]?shot|kampanya|dungeon master|dm rehber|warhammer 40k|warhammer frp|cyberpunk red|world of darkness|kutu oyun|board ?game)/i;
-const YASAK_RE = /(?:bypass|google lock|android|samsung|xiaomi|redmi|tecno|infinix|vivo|oppo|mipo|factory reset|tmt pro|unlock tool|fivem|gta\s*rp|minecraft|roblox|baldur'?s\s*gate\s*3|bg3|skyrim|elden ring|metin2|knight online|valorant|league of legends|pubg|fortnite|cs2|fc\s*25|fc\s*26|dawn of war|space marine 2|total war|darktide|vermintide|cutscenes|gameplay|walkthrough)/i;
+const YASAK_RE = /(?:bypass|google lock|android|samsung|xiaomi|redmi|tecno|infinix|vivo|oppo|mipo|factory reset|tmt pro|unlock tool|fivem|gta\s*rp|minecraft|roblox|baldur'?s\s*gate\s*3|bg3|dark alliance|skyrim|elden ring|metin2|knight online|valorant|league of legends|pubg|fortnite|cs2|fc\s*25|fc\s*26|dawn of war|space marine 2|total war|darktide|vermintide|cutscenes|gameplay|walkthrough)/i;
 const TR_RE = /[çğıöşüÇĞİÖŞÜ]|\b(?:türkçe|bölüm|sezon|oynuyoruz|rehber|masaüstü|evren|ejderha|zindan|hikaye|macera|kutu|inceleme)\b/i;
 const KUTU_RE = /(?:kutu oyun|board ?game|meeple)/i;
 const REHBER_RE = /(?:rehber|lore|inceleme|analiz|nasıl oynanır|tavsiyeleri|dm |dungeon master|warhammer 40k)/i;
