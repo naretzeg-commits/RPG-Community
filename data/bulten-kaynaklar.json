@@ -69,6 +69,46 @@
       "site": "https://ozgenberkoldogan.com/",
       "rss": "https://ozgenberkoldogan.com/feed/",
       "limit": 3
+    },
+    {
+      "id": "geekyapar",
+      "ad": "Geekyapar",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://geekyapar.com/",
+      "rss": "https://geekyapar.com/feed/",
+      "limit": 4
+    },
+    {
+      "id": "savebutonu",
+      "ad": "SaveButonu",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://www.savebutonu.com/",
+      "rss": "https://www.savebutonu.com/feed/",
+      "limit": 4
+    },
+    {
+      "id": "merlinin-kazani",
+      "ad": "Merlin'in Kazanı",
+      "tur": "Portal",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://www.merlininkazani.com/",
+      "rss": "https://www.merlininkazani.com/rss",
+      "limit": 4
+    },
+    {
+      "id": "orta-dunya",
+      "ad": "Orta Dünya",
+      "tur": "Topluluk",
+      "sehir": "Ulusal",
+      "izinli": false,
+      "site": "https://ortadunya.com/",
+      "rss": "https://ortadunya.com/feed/",
+      "limit": 3
     }
   ],
   "youtube": [

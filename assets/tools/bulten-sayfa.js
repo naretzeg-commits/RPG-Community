@@ -25,6 +25,46 @@ let aktifKaynak = 'tumu';
 let arama = '';
 let tumHaberAcik = false;
 
+function dengeliSirala(liste) {
+  const gruplar = new Map();
+  for (const item of liste) {
+    const k = item.kaynakId || item.kaynak || 'diger';
+    if (!gruplar.has(k)) gruplar.set(k, []);
+    gruplar.get(k).push(item);
+  }
+  const sirali = [];
+  let kaldi = true;
+  let tur = 0;
+  while (kaldi) {
+    kaldi = false;
+    for (const arr of gruplar.values()) {
+      if (tur < arr.length) {
+        sirali.push(arr[tur]);
+        kaldi = true;
+      }
+    }
+    tur++;
+  }
+  return sirali;
+}
+
+function sekmeleriKur() {
+  const kutu = $('bl-haber-filtre');
+  if (!kutu) return;
+  const kaynaklar = new Map();
+  for (const h of veri.haberler || []) {
+    if (h.kaynakId && !kaynaklar.has(h.kaynakId)) kaynaklar.set(h.kaynakId, h.kaynak);
+  }
+  const btn = (id, ad, aktif) =>
+    `<button type="button" class="gz-tab" data-kaynak="${esc(id)}" aria-pressed="${aktif ? 'true' : 'false'}">${esc(ad)}</button>`;
+  const liste = [btn('tumu', 'Tüm Baskı', aktifKaynak === 'tumu'), btn('etkinlik', 'Onaylı Duyurular', aktifKaynak === 'etkinlik')];
+  for (const [id, ad] of kaynaklar) {
+    const kisa = ad === 'Yerli Bilimkurgu Yükseliyor' ? 'YBY' : ad;
+    liste.push(btn(id, kisa, aktifKaynak === id));
+  }
+  kutu.innerHTML = liste.join('');
+}
+
 function gazeteCiz() {
   const alan = $('bl-gazete');
   if (!alan) return;
@@ -40,7 +80,7 @@ function gazeteCiz() {
     ...(veri.haberler || []).filter((h) => h.izinli),
   ];
 
-  let haberhavuzu = (veri.haberler || []).filter((h) => !h.izinli);
+  let haberhavuzu = dengeliSirala((veri.haberler || []).filter((h) => !h.izinli));
   if (aktifKaynak === 'etkinlik') {
     haberhavuzu = [...dernekNotlari];
   } else if (aktifKaynak === 'fabisad') {
@@ -175,7 +215,7 @@ $('bl-ara')?.addEventListener('input', (e) => {
   gazeteCiz();
 });
 
-fetch('../data/bulten.json?v=7', { cache: 'no-store' })
+fetch('../data/bulten.json?v=8', { cache: 'no-store' })
   .then((r) => (r.ok ? r.json() : null))
   .then((d) => {
     if (!d) throw new Error('okunamadı');
@@ -186,6 +226,7 @@ fetch('../data/bulten.json?v=7', { cache: 'no-store' })
     if ($('bl-guncelleme')) {
       $('bl-guncelleme').textContent = `${(d.haberler?.length || 0) + (d.etkinlikler?.length || 0)} HABER · ${d.videolar?.length || 0} HAFTALIK VİDEO`;
     }
+    sekmeleriKur();
     gazeteCiz();
     ekranCiz();
   })
