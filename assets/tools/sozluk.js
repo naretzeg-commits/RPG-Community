@@ -24,7 +24,7 @@ export const SOZLUK = [
   { en: 'Passive Perception', tr: 'Pasif Algı', kat: 'Temel', aciklama: 'Zar atmadan çevreyi fark etme eşiği: 10 + Algı bonusu.' },
   { en: 'Darkvision', tr: 'Karanlık Görüş', kat: 'Temel', aciklama: 'Zifiri karanlıkta belirli mesafeye kadar gri tonlarda görebilme özelliği.' },
   { en: '5 feet (5 ft)', tr: '1,5 metre (1 kare)', kat: 'Temel', aciklama: 'Savaş haritasındaki tek kare; 30 ft = 9 m, 60 ft = 18 m.' },
-  { en: 'Alignment', tr: 'Yönelim', kat: 'Temel', aciklama: 'Karakterin ahlaki ve düzen tutumu (ör. Yasal İyi, Kaotik Nötr).' },
+  { en: 'Alignment', tr: 'Yönelim', kat: 'Temel', aciklama: 'Karakterin ahlaki ve düzen tutumu (ör. Kuralcı İyi, Kaotik Nötr).' },
 
   // Yetenekler
   { en: 'Strength (STR)', tr: 'Güç (GÜÇ)', kat: 'Yetenekler', aciklama: 'Kas kuvveti, yakın dövüş saldırıları ve yük taşıma.' },

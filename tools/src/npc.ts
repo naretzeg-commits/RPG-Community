@@ -75,14 +75,14 @@ export const NPC_5E_RACES = [
 ] as const;
 
 export const NPC_5E_ALIGNMENTS = [
-  'Lawful Good (Yasal İyi)',
-  'Neutral Good (Doğal İyi)',
+  'Lawful Good (Kuralcı İyi)',
+  'Neutral Good (Nötr İyi)',
   'Chaotic Good (Kaotik İyi)',
-  'Lawful Neutral (Yasal Tarafsız)',
-  'True Neutral (Tarafsız)',
-  'Chaotic Neutral (Kaotik Tarafsız)',
-  'Lawful Evil (Yasal Kötü)',
-  'Neutral Evil (Doğal Kötü)',
+  'Lawful Neutral (Kuralcı Nötr)',
+  'True Neutral (Tam Nötr)',
+  'Chaotic Neutral (Kaotik Nötr)',
+  'Lawful Evil (Kuralcı Kötü)',
+  'Neutral Evil (Nötr Kötü)',
   'Chaotic Evil (Kaotik Kötü)',
 ];
 

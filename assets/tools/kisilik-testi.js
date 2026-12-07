@@ -1,13 +1,13 @@
 // D&D 5e Sınıf + Alt Sınıf + Alignment Kişilik Testi (10 senaryo, çok eksenli puanlama, arkadaş uyumu).
 
 export const ALIGNMENTLAR = {
-  lg: { kod: 'lg', ad: 'Yasal İyi', en: 'Lawful Good', d: 1, e: 1, ozet: 'İlkeler, sözler ve adil sistemler üzerinden iyilik üretirsin. Güvenilirliğin en büyük gücün; kuralların ruhunu korumaya çalışırsın.' },
+  lg: { kod: 'lg', ad: 'Kuralcı İyi', en: 'Lawful Good', d: 1, e: 1, ozet: 'İlkeler, sözler ve adil sistemler üzerinden iyilik üretirsin. Güvenilirliğin en büyük gücün; kuralların ruhunu korumaya çalışırsın.' },
   ng: { kod: 'ng', ad: 'Nötr İyi', en: 'Neutral Good', d: 0, e: 1, ozet: 'Kurala da başkaldırıya da körü körüne bağlanmazsın; o an insanlara gerçekten ne fayda sağlıyorsa onu seçersin.' },
   cg: { kod: 'cg', ad: 'Kaotik İyi', en: 'Chaotic Good', d: -1, e: 1, ozet: 'Vicdanın her yönetmelikten önce gelir. Haksız bir düzeni esnetmekten veya bozmaktan çekinmez, özgürlük ve samimiyetle hareket edersin.' },
-  ln: { kod: 'ln', ad: 'Yasal Nötr', en: 'Lawful Neutral', d: 1, e: 0, ozet: 'Tutarlılık, düzen ve pragmatik standartlar senin pusulan. Kişisel duygular yerine net kurallarla karar verirsin.' },
-  tn: { kod: 'tn', ad: 'Gerçek Nötr', en: 'True Neutral', d: 0, e: 0, ozet: 'Pragmatik, gözlemci ve dengelisin. Aşırılıklardan uzak durur, taraf tutmadan önce büyük resmi ve faydayı tartarsın.' },
+  ln: { kod: 'ln', ad: 'Kuralcı Nötr', en: 'Lawful Neutral', d: 1, e: 0, ozet: 'Tutarlılık, düzen ve pragmatik standartlar senin pusulan. Kişisel duygular yerine net kurallarla karar verirsin.' },
+  tn: { kod: 'tn', ad: 'Tam Nötr', en: 'True Neutral', d: 0, e: 0, ozet: 'Pragmatik, gözlemci ve dengelisin. Aşırılıklardan uzak durur, taraf tutmadan önce büyük resmi ve faydayı tartarsın.' },
   cn: { kod: 'cn', ad: 'Kaotik Nötr', en: 'Chaotic Neutral', d: -1, e: 0, ozet: 'Özerkliğin ve merakın her şeyin önünde. Kalıplara sıkışmayı sevmez, pratik ve özgür bir çizgide kendi yolunu çizersin.' },
-  le: { kod: 'le', ad: 'Yasal Kötü', en: 'Lawful Evil', d: 1, e: -1, ozet: 'Sistemin kurallarını ve hiyerarşiyi acımasızca kendi gücüne kaldıraç yaparsın. Disiplinli, hesaplı ve kontrol odaklısın.' },
+  le: { kod: 'le', ad: 'Kuralcı Kötü', en: 'Lawful Evil', d: 1, e: -1, ozet: 'Sistemin kurallarını ve hiyerarşiyi acımasızca kendi gücüne kaldıraç yaparsın. Disiplinli, hesaplı ve kontrol odaklısın.' },
   ne: { kod: 'ne', ad: 'Nötr Kötü', en: 'Neutral Evil', d: 0, e: -1, ozet: 'Kendi çıkarın ve hedefin her şeyden önce gelir. Kurala da kaosa da bağlı kalmadan, başkasının zararını umursamadan en kestirme kazanca gidersin.' },
   ce: { kod: 'ce', ad: 'Kaotik Kötü', en: 'Chaotic Evil', d: -1, e: -1, ozet: 'Düzeni yıkmaktan, sınırları zorlamaktan ve öngörülemez yıkıcı hamlelerle üstünlük kurmaktan çekinmezsin.' },
 };
@@ -383,7 +383,7 @@ export function aiPromptUret(sonuc) {
     `Bir D&D 5e kişilik analizinde sonucum şu çıktı:`,
     `- Sınıf: ${sonuc.sinif.ad} (${sonuc.sinif.en})`,
     `- Alt Sınıf: ${sonuc.altSinif.ad} (${sonuc.altSinif.en})`,
-    `- Alignment: ${sonuc.alignment.ad} (${sonuc.alignment.en})`,
+    `- Yönelim: ${sonuc.alignment.ad} (${sonuc.alignment.en})`,
     `- İkinci yatkınlık: ${sonuc.ikinciSinif.ad}`,
     ``,
     `Bu arketipi bir psikolojik/davranışsal çerçeve olarak kullan. Klişe övgü yapmadan:`,

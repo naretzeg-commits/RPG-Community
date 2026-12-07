@@ -123,9 +123,9 @@ function cizSonuc() {
 
     <div class="kt-iki-sutun">
       <div class="kt-kutu">
-        <h3>Alignment: ${esc(s.alignment.ad)}</h3>
+        <h3>Yönelim: ${esc(s.alignment.ad)}</h3>
         <p style="margin:0;font-size:.92rem;line-height:1.5;">${esc(s.alignment.ozet)}</p>
-        <div class="kt-izgara" aria-label="9'lu Alignment tablosu">
+        <div class="kt-izgara" aria-label="9'lu Yönelim tablosu">
           ${ALIGNMENT_IZGARA.flat().map((kod) => `<div class="kt-hucre${kod === s.alignment.kod ? ' aktif' : ''}">${esc(ALIGNMENTLAR[kod].ad)}</div>`).join('')}
         </div>
       </div>

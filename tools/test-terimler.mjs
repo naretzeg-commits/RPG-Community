@@ -9,7 +9,7 @@ const beklenen = [
   ['Spell Save DC 13 • Büyü Saldırısı +5', 'Büyü kurtarma ZD 13 • Büyü Saldırısı +5'],
   ['Persuasion (İkna) +5', 'İkna +5'],
   ['Human (İnsan)', 'İnsan'],
-  ['Lawful Good (Yasal İyi)', 'Yasal İyi'],
+  ['Lawful Good (Kuralcı İyi)', 'Kuralcı İyi'],
   ['Küçük (Small)', 'Küçük'],
   ['Kutsal Gürz (Mace): +5 to hit, 1d6+3 ezici + 1d4 radiant (5 ft)', 'Kutsal Gürz (Mace): isabet +5, 1d6+3 ezici + 1d4 ışıldayan hasar (1,5 m)'],
   ['CHA +5', 'KAR +5'],
