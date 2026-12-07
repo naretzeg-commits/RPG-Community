@@ -4,13 +4,13 @@ import assert from 'node:assert/strict';
 import { dizinGovde, mitolojiSlug, MITOLOJI_OZET } from './tools/bestiyer-dizin.mjs';
 import { mitolojiArma } from './tools/svg-armalar.mjs';
 const fotoAtif = new Map(JSON.parse(readFileSync('data/foto-atiflar.json', 'utf8')).map((f) => [f.dosya, f]));
-const MIT_FOTO_ES = { turk: 'img/foto/mit-turk-ve-anadolu.jpg', anadolu: 'img/varlik/illuyanka.jpg', kenan: 'img/varlik/baal-hadad.jpg', 'klasik-fantastik': 'img/varlik/lich.jpg', yunan: 'img/foto/mit-yunan-ve-ege.jpg', pers: 'img/foto/mit-pers-ve-iran.jpg', maya: 'img/varlik/balam.jpg', aztek: 'img/foto/mit-maya-ve-aztek.jpg' };
+const MIT_FOTO_ES = { turk: 'img/foto/mit-turk-ve-anadolu.jpg', anadolu: 'img/foto/mit-anadolu.jpg', kenan: 'img/foto/mit-kenan.jpg', 'klasik-fantastik': 'img/foto/mit-klasik-fantastik.jpg', yunan: 'img/foto/mit-yunan-ve-ege.jpg', pers: 'img/foto/mit-pers-ve-iran.jpg', maya: 'img/foto/mit-maya.jpg', aztek: 'img/foto/mit-maya-ve-aztek.jpg' };
 const mitolojiFoto = (m) => {
   const s = mitolojiSlug(m);
   const dosya = MIT_FOTO_ES[s] || `img/foto/mit-${s}.jpg`;
   const f = fotoAtif.get(dosya);
   if (!f || !existsSync(dosya)) return `<span class="mit-bant mit-bant--ince mit-bant--${s}" aria-hidden="true"></span>`;
-  return `<span class="mit-bant mit-bant--ince mit-bant--${s}" aria-hidden="true"></span><figure class="mit-foto"><img src="../../../${dosya}" alt="${esc(m)} mitolojisi illüstrasyonu" width="1280" height="720" loading="lazy"><figcaption class="t-small muted">Art by <a class="link" href="${esc(f.kaynak)}" target="_blank" rel="noopener">${esc(f.yazar)}</a></figcaption></figure>`;
+  return `<span class="mit-bant mit-bant--ince mit-bant--${s}" aria-hidden="true"></span><figure class="mit-foto"><img src="../../../${dosya}" alt="${esc(m)} mitolojisi görseli" width="1280" height="720" loading="lazy"><figcaption class="t-small muted">${esc(f.yazar)}${f.lisans ? ` (${esc(f.lisans)})` : ''} · <a class="link" href="${esc(f.kaynak)}" target="_blank" rel="noopener">Kaynak</a></figcaption></figure>`;
 };
 
 const DISCORD = 'https://discord.gg/W9HGQgy';
@@ -166,7 +166,7 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
   const d = `img/varlik/${v.slug}.jpg`;
   const f = fotoAtif.get(d);
   return f && existsSync(d)
-    ? `<figure class="detay-foto detay-foto--varlik"><img src="${R}${d}" alt="${esc(v.ad)} illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">${esc(v.ad)} (Art by <a class="link" href="${esc(f.kaynak)}" target="_blank" rel="noopener">${esc(f.yazar)}</a>)</figcaption></figure>`
+    ? `<figure class="detay-foto detay-foto--varlik"><img src="${R}${d}" alt="${esc(v.ad)} — ${esc(v.mitoloji || 'Türk')} mitolojisi görseli" width="560" height="400" loading="eager"><figcaption class="t-small muted">${esc(v.ad)} — ${esc(f.yazar)}${f.lisans ? ` (${esc(f.lisans)})` : ''} · <a class="link" href="${esc(f.kaynak)}" target="_blank" rel="noopener">Kaynak</a></figcaption></figure>`
     : `<span class="mit-bant mit-bant--ince mit-bant--${ms}" aria-hidden="true"></span>`;
 })()}
           <dl class="ozet-serit" aria-label="Kısa istatistik özeti">
