@@ -55,7 +55,7 @@ const MIT_KAPAK_ES = {
   maya: 'img/varlik/balam.jpg',
   aztek: 'img/varlik/quetzalcoatl-elcisi.jpg',
   hint: 'img/bestiyer/garuda.jpg',
-  'cin-dogu-asya': 'img/bestiyer/qilin.jpg',
+  'cin-ve-dogu-asya': 'img/bestiyer/qilin.jpg',
 };
 const mitFotoYol = (m) => {
   const s = mitolojiSlug(m);

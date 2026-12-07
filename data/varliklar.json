@@ -13901,5 +13901,2911 @@
         ]
       ]
     }
+  },
+  {
+    "slug": "zahhak",
+    "ad": "Zahhak",
+    "mitoloji": "Pers",
+    "cevre": "Dağ",
+    "ozet": "Ahriman'ın öptüğü omuzlarından iki kara yılan fışkıran, bin yıl süren zulmüyle Demavend Dağı'na zincirlenen tiran.",
+    "hikaye": [
+      "Avesta'da üç başlı ejderha Aži Dahāka, Firdevsi'nin Şehname'sinde ise babasını öldürüp Cemşid'in tahtını gasbeden kral Zahhak olarak anılır. Kılık değiştiren İblis onun iki omzunu öpünce oradan iki aç yılan çıkar; kesildikçe yeniden büyüyen bu yılanlar yalnızca genç insanların beyniyle yatışır.",
+      "Demirci Kave'nin deri önlüğünü bayrak yapıp başlattığı ayaklanmada şehzade Feridun, öküz başlı gürzüyle Zahhak'ı alt eder; fakat kanı toprağı zehirlemesin diye öldürmez, Demavend Dağı'nın derin mağarasına zincirler."
+    ],
+    "kancalar": [
+      "Demavend eteklerindeki bir mağarada zincir şıngırtıları duyuluyor; yılan başlı mühürler taşıyan bir tarikat eski tiranın bağlarını gevşetmeye çalışıyor.",
+      "Kentin valisi omuzlarını kalın pelerinle gizliyor ve zindandan her hafta iki mahkûm kayboluyor.",
+      "Bir demirci ustası, Feridun'un öküz başlı gürzünün kırık kalıbını buldu; onu yeniden dövmek için dağ mağarasından soğuk demir gerekiyor."
+    ],
+    "kaynak": "Firdevsi, Şehname (Zahhak ve Feridun bölümleri); Avesta (Yaşt 5, 9, 19 — Aži Dahāka).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Zahhak",
+    "istatistik": {
+      "tur": "Büyük iblis, Kuralcı Kötü",
+      "zs": "18 (kara zırh ve pullar)",
+      "cp": "187 (17d10 + 94)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 22,
+        "cev": 14,
+        "day": 20,
+        "zek": 15,
+        "bil": 14,
+        "kar": 19
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +10, DAY +9, BİL +6, KAR +8"
+        ],
+        [
+          "Beceriler",
+          "Gözdağı +8, Aldatma +8"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Zehir"
+        ],
+        [
+          "Hasar Direnci",
+          "Ateş, Nekrotik"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Korkmuş, Zehirlenmiş"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 12"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Ejderce, Cehennemce"
+        ],
+        [
+          "Zorluk",
+          "11 (7.200 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Omuz Yılanları",
+          "Zahhak'ın iki omzundaki yılanlar her tur ayrı tepki kullanabilir; Zahhak şaşırtılamaz."
+        ],
+        [
+          "Zehirli Kan",
+          "Zahhak'a 1,5 m'den kesici veya delici hasar veren yaratık 7 (2d6) zehir hasarı alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Zahhak bir kılıç saldırısı ve iki omuz yılanı ısırığı yapar."
+        ],
+        [
+          "Kara Şemşir",
+          "Yakın dövüş: isabet +10, 3 m. İsabet: 17 (2d10 + 6) kesici hasar."
+        ],
+        [
+          "Omuz Yılanı Isırığı",
+          "Yakın dövüş: isabet +10, 3 m. İsabet: 13 (2d6 + 6) delici + 10 (3d6) zehir hasarı."
+        ],
+        [
+          "Tiranın Buyruğu (Yenileme 5–6)",
+          "18 m içindeki düşmanlar ZD 16 Bilgelik kurtarma atışı yapar; başarısız olanlar 27 (6d8) psişik hasar alır ve 1 tur korkarak diz çöker."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "pairika",
+    "ad": "Pairika",
+    "mitoloji": "Pers",
+    "cevre": "Göksel",
+    "ozet": "Avesta'da kayan yıldız biçiminde gökten süzülen, kuraklık ve büyü getiren ateş kanatlı kadim peri.",
+    "hikaye": [
+      "Eski İran metinlerinde Pairika (sonraki Farsçada \"peri\" sözcüğünün kökü), gökte kayan yıldızlar (stārō-kərəma) kılığında dolaşan ve yağmur yıldızı Tiştrya'nın yolunu kesmeye çalışan büyücü ruhlardır. Özellikle Dužyāiryā (\"Kötü Hasat\") adlı Pairika, ekinleri kurutmakla tanınır.",
+      "Geç dönem İran edebiyatında periler zarif ve kimi zaman yardımsever varlıklara dönüşse de, Avesta'daki kadim Pairika ateşli cazibesi ve göksel yanılsamalarıyla gezginleri çöle çeken tehlikeli bir güçtür."
+    ],
+    "kancalar": [
+      "Kervan yolunun üzerinde üç gecedir aynı yöne düşen parlak meteorlar görülüyor; düştükleri vahadaki su bir gecede kurudu.",
+      "Bir gökbilimci, yağmur mevsimini başlatacak Tiştrya törenini bozmaya çalışan bir Pairika'yı durdurmak için yardım istiyor.",
+      "Çöl kalesindeki tutsak, kendisine her gece kanatlı bir yıldız kadının fısıldadığını ve duvarların ardında gizli bir vaha gösterdiğini anlatıyor."
+    ],
+    "kaynak": "Avesta (Tiştrya Yaşt / Yaşt 8.8, 8.51; Videvdad 1.9).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Pairika",
+    "istatistik": {
+      "tur": "Orta boy peri, Kaotik Nötr",
+      "zs": "15",
+      "cp": "82 (11d8 + 33)",
+      "hiz": "9 m, uçma 18 m",
+      "yetenek": {
+        "guc": 10,
+        "cev": 18,
+        "day": 16,
+        "zek": 15,
+        "bil": 14,
+        "kar": 19
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +7, KAR +7"
+        ],
+        [
+          "Beceriler",
+          "Aldatma +7, İkna +7, Algı +5"
+        ],
+        [
+          "Hasar Direnci",
+          "Ateş, Işıldayan"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 15"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Göksel, Ateş Dili"
+        ],
+        [
+          "Zorluk",
+          "5 (1.800 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Kayan Yıldız Uçuşu",
+          "Pairika uçarken fırsat saldırısı tetiklemez; arkasında 1 tur süren loş ışık izi bırakır."
+        ],
+        [
+          "Büyü Direnci",
+          "Büyülere karşı kurtarma atışlarında avantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Pairika iki Yıldız Kıvılcımı saldırısı yapar."
+        ],
+        [
+          "Yıldız Kıvılcımı",
+          "Menzilli büyü saldırısı: isabet +7, 36 m. İsabet: 16 (3d8 + 3) ateş veya ışıldayan hasar."
+        ],
+        [
+          "Serap Nefesi (Yenileme 5–6)",
+          "9 m koni, ZD 15 Bilgelik kurtarma atışı: başarısız olanlar 21 (6d6) psişik hasar alır ve 1 dakika boyunca kör edici bir serap görür (tur sonunda kurtarma yinelenir)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "karkadann",
+    "ad": "Karkadann",
+    "mitoloji": "Pers",
+    "cevre": "Bozkır ve Çöl",
+    "ozet": "Alnında tek ve uzun bir boynuz taşıyan, filleri bile deviren, ancak kumruların sesine yatışan Pers bozkır canavarı.",
+    "hikaye": [
+      "Orta Çağ Pers ve İslam coğrafyacılarının —özellikle El-Biruni'nin Kitabü'l-Hind ve El-Kazvini'nin Acâibü'l-Mahlûkât eserlerinin— anlattığı Karkadann, zırh gibi kalın derili, at ile gergedan arası gövdeli, alnında zehri saptayan tek bir kara boynuz bulunan azgın bir bozkır yaratığıdır.",
+      "Hiçbir avcı onu zorla dizginleyemez; fillerle bile boy ölçüşür. Buna karşın anlatılara göre ağaç dalında öten bir kumruyu (ya da genç bir kızın şarkısını) duyduğunda başını eğip uysallaşır."
+    ],
+    "kancalar": [
+      "Bir saray hekimi, zehirli şarapları saptamak için Karkadann boynuzu arıyor; ancak canlı bir Karkadann'ı öldürmek bölge beyleri arasında uğursuzluk sayılıyor.",
+      "Kervan yolunu kesen azgın bir Karkadann iki yük arabasını devirdi; bir ozan, onu savaşmadan yatıştıracak eski kumru ezgisini biliyor.",
+      "Kaçak avcılar yaralı bir Karkadann'ı vadiye kıstırdı; öfkeli canavar yakındaki köyü yerle bir etmek üzere."
+    ],
+    "kaynak": "El-Biruni, Kitabü'l-Hind; Zekeriya el-Kazvini, Acâibü'l-Mahlûkât.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Karkadann",
+    "istatistik": {
+      "tur": "Büyük canavar, Tam Nötr",
+      "zs": "16 (doğal zırh)",
+      "cp": "114 (12d10 + 48)",
+      "hiz": "15 m",
+      "yetenek": {
+        "guc": 22,
+        "cev": 11,
+        "day": 18,
+        "zek": 5,
+        "bil": 13,
+        "kar": 10
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +9, DAY +7"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Zehir"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Zehirlenmiş"
+        ],
+        [
+          "Duyular",
+          "Pasif Algı 11"
+        ],
+        [
+          "Zorluk",
+          "6 (2.300 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Bozkır Hücumu",
+          "Karkadann en az 6 m düz koşup boynuzuyla vurursa 14 (4d6) ek delici hasar verir ve hedef ZD 16 Güç kurtarma atışı yapmazsa yere serilir."
+        ],
+        [
+          "Zehir Sezen Boynuz",
+          "Karkadann 9 m içindeki her zehri ve zehirli suyu anında hisseder; boynuzunun değdiği sıvıdaki zehir etkisizleşir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir boynuz ve bir toynak saldırısı yapar."
+        ],
+        [
+          "Kara Boynuz",
+          "Yakın dövüş: isabet +9, 3 m. İsabet: 17 (2d10 + 6) delici hasar."
+        ],
+        [
+          "Ezici Toynak",
+          "Yakın dövüş: isabet +9, 1,5 m. İsabet: 15 (2d8 + 6) ezici hasar; hedef yere serilmişse 9 (2d8) ek hasar alır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "rokh",
+    "ad": "Ruh Kuşu (Rukh)",
+    "mitoloji": "Pers",
+    "cevre": "Dağ",
+    "ozet": "Kanatları güneşi örten, pençesinde fil taşıyan ve yumurtası kubbe iriliğindeki efsanevi dev yırtıcı kuş.",
+    "hikaye": [
+      "Farsça \"rukh\" adıyla Binbir Gece Masalları'nda Denizci Sindbad'ın yolculuklarında, İbn Battuta'nın seyahatnamesinde ve Marco Polo'nun kayıtlarında anılan Ruh Kuşu, Hint Okyanusu adalarının ve sarp dağ zirvelerinin efendisidir.",
+      "Sindbad'ın tayfası beyaz bir kubbe sandıkları dev yumurtayı kırınca gökyüzü kararır; anne ve baba Ruh Kuşları pençelerinde tuttukları devasa kayaları geminin üzerine bırakarak intikam alır."
+    ],
+    "kancalar": [
+      "Denizciler ıssız bir adada beyaz mermerden dev bir kubbe buldu; içine girmeden önce gökteki gölgeyi fark eden tek kişi grubun gözcüsü.",
+      "Yüksek geçitteki kervandan bir yük fili havaya kapıldı; tüccar, filin sırtındaki mühürlü sandığı geri getirmek için dağ zirvesine tırmanacak ekip arıyor.",
+      "İki rakip ada krallığı, Ruh Kuşu'nun yuvasından düşen tek bir tüyün uğuruna sahip olmak için yarışıyor."
+    ],
+    "kaynak": "Binbir Gece Masalları (Denizci Sindbad'ın 2. ve 5. Yolculuğu); İbn Battuta, Rıhle; Marco Polo.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Roc_(mythology)",
+    "istatistik": {
+      "tur": "Devasa canavar, Tam Nötr",
+      "zs": "15 (doğal zırh)",
+      "cp": "175 (14d12 + 84)",
+      "hiz": "6 m, uçma 30 m",
+      "yetenek": {
+        "guc": 24,
+        "cev": 13,
+        "day": 20,
+        "zek": 4,
+        "bil": 14,
+        "kar": 10
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +5, DAY +9, BİL +6"
+        ],
+        [
+          "Beceriler",
+          "Algı +6"
+        ],
+        [
+          "Duyular",
+          "Pasif Algı 16"
+        ],
+        [
+          "Zorluk",
+          "9 (5.000 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Keskin Göz",
+          "Görme duyusuna dayalı Algı testlerinde avantaj alır."
+        ],
+        [
+          "Yüksekten Bırakma",
+          "Yakaladığı bir yaratığı veya kayayı 18 m'den yüksekten bırakabilir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir gaga ve bir pençe saldırısı yapar."
+        ],
+        [
+          "Gaga",
+          "Yakın dövüş: isabet +11, 3 m. İsabet: 20 (3d8 + 7) delici hasar."
+        ],
+        [
+          "Pençeler",
+          "Yakın dövüş: isabet +11, 3 m. İsabet: 18 (2d10 + 7) kesici hasar ve hedef Büyük veya daha küçükse yakalanır (kurtulma ZD 18)."
+        ],
+        [
+          "Kanat Fırtınası (Yenileme 5–6)",
+          "9 m yarıçapındaki her yaratık ZD 17 Güç kurtarma atışı yapar; başarısız olanlar 18 (4d8) ezici hasar alır, 6 m itilir ve yere serilir."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "shahbaz",
+    "ad": "Şahbaz",
+    "mitoloji": "Pers",
+    "cevre": "Dağ",
+    "ozet": "Ahameniş sancaklarına işlenen, zafer ve ilahi meşruiyetin (Hvarenah) taşıyıcısı kutsal kraliyet şahini.",
+    "hikaye": [
+      "Avesta'daki zafer tanrısı Verethragna'nın kuş biçimi Vāraghna'dan gelen Şahbaz (\"Kraliyet Şahini\"), antik İran'da ilahi bahtın (Hvarenah / Fer) koruyucusu sayılır. Büyük Kiros'un sancağında kanatlarını açmış altın bir şahin olarak taşındığı anlatılır.",
+      "İnanışa göre Şahbaz yalnızca adil ve sözüne sadık hükümdarların omzuna konar; bir tiranın veya yalancının eline konmayı reddedip göğe yükselir. Yüksek dağ kalelerinin üzerinde süzüldüğünde karanlık büyüleri dağıttığı söylenir."
+    ],
+    "kancalar": [
+      "Taht varisi için yapılan törende kutsal Şahbaz, prensin değil nöbetçi bir askerin omzuna kondu; sarayda fırtına kopmak üzere.",
+      "Dağ kalesini kuşatan karanlık büyücü, önce gökte süzülen Şahbaz'ı ağla yakalamak için avcılar gönderdi.",
+      "Şahbaz'ın kılavuzluk ettiği grup, kar fırtınasında gömülü eski bir Ahameniş sığınağını buluyor."
+    ],
+    "kaynak": "Avesta (Bahram Yaşt / Yaşt 14 — Vāraghna); Ksenophon, Kyroupaideia (VII.1.4).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Shahbaz_(bird)",
+    "istatistik": {
+      "tur": "Büyük göksel, Kuralcı İyi",
+      "zs": "15",
+      "cp": "75 (10d10 + 20)",
+      "hiz": "6 m, uçma 27 m",
+      "yetenek": {
+        "guc": 17,
+        "cev": 18,
+        "day": 14,
+        "zek": 12,
+        "bil": 16,
+        "kar": 15
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +6, BİL +5"
+        ],
+        [
+          "Beceriler",
+          "Algı +7, Sezgi +5"
+        ],
+        [
+          "Hasar Direnci",
+          "Işıldayan, Ateş"
+        ],
+        [
+          "Duyular",
+          "Pasif Algı 17"
+        ],
+        [
+          "Diller",
+          "Göksel ve Ortak Dil anlar"
+        ],
+        [
+          "Zorluk",
+          "4 (1.100 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Hvarenah Işıltısı",
+          "Şahbaz'ın 6 m içindeki dostlar korku durumuna karşı kurtarma atışlarında avantaj alır."
+        ],
+        [
+          "Yıldırım Dalışı",
+          "En az 9 m dalış yapıp pençeyle vurursa 10 (3d6) ek ışıldayan hasar verir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir gaga ve bir pençe saldırısı yapar."
+        ],
+        [
+          "Gaga",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 11 (2d6 + 4) delici hasar."
+        ],
+        [
+          "Altın Pençe",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 13 (2d8 + 4) kesici hasar."
+        ],
+        [
+          "Zafer Çığlığı (1/Kısa Dinlenme)",
+          "18 m içindeki seçili düşmanlar ZD 14 Bilgelik kurtarma atışı yapmazsa 1 tur kör olur; aynı alandaki dostlar bir sonraki saldırılarında avantaj kazanır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "kukulkan",
+    "ad": "Kukulkan",
+    "mitoloji": "Maya",
+    "cevre": "Orman ve Doğa",
+    "ozet": "Ekinokslarda piramit basamaklarından gölge olarak inen, rüzgârı ve suyu yöneten tüylü gök yılanı.",
+    "hikaye": [
+      "Yucatán Mayalarının Kukulkan, Kiçe Mayalarının Popol Vuh'ta Q'uq'umatz adıyla andığı Tüylü Yılan, yaratılışın başlangıcında gök ile suyun üzerinde süzülüp insanı mısırdan yoğuran bilge yaratıcı güçtür. Aztek geleneğindeki Quetzalcoatl ile aynı Mezoamerika kökünden gelir.",
+      "Chichén Itzá'daki El Castillo piramidinde ilkbahar ve sonbahar ekinokslarında güneş ışığı merdiven korkuluğunda kıvrılan bir yılan gölgesi çizer; bu gölge tabandaki taş yılan başına kavuştuğunda yağmur ve bereket döneminin başladığına inanılır."
+    ],
+    "kancalar": [
+      "Ekinoks günü yaklaşırken piramidin taş yılan başı çatladı; gölge merdivenden indiğinde canlı bir rüzgâr ve şimşek fırtınası koptu.",
+      "Kukulkan'ın tapınak hazinesinden çalınan yeşil yeşim maskeyi geri götürmezlerse kuraklık tüm ormanı yakacak.",
+      "Yaşlı bir Maya kâhini, Kukulkan'ın elçisiyle konuşabilmek için grubu cenote (yeraltı obruğu) tapınağına indiriyor."
+    ],
+    "kaynak": "Popol Vuh (Q'uq'umatz); Chilam Balam kitapları; Chichén Itzá ikonografisi.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Kukulkan",
+    "istatistik": {
+      "tur": "Devasa göksel, Kuralcı İyi",
+      "zs": "18 (doğal zırh)",
+      "cp": "199 (19d12 + 76)",
+      "hiz": "12 m, uçma 24 m, yüzme 15 m",
+      "yetenek": {
+        "guc": 21,
+        "cev": 16,
+        "day": 18,
+        "zek": 18,
+        "bil": 20,
+        "kar": 20
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +7, DAY +8, BİL +9, KAR +9"
+        ],
+        [
+          "Beceriler",
+          "Algı +9, Sezgi +9, Tarih +8"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Yıldırım, Zehir"
+        ],
+        [
+          "Hasar Direnci",
+          "Işıldayan, Gök Gürültüsü"
+        ],
+        [
+          "Duyular",
+          "Gerçek görüş 36 m, Pasif Algı 19"
+        ],
+        [
+          "Diller",
+          "Tüm diller (telepati 36 m)"
+        ],
+        [
+          "Zorluk",
+          "12 (8.400 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Ekinoks Rüzgârı",
+          "Kukulkan'ın 9 m çevresinde menzilli sıradan silah saldırıları dezavantajlıdır."
+        ],
+        [
+          "Büyü Direnci",
+          "Büyülere karşı kurtarma atışlarında avantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir ısırık ve bir kıvrılma veya iki Gök Şimşeği saldırısı yapar."
+        ],
+        [
+          "Isırık",
+          "Yakın dövüş: isabet +9, 3 m. İsabet: 18 (3d8 + 5) delici + 9 (2d8) ışıldayan hasar."
+        ],
+        [
+          "Kıvrılma",
+          "Yakın dövüş: isabet +9, 4,5 m. İsabet: 16 (2d10 + 5) ezici hasar ve hedef yakalanır (kurtulma ZD 17)."
+        ],
+        [
+          "Kasırga Nefesi (Yenileme 5–6)",
+          "18 m koni, ZD 17 Çeviklik kurtarma atışı: başarısız olanlar 45 (10d8) yıldırım hasarı alır ve 6 m itilir (başarılıysa yarı hasar)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "ah-puch",
+    "ad": "Ah Puch",
+    "mitoloji": "Maya",
+    "cevre": "Yeraltı ve Harabe",
+    "ozet": "Xibalba'nın en karanlık katı Metnal'da hüküm süren, çıngıraklı kemik yakalı ve baykuş habercili ölüm beyi.",
+    "hikaye": [
+      "Dresden Kodeksi'nde iskelet gövdeli, çürümüş lekeli ve boynunda çıngıraklar taşıyan bir figür olarak çizilen Ah Puch (Yum Cimil veya Popol Vuh'taki Hun-Came), Maya yeraltı dünyası Xibalba'nın efendisidir. Yanında uğursuz baykuşlar ve kara köpekler dolaşır.",
+      "İnanışa göre hasta bir insanın evinin etrafında gece baykuş öterse Ah Puch eşiğe gelmiş demektir; yeraltına inen kahramanlar ancak zekâ ve aldatmacayla onun sınavlarından sağ çıkabilir."
+    ],
+    "kancalar": [
+      "Kasaba mezarlığında her gece kemik çıngırakları şıngırdıyor; hastalar yataklarından kalkıp ormandaki eski obruğa doğru yürüyor.",
+      "İki kardeş, ölen babalarının ruhunu Xibalba'dan kurtarmak için meşhur top oyununu Ah Puch'un elçisine karşı oynamaya hazırlanıyor.",
+      "Bir mezar soyguncusu, çıngıraklı bir yeşim kolye getirdi; o günden beri evinin çatısından üç baykuş ayrılmıyor."
+    ],
+    "kaynak": "Dresden Kodeksi (Tanrı A); Popol Vuh (Xibalba Beyleri).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Ah_Puch",
+    "istatistik": {
+      "tur": "Büyük ölümsüz, Kuralcı Kötü",
+      "zs": "17 (kemik zırh)",
+      "cp": "161 (17d10 + 68)",
+      "hiz": "9 m, uçma 9 m (süzülme)",
+      "yetenek": {
+        "guc": 18,
+        "cev": 14,
+        "day": 18,
+        "zek": 16,
+        "bil": 17,
+        "kar": 18
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "DAY +8, BİL +7, KAR +8"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Nekrotik, Zehir"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Büyülenmiş, Yorgunluk, Korkmuş, Zehirlenmiş"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 13"
+        ],
+        [
+          "Diller",
+          "Ortak Dil ve kadim yeraltı dilleri"
+        ],
+        [
+          "Zorluk",
+          "10 (5.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Ölüm Çıngırağı",
+          "Ah Puch hareket ettiğinde 9 m içindeki düşmanlar ölüm kurtarma atışlarında dezavantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "İki Obsidyen Bıçak veya iki Metnal Dokunuşu saldırısı yapar."
+        ],
+        [
+          "Obsidyen Bıçak",
+          "Yakın dövüş: isabet +8, 3 m. İsabet: 15 (2d10 + 4) kesici + 11 (2d10) nekrotik hasar."
+        ],
+        [
+          "Metnal Dokunuşu",
+          "Menzilli büyü saldırısı: isabet +8, 24 m. İsabet: 22 (4d10) nekrotik hasar ve hedef 1 tur can yenileyemez."
+        ],
+        [
+          "Baykuş Çığlığı (Yenileme 5–6)",
+          "18 m içindeki düşmanlar ZD 16 Dayanıklılık kurtarma atışı yapar; başarısız olanlar 31 (7d8) nekrotik hasar alır ve 1 tur korkar (başarılıysa yarı hasar)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "chaac",
+    "ad": "Chaac",
+    "mitoloji": "Maya",
+    "cevre": "Orman ve Doğa",
+    "ozet": "Yeşim şimşek baltasıyla bulutları yarıp Yucatán obruklarına ve mısır tarlalarına yağmur indiren fırtına ruhu.",
+    "hikaye": [
+      "Dresden ve Madrid kodekslerinde uzun kıvrık burunlu, elinde parlayan bir şimşek baltası veya yılan tutan Chaac, Maya dünyasının yağmur, şimşek ve tarım tanrısıdır. Dört ana yöne karşılık gelen dört ayrı renkteki (kırmızı, beyaz, siyah, sarı) yön görünümüyle de anılır.",
+      "Kurak mevsimlerde rahipler cenote kıyılarında tütsü yakıp ona seslenir; Chaac baltasını bulutlara vurduğunda gök gürler, yağmur başlar ve kurbağalar koro hâlinde öter."
+    ],
+    "kancalar": [
+      "Aylardır tek damla yağmur düşmedi; köy şamanı, Chaac'ın dört yön sunağından birindeki yeşim baltanın çalındığını söylüyor.",
+      "Orman ortasındaki kutsal obrukta şiddetli şimşekler durmaksızın suya çakıyor; içeride öfkeli bir Chaac tecellisi nöbet tutuyor.",
+      "Mısır hasadını kurtarmak için grup, dört ayrı yöndeki taş stelleri tek bir fırtına gecesinde etkinleştirmek zorunda."
+    ],
+    "kaynak": "Dresden ve Madrid Kodeksleri (Tanrı B); Yucatán Maya yağmur törenleri (Ch'a Cháak).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Chaac",
+    "istatistik": {
+      "tur": "Büyük element, Tam Nötr",
+      "zs": "17 (doğal zırh)",
+      "cp": "152 (16d10 + 64)",
+      "hiz": "12 m, uçma 15 m, yüzme 15 m",
+      "yetenek": {
+        "guc": 20,
+        "cev": 14,
+        "day": 18,
+        "zek": 13,
+        "bil": 18,
+        "kar": 16
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +9, DAY +8, BİL +8"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Yıldırım, Gök Gürültüsü"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 14"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Hava Dili, Su Dili"
+        ],
+        [
+          "Zorluk",
+          "9 (5.000 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Sağanak Örtüsü",
+          "Chaac'ın 18 m çevresinde sağanak yağmur yağar; açık alevler söner ve ateş hasarı yarıya iner."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Chaac iki Şimşek Baltası saldırısı yapar."
+        ],
+        [
+          "Şimşek Baltası",
+          "Yakın dövüş: isabet +9, 3 m. İsabet: 16 (2d10 + 5) kesici + 9 (2d8) yıldırım hasarı."
+        ],
+        [
+          "Bulut Yaran (Yenileme 5–6)",
+          "36 m içinde 6 m yarıçaplı alana şimşek indirir; ZD 16 Çeviklik kurtarma atışı, başarısız olanlar 36 (8d8) yıldırım hasarı alır ve 1 tur sağır kalır (başarılıysa yarı hasar)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "wayob",
+    "ad": "Wayob",
+    "mitoloji": "Maya",
+    "cevre": "Yerleşim ve Gece",
+    "ozet": "Klasik Maya seramiklerinde geceleri uykudaki şamanlardan ayrılıp hayvan kılığında gezen düş ve hastalık ruhu.",
+    "hikaye": [
+      "Klasik Dönem Maya yazıtlarının Stephen Houston ve David Stuart tarafından çözülmesiyle ortaya çıkan Wayob (tekili way), \"uyku\" ve \"düş görmek\" kökünden gelir. Her güçlü hükümdarın ya da büyücünün gece bedeninden ayrılıp alevli jaguar, iskelet geyik ya da dev ateş böceği kılığında dolaşan bir düş eşlikçisi vardır.",
+      "Wayob savaş alanlarında ve gece sokaklarında rakiplerin uykusuna hastalık veya kâbus taşımak için gönderilir; ancak düş ruhu yaralanırsa, uzakta uyuyan insan sahibi de aynı yarayı bedeninde hisseder."
+    ],
+    "kancalar": [
+      "İki rakip kent beyi barış görüşmesindeyken her gece saray koridorlarında alev gözlü bir geyik gölgesi dolaşıyor ve muhafızlar ateşlenip yatıyor.",
+      "Bir şifacı, köyü saran uyku hastalığını bitirmek için Wayob'u öldürmeden izleyip uyuyan sahibini bulmalarını istiyor.",
+      "Grup gece kampında garip bir ateş böceği sürüsüyle karşılaştı; biri öldürüldüğünde kamptaki rehberin elinde yanık izi belirdi."
+    ],
+    "kaynak": "Klasik Maya seramik yazıtları; Stephen Houston & David Stuart, The Way Glyph (1989).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Wayob",
+    "istatistik": {
+      "tur": "Orta boy peri, Kaotik Nötr",
+      "zs": "14",
+      "cp": "71 (11d8 + 22)",
+      "hiz": "12 m, uçma 12 m (süzülme)",
+      "yetenek": {
+        "guc": 12,
+        "cev": 17,
+        "day": 14,
+        "zek": 13,
+        "bil": 16,
+        "kar": 15
+      },
+      "satirlar": [
+        [
+          "Beceriler",
+          "Gizlilik +7, Algı +5"
+        ],
+        [
+          "Hasar Direnci",
+          "Nekrotik, Psişik; büyülü olmayan silahlardan gelen ezici, delici, kesici"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 15"
+        ],
+        [
+          "Diller",
+          "Sahibinin bildiği diller (telepati 18 m)"
+        ],
+        [
+          "Zorluk",
+          "4 (1.100 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Düş Biçimi",
+          "Wayob bir eylemle alevli jaguar, iskelet geyik veya duman baykuşu görünümüne bürünebilir; istatistikleri korunur."
+        ],
+        [
+          "Ruh Bağı",
+          "Wayob 0 CP'ye düştüğünde yok olmaz, duman gibi dağılıp uyuyan sahibine döner ve sahibi 1 seviye yorgunluk alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "İki Düş Pençesi saldırısı yapar."
+        ],
+        [
+          "Düş Pençesi",
+          "Yakın dövüş: isabet +5, 1,5 m. İsabet: 12 (2d8 + 3) psişik hasar."
+        ],
+        [
+          "Humma Soluğu (Yenileme 5–6)",
+          "9 m içindeki bir yaratık ZD 14 Dayanıklılık kurtarma atışı yapar; başarısız olursa 18 (4d8) nekrotik hasar alır ve 1 dakika boyunca zehirlenir."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "cabracan",
+    "ad": "Cabracán",
+    "mitoloji": "Maya",
+    "cevre": "Dağ",
+    "ozet": "Ayak darbesiyle dağları yıkan, Popol Vuh'ta kibirli Vucub Caquix'in deprem yaratan dev oğlu.",
+    "hikaye": [
+      "Kiçe Maya destanı Popol Vuh'ta Cabracán (\"İki Ayak\" ya da \"Deprem\"), kendini güneş sanan kibirli dev Vucub Caquix'in küçük oğludur. Ağabeyi Zipacna dağları yükseltirken Cabracán tek bir ayak vuruşuyla koca zirveleri yerle bir etmekle övünür.",
+      "Kahraman İkizler Hunahpu ve Xbalanque, onu kaba kuvvetle yenemeyeceklerini bilerek tuzak kurar: doğuda göğe değen bir dağ olduğunu söyleyip yolda ona alçı ve toprakla ovulmuş kızarmış bir kuş yedirirler. Gücü çekilen Cabracán toprağa bağlanıp gömülür."
+    ],
+    "kancalar": [
+      "Maden kasabasındaki sarsıntılar her akşam tam gün batımında artıyor; dağın eteklerinde dev ayak izleri ve devrilmiş çamlar var.",
+      "Bir kâhin, Cabracán'ı savaşla değil, Popol Vuh'taki gibi alçı taşı ve ateşle hazırlanan bir şölen hilesiyle durdurabileceklerini söylüyor.",
+      "Depremle açılan eski bir yarıkta, toprağın altında hâlâ nefes alan dev bir siluetin parmakları göründü."
+    ],
+    "kaynak": "Popol Vuh (Bölüm I — Kahraman İkizler ve Cabracán).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Cabrakan",
+    "istatistik": {
+      "tur": "Devasa dev, Kaotik Kötü",
+      "zs": "16 (doğal zırh)",
+      "cp": "161 (14d12 + 70)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 24,
+        "cev": 9,
+        "day": 21,
+        "zek": 8,
+        "bil": 10,
+        "kar": 12
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +10, DAY +8"
+        ],
+        [
+          "Hasar Direnci",
+          "Ezici (büyülü olmayan)"
+        ],
+        [
+          "Duyular",
+          "Sarsıntı algısı 18 m, Pasif Algı 10"
+        ],
+        [
+          "Diller",
+          "Devce, Ortak Dil"
+        ],
+        [
+          "Zorluk",
+          "8 (3.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Kuşatma Devi",
+          "Cabracán yapılara ve taş engellere çift hasar verir."
+        ],
+        [
+          "Alçı Zaafı",
+          "Alçı veya kutsal kil karıştırılmış yiyecek tükettiğinde 1 saat boyunca Güç puanı 14'e düşer ve Deprem Vuruşu kullanamaz."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Cabracán iki Yumruk saldırısı yapar."
+        ],
+        [
+          "Yumruk",
+          "Yakın dövüş: isabet +10, 3 m. İsabet: 20 (3d8 + 7) ezici hasar."
+        ],
+        [
+          "Deprem Vuruşu (Yenileme 5–6)",
+          "Cabracán ayağını yere vurur; 9 m yarıçapındaki tüm yerdeki yaratıklar ZD 16 Çeviklik kurtarma atışı yapar, başarısız olanlar 28 (8d6) ezici hasar alır ve yere serilir (başarılıysa yarı hasar), alan zorlu araziye döner."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "xolotl",
+    "ad": "Xolotl",
+    "mitoloji": "Aztek",
+    "cevre": "Yeraltı ve Harabe",
+    "ozet": "Güneşe gece boyunca Mictlan'da eşlik eden, şimşek ve ikizlerin koruyucusu köpek başlı rehber.",
+    "hikaye": [
+      "Aztek mitolojisinde Quetzalcoatl'ın ikiz kardeşi olan Xolotl, genellikle tüysüz Meksika köpeği (xoloitzcuintli) başlı, geriye dönük ayaklı ve elinde şimşek tutan bir figür olarak çizilir. Akşam yıldızı Venüs'ü temsil eder ve her gece güneş yeraltı diyarı Mictlan'dan geçerken ona bekçilik eder.",
+      "Beşinci Güneş'in yaratılışında kurban edilmekten korkan Xolotl önce çift gövdeli mısır sapına, sonra agave bitkisine, en sonunda da suda yaşayan axolotl semenderine dönüşerek saklanmaya çalışır."
+    ],
+    "kancalar": [
+      "Bir tüysüz kara köpek, mezarlık kapısında gruba katılıp Mictlan'a açılan geçitteki tuzakları sessizce işaret ediyor; ama karşılığında gölgelerinden bir parça istiyor.",
+      "Güneş tutulması sırasında sönen tapınak ateşini yeniden yakmak için Xolotl'un şimşek kıvılcımına ihtiyaç var.",
+      "Göl kıyısında yakalanan parlak bir semender aslında kılık değiştirmiş bir Xolotl elçisi; onu avlayan büyücü peşinde."
+    ],
+    "kaynak": "Codex Borgia; Bernardino de Sahagún, Florentine Codex (Kitap VII).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Xolotl",
+    "istatistik": {
+      "tur": "Büyük göksel, Kaotik Nötr",
+      "zs": "17 (doğal zırh)",
+      "cp": "153 (18d10 + 54)",
+      "hiz": "15 m, yüzme 12 m",
+      "yetenek": {
+        "guc": 19,
+        "cev": 18,
+        "day": 17,
+        "zek": 15,
+        "bil": 18,
+        "kar": 16
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +8, DAY +7, BİL +8"
+        ],
+        [
+          "Beceriler",
+          "Algı +8, Gizlilik +8"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Yıldırım, Ateş"
+        ],
+        [
+          "Hasar Direnci",
+          "Nekrotik"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 18"
+        ],
+        [
+          "Diller",
+          "Göksel, Ortak Dil"
+        ],
+        [
+          "Zorluk",
+          "9 (5.000 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Üç Dönüşüm",
+          "Xolotl ek eylemle iri bir köpeğe, hızlı bir su semenderine (axolotl) veya normal biçimine dönebilir."
+        ],
+        [
+          "Mictlan Rehberi",
+          "Ölümsüz yaratıklar Xolotl'a karşı saldırılarda dezavantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "İki Şimşek Pençesi veya bir Isırık ve bir Akşam Yıldızı Oku saldırısı yapar."
+        ],
+        [
+          "Şimşek Pençesi",
+          "Yakın dövüş: isabet +8, 1,5 m. İsabet: 13 (2d8 + 4) kesici + 9 (2d8) yıldırım hasarı."
+        ],
+        [
+          "Akşam Yıldızı Oku",
+          "Menzilli büyü saldırısı: isabet +8, 36 m. İsabet: 22 (4d10) yıldırım hasarı."
+        ],
+        [
+          "Güneş Geçidi (Yenileme 5–6)",
+          "18 m çizgi boyunca şimşek ve alev hattı çizer; ZD 16 Çeviklik kurtarma atışı, başarısız olanlar 36 (8d8) yıldırım hasarı alır ve Xolotl hattın ucuna ışınlanır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "nagual",
+    "ad": "Nagual",
+    "mitoloji": "Aztek",
+    "cevre": "Orman",
+    "ozet": "Doğum gününe bağlı ruh hayvanına dönüşerek geceleri dağlarda ve köy sokaklarında gezen Mezoamerika şekil değiştiricisi.",
+    "hikaye": [
+      "Nahuatl dilinde nahualli sözcüğünden gelen Nagual, yalnızca bir hayvan ruhu değil, bilinçli olarak jaguar, kartal, çakal ya da baykuş bedenine bürünebilen bilge ya da korkulan bir şamandır. Bernardino de Sahagún'un Florentine Codex kayıtlarında hem halkı koruyan hem de düşmanlarına gece pusu kuran nagual'lardan söz edilir.",
+      "Köylüler, bir Nagual'ın hayvan biçiminde aldığı yaranın ertesi sabah insan bedeninde aynen belirdiğine inanır; bu yüzden gece yarısı gözleri kor gibi parlayan bir çakala taş atmadan önce iki kez düşünülür."
+    ],
+    "kancalar": [
+      "Kasabanın saygın otacısı her dolunay ertesi yeni pençe izleriyle uyanıyor; aynı gecelerde haydut kamplarını gizemli bir kara jaguar basıyor.",
+      "Bir kervan koruyucusu gece ateşinin başında dev bir baykuşu okla yaraladı; ertesi gün hancının sol omzu sargılı çıktı.",
+      "Sınır köyünü tehdit eden bir laneti çözmek için grup, ormanda yaşayan yaşlı bir Nagual'ın güvenini kazanmak zorunda."
+    ],
+    "kaynak": "Bernardino de Sahagún, Florentine Codex (Kitap X); Mezoamerika sözlü folkloru.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Nagual",
+    "istatistik": {
+      "tur": "Orta boy insansı (şekil değiştirici), Tam Nötr",
+      "zs": "15 (doğal çeviklik)",
+      "cp": "91 (14d8 + 28)",
+      "hiz": "12 m (jaguar biçiminde 15 m, baykuş biçiminde uçma 18 m)",
+      "yetenek": {
+        "guc": 16,
+        "cev": 18,
+        "day": 15,
+        "zek": 13,
+        "bil": 18,
+        "kar": 14
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +7, BİL +7"
+        ],
+        [
+          "Beceriler",
+          "Algı +7, Gizlilik +7, Doğa +4"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 17"
+        ],
+        [
+          "Diller",
+          "Ortak Dil ve hayvanlarla anlaşma"
+        ],
+        [
+          "Zorluk",
+          "5 (1.800 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Gece Dönüşümü",
+          "Nagual ek eylemle insan, kara jaguar veya dev baykuş biçimine geçebilir; can puanı ve ekipmanı dönüşümde korunur."
+        ],
+        [
+          "Sıçrama (Jaguar Biçimi)",
+          "En az 6 m koşup pençeyle vurursa hedef ZD 14 Güç kurtarma atışı yapmazsa yere serilir ve Nagual ek eylemle bir ısırık yapabilir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "İki Obsidyen Hançer (insan) veya iki Pençe (hayvan) saldırısı yapar."
+        ],
+        [
+          "Obsidyen Hançer / Pençe",
+          "Yakın dövüş: isabet +7, 1,5 m. İsabet: 13 (2d8 + 4) kesici hasar."
+        ],
+        [
+          "Sis Örtüsü (1/Kısa Dinlenme)",
+          "9 m yarıçaplı yoğun gece sisi çağırır; Nagual bu sisin içini net görür ve 1 dakika boyunca avantajla saklanır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "tlaltecuhtli",
+    "ad": "Tlaltecuhtli",
+    "mitoloji": "Aztek",
+    "cevre": "Yeraltı ve Harabe",
+    "ozet": "Bedeninden yeryüzünün dağları ve vadileri yaratılan, güneş battığında onu yutup şafakta yeniden doğuran timsah yüzlü toprak canavarı.",
+    "hikaye": [
+      "Histoyre du Mechique ve Tenochtitlan'daki Templo Mayor'da bulunan devasa pembe andezit monolitte Tlaltecuhtli (\"Yeryüzünün Efendisi\"), çömelmiş, dişli eklemli ve açık ağızlı korkunç bir timsah-kurbağa varlığı olarak betimlenir.",
+      "Quetzalcoatl ile Tezcatlipoca, ilksel suların üzerinde yüzen bu dev canavarı ikiye ayırarak yarısından yeryüzünü, yarısından göğü kurar. Parçalanışının acısı dinmeyen Tlaltecuhtli geceleri ağlar; ölüleri yutar ve her akşam güneşin son ışığını içine çeker."
+    ],
+    "kancalar": [
+      "Eski tapınağın altındaki kazıda dev bir taş monolit açığa çıktı; güneş battığında taşın çatlaklarından ağır bir inilti ve toprak sarsıntısı yükseliyor.",
+      "Toprak kaymasıyla yutulan kervan, aslında Tlaltecuhtli'nin yeraltı mağarasındaki dev taş çenesinin içine düştü.",
+      "Bir deprem tarikatı, şehrin altındaki kadim toprak ruhunu yatıştırmak yerine uyandırmaya çalışıyor."
+    ],
+    "kaynak": "Histoyre du Mechique; Templo Mayor Tlaltecuhtli monoliti (Meksiko Ulusal Müzesi).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Tlaltecuhtli",
+    "istatistik": {
+      "tur": "Devasa element, Kaotik Nötr",
+      "zs": "18 (taş kabuk)",
+      "cp": "195 (17d12 + 85)",
+      "hiz": "9 m, kazma 12 m",
+      "yetenek": {
+        "guc": 24,
+        "cev": 8,
+        "day": 21,
+        "zek": 11,
+        "bil": 15,
+        "kar": 14
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +11, DAY +9, BİL +6"
+        ],
+        [
+          "Hasar Direnci",
+          "Asit, Soğuk; büyülü olmayan silahlardan gelen ezici, delici, kesici"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Taşlaşmış, Yere Serilmiş"
+        ],
+        [
+          "Duyular",
+          "Sarsıntı algısı 36 m, Karanlık görüş 36 m, Pasif Algı 12"
+        ],
+        [
+          "Diller",
+          "Toprak Dili, Ortak Dil"
+        ],
+        [
+          "Zorluk",
+          "11 (7.200 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Toprakta Süzülme",
+          "Tlaltecuhtli işlenmemiş toprak ve taşın içinden iz bırakmadan geçebilir."
+        ],
+        [
+          "Dişli Eklemler",
+          "Tlaltecuhtli'yi yakalayan veya ona 1,5 m'den silahsız vuran yaratık 7 (2d6) kesici hasar alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir Çene ve iki Kaya Pençesi saldırısı yapar."
+        ],
+        [
+          "Yeryüzü Çenesi",
+          "Yakın dövüş: isabet +11, 3 m. İsabet: 23 (3d10 + 7) delici hasar; hedef Büyük veya küçükse yakalanır (kurtulma ZD 18)."
+        ],
+        [
+          "Kaya Pençesi",
+          "Yakın dövüş: isabet +11, 3 m. İsabet: 16 (2d8 + 7) kesici hasar."
+        ],
+        [
+          "Yarık Açma (Yenileme 5–6)",
+          "15 m çizgi boyunca zemin yarılır; ZD 17 Çeviklik kurtarma atışı, başarısız olanlar 36 (8d8) ezici hasar alır ve yarığa düşüp kısıtlanır (kurtulma ZD 17 Güç)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "cihuateteo",
+    "ad": "Cihuateteo",
+    "mitoloji": "Aztek",
+    "cevre": "Yerleşim ve Gece",
+    "ozet": "Doğumda can verip savaşçı onuruyla batı göğüne yükselen, belirli gecelerde kavşaklara inen tebeşir yüzlü ruhlar.",
+    "hikaye": [
+      "Aztek inancında doğum yaparken ölen kadınlar, savaş meydanında düşen askerlerle eş tutulur ve \"kutsal kadınlar\" (Cihuateteo) adıyla güneşin öğleden akşama kadar batıya yolculuğuna eşlik ederler. Codex Borgia'da yüzleri beyaz tebeşirle boyalı, pençeli ve kurukafa etekli betimlenirler.",
+      "Kutsal takvimin beş uğursuz gününde yeryüzüne inip dört yol kavşaklarında nöbet tutarlar; o gecelerde yolunu şaşıranları korkutup felç edebilecekleri için kavşaklara küçük sunaklar dikilir."
+    ],
+    "kancalar": [
+      "Takvimdeki beş uğursuz günden biri geldi; dört yol ağzındaki sunak yıkıldığı için gece yola çıkan iki haberci donup kalmış hâlde bulundu.",
+      "Bir ebe, kavşakta beliren Cihuateteo'nun öfkesini dindirmek için kayıp bir obsidyen tılsımı gün batımından önce yerine koymak istiyor.",
+      "Grup bir baskından kaçarken yalnızca batı kavşağından geçebilir; orada bekleyen üç beyaz yüzlü ruh onlara bir yemin şartı koşuyor."
+    ],
+    "kaynak": "Codex Borgia; Bernardino de Sahagún, Florentine Codex (Kitap I ve VI).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Cihuateteo",
+    "istatistik": {
+      "tur": "Orta boy ölümsüz, Kaotik Nötr",
+      "zs": "15",
+      "cp": "82 (11d8 + 33)",
+      "hiz": "9 m, uçma 12 m (süzülme)",
+      "yetenek": {
+        "guc": 14,
+        "cev": 17,
+        "day": 16,
+        "zek": 12,
+        "bil": 15,
+        "kar": 17
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +6, BİL +5, KAR +6"
+        ],
+        [
+          "Hasar Direnci",
+          "Soğuk, Nekrotik; büyülü olmayan silahlardan gelen ezici, delici, kesici"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Büyülenmiş, Yorgunluk, Korkmuş, Zehirlenmiş"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 12"
+        ],
+        [
+          "Diller",
+          "Ortak Dil"
+        ],
+        [
+          "Zorluk",
+          "5 (1.800 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Kavşak Nöbeti",
+          "Dört yol ağzında veya gece yarısı saldırı atışlarında avantaj alır."
+        ],
+        [
+          "Güneşin Eşlikçisi",
+          "Doğrudan güneş ışığında yok olmaz; ancak gündüz saatlerinde saldırmaz ve barışçıl kalır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "İki Kartal Pençesi saldırısı yapar."
+        ],
+        [
+          "Kartal Pençesi",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 12 (2d8 + 3) kesici + 7 (2d6) nekrotik hasar."
+        ],
+        [
+          "Kavşak Feryadı (Yenileme 5–6)",
+          "9 m içindeki düşmanlar ZD 14 Bilgelik kurtarma atışı yapar; başarısız olanlar 22 (5d8) psişik hasar alır ve 1 tur felç olur (başarılıysa yarı hasar)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "xiuhcoatl",
+    "ad": "Xiuhcoatl",
+    "mitoloji": "Aztek",
+    "cevre": "Çöl ve Vaha",
+    "ozet": "Savaş tanrısı Huitzilopochtli'nin elinde yıldırım gibi savurduğu, turkuaz pullu ve yanan kuyruklu ateş yılanı.",
+    "hikaye": [
+      "Nahuatl dilinde \"Turkuaz Yılan\" ya da \"Ateş Yılanı\" anlamına gelen Xiuhcoatl, Aztek güneş taşı (Piedra del Sol) çevresini kuşatan iki kutsal yılandan biridir. Kurak mevsimin yakıcı güneşini ve gökten inen alevli ışını temsil eder.",
+      "Coatepec Tepesi söylencesinde Huitzilopochtli, doğar doğmaz düşmanlarını geri püskürtmek için Xiuhcoatl'ı canlı bir ateş silahı gibi kuşanır; yılanın kavurucu izi dokunduğu taşı bile cama çevirir."
+    ],
+    "kancalar": [
+      "Çöl tapınağının mühürlü odasında turkuaz taşlarla bezeli bir asa bulundu; dokunulduğu anda canlı bir ateş yılanına dönüşüp dışarı fırladı.",
+      "Kuraklığın kavurduğu vadiye her öğle vakti tepeden parlak turkuaz bir alev çizgisi iniyor.",
+      "Bir güneş rahibi, Xiuhcoatl'ı yatıştırmak için gruptan soğuk dağ pınarından su ve obsidyen ayna getirmesini istiyor."
+    ],
+    "kaynak": "Aztek Güneş Taşı (Piedra del Sol); Bernardino de Sahagún, Florentine Codex (Kitap III).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Xiuhcoatl",
+    "istatistik": {
+      "tur": "Büyük element, Kuralcı Nötr",
+      "zs": "17 (turkuaz pullar)",
+      "cp": "136 (16d10 + 48)",
+      "hiz": "12 m, uçma 18 m",
+      "yetenek": {
+        "guc": 19,
+        "cev": 17,
+        "day": 17,
+        "zek": 10,
+        "bil": 14,
+        "kar": 15
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +6, DAY +6"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Ateş, Zehir"
+        ],
+        [
+          "Hasar Zayıflığı",
+          "Soğuk"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 12"
+        ],
+        [
+          "Diller",
+          "Ateş Dili"
+        ],
+        [
+          "Zorluk",
+          "8 (3.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Kavurucu Pullar",
+          "Xiuhcoatl'a 1,5 m'den dokunan veya yakın dövüşte vuran yaratık 7 (2d6) ateş hasarı alır."
+        ],
+        [
+          "Aydınlatma",
+          "12 m parlak ışık ve ek 12 m loş turkuaz ışık yayar."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir Isırık ve bir Kuyruk Kırbacı saldırısı yapar."
+        ],
+        [
+          "Ateş Isırığı",
+          "Yakın dövüş: isabet +7, 3 m. İsabet: 15 (2d10 + 4) delici + 10 (3d6) ateş hasarı."
+        ],
+        [
+          "Kuyruk Kırbacı",
+          "Yakın dövüş: isabet +7, 3 m. İsabet: 13 (2d8 + 4) ezici + 7 (2d6) ateş hasarı."
+        ],
+        [
+          "Güneş Işını (Yenileme 5–6)",
+          "18 m çizgi (1,5 m genişlik), ZD 15 Çeviklik kurtarma atışı: başarısız olanlar 35 (10d6) ateş hasarı alır ve 1 tur kör olur (başarılıysa yarı hasar)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naga",
+    "ad": "Naga",
+    "mitoloji": "Hint",
+    "cevre": "Deniz ve Su",
+    "ozet": "Yeraltı sarayları Patala'da hazine ve kutsal suları koruyan, yarı insan yarı kobra bilge yılan beyi.",
+    "hikaye": [
+      "Mahabharata ve Bhagavata Purana'da Naga'lar, bilge Kaşyapa ile Kadru'nun çocuklarıdır; yeraltı diyarı Patala'da mücevherlerle aydınlanan saraylarda yaşarlar. Başlarının üzerinde kobra başlığı açılır, dilediklerinde tamamen insan ya da dev yılan biçimine girebilirler.",
+      "Nehirlerin, pınarların ve yağmurun koruyucusu sayılırlar; saygı gösterildiğinde bereket ve şifa verir, kutsal suları kirletenlere ya da hazinelerine el uzatanlara ise öldürücü zehirle karşılık verirler."
+    ],
+    "kancalar": [
+      "Eski basamaklı kuyunun suyu aniden zümrüt yeşiline döndü; dipte parlayan bir mücevher gören iki genç hâlâ yukarı çıkmadı.",
+      "Bir nehir prensi, köprüsünün ayaklarını korumak için yeraltındaki Naga beyiyle yaptığı yüz yıllık antlaşmayı yenilemek zorunda.",
+      "Pazarda satılan kobra taşının (Nagamani) gerçek sahibi, insan kılığında kasabaya indi ve taşını gün batımına kadar geri istiyor."
+    ],
+    "kaynak": "Mahabharata (Adi Parva — Astika bölümü); Bhagavata Purana.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/N%C4%81ga",
+    "istatistik": {
+      "tur": "Büyük canavar, Kuralcı Nötr",
+      "zs": "16 (doğal zırh)",
+      "cp": "112 (15d10 + 30)",
+      "hiz": "12 m, yüzme 15 m",
+      "yetenek": {
+        "guc": 18,
+        "cev": 16,
+        "day": 15,
+        "zek": 16,
+        "bil": 17,
+        "kar": 16
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +6, DAY +5, BİL +6, KAR +6"
+        ],
+        [
+          "Beceriler",
+          "Algı +6, Sezgi +6, Tarih +6"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Zehir"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Zehirlenmiş, Büyülenmiş"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 16"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Ejderce, Su Dili"
+        ],
+        [
+          "Zorluk",
+          "6 (2.300 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Amfibi",
+          "Naga hem havada hem su altında nefes alabilir."
+        ],
+        [
+          "Biçim Değiştirme",
+          "Ek eylemle insan görünümüne veya yarı-yılan gerçek biçimine geçebilir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir Isırık ve bir Kıvrılma veya iki Zehirli Tükürük saldırısı yapar."
+        ],
+        [
+          "Zehirli Isırık",
+          "Yakın dövüş: isabet +7, 3 m. İsabet: 13 (2d8 + 4) delici + 10 (3d6) zehir hasarı ve hedef ZD 14 Dayanıklılık kurtarma atışı yapmazsa 1 dakika zehirlenir."
+        ],
+        [
+          "Kıvrılma",
+          "Yakın dövüş: isabet +7, 3 m. İsabet: 15 (2d10 + 4) ezici hasar ve hedef yakalanır (kurtulma ZD 15)."
+        ],
+        [
+          "Zehirli Tükürük",
+          "Menzilli büyü saldırısı: isabet +6, 18 m. İsabet: 18 (4d8) zehir hasarı."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "rakshasa",
+    "ad": "Rakşasa",
+    "mitoloji": "Hint",
+    "cevre": "Yerleşim ve Gece",
+    "ozet": "Ramayana'nın yanılsama ve kılık değiştirme ustası, ters avuçlu ve geceleyin gücü katlanan kurnaz iblisi.",
+    "hikaye": [
+      "Ramayana ve Mahabharata destanlarında Rakşasa'lar, ormanlarda, harabelerde ve krallık saraylarında kılık değiştirerek dolaşan, büyü ve aldatmaca ustası varlıklardır. En ünlüleri Lanka Kralı on başlı Ravana ile savaşçı Ghatotkacha'dır.",
+      "Geceleri güçleri doruğa çıkar; kurbanların güvenini kazanmak için bilge bir keşiş, zengin bir tüccar ya da dost bir asker kılığına girebilirler. Dikkatli gözler onları yalnızca ters duran avuçlarından veya aynada titreyen gölgelerinden tanır."
+    ],
+    "kancalar": [
+      "Sarayın yeni başdanışmanı hiç el sıkışmıyor ve tüm kabullerini gün batımından sonra yapıyor; şehirdeki üç rakip yargıç art arda kayboldu.",
+      "Orman tapınağında konuksever bir keşiş grubu ağırladı; gece yarısı ateş sönünce keşişin gölgesi dev boynuzlu bir siluete döndü.",
+      "Bir demirci, Rakşasa'nın büyü kalkanını delebilen tek kutsanmış gümüş hançeri tamamlamak için son malzemeyi arıyor."
+    ],
+    "kaynak": "Valmiki, Ramayana (Aranya Kanda ve Yuddha Kanda); Mahabharata.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Rakshasa",
+    "istatistik": {
+      "tur": "Orta boy iblis, Kuralcı Kötü",
+      "zs": "16 (doğal zırh)",
+      "cp": "110 (13d8 + 52)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 16,
+        "cev": 16,
+        "day": 18,
+        "zek": 15,
+        "bil": 16,
+        "kar": 19
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +6, BİL +6, KAR +7"
+        ],
+        [
+          "Beceriler",
+          "Aldatma +10, Sezgi +6"
+        ],
+        [
+          "Hasar Direnci",
+          "Büyülü olmayan silahlardan gelen ezici, delici, kesici"
+        ],
+        [
+          "Hasar Zayıflığı",
+          "İyi yönelimli yaratıkların kutsanmış delici silahları"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 13"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Cehennemce"
+        ],
+        [
+          "Zorluk",
+          "7 (2.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Sınırlı Büyü Bağışıklığı",
+          "Rakşasa istemediği sürece 3. seviye ve altı büyülerden etkilenmez; daha yüksek seviye büyülere karşı kurtarma atışlarında avantaj alır."
+        ],
+        [
+          "Kılık Değiştirme",
+          "Ek eylemle herhangi bir insansı görünümüne bürünebilir; yalnızca avuç içleri dikkatli bir İnceleme (ZD 16) ile ele verir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Rakşasa iki Lanetli Pençe saldırısı yapar."
+        ],
+        [
+          "Lanetli Pençe",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 12 (2d8 + 3) kesici + 7 (2d6) psişik hasar; hedef ZD 15 Bilgelik kurtarma atışı yapmazsa bir sonraki uzun dinlenmesinde kâbus görür ve can yenileyemez."
+        ],
+        [
+          "Yanılsama Ağı (Yenileme 5–6)",
+          "18 m içindeki en fazla iki yaratık ZD 15 Bilgelik kurtarma atışı yapar; başarısız olanlar 1 dakika boyunca Rakşasa'yı güvendikleri bir dost sanır (hasar alınca bozulur)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "garuda",
+    "ad": "Garuda",
+    "mitoloji": "Hint",
+    "cevre": "Göksel",
+    "ozet": "Vişnu'nun altın kanatlı bineği, gökyüzünü yaran hızıyla yılanların ve kötülüğün amansız düşmanı güneş kartalı.",
+    "hikaye": [
+      "Mahabharata'nın Adi Parva bölümünde ve Garuda Purana'da anlatılan Garuda, yarı kartal yarı insan biçiminde, altın tüylü ve güneşi andıran parlaklıkta bir göksel varlıktır. Annesi Vinata'yı Naga'ların esaretinden kurtarmak için tanrıların kalesinden ölümsüzlük iksiri Amrita'yı tek başına alıp getirir.",
+      "Kanat çırpışı fırtına koparır, bakışı zehri dağıtır. Hindistan'dan Güneydoğu Asya'ya dek tapınak kapılarında koruyucu olarak betimlenir; yılan soyuyla kadim husumeti sürer."
+    ],
+    "kancalar": [
+      "Zehirli bir Naga tarikatının kuşattığı dağ manastırında rahipler, gökte parlayan altın kanatlı bir elçiyi çağırmak için eski ilahiyi tamamlıyor.",
+      "Garuda'nın düşürdüğü tek bir güneş tüyü, tüm vadiyi saran vebayı iyileştirebilir; fakat tüy sarp bir kanyonda canavarların ortasında.",
+      "İki tarafın savaşını bitirmek için Garuda, grubun ölümsüzlük pınarından tek bir damla bile çalmadan antlaşmayı korumasını şart koşuyor."
+    ],
+    "kaynak": "Mahabharata (Adi Parva — Astika Parva); Garuda Purana.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Garuda",
+    "istatistik": {
+      "tur": "Devasa göksel, Kuralcı İyi",
+      "zs": "17 (doğal zırh)",
+      "cp": "172 (15d12 + 75)",
+      "hiz": "9 m, uçma 30 m",
+      "yetenek": {
+        "guc": 23,
+        "cev": 18,
+        "day": 20,
+        "zek": 14,
+        "bil": 18,
+        "kar": 17
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +8, DAY +9, BİL +8"
+        ],
+        [
+          "Beceriler",
+          "Algı +12, Sezgi +8"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Zehir, Işıldayan"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Zehirlenmiş, Korkmuş"
+        ],
+        [
+          "Duyular",
+          "Gerçek görüş 36 m, Pasif Algı 22"
+        ],
+        [
+          "Diller",
+          "Göksel, Ortak Dil"
+        ],
+        [
+          "Zorluk",
+          "10 (5.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Yılan Avcısı",
+          "Garuda yılan ve sürüngen türü yaratıklara (Naga dahil) yaptığı saldırılarda avantaj alır ve 7 (2d6) ek ışıldayan hasar verir."
+        ],
+        [
+          "Güneş Dalışı",
+          "En az 9 m dalış yapıp pençeyle vurursa hedef ZD 18 Güç kurtarma atışı yapmazsa yere serilir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir Gaga ve iki Altın Pençe saldırısı yapar."
+        ],
+        [
+          "Gaga",
+          "Yakın dövüş: isabet +10, 3 m. İsabet: 19 (3d8 + 6) delici + 9 (2d8) ışıldayan hasar."
+        ],
+        [
+          "Altın Pençe",
+          "Yakın dövüş: isabet +10, 3 m. İsabet: 15 (2d8 + 6) kesici hasar."
+        ],
+        [
+          "Güneş Kanadı Fırtınası (Yenileme 5–6)",
+          "12 m koni, ZD 17 Güç kurtarma atışı: başarısız olanlar 28 (8d6) ışıldayan hasar alır, 6 m itilir ve zehir/karanlık büyüleri dağılır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "yaksha",
+    "ad": "Yakşa",
+    "mitoloji": "Hint",
+    "cevre": "Orman ve Doğa",
+    "ozet": "Ağaç köklerinin ve yeraltındaki maden hazinelerinin bekçisi, bilmecelerle yolcuları sınayan doğa ruhu.",
+    "hikaye": [
+      "Atharvaveda'dan Kalidasa'nın Meghaduta'sına ve Budist Jataka öykülerine kadar Yakşa'lar, servet tanrısı Kubera'nın hizmetindeki doğa ve hazine ruhlarıdır. Köklerin altında gömülü altınları, kutsal gölleri ve orman korularını beklerler.",
+      "Mahabharata'nın ünlü \"Yakşa Praşna\" bölümünde bir göl bekçisi Yakşa, suyundan içmek isteyen Pandava kardeşlere önce bilmecelerini yanıtlamalarını şart koşar; kibirle reddedenler yere yığılırken bilge Yudhişthira doğru yanıtlarla kardeşlerini hayata döndürür."
+    ],
+    "kancalar": [
+      "Orman ortasındaki tek tatlı su gölünün kıyısında görünmez bir ses yolculara üç bilmece soruyor; yanıtlamadan su içenler derin bir uykuya düşüyor.",
+      "Terk edilmiş bir madenin en alt galerisindeki altın damarını iri yapılı, çiçek çelenkli bir Yakşa koruyor.",
+      "Bir tüccar, Yakşa'nın kutsal banyan ağacını kestirdiği için bütün kervan sandıkları taşa döndü; ağacın yerine yeni bir fidan ve özür gerekiyor."
+    ],
+    "kaynak": "Mahabharata (Vana Parva — Yakşa Praşna); Kalidasa, Meghaduta; Budist Jataka öyküleri.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Yaksha",
+    "istatistik": {
+      "tur": "Orta boy peri, Tam Nötr",
+      "zs": "15 (doğal zırh)",
+      "cp": "78 (12d8 + 24)",
+      "hiz": "9 m",
+      "yetenek": {
+        "guc": 17,
+        "cev": 13,
+        "day": 15,
+        "zek": 15,
+        "bil": 16,
+        "kar": 15
+      },
+      "satirlar": [
+        [
+          "Beceriler",
+          "Doğa +4, Sezgi +5, Algı +5"
+        ],
+        [
+          "Hasar Direnci",
+          "Zehir; büyülü olmayan silahlardan gelen ezici"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 15"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Ormanca, Toprak Dili"
+        ],
+        [
+          "Zorluk",
+          "4 (1.100 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Ağaçla Birleşme",
+          "Yakşa bir banyan veya yaşlı ağacın gövdesine girip görünmez hâlde bekleyebilir."
+        ],
+        [
+          "Hazine Sezisi",
+          "36 m içindeki değerli taş ve altınların yerini tam olarak hisseder."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Yakşa iki Kök Gürzü saldırısı yapar."
+        ],
+        [
+          "Kök Gürzü",
+          "Yakın dövüş: isabet +5, 1,5 m. İsabet: 12 (2d8 + 3) ezici hasar."
+        ],
+        [
+          "Bilmece Bağı (Yenileme 5–6)",
+          "18 m içindeki bir yaratık ZD 14 Bilgelik kurtarma atışı yapar; başarısız olursa 18 (4d8) psişik hasar alır ve 1 tur hareket edemez (bir sonraki turda doğru bir bilmece/Zeka ZD 14 testiyle erken kurtulabilir)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "asura",
+    "ad": "Asura",
+    "mitoloji": "Hint",
+    "cevre": "Dağ",
+    "ozet": "Okyanusun çalkalanmasından beri göklerin düzeni için Deva'larla çarpışan, çile gücüyle donanmış kadim savaşçı.",
+    "hikaye": [
+      "En eski Veda ilahilerinde (Rigveda) güçlü ve yüce varlıklar için kullanılan Asura adı, geç Veda ve Purana dönemlerinde Deva'larla kozmik egemenlik mücadelesi veren, büyük çile (tapas) ve savaş ustalığıyla olağanüstü lütuflar kazanmış kadim soyu tanımlar.",
+      "Asura'lar sıradan canavarlar değildir; çoğu zaman strateji, demir disiplin ve kibirli bir onurla savaşırlar. Onları yenmek için kaba kuvvet yetmez, kazandıkları özel lütfun ince boşluğunu bulmak gerekir."
+    ],
+    "kancalar": [
+      "Yıllardır dağ zirvesinde tek ayak üzerinde çile çeken bir Asura komutanı uyanıp eski kalesini geri istedi; sıradan çelik teninde iz bırakmıyor.",
+      "İki tarafın barış antlaşması gereği bir Asura elçisi kente geldi; ancak şehrin tapınak muhafızları onun gizli bir silah aradığından şüpheleniyor.",
+      "Kadim bir yazıt, Asura'nın yalnızca \"ne gündüz ne gece, ne içeride ne dışarıda\" alt edilebileceğini söylüyor."
+    ],
+    "kaynak": "Rigveda; Vishnu Purana; Bhagavata Purana (Samudra Manthan).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Asura",
+    "istatistik": {
+      "tur": "Büyük iblis, Kuralcı Kötü",
+      "zs": "18 (tunç savaş zırhı)",
+      "cp": "161 (17d10 + 68)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 22,
+        "cev": 14,
+        "day": 19,
+        "zek": 15,
+        "bil": 16,
+        "kar": 17
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +10, DAY +8, BİL +7, KAR +7"
+        ],
+        [
+          "Beceriler",
+          "Atletizm +10, Gözdağı +7, Algı +7"
+        ],
+        [
+          "Hasar Direnci",
+          "Ateş, Yıldırım; büyülü olmayan silahlardan gelen ezici, delici, kesici"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 17"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Göksel, Cehennemce"
+        ],
+        [
+          "Zorluk",
+          "9 (5.000 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Çile Lütfu (1/Gün)",
+          "Asura başarısız olduğu bir kurtarma atışını başarılı saymayı seçebilir."
+        ],
+        [
+          "Çok Kollu Duruş",
+          "Asura her tur bir ek tepki kullanarak kendisine gelen bir yakın dövüş saldırısına karşı +3 ZS kazanabilir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Asura üç Savaş Gürzü saldırısı yapar."
+        ],
+        [
+          "Savaş Gürzü",
+          "Yakın dövüş: isabet +10, 3 m. İsabet: 15 (2d8 + 6) ezici + 4 (1d8) ateş hasarı."
+        ],
+        [
+          "Gök Sarsan Meydan Okuma (Yenileme 5–6)",
+          "9 m yarıçapındaki düşmanlar ZD 16 Bilgelik kurtarma atışı yapar; başarısız olanlar 27 (6d8) gök gürültüsü hasarı alır ve 1 tur korkar (başarılıysa yarı hasar)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "vetala",
+    "ad": "Vetala",
+    "mitoloji": "Hint",
+    "cevre": "Yerleşim ve Gece",
+    "ozet": "Mezarlık ağaçlarından baş aşağı sarkan, cansız bedenlere girip yolculara ahlaki ikilemler ve bilmeceler soran ruh.",
+    "hikaye": [
+      "Somadeva'nın 11. yüzyıl eseri Kathasaritsagara içindeki ünlü Vetala Panchavimshati (\"Vetala'nın Yirmi Beş Öyküsü\") derlemesinde Vetala, yakma alanlarındaki (şmaşana) ağaçlarda yarasa gibi baş aşağı asılı duran, cesetlere can verip konuşabilen zeki bir ruhtur.",
+      "Kral Vikramaditya onu bir keşişe götürmek üzere sırtına vurduğunda Vetala her seferinde derin bir ahlaki bilmece anlatır; kral adalet gereği yanıtı bildiği için konuşunca Vetala kahkahayla uçup tekrar ağacına döner."
+    ],
+    "kancalar": [
+      "Bir yargıç, cinayet davasının tek tanığı olan cesedi mezarlıktan şehre getirmelerini istedi; fakat cesedin içindeki Vetala yol boyunca ekibi zorlu bilmecelerle sınıyor.",
+      "Mezarlık korusundaki yaşlı incir ağacında gece yarısı baş aşağı asılı bir gölge konuşuyor ve ölülerin sırlarını pazarlık karşılığı anlatıyor.",
+      "Bir büyücü, Vetala'yı esir almak için grubu tuzağa çekti; ancak Vetala aslında büyücünün ihanetini bilmecelerle gruba sezdirmeye çalışıyor."
+    ],
+    "kaynak": "Somadeva, Kathasaritsagara (Vetala Panchavimshati — 11. yüzyıl).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Vetala",
+    "istatistik": {
+      "tur": "Orta boy ölümsüz, Kaotik Nötr",
+      "zs": "15",
+      "cp": "85 (10d8 + 40)",
+      "hiz": "9 m, tırmanma 9 m, uçma 12 m (ruh biçiminde)",
+      "yetenek": {
+        "guc": 15,
+        "cev": 17,
+        "day": 18,
+        "zek": 16,
+        "bil": 17,
+        "kar": 16
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +6, BİL +6"
+        ],
+        [
+          "Beceriler",
+          "Aldatma +6, Sezgi +6, Tarih +6"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Nekrotik, Zehir"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Yorgunluk, Zehirlenmiş"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 13"
+        ],
+        [
+          "Diller",
+          "Ortak Dil ve konak bedenin bildiği diller"
+        ],
+        [
+          "Zorluk",
+          "5 (1.800 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Örümcek Tırmanışı",
+          "Vetala dik duvarlarda ve ağaç dallarında baş aşağı asılı durabilir."
+        ],
+        [
+          "Beden Değiştirme",
+          "Konak cesedi 0 CP'ye düşerse Vetala ruh olarak serbest kalır ve 9 m içindeki başka bir cesede ek eylemle girebilir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "İki Soğuk Pençe saldırısı yapar."
+        ],
+        [
+          "Soğuk Pençe",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 12 (2d8 + 3) kesici + 7 (2d6) nekrotik hasar."
+        ],
+        [
+          "Aklın Düğümü (Yenileme 5–6)",
+          "18 m içindeki bir yaratığa keskin bir ikilem fısıldar; ZD 14 Zekâ kurtarma atışı, başarısız olursa 22 (5d8) psişik hasar alır ve 1 tur sersemler."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "makara",
+    "ad": "Makara",
+    "mitoloji": "Hint",
+    "cevre": "Deniz ve Su",
+    "ozet": "Ganj Tanrıçası Ganga ile deniz tanrısı Varuna'nın bineği, fil hortumlu, timsah çeneli ve balık kuyruklu nehir canavarı.",
+    "hikaye": [
+      "Hint tapınak kapılarının kemerlerinde (makara-torana) ve Mahabharata'da anılan Makara, ön gövdesi timsah veya geyik, burnu kıvrık fil hortumu, arka gövdesi ise pullu dev balık kuyruğu biçiminde efsanevi bir su canavarıdır.",
+      "Su tanrısı Varuna ve nehir tanrıçası Ganga'nın bineği olarak hem bereketli suların koruyucusu hem de nehir geçitlerinin korkulan bekçisi sayılır; tapınak eşiklerinde kötülüğü dışarıda tutar."
+    ],
+    "kancalar": [
+      "Muson seli çekildiğinde kutsal nehir tapınağının kapısındaki dev taş Makara kayboldu; o günden beri mavnalar geçitte alabora oluyor.",
+      "Bir nehir rehberi, batık kutsal çanı çıkarmak için Makara'nın yuvasından geçmek zorunda; hayvanın yalnızca çiçek çelengi ve tütsüye yatıştığını söylüyor.",
+      "Liman ağzında fil hortumlu dev bir gölge görüldü; denizciler bunu Varuna'nın uyarısı sayıp sefere çıkmıyor."
+    ],
+    "kaynak": "Mahabharata; Hint tapınak mimarisi (Makara-torana) ve Purana ikonografisi.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Makara",
+    "istatistik": {
+      "tur": "Devasa canavar, Tam Nötr",
+      "zs": "16 (doğal zırh)",
+      "cp": "138 (12d12 + 60)",
+      "hiz": "6 m, yüzme 18 m",
+      "yetenek": {
+        "guc": 22,
+        "cev": 11,
+        "day": 20,
+        "zek": 7,
+        "bil": 13,
+        "kar": 10
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +9, DAY +8"
+        ],
+        [
+          "Hasar Direnci",
+          "Soğuk"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 11"
+        ],
+        [
+          "Zorluk",
+          "7 (2.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Amfibi",
+          "Makara hem havada hem su altında nefes alabilir."
+        ],
+        [
+          "Nehir Pususu",
+          "Su altında hareketsizken Gizlilik testlerinde avantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir Çene ve bir Kuyruk Darbesi saldırısı yapar."
+        ],
+        [
+          "Timsah Çenesi",
+          "Yakın dövüş: isabet +9, 3 m. İsabet: 19 (3d8 + 6) delici hasar ve hedef yakalanır (kurtulma ZD 17)."
+        ],
+        [
+          "Balık Kuyruğu",
+          "Yakın dövüş: isabet +9, 4,5 m. İsabet: 17 (2d10 + 6) ezici hasar ve hedef ZD 17 Güç kurtarma atışı yapmazsa yere serilir."
+        ],
+        [
+          "Hortum Akıntısı (Yenileme 5–6)",
+          "9 m çizgi boyunca basınçlı su püskürtür; ZD 16 Güç kurtarma atışı, başarısız olanlar 27 (6d8) ezici hasar alır ve 6 m itilir."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "apsara",
+    "ad": "Apsara",
+    "mitoloji": "Hint",
+    "cevre": "Deniz ve Su",
+    "ozet": "Okyanusun çalkalanmasından doğan, bulutlar ve kutsal sular arasında dans eden göksel sanat ve büyü perisi.",
+    "hikaye": [
+      "Rigveda ve Mahabharata'da \"sulardan çıkan\" anlamına gelen Apsara'lar, Indra'nın göksel sarayında müzik ve dansla tanrıları ağırlayan zarif ruhlardır. Urvaşi, Menaka ve Rambha gibi ünlü Apsara'lar, aşırı güçlenen çilecilerin dikkatini dağıtmak için yeryüzüne gönderilir.",
+      "Su kaynakları, sisli şelaleler ve tapınak bahçelerinde görünürler; hem ilham ve şifa taşıyıcısı hem de ölümlülerin iradesini sınayan keskin zekâlı varlıklardır."
+    ],
+    "kancalar": [
+      "Kralın baş mimarı, orman şelalesinde gördüğü bir Apsara'dan beri tapınak çizimlerini bırakıp durmadan aynı ezgiyi mırıldanıyor.",
+      "Bir Apsara, yere düşen göksel şalını çalan bir soylunun sarayından geri almak için gruba yardım teklif ediyor.",
+      "Kurak bir bölgedeki tapınak festivalinde Apsara'nın dansı yeniden canlandırılırsa bulutların toplanacağına inanılıyor."
+    ],
+    "kaynak": "Rigveda (X.95 — Urvaşi ve Pururavas); Mahabharata; Bharata, Natya Shastra.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Apsara",
+    "istatistik": {
+      "tur": "Orta boy göksel, Kaotik İyi",
+      "zs": "14",
+      "cp": "55 (10d8 + 10)",
+      "hiz": "9 m, uçma 15 m",
+      "yetenek": {
+        "guc": 9,
+        "cev": 18,
+        "day": 12,
+        "zek": 14,
+        "bil": 15,
+        "kar": 20
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +6, KAR +7"
+        ],
+        [
+          "Beceriler",
+          "Gösteri +9, İkna +7, Sezgi +4"
+        ],
+        [
+          "Hasar Direnci",
+          "Işıldayan, Psişik"
+        ],
+        [
+          "Duyular",
+          "Pasif Algı 12"
+        ],
+        [
+          "Diller",
+          "Göksel, Ortak Dil"
+        ],
+        [
+          "Zorluk",
+          "3 (700 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Bulut Adımı",
+          "Apsara su üzerinde yürüyebilir ve düşme hasarı almaz."
+        ],
+        [
+          "Büyüleyici Zarafet",
+          "Zırhsızken ZS'sine Karizma düzenleyicisi yerine Çeviklik ekler; ona ilk kez saldıran düşman ZD 15 Bilgelik kurtarma atışı yapmazsa saldırısını başka hedefe yöneltmek zorundadır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Işık Şalı",
+          "Yakın veya menzilli (9 m) büyü saldırısı: isabet +7. İsabet: 14 (2d8 + 5) ışıldayan hasar."
+        ],
+        [
+          "Büyüleyen Dans",
+          "18 m içindeki en fazla üç yaratık ZD 15 Bilgelik kurtarma atışı yapar; başarısız olanlar 1 dakika boyunca büyülenir ve Apsara'ya saldıramaz (hasar alınca bozulur)."
+        ],
+        [
+          "Şifa Melodisi (1/Kısa Dinlenme)",
+          "9 m içindeki en fazla üç dost yaratık 14 (2d8 + 5) can puanı yeniler ve korku durumundan kurtulur."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "pishacha",
+    "ad": "Pişaça",
+    "mitoloji": "Hint",
+    "cevre": "Yeraltı ve Harabe",
+    "ozet": "Atharvaveda'da karanlık köşelerde ve mezarlıklarda gizlenip insan zihnini bulandıran, biçim değiştiren etçil ruh.",
+    "hikaye": [
+      "Atharvaveda ve Manusmriti'de anılan Pişaça'lar, gece karanlığında savaş alanları, kavşaklar ve terk edilmiş harabelerde dolaşan korkulan varlıklardır. Şişkin damarlı, kızıl gözlü betimlenirler; ancak dilediklerinde görünmez olabilir ya da kurbanlarının zihnine sızıp hezeyan yaratabilirler.",
+      "Halk geleneğinde Pişaça'nın musallat olduğu kişi durup dururken yabancı dillerde mırıldanır ve öfke nöbetleri geçirir; onu kovmak için kutsal otlar yakılır ve parlak ateşler kurulur."
+    ],
+    "kancalar": [
+      "Savaş sonrası terk edilen sınır kalesinde nöbetçiler birer birer kendi gölgelerine kılıç çekmeye başladı; komutan kale mahzeninde Pişaça yuvasından şüpheleniyor.",
+      "Bir kervan konakladığı harabede akşam ateşi sönünce erzaklar değil, muhafızların zihinleri hedef alındı.",
+      "Yerel şifacı, Pişaça'yı bedeninden kovmak için mezarlık tepesinde yetişen özel bir tütsü otuna ihtiyaç duyuyor."
+    ],
+    "kaynak": "Atharvaveda (IV.36); Manusmriti; Mahabharata.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Pishacha",
+    "istatistik": {
+      "tur": "Orta boy iblis, Kaotik Kötü",
+      "zs": "14",
+      "cp": "58 (9d8 + 18)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 14,
+        "cev": 16,
+        "day": 14,
+        "zek": 11,
+        "bil": 13,
+        "kar": 14
+      },
+      "satirlar": [
+        [
+          "Beceriler",
+          "Gizlilik +7, Algı +3"
+        ],
+        [
+          "Hasar Direnci",
+          "Nekrotik, Soğuk"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 13"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Cehennemce"
+        ],
+        [
+          "Zorluk",
+          "3 (700 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Karanlıkta Görünmezlik",
+          "Tam karanlıkta ek eylemle görünmez olur; parlak ışığa girdiğinde veya saldırdığında görünür."
+        ],
+        [
+          "Ateş Ürküntüsü",
+          "Ateş hasarı aldığında bir sonraki turunun sonuna kadar saldırı atışlarında dezavantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "İki Pençe saldırısı yapar."
+        ],
+        [
+          "Pençe",
+          "Yakın dövüş: isabet +5, 1,5 m. İsabet: 10 (2d6 + 3) kesici hasar."
+        ],
+        [
+          "Hezeyan Fısıltısı (Yenileme 5–6)",
+          "9 m içindeki bir yaratık ZD 13 Bilgelik kurtarma atışı yapar; başarısız olursa 14 (4d6) psişik hasar alır ve bir sonraki turunda rastgele bir hedefe saldırır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "airavata",
+    "ad": "Airavata",
+    "mitoloji": "Hint",
+    "cevre": "Göksel",
+    "ozet": "Okyanusun çalkalanmasından doğan, dört fildişli, kar beyazı ve hortumuyla yağmur bulutları üfleyen göksel fil.",
+    "hikaye": [
+      "Ramayana ve Vishnu Purana'daki Samudra Manthan (Süt Okyanusu'nun Çalkalanması) söylencesinde doğan Airavata, gök ve yağmur tanrısı Indra'nın beyaz bineğidir. Adı \"sulardan doğan\" anlamına gelir; dört uzun fildişi ve bulutları çağıran gür sesiyle tanınır.",
+      "Anlatılara göre Airavata uzun hortumunu yeraltı sularına (Patala) daldırıp suyu göğe çeker ve Indra'nın fırtına bulutlarını besler. Doğu yönünün koruyucusu (Diggaja) olarak evrenin dengesini omuzlarında taşır."
+    ],
+    "kancalar": [
+      "Yüksek dağ geçidinde sisin içinden dört fildişli beyaz bir siluet belirdi; peşinden haftalardır beklenen muson yağmuru başladı.",
+      "Bir kraliyet tapınağındaki dört dişli beyaz fil heykeli çatladı; rahipler bunun doğu sınırındaki bir felaketin habercisi olduğuna inanıyor.",
+      "Göksel bir pınarı kirleten iblisleri kovmak için grup, Airavata'nın yavru bir gök filini koruyarak zirveye ulaştırmak zorunda."
+    ],
+    "kaynak": "Valmiki, Ramayana; Vishnu Purana (Samudra Manthan — Okyanusun Çalkalanması).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Airavata",
+    "istatistik": {
+      "tur": "Devasa göksel, Kuralcı İyi",
+      "zs": "17 (doğal zırh)",
+      "cp": "207 (18d12 + 90)",
+      "hiz": "12 m, uçma 12 m (bulut üzerinde)",
+      "yetenek": {
+        "guc": 25,
+        "cev": 10,
+        "day": 21,
+        "zek": 12,
+        "bil": 17,
+        "kar": 16
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +11, DAY +9, BİL +7"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Yıldırım, Gök Gürültüsü"
+        ],
+        [
+          "Hasar Direnci",
+          "Işıldayan"
+        ],
+        [
+          "Duyular",
+          "Pasif Algı 13"
+        ],
+        [
+          "Diller",
+          "Göksel ve Ortak Dil anlar"
+        ],
+        [
+          "Zorluk",
+          "11 (7.200 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Bulut Hücumu",
+          "En az 6 m düz koşup fildişiyle vurursa 14 (4d6) ek gök gürültüsü hasarı verir ve hedef ZD 18 Güç kurtarma atışı yapmazsa yere serilir."
+        ],
+        [
+          "Yağmur Taşıyıcı",
+          "Airavata'nın 30 m çevresinde doğal kuraklık ve yangınlar söner."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir Dört Fildişi ve bir Ezme saldırısı yapar."
+        ],
+        [
+          "Dört Fildişi",
+          "Yakın dövüş: isabet +11, 3 m. İsabet: 23 (3d10 + 7) delici hasar."
+        ],
+        [
+          "Ezme",
+          "Yakın dövüş: isabet +11, 3 m. İsabet: 20 (3d8 + 7) ezici hasar."
+        ],
+        [
+          "Muson Borusu (Yenileme 5–6)",
+          "18 m koni, ZD 17 Dayanıklılık kurtarma atışı: düşmanlar 36 (8d8) gök gürültüsü hasarı alır, 6 m itilir ve sağır kalır; aynı alandaki dostlar 18 (4d8) can puanı yeniler."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "qilin",
+    "ad": "Qilin",
+    "mitoloji": "Çin ve Doğu Asya",
+    "cevre": "Orman ve Doğa",
+    "ozet": "Yalnızca bilge bir hükümdar çağında görünen, çimenleri bile ezmeden yürüyen pullu ve tek boynuzlu kutlu varlık.",
+    "hikaye": [
+      "Ayinler Kitabı (Liji) ve Zuo Zhuan kayıtlarında dört kutlu yaratıktan biri sayılan Qilin, geyik gövdeli, ejderha pullu, öküz kuyruklu ve alnında ucu etle kaplı tek bir boynuz taşıyan barışçıl bir varlıktır. Kimseye zarar vermemek için yürürken tek bir ot sapını ya da böceği bile ezmediği anlatılır.",
+      "Konfüçyüs'ün doğumundan önce annesinin karşısına çıktığı, ölümünden kısa süre önce de yaralı bir Qilin'in yakalandığı söylenir. Uysaldır; fakat masumları veya adaleti tehdit eden bir zalimle karşılaştığında ağzından kutsal alev saçar."
+    ],
+    "kancalar": [
+      "Sınır ormanında yürürken çimenleri bükmeyen parlayan bir geyik görüldü; iki rakip prens, bunu kendi meşruiyetinin işareti sayıp avcılar yolladı.",
+      "Yaralı bir Qilin köy tapınağına sığındı; onu koruyan grup, hem avcılarla hem de imparatorluk müfettişiyle yüzleşmek zorunda.",
+      "Bir bilge, Qilin'in dokunduğu kurak pınarın yeniden akması için kentin zalim vergicisini devirmelerini istiyor."
+    ],
+    "kaynak": "Liji (Ayinler Kitabı — Li Yun); Zuo Zhuan (Ai Gong 14. yıl).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Qilin",
+    "istatistik": {
+      "tur": "Büyük göksel, Kuralcı İyi",
+      "zs": "17 (pullu zırh)",
+      "cp": "119 (14d10 + 42)",
+      "hiz": "15 m, uçma 15 m (bulut adımı)",
+      "yetenek": {
+        "guc": 18,
+        "cev": 16,
+        "day": 17,
+        "zek": 16,
+        "bil": 20,
+        "kar": 19
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +6, BİL +8, KAR +7"
+        ],
+        [
+          "Beceriler",
+          "Sezgi +8, Algı +8"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Ateş, Zehir"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Büyülenmiş, Korkmuş, Zehirlenmiş"
+        ],
+        [
+          "Duyular",
+          "Gerçek görüş 36 m, Pasif Algı 18"
+        ],
+        [
+          "Diller",
+          "Göksel, Ortak Dil (telepati 36 m)"
+        ],
+        [
+          "Zorluk",
+          "7 (2.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Çimeni Ezmeyen Adım",
+          "Qilin zorlu araziden etkilenmez ve iz bırakmaz; su ve hava üzerinde yürüyebilir."
+        ],
+        [
+          "Yalanı Sezme",
+          "18 m içinde kasten söylenen her yalanı anında anlar."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Qilin iki Toynak veya bir Boynuz ve bir Kutsal Alev saldırısı yapar."
+        ],
+        [
+          "Kutsal Toynak",
+          "Yakın dövüş: isabet +7, 1,5 m. İsabet: 13 (2d8 + 4) ezici + 7 (2d6) ışıldayan hasar."
+        ],
+        [
+          "Arındıran Alev (Yenileme 5–6)",
+          "9 m koni, ZD 16 Çeviklik kurtarma atışı: kötü yönelimli yaratıklar 31 (7d8) ışıldayan hasar alır, nötr yaratıklar yarısını alır, iyi yaratıklar zarar görmez ve 14 (4d6) can puanı yeniler."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "jiangshi",
+    "ad": "Jiangshi",
+    "mitoloji": "Çin ve Doğu Asya",
+    "cevre": "Yerleşim ve Gece",
+    "ozet": "Alnında sarı Taoist kâğıt tılsımı taşıyan, eklemleri sertleştiği için kolları önde zıplayarak canlı nefesi (qi) arayan ölü.",
+    "hikaye": [
+      "Qing Hanedanı döneminin tuhaf öykü (zhiguai) derlemelerinde —özellikle Yuan Mei'nin Zi Bu Yu'sunda— anlatılan Jiangshi (\"katılaşmış ceset\"), usulüne uygun gömülmemiş veya yaşam enerjisi hapsedilmiş bir ölünün geceleri kalkıp dolaşmasıdır. Bedenleri katı olduğu için yürüyemez, sıçrayarak ilerlerler.",
+      "Gözleri görmez ama canlıların nefesini (qi) koklayıp izini sürerler; bu yüzden halk anlatılarında nefesini tutan yolcu ondan gizlenebilir. Alnına yapıştırılan sarı kâğıt tılsım (fu) onu durdurur, ancak rüzgâr tılsımı uçurursa yeniden uyanır."
+    ],
+    "kancalar": [
+      "Uzak bir eyaletten memleketine taşınan Qing dönemi cenaze konvoyunda gece fırtına çıktı; üç tabutun alnındaki sarı tılsımlar rüzgârla uçtu.",
+      "Terk edilmiş dağ hanında bir Taoist rahip elinde pirinç çuvalı ve çanla nöbet tutuyor; konuklardan gece yarısı nefeslerini tutmalarını istiyor.",
+      "Bir mezar soyguncusu, açtığı lahitteki kadim memurun alnındaki tılsımı kıymetli belge sanıp kopardı."
+    ],
+    "kaynak": "Yuan Mei, Zi Bu Yu (18. yüzyıl); Ji Yun, Yuewei Caotang Biji.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Jiangshi",
+    "istatistik": {
+      "tur": "Orta boy ölümsüz, Nötr Kötü",
+      "zs": "15 (katı beden)",
+      "cp": "78 (12d8 + 24)",
+      "hiz": "9 m (sıçrama)",
+      "yetenek": {
+        "guc": 18,
+        "cev": 10,
+        "day": 15,
+        "zek": 6,
+        "bil": 12,
+        "kar": 7
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +6, DAY +4"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Nekrotik, Zehir"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Yorgunluk, Zehirlenmiş"
+        ],
+        [
+          "Duyular",
+          "Kör görüş 18 m (nefes algısı), Pasif Algı 11"
+        ],
+        [
+          "Zorluk",
+          "4 (1.100 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Nefes Algısı",
+          "Jiangshi nefes alan canlıları 18 m'den hisseder; nefesini tutan bir yaratığa karşı saldırılarda dezavantaj alır."
+        ],
+        [
+          "Sarı Tılsım Zaafı",
+          "Alnına bir Taoist tılsım (veya kutsanmış mühür) yapıştırılan Jiangshi (yakın saldırı veya ZD 14 El Çabukluğu) tılsım çıkarılana dek felç olur."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "İki Uzun Tırnak saldırısı yapar."
+        ],
+        [
+          "Uzun Tırnak",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 11 (2d6 + 4) kesici hasar; hedef yakalanabilir (kurtulma ZD 14)."
+        ],
+        [
+          "Qi Emme",
+          "Yakalanmış bir yaratığın nefesini çeker; hedef ZD 13 Dayanıklılık kurtarma atışı yapmazsa 18 (4d8) nekrotik hasar alır ve Jiangshi bu hasarın yarısı kadar can yeniler."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "huli-jing",
+    "ad": "Huli Jing",
+    "mitoloji": "Çin ve Doğu Asya",
+    "cevre": "Yerleşim ve Gece",
+    "ozet": "Yüzyıllar süren arınmayla dokuz kuyruğa ve insan biçimine ulaşan, bilgelik ile aldatmacayı birlikte taşıyan Çin tilki ruhu.",
+    "hikaye": [
+      "Shan Hai Jing (\"Dağlar ve Denizler Klasiği\") metninde Qingqiu Dağı'nın dokuz kuyruklu tilkisi olarak anılan Huli Jing, Pu Songling'in Qing dönemi klasiği Liaozhai Zhiyi öykülerinde ince zekâlı, şiirden anlayan ve kimi zaman ölümlülere âşık olan tilki ruhlarına dönüşür.",
+      "İnanışa göre elli yılda kadın kılığına girebilir, yüz yılda geleceği sezer, bin yılda ise göksel tilkiye yükselir. Köpekler ve eski bronz aynalar gerçek biçimini ele verir."
+    ],
+    "kancalar": [
+      "Başkent sınavına hazırlanan genç bilgin, terk edilmiş köşkte her gece kendisine ders veren gizemli bir kadınla tanıştı; evin köpekleri avluya yaklaşamıyor.",
+      "Bir saray müfettişi, eski bir bronz aynayı çalan zarif bir misafirin peşinde; ayna gerçeği yansıtan tek nesne.",
+      "Yaşlı bir Huli Jing, ormanındaki tapınağı yıkmak isteyen madencileri kan dökmeden uzaklaştırmak için gruba anlaşma öneriyor."
+    ],
+    "kaynak": "Shan Hai Jing (Nanshan Jing); Pu Songling, Liaozhai Zhiyi (17. yüzyıl).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Fox_spirit",
+    "istatistik": {
+      "tur": "Orta boy peri, Kaotik Nötr",
+      "zs": "15",
+      "cp": "97 (15d8 + 30)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 10,
+        "cev": 18,
+        "day": 14,
+        "zek": 17,
+        "bil": 16,
+        "kar": 20
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +7, ZEK +6, KAR +8"
+        ],
+        [
+          "Beceriler",
+          "Aldatma +11, İkna +8, Gizlilik +7"
+        ],
+        [
+          "Hasar Direnci",
+          "Ateş, Psişik"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 13"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Ormanca"
+        ],
+        [
+          "Zorluk",
+          "6 (2.300 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Dokuz Kuyruklu Dönüşüm",
+          "Ek eylemle insan, tilki veya dokuz kuyruklu melez biçime geçebilir; eski bronz aynalarda daima tilki gölgesi görünür."
+        ],
+        [
+          "Büyü Direnci",
+          "Büyülere karşı kurtarma atışlarında avantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "İki Tilki Ateşi saldırısı yapar."
+        ],
+        [
+          "Tilki Ateşi",
+          "Menzilli büyü saldırısı: isabet +8, 24 m. İsabet: 16 (3d8 + 3) ateş veya psişik hasar."
+        ],
+        [
+          "İpek Yanılsaması (Yenileme 5–6)",
+          "18 m içindeki en fazla iki yaratık ZD 16 Bilgelik kurtarma atışı yapar; başarısız olanlar 1 dakika boyunca büyülenir ve Huli Jing'in sözlerine inanır (hasar alınca bozulur)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "long",
+    "ad": "Long (Doğu Ejderhası)",
+    "mitoloji": "Çin ve Doğu Asya",
+    "cevre": "Deniz ve Su",
+    "ozet": "Kanatsız hâlde bulutlarda süzülen, inci taşıyan ve dört denizin yağmurunu yöneten bilge Çin ejderhası.",
+    "hikaye": [
+      "Batı'nın ateş püsküren kanatlı ejderhalarından tamamen farklı olarak Çin ejderhası Long, yılan gövdeli, geyik boynuzlu, sazan pullu ve kartal pençelidir; kanadı olmadan gökte süzülür. Shan Hai Jing ve Huainanzi metinlerinde yağmurun, nehirlerin, şimşeğin ve mevsim döngüsünün efendisi sayılır.",
+      "Çenesinin altında veya pençesinde bilgelik ve bereketi simgeleyen parlak bir inci taşır. Ölümlülere karşı yıkıcı değil, göksel düzenin koruyucusudur; ancak nehirleri kirleten veya gök fermanını çiğneyenlere karşı büyük seller ve fırtınalar indirir."
+    ],
+    "kancalar": [
+      "Büyük nehrin suları üç gündür ters yöne akıyor; nehir rahipleri, su altı sarayındaki Long'un incisinin çalındığını bildiriyor.",
+      "Kurak geçen yaz sonunda çiftçiler, dağ gölündeki uyuyan Long'a göksel fermanı okuyacak cesur bir elçi arıyor.",
+      "Bir imparatorluk filosu fırtınada kayboldu; tek kurtulan, bulutların arasında süzülen inci gözlü dev bir ejderhanın gemilere yol gösterdiğini anlatıyor."
+    ],
+    "kaynak": "Shan Hai Jing; Huainanzi; Dört Deniz Ejderha Kralları geleneği.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Chinese_dragon",
+    "istatistik": {
+      "tur": "Devasa ejderha, Kuralcı Nötr",
+      "zs": "18 (doğal zırh)",
+      "cp": "195 (17d12 + 85)",
+      "hiz": "12 m, uçma 24 m, yüzme 24 m",
+      "yetenek": {
+        "guc": 23,
+        "cev": 14,
+        "day": 21,
+        "zek": 18,
+        "bil": 20,
+        "kar": 19
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +6, DAY +9, BİL +9, KAR +8"
+        ],
+        [
+          "Beceriler",
+          "Algı +9, Sezgi +9, Tarih +8"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Yıldırım, Soğuk"
+        ],
+        [
+          "Duyular",
+          "Kör görüş 18 m, Karanlık görüş 36 m, Pasif Algı 19"
+        ],
+        [
+          "Diller",
+          "Ejderce, Ortak Dil, Göksel"
+        ],
+        [
+          "Zorluk",
+          "11 (7.200 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Amfibi",
+          "Long hem havada hem su altında nefes alabilir."
+        ],
+        [
+          "Bulut Sürüşü",
+          "Kanatsız olduğu hâlde havada süzülebilir; dilediğinde yaşlı bir bilge insan biçimine bürünebilir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir Isırık ve iki Pençe saldırısı yapar."
+        ],
+        [
+          "Isırık",
+          "Yakın dövüş: isabet +10, 3 m. İsabet: 19 (3d8 + 6) delici + 7 (2d6) yıldırım hasarı."
+        ],
+        [
+          "Kartal Pençesi",
+          "Yakın dövüş: isabet +10, 3 m. İsabet: 15 (2d8 + 6) kesici hasar."
+        ],
+        [
+          "Muson Şimşeği (Yenileme 5–6)",
+          "18 m çizgi (3 m genişlik), ZD 17 Çeviklik kurtarma atışı: başarısız olanlar 45 (10d8) yıldırım hasarı alır ve 4,5 m itilir (başarılıysa yarı hasar)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "bai-ze",
+    "ad": "Bai Ze",
+    "mitoloji": "Çin ve Doğu Asya",
+    "cevre": "Dağ",
+    "ozet": "Sarı İmparator'a on bir bin beş yüz yirmi doğaüstü varlığın adını ve zayıflığını öğreten altı gözlü beyaz bilge hayvan.",
+    "hikaye": [
+      "Song Shu kayıtlarında ve Dunhuang mağaralarında bulunan Baize Tu yazmalarında anlatıldığına göre Sarı İmparator (Huangdi) doğu denizine yaptığı yolculukta Heng Dağı'nda konuşabilen beyaz bir yaratıkla karşılaşır. Bai Ze (\"Beyaz Bataklık\"), insan dilini anlar ve evrendeki tüm hayaletlerin, ruhların ve canavarların adlarını tek tek sayar.",
+      "İmparator bu bilgileri bir el kitabına (Baize Tu) çizdirip halka dağıtır; böylece insanlar hangi ruhun hangi tütsüyle ya da hangi sözle savuşturulacağını öğrenir. Bai Ze yalnızca erdemli çağlarda görünür."
+    ],
+    "kancalar": [
+      "Bilinmeyen bir yaratık sınır kasabasını kasıp kavuruyor; hiçbir bilgin adını bilmiyor, tek çare dağ sisinde yaşadığı söylenen Bai Ze'ye danışmak.",
+      "Dunhuang'dan getirilen eski Baize Tu parşömeninin üç sayfası eksik; o sayfalardaki varlıklar tam da şimdi kasabada belirmeye başladı.",
+      "Bir koleksiyoncu, Bai Ze'yi yakalayıp tüm gizli büyüleri zorla öğrenmek için dağa avcı gönderdi."
+    ],
+    "kaynak": "Song Shu (Furuizhi); Dunhuang Baize Tu (Beyaz Bataklık Çizimleri) yazmaları.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Bai_Ze",
+    "istatistik": {
+      "tur": "Büyük göksel, Nötr İyi",
+      "zs": "15 (doğal zırh)",
+      "cp": "90 (12d10 + 24)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 15,
+        "cev": 14,
+        "day": 15,
+        "zek": 21,
+        "bil": 20,
+        "kar": 16
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ZEK +8, BİL +8"
+        ],
+        [
+          "Beceriler",
+          "Gizem +11, Tarih +11, Doğa +11, Algı +8"
+        ],
+        [
+          "Hasar Direnci",
+          "Psişik, Işıldayan"
+        ],
+        [
+          "Duyular",
+          "Gerçek görüş 36 m, Pasif Algı 18"
+        ],
+        [
+          "Diller",
+          "Tüm diller"
+        ],
+        [
+          "Zorluk",
+          "5 (1.800 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "On Bin Varlığın Bilgisi",
+          "Bai Ze gördüğü her yaratığın zayıflıklarını, dirençlerini ve gerçek adını anında bilir; 9 m içindeki dostlarına bu bilgiyi aktararak o yaratığa karşı ilk saldırılarında avantaj sağlar."
+        ],
+        [
+          "Altı Göz",
+          "Bai Ze şaşırtılamaz ve yanılsamaları doğrudan görür."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Boynuz",
+          "Yakın dövüş: isabet +5, 1,5 m. İsabet: 11 (2d8 + 2) delici + 7 (2d6) ışıldayan hasar."
+        ],
+        [
+          "Gerçek Adı Söyleme",
+          "18 m içindeki bir iblis, peri veya ölümsüz ZD 16 Bilgelik kurtarma atışı yapar; başarısız olursa 22 (5d8) psişik hasar alır ve 1 tur sersemler."
+        ],
+        [
+          "Koruyucu Öğüt (1/Kısa Dinlenme)",
+          "9 m içindeki tüm dostlar 1 dakika boyunca korku ve büyülenmeye karşı avantaj kazanır ve 10 geçici can puanı alır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "taotie",
+    "ad": "Taotie",
+    "mitoloji": "Çin ve Doğu Asya",
+    "cevre": "Yeraltı ve Harabe",
+    "ozet": "Shang ve Zhou tunç kazanlarına kazınan, açgözlülüğü yüzünden kendi bedenini bile yemiş dev başlı doymaz canavar.",
+    "hikaye": [
+      "Zuo Zhuan ve Lüshi Chunqiu metinlerinde \"Dört Kötülük\"ten biri sayılan Taotie, açgözlülüğün ve doyumsuzluğun simgesidir. Shang ve Batı Zhou hanedanlarının tören tunç kazanlarında (ding) gövdesiz, dev gözlü ve açık çeneli bir yüz motifi olarak işlenir.",
+      "Lüshi Chunqiu, Taotie'nin başı olup gövdesi olmadığını söyler; çünkü önüne çıkan her şeyi yutmuş, sonunda doymadığı için kendi bedenini bile kemirmiştir. Bu yüzden eski kazanlara işlenerek sofrada aşırılığa karşı uyarı olur."
+    ],
+    "kancalar": [
+      "Bir mezardan çıkarılan dev tunç kazan, içine konan yemekleri değil çevresindeki demir silahları bile eritip yutuyor; gece kazanın yüzü canlandı.",
+      "Kıtlık zamanında ambarları istifleyen açgözlü bir derebeyinin malikânesinde taş duvarları kemiren Taotie belirdi.",
+      "Antik bir tunç ustasının atölyesinde mühürlü Taotie maskesi çatladı; onu kapatmak için kazanın kapağındaki denge yazıtını tamamlamak gerekiyor."
+    ],
+    "kaynak": "Zuo Zhuan (Wen Gong 18. yıl); Lüshi Chunqiu (Xian Shi); Shang–Zhou tunç ikonografisi.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Taotie",
+    "istatistik": {
+      "tur": "Büyük iblis, Kaotik Kötü",
+      "zs": "17 (tunç kabuk)",
+      "cp": "147 (14d10 + 70)",
+      "hiz": "9 m",
+      "yetenek": {
+        "guc": 22,
+        "cev": 10,
+        "day": 20,
+        "zek": 8,
+        "bil": 12,
+        "kar": 11
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +9, DAY +8"
+        ],
+        [
+          "Hasar Direnci",
+          "Ateş, Asit; büyülü olmayan silahlardan gelen ezici, delici, kesici"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 11"
+        ],
+        [
+          "Zorluk",
+          "8 (3.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Doymaz Çene",
+          "Taotie her büyü veya canlı yuttuğunda 10 geçici can puanı kazanır."
+        ],
+        [
+          "Tunç Ağırlık",
+          "İtilmeye veya yere serilmeye karşı kurtarma atışlarında avantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir Dev Isırık ve bir Boynuz Çarpması saldırısı yapar."
+        ],
+        [
+          "Dev Isırık",
+          "Yakın dövüş: isabet +9, 3 m. İsabet: 22 (3d10 + 6) delici hasar; hedef Orta boy veya küçükse yakalanır (kurtulma ZD 17)."
+        ],
+        [
+          "Yutma",
+          "Yakaladığı bir hedefe ısırık yapar; isabet ederse hedef yutulur (kör ve kısıtlanmış, her tur başında 14 (4d6) asit hasarı alır; Taotie bir turda 25+ hasar alırsa ZD 15 DAY kurtarması yapamazsa hedefi kusar)."
+        ],
+        [
+          "Açgözlü Çekim (Yenileme 5–6)",
+          "9 m koni içinde şiddetli vakum yaratır; ZD 16 Güç kurtarma atışı yapamayan yaratıklar 6 m Taotie'ye çekilir ve 18 (4d8) ezici hasar alır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "pixiu",
+    "ad": "Pixiu",
+    "mitoloji": "Çin ve Doğu Asya",
+    "cevre": "Yerleşim ve Gece",
+    "ozet": "Yalnızca altın, gümüş ve mücevherle beslenen, hazineleri ve saray eşiklerini kötü ruhlardan koruyan kanatlı aslan.",
+    "hikaye": [
+      "Han Shu ve Shiji (Büyük Tarihçinin Kayıtları) metinlerinde savaşçı cesaretin simgesi olarak anılan Pixiu (veya Bixie), ejderha başlı, aslan gövdeli ve kanatlı bir koruyucu varlıktır. Halk inancında yalnızca altın, gümüş ve değerli taş yediği; yediğini asla dışarı bırakmadığı için serveti içeride tuttuğuna inanılır.",
+      "Tapınak ve hazine kapılarında taş heykelleri nöbet tutar; kötü niyetli ruhları ve hırsızları kokusundan tanıyıp anında canlanır."
+    ],
+    "kancalar": [
+      "Tüccar loncasının kasasına giren hırsızlar, kapıdaki iki taş Pixiu heykelinin gözlerinin parladığını görüp kaçtı; ama içlerinden biri içeride mahsur.",
+      "Bir saray hazinedarı, geceleri kasadan altın sikkelerin kaybolduğunu fark etti; meğer koruyucu Pixiu acıkmış.",
+      "Yolsuzluğa bulaşan bir yargıcın malikânesindeki Pixiu, kötü niyeti sezince kapıyı sahibine bile kapattı."
+    ],
+    "kaynak": "Ban Gu, Han Shu (Batı Bölgeleri); Sima Qian, Shiji; Çin mimari koruyucu geleneği.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Pixiu",
+    "istatistik": {
+      "tur": "Büyük göksel, Kuralcı Nötr",
+      "zs": "17 (yeşim-taş kabuk)",
+      "cp": "114 (12d10 + 48)",
+      "hiz": "12 m, uçma 15 m",
+      "yetenek": {
+        "guc": 20,
+        "cev": 14,
+        "day": 18,
+        "zek": 12,
+        "bil": 16,
+        "kar": 14
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +8, DAY +7, BİL +6"
+        ],
+        [
+          "Beceriler",
+          "Algı +6, Sezgi +6"
+        ],
+        [
+          "Hasar Direnci",
+          "Nekrotik; büyülü olmayan silahlardan gelen ezici, delici, kesici"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Büyülenmiş, Korkmuş, Taşlaşmış"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 16"
+        ],
+        [
+          "Diller",
+          "Göksel, Ortak Dil anlar"
+        ],
+        [
+          "Zorluk",
+          "6 (2.300 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Kötü Ruh Kovucu",
+          "İblis ve ölümsüz yaratıklar Pixiu'nun 6 m içindeyken saldırı atışlarında dezavantaj alır."
+        ],
+        [
+          "Altın Koku Alma",
+          "36 m içindeki altın, gümüş ve büyülü eşyaları duvarların ardından bile hisseder."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir Isırık ve iki Pençe saldırısı yapar."
+        ],
+        [
+          "Isırık",
+          "Yakın dövüş: isabet +8, 1,5 m. İsabet: 14 (2d8 + 5) delici hasar."
+        ],
+        [
+          "Pençe",
+          "Yakın dövüş: isabet +8, 1,5 m. İsabet: 12 (2d6 + 5) kesici hasar."
+        ],
+        [
+          "Bixie Kükremesi (Yenileme 5–6)",
+          "9 m yarıçapındaki kötü yönelimli yaratıklar, iblisler ve ölümsüzler ZD 15 Bilgelik kurtarma atışı yapar; başarısız olanlar 27 (6d8) ışıldayan hasar alır ve 1 tur korkar (başarılıysa yarı hasar)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "fenghuang",
+    "ad": "Fenghuang",
+    "mitoloji": "Çin ve Doğu Asya",
+    "cevre": "Göksel",
+    "ozet": "Beş erdemi beş renginde taşıyan, yalnızca çınar (wutong) ağacına konup berrak pınardan içen göksel Çin kuşu.",
+    "hikaye": [
+      "Shan Hai Jing ve Erya sözlüğünde betimlenen Fenghuang (erkek Feng ve dişi Huang'ın uyumu), Batı'daki küllerinden doğan Anka'dan farklı olarak ateşle ölüp dirilmez; barışın, uyumun ve erdemli yönetimin habercisidir. Tüylerinde beş temel renk, gövdesinde ise beş erdemin (iyilik, doğruluk, nezaket, bilgelik, güven) izi bulunur.",
+      "Yalnızca kutsal wutong ağacının dalına konar, bambu tohumundan yer ve en berrak dağ pınarlarından içer. Savaş ve zulüm baş gösterdiğinde göğe çekilip yüzyıllarca görünmez."
+    ],
+    "kancalar": [
+      "Yüzyıllık iç savaşın eşiğindeki iki krallığın sınırındaki tek wutong ağacına Fenghuang kondu; iki ordu da ilk oku atmaya cesaret edemiyor.",
+      "Bir şifacı, çürüyen kutsal bambu korusunu kurtarmak için Fenghuang'un şarkısını duyuracak bir çalgıcı ve muhafız arıyor.",
+      "Zalim bir general, Fenghuang'un tüylerinden pelerin diktirmek için dağ zirvesine okçular gönderdi."
+    ],
+    "kaynak": "Shan Hai Jing (Nanshan Jing); Erya; Klasik Çin dört kutlu varlık geleneği.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Fenghuang",
+    "istatistik": {
+      "tur": "Büyük göksel, Nötr İyi",
+      "zs": "17",
+      "cp": "144 (17d10 + 51)",
+      "hiz": "9 m, uçma 27 m",
+      "yetenek": {
+        "guc": 16,
+        "cev": 20,
+        "day": 17,
+        "zek": 17,
+        "bil": 20,
+        "kar": 22
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +9, BİL +9, KAR +10"
+        ],
+        [
+          "Beceriler",
+          "Algı +9, Sezgi +9, Gösteri +10"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Ateş, Işıldayan"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Büyülenmiş, Korkmuş, Zehirlenmiş"
+        ],
+        [
+          "Duyular",
+          "Gerçek görüş 36 m, Pasif Algı 19"
+        ],
+        [
+          "Diller",
+          "Göksel, Ortak Dil"
+        ],
+        [
+          "Zorluk",
+          "9 (5.000 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Beş Erdem Halesi",
+          "Fenghuang'un 9 m içindeki dostlar zehir ve lanetlere karşı kurtarma atışlarında avantaj alır; her tur başında 5 geçici can puanı kazanır."
+        ],
+        [
+          "Barışçıl Uçuş",
+          "Fenghuang uçarken fırsat saldırısı tetiklemez."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "İki Işık Pençesi saldırısı yapar."
+        ],
+        [
+          "Işık Pençesi",
+          "Yakın dövüş: isabet +9, 3 m. İsabet: 14 (2d8 + 5) kesici + 9 (2d8) ışıldayan hasar."
+        ],
+        [
+          "Beş Nota İlahisi (Yenileme 5–6)",
+          "18 m içindeki düşmanlar ZD 18 Bilgelik kurtarma atışı yapar; başarısız olanlar 31 (7d8) ışıldayan hasar alır ve 1 tur savaşma isteğini yitirir (saldıramaz). Aynı alandaki dostlar 22 (4d8 + 4) can puanı yeniler."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "nian",
+    "ad": "Nian",
+    "mitoloji": "Çin ve Doğu Asya",
+    "cevre": "Dağ",
+    "ozet": "Her kışın sonunda denizden ya da dağdan inip köyleri basan, ancak kızıl renk, gürültü ve ateşten kaçan Yeni Yıl canavarı.",
+    "hikaye": [
+      "Çin Yeni Yılı (Bahar Şenliği) geleneklerinin kökeninde anlatılan Nian, aslan gövdeli, uzun boynuzlu ve keskin dişli bir kış canavarıdır. Yılın en soğuk gecesinde dağ ininden (bazı anlatılarda derin denizden) çıkıp ekinleri, sürüleri ve köylüleri avlar.",
+      "Bir yıl köye gelen ak sakallı bir gezgin, Nian'ın üç şeyden ödünün koptuğunu keşfeder: parlak kırmızı renk, alev ışığı ve patlayan bambu gürültüsü. O günden beri kapılara kırmızı kâğıtlar asılır, fenerler yakılır ve yılbaşı gecesi gürültüyle nöbet tutulur."
+    ],
+    "kancalar": [
+      "Kışın son gecesinde dağ köyündeki kırmızı boya ve fener yağı kervanı yolda kaldı; akşam olmadan Nian geçitten inecek.",
+      "Köyün yeni yöneticisi \"boş inanç\" diyerek kapılardaki kırmızı bezleri söktürdü; gece yarısı surların önünde dev boynuzlu bir gölge belirdi.",
+      "Grup, Nian'ı kalıcı olarak uzaklaştırmak için dağ inine gidip çalınan köy çanını geri almak zorunda."
+    ],
+    "kaynak": "Çin Bahar Şenliği (Chunjie) sözlü halk anlatıları.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Nian",
+    "istatistik": {
+      "tur": "Devasa canavar, Kaotik Kötü",
+      "zs": "16 (doğal zırh)",
+      "cp": "138 (12d12 + 60)",
+      "hiz": "15 m",
+      "yetenek": {
+        "guc": 22,
+        "cev": 13,
+        "day": 20,
+        "zek": 7,
+        "bil": 12,
+        "kar": 10
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +9, DAY +8"
+        ],
+        [
+          "Hasar Direnci",
+          "Soğuk"
+        ],
+        [
+          "Hasar Zayıflığı",
+          "Gök Gürültüsü"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 11"
+        ],
+        [
+          "Zorluk",
+          "7 (2.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Kızıl ve Gürültü Korkusu",
+          "Nian 9 m içinde parlak kırmızı sancak, patlayan fişek/gök gürültüsü hasarı veya şiddetli davul sesiyle karşılaşırsa ZD 14 Bilgelik kurtarma atışı yapar; başarısız olursa 1 tur korkar ve geri çekilir."
+        ],
+        [
+          "Kış Hücumu",
+          "En az 6 m koşup boynuzuyla vurursa 10 (3d6) ek delici hasar verir ve hedef ZD 16 Güç kurtarma atışı yapmazsa yere serilir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir Isırık ve iki Pençe saldırısı yapar."
+        ],
+        [
+          "Isırık",
+          "Yakın dövüş: isabet +9, 3 m. İsabet: 19 (3d8 + 6) delici hasar."
+        ],
+        [
+          "Pençe",
+          "Yakın dövüş: isabet +9, 3 m. İsabet: 15 (2d8 + 6) kesici hasar."
+        ],
+        [
+          "Ayaz Kükremesi (Yenileme 5–6)",
+          "9 m koni, ZD 16 Dayanıklılık kurtarma atışı: başarısız olanlar 27 (6d8) soğuk hasarı alır ve hızı 1 tur yarıya iner (başarılıysa yarı hasar)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "dokkaebi",
+    "ad": "Dokkaebi",
+    "mitoloji": "Çin ve Doğu Asya",
+    "cevre": "Yerleşim ve Gece",
+    "ozet": "Eski eşyalardan doğan, güreş (ssireum) meraklısı ve dilek sopasıyla (bangmangi) dürüstleri ödüllendirip hilekârları şaşırtan Kore ruhu.",
+    "hikaye": [
+      "Kore folklorunda ve Samguk Yusa kayıtlarında Dokkaebi, Japon Oni'sinden farklı olarak insan yiyen bir iblis değil; yıllarca kullanılıp bırakılmış eski süpürge, ocak demiri ya da hasır şapkadan doğan şakacı ve güçlü bir gece ruhudur. Gece mavi ateşler (dokkaebi-bul) yakıp tepelerde gezer.",
+      "İnsanlarla güreş (ssireum) tutmaya bayılır; güreşte sağ tarafına zayıf olduğu söylenir. Elindeki büyülü tahta sopa (dokkaebi bangmangi) ile tek vuruşta altın ya da pirinç çıkarabilir; dürüst köylüleri zengin ederken açgözlüleri gülünç oyunlarla cezalandırır."
+    ],
+    "kancalar": [
+      "Gece dağ yolunda mavi alevler yanıp sönüyor; yola çıkan iri yapılı bir yabancı, geçiş izni karşılığında gruptan birini adil bir güreş maçına davet ediyor.",
+      "Terk edilmiş demirci ocağından doğan bir Dokkaebi, köyün açgözlü tahsildarının bütün defterlerini çatıya dizdi.",
+      "Bir köylü, Dokkaebi'nin unuttuğu görünmezlik şapkasını (gamtu) buldu; ancak şapkanın sahibi ertesi gece şafaktan önce kapıya dayandı."
+    ],
+    "kaynak": "Kore sözlü folkloru; İlyeon, Samguk Yusa (13. yüzyıl).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Dokkaebi",
+    "istatistik": {
+      "tur": "Orta boy peri, Kaotik Nötr",
+      "zs": "14 (doğal zırh)",
+      "cp": "75 (10d8 + 30)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 19,
+        "cev": 14,
+        "day": 16,
+        "zek": 11,
+        "bil": 13,
+        "kar": 15
+      },
+      "satirlar": [
+        [
+          "Beceriler",
+          "Atletizm +8, Aldatma +4"
+        ],
+        [
+          "Hasar Direnci",
+          "Ateş"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 11"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Ormanca"
+        ],
+        [
+          "Zorluk",
+          "4 (1.100 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Güreş Ustası",
+          "Yakalama (grapple) testlerinde avantaj alır; ancak sağ tarafından itilmeye karşı dezavantajlıdır (Doğa veya Tarih ZD 13 ile bilinebilir)."
+        ],
+        [
+          "Görünmezlik Şapkası (Gamtu)",
+          "Ek eylemle şapkasını takıp saldırana kadar görünmez olabilir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "İki Bangmangi Sopası saldırısı yapar."
+        ],
+        [
+          "Bangmangi Sopası",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 13 (2d8 + 4) ezici hasar."
+        ],
+        [
+          "Mavi Alev Oyunu (Yenileme 5–6)",
+          "18 m içinde 4,5 m yarıçaplı alana mavi ateş kıvılcımları saçar; ZD 14 Çeviklik kurtarma atışı, başarısız olanlar 18 (4d8) ateş hasarı alır ve 1 tur parlayarak gizlenemez."
+        ]
+      ]
+    }
   }
 ]
