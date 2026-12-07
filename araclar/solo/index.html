@@ -109,12 +109,13 @@
 
 
 
+
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/solo/">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://rpgcommunity.live/araclar/solo/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Solo FRP rehberi ve Ironsworn yemin defteri","description":"Tek başına oynanan Ironsworn (CC BY 4.0) başlangıç döngüsü ve tarayıcıda saklanan 10 kutuluk Demir Yemin defteri.","url":"https://rpgcommunity.live/araclar/solo/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Solo FRP rehberi ve Ironsworn yemin defteri","item":"https://rpgcommunity.live/araclar/solo/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Solo FRP masası ve Ironsworn yemin defteri","description":"Tek başına oynanan Ironsworn (CC BY 4.0) başlangıç döngüsü ve tarayıcıda saklanan 10 kutuluk Demir Yemin defteri.","url":"https://rpgcommunity.live/araclar/solo/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Solo FRP masası ve Ironsworn yemin defteri","item":"https://rpgcommunity.live/araclar/solo/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -137,41 +138,121 @@
   </div>
 </header>
 <main id="top">
+  <style>
+    .sl-panel{padding:18px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:14px;background:var(--surface,rgba(255,255,255,.03));margin-bottom:var(--s-4)}
+    .sl-kaynak-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:var(--s-3) 0}
+    .sl-kaynak{padding:10px 12px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:10px;background:var(--p-bg);display:grid;gap:6px;text-align:center}
+    .sl-kaynak b{font-size:1.25rem;font-family:var(--font-mono,monospace)}
+    .sl-kaynak__btn{display:flex;justify-content:center;gap:6px}
+    .sl-kaynak__btn button{min-width:32px;padding:4px 8px}
+    .sl-sonuc-kutu{padding:12px 14px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.16));background:var(--p-bg);margin-top:var(--s-3);min-height:48px}
+    .sl-sonuc-kutu--guclu{border-color:#22c55e}
+    .sl-sonuc-kutu--zayif{border-color:#facc15}
+    .sl-sonuc-kutu--basarisiz{border-color:#ef4444}
+    .sl-oyun-kutu{padding:20px;border-radius:14px;border:1px solid var(--line,rgba(255,255,255,.16));background:var(--surface,rgba(255,255,255,.03));display:grid;gap:14px}
+    .sl-hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line,rgba(255,255,255,.12))}
+    .sl-hap{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font:600 12px/1.3 var(--font-mono,monospace);border:1px solid var(--line,rgba(255,255,255,.18))}
+    .sl-secimler{display:grid;gap:8px}
+    .sl-secim{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.18));background:var(--p-bg);color:var(--p-ink);text-align:left;cursor:pointer;transition:border-color .15s,transform .15s}
+    .sl-secim:hover:not(:disabled){border-color:var(--p-accent);transform:translateY(-1px)}
+    .sl-secim:disabled{opacity:.5;cursor:not-allowed}
+    .sl-gunluk-liste{margin:0;padding-left:1.2em;display:grid;gap:6px;max-height:220px;overflow-y:auto;font-size:.9rem}
+    @media (max-width:720px){.sl-kaynak-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media print{.sl-no-print{display:none!important}}
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sahne/cthulhu-fener.jpg" alt="Solo FRP rehberi ve Ironsworn yemin defteri | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:The_Irwin_Lighthouse,_Storm_Raging_by_John_Wilson_Carmichael.jpg" target="_blank" rel="noopener">James Wilson Carmichael</a></figcaption></figure>
-      <div class="grid grid--top">
-        <div class="span-5 prose">
-          <nav class="btn-row sis-gecis" aria-label="Açık lisanslı FRP sistemleri" style="margin-bottom: var(--s-3);">
-            <a class="btn btn--secondary" href="../baslangic/">D&amp;D 5e</a>
-            <a class="btn btn--secondary" href="../pf2e/">Pathfinder 2e</a>
-            <a class="btn btn--secondary" href="../cairn/">Cairn (OSR)</a>
-            <a class="btn btn--secondary" href="../fate/">Fate Condensed</a>
-            <a class="btn btn--primary" href="./" aria-current="page">Solo (Ironsworn)</a>
-          </nav>
-          <h1 id="h">Solo FRP rehberi ve Ironsworn yemin defteri</h1>
-          <p class="t-lead">Grup bulamadığın akşam tek başına oynayabileceğin Ironsworn (CC BY 4.0) sisteminin temel döngüsü ve yerel kayıtlı 10 kutuluk Demir Yemin (Vow) defteri.</p>
-          <form id="solo-form" class="form" novalidate>
-            <div class="field field--full"><label for="sl-baslik">Demir Yemin (Hedef)</label>
-              <input id="sl-baslik" type="text" maxlength="90" placeholder="Örn. Kayıp kervanı kış gelmeden bul" required></div>
-            <div class="field"><label for="sl-derece">Zorluk derecesi</label>
-              <select id="sl-derece"></select></div>
-            <div class="field"><label for="sl-not">Kısa not (isteğe bağlı)</label>
-              <input id="sl-not" type="text" maxlength="100" placeholder="Örn. İlk ipucu Demirkale'de"></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Yemin ekle</button></div>
-          </form>
-          <p class="t-small muted" style="margin-top: var(--s-4);">Yeminlerin yalnızca bu tarayıcıda saklanır. Toplu yedek için <a class="link" href="../yedek/">Merkezi yedekleme</a> aracını kullan.</p>
+      <div class="prose" style="max-width: 78ch; margin-bottom: var(--s-4);">
+        <nav class="btn-row sis-gecis sl-no-print" aria-label="Açık lisanslı FRP sistemleri" style="margin-bottom: var(--s-3);">
+          <a class="btn btn--secondary" href="../baslangic/">D&amp;D 5e</a>
+          <a class="btn btn--secondary" href="../pf2e/">Pathfinder 2e</a>
+          <a class="btn btn--secondary" href="../cairn/">Cairn (OSR)</a>
+          <a class="btn btn--secondary" href="../fate/">Fate Condensed</a>
+          <a class="btn btn--primary" href="./" aria-current="page">Solo (Ironsworn)</a>
+        </nav>
+        <h1 id="h">Solo FRP masası ve Ironsworn yemin defteri</h1>
+        <p class="t-lead">GM olmadan tek başına oyna: Ironsworn (CC BY 4.0) Hareket Zarı, Evet/Hayır Kâhini, Demir Yemin defteri ve 5 dakikalık oynanabilir dallanan solo giriş macerası.</p>
+        <div class="btn-row sl-no-print" role="tablist" aria-label="Solo araç görünümü" style="margin-top: var(--s-3);">
+          <button type="button" class="btn btn--primary" id="sl-tab-masa" role="tab" aria-selected="true">Solo Masa &amp; Yemin Defteri</button>
+          <button type="button" class="btn btn--secondary" id="sl-tab-oyun" role="tab" aria-selected="false">Oynanabilir Solo Giriş (Demir Kıyı)</button>
         </div>
-        <div class="span-7">
-          <p class="form__status" role="status" id="sl-durum"></p>
-          <ul class="rows" id="sl-liste" aria-live="polite"></ul>
-          <div class="prose" style="margin-top: var(--s-6);">
-            <h2>Solo FRP 3 adımda nasıl oynanır?</h2>
-            <ul>
-              <li><b>1. Bir yemin et:</b> Karakterinin peşine düşeceği somut bir hedef belirle ve zorluk derecesini seç.</li>
-              <li><b>2. Sahneyi kur, soruyu sor:</b> "Burada kim var?" veya "Kapı kilitli mi?" gibi belirsiz soruları kâhin tablosuna (Evet/Hayır) ya da fiziksel zarlarına sor.</li>
-              <li><b>3. İlerleme işaretle:</b> Her dönüm noktasında yemin çubuğunda bir adım ilerle; yeterince kutu dolunca yemini tamamlamayı dene.</li>
-            </ul>
+      </div>
+
+      <div id="sl-panel-oyun" hidden>
+        <div class="sl-oyun-kutu" id="sl-oyun-kutu" aria-live="polite"></div>
+      </div>
+
+      <div id="sl-panel-masa">
+        <div class="grid grid--top">
+          <div class="span-5">
+            <div class="sl-panel">
+              <h2 style="margin-top:0;font-size:1.15rem;">Karakter Kaynakları (Ironsworn)</h2>
+              <div class="sl-kaynak-grid" id="sl-kaynak-grid"></div>
+            </div>
+
+            <div class="sl-panel">
+              <h2 style="margin-top:0;font-size:1.15rem;">Hareket Zarı (1d6 + Yetenek vs 2d10)</h2>
+              <form id="sl-zar-form" class="form" novalidate>
+                <div class="field"><label for="sl-yet">Yetenek (1–4)</label>
+                  <input id="sl-yet" type="number" min="0" max="5" value="2"></div>
+                <div class="field"><label for="sl-ek">Ek Bonus</label>
+                  <input id="sl-ek" type="number" min="-3" max="4" value="0"></div>
+                <div class="btn-row"><button class="btn btn--primary" type="submit">Hareket Zarı At</button></div>
+              </form>
+              <div class="sl-sonuc-kutu" id="sl-zar-sonuc" aria-live="polite">
+                <p class="t-small muted" style="margin:0;">1d6 + yetenek skoru iki 10'luk Meydan Okuma Zarını geçerse Güçlü Başarı, birini geçerse Zayıf Başarı olur.</p>
+              </div>
+            </div>
+
+            <div class="sl-panel">
+              <h2 style="margin-top:0;font-size:1.15rem;">Kâhin (Oracle)</h2>
+              <form id="sl-kahin-form" class="form" novalidate>
+                <div class="field field--full"><label for="sl-olasilik">Sorunun Olasılığı</label>
+                  <select id="sl-olasilik"></select></div>
+                <div class="btn-row">
+                  <button class="btn btn--primary" type="submit">Kâhine Sor (Evet/Hayır)</button>
+                  <button class="btn btn--secondary" type="button" id="sl-ilham-btn">Eylem + Tema Çek</button>
+                </div>
+              </form>
+              <div class="sl-sonuc-kutu" id="sl-kahin-sonuc" aria-live="polite">
+                <p class="t-small muted" style="margin:0;">"Kapı kilitli mi?", "Burada dost biri var mı?" gibi belirsiz soruları Kâhine sor.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="span-7">
+            <div class="sl-panel">
+              <h2 style="margin-top:0;font-size:1.15rem;">Demir Yemin Defteri</h2>
+              <form id="solo-form" class="form" novalidate>
+                <div class="field field--full"><label for="sl-baslik">Demir Yemin (Hedef)</label>
+                  <input id="sl-baslik" type="text" maxlength="90" placeholder="Örn. Kayıp kervanı kış gelmeden bul" required></div>
+                <div class="field"><label for="sl-derece">Zorluk derecesi</label>
+                  <select id="sl-derece"></select></div>
+                <div class="field"><label for="sl-not">Kısa not (isteğe bağlı)</label>
+                  <input id="sl-not" type="text" maxlength="100" placeholder="Örn. İlk ipucu Demirkale'de"></div>
+                <div class="btn-row"><button class="btn btn--primary" type="submit">Yemin ekle</button></div>
+              </form>
+              <p class="form__status" role="status" id="sl-durum" style="margin-top:8px;"></p>
+              <ul class="rows" id="sl-liste" aria-live="polite"></ul>
+            </div>
+
+            <div class="sl-panel">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                <h2 style="margin:0;font-size:1.15rem;">Solo Oturum Günlüğü</h2>
+                <div class="btn-row sl-no-print">
+                  <button type="button" class="btn btn--secondary" id="sl-md-indir">.md İndir</button>
+                  <button type="button" class="btn btn--secondary" id="sl-gunluk-temizle">Temizle</button>
+                </div>
+              </div>
+              <form id="sl-not-form" class="form sl-no-print" novalidate style="margin-bottom:10px;">
+                <div class="field field--full"><label for="sl-oturum-not">Sahne notu ekle</label>
+                  <input id="sl-oturum-not" type="text" maxlength="220" placeholder="Örn. Sisin içinden kırık bir fener buldum..."></div>
+                <div class="btn-row"><button type="submit" class="btn btn--secondary">Günlüğe Ekle</button></div>
+              </form>
+              <ul class="sl-gunluk-liste" id="sl-gunluk-liste" aria-live="polite"></ul>
+              <p class="t-small muted" style="margin:12px 0 0;">Tüm veriler yalnızca bu tarayıcıda saklanır. Toplu yedek için <a class="link" href="../yedek/">Merkezi yedekleme</a> aracını kullan.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -188,25 +269,159 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 6 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 7 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
   </div>
 </footer>
 <script type="module">
-import { DERECELER, yeminEkle, yeminIlerlet, yeminSil, yeminListeHtml } from '../../assets/tools/solo.js';
+import {
+  DERECELER, OLASILIKLAR, SOLO_MACERA, SOLO_ROL, esc,
+  yeminEkle, yeminIlerlet, yeminSil, yeminListeHtml,
+  hareketZariAt, yeminTamamlaZari, kahinSor, eylemTemaCek,
+} from '../../assets/tools/solo.js';
+import {
+  durumBaslat, secenekDurumu, secenekUygula, esyaKullan,
+  geriAl, durumSerilestir, durumYukle,
+} from '../../assets/tools/senaryo-motoru.js';
+import { YETENEK_AD } from '../../assets/tools/ilk-oyun.js';
+import { mdIndir } from '../../assets/tools/disa-aktar.js';
 
 const $ = (id) => document.getElementById(id);
 const DEPO = 'rpgcommunity-solo-v1';
-$('sl-derece').innerHTML = DERECELER.map((d) => `<option value="${d}">${d}</option>`).join('');
+const KAYNAK_DEPO = 'rpgcommunity-solo-kaynak-v2';
+const GUNLUK_DEPO = 'rpgcommunity-solo-gunluk-v2';
+const OYUN_DEPO = 'rpgcommunity-solo-oyun-v2';
 
+$('sl-derece').innerHTML = DERECELER.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+$('sl-olasilik').innerHTML = OLASILIKLAR.map((o) => `<option value="${esc(o.id)}"${o.id === 'elli' ? ' selected' : ''}>${esc(o.ad)}</option>`).join('');
+
+// ---- Sekmeler
+function sekmeSec(oyun) {
+  $('sl-panel-masa').hidden = oyun;
+  $('sl-panel-oyun').hidden = !oyun;
+  $('sl-tab-masa').className = 'btn ' + (oyun ? 'btn--secondary' : 'btn--primary');
+  $('sl-tab-masa').setAttribute('aria-selected', oyun ? 'false' : 'true');
+  $('sl-tab-oyun').className = 'btn ' + (oyun ? 'btn--primary' : 'btn--secondary');
+  $('sl-tab-oyun').setAttribute('aria-selected', oyun ? 'true' : 'false');
+}
+$('sl-tab-masa').addEventListener('click', () => sekmeSec(false));
+$('sl-tab-oyun').addEventListener('click', () => sekmeSec(true));
+
+// ---- Kaynaklar (Can, Ruh, Erzak, İvme)
+let kaynaklar = { can: 5, ruh: 5, erzak: 5, ivme: 2 };
+try {
+  const k = JSON.parse(localStorage.getItem(KAYNAK_DEPO) || 'null');
+  if (k && typeof k === 'object') kaynaklar = { ...kaynaklar, ...k };
+} catch {}
+const KAYNAK_TANIM = [
+  { id: 'can', ad: 'Can', min: 0, max: 5 },
+  { id: 'ruh', ad: 'Ruh', min: 0, max: 5 },
+  { id: 'erzak', ad: 'Erzak', min: 0, max: 5 },
+  { id: 'ivme', ad: 'İvme', min: -6, max: 10 },
+];
+function kaynakKaydet() { try { localStorage.setItem(KAYNAK_DEPO, JSON.stringify(kaynaklar)); } catch {} }
+function kaynakCiz() {
+  $('sl-kaynak-grid').innerHTML = KAYNAK_TANIM.map((k) => `<div class="sl-kaynak">
+    <span class="t-small muted">${esc(k.ad)}</span>
+    <b>${kaynaklar[k.id] > 0 && k.id === 'ivme' ? '+' + kaynaklar[k.id] : kaynaklar[k.id]}</b>
+    <div class="sl-kaynak__btn sl-no-print">
+      <button type="button" class="btn btn--secondary" data-k-id="${esc(k.id)}" data-k-d="-1" aria-label="${esc(k.ad)} azalt">−</button>
+      <button type="button" class="btn btn--secondary" data-k-id="${esc(k.id)}" data-k-d="1" aria-label="${esc(k.ad)} artır">+</button>
+    </div>
+  </div>`).join('');
+}
+$('sl-kaynak-grid').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-k-id]');
+  if (!b) return;
+  const t = KAYNAK_TANIM.find((x) => x.id === b.dataset.kId);
+  if (!t) return;
+  kaynaklar[t.id] = Math.max(t.min, Math.min(t.max, (kaynaklar[t.id] ?? 0) + Number(b.dataset.kD)));
+  kaynakKaydet();
+  kaynakCiz();
+});
+
+// ---- Günlük
+let gunluk = [];
+try {
+  const g = JSON.parse(localStorage.getItem(GUNLUK_DEPO) || 'null');
+  if (Array.isArray(g)) gunluk = g;
+} catch {}
+function gunlukEkle(satir) {
+  gunluk.unshift(satir);
+  gunluk = gunluk.slice(0, 60);
+  try { localStorage.setItem(GUNLUK_DEPO, JSON.stringify(gunluk)); } catch {}
+  gunlukCiz();
+}
+function gunlukCiz() {
+  $('sl-gunluk-liste').innerHTML = gunluk.length
+    ? gunluk.map((s) => `<li>${esc(s)}</li>`).join('')
+    : '<li class="muted">Hareket zarları, Kâhin yanıtları ve sahne notların burada birikir.</li>';
+}
+$('sl-not-form').addEventListener('submit', (e) => {
+  e.preventDefault(); e.stopImmediatePropagation();
+  const v = $('sl-oturum-not').value.trim();
+  if (!v) return;
+  $('sl-oturum-not').value = '';
+  gunlukEkle(`Not: ${v}`);
+});
+$('sl-gunluk-temizle').addEventListener('click', () => {
+  gunluk = [];
+  try { localStorage.removeItem(GUNLUK_DEPO); } catch {}
+  gunlukCiz();
+});
+$('sl-md-indir').addEventListener('click', () => {
+  const md = [
+    '# Solo FRP Oturum Günlüğü (Ironsworn)',
+    '',
+    `- **Can:** ${kaynaklar.can}/5 · **Ruh:** ${kaynaklar.ruh}/5 · **Erzak:** ${kaynaklar.erzak}/5 · **İvme:** ${kaynaklar.ivme}`,
+    '',
+    '## Demir Yeminler',
+    ...(yeminler.length ? yeminler.map((y) => `- ${y.baslik} (${y.derece}, ${Math.floor(y.tik / 4)}/10 kutu)${y.not ? ' — ' + y.not : ''}`) : ['- Henüz yemin yok']),
+    '',
+    '## Oturum Kayıtları',
+    ...(gunluk.length ? [...gunluk].reverse().map((s) => `- ${s}`) : ['- Henüz kayıt yok']),
+  ].join('\n');
+  mdIndir('solo-frp-gunluk.md', md);
+});
+
+// ---- Hareket Zarı
+$('sl-zar-form').addEventListener('submit', (e) => {
+  e.preventDefault(); e.stopImmediatePropagation();
+  const r = hareketZariAt({ yetenek: Number($('sl-yet').value || 0), ek: Number($('sl-ek').value || 0) });
+  const kutu = $('sl-zar-sonuc');
+  kutu.className = `sl-sonuc-kutu sl-sonuc-kutu--${r.sonuc}`;
+  kutu.innerHTML = `<p style="margin:0 0 4px;"><b>${esc(r.etiket)}</b></p>
+    <p class="t-small muted" style="margin:0;">Eylem: 1d6 (${r.eylem}) + ${r.yetenek}${r.ek ? (r.ek > 0 ? ' + ' + r.ek : ' − ' + Math.abs(r.ek)) : ''} = <b>${r.skor}</b> · Meydan Okuma: <b>${r.m1}</b> ve <b>${r.m2}</b></p>`;
+  gunlukEkle(`Hareket Zarı: ${r.skor} vs [${r.m1}, ${r.m2}] → ${r.etiket}`);
+});
+
+// ---- Kâhin
+$('sl-kahin-form').addEventListener('submit', (e) => {
+  e.preventDefault(); e.stopImmediatePropagation();
+  const r = kahinSor($('sl-olasilik').value);
+  const kutu = $('sl-kahin-sonuc');
+  kutu.className = `sl-sonuc-kutu ${r.evet ? 'sl-sonuc-kutu--guclu' : 'sl-sonuc-kutu--basarisiz'}`;
+  kutu.innerHTML = `<p style="margin:0 0 4px;"><b>${esc(r.yanit)}</b> <span class="t-small muted">(d100: ${r.zar} / ≤ ${r.esik})</span></p>
+    <p class="t-small muted" style="margin:0;">Olasılık: ${esc(r.olasilik)}</p>`;
+  gunlukEkle(`Kâhin (${r.olasilik}): ${r.yanit} [${r.zar}]`);
+});
+$('sl-ilham-btn').addEventListener('click', () => {
+  const r = eylemTemaCek();
+  const kutu = $('sl-kahin-sonuc');
+  kutu.className = 'sl-sonuc-kutu sl-sonuc-kutu--zayif';
+  kutu.innerHTML = `<p style="margin:0 0 4px;"><b>${esc(r.eylem)} + ${esc(r.tema)}</b></p>
+    <p class="t-small muted" style="margin:0;">Sahneyi veya sıradaki olayı bu iki kavramla yorumla.</p>`;
+  gunlukEkle(`Kâhin İlhamı: ${r.eylem} + ${r.tema}`);
+});
+
+// ---- Demir Yeminler
 let yeminler = [];
 try {
   const k = JSON.parse(localStorage.getItem(DEPO) || 'null');
   if (Array.isArray(k)) yeminler = k;
 } catch {}
-
 function kaydet() { try { localStorage.setItem(DEPO, JSON.stringify(yeminler)); } catch {} }
 function ciz() { $('sl-liste').innerHTML = yeminListeHtml(yeminler); }
 
@@ -218,6 +433,7 @@ $('solo-form').addEventListener('submit', (e) => {
   yeminler = yeminEkle(yeminler, { baslik, derece: $('sl-derece').value, not: $('sl-not').value });
   kaydet();
   ciz();
+  gunlukEkle(`Yeni Demir Yemin: ${baslik} (${$('sl-derece').value})`);
   $('sl-baslik').value = '';
   $('sl-not').value = '';
   $('sl-durum').textContent = 'Yemin deftere eklendi.';
@@ -228,13 +444,126 @@ $('sl-liste').addEventListener('click', (e) => {
   if (!b) return;
   if (b.dataset.ileri) yeminler = yeminIlerlet(yeminler, b.dataset.ileri, 1);
   else if (b.dataset.geri) yeminler = yeminIlerlet(yeminler, b.dataset.geri, -1);
-  else if (b.dataset.sil) yeminler = yeminSil(yeminler, b.dataset.sil);
+  else if (b.dataset.tamamla) {
+    const y = yeminler.find((x) => x.id === b.dataset.tamamla);
+    if (y) {
+      const r = yeminTamamlaZari(y.tik);
+      $('sl-durum').textContent = `"${y.baslik}" sınandı (${r.ilerleme} vs ${r.m1}, ${r.m2}): ${r.aciklama}`;
+      gunlukEkle(`Yemin Sınaması (${y.baslik}): ${r.ilerleme} vs [${r.m1}, ${r.m2}] → ${r.aciklama}`);
+    }
+    return;
+  } else if (b.dataset.sil) yeminler = yeminSil(yeminler, b.dataset.sil);
   else return;
   kaydet();
   ciz();
 });
 
+// ---- Oynanabilir Solo Giriş Macerası (senaryo-motoru.js)
+let oyunDurum = null;
+let sonZarMesaj = '';
+try {
+  oyunDurum = durumYukle(localStorage.getItem(OYUN_DEPO), SOLO_MACERA);
+} catch {}
+if (!oyunDurum) oyunDurum = durumBaslat(SOLO_MACERA, SOLO_ROL);
+
+function oyunKaydet() {
+  try { localStorage.setItem(OYUN_DEPO, durumSerilestir(oyunDurum)); } catch {}
+}
+
+function oyunCiz() {
+  const s = SOLO_MACERA.sahneler[oyunDurum.sahneId];
+  if (!s) return;
+  const bitis = Boolean(oyunDurum.bitti || s.bitis || !s.secenekler?.length);
+  const esyalar = (oyunDurum.envanter || []).map((e) => (e.tip === 'sifa' || e.tip === 'bonus'
+    ? `<button type="button" class="btn btn--secondary" data-sl-esya="${esc(e.id)}" style="padding:4px 10px;font-size:12px;">${esc(e.ad)}</button>`
+    : `<span class="sl-hap">${esc(e.ad)}</span>`)).join(' ');
+
+  const secimler = bitis
+    ? `<div class="sl-sonuc-kutu sl-sonuc-kutu--guclu">
+        <p style="margin:0 0 4px;"><b>${esc(s.sonTip || 'Tamamlandı')} · ${esc(s.sonUnvan || '')}</b></p>
+        <p class="t-small muted" style="margin:0;">${esc(s.gmGiris || '')}</p>
+      </div>
+      <div class="btn-row">
+        ${oyunDurum.gecmis.length ? '<button type="button" class="btn btn--secondary" id="sl-oyun-geri">↶ Son Karara Dön</button>' : ''}
+        <button type="button" class="btn btn--primary" id="sl-oyun-sifirla">Farklı Rota İçin Baştan Oyna</button>
+        <button type="button" class="btn btn--secondary" id="sl-masaya-don">Solo Masasına Geç</button>
+      </div>`
+    : `<div class="sl-secimler">${(s.secenekler || []).map((o) => {
+        const k = secenekDurumu(oyunDurum, o);
+        if (!k.gorunur) return '';
+        return `<button type="button" class="sl-secim" data-sl-secim="${esc(o.id)}" ${k.acik ? '' : 'disabled'}>
+          <span><b>${esc(o.etiket)}</b>${!k.acik ? `<br><span class="t-small muted">Kilitli: ${esc(k.neden)}</span>` : ''}</span>
+          <span class="sl-hap">${k.otomatikBonus ? `+${k.otomatikBonus} Avantaj` : esc(YETENEK_AD[o.yetenek] || 'Karar')}</span>
+        </button>`;
+      }).join('')}</div>`;
+
+  $('sl-oyun-kutu').innerHTML = `
+    <div class="sl-hud">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <span class="sl-hap">Can: ${oyunDurum.cp}/${oyunDurum.maxCp}</span>
+        <span class="sl-hap">Köy: ${oyunDurum.itibar.koy ?? 0}</span>
+        <span class="sl-hap">Yemin: ${oyunDurum.itibar.yemin ?? 0}</span>
+        ${esyalar}
+      </div>
+      <div class="btn-row">
+        ${oyunDurum.gecmis.length ? '<button type="button" class="btn btn--secondary" id="sl-oyun-geri">↶ Geri Al</button>' : ''}
+        <button type="button" class="btn btn--secondary" id="sl-oyun-sifirla">Baştan</button>
+      </div>
+    </div>
+    ${sonZarMesaj ? `<div class="sl-sonuc-kutu sl-sonuc-kutu--zayif">${sonZarMesaj}</div>` : ''}
+    <div class="prose">
+      <h2 style="margin:0 0 8px;">${esc(s.baslik)}</h2>
+      <p style="margin:0 0 8px;">${esc(s.metin)}</p>
+      ${s.gmGiris && !bitis ? `<p class="t-small muted" style="margin:0;">${esc(s.gmGiris)}</p>` : ''}
+    </div>
+    ${secimler}`;
+}
+
+$('sl-oyun-kutu').addEventListener('click', (e) => {
+  if (e.target.id === 'sl-masaya-don') { sekmeSec(false); return; }
+  if (e.target.id === 'sl-oyun-sifirla') {
+    oyunDurum = durumBaslat(SOLO_MACERA, SOLO_ROL);
+    sonZarMesaj = '';
+    oyunKaydet();
+    oyunCiz();
+    return;
+  }
+  if (e.target.id === 'sl-oyun-geri') {
+    const res = geriAl(oyunDurum);
+    if (res.geriAlindi) {
+      oyunDurum = res.durum;
+      sonZarMesaj = '';
+      oyunKaydet();
+      oyunCiz();
+    }
+    return;
+  }
+  const eb = e.target.closest('button[data-sl-esya]');
+  if (eb) {
+    const res = esyaKullan(oyunDurum, eb.dataset.slEsya);
+    if (res.kullanildi) {
+      oyunDurum = res.durum;
+      sonZarMesaj = `<b>Eşya:</b> ${esc(res.mesaj)}`;
+      oyunKaydet();
+      oyunCiz();
+    }
+    return;
+  }
+  const sb = e.target.closest('button[data-sl-secim]');
+  if (!sb || sb.disabled) return;
+  const res = secenekUygula(SOLO_MACERA, oyunDurum, sb.dataset.slSecim);
+  if (res.engellendi) return;
+  oyunDurum = res.durum;
+  const r = res.zarSonuc;
+  sonZarMesaj = `<b>${r.basarili ? 'Başarılı' : 'Bedelli'}</b> (${esc(r.ozet)}) — ${esc(r.sonucMetin)}${r.etkiler?.length ? ` <span class="t-small muted">[${esc(r.etkiler.join(' · '))}]</span>` : ''}`;
+  oyunKaydet();
+  oyunCiz();
+});
+
+kaynakCiz();
+gunlukCiz();
 ciz();
+oyunCiz();
 </script>
 <script type="module" src="../../assets/system.js"></script>
 <script type="module" src="../../assets/motion/motion.js"></script>
