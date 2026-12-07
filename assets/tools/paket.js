@@ -1,4 +1,4 @@
-// Tek Tıkla Hazır Tema Başlangıç Paketi Üretici (Kasaba + Dükkân + Yolculuk + Tasvir + 3 Bestiyer Varlığı).
+// Tek Tıkla Hazır Tema Başlangıç Paketi Üretici (Kasaba + Dükkân + Yolculuk + 5 Duyu Tasvir + 3 Bestiyer Varlığı).
 import { kasabaUret } from './kasaba.js';
 import { dukkanUret } from './dukkan.js';
 import { yolculukUret } from './yolculuk.js';
@@ -37,6 +37,7 @@ export function paketUret({ temaId = 'anadolu', bestiyer = [], rng = Math.random
 export function paketMarkdown(p) {
   return [
     `# Hazır Tema Paketi: ${p.tema.ad}`,
+    `Nüfus ~${p.kasaba.nufus || 800} · Muhafız ${p.kasaba.muhafiz || 40} · Yön Bulma ZD ${p.yolculuk.yonZD || 12} · Hava: ${p.yolculuk.hava}`,
     '',
     `## 1. Yerleşim: ${p.kasaba.ad} (${p.kasaba.olcek})`,
     `Yönetim: ${p.kasaba.yonetim} | Ekonomi: ${p.kasaba.ekonomi}`,
@@ -49,7 +50,7 @@ export function paketMarkdown(p) {
     '',
     `## 3. Açılış Sahnesi Tasviri (${p.tasvir.mekan})`,
     p.tasvir.paragraf,
-    `Atmosfer: ${p.tasvir.atmosfer}`,
+    `Işık: ${p.tasvir.isik || '-'} | Atmosfer: ${p.tasvir.atmosfer}`,
     '',
     `## 4. Yolculuk Olayı: ${p.yolculuk.baslik} (${p.yolculuk.mevsim})`,
     p.yolculuk.sahne,
@@ -63,15 +64,21 @@ export function paketMarkdown(p) {
 export function paketHtml(p) {
   return `<article class="rapor">
 <h1>Hazır Tema Paketi: ${esc(p.tema.ad)}</h1>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px;">
+  <span style="padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;border:1px solid rgba(148,163,184,.45);">Nüfus ~${(p.kasaba.nufus || 800).toLocaleString('tr-TR')}</span>
+  <span style="padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;border:1px solid rgba(148,163,184,.45);">Muhafız: ${p.kasaba.muhafiz || 40}</span>
+  <span style="padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;border:1px solid rgba(148,163,184,.45);">Hava: ${esc(p.yolculuk.hava)}</span>
+  <span style="padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;border:1px solid rgba(148,163,184,.45);">Yön ZD ${p.yolculuk.yonZD || 12}</span>
+</div>
 <h2>1. Merkez Yerleşim: ${esc(p.kasaba.ad)}</h2>
 <p><b>Ölçek:</b> ${esc(p.kasaba.olcek)} · <b>Yönetim:</b> ${esc(p.kasaba.yonetim)} · <b>Ekonomi:</b> ${esc(p.kasaba.ekonomi)}</p>
 <p><b>Yerel gerilim:</b> ${esc(p.kasaba.gerilim)}</p>
 <ul>${p.kasaba.kancalar.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>
 <h2>2. Han ve İşletmeci: ${esc(p.dukkan.ad)}</h2>
 <p><b>${esc(p.dukkan.tuccar.ad)}</b> (Pazarlık ZD ${p.dukkan.tuccar.zd}): ${esc(p.dukkan.tuccar.kisilik)} <b>Sır:</b> ${esc(p.dukkan.tuccar.sir)}</p>
-<h2>3. Masada Okunacak Sahne Tasviri</h2>
+<h2>3. Masada Okunacak 5 Duyu Sahne Tasviri</h2>
 <p>${esc(p.tasvir.paragraf)}</p>
-<p><small><b>Atmosfer:</b> ${esc(p.tasvir.atmosfer)}</small></p>
+<p><small><b>Işık:</b> ${esc(p.tasvir.isik || '-')} · <b>Atmosfer:</b> ${esc(p.tasvir.atmosfer)}</small></p>
 <h2>4. Yolculuk Olayı: ${esc(p.yolculuk.baslik)}</h2>
 <p>${esc(p.yolculuk.sahne)} <b>Seçenek:</b> ${esc(p.yolculuk.secenek)}</p>
 <h2>5. Bu Temaya Özgü 3 Bestiyer Varlığı</h2>
