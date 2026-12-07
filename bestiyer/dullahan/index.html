@@ -93,7 +93,7 @@
         </div>
         <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Dullahan</h2>
-<p class="statblock__type">Orta boy peri, yasal tarafsız</p>
+<p class="statblock__type">Orta boy peri, kuralcı nötr</p>
 <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>16 (göğüs zırhı)</dd></div><div><dt>Can puanı</dt><dd>105 (<button type="button" class="hz-chip" data-hz-zar="14d8+42" data-hz-ad="Dullahan · Can Zarı">14d8+42</button>)</dd></div><div><dt>Hız</dt><dd>9 m (kara atıyla 18 m)</dd></div></dl>
 <div class="hz-hp" data-hz-hp="105">
   <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
@@ -106,7 +106,7 @@
   <button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Dullahan · İnisiyatif">İnisiyatif +2</button>
 </div>
 <dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Dullahan · GÜÇ Testi">18</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Dullahan · ÇEV Testi">14</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Dullahan · DAY Testi">16</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Dullahan · ZEK Testi">12</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Dullahan · BİL Testi">14</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Dullahan · KAR Testi">16</button></dd></div></dl>
-<p><b>Zorluk.</b> 6 (2.300 TP)</p><p><b>Diller.</b> Bölge dilleri ve kadim fısıltılar</p>
+<p><b>Zorluk.</b> 6 (2.300 TP)</p><p><b>Diller.</b> Bölge dilleri ve eski ağızlar</p>
 <h3>Özellikler</h3><p><b>Altından Çekinme.</b> 3 m içinde açıkta tutulan saf altın nesne Dullahan&#39;ın saldırılarına dezavantaj verir.</p><p><b>Kilit Tanımaz.</b> Sıradan kilit ve kapılar 9 m yakınına geldiğinde kendiliğinden açılır.</p>
 <h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> İki kez Omurga Kamçısı veya Uzun Kılıç saldırısı yapar.</p><p><b>Gölge Kamçısı.</b> Yakın silah saldırısı (3 m erim): <button type="button" class="hz-chip" data-hz-zar="+7" data-hz-ad="Dullahan · Gölge Kamçısı · İsabet">+7</button> isabet, 11 (<button type="button" class="hz-chip" data-hz-zar="2d6+4" data-hz-ad="Dullahan · Gölge Kamçısı">2d6+4</button>) kesici ve 7 (<button type="button" class="hz-chip" data-hz-zar="2d6" data-hz-ad="Dullahan · Gölge Kamçısı">2d6</button>) nekrotik hasar.</p>
 </div>
@@ -128,7 +128,7 @@
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
       <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
-      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Gece yarısı kasaba kapıları kendiliğinden açılır; nal sesleri yankılanır ama yol boştur.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir tüccar, Dullahan&#39;ın aradığı altın broşu gruba teslim edip saklanmalarını ister.</p></li></ol>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Gece yarısı kasaba kapıları kendiliğinden açılır; nal sesleri çınlar ama yol boştur.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Bir tüccar, Dullahan&#39;ın aradığı altın broşu gruba teslim edip saklanmalarını ister.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Kasaba vergi tahsildarı, gece yarısı kapıdan dışarı bakanların gözlerinin kör olduğunu bildiriyor; oyuncuları altın para dolu bir sandığı arabanın geçiş saatinden önce sur içine ulaştırmak için tutuyor.</p></li></ol>
       <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> İrlanda folkloru (Gan Ceann / Dullahan); istatistikler SRD uyumlu özgün uyarlamadır. <a class="link" href="https://en.wikipedia.org/wiki/Dullahan" rel="noopener">Kaynağa git</a></p>
           
@@ -197,7 +197,7 @@ if (sbKutu) {
 }
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
-  const metin = "Dullahan (Orta boy peri, yasal tarafsız)\nZS: 16 (göğüs zırhı) · CP: 105 (14d8+42) · Hız: 9 m (kara atıyla 18 m)\nGÜÇ 18 | ÇEV 14 | DAY 16 | ZEK 12 | BİL 14 | KAR 16\nZorluk: 6 (2.300 TP)\nDiller: Bölge dilleri ve kadim fısıltılar\n\nÖzellikler\n- Altından Çekinme: 3 m içinde açıkta tutulan saf altın nesne Dullahan'ın saldırılarına dezavantaj verir.\n- Kilit Tanımaz: Sıradan kilit ve kapılar 9 m yakınına geldiğinde kendiliğinden açılır.\n\nEylemler\n- Çoklu Saldırı: İki kez Omurga Kamçısı veya Uzun Kılıç saldırısı yapar.\n- Gölge Kamçısı: Yakın silah saldırısı (3 m erim): +7 isabet, 11 (2d6+4) kesici ve 7 (2d6) nekrotik hasar.";
+  const metin = "Dullahan (Orta boy peri, kuralcı nötr)\nZS: 16 (göğüs zırhı) · CP: 105 (14d8+42) · Hız: 9 m (kara atıyla 18 m)\nGÜÇ 18 | ÇEV 14 | DAY 16 | ZEK 12 | BİL 14 | KAR 16\nZorluk: 6 (2.300 TP)\nDiller: Bölge dilleri ve eski ağızlar\n\nÖzellikler\n- Altından Çekinme: 3 m içinde açıkta tutulan saf altın nesne Dullahan'ın saldırılarına dezavantaj verir.\n- Kilit Tanımaz: Sıradan kilit ve kapılar 9 m yakınına geldiğinde kendiliğinden açılır.\n\nEylemler\n- Çoklu Saldırı: İki kez Omurga Kamçısı veya Uzun Kılıç saldırısı yapar.\n- Gölge Kamçısı: Yakın silah saldırısı (3 m erim): +7 isabet, 11 (2d6+4) kesici ve 7 (2d6) nekrotik hasar.";
   const ad = "Dullahan";
   const slug = "dullahan";
   const alt = "Kelt · Yerleşim ve Gece · Zorluk 6";

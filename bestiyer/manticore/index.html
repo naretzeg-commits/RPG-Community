@@ -93,7 +93,7 @@
         </div>
         <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Mantikor (Martikhora)</h2>
-<p class="statblock__type">Büyük boy canavar, yasal kötü</p>
+<p class="statblock__type">Büyük boy canavar, kuralcı kötü</p>
 <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>68 (<button type="button" class="hz-chip" data-hz-zar="8d10+24" data-hz-ad="Mantikor (Martikhora) · Can Zarı">8d10+24</button>)</dd></div><div><dt>Hız</dt><dd>9 m, uçma 15 m</dd></div></dl>
 <div class="hz-hp" data-hz-hp="68">
   <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
@@ -106,7 +106,7 @@
   <button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Mantikor (Martikhora) · İnisiyatif">İnisiyatif +3</button>
 </div>
 <dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Mantikor (Martikhora) · GÜÇ Testi">17</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Mantikor (Martikhora) · ÇEV Testi">16</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Mantikor (Martikhora) · DAY Testi">17</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-2" data-hz-ad="Mantikor (Martikhora) · ZEK Testi">7</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Mantikor (Martikhora) · BİL Testi">12</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-1" data-hz-ad="Mantikor (Martikhora) · KAR Testi">8</button></dd></div></dl>
-<p><b>Zorluk.</b> 3 (700 TP)</p><p><b>Diller.</b> Bölge dilleri ve kadim fısıltılar</p>
+<p><b>Zorluk.</b> 3 (700 TP)</p><p><b>Diller.</b> Bölge dilleri ve eski ağızlar</p>
 <h3>Özellikler</h3><p><b>Diken Yenileme.</b> Kuyruğunda 24 diken taşır; uzun dinlenmede tümü yenilenir.</p>
 <h3>Eylemler</h3><p><b>Çoklu Saldırı.</b> Üç saldırı yapar: bir ısırık ve iki pençe ya da üç kuyruk dikeni.</p><p><b>Kuyruk Dikeni.</b> Menzilli silah saldırısı (30/60 m): <button type="button" class="hz-chip" data-hz-zar="+5" data-hz-ad="Mantikor (Martikhora) · Kuyruk Dikeni · İsabet">+5</button> isabet, 7 (<button type="button" class="hz-chip" data-hz-zar="1d8+3" data-hz-ad="Mantikor (Martikhora) · Kuyruk Dikeni">1d8+3</button>) delici hasar.</p><p><b>Pençe.</b> Yakın silah saldırısı: <button type="button" class="hz-chip" data-hz-zar="+5" data-hz-ad="Mantikor (Martikhora) · Pençe · İsabet">+5</button> isabet, 6 (<button type="button" class="hz-chip" data-hz-zar="1d6+3" data-hz-ad="Mantikor (Martikhora) · Pençe">1d6+3</button>) kesici hasar.</p>
 </div>
@@ -128,7 +128,7 @@
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
       <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
-      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Dağ geçidindeki kervan arabalarında zehirli olmayan ama ok gibi saplanmış siyah dikenler bulunur.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Mantikor, gruptan geçit ücreti olarak altın değil, vadideki rakibinin yerini ister.</p></li></ol>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Dağ geçidindeki kervan arabalarında zehirli olmayan ama ok gibi saplanmış siyah dikenler bulunur.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Mantikor, gruptan geçit ücreti olarak altın değil, vadideki rakibinin yerini ister.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Dağ geçidindeki kervansarayda her gece yaralı bir tüccarın sesiyle yardım isteniyor; kapıyı açan muhafızlar ise kuyruk dikenleriyle vurulmuş bulunuyor.</p></li></ol>
       <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> Antik Pers mitolojisi ve Ktesias kayıtları; istatistikler SRD uyumlu özgün uyarlamadır. <a class="link" href="https://en.wikipedia.org/wiki/Manticore" rel="noopener">Kaynağa git</a></p>
           
@@ -197,7 +197,7 @@ if (sbKutu) {
 }
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
-  const metin = "Mantikor (Martikhora) (Büyük boy canavar, yasal kötü)\nZS: 14 (doğal zırh) · CP: 68 (8d10+24) · Hız: 9 m, uçma 15 m\nGÜÇ 17 | ÇEV 16 | DAY 17 | ZEK 7 | BİL 12 | KAR 8\nZorluk: 3 (700 TP)\nDiller: Bölge dilleri ve kadim fısıltılar\n\nÖzellikler\n- Diken Yenileme: Kuyruğunda 24 diken taşır; uzun dinlenmede tümü yenilenir.\n\nEylemler\n- Çoklu Saldırı: Üç saldırı yapar: bir ısırık ve iki pençe ya da üç kuyruk dikeni.\n- Kuyruk Dikeni: Menzilli silah saldırısı (30/60 m): +5 isabet, 7 (1d8+3) delici hasar.\n- Pençe: Yakın silah saldırısı: +5 isabet, 6 (1d6+3) kesici hasar.";
+  const metin = "Mantikor (Martikhora) (Büyük boy canavar, kuralcı kötü)\nZS: 14 (doğal zırh) · CP: 68 (8d10+24) · Hız: 9 m, uçma 15 m\nGÜÇ 17 | ÇEV 16 | DAY 17 | ZEK 7 | BİL 12 | KAR 8\nZorluk: 3 (700 TP)\nDiller: Bölge dilleri ve eski ağızlar\n\nÖzellikler\n- Diken Yenileme: Kuyruğunda 24 diken taşır; uzun dinlenmede tümü yenilenir.\n\nEylemler\n- Çoklu Saldırı: Üç saldırı yapar: bir ısırık ve iki pençe ya da üç kuyruk dikeni.\n- Kuyruk Dikeni: Menzilli silah saldırısı (30/60 m): +5 isabet, 7 (1d8+3) delici hasar.\n- Pençe: Yakın silah saldırısı: +5 isabet, 6 (1d6+3) kesici hasar.";
   const ad = "Mantikor (Martikhora)";
   const slug = "manticore";
   const alt = "Pers · Dağ · Zorluk 3";

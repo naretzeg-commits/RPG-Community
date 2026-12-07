@@ -93,7 +93,7 @@
         </div>
         <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Kelpie</h2>
-<p class="statblock__type">Büyük boy peri (şekil değiştiren), tarafsız kötü</p>
+<p class="statblock__type">Büyük boy peri (şekil değiştiren), nötr kötü</p>
 <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>14 (doğal zırh)</dd></div><div><dt>Can puanı</dt><dd>76 (<button type="button" class="hz-chip" data-hz-zar="9d10+27" data-hz-ad="Kelpie · Can Zarı">9d10+27</button>)</dd></div><div><dt>Hız</dt><dd>12 m, yüzme 18 m</dd></div></dl>
 <div class="hz-hp" data-hz-hp="76">
   <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
@@ -106,7 +106,7 @@
   <button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Kelpie · İnisiyatif">İnisiyatif +2</button>
 </div>
 <dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+4" data-hz-ad="Kelpie · GÜÇ Testi">18</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Kelpie · ÇEV Testi">14</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Kelpie · DAY Testi">16</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+0" data-hz-ad="Kelpie · ZEK Testi">10</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Kelpie · BİL Testi">12</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Kelpie · KAR Testi">15</button></dd></div></dl>
-<p><b>Zorluk.</b> 4 (1.100 TP)</p><p><b>Diller.</b> Bölge dilleri ve kadim fısıltılar</p>
+<p><b>Zorluk.</b> 4 (1.100 TP)</p><p><b>Diller.</b> Bölge dilleri ve eski ağızlar</p>
 <h3>Özellikler</h3><p><b>Amfibi.</b> Hem havada hem su altında nefes alabilir.</p><p><b>Yapışkan Yele.</b> Sırtına dokunan veya binen canlı ZD 14 Güç testiyle kurtulmadıkça yakalanmış (grappled) sayılır.</p>
 <h3>Eylemler</h3><p><b>Toynak Darbesi.</b> Yakın silah saldırısı: <button type="button" class="hz-chip" data-hz-zar="+6" data-hz-ad="Kelpie · Toynak Darbesi · İsabet">+6</button> isabet, 13 (<button type="button" class="hz-chip" data-hz-zar="2d8+4" data-hz-ad="Kelpie · Toynak Darbesi">2d8+4</button>) ezici hasar.</p><p><b>Suya Çekiş.</b> Yakalanmış hedefi 9 m yüzerek derin suya sürükler.</p>
 </div>
@@ -128,7 +128,7 @@
   <section class="section" aria-labelledby="kanca-h">
     <div class="wrap">
       <h2 id="kanca-h">Macera kancaları. <span class="muted">Masaya hemen getir.</span></h2>
-      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Göl kıyısındaki geçitte başıboş, eyersiz ve ıslak bir kara at oyuncuları beklemektedir.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Kayıp bir ulak çantası gölün dibinde, Kelpie&#39;nin yuvasının yakınındadır.</p></li></ol>
+      <ol class="kanca-izgara"><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">1</span><p>Göl kıyısındaki geçitte başıboş, eyersiz ve ıslak bir kara at oyuncuları beklemektedir.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">2</span><p>Kayıp bir ulak çantası gölün dibinde, Kelpie&#39;nin yuvasının yakınındadır.</p></li><li class="kanca-kart"><span class="kanca-kart__no" aria-hidden="true">3</span><p>Kış sellerinde yıkılan taş köprünün yerine her sabah uysal bir siyah at belirip yolcuları karşıya geçiriyor; ancak son üç günde karşı kıyıya ulaşan kimse görülmemiş.</p></li></ol>
       <div class="prose kanca-kaynak">
           <p class="t-small muted"><b>Kaynak:</b> İskoç ve Kelt su folkloru; istatistikler SRD uyumlu özgün uyarlamadır. <a class="link" href="https://en.wikipedia.org/wiki/Kelpie" rel="noopener">Kaynağa git</a></p>
           
@@ -197,7 +197,7 @@ if (sbKutu) {
 }
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
-  const metin = "Kelpie (Büyük boy peri (şekil değiştiren), tarafsız kötü)\nZS: 14 (doğal zırh) · CP: 76 (9d10+27) · Hız: 12 m, yüzme 18 m\nGÜÇ 18 | ÇEV 14 | DAY 16 | ZEK 10 | BİL 12 | KAR 15\nZorluk: 4 (1.100 TP)\nDiller: Bölge dilleri ve kadim fısıltılar\n\nÖzellikler\n- Amfibi: Hem havada hem su altında nefes alabilir.\n- Yapışkan Yele: Sırtına dokunan veya binen canlı ZD 14 Güç testiyle kurtulmadıkça yakalanmış (grappled) sayılır.\n\nEylemler\n- Toynak Darbesi: Yakın silah saldırısı: +6 isabet, 13 (2d8+4) ezici hasar.\n- Suya Çekiş: Yakalanmış hedefi 9 m yüzerek derin suya sürükler.";
+  const metin = "Kelpie (Büyük boy peri (şekil değiştiren), nötr kötü)\nZS: 14 (doğal zırh) · CP: 76 (9d10+27) · Hız: 12 m, yüzme 18 m\nGÜÇ 18 | ÇEV 14 | DAY 16 | ZEK 10 | BİL 12 | KAR 15\nZorluk: 4 (1.100 TP)\nDiller: Bölge dilleri ve eski ağızlar\n\nÖzellikler\n- Amfibi: Hem havada hem su altında nefes alabilir.\n- Yapışkan Yele: Sırtına dokunan veya binen canlı ZD 14 Güç testiyle kurtulmadıkça yakalanmış (grappled) sayılır.\n\nEylemler\n- Toynak Darbesi: Yakın silah saldırısı: +6 isabet, 13 (2d8+4) ezici hasar.\n- Suya Çekiş: Yakalanmış hedefi 9 m yüzerek derin suya sürükler.";
   const ad = "Kelpie";
   const slug = "kelpie";
   const alt = "Kelt · Deniz ve Su · Zorluk 4";

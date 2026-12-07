@@ -93,7 +93,7 @@
         </div>
         <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Körmös</h2>
-<p class="statblock__type">Orta boy ölümsüz (ruh), tarafsız kötü</p>
+<p class="statblock__type">Orta boy ölümsüz (ruh), nötr kötü</p>
 <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>13</dd></div><div><dt>Can puanı</dt><dd>52 (<button type="button" class="hz-chip" data-hz-zar="8d8+16" data-hz-ad="Körmös · Can Zarı">8d8 + 16</button>)</dd></div><div><dt>Hız</dt><dd>0 m, uçuş 12 m (süzülme)</dd></div></dl>
 <div class="hz-hp" data-hz-hp="52">
   <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
@@ -108,7 +108,7 @@
 <dl class="statblock__abil"><div><dt>GÜÇ</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20-2" data-hz-ad="Körmös · GÜÇ Testi">6</button></dd></div><div><dt>ÇEV</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+3" data-hz-ad="Körmös · ÇEV Testi">16</button></dd></div><div><dt>DAY</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Körmös · DAY Testi">14</button></dd></div><div><dt>ZEK</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+0" data-hz-ad="Körmös · ZEK Testi">10</button></dd></div><div><dt>BİL</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+1" data-hz-ad="Körmös · BİL Testi">12</button></dd></div><div><dt>KAR</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20+2" data-hz-ad="Körmös · KAR Testi">14</button></dd></div></dl>
 <p><b>Hasar direnci.</b> Soğuk, nekrotik; büyüsüz silahlardan ezici, delici, kesici</p><p><b>Durum bağışıklığı.</b> Korkmuş, kavranmış, zehirlenmiş, yere serilmiş</p><p><b>Duyular.</b> Karanlık görüş 18 m, Pasif Algı 11</p><p><b>Zorluk.</b> 3 (700 TP)</p>
 <h3>Özellikler</h3><p><b>Cisimsiz Geçiş.</b> Körmös diğer canlıların ve nesnelerin içinden zorlu arazi gibi geçebilir; nesne içinde tur bitirirse 5 (<button type="button" class="hz-chip" data-hz-zar="1d10" data-hz-ad="Körmös · Cisimsiz Geçiş">1d10</button>) kuvvet hasarı alır.</p><p><b>Ardıç Dumanı Zaafı.</b> Yanan ardıç veya güçlü ateşin 3 m yakınında saldırı zarlarında dezavantaj alır.</p>
-<h3>Eylemler</h3><p><b>Soğuk Dokunuş.</b> Yakın dövüş büyü saldırısı: isabet +5, erişim 1,5 m, tek hedef. İsabet: 14 (<button type="button" class="hz-chip" data-hz-zar="3d6+3" data-hz-ad="Körmös · Soğuk Dokunuş">3d6 + 3</button>) nekrotik hasar.</p><p><b>Ürpertici Fısıltı (5–6 ile yenilenir).</b> 9 m içindeki bir canlı ZD 13 Bilgelik kurtarması yapar; başarısızsa 1 dakika korkmuş olur (tur sonunda tekrar dener).</p>
+<h3>Eylemler</h3><p><b>Soğuk Dokunuş.</b> Yakın dövüş büyü saldırısı: isabet +5, erişim 1,5 m, tek hedef. İsabet: 14 (<button type="button" class="hz-chip" data-hz-zar="3d6+3" data-hz-ad="Körmös · Soğuk Dokunuş">3d6 + 3</button>) nekrotik hasar.</p><p><b>Ürpertici Sesleniş (5–6 ile yenilenir).</b> 9 m içindeki bir canlı ZD 13 Bilgelik kurtarması yapar; başarısızsa 1 dakika korkmuş olur (tur sonunda tekrar dener).</p>
 </div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--secondary" type="button" id="sb-kopyala">Kopyala</button>
@@ -197,7 +197,7 @@ if (sbKutu) {
 }
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
-  const metin = "Körmös (Orta boy ölümsüz (ruh), tarafsız kötü)\nZS: 13 · CP: 52 (8d8 + 16) · Hız: 0 m, uçuş 12 m (süzülme)\nGÜÇ 6 | ÇEV 16 | DAY 14 | ZEK 10 | BİL 12 | KAR 14\nHasar direnci: Soğuk, nekrotik; büyüsüz silahlardan ezici, delici, kesici\nDurum bağışıklığı: Korkmuş, kavranmış, zehirlenmiş, yere serilmiş\nDuyular: Karanlık görüş 18 m, Pasif Algı 11\nZorluk: 3 (700 TP)\n\nÖzellikler\n- Cisimsiz Geçiş: Körmös diğer canlıların ve nesnelerin içinden zorlu arazi gibi geçebilir; nesne içinde tur bitirirse 5 (1d10) kuvvet hasarı alır.\n- Ardıç Dumanı Zaafı: Yanan ardıç veya güçlü ateşin 3 m yakınında saldırı zarlarında dezavantaj alır.\n\nEylemler\n- Soğuk Dokunuş: Yakın dövüş büyü saldırısı: isabet +5, erişim 1,5 m, tek hedef. İsabet: 14 (3d6 + 3) nekrotik hasar.\n- Ürpertici Fısıltı (5–6 ile yenilenir): 9 m içindeki bir canlı ZD 13 Bilgelik kurtarması yapar; başarısızsa 1 dakika korkmuş olur (tur sonunda tekrar dener).";
+  const metin = "Körmös (Orta boy ölümsüz (ruh), nötr kötü)\nZS: 13 · CP: 52 (8d8 + 16) · Hız: 0 m, uçuş 12 m (süzülme)\nGÜÇ 6 | ÇEV 16 | DAY 14 | ZEK 10 | BİL 12 | KAR 14\nHasar direnci: Soğuk, nekrotik; büyüsüz silahlardan ezici, delici, kesici\nDurum bağışıklığı: Korkmuş, kavranmış, zehirlenmiş, yere serilmiş\nDuyular: Karanlık görüş 18 m, Pasif Algı 11\nZorluk: 3 (700 TP)\n\nÖzellikler\n- Cisimsiz Geçiş: Körmös diğer canlıların ve nesnelerin içinden zorlu arazi gibi geçebilir; nesne içinde tur bitirirse 5 (1d10) kuvvet hasarı alır.\n- Ardıç Dumanı Zaafı: Yanan ardıç veya güçlü ateşin 3 m yakınında saldırı zarlarında dezavantaj alır.\n\nEylemler\n- Soğuk Dokunuş: Yakın dövüş büyü saldırısı: isabet +5, erişim 1,5 m, tek hedef. İsabet: 14 (3d6 + 3) nekrotik hasar.\n- Ürpertici Sesleniş (5–6 ile yenilenir): 9 m içindeki bir canlı ZD 13 Bilgelik kurtarması yapar; başarısızsa 1 dakika korkmuş olur (tur sonunda tekrar dener).";
   const ad = "Körmös";
   const slug = "kormos";
   const alt = "Türk · Yeraltı ve Harabe · Zorluk 3";

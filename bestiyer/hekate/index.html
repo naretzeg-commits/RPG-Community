@@ -93,7 +93,7 @@
         </div>
         <div class="span-6 start-7"><div class="ui ui-panel statblock" id="sb-kutu">
 <h2 class="statblock__name">Hekate</h2>
-<p class="statblock__type">Büyük göksel varlık (kavşak, gece ve büyü), tarafsız</p>
+<p class="statblock__type">Büyük göksel varlık (kavşak, gece ve büyü), tam nötr</p>
 <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>18 (ay ve meşale örtüsü)</dd></div><div><dt>Can puanı</dt><dd>225 (<button type="button" class="hz-chip" data-hz-zar="25d10+87" data-hz-ad="Hekate · Can Zarı">25d10 + 87</button>)</dd></div><div><dt>Hız</dt><dd>12 m, uçma 18 m</dd></div></dl>
 <div class="hz-hp" data-hz-hp="225">
   <div class="hz-hp__bar" aria-hidden="true"><div class="hz-hp__dolgu"></div></div>
@@ -139,7 +139,7 @@
   <section class="section" aria-labelledby="benzer-h">
     <div class="wrap">
       <h2 id="benzer-h">Benzer zorlukta varlıklar.</h2>
-      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../geb/"><span class="benzer-kart__zorluk">Zorluk 15</span><b>Geb</b><span class="benzer-kart__ozet">Eski Mısır&#39;ın eril toprak tanrısı; Şu ve Tefnut&#39;un oğlu, gök tanrıçası Nut&#39;un eşi, bitkilerin ve yeraltı madenlerinin kaynağı.</span></a></li><li><a class="benzer-kart" href="../isis/"><span class="benzer-kart__zorluk">Zorluk 15</span><b>Isis</b><span class="benzer-kart__ozet">Kanatlı büyü, şifa ve koruma tanrıçası; Osiris&#39;in bedenini bulup Horus&#39;u doğuran, Ra&#39;nın gizli adını öğrenen büyücü.</span></a></li><li><a class="benzer-kart" href="../lotan/"><span class="benzer-kart__zorluk">Zorluk 15</span><b>Lotan (Yedi Başlı Deniz Yılanı)</b><span class="benzer-kart__ozet">Ugarit tabletlerinde &quot;kıvrılan yılan, yedi başlı güçlü canavar&quot; olarak geçen, Leviathan efsanesinin Kenan kökenli kadim deniz ejderhası.</span></a></li></ul>
+      <ul class="benzer-izgara"><li><a class="benzer-kart" href="../geb/"><span class="benzer-kart__zorluk">Zorluk 15</span><b>Geb</b><span class="benzer-kart__ozet">Eski Mısır&#39;ın eril toprak tanrısı; Şu ve Tefnut&#39;un oğlu, gök tanrıçası Nut&#39;un eşi, bitkilerin ve yeraltı madenlerinin kaynağı.</span></a></li><li><a class="benzer-kart" href="../isis/"><span class="benzer-kart__zorluk">Zorluk 15</span><b>Isis</b><span class="benzer-kart__ozet">Kanatlı büyü, şifa ve koruma tanrıçası; Osiris&#39;in bedenini bulup Horus&#39;u doğuran, Ra&#39;nın gizli adını öğrenen büyücü.</span></a></li><li><a class="benzer-kart" href="../lotan/"><span class="benzer-kart__zorluk">Zorluk 15</span><b>Lotan (Yedi Başlı Deniz Yılanı)</b><span class="benzer-kart__ozet">Ugarit tabletlerinde &quot;kıvrılan yılan, yedi başlı güçlü canavar&quot; olarak geçen, Leviathan efsanesinin Kenan kökenli eski deniz ejderhası.</span></a></li></ul>
       <nav class="btn-row" aria-label="Diğer varlıklar" style="margin-top: var(--s-6);">
         <a class="btn btn--secondary" href="../attis/">Önceki: Attis</a>
         <a class="btn btn--secondary" href="../kerberos/">Sonraki: Kerberos</a>
@@ -197,7 +197,7 @@ if (sbKutu) {
 }
 const btn = document.getElementById('sb-kopyala');
 if (btn) {
-  const metin = "Hekate (Büyük göksel varlık (kavşak, gece ve büyü), tarafsız)\nZS: 18 (ay ve meşale örtüsü) · CP: 225 (25d10 + 87) · Hız: 12 m, uçma 18 m\nGÜÇ 14 | ÇEV 18 | DAY 17 | ZEK 24 | BİL 24 | KAR 22\nKurtarma Zarları: ZEK +12, BİL +12, KAR +11\nHasar Direnci: nekrotik, psişik, soğuk\nDuyular: Gerçek görüş 36 m, Pasif Algı 18\nZorluk: 15 (13.000 TP)\n\nÖzellikler\n- Üç Yüzlü Gözcü: Hekate sürpriz yenilmez ve üç yönü birden gördüğü için kuşatma (flanking) avantajı ona işlemez.\n- Eşiklerin Anahtarı: Hekate bonus eylemle 18 m içindeki herhangi bir kapı, kavşak veya gölgeye ışınlanabilir.\n\nEylemler\n- Çoklu Saldırı: Hekate iki Gece Meşalesi saldırısı yapar.\n- Gece Meşalesi: Yakın veya menzilli büyü: +12 isabet, 3 m veya 36 m. İsabet: 20 (3d8 + 7) ateş veya nekrotik hasar.\n- Kavşak Mührü (5–6): 24 m içindeki 3 hedef ZD 20 BİL kurtarması atar; başarısızsa 40 (9d8) psişik hasar alır ve 1 tur büyü/ışınlanma yapamaz.";
+  const metin = "Hekate (Büyük göksel varlık (kavşak, gece ve büyü), tam nötr)\nZS: 18 (ay ve meşale örtüsü) · CP: 225 (25d10 + 87) · Hız: 12 m, uçma 18 m\nGÜÇ 14 | ÇEV 18 | DAY 17 | ZEK 24 | BİL 24 | KAR 22\nKurtarma Zarları: ZEK +12, BİL +12, KAR +11\nHasar Direnci: nekrotik, psişik, soğuk\nDuyular: Gerçek görüş 36 m, Pasif Algı 18\nZorluk: 15 (13.000 TP)\n\nÖzellikler\n- Üç Yüzlü Gözcü: Hekate sürpriz yenilmez ve üç yönü birden gördüğü için kuşatma (flanking) avantajı ona işlemez.\n- Eşiklerin Anahtarı: Hekate bonus eylemle 18 m içindeki herhangi bir kapı, kavşak veya gölgeye ışınlanabilir.\n\nEylemler\n- Çoklu Saldırı: Hekate iki Gece Meşalesi saldırısı yapar.\n- Gece Meşalesi: Yakın veya menzilli büyü: +12 isabet, 3 m veya 36 m. İsabet: 20 (3d8 + 7) ateş veya nekrotik hasar.\n- Kavşak Mührü (5–6): 24 m içindeki 3 hedef ZD 20 BİL kurtarması atar; başarısızsa 40 (9d8) psişik hasar alır ve 1 tur büyü/ışınlanma yapamaz.";
   const ad = "Hekate";
   const slug = "hekate";
   const alt = "Anadolu · Yerleşim ve Gece · Zorluk 15";

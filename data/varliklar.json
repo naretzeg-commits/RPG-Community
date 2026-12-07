@@ -92,7 +92,7 @@
       "Yıllar sonra hükümdar hastalanır, şifa için Şahmeran'ın etinin gerektiği söylenir. Camsap'ın sırrı hamamda ortaya çıkar ve gizlediği yeri söylemeye zorlanır. Şahmeran yakalanır ama ölümü bile ihanet edenlere bir ders bırakır: Anlatıya göre etinden yiyenlerin kimi bilgelik bulur, kimi canından olur."
     ],
     "kancalar": [
-      "Şehrin altında bir kuyudan fısıltılar geliyor. İnenlerden geri dönen yok, ama dönenler bir dili artık bilmeden konuşuyor.",
+      "Şehrin altında bir kuyudan boğuk sesler geliyor. İnenlerden geri dönen yok, ama dönenler bir dili artık bilmeden konuşuyor.",
       "Bir vezir, sultanı iyileştirmek için \"yılanlar kraliçesinin etini\" getirene servet vaat ediyor. Oyuncular avcı olarak mı, koruyucu olarak mı yer alacak?",
       "Bir karakterin derisinde sebebi bilinmeyen pullar belirmeye başladı. Bir zamanlar tuttuğu bir sözü bozmuş olabilir mi?"
     ],
@@ -217,7 +217,7 @@
         ],
         [
           "Diller",
-          "Ortak dili anlar, fısıltıyla konuşur"
+          "Ortak dili anlar, kısık ve hırıltılı bir sesle konuşur"
         ],
         [
           "Zorluk",
@@ -273,7 +273,7 @@
     "kaynak": "Kırgız Manas Destanı ve Türk halklarının kanatlı at anlatıları.",
     "kaynakUrl": "https://tr.wikipedia.org/wiki/Tulpar",
     "istatistik": {
-      "tur": "Büyük göksel, tarafsız iyi",
+      "tur": "Büyük göksel, nötr iyi",
       "zs": "13",
       "cp": "60 (8d10 + 16)",
       "hiz": "18 m, uçma 27 m",
@@ -514,7 +514,7 @@
     "kaynak": "H. Duman, \"Türk Mitolojisinde Ejderha\", DergiPark.",
     "kaynakUrl": "https://dergipark.org.tr/en/download/article-file/784315",
     "istatistik": {
-      "tur": "Devasa ejder, tarafsız kötü",
+      "tur": "Devasa ejder, nötr kötü",
       "zs": "17 (doğal zırh)",
       "cp": "189 (18d12 + 72)",
       "hiz": "12 m, tırmanma 9 m, yüzme 12 m",
@@ -699,7 +699,7 @@
         ],
         [
           "Diller",
-          "Ortak dil (fısıltıyla)"
+          "Ortak dil (kısık sesle)"
         ],
         [
           "Zorluk",
@@ -747,7 +747,7 @@
     "kaynak": "Eski Türk iye inancı. Millî Folklor Dergisi, \"Türk Dünyası Masallarında Su Kültü\".",
     "kaynakUrl": "https://www.millifolklordergisi.com/PdfViewer.aspx?Sayi=93&Sayfa=132",
     "istatistik": {
-      "tur": "Orta boy peri (doğa ruhu), tarafsız",
+      "tur": "Orta boy peri (doğa ruhu), tam nötr",
       "zs": "14",
       "cp": "90 (12d8 + 36)",
       "hiz": "9 m, yüzme 18 m",
@@ -834,7 +834,7 @@
     "kaynak": "Tatar ve Başkurt halk anlatıları. Gülhan Atnur, \"Tatar Halk Anlatılarında Şüreli Tipi\". Abdulla Tukay, \"Şüräle\" (1907).",
     "kaynakUrl": "https://turkoloji.cu.edu.tr/HALKBILIM/gulhan_atnur_tatar_anlatilari_sureli_tipi.pdf",
     "istatistik": {
-      "tur": "Orta boy peri, kaotik tarafsız",
+      "tur": "Orta boy peri, kaotik nötr",
       "zs": "13",
       "cp": "55 (10d8 + 10)",
       "hiz": "12 m, tırmanma 12 m",
@@ -909,7 +909,7 @@
     "kaynak": "TDV İslâm Ansiklopedisi, “Zümrüdüanka” ve “Anka” maddeleri. Türkmen ve Azerbaycan masalları üzerine DergiPark çalışmaları.",
     "kaynakUrl": "https://islamansiklopedisi.org.tr/zumruduanka",
     "istatistik": {
-      "tur": "Devasa canavar (kutsal kuş), yasal iyi",
+      "tur": "Devasa canavar (kutsal kuş), kuralcı iyi",
       "zs": "17 (doğal zırh)",
       "cp": "207 (18d12 + 90)",
       "hiz": "6 m, uçma 36 m",
@@ -994,13 +994,13 @@
     ],
     "kancalar": [
       "Ölen kralın bir varisi yok. Şehir meydanında her sabah gökyüzünde bir kuş dolaşıyor ve herkes başını aşağı eğmiyor, herkes yukarı bakıyor.",
-      "Bir karakterin gölgesinde, hiçbir kuşun olmadığı yerde kanat gölgesi görülüyor. Fısıltılar çoktan yayılmış: o kişi kral olacak.",
+      "Bir karakterin gölgesinde, hiçbir kuşun olmadığı yerde kanat gölgesi görülüyor. Söylentiler çoktan yayılmış: o kişi kral olacak.",
       "Bir vezir hüma kuşunu kafese kapattırdı. Kafesin kapısını kim açacak, ve açan taç mı giyecek yoksa idam mı edilecek?"
     ],
     "kaynak": "TDV İslâm Ansiklopedisi, “Hümâyun” maddesi. Türk dili ve edebiyatı çalışmalarında hüma inanışı.",
     "kaynakUrl": "https://islamansiklopedisi.org.tr/humayun--hukumdar",
     "istatistik": {
-      "tur": "Orta göksel, yasal iyi",
+      "tur": "Orta göksel, kuralcı iyi",
       "zs": "15",
       "cp": "52 (8d8 + 16)",
       "hiz": "3 m, uçma 18 m",
@@ -1075,7 +1075,7 @@
     "kaynak": "Ergenekon destanı ve Asena anlatıları; ikincil kaynak olarak Vikipedi (Asena, Ergenekon).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Epic_of_Ergenekon",
     "istatistik": {
-      "tur": "Büyük canavar (ruh), tarafsız iyi",
+      "tur": "Büyük canavar (ruh), nötr iyi",
       "zs": "14 (doğal zırh)",
       "cp": "85 (10d10 + 30)",
       "hiz": "15 m",
@@ -1272,7 +1272,7 @@
         ],
         [
           "Diller",
-          "Ortak dili anlar, fısıltıyla konuşur"
+          "Ortak dili anlar, kısık ve hırıltılı bir sesle konuşur"
         ],
         [
           "Zorluk",
@@ -1395,7 +1395,7 @@
     "kaynak": "Türk iye inancı; Vikipedi, “Ev iyesi” maddesi; TDV İslâm Ansiklopedisi, “Ocak” maddesi.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Ev_iyesi",
     "istatistik": {
-      "tur": "Küçük ruh (ev iyesi), yasal tarafsız",
+      "tur": "Küçük ruh (ev iyesi), kuralcı nötr",
       "zs": "13",
       "cp": "38 (7d6 + 14)",
       "hiz": "9 m",
@@ -1470,7 +1470,7 @@
     "kaynak": "TDV İslâm Ansiklopedisi, “Peri” maddesi; Dede Korkut hikâyeleri; Anadolu masallarında peri üzerine DergiPark çalışmaları.",
     "kaynakUrl": "https://islamansiklopedisi.org.tr/peri",
     "istatistik": {
-      "tur": "Orta peri, kaotik tarafsız",
+      "tur": "Orta peri, kaotik nötr",
       "zs": "15",
       "cp": "49 (9d8 + 9)",
       "hiz": "9 m, uçma 12 m",
@@ -1542,14 +1542,14 @@
       "Cin hakkındaki anlatıların çoğu memorat ve efsane olarak, yani “başıma geldi” ve “duydum” kalıplarıyla aktarılır. Bu yüzden her anlatı biraz farklıdır ve cin çoğu zaman kendini tek bir biçime sığdırmaz."
     ],
     "kancalar": [
-      "Eski bir hamamın kapısı yıllardır kapalı. Her gece içeriden su sesi ve fısıltılar geliyor. Köylüler “ses ettikçe iyi, susarsa kötü” diyor.",
+      "Eski bir hamamın kapısı yıllardır kapalı. Her gece içeriden su sesi ve boğuk sesler geliyor. Köylüler “ses ettikçe iyi, susarsa kötü” diyor.",
       "Bir çocuk, kimsenin olmadığı eski konakta bir arkadaşıyla oynadığını söylüyor. Arkadaşının adını soruyorlar: “Cin Ali.”",
       "Yıkık bir köprünün altında gece yarısı bir pazarlık yapılıyor. Bir tüccar onu yapanı bulmak için oyuncuları tutuyor."
     ],
     "kaynak": "Türk halk kültüründe cin tasavvuru üzerine DergiPark çalışmaları; “in cin top oynamak” deyimi.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/%C4%B0n_Cin",
     "istatistik": {
-      "tur": "Orta iblis (cin), kaotik tarafsız",
+      "tur": "Orta iblis (cin), kaotik nötr",
       "zs": "14",
       "cp": "78 (12d8 + 24)",
       "hiz": "12 m, uçma 12 m",
@@ -1624,7 +1624,7 @@
     "kaynak": "Altay Türklerinde ağaç kültü, Kozın Erkeş destanı; DergiPark çalışmaları (ağaç kültü ve iye inancı).",
     "kaynakUrl": "https://dergipark.org.tr/en/download/article-file/543037",
     "istatistik": {
-      "tur": "Devasa bitki (kutsal ağaç), tarafsız iyi",
+      "tur": "Devasa bitki (kutsal ağaç), nötr iyi",
       "zs": "16 (doğal zırh)",
       "cp": "168 (16d12 + 64)",
       "hiz": "6 m",
@@ -1705,7 +1705,7 @@
     ],
     "kaynak": "Oğuz Kağan Destanı; Bahaeddin Ögel, Türk Mitolojisi.",
     "istatistik": {
-      "tur": "Orta boy insansı (İtbarak), yasal tarafsız",
+      "tur": "Orta boy insansı (İtbarak), kuralcı nötr",
       "zs": "14 (deri ve kemik zırh)",
       "cp": "45 (6d8 + 18)",
       "hiz": "9 m",
@@ -1779,7 +1779,7 @@
     ],
     "kaynak": "Abdülkadir İnan, Tarihte ve Bugün Şamanizm; Yaşar Çoruhlu, Türk Mitolojisinin Ana Hatları.",
     "istatistik": {
-      "tur": "Orta boy ölümsüz (ruh), tarafsız kötü",
+      "tur": "Orta boy ölümsüz (ruh), nötr kötü",
       "zs": "13",
       "cp": "52 (8d8 + 16)",
       "hiz": "0 m, uçuş 12 m (süzülme)",
@@ -1825,7 +1825,7 @@
           "Yakın dövüş büyü saldırısı: isabet +5, erişim 1,5 m, tek hedef. İsabet: 14 (3d6 + 3) nekrotik hasar."
         ],
         [
-          "Ürpertici Fısıltı (5–6 ile yenilenir)",
+          "Ürpertici Sesleniş (5–6 ile yenilenir)",
           "9 m içindeki bir canlı ZD 13 Bilgelik kurtarması yapar; başarısızsa 1 dakika korkmuş olur (tur sonunda tekrar dener)."
         ]
       ]
@@ -1837,19 +1837,19 @@
   {
     "slug": "bukrek",
     "ad": "Bükrek",
-    "ozet": "Türk mitolojisinde iyiliği koruyan, kanatsız ve kadim dev ejderha.",
+    "ozet": "Türk mitolojisinde iyiliği koruyan, kanatsız ve eski dev ejderha.",
     "hikaye": [
-      "Türk mitolojisinde Bükrek, kötülüğü temsil eden ejderha Sangal'ın karşısında duran, iyilikten yana kadim bir ejderha olarak anlatılır. Kanatları yoktur; buna rağmen yeraltı suları ve bulutlar arasından geçerek uzak diyarlara ulaşabildiği söylenir.",
+      "Türk mitolojisinde Bükrek, kötülüğü temsil eden ejderha Sangal'ın karşısında duran, iyilikten yana eski bir ejderha olarak anlatılır. Kanatları yoktur; buna rağmen yeraltı suları ve bulutlar arasından geçerek uzak diyarlara ulaşabildiği söylenir.",
       "Anlatılara göre Bükrek'in sesi gök gürültüsünü andırır. İnsanlara doğrudan hükmetmez; ancak büyük felaketlerde ve dengesiz savaşlarda adaleti korumak için ortaya çıkar."
     ],
     "kancalar": [
-      "Vadiyi tehdit eden kara bir ejderha uyanırken, dağdaki kadim mağarada Bükrek'in yankılanan sesi duyuluyor.",
+      "Vadiyi tehdit eden kara bir ejderha uyanırken, dağdaki eski mağarada Bükrek'in çınlayan sesi duyuluyor.",
       "Bir bey, Bükrek'in dökülen tek bir pulunu çalıp savaş sancağına dikmiş; o günden beri bölgede yağmur durmuyor.",
       "Bükrek, oyunculara bir sınav veriyor: haksız bir kuşatmayı kan dökmeden bozabilirlerse onları koruyacak."
     ],
     "kaynak": "Bahaeddin Ögel, Türk Mitolojisi; Türk mitolojisi ejderha anlatıları.",
     "istatistik": {
-      "tur": "Devasa ejderha, yasal iyi",
+      "tur": "Devasa ejderha, kuralcı iyi",
       "zs": "17 (doğal zırh)",
       "cp": "172 (15d12 + 75)",
       "hiz": "12 m, yüzme 12 m",
@@ -1927,7 +1927,7 @@
     ],
     "kaynak": "Çuvaş ve İdil-Ural Türk folkloru; Yaşar Çoruhlu, Türk Mitolojisinin Ana Hatları.",
     "istatistik": {
-      "tur": "Orta boy peri (biçim değiştiren), kaotik tarafsız",
+      "tur": "Orta boy peri (biçim değiştiren), kaotik nötr",
       "zs": "14 (doğal zırh)",
       "cp": "78 (12d8 + 24)",
       "hiz": "12 m",
@@ -2001,7 +2001,7 @@
     ],
     "kaynak": "Abdülkadir İnan, Tarihte ve Bugün Şamanizm; Altay mitolojisi anlatıları.",
     "istatistik": {
-      "tur": "Devasa canavar, tarafsız kötü",
+      "tur": "Devasa canavar, nötr kötü",
       "zs": "16 (doğal zırh)",
       "cp": "157 (15d12 + 60)",
       "hiz": "12 m, kazma 6 m",
@@ -2071,7 +2071,7 @@
     ],
     "kaynak": "Bahaeddin Ögel, Türk Mitolojisi; Altay yeraltı anlatıları.",
     "istatistik": {
-      "tur": "Devasa canavar, tarafsız",
+      "tur": "Devasa canavar, tam nötr",
       "zs": "16 (doğal zırh)",
       "cp": "138 (12d12 + 60)",
       "hiz": "9 m, yüzme 15 m",
@@ -2141,7 +2141,7 @@
     ],
     "kaynak": "Pertev Naili Boratav, Türk Mitolojisi; Türk halk inançlarında iye kültü.",
     "istatistik": {
-      "tur": "Büyük element, tarafsız",
+      "tur": "Büyük element, tam nötr",
       "zs": "15",
       "cp": "90 (12d10 + 24)",
       "hiz": "0 m, uçuş 27 m (süzülme)",
@@ -2199,7 +2199,7 @@
   {
     "slug": "dag-iyesi",
     "ad": "Dağ İyesi",
-    "ozet": "Altay ve Anadolu dağ kültünde geçitleri ve yaban hayatını koruyan kadim dağ ruhu.",
+    "ozet": "Altay ve Anadolu dağ kültünde geçitleri ve yaban hayatını koruyan eski dağ ruhu.",
     "hikaye": [
       "Türk topluluklarında yüksek dağlar kutsal sayılır ve her büyük dağın bir koruyucu sahibi (Dağ İyesi) olduğuna inanılır. Avcılar dağa çıkarken sessiz yürür, yüksek sesle konuşmaz ve gereğinden fazla avlanmazlardı.",
       "Anlatılarda Dağ İyesi kimi zaman ak sakallı dev bir yaşlı, kimi zaman kayayla bütünleşmiş bir gölge biçiminde görünür. Dağa saygı gösterenlere geçit açar, taşkınlık yapanların yolunu sisle ve kaya düşmesiyle keser."
@@ -2211,7 +2211,7 @@
     ],
     "kaynak": "Abdülkadir İnan, Tarihte ve Bugün Şamanizm; Altay dağ kültü.",
     "istatistik": {
-      "tur": "Büyük element (koruyucu ruh), yasal tarafsız",
+      "tur": "Büyük element (koruyucu ruh), kuralcı nötr",
       "zs": "17 (doğal zırh)",
       "cp": "126 (12d10 + 60)",
       "hiz": "9 m, kazma 9 m",
@@ -2281,7 +2281,7 @@
     ],
     "kaynak": "Pertev Naili Boratav, 100 Soruda Türk Folkloru; Anadolu halk inançları.",
     "istatistik": {
-      "tur": "Orta boy peri, kaotik tarafsız",
+      "tur": "Orta boy peri, kaotik nötr",
       "zs": "13",
       "cp": "44 (8d8 + 8)",
       "hiz": "9 m",
@@ -2406,7 +2406,7 @@
     ],
     "kaynak": "Pertev Naili Boratav, 100 Soruda Türk Folkloru; Anadolu halk inançları.",
     "istatistik": {
-      "tur": "Küçük peri, tarafsız kötü",
+      "tur": "Küçük peri, nötr kötü",
       "zs": "13",
       "cp": "36 (8d6 + 8)",
       "hiz": "9 m, uçuş 9 m",
@@ -2522,7 +2522,7 @@
     ],
     "kaynak": "Bahaeddin Ögel, Türk Mitolojisi; Yaşar Çoruhlu, Türk Mitolojisinin Ana Hatları.",
     "istatistik": {
-      "tur": "Devasa canavar (gök kuşu), tarafsız iyi",
+      "tur": "Devasa canavar (gök kuşu), nötr iyi",
       "zs": "15 (doğal zırh)",
       "cp": "114 (12d12 + 36)",
       "hiz": "6 m, uçuş 27 m",
@@ -2584,7 +2584,7 @@
     ],
     "kaynak": "Bahaeddin Ögel, Türk Mitolojisi; Anadolu Alageyik türkü ve efsaneleri.",
     "istatistik": {
-      "tur": "Büyük peri (hayvan biçimli), tarafsız iyi",
+      "tur": "Büyük peri (hayvan biçimli), nötr iyi",
       "zs": "14",
       "cp": "65 (10d10 + 10)",
       "hiz": "18 m",
@@ -2632,8 +2632,8 @@
     "mitoloji": "Türk",
     "ozet": "Türk mitolojisinde yarı insan yarı yılan biçimli, yeraltı hazinelerini ve bilgeliği koruyan varlık.",
     "hikaye": [
-      "Erbüke (veya Erbükey), Türk ve Anadolu yılan mitolojisinde Şahmeran geleneğiyle akraba olan, belden yukarısı insan, belden aşağısı yılan biçimli kadim varlıktır.",
-      "İhanete uğramadıkça saldırgan değildir; şifalı otların, gizli mağaraların ve kadim sırların koruyucusu olarak anılır."
+      "Erbüke (veya Erbükey), Türk ve Anadolu yılan mitolojisinde Şahmeran geleneğiyle akraba olan, belden yukarısı insan, belden aşağısı yılan biçimli eski varlıktır.",
+      "İhanete uğramadıkça saldırgan değildir; şifalı otların, gizli mağaraların ve eski sırların koruyucusu olarak anılır."
     ],
     "kancalar": [
       "Eski bir hamamın altında açılan mağarada Erbüke, şifalı bir bitki karşılığında anlaşma öneriyor.",
@@ -2642,7 +2642,7 @@
     ],
     "kaynak": "Yaşar Çoruhlu, Türk Mitolojisinin Ana Hatları; Anadolu yılan anlatıları.",
     "istatistik": {
-      "tur": "Büyük canavar, yasal tarafsız",
+      "tur": "Büyük canavar, kuralcı nötr",
       "zs": "15 (doğal zırh)",
       "cp": "93 (11d10 + 33)",
       "hiz": "9 m, tırmanma 9 m",
@@ -2823,7 +2823,7 @@
     ],
     "kaynak": "Pertev Naili Boratav, Türk Mitolojisi; Anadolu iye inançları.",
     "istatistik": {
-      "tur": "Küçük peri, yasal tarafsız",
+      "tur": "Küçük peri, kuralcı nötr",
       "zs": "13",
       "cp": "27 (6d6 + 6)",
       "hiz": "9 m",
@@ -2881,7 +2881,7 @@
     ],
     "kaynak": "Abdülkadir İnan, Şamanizm; Yaşar Çoruhlu, Türk Mitolojisinin Ana Hatları.",
     "istatistik": {
-      "tur": "Büyük peri (doğa ruhu), tarafsız",
+      "tur": "Büyük peri (doğa ruhu), tam nötr",
       "zs": "15 (kabuk zırh)",
       "cp": "95 (10d10 + 40)",
       "hiz": "12 m",
@@ -2943,7 +2943,7 @@
     ],
     "kaynak": "Pertev Naili Boratav, Türk Mitolojisi; Anadolu göl efsaneleri.",
     "istatistik": {
-      "tur": "Büyük element (su ruhu), tarafsız",
+      "tur": "Büyük element (su ruhu), tam nötr",
       "zs": "14",
       "cp": "85 (10d10 + 30)",
       "hiz": "6 m, yüzme 18 m",
@@ -3005,7 +3005,7 @@
     ],
     "kaynak": "Yaşar Çoruhlu, Türk Mitolojisinin Ana Hatları; Türk kültüründe taş kültü.",
     "istatistik": {
-      "tur": "Büyük yapı / element, yasal tarafsız",
+      "tur": "Büyük yapı / element, kuralcı nötr",
       "zs": "17 (doğal zırh)",
       "cp": "93 (11d10 + 33)",
       "hiz": "6 m",
@@ -3063,7 +3063,7 @@
     ],
     "kaynak": "Anadolu halk inançları; Pertev Naili Boratav, Türk Folkloru.",
     "istatistik": {
-      "tur": "Orta boy element, tarafsız",
+      "tur": "Orta boy element, tam nötr",
       "zs": "13",
       "cp": "45 (7d8 + 14)",
       "hiz": "6 m, yüzme 12 m",
@@ -3117,7 +3117,7 @@
     ],
     "kaynak": "Abdülkadir İnan, Şamanizm; Türk ateş kültü ve Od Ana inancı.",
     "istatistik": {
-      "tur": "Orta boy element, tarafsız",
+      "tur": "Orta boy element, tam nötr",
       "zs": "14",
       "cp": "65 (10d8 + 20)",
       "hiz": "12 m",
@@ -3163,9 +3163,9 @@
     "slug": "yel-ana",
     "ad": "Yel Ana",
     "mitoloji": "Türk",
-    "ozet": "Türk mitolojisinde mevsim rüzgârlarını ve göç yollarını yönlendiren kadim fırtına varlığı.",
+    "ozet": "Türk mitolojisinde mevsim rüzgârlarını ve göç yollarını yönlendiren eski fırtına varlığı.",
     "hikaye": [
-      "Yel Ana, Yel İyesi'nden daha büyük ve kadim bir doğa gücü olarak Türk folklorunda anılır. Özellikle bahar geçişlerinde esen sert lodos ve poyraz rüzgârları onun nefesi sayılır.",
+      "Yel Ana, Yel İyesi'nden daha büyük ve eski bir doğa gücü olarak Türk folklorunda anılır. Özellikle bahar geçişlerinde esen sert lodos ve poyraz rüzgârları onun nefesi sayılır.",
       "Büyük fırtınalar öncesi yüksek tepelerde beyaz tül gibi dönen bulutların Yel Ana'nın geçişi olduğuna inanılır."
     ],
     "kancalar": [
@@ -3175,7 +3175,7 @@
     ],
     "kaynak": "Bahaeddin Ögel, Türk Mitolojisi; Türk halk inançları.",
     "istatistik": {
-      "tur": "Büyük peri / element, kaotik tarafsız",
+      "tur": "Büyük peri / element, kaotik nötr",
       "zs": "16",
       "cp": "136 (16d10 + 48)",
       "hiz": "0 m, uçuş 27 m",
@@ -3237,7 +3237,7 @@
     ],
     "kaynak": "Anadolu halk masalları ve yöresel anlatılar.",
     "istatistik": {
-      "tur": "Orta boy canavar, tarafsız kötü",
+      "tur": "Orta boy canavar, nötr kötü",
       "zs": "14",
       "cp": "52 (8d8 + 16)",
       "hiz": "12 m, tırmanma 9 m",
@@ -3283,7 +3283,7 @@
     "slug": "kongur",
     "ad": "Kongur (Bozkır Kurdu Ruhu)",
     "mitoloji": "Türk",
-    "ozet": "Türk bozkır anlatılarında sürüleri koruyan, gümüşi kızıl tüylü kadim kurt ruhu.",
+    "ozet": "Türk bozkır anlatılarında sürüleri koruyan, gümüşi kızıl tüylü eski kurt ruhu.",
     "hikaye": [
       "Bozkurt geleneğinin yanında bazı Türk boy anlatılarında kızıl-boz (kongur) renkli, yaşlı ve bilge kurt ruhları yolunu kaybedenlere kılavuzluk eder. Sürüye saldıran aç kurtları tek ulumayla dağıttığı söylenir.",
       "İnsanlarla konuşmaz ama bakışıyla tehlikeyi ve doğru yönü işaret eder."
@@ -3295,7 +3295,7 @@
     ],
     "kaynak": "Bahaeddin Ögel, Türk Mitolojisi; Türk bozkır anlatıları.",
     "istatistik": {
-      "tur": "Büyük canavar (ruh), tarafsız iyi",
+      "tur": "Büyük canavar (ruh), nötr iyi",
       "zs": "14 (doğal zırh)",
       "cp": "68 (8d10 + 24)",
       "hiz": "15 m",
@@ -3465,7 +3465,7 @@
     ],
     "kaynak": "Pertev Naili Boratav, 100 Soruda Türk Folkloru; Anadolu halk inançları.",
     "istatistik": {
-      "tur": "Orta boy canavar (koruyucu), yasal iyi",
+      "tur": "Orta boy canavar (koruyucu), kuralcı iyi",
       "zs": "13",
       "cp": "33 (6d8 + 6)",
       "hiz": "9 m, tırmanma 6 m",
@@ -3523,7 +3523,7 @@
     ],
     "kaynak": "Mezopotamya mitolojisi; Jeremy Black & Anthony Green, Mezopotamya Mitolojisi Sözlüğü.",
     "istatistik": {
-      "tur": "Büyük göksel varlık, yasal iyi",
+      "tur": "Büyük göksel varlık, kuralcı iyi",
       "zs": "17 (doğal zırh)",
       "cp": "136 (16d10 + 48)",
       "hiz": "12 m, uçuş 18 m",
@@ -3579,13 +3579,13 @@
       "Gılgamış ve Enkidu onu ancak güneş tanrısı Şamaş'ın gönderdiği rüzgârların yardımıyla alt edebilmiştir."
     ],
     "kancalar": [
-      "Kadim sedir ormanına giren oduncular gök gürültüsünü andıran bir kükremeyle geri kaçtı.",
+      "Eski sedir ormanına giren oduncular gök gürültüsünü andıran bir kükremeyle geri kaçtı.",
       "Bir kral, sarayı için kutsal sedir ağacı kestirmek istiyor ama Humbaba ormanı savunuyor.",
       "Humbaba'nın eski bir mührü kırıldı; ormandaki tüm patikalar yer değiştiriyor."
     ],
     "kaynak": "Gılgamış Destanı (Mezopotamya mitolojisi).",
     "istatistik": {
-      "tur": "Devasa dev / canavar, tarafsız",
+      "tur": "Devasa dev / canavar, tam nötr",
       "zs": "16 (doğal zırh)",
       "cp": "168 (16d12 + 64)",
       "hiz": "12 m",
@@ -3647,7 +3647,7 @@
     ],
     "kaynak": "Sümer ve Akad mitolojisi; Anzu Destanı.",
     "istatistik": {
-      "tur": "Devasa canavar, kaotik tarafsız",
+      "tur": "Devasa canavar, kaotik nötr",
       "zs": "15 (doğal zırh)",
       "cp": "126 (12d12 + 48)",
       "hiz": "6 m, uçuş 24 m",
@@ -3767,7 +3767,7 @@
     ],
     "kaynak": "Babil mitolojisi; İştar Kapısı kabartmaları.",
     "istatistik": {
-      "tur": "Büyük ejderha, yasal tarafsız",
+      "tur": "Büyük ejderha, kuralcı nötr",
       "zs": "16 (doğal zırh)",
       "cp": "95 (10d10 + 40)",
       "hiz": "12 m",
@@ -3823,7 +3823,7 @@
       "Atinalı kahraman Theseus, Ariadne'nin ipi sayesinde Labirent'ten çıkmayı başarmıştır."
     ],
     "kancalar": [
-      "Eski yeraltı sarnıcı bir labirente dönmüş; içeride ağır toynak sesleri yankılanıyor.",
+      "Eski yeraltı sarnıcı bir labirente dönmüş; içeride ağır toynak sesleri çınlıyor.",
       "Bir tüccar kayıp kardeşini bulmak için labirente girmek istiyor; dönüş yolu için ip şart.",
       "Labirentin merkezindeki bronz kapıyı bir Minotor koruyor."
     ],
@@ -3891,7 +3891,7 @@
     ],
     "kaynak": "Yunan mitolojisi; Hesiodos, Theogonia; Ovidius, Dönüşümler.",
     "istatistik": {
-      "tur": "Orta boy canavar, yasal kötü",
+      "tur": "Orta boy canavar, kuralcı kötü",
       "zs": "15 (doğal zırh)",
       "cp": "127 (17d8 + 51)",
       "hiz": "9 m",
@@ -4069,7 +4069,7 @@
     ],
     "kaynak": "Yunan mitolojisi; Apollodoros, Bibliotheka.",
     "istatistik": {
-      "tur": "Devasa canavar, tarafsız",
+      "tur": "Devasa canavar, tam nötr",
       "zs": "15 (doğal zırh)",
       "cp": "172 (15d12 + 75)",
       "hiz": "9 m, yüzme 9 m",
@@ -4127,7 +4127,7 @@
     ],
     "kaynak": "İskandinav sagaları (Eyrbyggja Saga, Grettis Saga).",
     "istatistik": {
-      "tur": "Orta boy ölümsüz, tarafsız kötü",
+      "tur": "Orta boy ölümsüz, nötr kötü",
       "zs": "15 (eski zincir zırh)",
       "cp": "67 (9d8 + 27)",
       "hiz": "9 m",
@@ -4176,7 +4176,8 @@
     "ozet": "İskandinav folklorunda kanatsız, iki ön ayaklı, hazine ve dağ geçidi bekleyen dev yılan ejder.",
     "hikaye": [
       "İskandinav ve Cermen efsanelerinde Lindworm, kanatsız ama son derece uzun gövdeli, ön ayakları pençeli dev bir yılan ejderdir. Orman derinliklerinde ve altın yığınlarının üzerinde yatar.",
-      "Zehirli nefesi ve kalın pullarıyla ünlüdür."
+      "Zehirli nefesi ve kalın pullarıyla ünlüdür.",
+      "İskandinav kaynaklarında (Snorri Sturluson'un Nesir Edda'sı) Midgard Yılanı okyanus dibinde kendi kuyruğunu ısırarak dünyayı sarar; kıyı anlatılarında fırtına öncesi ağları parçalayan küçük deniz yılanları onun soyundan sayılır. Balıkçılar zehirli köpük bırakan bu yavruları Ragnarök alameti olarak görür ve kıyıya vurduklarında suyu kutsamadan denize açılmazlar."
     ],
     "kancalar": [
       "Kuzey madenindeki altın damarı bulundu ama derinlerde pullu bir dev uyandı.",
@@ -4185,7 +4186,7 @@
     ],
     "kaynak": "İskandinav ve Cermen folkloru.",
     "istatistik": {
-      "tur": "Devasa ejderha, tarafsız kötü",
+      "tur": "Devasa ejderha, nötr kötü",
       "zs": "16 (doğal zırh)",
       "cp": "138 (12d12 + 60)",
       "hiz": "12 m, tırmanma 9 m",
@@ -4247,7 +4248,7 @@
     ],
     "kaynak": "İskandinav halk inançları (Norveç ve İsveç folkloru).",
     "istatistik": {
-      "tur": "Orta boy peri, tarafsız",
+      "tur": "Orta boy peri, tam nötr",
       "zs": "13",
       "cp": "55 (10d8 + 10)",
       "hiz": "9 m",
@@ -4296,7 +4297,8 @@
     "ozet": "İskandinav mitolojisinde savaş meydanında cesur düşenleri seçen, kanatlı savaşçı göksel varlık.",
     "hikaye": [
       "Eski İskandinav mitolojisinde Valkürler (\"düşenleri seçenler\"), savaş alanlarının üzerinde süzülüp en yiğit savaşçıları Valhalla'ya götüren zırhlı göksel savaşçılardır.",
-      "Parlak mızrakları ve korkusuz duruşlarıyla savaşın kaderini gözlerler."
+      "Parlak mızrakları ve korkusuz duruşlarıyla savaşın kaderini gözlerler.",
+      "Edda şiirlerinde Valkyrie'ler yalnız savaş alanında ölenleri seçen elçiler değil, aynı zamanda kimin ayakta kalıp kimin düşeceğini dokuyan kader figürleridir. Gümüş zırhları kuzey ışıklarıyla özdeşleştirilir; Valhalla'da Einherjar'a bal şarabı sunarken yeryüzünde yalnızca yeminini tutan yiğitlere görünürler."
     ],
     "kancalar": [
       "Büyük bir çarpışma öncesi gökyüzünde zırhlı bir figür belirip oyuncuların cesaretini sınıyor.",
@@ -4305,7 +4307,7 @@
     ],
     "kaynak": "Poetik Edda ve Nesir Edda (Snorri Sturluson).",
     "istatistik": {
-      "tur": "Orta boy göksel varlık, yasal tarafsız",
+      "tur": "Orta boy göksel varlık, kuralcı nötr",
       "zs": "18 (plaka zırh)",
       "cp": "112 (15d8 + 45)",
       "hiz": "9 m, uçuş 18 m",
@@ -4351,9 +4353,9 @@
     "slug": "jotun",
     "ad": "Buz Jötunn'u (Ayaz Devi)",
     "mitoloji": "İskandinav",
-    "ozet": "İskandinav mitolojisinde Jotunheim'ın buzullarında yaşayan, kadim ve güçlü ayaz devi.",
+    "ozet": "İskandinav mitolojisinde Jotunheim'ın buzullarında yaşayan, eski ve güçlü ayaz devi.",
     "hikaye": [
-      "İskandinav mitolojisinde Jötunnlar (özellikle Hrimthursar / Ayaz Devleri), tanrılarla hem savaşan hem de zaman zaman evlilik ve bilgelik alışverişi yapan kadim devlerdir. Sıradan kaba canavarlar değil, kendi kaleleri ve gelenekleri olan bir halktır.",
+      "İskandinav mitolojisinde Jötunnlar (özellikle Hrimthursar / Ayaz Devleri), tanrılarla hem savaşan hem de zaman zaman evlilik ve bilgelik alışverişi yapan eski devlerdir. Sıradan kaba canavarlar değil, kendi kaleleri ve gelenekleri olan bir halktır.",
       "Soğuğa bağışık bedenleri ve dev baltalarıyla kuzey geçitlerinin hâkimidirler."
     ],
     "kancalar": [
@@ -4363,7 +4365,7 @@
     ],
     "kaynak": "Nesir Edda ve Poetik Edda.",
     "istatistik": {
-      "tur": "Devasa dev, tarafsız kötü",
+      "tur": "Devasa dev, nötr kötü",
       "zs": "15 (yamalı zırh)",
       "cp": "138 (12d12 + 60)",
       "hiz": "12 m",
@@ -4425,7 +4427,7 @@
     ],
     "kaynak": "Slav halk inançları ve Rus/Polonya folkloru.",
     "istatistik": {
-      "tur": "Büyük peri, tarafsız",
+      "tur": "Büyük peri, tam nötr",
       "zs": "15 (doğal zırh)",
       "cp": "102 (12d10 + 36)",
       "hiz": "12 m",
@@ -4487,7 +4489,7 @@
     ],
     "kaynak": "Slav folkloru ve halk anlatıları.",
     "istatistik": {
-      "tur": "Orta boy ölümsüz / peri, kaotik tarafsız",
+      "tur": "Orta boy ölümsüz / peri, kaotik nötr",
       "zs": "13",
       "cp": "58 (9d8 + 18)",
       "hiz": "9 m, yüzme 15 m",
@@ -4545,7 +4547,7 @@
     ],
     "kaynak": "Aleksandr Afanasyev, Rus Halk Masalları.",
     "istatistik": {
-      "tur": "Orta boy peri (cadı), kaotik tarafsız",
+      "tur": "Orta boy peri (cadı), kaotik nötr",
       "zs": "16 (büyü koruması)",
       "cp": "120 (16d8 + 48)",
       "hiz": "9 m, uçuş 15 m (havanla)",
@@ -4607,7 +4609,7 @@
     ],
     "kaynak": "Slav halk inançları.",
     "istatistik": {
-      "tur": "Küçük peri, yasal tarafsız",
+      "tur": "Küçük peri, kuralcı nötr",
       "zs": "13",
       "cp": "22 (5d6 + 5)",
       "hiz": "9 m",
@@ -4711,7 +4713,7 @@
     "slug": "sfenks",
     "ad": "Büyük Sfenks",
     "mitoloji": "Mısır",
-    "ozet": "Mısır çöl tapınaklarını koruyan, aslan gövdeli, insan başlı ve kadim bilmeceler soran bekçi.",
+    "ozet": "Mısır çöl tapınaklarını koruyan, aslan gövdeli, insan başlı ve eski bilmeceler soran bekçi.",
     "hikaye": [
       "Antik Mısır'da Sfenks, kraliyetin ve kutsal tapınakların koruyucusu olan aslan gövdeli, insan başlı anıtsal varlıktır. Güneşin ve bilgeliğin bekçisi sayılır; geçitleri yalnızca zekâsı ve niyeti sınanmış olanlara açar.",
       "Sesi kum tepelerini titretecek kadar güçlüdür."
@@ -4723,7 +4725,7 @@
     ],
     "kaynak": "Antik Mısır mitolojisi ve anıt yazıtları.",
     "istatistik": {
-      "tur": "Büyük canavar, yasal tarafsız",
+      "tur": "Büyük canavar, kuralcı nötr",
       "zs": "17 (doğal zırh)",
       "cp": "136 (16d10 + 48)",
       "hiz": "12 m, uçuş 18 m",
@@ -4785,7 +4787,7 @@
     ],
     "kaynak": "Antik Mısır Ölüler Kitabı (Book of the Dead).",
     "istatistik": {
-      "tur": "Büyük iblis / canavar, yasal tarafsız",
+      "tur": "Büyük iblis / canavar, kuralcı nötr",
       "zs": "16 (doğal zırh)",
       "cp": "119 (14d10 + 42)",
       "hiz": "12 m",
@@ -4843,7 +4845,7 @@
     ],
     "kaynak": "Antik Mısır sanatı ve Narmer Paleti kabartmaları.",
     "istatistik": {
-      "tur": "Büyük canavar, tarafsız",
+      "tur": "Büyük canavar, tam nötr",
       "zs": "14",
       "cp": "75 (10d10 + 20)",
       "hiz": "15 m",
@@ -4905,7 +4907,7 @@
     ],
     "kaynak": "Antik Mısır mezar geleneği (oyun uyarlaması).",
     "istatistik": {
-      "tur": "Orta boy yapı (construct), tarafsız",
+      "tur": "Orta boy yapı (construct), tam nötr",
       "zs": "15 (taş gövde)",
       "cp": "45 (6d8 + 18)",
       "hiz": "9 m",
@@ -4959,7 +4961,7 @@
     ],
     "kaynak": "Antik Mısır mitolojisi; Herodotos, Tarihler.",
     "istatistik": {
-      "tur": "Büyük göksel varlık, tarafsız iyi",
+      "tur": "Büyük göksel varlık, nötr iyi",
       "zs": "15",
       "cp": "102 (12d10 + 36)",
       "hiz": "6 m, uçuş 24 m",
@@ -5021,7 +5023,7 @@
     ],
     "kaynak": "Japon folkloru ve Konjaku Monogatarishu anlatıları.",
     "istatistik": {
-      "tur": "Orta boy peri (biçim değiştiren), tarafsız",
+      "tur": "Orta boy peri (biçim değiştiren), tam nötr",
       "zs": "15",
       "cp": "84 (13d8 + 26)",
       "hiz": "12 m",
@@ -5079,7 +5081,7 @@
     ],
     "kaynak": "Japon folkloru; Heike Monogatari ve dağ yokai anlatıları.",
     "istatistik": {
-      "tur": "Orta boy insansı / peri, yasal tarafsız",
+      "tur": "Orta boy insansı / peri, kuralcı nötr",
       "zs": "16 (hafif zırh)",
       "cp": "78 (12d8 + 24)",
       "hiz": "9 m, uçuş 15 m",
@@ -5141,7 +5143,7 @@
     ],
     "kaynak": "Japon folkloru; Yanagita Kunio, Tono Monogatari.",
     "istatistik": {
-      "tur": "Küçük canavar, tarafsız",
+      "tur": "Küçük canavar, tam nötr",
       "zs": "14 (kabuk)",
       "cp": "39 (6d6 + 18)",
       "hiz": "9 m, yüzme 12 m",
@@ -5195,7 +5197,7 @@
     ],
     "kaynak": "Japon folkloru ve Momotaro anlatıları.",
     "istatistik": {
-      "tur": "Büyük dev, yasal kötü",
+      "tur": "Büyük dev, kuralcı kötü",
       "zs": "16 (zincir zırh)",
       "cp": "110 (13d10 + 39)",
       "hiz": "9 m, uçuş 9 m",
@@ -5251,13 +5253,13 @@
       "Kimi anlatılarda donmuş yolcuların canını alır, kimi anlatılarda ise verdiği sırrı saklaması şartıyla bir yolcuyu bağışlar."
     ],
     "kancalar": [
-      "Kar geçidinde donmak üzere olan bir tüccar, beyaz giysili bir yabancının kendisini bağışladığını ama sırrını kimseye söylememesi gerektiğini fısıldıyor.",
+      "Kar geçidinde donmak üzere olan bir tüccar, beyaz giysili bir yabancının kendisini bağışladığını ama sırrını kimseye söylememesi gerektiğini mırıldanıyor.",
       "Köyde bahar gelmesine rağmen tek bir evin etrafındaki kar hiç erimiyor.",
       "Tipi ortasında yolunu kaybeden oyuncular, karda iz bırakmayan bir figürle karşılaşıyor."
     ],
     "kaynak": "Japon folkloru; Lafcadio Hearn, Kwaidan (Japon hayalet anlatıları).",
     "istatistik": {
-      "tur": "Orta boy peri / ölümsüz, tarafsız",
+      "tur": "Orta boy peri / ölümsüz, tam nötr",
       "zs": "14",
       "cp": "82 (11d8 + 33)",
       "hiz": "9 m, süzülme",
@@ -5306,16 +5308,17 @@
     "cevre": "Yerleşim ve Gece",
     "ozet": "Kelt folklorunda bir hanenin yaklaşan yasını ağıtıyla haber veren, ay ışığında süzülen hüzünlü ruh.",
     "hikaye": [
-      "İrlanda ve İskoçya anlatılarında Banshee (Bean Sídhe) kötülük peşinde koşan bir canavar değil, kadim ailelere bağlı bir uyarıcıdır. Gümüşi saçlarını tararken duyulan ağıtı, yaklaşan felaketi haber verir.",
+      "İrlanda ve İskoçya anlatılarında Banshee (Bean Sídhe) kötülük peşinde koşan bir canavar değil, eski ailelere bağlı bir uyarıcıdır. Gümüşi saçlarını tararken duyulan ağıtı, yaklaşan felaketi haber verir.",
       "Masada doğrudan düşman olmak zorunda değildir; onun ağladığı konakta bir suikast ya da lanet gizleniyor olabilir."
     ],
     "kancalar": [
       "Köyün yaşlı beyi, üç gecedir bahçe duvarının dibinde ağıt sesi duyduğunu söyler.",
-      "Bir kuledeki laneti kırmak için Banshee'nin kaybettiği gümüş tarağı bulmak gerekir."
+      "Bir kuledeki laneti kırmak için Banshee'nin kaybettiği gümüş tarağı bulmak gerekir.",
+      "Bir soylu konağının tarakçısı, nehir kıyısında kanlı gömlek yıkayan kadına ait gümüş bir tarak bulup eve getiriyor; o geceden sonra konaktaki tüm aynalar kendiliğinden çatlıyor."
     ],
     "kaynak": "İrlanda ve Kelt halk anlatıları (Bean Sídhe); istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Orta boy ölümsüz, kaotik tarafsız",
+      "tur": "Orta boy ölümsüz, kaotik nötr",
       "zs": "12",
       "cp": "58 (13d8)",
       "hiz": "0 m, uçma 12 m (süzülme)",
@@ -5334,7 +5337,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -5372,11 +5375,12 @@
     ],
     "kancalar": [
       "Göl kıyısındaki geçitte başıboş, eyersiz ve ıslak bir kara at oyuncuları beklemektedir.",
-      "Kayıp bir ulak çantası gölün dibinde, Kelpie'nin yuvasının yakınındadır."
+      "Kayıp bir ulak çantası gölün dibinde, Kelpie'nin yuvasının yakınındadır.",
+      "Kış sellerinde yıkılan taş köprünün yerine her sabah uysal bir siyah at belirip yolcuları karşıya geçiriyor; ancak son üç günde karşı kıyıya ulaşan kimse görülmemiş."
     ],
     "kaynak": "İskoç ve Kelt su folkloru; istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Büyük boy peri (şekil değiştiren), tarafsız kötü",
+      "tur": "Büyük boy peri (şekil değiştiren), nötr kötü",
       "zs": "14 (doğal zırh)",
       "cp": "76 (9d10+27)",
       "hiz": "12 m, yüzme 18 m",
@@ -5395,7 +5399,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -5432,12 +5436,13 @@
       "Karanlık fantezi hikâyelerinde adil ama acımasız bir kader elçisi olarak işlenir."
     ],
     "kancalar": [
-      "Gece yarısı kasaba kapıları kendiliğinden açılır; nal sesleri yankılanır ama yol boştur.",
-      "Bir tüccar, Dullahan'ın aradığı altın broşu gruba teslim edip saklanmalarını ister."
+      "Gece yarısı kasaba kapıları kendiliğinden açılır; nal sesleri çınlar ama yol boştur.",
+      "Bir tüccar, Dullahan'ın aradığı altın broşu gruba teslim edip saklanmalarını ister.",
+      "Kasaba vergi tahsildarı, gece yarısı kapıdan dışarı bakanların gözlerinin kör olduğunu bildiriyor; oyuncuları altın para dolu bir sandığı arabanın geçiş saatinden önce sur içine ulaştırmak için tutuyor."
     ],
     "kaynak": "İrlanda folkloru (Gan Ceann / Dullahan); istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Orta boy peri, yasal tarafsız",
+      "tur": "Orta boy peri, kuralcı nötr",
       "zs": "16 (göğüs zırhı)",
       "cp": "105 (14d8+42)",
       "hiz": "9 m (kara atıyla 18 m)",
@@ -5456,7 +5461,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -5493,12 +5498,13 @@
       "Savaştan çok empati, diplomasi ve gizem odaklı deniz maceralarına mükemmel uyar."
     ],
     "kancalar": [
-      "Kıyıdaki bir balıkçı kulübesinde kilitli sandıktan deniz tuzu kokusu ve fısıltı gelir.",
-      "Fırtınada kaybolan gemiyi kayalıklardan uzaklaştıran gizemli yüzücü bir Selkie'dir."
+      "Kıyıdaki bir balıkçı kulübesinde kilitli sandıktan deniz tuzu kokusu ve hışırtı gelir.",
+      "Fırtınada kaybolan gemiyi kayalıklardan uzaklaştıran gizemli yüzücü bir Selkie'dir.",
+      "Bir deniz feneri bekçisinin sandığında yıllardır kilitli duran fok derisi çalınıyor; ertesi gün limandaki tüm teknelerin halatları su altından kesiliyor."
     ],
     "kaynak": "İskoç ve Kuzey Atlantik folkloru; istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Orta boy peri (şekil değiştiren), tarafsız iyi",
+      "tur": "Orta boy peri (şekil değiştiren), nötr iyi",
       "zs": "13",
       "cp": "45 (7d8+14)",
       "hiz": "9 m, yüzme 15 m",
@@ -5517,7 +5523,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -5555,11 +5561,12 @@
     ],
     "kancalar": [
       "Kamp sabahında grubun çizmeleri ağaç dallarına asılmış, yanına da gizli bir geçit haritası çizilmiştir.",
-      "Köylüler hasat payını unutunca değirmen çarkı tersine dönmeye başlar."
+      "Köylüler hasat payını unutunca değirmen çarkı tersine dönmeye başlar.",
+      "Hasat festivalinde son buğday demetini tarlada bırakmayı reddeden ağa, ahırındaki tüm atların gece boyunca kör düğüm edilmiş yelelerle ter içinde kaldığını görüyor."
     ],
     "kaynak": "İrlanda ve Galler halk anlatıları (Púca); istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Küçük boy peri (şekil değiştiren), kaotik tarafsız",
+      "tur": "Küçük boy peri (şekil değiştiren), kaotik nötr",
       "zs": "14",
       "cp": "36 (8d6+8)",
       "hiz": "12 m",
@@ -5578,7 +5585,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -5616,11 +5623,12 @@
     ],
     "kancalar": [
       "Dağ geçidindeki kervan arabalarında zehirli olmayan ama ok gibi saplanmış siyah dikenler bulunur.",
-      "Mantikor, gruptan geçit ücreti olarak altın değil, vadideki rakibinin yerini ister."
+      "Mantikor, gruptan geçit ücreti olarak altın değil, vadideki rakibinin yerini ister.",
+      "Dağ geçidindeki kervansarayda her gece yaralı bir tüccarın sesiyle yardım isteniyor; kapıyı açan muhafızlar ise kuyruk dikenleriyle vurulmuş bulunuyor."
     ],
     "kaynak": "Antik Pers mitolojisi ve Ktesias kayıtları; istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Büyük boy canavar, yasal kötü",
+      "tur": "Büyük boy canavar, kuralcı kötü",
       "zs": "14 (doğal zırh)",
       "cp": "68 (8d10+24)",
       "hiz": "9 m, uçma 15 m",
@@ -5639,7 +5647,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -5672,16 +5680,17 @@
     "cevre": "Dağ",
     "ozet": "Elburz dağlarının zirvesinde yaşayan, otuz kuşun bilgeliğini ve şifa gücünü taşıyan dev efsanevi kuş.",
     "hikaye": [
-      "Şehname'de Simurg, kimsesiz kahramanları koruyan, tüyü yakıldığında yardıma koşan kadim bir bilgedir. Kanat çırpışı yaraları iyileştirir ve yalanı dağıtır.",
+      "Şehname'de Simurg, kimsesiz kahramanları koruyan, tüyü yakıldığında yardıma koşan eski bir bilgedir. Kanat çırpışı yaraları iyileştirir ve yalanı dağıtır.",
       "Oyuncular için bir düşman değil, zorlu bir sınavın ardından müttefik kazanılabilecek yüce bir varlıktır."
     ],
     "kancalar": [
       "Zirvedeki tapınak rahibi, Simurg'un bıraktığı tek tüyün çalındığını ve vadinin kuruduğunu anlatır.",
-      "Grup, eski bir laneti bozmak için Elburz geçidini aşıp Simurg'un üç sorusunu yanıtlamak zorundadır."
+      "Grup, eski bir laneti bozmak için Elburz geçidini aşıp Simurg'un üç sorusunu yanıtlamak zorundadır.",
+      "Kaf Dağı eteğindeki bir şifacı, salgın hastalığı durdurmak için Simurg'un yuvasından düşmüş tek bir tüyü getirecek gönüllüler arıyor; ancak tüye göz diken bir haydut çetesi de aynı patikada."
     ],
     "kaynak": "Firdevsi Şehname ve Pers mitolojisi; istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Devasa göksel, tarafsız iyi",
+      "tur": "Devasa göksel, nötr iyi",
       "zs": "17 (doğal zırh)",
       "cp": "168 (16d12+64)",
       "hiz": "9 m, uçma 27 m",
@@ -5700,13 +5709,13 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
         [
           "Bilge Bakış",
-          "36 m içinde gerçek görme (truesight) sahibidir; gizli ve görünmez varlıkları görür."
+          "36 m içinde gerçek görme (gerçek görüş) sahibidir; gizli ve görünmez varlıkları görür."
         ],
         [
           "Şifa Tüyü",
@@ -5737,11 +5746,13 @@
     "cevre": "Yeraltı ve Harabe",
     "ozet": "Şehname'de Mazenderan mağaralarına hükmeden, kör edici fırtına büyüleri bilen devasa beyaz dev.",
     "hikaye": [
-      "Div-i Sefid, karanlık mağaralarda hüküm süren ve yalnızca kaba kuvvetiyle değil, rakiplerinin gözünü kör eden sis büyüleriyle bilinen kadim bir devdir."
+      "Div-i Sefid, karanlık mağaralarda hüküm süren ve yalnızca kaba kuvvetiyle değil, rakiplerinin gözünü kör eden sis büyüleriyle bilinen eski bir devdir.",
+      "Firdevsi'nin Şehnâme'sinde Mazenderan'ın kör edici mağarasında hüküm süren Ak Dev, Şah Keykâvus ve ordusunu büyüyle kör edip zincire vurur. Rüstem yedi zorlu geçidi (Heft Hân) aşarak devi uykusunda yakalar; devin ciğerinden süzülen kan, kör düşmüş İran askerlerinin gözlerini yeniden açan tek ilaç olur."
     ],
     "kancalar": [
       "Dağ madencileri, derin galeriden çıkan beyaz sisin herkesin görüşünü kararttığını söyler.",
-      "Bir kralın esir muhafızları, Ak Dev'in yeraltı salonunda tutulmaktadır."
+      "Bir kralın esir muhafızları, Ak Dev'in yeraltı salonunda tutulmaktadır.",
+      "Dağ madeninden sağ dönen tek işçi, tüm arkadaşlarının güneş ışığına çıktığı anda kör olduğunu anlatıyor; yeraltı galerisinin sonunda beyaz kürklü bir gölge nöbet tutuyor."
     ],
     "kaynak": "Firdevsi Şehname (Rüstem'in Yedi Sınavı); istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
@@ -5764,7 +5775,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -5795,17 +5806,19 @@
     "ad": "Ejderha (Azhdaha)",
     "mitoloji": "Pers",
     "cevre": "Dağ",
-    "ozet": "Pers destanlarında hazineleri ve su kaynaklarını kapatan, alev soluyan çok pullu kadim ejderha.",
+    "ozet": "Pers destanlarında hazineleri ve su kaynaklarını kapatan, alev soluyan çok pullu eski ejderha.",
     "hikaye": [
-      "İran folklorunda Azhdaha, kuraklığa ve kıtlığa yol açan, mağaralarda uyuyan dev sürüngendir. Pulları demir kadar serttir ancak göğsünün altında eski bir yara izi bulunur."
+      "İran folklorunda Azhdaha, kuraklığa ve kıtlığa yol açan, mağaralarda uyuyan dev sürüngendir. Pulları demir kadar serttir ancak göğsünün altında eski bir yara izi bulunur.",
+      "Avesta'da Azi Dahaka adıyla anılan bu üç başlı canavar, İran destanlarında dağ mağaralarına zincirlenmiş bir yıkım gücü olarak betimlenir. Şehnâme'de Feridun onu Demavend Dağı'nın derinliklerine bağlar; inanışa göre zincirleri her gece yalansa da gün doğarken yeniden kalınlaşır."
     ],
     "kancalar": [
       "Üç köyün suları kesilmiştir; dağ kaynağının önünde dev bir sürüngenin izleri vardır.",
-      "Eski bir kılıç ustası, ejderhanın pullarını delebilecek tek zayıf noktayı anlatır."
+      "Eski bir kılıç ustası, ejderhanın pullarını delebilecek tek zayıf noktayı anlatır.",
+      "Volkanik kaplıcanın suları aniden kükürt kokusuyla kaynamaya başlıyor; dağ eteğindeki demirciler, yerin altından düzenli zincir sürtünme sesi duyduklarını söylüyor."
     ],
     "kaynak": "Avesta ve Şehname ejderha anlatıları; istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Devasa ejderha, tarafsız kötü",
+      "tur": "Devasa ejderha, nötr kötü",
       "zs": "18 (doğal zırh)",
       "cp": "157 (15d12+60)",
       "hiz": "12 m, uçma 18 m",
@@ -5824,7 +5837,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -5861,15 +5874,17 @@
     "cevre": "Bozkır",
     "ozet": "İnsan gövdeli, kanatlı boğa bedenli; bereketli toprakları ve kutsal suları koruyan Pers sınır bekçisi.",
     "hikaye": [
-      "Orta Pers metinlerinde Gopatşah, deniz kıyısında ve bozkır sınırında nöbet tutan, toprağa zarar verenlere karşı duran bilge bir koruyucudur."
+      "Orta Pers metinlerinde Gopatşah, deniz kıyısında ve bozkır sınırında nöbet tutan, toprağa zarar verenlere karşı duran bilge bir koruyucudur.",
+      "Pehlevi metinlerinde (Bundahişn ve Dadestan-ı Denig) Eranvej kıyılarında beline kadar insan, belden aşağısı boğa biçiminde tasvir edilen Gopatşah, deniz sularına kurban sunarak kuraklığı ve salgını uzak tutar. Avesta geleneğinde bilge koruyucu ve adalet gözeticisi rolüyle öne çıkar."
     ],
     "kancalar": [
       "Kurak vadide yalnızca tek bir pınar hâlâ akmaktadır; başında Gopatşah bekler.",
-      "Hazine avcıları kutsal sınırı geçince Gopatşah onları uyarması için grubu elçi seçer."
+      "Hazine avcıları kutsal sınırı geçince Gopatşah onları uyarması için grubu elçi seçer.",
+      "İki nehir arasındaki sınır kalesinde su bentleri kuruyor; yaşlı bir bilge, suların yeniden akması için kıyıdaki taştan boğa sunağına adak bırakılması gerektiğini bildiriyor."
     ],
     "kaynak": "Orta Pers (Pehlevi) mitolojisi; istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Büyük boy göksel, yasal iyi",
+      "tur": "Büyük boy göksel, kuralcı iyi",
       "zs": "16 (doğal zırh)",
       "cp": "95 (10d10+40)",
       "hiz": "12 m",
@@ -5888,7 +5903,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -5916,15 +5931,17 @@
     "cevre": "Orman",
     "ozet": "Batı Afrika Akan anlatılarındaki bilge örümcek düzenbaz Anansi'nin hikâyelerini ve bilmecelerini taşıyan kurnaz ruh.",
     "hikaye": [
-      "Anansi, kaba güç yerine zekâ, hikâye ve ince planlarla kendinden çok daha güçlü varlıkları alt eden kültür kahramanıdır. Onun elçisi masada savaş yerine bilmece ve takasla çözülür."
+      "Anansi, kaba güç yerine zekâ, hikâye ve ince planlarla kendinden çok daha güçlü varlıkları alt eden kültür kahramanıdır. Onun elçisi masada savaş yerine bilmece ve takasla çözülür.",
+      "Batı Afrika'nın Akan ve Aşanti sözlü geleneğinde örümcek biçimli düzenbaz Anansi, gök tanrısı Nyame'nin elindeki tüm hikâyeleri zekâsıyla kazanıp insanlara getirir. Güçle değil hile, dil kıvraklığı ve sabırla devleri alt eder; Karayip folklorunda da direniş ve kurnazlık simgesi olarak yaşamayı sürdürür."
     ],
     "kancalar": [
       "Orman yolundaki dev ağın ortasında altın bir kutu durur; açmak için üç bilmece yanıtlanmalıdır.",
-      "Köyün unutulmuş efsanesini geri getirmek için Anansi'nin elçisiyle adil bir pazarlık gerekir."
+      "Köyün unutulmuş efsanesini geri getirmek için Anansi'nin elçisiyle adil bir pazarlık gerekir.",
+      "Şehir loncasının kasasındaki tapu belgeleri tek bir kilit kırılmadan yer değiştirmiş; her boş çekmecede ince gümüş bir örümcek ağı ve alaycı bir bilmece duruyor."
     ],
     "kaynak": "Batı Afrika (Akan / Gana) sözlü geleneği; istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Küçük boy peri, kaotik tarafsız",
+      "tur": "Küçük boy peri, kaotik nötr",
       "zs": "15",
       "cp": "44 (8d6+16)",
       "hiz": "9 m, tırmanma 9 m",
@@ -5943,7 +5960,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -5974,17 +5991,19 @@
     "ad": "Grootslang",
     "mitoloji": "Afrika",
     "cevre": "Yeraltı ve Harabe",
-    "ozet": "Güney Afrika mağaralarında elmas yataklarını koruyan, fil iriliğinde ve yılan kıvraklığında kadim canavar.",
+    "ozet": "Güney Afrika mağaralarında elmas yataklarını koruyan, fil iriliğinde ve yılan kıvraklığında eski canavar.",
     "hikaye": [
-      "Richtersveld mağaralarının efsanesi Grootslang, hem filin gücünü hem yılanın kurnazlığını taşır. Parlak taşlara ve mücevherlere düşkündür; değerli bir taş sunan yolcuyu bağışlayabilir."
+      "Richtersveld mağaralarının efsanesi Grootslang, hem filin gücünü hem yılanın kurnazlığını taşır. Parlak taşlara ve mücevherlere düşkündür; değerli bir taş sunan yolcuyu bağışlayabilir.",
+      "Güney Afrika'nın Richtersveld bölgesindeki Wonder Hole mağarasına bağlanan anlatılarda Grootslang, yılan gövdeli ve fil başlı devasa bir yaratık olarak geçer. Yerel madenciler ve gezginler, mağaradaki elmas yataklarını koruduğunu ve mücevher sunulduğunda kurbanını bağışlayabileceğini anlatır."
     ],
     "kancalar": [
       "Terk edilmiş elmas madeninden derin bir borazanı andıran uğultu yükselir.",
-      "Maden ocağında mahsur kalan işçiler, Grootslang'ın dikkatini dağıtacak bir plan bekler."
+      "Maden ocağında mahsur kalan işçiler, Grootslang'ın dikkatini dağıtacak bir plan bekler.",
+      "Eski elmas ocağını yeniden açmak isteyen tüccar şirketi, ilk galeride insan boyunda pullar ve fil ayak izleri bulunca ekipten gizlice bir keşif mangası tutuyor."
     ],
     "kaynak": "Güney Afrika (Richtersveld) halk efsanesi; istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Devasa canavar, tarafsız kötü",
+      "tur": "Devasa canavar, nötr kötü",
       "zs": "16 (doğal zırh)",
       "cp": "138 (12d12+60)",
       "hiz": "12 m, kazma 6 m",
@@ -6003,7 +6022,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -6040,15 +6059,17 @@
     "cevre": "Bozkır",
     "ozet": "Güney Afrika Xhosa ve Zulu folklorunda kanat çırpışıyla gök gürültüsü ve yıldırım çağıran siyah-beyaz fırtına kuşu.",
     "hikaye": [
-      "İmpundulu, fırtına bulutlarının içinden süzülen, kanatlarıyla şimşek çaktıran büyülü bir kuştur. Yağmur mevsiminde yüksek tepelerde yuvasını kurduğu söylenir."
+      "İmpundulu, fırtına bulutlarının içinden süzülen, kanatlarıyla şimşek çaktıran büyülü bir kuştur. Yağmur mevsiminde yüksek tepelerde yuvasını kurduğu söylenir.",
+      "Güney Afrika'nın Xhosa ve Zulu folklorunda siyah-beyaz tüylü, insan boyunda bir yıldırım kuşu olarak tanımlanır. Fırtına bulutlarının arasından kanat çırparak şimşek indirdiğine, yalnızca doğaüstü güçlere sahip büyücülerle anlaşma yaptığına ve kanla beslendiğine inanılır."
     ],
     "kancalar": [
       "Açık gökyüzünde yalnızca tek bir tepenin üstünde sürekli yıldırım düşmektedir.",
-      "Şifacı, yıldırımın vurduğu yerdeki camlaşmış kumdan bir avuç getirilmesini ister."
+      "Şifacı, yıldırımın vurduğu yerdeki camlaşmış kumdan bir avuç getirilmesini ister.",
+      "Kurak geçen yazın ortasında yalnızca tek bir çiftliğin üzerine üç gecedir yıldırım düşüyor; çobanlar, bulutların arasında insan boyunda siyah-beyaz bir kuş gördüklerini yeminle anlatıyor."
     ],
     "kaynak": "Güney Afrika (Xhosa ve Zulu) folkloru; istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Büyük boy element / canavar, kaotik tarafsız",
+      "tur": "Büyük boy element / canavar, kaotik nötr",
       "zs": "15",
       "cp": "82 (11d10+22)",
       "hiz": "6 m, uçma 21 m",
@@ -6067,7 +6088,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -6100,15 +6121,17 @@
     "cevre": "Deniz ve Su",
     "ozet": "Kongo havzasının derin nehir ve bataklıklarında yaşayan, nehirlerin akışını kesebilen dev zırhlı su canlısı.",
     "hikaye": [
-      "Orta Afrika nehir anlatılarında Mokele-Mbembe, yalnızca bölgesine izinsiz giren büyük teknelere tepki veren, bitkiyle beslenen dev bir nehir koruyucusudur."
+      "Orta Afrika nehir anlatılarında Mokele-Mbembe, yalnızca bölgesine izinsiz giren büyük teknelere tepki veren, bitkiyle beslenen dev bir nehir koruyucusudur.",
+      "Kongo Havzası'ndaki Likouala bataklıklarına özgü bu anlatı, uzun boyunlu, kalın derili ve nehir kıyısında yalnız yaşayan dev bir su yaratığını tarif eder. Yerel avcılar kanolarını deviren bu canavarın yalnızca belirli meyve ağaçlarının yetiştiği derin kıvrımlarda barındığını söyler."
     ],
     "kancalar": [
       "Nehir kervanı üç gündür bataklık geçidinde mahsur kalmıştır; suyun altında dev bir gölge dolaşır.",
-      "Doğa bilginleri yaratığa zarar vermeden sadece geçiş izni almanın yolunu arar."
+      "Doğa bilginleri yaratığa zarar vermeden sadece geçiş izni almanın yolunu arar.",
+      "Nehir boyunca harita çıkaran bir kâşif grubunun üç kanosu aynı kıvrımda ters dönmüş; hayatta kalan rehber, suyun altından uzun bir boynun yükseldiğini söylüyor."
     ],
     "kaynak": "Orta Afrika (Kongo havzası) sözlü anlatıları; istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Devasa hayvan, tarafsız",
+      "tur": "Devasa hayvan, tam nötr",
       "zs": "15 (doğal zırh)",
       "cp": "126 (11d12+55)",
       "hiz": "9 m, yüzme 15 m",
@@ -6127,7 +6150,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -6156,15 +6179,17 @@
     "cevre": "Deniz ve Su",
     "ozet": "Güneş ışığının ve deniz serpintisinin buluştuğu yerde beliren, hızlı ve mızraklı kıyı ruhu.",
     "hikaye": [
-      "Kıyı ve ada folklorundan uyarlanan Adaro, güneşli havalarda aniden çiseleyen yağmurla birlikte görünür; deniz kurallarına saygısız davranan gemicilere şimşek hızında saldırır."
+      "Kıyı ve ada folklorundan uyarlanan Adaro, güneşli havalarda aniden çiseleyen yağmurla birlikte görünür; deniz kurallarına saygısız davranan gemicilere şimşek hızında saldırır.",
+      "Solomon Adaları'nın Makira (San Cristobal) folklorunda Adaro, güneşten gelen gökkuşağı boyunca süzülüp denizde dolaşan, yarısı insan yarısı balık biçimli öfkeli bir ruhtur. Kıyı balıkçılarını zehirli uçan balıklarla vurduğu ve yalnızca fırtına sonrası kızıl gökyüzünde seçilebildiği anlatılır."
     ],
     "kancalar": [
       "Güneşli havada yağan garip bir sağanak sırasında geminin direğine gümüşi bir mızrak saplanır.",
-      "Kıyı köyü, Adaro'yu yatıştırmak için kaybolan deniz çanını geri bulmak ister."
+      "Kıyı köyü, Adaro'yu yatıştırmak için kaybolan deniz çanını geri bulmak ister.",
+      "Fırtına sonrası mercan resifinde avlanan balıkçılar, zehirli dikenlerle vurulmuş hâlde kıyıya vuruyor; köy şamanı, gökkuşağı belirdiğinde denize inilmemesini istiyor."
     ],
     "kaynak": "Kıyı folkloru esinli özgün uyarlama; istatistikler SRD uyumludur.",
     "istatistik": {
-      "tur": "Orta boy element, kaotik tarafsız",
+      "tur": "Orta boy element, kaotik nötr",
       "zs": "15",
       "cp": "52 (8d8+16)",
       "hiz": "9 m, yüzme 18 m",
@@ -6183,7 +6208,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -6212,11 +6237,13 @@
     "cevre": "Yeraltı ve Harabe",
     "ozet": "Maya Popol Vuh destanında yeraltı Xibalba mağaralarında yaşayan, jilet gibi keskin kanatlı dev yarasa ruhu.",
     "hikaye": [
-      "Popol Vuh'ta Camazotz, karanlık mağaralarda sessizce süzülen ve meşale ışığını söndüren korkutucu bir yeraltı bekçisidir. Yankı duyusuyla en ufak adımı bile yakalar."
+      "Popol Vuh'ta Camazotz, karanlık mağaralarda sessizce süzülen ve meşale ışığını söndüren korkutucu bir yeraltı bekçisidir. Yankı duyusuyla en ufak adımı bile yakalar.",
+      "Kiçe Mayalarının kutsal metni Popol Vuh'ta yeraltı dünyası Xibalba'nın 'Yarasalar Evi'nde yaşayan ölüm yarasalarıdır. Kahraman ikizler Hunahpu ve Xbalanque bu evde geceyi üfleme borularının içinde saklanarak geçirir; ancak Hunahpu şafağı görmek için başını çıkardığında Camazotz başını bir hamlede koparır."
     ],
     "kancalar": [
       "Ormanın ortasındaki basamaklı taş piramidin altındaki mağarada tüm meşaleler rüzgârsız söner.",
-      "Kaşifler, mağaranın dibindeki obsidyen güneş diskini almak için Camazotz'u atlatmalıdır."
+      "Kaşifler, mağaranın dibindeki obsidyen güneş diskini almak için Camazotz'u atlatmalıdır.",
+      "Kireçtaşı mağarasındaki kutsal sunağa inen keşif ekibinden yalnızca başsız meşaleler kalmış; içeride gün ışığı kesilir kesilmez kanat çırpıntıları başlıyor."
     ],
     "kaynak": "Maya mitolojisi (Popol Vuh); istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
@@ -6239,13 +6266,13 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
         [
           "Yankı Duyusu",
-          "Sağır olmadığı sürece 24 m içinde kör görüşe (blindsight) sahiptir."
+          "Sağır olmadığı sürece 24 m içinde kör görüşe (kör görüş) sahiptir."
         ],
         [
           "Güneş Hassasiyeti",
@@ -6276,15 +6303,17 @@
     "cevre": "Deniz ve Su",
     "ozet": "Aztek göl kıyılarında ağlayan çocuk sesi taklit ederek yolcuları suya çeken, kuyruğunun ucunda eli bulunan su yaratığı.",
     "hikaye": [
-      "Meksika Vadisi anlatılarında Ahuizotl, su samuru ile tazıyı andıran, su geçirmez tüylü ve kuyruğunun ucunda kavrayıcı bir eli olan kurnaz bir göl bekçisidir."
+      "Meksika Vadisi anlatılarında Ahuizotl, su samuru ile tazıyı andıran, su geçirmez tüylü ve kuyruğunun ucunda kavrayıcı bir eli olan kurnaz bir göl bekçisidir.",
+      "Aztek kronikçisi Bernardino de Sahagún'un Floransa Kodeksi'nde aktardığına göre Ahuizotl, su samurunu andıran gövdesinin ucunda insan eli taşıyan bir kuyruğa sahiptir. Göl kıyısında bebek ağlamasına benzer sesler çıkararak merhametli yolcuları suya çeker ve yalnızca tırnaklarını, dişlerini ve gözlerini alır."
     ],
     "kancalar": [
       "Sazlıkların arasından yardım isteyen bir ses gelir ama yaklaşınca yalnızca derin su dalgaları görünür.",
-      "Balıkçılar gölün güney koyuna ağ atmayı bırakmıştır; eski bir adak taşı kaybolmuştur."
+      "Balıkçılar gölün güney koyuna ağ atmayı bırakmıştır; eski bir adak taşı kaybolmuştur.",
+      "Sazlık gölün kıyısında her alacakaranlıkta bebek ağlaması duyuluyor; yardıma koşan iki köylünün cesedi ertesi gün tırnakları ve gözleri olmadan kıyıya vuruyor."
     ],
     "kaynak": "Aztek mitolojisi (Florentine Codex); istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Orta boy canavar, tarafsız kötü",
+      "tur": "Orta boy canavar, nötr kötü",
       "zs": "14 (doğal zırh)",
       "cp": "65 (10d8+20)",
       "hiz": "9 m, yüzme 15 m",
@@ -6303,7 +6332,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -6336,15 +6365,17 @@
     "cevre": "Deniz ve Su",
     "ozet": "Aztek yaratılış mitindeki ilksel timsah-canavar Cipactli'nin izini taşıyan, her ekleminde aç ağızlar bulunan zırhlı bataklık devi.",
     "hikaye": [
-      "Efsaneye göre dünyanın toprağı ilksel Cipactli'den biçimlendirilmiştir. Bataklıkların derininde yaşayan bu küçük soyu bile doymak bilmez bir açlık ve kalın taş pullar taşır."
+      "Efsaneye göre dünyanın toprağı ilksel Cipactli'den biçimlendirilmiştir. Bataklıkların derininde yaşayan bu küçük soyu bile doymak bilmez bir açlık ve kalın taş pullar taşır.",
+      "Aztek yaratılış mitlerinde ilk suların üzerinde yüzen, her ekleminde ayrı bir ağız bulunan doymak bilmez timsah-balık canavarıdır. Tezcatlipoca bir ayağını yem olarak feda ettikten sonra Quetzalcoatl ile birlikte Cipactli'yi yakalar ve gövdesini ikiye ayırarak yeryüzü ile gökyüzünü kurar."
     ],
     "kancalar": [
       "Bataklık kıyısındaki antik su bendi bir gecede parçalanır; geride dev pençe izleri kalır.",
-      "Şamanlar yaratığı öldürmek yerine büyük bir adakla derin uykuya yatırmanın mümkün olduğunu söyler."
+      "Şamanlar yaratığı öldürmek yerine büyük bir adakla derin uykuya yatırmanın mümkün olduğunu söyler.",
+      "Göl ortasındaki yüzen bahçeler gece yarısı alttan sarsılıp batmaya başlıyor; yaşlı kayıkçılar, suyun derinliğinde birden fazla çenenin açıldığını gördüklerini anlatıyor."
     ],
     "kaynak": "Aztek yaratılış mitolojisi; istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Devasa canavar, tarafsız",
+      "tur": "Devasa canavar, tam nötr",
       "zs": "17 (doğal zırh)",
       "cp": "136 (13d12+52)",
       "hiz": "9 m, yüzme 12 m",
@@ -6363,7 +6394,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -6400,15 +6431,17 @@
     "cevre": "Orman",
     "ozet": "Mezoamerika ormanlarını ve pınarları koruyan, izinsiz giren yolcuların yönünü şaşırtan küçük doğa ruhu.",
     "hikaye": [
-      "Chaneque'ler ormana saygı gösterenlere zararsızdır; ancak ağaç kesen ya da hayvanlara zarar verenlerin patikalarını karıştırıp onları saatlerce aynı yerde döndürürler. Halk inanışına göre giysiyi ters giymek büyüyü bozar."
+      "Chaneque'ler ormana saygı gösterenlere zararsızdır; ancak ağaç kesen ya da hayvanlara zarar verenlerin patikalarını karıştırıp onları saatlerce aynı yerde döndürürler. Halk inanışına göre giysiyi ters giymek büyüyü bozar.",
+      "Meksika'nın Veracruz ve Tabasco bölgelerindeki Nahua ve Totonak folklorunda ormanları, pınarları ve hayvanları koruyan küçük doğa ruhlarıdır. İzin almadan avlananların yolunu şaşırtıp ruhlarını (tonalli) korkuttuklarına; giysiyi ters giyerek bu şaşırtmacadan kurtulunabileceğine inanılır."
     ],
     "kancalar": [
       "Grup ormanda ne kadar yürürse yürüsün hep aynı yosunlu taşın önüne çıkmaktadır.",
-      "Bir oduncu, baltasını orman ruhuna iade edip özür dilemek için oyuncuların eşlik etmesini ister."
+      "Bir oduncu, baltasını orman ruhuna iade edip özür dilemek için oyuncuların eşlik etmesini ister.",
+      "Ormanda izinsiz ağaç kesen oduncular aynı patikada üç gündür dönüp duruyor; geri dönebilen tek çırak, çocuk boyundaki gölgelerin baltalarını sakladığını söylüyor."
     ],
     "kaynak": "Aztek ve Meksika orman folkloru; istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Küçük boy peri, tarafsız",
+      "tur": "Küçük boy peri, tam nötr",
       "zs": "14",
       "cp": "27 (6d6+6)",
       "hiz": "9 m",
@@ -6427,7 +6460,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -6456,15 +6489,17 @@
     "cevre": "Dağ",
     "ozet": "Bilgelik, rüzgâr ve şafak sembolü Tüylü Yılan'ın (Quetzalcoatl / Kukulkan) mesajlarını taşıyan kanatlı göksel yılan.",
     "hikaye": [
-      "Mezoamerika tapınaklarında rüzgâr ve bilgi getiren Tüylü Yılan'ın bu göksel elçisi, zümrüt yeşili tüyleriyle dağ tapınaklarının üstünde süzülür ve adil yeminlere tanıklık eder."
+      "Mezoamerika tapınaklarında rüzgâr ve bilgi getiren Tüylü Yılan'ın bu göksel elçisi, zümrüt yeşili tüyleriyle dağ tapınaklarının üstünde süzülür ve adil yeminlere tanıklık eder.",
+      "Mezoamerika duvar resimlerinde ve Aztek kodekslerinde Tüylü Yılan'ın habercisi olarak anılan bu varlıklar, şafak rüzgârı Ehecatl'ın soluğuyla tapınak tepeleri arasında süzülür. Rahiplere takvim dönüşümlerini, kuraklık uyarılarını ve barış antlaşmalarını taşıyan elçiler olarak betimlenir."
     ],
     "kancalar": [
       "Güneş tutulması gününde eski basamaklı tapınağın tepesinde zümrüt tüylü bir gölge belirir.",
-      "İki rakip kabile arasındaki barış antlaşması, Tüylü Yılan Elçisi'nin huzurunda imzalanacaktır."
+      "İki rakip kabile arasındaki barış antlaşması, Tüylü Yılan Elçisi'nin huzurunda imzalanacaktır.",
+      "Tapınak rasathanesinin tepesine tüylü bir yılanın gölgesi düştüğünde güneş saati ters yöne dönüyor; başrahip, yaklaşan kuraklığı önlemek için elçiye yanıt verecek haberciler arıyor."
     ],
     "kaynak": "Maya (Kukulkan) ve Aztek (Quetzalcoatl) mitolojisi; istatistikler SRD uyumlu özgün uyarlamadır.",
     "istatistik": {
-      "tur": "Büyük boy göksel, yasal iyi",
+      "tur": "Büyük boy göksel, kuralcı iyi",
       "zs": "16 (doğal zırh)",
       "cp": "97 (13d10+26)",
       "hiz": "9 m, uçma 24 m",
@@ -6483,7 +6518,7 @@
         ],
         [
           "Diller",
-          "Bölge dilleri ve kadim fısıltılar"
+          "Bölge dilleri ve eski ağızlar"
         ]
       ],
       "ozellikler": [
@@ -6582,7 +6617,8 @@
     "ozet": "Hida ve Mino dağlarında yaşadığı anlatılan, insanın aklından geçeni okuyan maymunumsu yokai.",
     "hikaye": [
       "Satori, Japon folklorunda Hida ve Mino dağlarında yaşadığı söylenen, zihin okuyan maymunumsu bir yokaidir.",
-      "Bu yaratığa karşı en iyi çare, düşünmeden yapılan hamledir: planı okunamayan saldırı, okuyucusunu şaşırtır."
+      "Bu yaratığa karşı en iyi çare, düşünmeden yapılan hamledir: planı okunamayan saldırı, okuyucusunu şaşırtır.",
+      "Japonya'nın Gifu ve Hida dağ bölgelerindeki Edo dönemi anlatılarında (Toriyama Sekien'in Konjaku Gazu Zoku Hyakki eseri) dağ yolcularının aklından geçen her düşünceyi anında yüksek sesle okuyan maymunsu bir yokaidir. Onu yenmenin tek yolu niyet beslemeden, beklenmedik bir rastlantıyla şaşırtmaktır."
     ],
     "kancalar": [
       "Dağ geçidindeki kömürcü kulübesinde her şeyi önceden bilen bir yaratık var; yolcuların söylemediklerini bile yüksek sesle cevaplıyor.",
@@ -6592,7 +6628,7 @@
     "kaynak": "Japon folkloru; Hida ve Mino (Gifu) bölgesi halk anlatıları.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Satori_(folklore)",
     "istatistik": {
-      "tur": "Orta boy canavar, tarafsız kötü",
+      "tur": "Orta boy canavar, nötr kötü",
       "zs": "13",
       "cp": "52 (8d8 + 16)",
       "hiz": "9 m, tırmanma 9 m",
@@ -6662,7 +6698,7 @@
     "kaynak": "Japon folkloru; Heian dönemi edebiyatı ve Uji köprüsü efsaneleri.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Hashihime",
     "istatistik": {
-      "tur": "Orta boy peri (ruh), tarafsız kötü",
+      "tur": "Orta boy peri (ruh), nötr kötü",
       "zs": "16",
       "cp": "110 (13d8 + 52)",
       "hiz": "9 m",
@@ -6711,7 +6747,7 @@
     "slug": "kuda-gitsune",
     "ad": "Kuda-gitsune (Boru Tilkisi)",
     "mitoloji": "Japon (Yokai)",
-    "ozet": "Bambu boruda tutulduğuna inanılan küçük tilki ruhu: sahibine fısıldar, başkalarının aklına musallat olur.",
+    "ozet": "Bambu boruda tutulduğuna inanılan küçük tilki ruhu: sahibine mırıldanır, başkalarının aklına musallat olur.",
     "hikaye": [
       "Kuda-gitsune (ya da kuda-kitsune), Japonya'nın çeşitli yörelerindeki efsanelerde anlatılan bir tür ruh musallatıdır. Kanto bölgesinde \"osaki\" adıyla da anılır ve izuna ile eşdeğer sayılır.",
       "Adı \"boru tilkisi\" anlamına gelir. Sahibinin küçük bir tilki ruhunu emrinde tutup başkalarına musallat ettiği inancıyla bilinir."
@@ -6724,7 +6760,7 @@
     "kaynak": "Japon halk inançları; Kanto ve çevresindeki musallat efsaneleri.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Kuda-gitsune",
     "istatistik": {
-      "tur": "Minik peri (ruh), tarafsız",
+      "tur": "Minik peri (ruh), tam nötr",
       "zs": "13",
       "cp": "13 (3d4 + 6)",
       "hiz": "12 m",
@@ -6758,7 +6794,7 @@
           "Yakın dövüş: isabet +5, 1,5 m. İsabet: 4 (1d4 + 3) delici hasarı."
         ],
         [
-          "Fısıltılı Telkin (günde 3 kez)",
+          "Hışırtılı Telkin (günde 3 kez)",
           "18 m içindeki bir yaratık, ZD 12 Bilgelik: başarısızsa en fazla 25 kelimelik makul bir telkini 1 dakika yerine getirir. Telkin yaratığa zarar verecekse işlemez."
         ]
       ]
@@ -6782,7 +6818,7 @@
     "kaynak": "Japon halk inançları (Iwate bölgesi); Kunio Yanagita, Tono Monogatari.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Zashiki-warashi",
     "istatistik": {
-      "tur": "Küçük peri (ruh), tarafsız iyi",
+      "tur": "Küçük peri (ruh), nötr iyi",
       "zs": "14",
       "cp": "27 (6d6 + 6)",
       "hiz": "9 m",
@@ -6836,14 +6872,15 @@
     "ad": "İlluyanka",
     "mitoloji": "Anadolu",
     "cevre": "Dağ ve Geçit",
-    "ozet": "Hitit fırtına tanrısı Tarhunna ile çarpışan, gökleri karartan ve bahar bayramı Purulli efsanesinde anılan kadim Anadolu ejderhası.",
+    "ozet": "Hitit fırtına tanrısı Tarhunna ile çarpışan, gökleri karartan ve bahar bayramı Purulli efsanesinde anılan eski Anadolu ejderhası.",
     "hikaye": [
       "İlluyanka, Hattuşa çivi yazılı tabletlerinde kaydedilen Hitit mitolojisinin en ünlü ejderhasıdır. İlk karşılaşmada Fırtına Tanrısı Tarhunna'yı yenip kalbini ve gözlerini çalar.",
       "Tanrıça İnara, ölümlü kahraman Hupaşiya'nın yardımıyla ejderhayı bir şölene çağırıp sarhoş eder ve bağlar; böylece Tarhunna göklerin düzenini yeniden kurar."
     ],
     "kancalar": [
       "Antik Hitit kaya tapınağının altındaki yeraltı ırmağı kurudu; köylüler dağ mağarasından gelen gök gürültüsü gibi bir tıslama duyuyor.",
-      "Bahar bayramı öncesi sunak taşı çatladı ve eski bir mühürde İlluyanka'nın uyanışını durduran ritüelin eksik parçası aranıyor."
+      "Bahar bayramı öncesi sunak taşı çatladı ve eski bir mühürde İlluyanka'nın uyanışını durduran ritüelin eksik parçası aranıyor.",
+      "Kıyıdaki fırtına tapınağının rahipleri, yılın şölen kazanları devrildiğinden beri deniz mağarasından dev bir yılanın sürüleri sürüklediğini bildiriyor."
     ],
     "kaynak": "Hitit çivi yazılı tabletleri (CTH 321, Purulli Bayramı Mitolojisi).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Illuyanka",
@@ -6904,16 +6941,17 @@
     "ozet": "Tanrı Kumarbi'nin diorit kayadan doğurduğu, deniz tabanında büyüyüp göklere ulaşan sağır ve kör Hitit taş devi.",
     "hikaye": [
       "Hurri-Hitit kökenli Kumarbi Destanı'na göre Ullikummi, Fırtına Tanrısı Teşub'u devirmek için dev bir diorit kayadan yaratılır ve denizin derinliğine yerleştirilir.",
-      "Kör ve sağır olduğu için büyülerden ve tehditlerden etkilenmez; yalnızca gök ile yeri ayıran kadim bakır bıçakla temeli kesilerek durdurulabilir."
+      "Kör ve sağır olduğu için büyülerden ve tehditlerden etkilenmez; yalnızca gök ile yeri ayıran eski bakır bıçakla temeli kesilerek durdurulabilir."
     ],
     "kancalar": [
       "Kıyıdaki karanlık suların ortasından her gece biraz daha yükselen siyah bir bazalt sütunu belirdi.",
-      "Eski bir kâhin, yaklaşan taş devini durdurabilecek tek silah olan antik bakır bıçağın yerini bir harabede saklıyor."
+      "Eski bir kâhin, yaklaşan taş devini durdurabilecek tek silah olan antik bakır bıçağın yerini bir harabede saklıyor.",
+      "Liman ağzındaki bazalt kayalık her sabah bir adam boyu daha yükselerek gemilerin yolunu kapatıyor; taş ustaları kayanın içinden sıcak nabız sesi geldiğini fark ediyor."
     ],
     "kaynak": "Hitit-Hurri mitolojisi (Ullikummi Şarkısı, Hattuşa arşivleri).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Ullikummi",
     "istatistik": {
-      "tur": "Devasa yapı (dev), tarafsız",
+      "tur": "Devasa yapı (dev), tam nötr",
       "zs": "18 (diorit gövde)",
       "cp": "161 (14d12 + 70)",
       "hiz": "9 m",
@@ -6942,7 +6980,7 @@
       "ozellikler": [
         [
           "Diorit Gövde",
-          "Büyülü olmayan delici ve kesici silahlardan yarı hasar alır; kadim bakır silahlara karşı zayıftır."
+          "Büyülü olmayan delici ve kesici silahlardan yarı hasar alır; eski bakır silahlara karşı zayıftır."
         ]
       ],
       "eylemler": [
@@ -6965,16 +7003,18 @@
     "ozet": "Hitit kır ve av tanrısı Kurunta'nın koruyucu ruhu olan, altın boynuzlu ve izi sürülemeyen kutsal Anadolu geyiği.",
     "hikaye": [
       "Anadolu'nun Tunç Çağı sanatında ve Alacahöyük güneş kurslarında sıkça betimlenen kutsal geyik, Hitit kır tanrısı Kurunta'nın simgesidir.",
-      "Ormanı izinsiz yakıp avlananları sise hapseder, ancak zor durumda kalmış yolculara güvenli geçidi gösterir."
+      "Ormanı izinsiz yakıp avlananları sise hapseder, ancak zor durumda kalmış yolculara güvenli geçidi gösterir.",
+      "Hitit panteonunda yaban hayatının, avın ve kırların koruyucusu Kurunta'nın kutsal binek hayvanı olan bu boynuzlu geyik, Alacahöyük tunç standartlarında ve Yazılıkaya kabartmalarında sıkça yer alır. Avcılar izinsiz sürü kırarsa bu koruyucu geyiğin av alayını kayalıklara sürüklediğine inanılır."
     ],
     "kancalar": [
       "Dağ yolunda kaybolan kervan, sisin içinden parlayan altın boynuzlu bir geyiği takip ederek unutulmuş bir Hitit sunağına ulaştı.",
-      "Hırslı bir bey, kutsal geyiğin boynuzunu getirene kese dolusu altın vaat etti — ama orman ona izin vermiyor."
+      "Hırslı bir bey, kutsal geyiğin boynuzunu getirene kese dolusu altın vaat etti — ama orman ona izin vermiyor.",
+      "Bölge beyinin düzenlediği büyük sürek avında bütün av köpekleri aynı anda durup geri kaçıyor; ormanın ucunda tunç parıltılı boynuzları olan dev bir geyik yolu kesiyor."
     ],
     "kaynak": "Hitit dini ve Alacahöyük ikonografisi (Tanrı Kurunta / Runtiya).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Kurunta_(deity)",
     "istatistik": {
-      "tur": "Büyük göksel (doğa ruhu), tarafsız iyi",
+      "tur": "Büyük göksel (doğa ruhu), nötr iyi",
       "zs": "15",
       "cp": "75 (10d10 + 20)",
       "hiz": "18 m",
@@ -7023,19 +7063,20 @@
     "ad": "Kibele'nin Tapınak Aslanı",
     "mitoloji": "Anadolu",
     "cevre": "Dağ ve Geçit",
-    "ozet": "Frigya'nın ana tanrıçası Kibele'nin dağ geçitlerini ve kaya tapınaklarını koruyan, taştan canlanan kadim koruyucu aslanı.",
+    "ozet": "Frigya'nın ana tanrıçası Kibele'nin dağ geçitlerini ve kaya tapınaklarını koruyan, taştan canlanan eski koruyucu aslanı.",
     "hikaye": [
       "Frigya kaya anıtlarında (Aslantaş, Yazılıkaya) Ana Tanrıça Kibele'nin iki yanında duran aslanlar, dağların ve kutsal sınırların bekçisidir.",
       "Tapınağa saygısızlık eden yağmacılar yaklaştığında kaya kabartmalarından sıyrılarak kükreyişiyle vadide çığ koparır."
     ],
     "kancalar": [
       "Frig vadisindeki eski kaya mezarını soymaya giden defineciler geri dönmedi; girişteki aslan heykellerinden biri yerinde yok.",
-      "Köylüler, dağ geçidindeki aslan kükremesinin yaklaşan bir eşkıya baskınını haber verdiğine inanıyor."
+      "Köylüler, dağ geçidindeki aslan kükremesinin yaklaşan bir eşkıya baskınını haber verdiğine inanıyor.",
+      "Dağ geçidindeki eski ana tanrıça sunağı yağmalandığından beri kervanlara taş gibi sessiz yürüyen iki dev aslan saldırıyor; çalınan adak taşı hâlâ tüccarlardan birinin sandığında."
     ],
     "kaynak": "Frigya mitolojisi ve Anadolu kaya anıtları (Kibele / Matar Kubileya).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Cybele",
     "istatistik": {
-      "tur": "Büyük yapı (koruyucu), düzenli tarafsız",
+      "tur": "Büyük yapı (koruyucu), düzenli tam nötr",
       "zs": "16 (Frig taşı)",
       "cp": "95 (10d10 + 40)",
       "hiz": "12 m",
@@ -7088,19 +7129,21 @@
     "ad": "Anadolu Demircisi (Telkhin)",
     "mitoloji": "Anadolu",
     "cevre": "Deniz ve Kıyı",
-    "ozet": "Batı Anadolu kıyıları ve adalarında yaşayan, efsanevi silahlar döven ve fırtına çağıran kadim deniz demircisi.",
+    "ozet": "Batı Anadolu kıyıları ve adalarında yaşayan, efsanevi silahlar döven ve fırtına çağıran eski deniz demircisi.",
     "hikaye": [
       "Antik Ege-Anadolu kıyı efsanelerinde Telkhinler, maden işleme sanatının ilk ustaları ve deniz derinliklerinin gizemli büyücüleri olarak anılır.",
-      "Kızdırıldıklarında deniz suyunu zehirli sise dönüştürüp limanları fırtınaya boğabilirler."
+      "Kızdırıldıklarında deniz suyunu zehirli sise dönüştürüp limanları fırtınaya boğabilirler.",
+      "Rodos ve Girit adalarının ilk maden ustaları sayılan Telkhinler, Yunan kaynaklarında (Diodorus Siculus, Strabon) Kronos'un orağını ve Poseidon'un üç dişli yabasını döven deniz cinleri olarak anılır. Ancak Stiks suyuyla kıtlık büyüsü yapınca Zeus veya Apollon tarafından denizin dibine sürülmüşlerdir."
     ],
     "kancalar": [
       "Kıyı kasabasının demircisi, gece yarısı denizden çıkıp örsünde parlayan bir mızrak döven perdeli elli bir yabancı gördü.",
-      "Limana yaklaşan gemiler her dolunayda kıyıdaki mağaradan yükselen çekiç sesleriyle kayalıklara sürükleniyor."
+      "Limana yaklaşan gemiler her dolunayda kıyıdaki mağaradan yükselen çekiç sesleriyle kayalıklara sürükleniyor.",
+      "Ada tersanesinde dövülen tüm demir silahlar bir gecede tuzlu suyla paslanıp kırılıyor; yaşlı bir demirci, kıyı mağarasındaki gizli ocağı söndürmeden bu lanetin bitmeyeceğini söylüyor."
     ],
     "kaynak": "Antik Batı Anadolu ve Rodos kıyı efsaneleri (Telkhinler).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Telchines",
     "istatistik": {
-      "tur": "Orta insansı (deniz ruhu), tarafsız",
+      "tur": "Orta insansı (deniz ruhu), tam nötr",
       "zs": "15 (bronz göğüslük)",
       "cp": "65 (10d8 + 20)",
       "hiz": "9 m, yüzme 12 m",
@@ -7156,12 +7199,13 @@
     ],
     "kancalar": [
       "Kasabadaki herkes yataklarını tuğlalarla yükseltmeye başladı; su kuyusunun başında küçük çamurlu ayak izleri bulundu.",
-      "Tüccarın değerli mührü kilitli odadan kayboldu; yalnızca evin küçük çocuğu \"kısa boylu gölgeyi\" gördüğünü söylüyor."
+      "Tüccarın değerli mührü kilitli odadan kayboldu; yalnızca evin küçük çocuğu \"kısa boylu gölgeyi\" gördüğünü söylüyor.",
+      "Köydeki tüm ahır kapıları geceleri dışarıdan sürgüleniyor, yataklarını tuğla üzerine yükseltmeyen iki çoban ise sabah bitkin hâlde uyanıyor."
     ],
     "kaynak": "Zulu ve Xhosa halk anlatıları (Güney Afrika).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Tikoloshe",
     "istatistik": {
-      "tur": "Küçük peri (ruh), kaotik tarafsız",
+      "tur": "Küçük peri (ruh), kaotik nötr",
       "zs": "14",
       "cp": "36 (8d6 + 8)",
       "hiz": "9 m, yüzme 9 m",
@@ -7199,7 +7243,7 @@
           "Yakın +5, 1,5 m: 1d6 + 3 kesici hasar."
         ],
         [
-          "Kâbus Fısıltısı",
+          "Kâbus Hışırtısı",
           "6 m içindeki bir hedef, ZD 13 Bilgelik: başarısızsa 2d6 psişik hasar alır ve 1 tur korkar."
         ]
       ]
@@ -7217,7 +7261,8 @@
     ],
     "kancalar": [
       "Orman yolundan geçen kervanların gözcüleri hiçbir iz bırakmadan yukarıya doğru kayboluyor.",
-      "Yaşlı bir rehber, akşam çökmeden önce yüksek ağaçların altından geçmemek için grubun rotasını değiştirmek istiyor."
+      "Yaşlı bir rehber, akşam çökmeden önce yüksek ağaçların altından geçmemek için grubun rotasını değiştirmek istiyor.",
+      "Orman yolundaki kervan konaklama yerinin üst dallarından her gece demir kanca sesleri geliyor; nöbetçiler yukarı baktığında yalnızca karanlık yapraklar görüyor."
     ],
     "kaynak": "Aşanti (Akan) halk anlatıları (Gana, Batı Afrika).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Asanbosam",
@@ -7278,7 +7323,8 @@
     ],
     "kancalar": [
       "Liman mahallesinde kimse gece evinde uyumuyor; herkes sokakta ateş başında nöbet tutuyor ve ağır bir kükürt kokusundan söz ediyor.",
-      "Korkudan konuşamayan bir denizci, tek gözlü kanatlı bir gölgenin gemi direğine konduğunu çizerek anlatmaya çalışıyor."
+      "Korkudan konuşamayan bir denizci, tek gözlü kanatlı bir gölgenin gemi direğine konduğunu çizerek anlatmaya çalışıyor.",
+      "Liman mahallesinde tek gözlü kanatlı bir gölgeden söz eden herkesin kapısına gece yarısı kükürt kokusu siniyor; korkudan evini terk eden halk, söylentiyi doğrulayacak cesur tanıklar arıyor."
     ],
     "kaynak": "Zanzibar ve Pemba halk anlatıları (Doğu Afrika).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Popobawa",
@@ -7339,12 +7385,13 @@
     ],
     "kancalar": [
       "Nehir keşif teknesi bataklık ortasında gökten gelen dev bir gölge tarafından alabora edildi.",
-      "Bataklık köyünün şifacısı, Kongamato'yu uzak tutan tütsü otlarını toplamak için cesur bir eşlikçi arıyor."
+      "Bataklık köyünün şifacısı, Kongamato'yu uzak tutan tütsü otlarını toplamak için cesur bir eşlikçi arıyor.",
+      "Bataklık geçidini aşan posta kuryelerinin meşin çantaları gökyüzünden inen derimsi kanatlı bir yırtıcı tarafından parçalanıyor; en son kurye kırmızı kanat açıklığından söz etmiş."
     ],
     "kaynak": "Zambiya, Angola ve Kongo halk anlatıları (Orta Afrika).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Kongamato",
     "istatistik": {
-      "tur": "Büyük canavarlık, tarafsız",
+      "tur": "Büyük canavarlık, tam nötr",
       "zs": "14 (doğal zırh)",
       "cp": "85 (10d10 + 30)",
       "hiz": "6 m, uçma 18 m",
@@ -7400,12 +7447,13 @@
     ],
     "kancalar": [
       "Bozkır kampına sığınan iki misafirden biri gece yarısı kayboldu; hemen ardından çadırların dışında insan kahkahasına benzeyen sırtlan ulumaları başladı.",
-      "Köyün demircisi her dolunay sabahı çizmelerinde taze savan çamuruyla uyanıyor."
+      "Köyün demircisi her dolunay sabahı çizmelerinde taze savan çamuruyla uyanıyor.",
+      "Kervan mola verdiğinde gece nöbetine kalan paralı askerler, çadırların etrafında insan gibi iki ayak üzerinde yürüyen sırtlanlar görüyor; sabah ise demirci çıraklarından biri kayıp."
     ],
     "kaynak": "Bornu (Nijerya) ve Çad halk anlatıları (Orta-Batı Afrika).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Werehyena",
     "istatistik": {
-      "tur": "Orta insansı (şekil değiştirici), kaotik tarafsız",
+      "tur": "Orta insansı (şekil değiştirici), kaotik nötr",
       "zs": "14 (doğal zırh)",
       "cp": "71 (11d8 + 22)",
       "hiz": "12 m (sırtlan biçiminde 15 m)",
@@ -7461,12 +7509,13 @@
     ],
     "kancalar": [
       "Orman içindeki Maya harabelerinde kamp kuran ekibin pusulaları ve meşaleleri gece tek tek kayboldu; ağaçların arkasından küçük kahkahalar geliyor.",
-      "Köylüler, yeni açılacak yolun kadim Alux kulübesini yıkması hâlinde tüm hasadın kuruyacağını söylüyor."
+      "Köylüler, yeni açılacak yolun eski Alux kulübesini yıkması hâlinde tüm hasadın kuruyacağını söylüyor.",
+      "Terk edilmiş mısır tarlasını sürmeye başlayan yeni toprak sahibi, her sabah sabanının kırıldığını ve tarlanın ortasında küçük kilden ayak izleri kaldığını görüyor."
     ],
     "kaynak": "Yucatán Maya folkloru (Meksika ve Guatemala).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Alux",
     "istatistik": {
-      "tur": "Minik peri (toprak ruhu), tarafsız",
+      "tur": "Minik peri (toprak ruhu), tam nötr",
       "zs": "14",
       "cp": "22 (5d4 + 10)",
       "hiz": "9 m",
@@ -7522,12 +7571,13 @@
     ],
     "kancalar": [
       "Orman yolundaki dev Ceiba ağacının yanından geçen üç gezgin, dolunayda beyaz bir figür görüp peşinden gitti ve geri dönmedi.",
-      "Köyün bilgesi, Xtabay'ın büyüsünü bozan tek şeyin kalbinde kibir taşımamak olduğunu fısıldıyor."
+      "Köyün bilgesi, Xtabay'ın büyüsünü bozan tek şeyin kalbinde kibir taşımamak olduğunu mırıldanıyor.",
+      "Köyün kenarındaki dev ceiba ağacının dibinde gece yarısı saçını tarayan bir kadın gören iki genç, ertesi sabah dikenli çalıların içinde yolunu kaybetmiş hâlde bulunuyor."
     ],
     "kaynak": "Yucatán Maya efsaneleri (La Xtabay).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Xtabay",
     "istatistik": {
-      "tur": "Orta ölümsüz (orman ruhu), kaotik tarafsız",
+      "tur": "Orta ölümsüz (orman ruhu), kaotik nötr",
       "zs": "14",
       "cp": "58 (9d8 + 18)",
       "hiz": "0 m, uçma 12 m (süzülme)",
@@ -7583,12 +7633,13 @@
     ],
     "kancalar": [
       "Eski Maya tapınağının sınır taşları yerinden söküldüğünden beri gece karanlığında dev bir gölge jaguar kampın etrafında dönüyor.",
-      "Şaman, köye yaklaşan karanlık bir laneti durdurmak için dört yönün Balam ruhunu yeniden uyandırmak istiyor."
+      "Şaman, köye yaklaşan karanlık bir laneti durdurmak için dört yönün Balam ruhunu yeniden uyandırmak istiyor.",
+      "Orman sınırındaki harabeye hazine aramaya giren üç soyguncu, gece boyunca görünmez jaguar pençelerinin mısır tarlası sınırından öteye geçmelerine izin vermediğini anlatıyor."
     ],
     "kaynak": "Maya mitolojisi ve Yucatec inançları (Balam / Jaguar koruyucuları).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Jaguars_in_Mesoamerican_cultures",
     "istatistik": {
-      "tur": "Büyük göksel (doğa ruhu), düzenli tarafsız",
+      "tur": "Büyük göksel (doğa ruhu), düzenli tam nötr",
       "zs": "16",
       "cp": "90 (12d10 + 24)",
       "hiz": "15 m, tırmanma 12 m",
@@ -7644,7 +7695,8 @@
     ],
     "kancalar": [
       "Volkan eteğindeki maden ocağında işçiler dev bir timsah sırtına benzeyen taş kabuğu kazınca bütün dağ sarsılmaya başladı.",
-      "Kibirli bir yeraltı devi, kervan geçidini kapatmış; kaba kuvvetle değil, yalnızca Popol Vuh'taki gibi akıllıca bir hileyle alt edilebilir."
+      "Kibirli bir yeraltı devi, kervan geçidini kapatmış; kaba kuvvetle değil, yalnızca Popol Vuh'taki gibi akıllıca bir hileyle alt edilebilir.",
+      "Yeni yapılan dağ kalesinin temel direkleri her gece yerinden sökülüp vadiye yuvarlanıyor; işçiler, kayalıkların arasında tek başına dev kütük taşıyan bir dev gördüklerini söylüyor."
     ],
     "kaynak": "Popol Vuh (Kiçe Maya Destanı).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Zipacna",
@@ -7705,12 +7757,13 @@
     ],
     "kancalar": [
       "Yaklaşan tam güneş tutulması öncesi gökyüzünde garip kıvılcımlar görüldü; tapınak rahipleri geceleri ateşlerin hiç sönmemesini emretti.",
-      "Şehrin çatılarında obsidiyen bıçak taşıyan iskelet gölgeler belirdi; tutulma bitene kadar sığınağı savunmak gerekiyor."
+      "Şehrin çatılarında obsidiyen bıçak taşıyan iskelet gölgeler belirdi; tutulma bitene kadar sığınağı savunmak gerekiyor.",
+      "Yaklaşan güneş tutulması öncesi gözcüler ufukta yıldız gibi parlayan iskelet siluetler bildiriyor; tapınak muhafızları ateş sunaklarını sönmeden koruyacak yardımcılar çağırıyor."
     ],
     "kaynak": "Aztek kodeksleri (Codex Magliabechiano, Bernardino de Sahagún).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Tzitzimitl",
     "istatistik": {
-      "tur": "Büyük göksel (yıldız ruhu), kaotik tarafsız",
+      "tur": "Büyük göksel (yıldız ruhu), kaotik nötr",
       "zs": "16",
       "cp": "105 (14d10 + 28)",
       "hiz": "9 m, uçma 15 m",
@@ -7772,7 +7825,7 @@
     "kaynak": "Enuma Eliş (Babil Yaratılış Destanı); Jeremy Black & Anthony Green, Mezopotamya Mitolojisi Sözlüğü.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Tiamat",
     "istatistik": {
-      "tur": "Devasa ejderha (ilksel varlık), kaotik tarafsız",
+      "tur": "Devasa ejderha (ilksel varlık), kaotik nötr",
       "zs": "19 (doğal zırh)",
       "cp": "264 (16d20 + 96)",
       "hiz": "12 m, yüzme 24 m, uçuş 18 m",
@@ -7844,13 +7897,13 @@
     ],
     "kancalar": [
       "Kaos tarikatlarının kuşattığı antik bir zigguratın tepesinde şimşek çaktı ve Marduk'un fırtına ağı gökyüzünde belirdi.",
-      "Marduk'un kutsal gürzünün bir parçası çölde bulundu; onu taşıyan kahramana fırtına rüzgârları fısıldıyor.",
+      "Marduk'un kutsal gürzünün bir parçası çölde bulundu; onu taşıyan kahramana fırtına rüzgârları mırıldanıyor.",
       "İki rakip kral, tahtın meşruiyetini kanıtlamak için Marduk'un tapınağında yargı sınavına çağrıldı."
     ],
     "kaynak": "Enuma Eliş; Jeremy Black & Anthony Green, Mezopotamya Mitolojisi Sözlüğü.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Marduk",
     "istatistik": {
-      "tur": "Büyük göksel varlık, yasal iyi",
+      "tur": "Büyük göksel varlık, kuralcı iyi",
       "zs": "19 (göksel zırh)",
       "cp": "225 (18d10 + 126)",
       "hiz": "12 m, uçuş 24 m",
@@ -7913,7 +7966,7 @@
     "cevre": "Deniz ve Su",
     "ozet": "Sümer mitolojisinde Tiamat'ın öncülü sayılan ilksel tatlı su tanrıçası ve tanrıların anası; adına koruyucu büyüler ve şifa ritüelleri yapılır.",
     "hikaye": [
-      "En eski Sümer tabletlerinde Nammu, henüz gök (An) ile yer (Ki) ayrılmadan önce var olan ilksel tatlı su okyanusunun tanrıçası ve tüm tanrıların anasıdır. Babil'deki Tiamat figürünün Sümer'deki kadim ve koruyucu öncülü olarak kabul edilir.",
+      "En eski Sümer tabletlerinde Nammu, henüz gök (An) ile yer (Ki) ayrılmadan önce var olan ilksel tatlı su okyanusunun tanrıçası ve tüm tanrıların anasıdır. Babil'deki Tiamat figürünün Sümer'deki eski ve koruyucu öncülü olarak kabul edilir.",
       "Bilgelik tanrısı Enki'nin annesi olan Nammu, insanlığın kilden yaratılışında da rol oynar; Mezopotamya büyü metinlerinde suları arındırmak, hastalıkları savmak ve evleri kötülükten korumak için onun adına yakarılır."
     ],
     "kancalar": [
@@ -7924,7 +7977,7 @@
     "kaynak": "Sümer mitolojisi; Samuel Noah Kramer, Tarih Sümer'de Başlar; Black & Green.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Nammu",
     "istatistik": {
-      "tur": "Büyük göksel varlık (ilksel su), tarafsız iyi",
+      "tur": "Büyük göksel varlık (ilksel su), nötr iyi",
       "zs": "17 (akışkan koruma)",
       "cp": "178 (17d10 + 85)",
       "hiz": "9 m, yüzme 24 m",
@@ -7994,7 +8047,7 @@
     "kaynak": "Sümer ve Babil mitolojisi; Diane Wolkstein & Samuel Noah Kramer, Inanna: Queen of Heaven and Earth.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Inanna",
     "istatistik": {
-      "tur": "Orta göksel varlık, kaotik tarafsız",
+      "tur": "Orta göksel varlık, kaotik nötr",
       "zs": "18 (yıldız zırhı)",
       "cp": "195 (23d8 + 92)",
       "hiz": "12 m, uçuş 18 m",
@@ -8068,7 +8121,7 @@
     "kaynak": "İnanna'nın Yeraltına İnişi (Sümer destanı); Jeremy Black & Anthony Green, Mezopotamya Mitolojisi Sözlüğü.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Ereshkigal",
     "istatistik": {
-      "tur": "Orta göksel varlık (yeraltı kraliçesi), yasal tarafsız",
+      "tur": "Orta göksel varlık (yeraltı kraliçesi), kuralcı nötr",
       "zs": "18 (yeraltı tacı)",
       "cp": "204 (24d8 + 96)",
       "hiz": "9 m, uçuş 12 m (süzülme)",
@@ -8203,7 +8256,7 @@
     "ad": "Yam (Yamm)",
     "mitoloji": "Kenan",
     "cevre": "Deniz ve Su",
-    "ozet": "Kenan mitolojisinde hırçın denizlerin, nehirlerin ve kaos sularının tanrısı; Baal Hadad'ın kadim deniz rakibi.",
+    "ozet": "Kenan mitolojisinde hırçın denizlerin, nehirlerin ve kaos sularının tanrısı; Baal Hadad'ın eski deniz rakibi.",
     "hikaye": [
       "Ugarit metinlerinde \"Prens Deniz, Yargıç Nehir\" (Zebul Yam, Şofet Nahar) unvanıyla geçen Yam, dizginlenemeyen okyanus dalgalarını ve kıyıları yutan fırtına sularını temsil eder.",
       "Baş tanrı El'in gözdesi olan Yam, gök ve yerin hükümdarlığını talep ettiğinde Baal Hadad ile çarpıştı; zanaatkâr tanrı Kothar-wa-Khasis'in dövdüğü büyülü gürzlerle yenilgiye uğratıldı."
@@ -8216,7 +8269,7 @@
     "kaynak": "Ugarit Baal Döngüsü; Mark S. Smith, The Origins of Biblical Monotheism.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Yam_(god)",
     "istatistik": {
-      "tur": "Devasa elemental (deniz tanrısı), kaotik tarafsız",
+      "tur": "Devasa elemental (deniz tanrısı), kaotik nötr",
       "zs": "17 (akışkan kabuk)",
       "cp": "198 (16d12 + 96)",
       "hiz": "9 m, yüzme 27 m",
@@ -8286,7 +8339,7 @@
     "kaynak": "Ugarit Baal Döngüsü (KTU 1.5–1.6); Karel van der Toorn, Dictionary of Deities and Demons.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Mot_(god)",
     "istatistik": {
-      "tur": "Büyük ölümsüz (yeraltı tanrısı), tarafsız kötü",
+      "tur": "Büyük ölümsüz (yeraltı tanrısı), nötr kötü",
       "zs": "18 (çorak zırh)",
       "cp": "218 (19d10 + 114)",
       "hiz": "12 m, kazma 9 m",
@@ -8360,7 +8413,7 @@
     "kaynak": "Ugarit Baal Döngüsü ve Akhat Destanı; Neal H. Walls, The Goddess Anat in Ugaritic Myth.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Anat",
     "istatistik": {
-      "tur": "Orta göksel varlık (savaş), kaotik tarafsız",
+      "tur": "Orta göksel varlık (savaş), kaotik nötr",
       "zs": "18 (tunç savaş zırhı)",
       "cp": "187 (22d8 + 88)",
       "hiz": "15 m, uçuş 21 m",
@@ -8417,7 +8470,7 @@
     "ad": "Lotan (Yedi Başlı Deniz Yılanı)",
     "mitoloji": "Kenan",
     "cevre": "Deniz ve Su",
-    "ozet": "Ugarit tabletlerinde \"kıvrılan yılan, yedi başlı güçlü canavar\" olarak geçen, Leviathan efsanesinin Kenan kökenli kadim deniz ejderhası.",
+    "ozet": "Ugarit tabletlerinde \"kıvrılan yılan, yedi başlı güçlü canavar\" olarak geçen, Leviathan efsanesinin Kenan kökenli eski deniz ejderhası.",
     "hikaye": [
       "Kenan mitolojisinde Lotan (Litanu), deniz tanrısı Yam'ın hizmetindeki yedi başlı kıvrılan deniz yılanıdır ve sonraki Akdeniz geleneklerindeki Leviathan figürünün doğrudan öncülüdür.",
       "Ugarit tabletlerinde Baal Hadad'ın (ve bazı metinlerde Anat'ın) onu ezerek yedi başını parçaladığı anlatılır; fırtınalı gecelerde derin denizlerde yeniden kıpırdandığına inanılır."
@@ -8582,7 +8635,7 @@
     "kaynak": "Mısır Ölüler Kitabı; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Anubis",
     "istatistik": {
-      "tur": "Orta göksel varlık (ölüler rehberi), yasal tarafsız",
+      "tur": "Orta göksel varlık (ölüler rehberi), kuralcı nötr",
       "zs": "18 (altın ve obsidyen zırh)",
       "cp": "190 (20d8 + 100)",
       "hiz": "12 m",
@@ -8652,7 +8705,7 @@
     "kaynak": "Göksel İnek Kitabı; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Sekhmet",
     "istatistik": {
-      "tur": "Büyük göksel varlık (savaş ve güneş), kaotik tarafsız",
+      "tur": "Büyük göksel varlık (savaş ve güneş), kaotik nötr",
       "zs": "18 (güneş diski koruması)",
       "cp": "210 (20d10 + 100)",
       "hiz": "15 m",
@@ -8717,12 +8770,12 @@
     "kancalar": [
       "Nil kıyısındaki taşkın bentleri beklenmedik biçimde yükseldi; dev timsahlar yalnızca Sobek'in tapınağına giden teknelere geçit veriyor.",
       "Bir nehir haydudu Sobek'in kutsal timsahlarından birini avladı; şimdi tüm vadi öfkeli nehir ruhlarının hedefinde.",
-      "Batık bir Kom Ombo mahzeninde Sobek'in zümrüt zırh pulları saklı; ancak suyun içi kadim muhafızlarla dolu."
+      "Batık bir Kom Ombo mahzeninde Sobek'in zümrüt zırh pulları saklı; ancak suyun içi eski muhafızlarla dolu."
     ],
     "kaynak": "Piramit Metinleri; Geraldine Pinch, Egyptian Mythology.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Sobek",
     "istatistik": {
-      "tur": "Büyük göksel varlık (nehir), tarafsız",
+      "tur": "Büyük göksel varlık (nehir), tam nötr",
       "zs": "18 (doğal timsah zırhı)",
       "cp": "199 (19d10 + 95)",
       "hiz": "12 m, yüzme 18 m",
@@ -8792,7 +8845,7 @@
     "kaynak": "Ölüler Kitabı; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Thoth",
     "istatistik": {
-      "tur": "Orta göksel varlık (bilgelik ve büyü), yasal tarafsız",
+      "tur": "Orta göksel varlık (bilgelik ve büyü), kuralcı nötr",
       "zs": "17 (ay ışığı kalkanı)",
       "cp": "170 (20d8 + 80)",
       "hiz": "9 m, uçuş 18 m",
@@ -8866,7 +8919,7 @@
     "kaynak": "Piramit Metinleri; Amduat; İnek Göğün Kitabı; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Ra",
     "istatistik": {
-      "tur": "Büyük göksel varlık (güneş ve yaratılış), yasal tarafsız",
+      "tur": "Büyük göksel varlık (güneş ve yaratılış), kuralcı nötr",
       "zs": "20 (güneş zırhı)",
       "cp": "322 (28d10 + 168)",
       "hiz": "12 m, uçma 24 m",
@@ -8940,7 +8993,7 @@
     "kaynak": "İnek Göğün Kitabı; Dendera ve Edfu tapınak yazıtları; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Hathor",
     "istatistik": {
-      "tur": "Büyük göksel varlık (sevgi ve müzik), tarafsız iyi",
+      "tur": "Büyük göksel varlık (sevgi ve müzik), nötr iyi",
       "zs": "17 (kutsal ezgi)",
       "cp": "190 (20d10 + 80)",
       "hiz": "12 m",
@@ -9014,7 +9067,7 @@
     "kaynak": "Piramit Metinleri; Torino Papirüsü (Isis ve Ra'nın Adı); Plutarkhos, Isis ve Osiris; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Isis",
     "istatistik": {
-      "tur": "Büyük göksel varlık (büyü ve koruma), yasal iyi",
+      "tur": "Büyük göksel varlık (büyü ve koruma), kuralcı iyi",
       "zs": "18 (kanatlı koruma)",
       "cp": "195 (26d10 + 52)",
       "hiz": "12 m, uçma 18 m",
@@ -9092,7 +9145,7 @@
     "kaynak": "Piramit Metinleri; Ölüler Kitabı; Nefertari mezarı yazıtları; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Osiris",
     "istatistik": {
-      "tur": "Büyük göksel varlık (ölüler ve yeniden doğuş), yasal iyi",
+      "tur": "Büyük göksel varlık (ölüler ve yeniden doğuş), kuralcı iyi",
       "zs": "18 (Maat zırhı)",
       "cp": "255 (30d10 + 90)",
       "hiz": "9 m",
@@ -9166,7 +9219,7 @@
     "kaynak": "Piramit Metinleri; Horus ile Set'in Çekişmesi (Chester Beatty Papirüsü); Amduat; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Set_(deity)",
     "istatistik": {
-      "tur": "Büyük göksel varlık (kaos ve çöl fırtınası), kaotik tarafsız",
+      "tur": "Büyük göksel varlık (kaos ve çöl fırtınası), kaotik nötr",
       "zs": "18 (fırtına derisi)",
       "cp": "238 (28d10 + 84)",
       "hiz": "15 m",
@@ -9240,7 +9293,7 @@
     "kaynak": "Herodotos, Tarih II (Bubastis bayramı); Geç Dönem Bubastis kayıtları; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Bastet",
     "istatistik": {
-      "tur": "Orta göksel varlık (ev ve koruma), yasal iyi",
+      "tur": "Orta göksel varlık (ev ve koruma), kuralcı iyi",
       "zs": "17 (doğal zırh)",
       "cp": "110 (17d8 + 34)",
       "hiz": "15 m, tırmanma 12 m",
@@ -9314,7 +9367,7 @@
     "kaynak": "Heryshef kayıtları ve Herakleopolis Magna'nın tarihsel rolü; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Heryshaf",
     "istatistik": {
-      "tur": "Büyük göksel varlık (yaratıcı ve savaş), yasal tarafsız",
+      "tur": "Büyük göksel varlık (yaratıcı ve savaş), kuralcı nötr",
       "zs": "17 (kutsal koç postu)",
       "cp": "178 (21d10 + 63)",
       "hiz": "12 m, yüzme 18 m",
@@ -9388,7 +9441,7 @@
     "kaynak": "Min bayramı kabartmaları (Medinet Habu); Koptos kolosları (Petrie, 1894); Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Min_(god)",
     "istatistik": {
-      "tur": "Orta göksel varlık (bereket ve yol), yasal iyi",
+      "tur": "Orta göksel varlık (bereket ve yol), kuralcı iyi",
       "zs": "16 (bereket zırhı)",
       "cp": "135 (18d8 + 54)",
       "hiz": "12 m",
@@ -9462,7 +9515,7 @@
     "kaynak": "Piramit Metinleri; Amduat; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Khepri",
     "istatistik": {
-      "tur": "Büyük göksel varlık (şafak ve yeniden doğuş), yasal iyi",
+      "tur": "Büyük göksel varlık (şafak ve yeniden doğuş), kuralcı iyi",
       "zs": "19 (altın kitin zırhı)",
       "cp": "247 (26d10 + 104)",
       "hiz": "12 m, uçma 24 m",
@@ -9536,7 +9589,7 @@
     "kaynak": "Piramit Metinleri; Horus ile Set'in Çekişmesi (Chester Beatty Papirüsü); Edfu tapınak yazıtları; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Horus",
     "istatistik": {
-      "tur": "Büyük göksel varlık (gökyüzü ve krallık), yasal iyi",
+      "tur": "Büyük göksel varlık (gökyüzü ve krallık), kuralcı iyi",
       "zs": "19 (altın şahin zırhı)",
       "cp": "262 (25d10 + 125)",
       "hiz": "12 m, uçma 30 m",
@@ -9610,7 +9663,7 @@
     "kaynak": "Piramit Metinleri; Şabaka Taşı; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Geb",
     "istatistik": {
-      "tur": "Devasa göksel varlık (toprak ve bereket), tarafsız",
+      "tur": "Devasa göksel varlık (toprak ve bereket), tam nötr",
       "zs": "19 (doğal bazalt zırh)",
       "cp": "275 (22d12 + 132)",
       "hiz": "12 m, kazma 12 m",
@@ -9684,7 +9737,7 @@
     "kaynak": "Piramit Metinleri; İnek Göğün Kitabı; Dendera ve Seti I mezarı tavan betimleri; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Nut_(goddess)",
     "istatistik": {
-      "tur": "Devasa göksel varlık (gök ve yıldızlar), tarafsız iyi",
+      "tur": "Devasa göksel varlık (gök ve yıldızlar), nötr iyi",
       "zs": "18 (yıldız örtüsü)",
       "cp": "250 (20d12 + 120)",
       "hiz": "12 m, uçma 24 m",
@@ -9751,14 +9804,14 @@
       "Anubis'in annesi olarak anıldığı anlatılar vardır. Mezarlarda ve lahitlerin baş ucunda Isis ile karşılıklı durarak ölüyü karanlık tehlikelere karşı bekler; ayrıca Ra'nın gece teknesinde karanlık sulardan geçişte rehberlik eder."
     ],
     "kancalar": [
-      "Bir nekropolde yas ağıtları her gece kendiliğinden yankılanıyor; rahipler, Nephthys'in koruduğu bir lahdın mührünün kırıldığını fark etti.",
+      "Bir nekropolde yas ağıtları her gece kendiliğinden çınlıyor; rahipler, Nephthys'in koruduğu bir lahdın mührünün kırıldığını fark etti.",
       "Nehir kenarındaki kayıp bir tapınakta Isis ve Nephthys'in ikiz heykellerinden biri çalındı; ölüler geceleri huzur bulamıyor.",
       "Duat'ın sisli kıyısında yolunu kaybetmiş bir ruhu kurtarmak için Nephthys'in gece fenerini yakacak gönüllüler aranıyor."
     ],
     "kaynak": "Piramit Metinleri; Isis ve Nephthys'in Ağıtları; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Nephthys",
     "istatistik": {
-      "tur": "Büyük göksel varlık (gece ve koruma), tarafsız iyi",
+      "tur": "Büyük göksel varlık (gece ve koruma), nötr iyi",
       "zs": "17 (gece kanatları)",
       "cp": "187 (22d10 + 66)",
       "hiz": "12 m, uçma 18 m",
@@ -9826,13 +9879,13 @@
     ],
     "kancalar": [
       "Bir çöl şehrinin üstünde rüzgâr tamamen durdu ve gökyüzü ağırlaşıp alçalmış gibi hissediliyor; rahipler Şu'nun tüyünün çalındığını söylüyor.",
-      "Dağ geçidindeki kadim bir sunakta, kuru rüzgârların taşıdığı fısıltılar kayıp bir kervanın yerini değil, yaklaşan bir fırtınayı haber veriyor.",
-      "Gökle yer arasındaki kadim mühür çatladı; oyuncuları Şu'nun rüzgâr koridorlarından geçerek mührü onarmaya çağırıyorlar."
+      "Dağ geçidindeki eski bir sunakta, kuru rüzgârların taşıdığı söylentiler kayıp bir kervanın yerini değil, yaklaşan bir fırtınayı haber veriyor.",
+      "Gökle yer arasındaki eski mühür çatladı; oyuncuları Şu'nun rüzgâr koridorlarından geçerek mührü onarmaya çağırıyorlar."
     ],
     "kaynak": "Piramit Metinleri; Coffin Metinleri Büyü 80; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Shu_(Egyptian_god)",
     "istatistik": {
-      "tur": "Büyük göksel varlık (hava ve ışık), tarafsız",
+      "tur": "Büyük göksel varlık (hava ve ışık), tam nötr",
       "zs": "18 (rüzgâr perdesi)",
       "cp": "209 (22d10 + 88)",
       "hiz": "12 m, uçma 30 m",
@@ -9906,7 +9959,7 @@
     "kaynak": "Piramit Metinleri; Coffin Metinleri Büyü 80; Demotik Güneşin Gözü Efsanesi; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Tefnut",
     "istatistik": {
-      "tur": "Büyük göksel varlık (nem ve fırtına), kaotik tarafsız",
+      "tur": "Büyük göksel varlık (nem ve fırtına), kaotik nötr",
       "zs": "18 (buhar zırhı)",
       "cp": "209 (22d10 + 88)",
       "hiz": "15 m",
@@ -9980,7 +10033,7 @@
     "kaynak": "Karnak tapınak yazıtları; Leyden Amun İlahisi; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Amun",
     "istatistik": {
-      "tur": "Büyük göksel varlık (gizli rüzgâr ve krallık), yasal tarafsız",
+      "tur": "Büyük göksel varlık (gizli rüzgâr ve krallık), kuralcı nötr",
       "zs": "19 (altın taç koruması)",
       "cp": "285 (26d10 + 142)",
       "hiz": "12 m, uçma 24 m",
@@ -10054,7 +10107,7 @@
     "kaynak": "Karnak Mut tapınağı (İşeru); Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Mut",
     "istatistik": {
-      "tur": "Büyük göksel varlık (koruma ve annelik), yasal iyi",
+      "tur": "Büyük göksel varlık (koruma ve annelik), kuralcı iyi",
       "zs": "18 (Çifte Taç koruması)",
       "cp": "220 (22d10 + 99)",
       "hiz": "12 m, uçma 18 m",
@@ -10128,7 +10181,7 @@
     "kaynak": "Karnak Khonsu tapınağı; Bentresh Steli; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Khonsu",
     "istatistik": {
-      "tur": "Orta göksel varlık (ay ve zaman), tarafsız iyi",
+      "tur": "Orta göksel varlık (ay ve zaman), nötr iyi",
       "zs": "18 (ay ışığı örtüsü)",
       "cp": "170 (20d8 + 80)",
       "hiz": "12 m, uçma 24 m",
@@ -10196,13 +10249,13 @@
     ],
     "kancalar": [
       "Nil'in taşkını iki yıldır gelmedi; Elephantine rahipleri, çağlayanın altındaki mağarada Khnum'un kapısının tıkandığını söylüyor.",
-      "Bir çömlekçi atölyesinde Nil kiliyle yapılan testiler sabahları kalp atışı gibi titreşiyor ve içlerinden fısıltılar yükseliyor.",
+      "Bir çömlekçi atölyesinde Nil kiliyle yapılan testiler sabahları kalp atışı gibi titreşiyor ve içlerinden söylentiler yükseliyor.",
       "Kıtlık Steli'ndeki eski bir adağı yerine getirmek için oyuncuların çağlayan adasına altın ve değerli taş taşıması gerekiyor."
     ],
     "kaynak": "Kıtlık Steli (Sehel Adası); Esna ve Elephantine tapınak yazıtları; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Khnum",
     "istatistik": {
-      "tur": "Büyük göksel varlık (yaratılış ve su), yasal iyi",
+      "tur": "Büyük göksel varlık (yaratılış ve su), kuralcı iyi",
       "zs": "18 (pişmiş kil zırhı)",
       "cp": "228 (24d10 + 96)",
       "hiz": "12 m, yüzme 18 m",
@@ -10263,10 +10316,10 @@
     "ad": "Neith",
     "mitoloji": "Mısır",
     "cevre": "Bataklık ve Sulak",
-    "ozet": "Sais ve Esna'nın kadim yaratılış, dokuma ve savaş tanrıçası; çapraz oklar ve kalkan simgesiyle bilinen, tanrıları bile dokuyarak var eden ilk anne.",
+    "ozet": "Sais ve Esna'nın eski yaratılış, dokuma ve savaş tanrıçası; çapraz oklar ve kalkan simgesiyle bilinen, tanrıları bile dokuyarak var eden ilk anne.",
     "hikaye": [
       "Aşağı Mısır'daki Sais kentinin en eski tanrıçalarından biri olan Neith, hanedan öncesi dönemden beri tapılan bir savaş, avcılık ve dokuma tanrıçasıdır. Simgesi bir kalkan üzerinde çaprazlanmış iki ok ve Aşağı Mısır'ın Kızıl Tacı'dır.",
-      "Esna tapınağındaki Geç Dönem yaratılış metinlerinde Neith, ilk sulardan (Nun) çıkıp dünyayı ve tanrıları sözüyle dokuyan en kadim yaratıcı olarak anlatılır; bu yüzden \"annelerin annesi ve babaların babası\" unvanını taşır. Ölülerin kefenini dokuyan koruyucu olarak da anılır."
+      "Esna tapınağındaki Geç Dönem yaratılış metinlerinde Neith, ilk sulardan (Nun) çıkıp dünyayı ve tanrıları sözüyle dokuyan en eski yaratıcı olarak anlatılır; bu yüzden \"annelerin annesi ve babaların babası\" unvanını taşır. Ölülerin kefenini dokuyan koruyucu olarak da anılır."
     ],
     "kancalar": [
       "Sais'teki eski bir dokuma tezgâhı kendiliğinden çalışmaya başladı; dokunan keten kumaşta şehrin gelecekteki kuşatması resmediliyor.",
@@ -10276,7 +10329,7 @@
     "kaynak": "Esna tapınak yazıtları; Sais kayıtları; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Neith",
     "istatistik": {
-      "tur": "Büyük göksel varlık (yaratılış, dokuma ve savaş), yasal tarafsız",
+      "tur": "Büyük göksel varlık (yaratılış, dokuma ve savaş), kuralcı nötr",
       "zs": "18 (dokuma zırh ve kalkan)",
       "cp": "225 (25d10 + 87)",
       "hiz": "12 m",
@@ -10350,7 +10403,7 @@
     "kaynak": "Piramit Metinleri; Buto tapınak kayıtları; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Wadjet",
     "istatistik": {
-      "tur": "Büyük göksel varlık (kobra ve koruma), yasal tarafsız",
+      "tur": "Büyük göksel varlık (kobra ve koruma), kuralcı nötr",
       "zs": "18 (altın pullar)",
       "cp": "180 (20d10 + 70)",
       "hiz": "12 m, yüzme 12 m",
@@ -10424,7 +10477,7 @@
     "kaynak": "Piramit Metinleri; Metternich Steli (Isis ve Yedi Akrep); Tutankhamon mezarı; Richard H. Wilkinson, The Complete Gods and Goddesses of Ancient Egypt.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Serket",
     "istatistik": {
-      "tur": "Orta göksel varlık (şifa ve zehir), tarafsız iyi",
+      "tur": "Orta göksel varlık (şifa ve zehir), nötr iyi",
       "zs": "17 (kitin koruma)",
       "cp": "153 (18d8 + 72)",
       "hiz": "12 m",
@@ -10499,7 +10552,7 @@
     "kaynak": "D&D 5e SRD 5.1 (CC BY 4.0); klasik Avrupa halk masalları.",
     "kaynakUrl": "https://www.5esrd.com/database/creature/goblin/",
     "istatistik": {
-      "tur": "Küçük insansı (goblinoid), tarafsız kötü",
+      "tur": "Küçük insansı (goblinoid), nötr kötü",
       "zs": "15 (deri zırh, kalkan)",
       "cp": "7 (2d6)",
       "hiz": "9 m",
@@ -10685,7 +10738,7 @@
     "cevre": "Yeraltı ve Harabe",
     "ozet": "Kara büyüyle canlandırılmış, korkusuz ve yorulmaz kemik savaşçı; paslı kılıcı ve yayıyla efendisinin son emrini yüzyıllarca yerine getirir.",
     "hikaye": [
-      "İskeletler, bir nekromanserin büyüsüyle ya da lanetli bir savaş alanının karanlık enerjisiyle ayağa kalkmış ölü savaşçılardır. Acı hissetmez, yorulmaz ve kaçmazlar; yalnızca kendilerine verilen kapıyı tutma veya davetsiz misafirleri öldürme emrine uyarlar.",
+      "İskeletler, bir nekromanserin büyüsüyle ya da lanetli bir savaş alanının nekrotik güçsiyle ayağa kalkmış ölü savaşçılardır. Acı hissetmez, yorulmaz ve kaçmazlar; yalnızca kendilerine verilen kapıyı tutma veya davetsiz misafirleri öldürme emrine uyarlar.",
       "Kırılgan kemik yapıları ezici silahlara (gürz, savaş çekici) karşı zayıftır; bu yüzden deneyimli zindan kâşifleri mezarlıklara girerken mutlaka bir ezici silah bulundurur."
     ],
     "kancalar": [
@@ -10696,7 +10749,7 @@
     "kaynak": "D&D 5e SRD 5.1 (CC BY 4.0).",
     "kaynakUrl": "https://www.5esrd.com/database/creature/skeleton/",
     "istatistik": {
-      "tur": "Orta ölümsüz, yasal kötü",
+      "tur": "Orta ölümsüz, kuralcı kötü",
       "zs": "13 (zırh parçaları)",
       "cp": "13 (2d8 + 4)",
       "hiz": "9 m",
@@ -10751,7 +10804,7 @@
     "cevre": "Yeraltı ve Harabe",
     "ozet": "Yavaş ama durdurulması zor yürüyen ölü; ölümcül darbeler alsa bile ölümsüz inadından dolayı tekrar ayağa kalkabilir.",
     "hikaye": [
-      "Zombiler, kara büyü veya kadim bir salgın lanetiyle yeniden hareket eden çürümüş bedenlerdir. İskeletlerden daha yavaş ve sakar olmalarına karşın, korkutucu bir dayanıklılıkları vardır: başı ezilmedikçe ya da kutsal ışıkla vurulmadıkça ölümcül yaralar bile onları durduramayabilir.",
+      "Zombiler, kara büyü veya eski bir salgın lanetiyle yeniden hareket eden çürümüş bedenlerdir. İskeletlerden daha yavaş ve sakar olmalarına karşın, korkutucu bir dayanıklılıkları vardır: başı ezilmedikçe ya da kutsal ışıkla vurulmadıkça ölümcül yaralar bile onları durduramayabilir.",
       "Tek başına kolayca alt edilen bir zombi, dar bir koridorda ya da karanlık bir mahzende kalabalık hâlde yakaladığında oyuncuları hızla kuşatır."
     ],
     "kancalar": [
@@ -10762,7 +10815,7 @@
     "kaynak": "D&D 5e SRD 5.1 (CC BY 4.0).",
     "kaynakUrl": "https://www.5esrd.com/database/creature/zombie/",
     "istatistik": {
-      "tur": "Orta ölümsüz, tarafsız kötü",
+      "tur": "Orta ölümsüz, nötr kötü",
       "zs": "8",
       "cp": "22 (3d8 + 9)",
       "hiz": "6 m",
@@ -10904,7 +10957,7 @@
     "kaynak": "D&D 5e SRD 5.1 (CC BY 4.0).",
     "kaynakUrl": "https://www.5esrd.com/database/creature/mimic/",
     "istatistik": {
-      "tur": "Orta canavarlık (şekil değiştirici), tarafsız",
+      "tur": "Orta canavarlık (şekil değiştirici), tam nötr",
       "zs": "12 (doğal zırh)",
       "cp": "58 (9d8 + 18)",
       "hiz": "4,5 m",
@@ -10968,7 +11021,7 @@
     "cevre": "Yeraltı ve Harabe",
     "ozet": "Ruhunu gizli bir filakteriye mühürleyerek ölümü aşmış ölümsüz başbüyücü; karanlık nekromansi ve efsanevi büyülerle çağlar boyu hükmeder.",
     "hikaye": [
-      "Lich, ölümlü yaşamın sınırlarını reddedip korkunç bir ritüelle ruhunu \"filakteri\" adı verilen büyülü bir kaba mühürlemiş kadim bir büyücüdür. Bedenini yok etseniz bile filakterisi parçalanmadıkça günler içinde yeniden şekillenir.",
+      "Lich, ölümlü yaşamın sınırlarını reddedip korkunç bir ritüelle ruhunu \"filakteri\" adı verilen büyülü bir kaba mühürlemiş eski bir büyücüdür. Bedenini yok etseniz bile filakterisi parçalanmadıkça günler içinde yeniden şekillenir.",
       "Yüksek seviyeli kampanyaların en ikonik başdüşmanıdır; kulesi tuzaklar, ölümsüz ordular ve zamanı büken yasak büyülerle doludur."
     ],
     "kancalar": [
@@ -11048,13 +11101,13 @@
     ],
     "kancalar": [
       "Büyü akademisinden kaçan bir öğrenciyi kovalayan üç Kan Tazısı, geceleri kasabanın sokaklarında büyü ışığı arıyor.",
-      "Lanetli bir demir tasma bulan avcı, tasmayı taktığı an boynundan alevli bir sürünün uluması yankılandı.",
+      "Lanetli bir demir tasma bulan avcı, tasmayı taktığı an boynundan alevli bir sürünün uluması çınladı.",
       "Bir tarikat, kurban ritüelini bozan oyuncuların peşine durmaksızın iz süren bir Kan Tazısı sürüsü saldı."
     ],
     "kaynak": "D&D 5e SRD 5.1 Hell Hound uyarlaması (CC BY 4.0) ve karanlık fantezi geleneği.",
     "kaynakUrl": "https://www.5esrd.com/database/creature/hell-hound/",
     "istatistik": {
-      "tur": "Orta iblis, yasal veya kaotik kötü",
+      "tur": "Orta iblis, kuralcı veya kaotik kötü",
       "zs": "15 (doğal zırh)",
       "cp": "45 (7d8 + 14)",
       "hiz": "15 m",
@@ -11208,7 +11261,7 @@
     "kaynak": "D&D 5e SRD 5.1 Vampire (CC BY 4.0); Bram Stoker & Avrupa gotik geleneği.",
     "kaynakUrl": "https://www.5esrd.com/database/creature/vampire/",
     "istatistik": {
-      "tur": "Orta ölümsüz (şekil değiştirici), yasal kötü",
+      "tur": "Orta ölümsüz (şekil değiştirici), kuralcı kötü",
       "zs": "16 (doğal zırh)",
       "cp": "144 (17d8 + 68)",
       "hiz": "9 m",
@@ -11287,7 +11340,7 @@
     "kaynak": "D&D 5e SRD 5.1 Kobold (CC BY 4.0); Alman maden folkloru.",
     "kaynakUrl": "https://www.5esrd.com/database/creature/kobold/",
     "istatistik": {
-      "tur": "Küçük insansı (kobold), yasal kötü",
+      "tur": "Küçük insansı (kobold), kuralcı kötü",
       "zs": "12",
       "cp": "5 (2d6 - 2)",
       "hiz": "9 m",
@@ -11341,20 +11394,20 @@
     "en": "El",
     "mitoloji": "Kenan",
     "cevre": "Göksel",
-    "ozet": "Ugarit ve Kenan panteonunun kadim baş tanrısı, \"Tanrıların Babası\" ve \"Yılların Babası\"; iki nehrin kaynağındaki kozmik dağda hükmeder.",
+    "ozet": "Ugarit ve Kenan panteonunun eski baş tanrısı, \"Tanrıların Babası\" ve \"Yılların Babası\"; iki nehrin kaynağındaki kozmik dağda hükmeder.",
     "hikaye": [
       "Kenan ve Ugarit tabletlerinde El, tüm tanrıların ve yaratılışın babası olan ak sakallı, bilge yüce kraldır. Boğa El (\"Tor El\") unvanıyla gücü ve bereketi, \"Lütufkâr ve Merhametli\" sıfatıyla da kozmik düzeni temsil eder.",
       "Diğer genç tanrılar (Baal Hadad, Yam, Mot) egemenlik için çarpışırken son sözü hep El'in meclisi söyler. Eşi tanrıça Aşera ile birlikte yetmiş ilahi çocuğun atası kabul edilir."
     ],
     "kancalar": [
-      "İki nehrin birleştiği kutsal dağdaki kadim sunakta, El'in mühürlü karar tableti ikiye çatladı; bölgedeki tüm tapınaklar sessizliğe büründü.",
+      "İki nehrin birleştiği kutsal dağdaki eski sunakta, El'in mühürlü karar tableti ikiye çatladı; bölgedeki tüm tapınaklar sessizliğe büründü.",
       "Bir fırtına kültü ile deniz kültü arasındaki savaşı durdurmak için oyuncuların El'in bilge kâhininden hakemlik istemesi gerekiyor.",
       "Ugarit harabelerinde bulunan bronz bir oturan tanrı heykelinin elindeki kâse, geceleri kendi kendine tatlı suyla doluyor."
     ],
     "kaynak": "Ugarit Baal Döngüsü tabletleri (KTU 1.1–1.6); Mark S. Smith, The Origins of Biblical Monotheism.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/El_(deity)",
     "istatistik": {
-      "tur": "Büyük göksel varlık (yaratıcı ve baş tanrı), yasal tarafsız",
+      "tur": "Büyük göksel varlık (yaratıcı ve baş tanrı), kuralcı nötr",
       "zs": "20 (göksel taht koruması)",
       "cp": "290 (25d10 + 150)",
       "hiz": "12 m, uçma 18 m",
@@ -11429,7 +11482,7 @@
     "kaynak": "Ugarit tabletleri (KTU 1.4); Judith M. Hadley, The Cult of Asherah in Ancient Israel and Judah.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Asherah",
     "istatistik": {
-      "tur": "Büyük göksel varlık (deniz ve bereket), tarafsız iyi",
+      "tur": "Büyük göksel varlık (deniz ve bereket), nötr iyi",
       "zs": "18 (kutsal koru koruması)",
       "cp": "220 (22d10 + 99)",
       "hiz": "12 m, yüzme 24 m",
@@ -11504,7 +11557,7 @@
     "kaynak": "Ugarit ve Fenike yazıtları (Eşmunazar Lahdi); Richard H. Wilkinson & Mark S. Smith.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Astarte",
     "istatistik": {
-      "tur": "Büyük göksel varlık (yıldız, aşk ve savaş), kaotik tarafsız",
+      "tur": "Büyük göksel varlık (yıldız, aşk ve savaş), kaotik nötr",
       "zs": "18 (yıldız zırhı)",
       "cp": "215 (22d10 + 94)",
       "hiz": "12 m, uçma 18 m",
@@ -11569,17 +11622,17 @@
     "ozet": "Sümer'in bilgelik, yeraltı tatlı suları (Abzu), büyü ve zanaat tanrısı; insanlığı Tufan'dan gizlice kurtaran kurnaz koruyucu.",
     "hikaye": [
       "Akadçada Ea adıyla da bilinen Enki, Eridu kentinin baş tanrısı ve yeraltındaki tatlı su okyanusu Abzu'nun efendisidir. Omuzlarından iki nehir (Dicle ve Fırat) ve balıklar akarken betimlenir; uygarlığın tüm sanat ve kurallarını taşıyan \"Me\" tabletlerinin bekçisidir.",
-      "Diğer tanrılar insanlığı büyük Tufan ile yok etmeye karar verdiğinde, yeminini bozmadan sazdan bir duvara fısıldayarak Utnapiştim'e (Ziusudra) gemi yapmasını söyleyen ve insan soyunu kurtaran odur."
+      "Diğer tanrılar insanlığı büyük Tufan ile yok etmeye karar verdiğinde, yeminini bozmadan sazdan bir duvara alçak sesle söyleyerek Utnapiştim'e (Ziusudra) gemi yapmasını söyleyen ve insan soyunu kurtaran odur."
     ],
     "kancalar": [
       "Eridu'nun altındaki sarnıçta tatlı su bir gecede altın rengine döndü; tapınak kâtipleri kayıp bir \"Me\" tabletinin uyandığını söylüyor.",
       "Bir zanaatkâr loncası, Enki'nin mühürlü su çarkı planını çalan rakip büyücüyü durdurmak için oyuncuları tuttu.",
-      "Tufan öncesi çağdan kalma bir kil tablet, sazdan duvarın ardında fısıldanan yasak bir büyü formülü içeriyor."
+      "Tufan öncesi çağdan kalma bir kil tablet, sazdan duvarın ardında kulaktan kulağa yayılan yasak bir büyü formülü içeriyor."
     ],
     "kaynak": "Enki ve Dünya Düzeni; Atrahasis ve Gılgamış Destanı; Jeremy Black & Anthony Green, Gods, Demons and Symbols of Ancient Mesopotamia.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Enki",
     "istatistik": {
-      "tur": "Büyük göksel varlık (bilgelik, su ve büyü), tarafsız iyi",
+      "tur": "Büyük göksel varlık (bilgelik, su ve büyü), nötr iyi",
       "zs": "19 (Abzu örtüsü)",
       "cp": "250 (25d10 + 112)",
       "hiz": "12 m, yüzme 24 m",
@@ -11654,7 +11707,7 @@
     "kaynak": "Enlil İlahisi; Nippur tabletleri; Jeremy Black & Anthony Green, Gods, Demons and Symbols of Ancient Mesopotamia.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Enlil",
     "istatistik": {
-      "tur": "Büyük göksel varlık (rüzgâr ve egemenlik), yasal tarafsız",
+      "tur": "Büyük göksel varlık (rüzgâr ve egemenlik), kuralcı nötr",
       "zs": "20 (fırtına zırhı)",
       "cp": "295 (26d10 + 152)",
       "hiz": "12 m, uçma 30 m",
@@ -11791,7 +11844,7 @@
     "en": "Cybele",
     "mitoloji": "Anadolu",
     "cevre": "Dağ",
-    "ozet": "Frigya ve Anadolu'nun aslanlı tahtta oturan yüce Ana Tanrıçası (Matar Kubileya); dağların, surların ve vahşi doğanın koruyucusu, Yunanların Rhea ile eşlediği kadim güç.",
+    "ozet": "Frigya ve Anadolu'nun aslanlı tahtta oturan yüce Ana Tanrıçası (Matar Kubileya); dağların, surların ve vahşi doğanın koruyucusu, Yunanların Rhea ile eşlediği eski güç.",
     "hikaye": [
       "Frigya yazıtlarında \"Matar Kubileya\" (Dağ Anası) olarak anılan Kibele, başında kent surlarını simgeleyen kule tacı ve iki yanında aslanlarıyla tahtta oturur. Pessinus (Eskişehir yakınları) onun en kutsal merkeziydi; kökeni Çatalhöyük'ün aslanlı ana tanrıça geleneğine dek uzanır.",
       "Yunanlar Kibele'yi Zeus'un annesi Rhea ile özdeşleştirdi; Roma Cumhuriyeti ise M.Ö. 204'te kutsal siyah taşını Pessinus'tan Roma'ya getirerek onu \"Magna Mater\" (Büyük Ana) adıyla devlet tanrıçası ilan etti."
@@ -11804,7 +11857,7 @@
     "kaynak": "Frigya yazıtları (Pessinus); Lynn E. Roller, In Search of God the Mother: The Cult of Anatolian Cybele.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Cybele",
     "istatistik": {
-      "tur": "Büyük göksel varlık (dağ ve ana tanrıça), tarafsız",
+      "tur": "Büyük göksel varlık (dağ ve ana tanrıça), tam nötr",
       "zs": "19 (kule tacı koruması)",
       "cp": "260 (24d10 + 128)",
       "hiz": "12 m",
@@ -11879,7 +11932,7 @@
     "kaynak": "Pausanias VII.17; Ovidius, Fasti IV; Hierapolis & Pessinus kayıtları.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Attis",
     "istatistik": {
-      "tur": "Orta göksel varlık (doğa ve yeniden doğuş), tarafsız iyi",
+      "tur": "Orta göksel varlık (doğa ve yeniden doğuş), nötr iyi",
       "zs": "17 (çam kabuğu koruması)",
       "cp": "155 (18d8 + 74)",
       "hiz": "12 m",
@@ -11954,7 +12007,7 @@
     "kaynak": "Lagina Hekate Tapınağı yazıtları (Muğla); Hesiodos, Theogonia 411–452; Sarah Iles Johnston, Hekate Soteira.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Hecate",
     "istatistik": {
-      "tur": "Büyük göksel varlık (kavşak, gece ve büyü), tarafsız",
+      "tur": "Büyük göksel varlık (kavşak, gece ve büyü), tam nötr",
       "zs": "18 (ay ve meşale örtüsü)",
       "cp": "225 (25d10 + 87)",
       "hiz": "12 m, uçma 18 m",
@@ -12017,7 +12070,7 @@
     "cevre": "Yeraltı ve Harabe",
     "ozet": "Hades'in bronz kapısını bekleyen, yılan yeleli ve üç başlı yeraltı tazısı.",
     "hikaye": [
-      "Hesiodos'un Theogonia'sında Ekhidna ile Typhon'un oğlu olarak anılan Kerberos, ölülerin Hades'e girişine ses çıkarmaz; fakat geri dönmeye kalkan her ruhu dişleriyle durdurur. Tunçtan sesi yeraltı mağaralarında yankılanır, salyasının düştüğü yerde zehirli kurtboğan otu biter.",
+      "Hesiodos'un Theogonia'sında Ekhidna ile Typhon'un oğlu olarak anılan Kerberos, ölülerin Hades'e girişine ses çıkarmaz; fakat geri dönmeye kalkan her ruhu dişleriyle durdurur. Tunçtan sesi yeraltı mağaralarında çınlar, salyasının düştüğü yerde zehirli kurtboğan otu biter.",
       "Orpheus lirinin ezgisiyle onu uyutmuş, Sibylla bal ve haşhaşlı çöreklerle oyalamış, Herakles ise on ikinci görevinde çıplak elleriyle dize getirip gün ışığına çıkarmıştır."
     ],
     "kancalar": [
@@ -12233,14 +12286,14 @@
     "ad": "Kiklop",
     "mitoloji": "Yunan",
     "cevre": "Dağ",
-    "ozet": "Alnının ortasında tek göz taşıyan, mağaralarda koyun güden ve kaya savuran kadim dev.",
+    "ozet": "Alnının ortasında tek göz taşıyan, mağaralarda koyun güden ve kaya savuran eski dev.",
     "hikaye": [
       "Yunan geleneği iki Kiklop soyunu ayırır: Uranos ile Gaia'nın oğulları Brontes, Steropes ve Arges, Zeus'a yıldırımı, Poseidon'a üç dişli mızrağı ve Hades'e görünmezlik miğferini döven eşsiz demircilerdir.",
       "Odysseia'da karşılaşılan Polyphemos ve adadaki soydaşları ise yasa tanımayan, devasa kayalarla mağara ağzını kapatan çoban devlerdir. Odysseus kendini \"Hiç Kimse\" diye tanıtarak ve kızıla kesmiş zeytin kazığıyla gözünü kör ederek mağaradan kurtulur."
     ],
     "kancalar": [
       "Sarp bir ada koyunda gemi karaya oturdu; tek tatlı su kaynağı dev bir çobanın sürüsünü suladığı mağaranın içinde.",
-      "Yanardağ eteklerindeki terk edilmiş demirci ocağında kadim bir Kiklop ustası yaşıyor; yıldırım çeliği dövmek için karşılığında nadir bir cevher istiyor.",
+      "Yanardağ eteklerindeki terk edilmiş demirci ocağında eski bir Kiklop ustası yaşıyor; yıldırım çeliği dövmek için karşılığında nadir bir cevher istiyor.",
       "Bölgedeki ticaret yolunu kapatan kaya heyelanı aslında iki Kiklop'un sınır kavgasından kalma."
     ],
     "kaynak": "Homeros, Odysseia (IX.105–542); Hesiodos, Theogonia (139–146).",
@@ -12307,7 +12360,7 @@
     "kancalar": [
       "Kraliyet donanmasının erzak gemisi dar boğazdan geçmek zorunda; kaptan, ya girdap Kharybdis'e yaklaşacak ya da Skylla'nın kayalığına sürtünecek.",
       "Eski bir deniz haritası, Skylla'nın mağarasının gerisinde batık bir tunç çağ gemisinin hazinesini gösteriyor.",
-      "Boğazdaki balıkçılar, son günlerde suyun altından altı değil yedi gölgenin yükseldiğini fısıldıyor."
+      "Boğazdaki balıkçılar, son günlerde suyun altından altı değil yedi gölgenin yükseldiğini mırıldanıyor."
     ],
     "kaynak": "Homeros, Odysseia (XII.85–110, 234–259); Ovidius, Metamorphoses (XIII–XIV).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Scylla",
@@ -12377,7 +12430,7 @@
     "ad": "Fenrir Soylu Ulukurt",
     "mitoloji": "İskandinav",
     "cevre": "Orman",
-    "ozet": "Demir Orman'da (Járnviðr) yetişen, zincirleri kıran ve güneşin peşinden koşan kadim kurt soyu.",
+    "ozet": "Demir Orman'da (Járnviðr) yetişen, zincirleri kıran ve güneşin peşinden koşan eski kurt soyu.",
     "hikaye": [
       "Snorri Sturluson'un Nesir Edda'sında Loki ile dev kadın Angrboða'nın oğlu Fenrir, cücelerin dağ kökleri ve kedi ayak sesi gibi altı imkânsız şeyden ördüğü Gleipnir bağıyla güçlükle bağlanır; Tyr sağ elini kurdun çenesine rehin bırakır.",
       "Fenrir'in soyundan gelen Sköll, Hati ve Demir Orman'ın (Járnviðr) dev kurtları, uzun kışlar yaklaştığında kuzey geçitlerine iner; sıradan çelik onları yalnızca öfkelendirir."
@@ -12787,7 +12840,7 @@
     "kancalar": [
       "Demir zırhlı bir şövalye Koşçey'i iki kez devirdi, ama büyücü ertesi şafak kalesinde yeniden belirdi; grup Buyan Adası'ndaki meşeyi aramak zorunda.",
       "Bir köylü pazarda garip, buz gibi bir ördek yumurtası satıyor; arkasından kara bulutlar ve kemikli bir süvari yaklaşıyor.",
-      "Koşçey'in zindanında zincirli bir esir, büyücünün zayıflığını yalnızca üç hayvana iyilik yapanların öğrenebileceğini fısıldıyor."
+      "Koşçey'in zindanında zincirli bir esir, büyücünün zayıflığını yalnızca üç hayvana iyilik yapanların öğrenebileceğini mırıldanıyor."
     ],
     "kaynak": "Aleksandr Afanasyev, Narodnye russkie skazki (Marya Morevna ve Koşçey masalları).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Koschei",
@@ -12827,7 +12880,7 @@
         ],
         [
           "Diller",
-          "Ortak Dil ve dört kadim dil"
+          "Ortak Dil ve dört eski dil"
         ],
         [
           "Zorluk",
@@ -13011,7 +13064,7 @@
         ],
         [
           "Gece Çıkrığı (1/Gün)",
-          "9 m içindeki düşmanlar ZD 13 Bilgelik kurtarma atışı yapmazsa 1 tur sersemler ve rahatsız edici fısıltılarla odaklanmasını kaybeder."
+          "9 m içindeki düşmanlar ZD 13 Bilgelik kurtarma atışı yapmazsa 1 tur sersemler ve rahatsız edici alçak seslerle odaklanmasını kaybeder."
         ]
       ]
     }
@@ -13419,7 +13472,7 @@
     "ad": "Fomorian",
     "mitoloji": "Kelt",
     "cevre": "Deniz ve Su",
-    "ozet": "İrlanda'nın ilk çağlarında sisli denizlerden gelip Tuatha Dé Danann ile savaşan, tek gözlü veya biçimsiz kadim dev.",
+    "ozet": "İrlanda'nın ilk çağlarında sisli denizlerden gelip Tuatha Dé Danann ile savaşan, tek gözlü veya biçimsiz eski dev.",
     "hikaye": [
       "Lebor Gabála Érenn ve İkinci Magh Tuired Savaşı anlatılarında Fomorianlar (Fomóiri), İrlanda'nın yabanıl, kaotik deniz devleridir. Kimi tek kollu, kimi tek bacaklı, kimi de keçi başlı betimlenir; en ünlüsü, tek gözü açıldığında orduları yakan Kötü Gözlü Balor'dur.",
       "Tuatha Dé Danann'ın zanaat ve ışık düzenine karşı Fomorianlar, kıyı kalelerinden haraç toplar, sis ve fırtınayı silah olarak kullanır. Yenilseler de kuzeyin kayalık adalarında ve derin mağaralarda izleri sürer."
@@ -13649,7 +13702,7 @@
     "ad": "Agdistis",
     "mitoloji": "Anadolu",
     "cevre": "Dağ",
-    "ozet": "Frigya'nın Agdos kayasından doğan, dağların yabanıl öfkesini ve badem ağacının doğurganlığını taşıyan kadim dağ ruhu.",
+    "ozet": "Frigya'nın Agdos kayasından doğan, dağların yabanıl öfkesini ve badem ağacının doğurganlığını taşıyan eski dağ ruhu.",
     "hikaye": [
       "Pausanias ve Arnobius'un aktardığı Frigya söylencesinde Agdistis, Pessinus yakınlarındaki Agdos kayasından doğan, hem eril hem dişil gücü tek bedende toplayan dizginsiz bir dağ varlığıdır. Yabanıl taşkınlığı tanrıları bile ürkütür.",
       "Dionysos bir pınarı şaraba çevirerek onu uyutur ve gücünü bağlar; dökülen kanından ilk badem ağacı (bazı anlatılarda nar) yeşerir. Pessinus ve Batı Anadolu yazıtlarında Agdistis, dağların ve kutsal koruların korkulan koruyucusu olarak anılır."
@@ -14001,15 +14054,15 @@
     "ad": "Pairika",
     "mitoloji": "Pers",
     "cevre": "Göksel",
-    "ozet": "Avesta'da kayan yıldız biçiminde gökten süzülen, kuraklık ve büyü getiren ateş kanatlı kadim peri.",
+    "ozet": "Avesta'da kayan yıldız biçiminde gökten süzülen, kuraklık ve büyü getiren ateş kanatlı eski peri.",
     "hikaye": [
       "Eski İran metinlerinde Pairika (sonraki Farsçada \"peri\" sözcüğünün kökü), gökte kayan yıldızlar (stārō-kərəma) kılığında dolaşan ve yağmur yıldızı Tiştrya'nın yolunu kesmeye çalışan büyücü ruhlardır. Özellikle Dužyāiryā (\"Kötü Hasat\") adlı Pairika, ekinleri kurutmakla tanınır.",
-      "Geç dönem İran edebiyatında periler zarif ve kimi zaman yardımsever varlıklara dönüşse de, Avesta'daki kadim Pairika ateşli cazibesi ve göksel yanılsamalarıyla gezginleri çöle çeken tehlikeli bir güçtür."
+      "Geç dönem İran edebiyatında periler zarif ve kimi zaman yardımsever varlıklara dönüşse de, Avesta'daki eski Pairika ateşli cazibesi ve göksel yanılsamalarıyla gezginleri çöle çeken tehlikeli bir güçtür."
     ],
     "kancalar": [
       "Kervan yolunun üzerinde üç gecedir aynı yöne düşen parlak meteorlar görülüyor; düştükleri vahadaki su bir gecede kurudu.",
       "Bir gökbilimci, yağmur mevsimini başlatacak Tiştrya törenini bozmaya çalışan bir Pairika'yı durdurmak için yardım istiyor.",
-      "Çöl kalesindeki tutsak, kendisine her gece kanatlı bir yıldız kadının fısıldadığını ve duvarların ardında gizli bir vaha gösterdiğini anlatıyor."
+      "Çöl kalesindeki tutsak, kendisine her gece kanatlı bir yıldız kadının mırıldandığını ve duvarların ardında gizli bir vaha gösterdiğini anlatıyor."
     ],
     "kaynak": "Avesta (Tiştrya Yaşt / Yaşt 8.8, 8.51; Videvdad 1.9).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Pairika",
@@ -14459,7 +14512,7 @@
         ],
         [
           "Diller",
-          "Ortak Dil ve kadim yeraltı dilleri"
+          "Ortak Dil ve eski yeraltı dilleri"
         ],
         [
           "Zorluk",
@@ -14903,7 +14956,7 @@
     "kancalar": [
       "Eski tapınağın altındaki kazıda dev bir taş monolit açığa çıktı; güneş battığında taşın çatlaklarından ağır bir inilti ve toprak sarsıntısı yükseliyor.",
       "Toprak kaymasıyla yutulan kervan, aslında Tlaltecuhtli'nin yeraltı mağarasındaki dev taş çenesinin içine düştü.",
-      "Bir deprem tarikatı, şehrin altındaki kadim toprak ruhunu yatıştırmak yerine uyandırmaya çalışıyor."
+      "Bir deprem tarikatı, şehrin altındaki eski toprak ruhunu yatıştırmak yerine uyandırmaya çalışıyor."
     ],
     "kaynak": "Histoyre du Mechique; Templo Mayor Tlaltecuhtli monoliti (Meksiko Ulusal Müzesi).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Tlaltecuhtli",
@@ -15328,7 +15381,7 @@
     "ozet": "Vişnu'nun altın kanatlı bineği, gökyüzünü yaran hızıyla yılanların ve kötülüğün amansız düşmanı güneş kartalı.",
     "hikaye": [
       "Mahabharata'nın Adi Parva bölümünde ve Garuda Purana'da anlatılan Garuda, yarı kartal yarı insan biçiminde, altın tüylü ve güneşi andıran parlaklıkta bir göksel varlıktır. Annesi Vinata'yı Naga'ların esaretinden kurtarmak için tanrıların kalesinden ölümsüzlük iksiri Amrita'yı tek başına alıp getirir.",
-      "Kanat çırpışı fırtına koparır, bakışı zehri dağıtır. Hindistan'dan Güneydoğu Asya'ya dek tapınak kapılarında koruyucu olarak betimlenir; yılan soyuyla kadim husumeti sürer."
+      "Kanat çırpışı fırtına koparır, bakışı zehri dağıtır. Hindistan'dan Güneydoğu Asya'ya dek tapınak kapılarında koruyucu olarak betimlenir; yılan soyuyla eski husumeti sürer."
     ],
     "kancalar": [
       "Zehirli bir Naga tarikatının kuşattığı dağ manastırında rahipler, gökte parlayan altın kanatlı bir elçiyi çağırmak için eski ilahiyi tamamlıyor.",
@@ -15493,15 +15546,15 @@
     "ad": "Asura",
     "mitoloji": "Hint",
     "cevre": "Dağ",
-    "ozet": "Okyanusun çalkalanmasından beri göklerin düzeni için Deva'larla çarpışan, çile gücüyle donanmış kadim savaşçı.",
+    "ozet": "Okyanusun çalkalanmasından beri göklerin düzeni için Deva'larla çarpışan, çile gücüyle donanmış eski savaşçı.",
     "hikaye": [
-      "En eski Veda ilahilerinde (Rigveda) güçlü ve yüce varlıklar için kullanılan Asura adı, geç Veda ve Purana dönemlerinde Deva'larla kozmik egemenlik mücadelesi veren, büyük çile (tapas) ve savaş ustalığıyla olağanüstü lütuflar kazanmış kadim soyu tanımlar.",
+      "En eski Veda ilahilerinde (Rigveda) güçlü ve yüce varlıklar için kullanılan Asura adı, geç Veda ve Purana dönemlerinde Deva'larla kozmik egemenlik mücadelesi veren, büyük çile (tapas) ve savaş ustalığıyla olağanüstü lütuflar kazanmış eski soyu tanımlar.",
       "Asura'lar sıradan canavarlar değildir; çoğu zaman strateji, demir disiplin ve kibirli bir onurla savaşırlar. Onları yenmek için kaba kuvvet yetmez, kazandıkları özel lütfun ince boşluğunu bulmak gerekir."
     ],
     "kancalar": [
       "Yıllardır dağ zirvesinde tek ayak üzerinde çile çeken bir Asura komutanı uyanıp eski kalesini geri istedi; sıradan çelik teninde iz bırakmıyor.",
       "İki tarafın barış antlaşması gereği bir Asura elçisi kente geldi; ancak şehrin tapınak muhafızları onun gizli bir silah aradığından şüpheleniyor.",
-      "Kadim bir yazıt, Asura'nın yalnızca \"ne gündüz ne gece, ne içeride ne dışarıda\" alt edilebileceğini söylüyor."
+      "Eski bir yazıt, Asura'nın yalnızca \"ne gündüz ne gece, ne içeride ne dışarıda\" alt edilebileceğini söylüyor."
     ],
     "kaynak": "Rigveda; Vishnu Purana; Bhagavata Purana (Samudra Manthan).",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Asura",
@@ -15651,7 +15704,7 @@
         ],
         [
           "Aklın Düğümü (Yenileme 5–6)",
-          "18 m içindeki bir yaratığa keskin bir ikilem fısıldar; ZD 14 Zekâ kurtarma atışı, başarısız olursa 22 (5d8) psişik hasar alır ve 1 tur sersemler."
+          "18 m içindeki bir yaratığa keskin bir ikilem mırıldanır; ZD 14 Zekâ kurtarma atışı, başarısız olursa 22 (5d8) psişik hasar alır ve 1 tur sersemler."
         ]
       ]
     }
@@ -15888,7 +15941,7 @@
           "Yakın dövüş: isabet +5, 1,5 m. İsabet: 10 (2d6 + 3) kesici hasar."
         ],
         [
-          "Hezeyan Fısıltısı (Yenileme 5–6)",
+          "Hezeyan Hışırtısı (Yenileme 5–6)",
           "9 m içindeki bir yaratık ZD 13 Bilgelik kurtarma atışı yapar; başarısız olursa 14 (4d6) psişik hasar alır ve bir sonraki turunda rastgele bir hedefe saldırır."
         ]
       ]
@@ -16079,7 +16132,7 @@
     "kancalar": [
       "Uzak bir eyaletten memleketine taşınan Qing dönemi cenaze konvoyunda gece fırtına çıktı; üç tabutun alnındaki sarı tılsımlar rüzgârla uçtu.",
       "Terk edilmiş dağ hanında bir Taoist rahip elinde pirinç çuvalı ve çanla nöbet tutuyor; konuklardan gece yarısı nefeslerini tutmalarını istiyor.",
-      "Bir mezar soyguncusu, açtığı lahitteki kadim memurun alnındaki tılsımı kıymetli belge sanıp kopardı."
+      "Bir mezar soyguncusu, açtığı lahitteki eski memurun alnındaki tılsımı kıymetli belge sanıp kopardı."
     ],
     "kaynak": "Yuan Mei, Zi Bu Yu (18. yüzyıl); Ji Yun, Yuewei Caotang Biji.",
     "kaynakUrl": "https://en.wikipedia.org/wiki/Jiangshi",
