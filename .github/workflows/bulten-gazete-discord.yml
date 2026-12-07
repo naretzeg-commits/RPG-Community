@@ -36,6 +36,7 @@ jobs:
           DISCORD_BULTEN_WEBHOOK: ${{ secrets.DISCORD_BULTEN_WEBHOOK }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_BULTEN_CHANNEL_ID: ${{ secrets.DISCORD_BULTEN_CHANNEL_ID }}
+          DISCORD_BULTEN_ROLE_ID: ${{ secrets.DISCORD_BULTEN_ROLE_ID }}
         run: node tools/bulten-discord-yayinla.mjs
 
       - name: Üretilen PNG baskısını arşivle
