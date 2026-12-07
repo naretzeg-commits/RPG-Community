@@ -260,23 +260,25 @@ export function seoDogrula(dosya, html) {
   else if (oglar[0] !== beklenenUrl) hatalar.push(`${norm}: og:url uyumsuz (${oglar[0]} !== ${beklenenUrl})`);
 
   const jldler = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
-  if (jldler.length !== 1) {
-    hatalar.push(`${norm}: tam 1 JSON-LD beklenir, ${jldler.length} bulundu`);
+  const jldObjeler = [];
+  for (const raw of jldler) {
+    try { jldObjeler.push(JSON.parse(raw)); } catch { hatalar.push(`${norm}: geçersiz JSON-LD`); }
+  }
+  const graphObjeler = jldObjeler.filter((o) => Array.isArray(o['@graph']));
+  const digerObjeler = jldObjeler.filter((o) => !Array.isArray(o['@graph']));
+  const yalnizItemList = digerObjeler.every((o) => o['@type'] === 'ItemList');
+  if (graphObjeler.length !== 1 || !yalnizItemList) {
+    hatalar.push(`${norm}: tam 1 SEO JSON-LD (@graph) beklenir, ${jldler.length} bulundu`);
   } else {
-    try {
-      const obj = JSON.parse(jldler[0]);
-      const graph = Array.isArray(obj['@graph']) ? obj['@graph'] : [];
-      const ilkUrl = graph[0]?.url;
-      if (ilkUrl && ilkUrl !== beklenenUrl) {
-        hatalar.push(`${norm}: JSON-LD url uyumsuz (${ilkUrl} !== ${beklenenUrl})`);
-      }
-      const ekmek = graph.find((g) => g['@type'] === 'BreadcrumbList');
-      const sonAdim = ekmek?.itemListElement?.[ekmek.itemListElement.length - 1]?.item;
-      if (sonAdim && sonAdim !== beklenenUrl) {
-        hatalar.push(`${norm}: Breadcrumb son adım uyumsuz (${sonAdim} !== ${beklenenUrl})`);
-      }
-    } catch {
-      hatalar.push(`${norm}: geçersiz JSON-LD`);
+    const graph = graphObjeler[0]['@graph'];
+    const ilkUrl = graph[0]?.url;
+    if (ilkUrl && ilkUrl !== beklenenUrl) {
+      hatalar.push(`${norm}: JSON-LD url uyumsuz (${ilkUrl} !== ${beklenenUrl})`);
+    }
+    const ekmek = graph.find((g) => g['@type'] === 'BreadcrumbList');
+    const sonAdim = ekmek?.itemListElement?.[ekmek.itemListElement.length - 1]?.item;
+    if (sonAdim && sonAdim !== beklenenUrl) {
+      hatalar.push(`${norm}: Breadcrumb son adım uyumsuz (${sonAdim} !== ${beklenenUrl})`);
     }
   }
 
