@@ -43,78 +43,12 @@
 <link rel="modulepreload" href="../../assets/moments/moments.js">
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/yolculuk/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/yolculuk/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Anadolu ve bozkır yolculuk olayları","description":"4 arazi ve 4 mevsime göre savaş dışı yolculuk sahnesi, hava koşulu ve oyuncu seçeneği üret.","url":"https://rpgcommunity.live/araclar/yolculuk/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Anadolu ve bozkır yolculuk olayları","item":"https://rpgcommunity.live/araclar/yolculuk/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -137,6 +71,21 @@
   </div>
 </header>
 <main id="top">
+  <style>
+    .yol-svg{width:100%;height:auto;display:block;margin:10px 0 14px}
+    .yol-rozetler{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+    .yol-rozet{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;border:1px solid rgba(148,163,184,.45)}
+    .yol-tablo{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:8px}
+    .yol-tablo th,.yol-tablo td{padding:6px 8px;border-bottom:1px solid rgba(148,163,184,.2);text-align:left}
+    .yol-nokta{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+    @media print{
+      @page{size:A4;margin:14mm}
+      header.nav,footer.footer,.detay-foto,.span-5,.rapor-araclar,#y-durum,.gv-kart__img,button{display:none!important}
+      .grid{display:block!important}
+      .span-7{width:100%!important;max-width:100%!important}
+      .rapor{box-shadow:none!important;border:1px solid #333!important;background:#fff!important;color:#111!important;padding:14px!important}
+    }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sahne/pf2e-kopru.jpg" alt="Anadolu ve bozkır yolculuk olayları üretici | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Carl_Blechen_-_Bau_der_Teufelsbr%C3%BCcke_(1833).jpg" target="_blank" rel="noopener">Carl Blechen</a></figcaption></figure>
@@ -144,15 +93,15 @@
         <div class="span-5 prose">
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">Anadolu ve bozkır yolculuk olayları</h1>
-          <p class="t-lead">İki şehir arasındaki yolculuğu sadece "3 gün geçtiniz" diye atlama. Arazi ve mevsime göre savaş dışı sahne, hava koşulu ve oyuncu seçeneği üret.</p>
+          <p class="t-lead">Biyom, mevsim, hava geçişi, erzak/su tüketimi ve tehlike zinciriyle yaşayan hexcrawl yolculuğu kur.</p>
           <div class="btn-row sis-gecis" id="y-arazi-hap" role="group" aria-label="Arazi hızlı seçimi" style="margin-bottom: var(--s-3);"></div>
           <form id="yol-form" class="form" novalidate>
-            <div class="field"><label for="y-arazi">Arazi</label><select id="y-arazi"></select></div>
+            <div class="field"><label for="y-arazi">Arazi (Biyom)</label><select id="y-arazi"></select></div>
             <div class="field"><label for="y-mevsim">Mevsim</label><select id="y-mevsim"></select></div>
-            <div class="btn-row rapor-araclar"><button class="btn btn--primary" type="submit">Yeni olay üret</button></div>
+            <div class="btn-row rapor-araclar"><button class="btn btn--primary" type="submit">Yeni yolculuk zinciri üret</button></div>
           </form>
           <section style="margin-top:20px;padding:14px 16px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(255,255,255,.025);" aria-labelledby="y-hesap-b">
-            <h2 id="y-hesap-b" style="margin:0 0 8px;font-size:1.05rem;">Rota, Tempo &amp; Erzak Hesaplayıcı (Hexcrawl)</h2>
+            <h2 id="y-hesap-b" style="margin:0 0 8px;font-size:1.05rem;">Rota, Tempo &amp; Erzak Zinciri (Hexcrawl)</h2>
             <div class="form" style="gap:10px;">
               <div class="field"><label for="y-km">Mesafe (km)</label><input id="y-km" type="number" min="1" max="5000" value="120"></div>
               <div class="field"><label for="y-kisi">Grup (kişi)</label><input id="y-kisi" type="number" min="1" max="20" value="4"></div>
@@ -165,7 +114,8 @@
         <div class="span-7">
           <div id="y-kart" aria-live="polite"></div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
-            <button class="btn btn--secondary" type="button" id="y-kopyala">Metni kopyala</button>
+            <button class="btn btn--primary" type="button" id="y-kopyala">Markdown kopyala</button>
+            <button class="btn btn--secondary" type="button" id="y-yazdir">A4 yazdır</button>
             <a class="btn btn--secondary" href="../../efsaneler/yol/">Anadolu Yolu rotası çiz</a>
           </div>
           <p class="form__status" role="status" id="y-durum"></p>
@@ -225,43 +175,35 @@ function hapGuncelle() {
 }
 function uret() {
   hapGuncelle();
-  son = yolculukUret({ arazi: $('y-arazi').value, mevsim: $('y-mevsim').value });
-  const img = `<img class="gv-kart__img io-giris-anim" src="${araziFoto(son.arazi)}" alt="${son.arazi} yolculuk atmosferi (Wikimedia Commons)" width="640" height="200" loading="lazy">`;
-  $('y-kart').innerHTML = img + yolculukHtml(son);
-}
-
-$('yol-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); uret(); });
-$('yol-form').addEventListener('change', uret);
-$('y-kopyala').addEventListener('click', async () => {
-  if (!son) return;
-  try { await navigator.clipboard.writeText(yolculukMetin(son)); $('y-durum').textContent = 'Yolculuk olayı panoya kopyalandı.'; }
-  catch { $('y-durum').textContent = 'Pano izni yok.'; }
-});
-
-function rotaHesapla() {
-  const el = $('y-rota-ozet');
-  if (!el) return;
   const km = Math.max(1, Number($('y-km')?.value) || 120);
   const kisi = Math.max(1, Number($('y-kisi')?.value) || 4);
   const tempo = Number($('y-tempo')?.value) || 36;
   const binek = Number($('y-binek')?.value) || 1;
-  const gunluk = Math.round(tempo * binek);
-  const gun = Math.max(1, Math.ceil(km / gunluk));
-  const kumanya = gun * kisi;
-  const su = gun * kisi * 4;
-  const olaySay = Math.max(1, Math.round(gun * 0.65));
-  const not = tempo === 27 ? 'Grup gizlenerek ilerleyebilir.' : tempo === 48 ? 'Pasif Algı testlerinde −5 ceza uygulanır.' : 'Standart seyir; ek ceza yok.';
-  el.innerHTML = `<b>${gun} gün</b> (${gunluk} km/gün) · <b>${kumanya} günlük kumanya</b> · <b>${su} L su</b> · Tahmini <b>${olaySay} yol olayı</b><br><span class="muted">${not}</span>`;
+  son = yolculukUret({ arazi: $('y-arazi').value, mevsim: $('y-mevsim').value, km, kisi, tempo, binek });
+  const img = `<img class="gv-kart__img io-giris-anim" src="${araziFoto(son.arazi)}" alt="${son.arazi} yolculuk atmosferi (Wikimedia Commons)" width="640" height="200" loading="lazy">`;
+  $('y-kart').innerHTML = img + yolculukHtml(son);
+  const el = $('y-rota-ozet');
+  if (el) {
+    const not = tempo === 27 ? 'Grup gizlenerek ilerleyebilir (-1 Yön ZD).' : tempo === 48 ? 'Pasif Algı −5 ve Yön Bulma +2 ZD.' : 'Standart seyir; biyom ve hava hızı belirler.';
+    el.innerHTML = `<b>${son.toplamGun} gün</b> · <b>${son.toplamKumanya} günlük kumanya</b> · <b>${son.toplamSu} L su</b> · Yön Bulma <b>ZD ${son.yonZD}</b><br><span class="muted">${not}</span>`;
+  }
 }
-['y-km', 'y-kisi', 'y-tempo', 'y-binek'].forEach((id) => {
-  $(id)?.addEventListener('input', rotaHesapla);
-  $(id)?.addEventListener('change', rotaHesapla);
+
+$('yol-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); uret(); });
+$('yol-form').addEventListener('change', uret);
+$('y-yazdir')?.addEventListener('click', () => window.print());
+$('y-kopyala').addEventListener('click', async () => {
+  if (!son) return;
+  try { await navigator.clipboard.writeText(yolculukMetin(son)); $('y-durum').textContent = 'Yolculuk zinciri Markdown biçiminde kopyalandı.'; }
+  catch { $('y-durum').textContent = 'Pano izni yok.'; }
 });
-rotaHesapla();
+
+['y-km', 'y-kisi', 'y-tempo', 'y-binek'].forEach((id) => {
+  $(id)?.addEventListener('change', uret);
+});
 uret();
 </script>
 <script type="module" src="../../assets/system.js"></script>
 <script type="module" src="../../assets/motion/motion.js"></script>
-<script type="module" src="../../assets/layout/layout.js"></script>
 </body>
 </html>

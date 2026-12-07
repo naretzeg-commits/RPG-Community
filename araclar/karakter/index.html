@@ -43,78 +43,12 @@
 <link rel="modulepreload" href="../../assets/moments/moments.js">
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/karakter/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/karakter/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D 5e karakter oluşturucu","description":"Standart dizi, 27 puanlık Point Buy veya 4d6 ile 1–20. seviye D&D 5e (2014/2024) parşömen karakter kâğıdı; canlı CP, zar ve A4 PDF.","url":"https://rpgcommunity.live/araclar/karakter/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D 5e karakter oluşturucu","item":"https://rpgcommunity.live/araclar/karakter/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -138,6 +72,16 @@
 </header>
 <main id="top">
   <style>
+    .kk-svg{width:100%;height:auto;display:block;margin:8px 0 12px}
+    .kk-yuva-serit{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+    .kk-yuva-rozet{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:.76rem;border:1px solid rgba(228,0,43,.4);background:rgba(228,0,43,.08)}
+    @media print{
+      @page{size:A4;margin:12mm}
+      header.nav,footer.footer,.detay-foto,.kk-sheet-bar,.kk-eylem-bar,.kk-diger,.kk-crumb,#karakter-form,.span-5,button.btn{display:none!important}
+      .grid{display:block!important}
+      .kk-sag-sutun,.span-7{position:static!important;width:100%!important;max-width:100%!important}
+      .kk-kagit{box-shadow:none!important;border:1px solid #333!important;background:#fff!important;color:#111!important}
+    }
     .kk-ekgrup{padding:12px 14px;border:1px solid var(--line,rgba(255,255,255,.13));border-radius:10px;background:rgba(255,255,255,.025);margin-bottom:10px;display:grid;gap:6px}
     .kk-ekgrup__b{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#9f9b95);margin:0 0 2px}
     .kk-kutu:has(input:disabled){opacity:.42;cursor:not-allowed;text-decoration:line-through}
@@ -1207,6 +1151,5 @@ document.getElementById('kk-ai-oyna')?.addEventListener('click', () => {
 </script>
 <script type="module" src="../../assets/system.js"></script>
 <script type="module" src="../../assets/motion/motion.js"></script>
-<script type="module" src="../../assets/layout/layout.js"></script>
 </body>
 </html>
