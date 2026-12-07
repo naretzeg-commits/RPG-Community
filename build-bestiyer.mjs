@@ -1,16 +1,33 @@
 // Kullanım: node build-bestiyer.mjs  →  bestiyer/<slug>/index.html üretir, data/varliklar.json'dan.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { dizinGovde, mitolojiSlug, MITOLOJI_OZET } from './tools/bestiyer-dizin.mjs';
-import { mitolojiArma } from './tools/svg-armalar.mjs';
+import { dizinGovde, mitolojiSlug, MITOLOJI_OZET, mitolojiArma } from './tools/bestiyer-dizin.mjs';
+const SITE_URL = 'https://rpgcommunity.live';
 const fotoAtif = new Map(JSON.parse(readFileSync('data/foto-atiflar.json', 'utf8')).map((f) => [f.dosya, f]));
-const MIT_FOTO_ES = { turk: 'img/foto/mit-turk-ve-anadolu.jpg', anadolu: 'img/foto/mit-anadolu.jpg', kenan: 'img/foto/mit-kenan.jpg', 'klasik-fantastik': 'img/foto/mit-klasik-fantastik.jpg', yunan: 'img/foto/mit-yunan-ve-ege.jpg', pers: 'img/foto/mit-pers-ve-iran.jpg', maya: 'img/foto/mit-maya.jpg', aztek: 'img/foto/mit-maya-ve-aztek.jpg' };
+const pdAtif = new Map(JSON.parse(readFileSync('data/pd-atiflar.json', 'utf8')).map((f) => [f.ad, f]));
+const MIT_FOTO_ES = { turk: 'img/foto/mit-turk-ve-anadolu.jpg', anadolu: 'img/foto/mit-anadolu.jpg', kenan: 'img/foto/mit-kenan.jpg', 'klasik-fantastik': 'img/foto/mit-klasik-fantastik.jpg', yunan: 'img/foto/mit-yunan-ve-ege.jpg', pers: 'img/foto/mit-pers-ve-iran.jpg', maya: 'img/foto/mit-maya.jpg', aztek: 'img/foto/mit-maya-ve-aztek.jpg', hint: 'img/bestiyer/garuda.jpg', 'cin-dogu-asya': 'img/bestiyer/qilin.jpg' };
 const mitolojiFoto = (m) => {
   const s = mitolojiSlug(m);
   const dosya = MIT_FOTO_ES[s] || `img/foto/mit-${s}.jpg`;
+  if (dosya.startsWith('img/bestiyer/') && existsSync(dosya)) {
+    const ad = dosya.replace(/^img\/bestiyer\/|\.jpg$/g, '');
+    const p = pdAtif.get(ad);
+    if (p) return `<span class="mit-bant mit-bant--ince mit-bant--${s}" aria-hidden="true"></span><figure class="mit-foto"><img src="../../../${dosya}" alt="${esc(m)} mitolojisi illüstrasyonu" width="1280" height="720" loading="lazy"><figcaption class="t-small muted">${esc(p.artist || 'Anonim')} (<a class="link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.lic || 'Public domain')}</a>)</figcaption></figure>`;
+  }
   const f = fotoAtif.get(dosya);
   if (!f || !existsSync(dosya)) return `<span class="mit-bant mit-bant--ince mit-bant--${s}" aria-hidden="true"></span>`;
   return `<span class="mit-bant mit-bant--ince mit-bant--${s}" aria-hidden="true"></span><figure class="mit-foto"><img src="../../../${dosya}" alt="${esc(m)} mitolojisi görseli" width="1280" height="720" loading="lazy"><figcaption class="t-small muted">${esc(f.yazar)}${f.lisans ? ` (${esc(f.lisans)})` : ''} · <a class="link" href="${esc(f.kaynak)}" target="_blank" rel="noopener">Kaynak</a></figcaption></figure>`;
+};
+const seoBlok = ({ yol, kok, baslik, aciklama, crumbs }) => {
+  const url = `${SITE_URL}/${yol}`;
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Article', headline: baslik, description: aciklama, inLanguage: 'tr', url, publisher: { '@type': 'Organization', name: 'RPG Community' } },
+      { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE_URL}/${item}` })) },
+    ],
+  };
+  return `\n<!-- seo:start -->\n<link rel="canonical" href="${url}">\n<link rel="manifest" href="${kok}manifest.webmanifest">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${SITE_URL}/img/og/bestiyer.svg">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n<script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('${kok}sw.js').catch(()=>{});</script>\n<script type="module" src="${kok}assets/tools/hizli-ara.js" data-hizli-ara data-kok="${kok}"></script>\n<!-- seo:end -->`;
 };
 
 const DISCORD = 'https://discord.gg/W9HGQgy';
@@ -134,7 +151,13 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="${R}assets/moments/moments.js">
 <link rel="modulepreload" href="${R}assets/moments/lib.js">
-<link rel="modulepreload" href="${R}assets/moments/counter-rolls/moment.js">
+<link rel="modulepreload" href="${R}assets/moments/counter-rolls/moment.js">${seoBlok({
+  yol: `bestiyer/${v.slug}/`,
+  kok: R,
+  baslik: `${v.ad}: ${v.mitoloji || 'Türk'} mitolojisi`,
+  aciklama: v.ozet,
+  crumbs: [['Ana sayfa', ''], ['Bestiyer', 'bestiyer/'], [`${v.ad}: ${v.mitoloji || 'Türk'} mitolojisi`, `bestiyer/${v.slug}/`]],
+})}
 </head>
 <body>
 <header class="nav">
@@ -163,6 +186,11 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
           <p class="t-lead">${esc(v.ozet)}</p>
           ${(() => {
   const ms = mitolojiSlug(v.mitoloji || 'Türk');
+  const b = `img/bestiyer/${v.slug}.jpg`;
+  const p = pdAtif.get(v.slug);
+  if (p && existsSync(b)) {
+    return `<figure class="detay-foto detay-foto--varlik"><img src="${R}${b}" alt="${esc(v.ad)} illüstrasyonu" width="560" height="400" loading="eager"><figcaption class="t-small muted">${esc(v.ad)} — ${esc(p.artist || 'Anonim')} (<a class="link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.lic || 'Public domain')}</a>)</figcaption></figure>`;
+  }
   const d = `img/varlik/${v.slug}.jpg`;
   const f = fotoAtif.get(d);
   return f && existsSync(d)
@@ -374,6 +402,13 @@ fetch('../data/varliklar.json').then((r) => (r.ok ? r.json() : [])).then((arr) =
   const d = sayfa(varliklar[0], null, null)
     .replace(/<main id="top">[\s\S]*<\/main>/, () => govde)
     .replace(/<script type="module">\nimport \{ mdIndir[\s\S]*?<\/script>\n/, araScript)
+    .replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, () => seoBlok({
+      yol: 'bestiyer/',
+      kok: '../',
+      baslik: `Türk ve dünya mitolojisi bestiyeri: ${varliklar.length} varlık`,
+      aciklama: `${varliklar.length} mitoloji varlığının hikâyesi, macera kancaları ve D&D 5e istatistikleri.`,
+      crumbs: [['Ana sayfa', ''], ['Bestiyer', 'bestiyer/']],
+    }).trim())
     .replace(/<title>.*?<\/title>/, `<title>Türk ve dünya mitolojisi bestiyeri: ${varliklar.length} varlık, D&amp;D 5e istatistikleri | RPG Community</title>`)
     .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="Tepegöz, Şahmeran, Humbaba, Kitsune, Banshee ve daha fazlası: ${varliklar.length} mitoloji varlığının hikâyesi, macera kancaları ve D&amp;D 5e istatistikleri.">`)
     .replace(/<meta property="og:title" content=".*?">/, '<meta property="og:title" content="Türk ve dünya mitolojisi bestiyeri">')
@@ -426,7 +461,8 @@ fetch('../data/varliklar.json').then((r) => (r.ok ? r.json() : [])).then((arr) =
       </div>
       <ul class="varlik-grid" id="mit-grid">
         ${liste.map((v) => {
-          const vFoto = `img/varlik/${v.slug}.jpg`;
+          const bFoto = `img/bestiyer/${v.slug}.jpg`;
+          const vFoto = existsSync(bFoto) ? bFoto : `img/varlik/${v.slug}.jpg`;
           const fotoVar = existsSync(vFoto);
           const cev = v.cevre || 'Bozkır';
           const crNum = zSayi(v);
@@ -491,6 +527,13 @@ document.getElementById('mit-rastgele')?.addEventListener('click', () => {
       .replaceAll('../../', '../../../');
     const html = kabuk3
       .replace(/<main id="top">[\s\S]*<\/main>/, () => govde)
+      .replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, () => seoBlok({
+        yol: `bestiyer/mitoloji/${slug}/`,
+        kok: '../../../',
+        baslik: `${m} mitolojisi bestiyeri (${liste.length} varlık)`,
+        aciklama: `${m} mitolojisinden ${liste.length} özgün D&D 5e varlığı: hikâye, macera kancaları ve istatistik blokları.`,
+        crumbs: [['Ana sayfa', ''], ['Bestiyer', 'bestiyer/'], [`${m} mitolojisi`, `bestiyer/mitoloji/${slug}/`]],
+      }).trim())
       .replace(/<title>.*?<\/title>/, `<title>${esc(m)} mitolojisi bestiyeri: ${liste.length} varlık (D&amp;D 5e) | RPG Community</title>`)
       .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${esc(m)} mitolojisinden ${liste.length} özgün D&amp;D 5e varlığı: hikâye, macera kancaları ve istatistik blokları.">`)
       .replace(/<meta property="og:title" content=".*?">/, `<meta property="og:title" content="${esc(m)} mitolojisi bestiyeri">`)

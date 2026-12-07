@@ -1,8 +1,17 @@
-// Bestiyer dizin sayfasının gövdesi: 11 mitoloji kategori vitrini + Oturum Destem + Varlık Kıyaslama + mitolojiye göre gruplu 100 varlık.
+// Bestiyer dizin sayfasının gövdesi: mitoloji kategori vitrini + Oturum Destem + mitolojiye göre gruplu varlıklar.
 import { existsSync } from 'node:fs';
-import { mitolojiArma } from './svg-armalar.mjs';
+import { mitolojiArma as temelArma } from './svg-armalar.mjs';
 const OK = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 const AD = { guc: 'GÜÇ', cev: 'ÇEV', day: 'DAY', zek: 'ZEK', bil: 'BİL', kar: 'KAR' };
+const ekSar = (ic) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;vertical-align:-3px;margin-right:8px;opacity:.88;">${ic}</svg>`;
+export const mitolojiArma = (ad) => {
+  if (ad === 'Hint') return ekSar('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v5.5M12 14.5V20M4 12h5.5M14.5 12H20M6.3 6.3l3.9 3.9M13.8 13.8l3.9 3.9M17.7 6.3l-3.9 3.9M10.2 13.8l-3.9 3.9"/>');
+  if (ad === 'Çin ve Doğu Asya') return ekSar('<path d="M4 19h16M6 19v-5h12v5M5 14l7-4 7 4M8 10V7h8v3M7 7l5-3 5 3"/>');
+  if (ad === 'Yunan') return temelArma('Yunan ve Ege');
+  if (ad === 'Pers') return temelArma('Pers ve İran');
+  if (ad === 'Maya' || ad === 'Aztek') return temelArma('Maya ve Aztek');
+  return temelArma(ad);
+};
 
 export const mitolojiSlug = (s) => String(s || 'turk-anadolu')
   .toLocaleLowerCase('tr')
@@ -11,20 +20,22 @@ export const mitolojiSlug = (s) => String(s || 'turk-anadolu')
 
 export const MITOLOJI_OZET = {
   'Türk': 'Bozkır, Altay ve Türk halk anlatılarından 50 özgün varlık: Tepegöz, Şahmeran, Albastı, Tulpar, Karakoncolos ve iyeler.',
-  'Anadolu': 'Hattuşa, Frigya ve Antik Batı Anadolu tabletlerinden İlluyanka, Ullikummi, Kurunta\'nın Geyiği, Kibele\'nin Aslanı ve Telkhinler.',
+  'Anadolu': 'Hattuşa, Frigya ve Antik Batı Anadolu tabletlerinden İlluyanka, Ullikummi, Şeri ve Hurri, Agdistis, Kibele ve Hekate.',
   'Mezopotamya': 'Sümer, Akad, Babil ve Asur mitolojisinden Enki, Enlil, Enkidu, Marduk, Tiamat, İnanna, Lamassu ve kadim canavarlar.',
-  'Kenan': 'Ugarit tabletleri ve Levant geleneğinden El, Aşera, Astarte, Baal Hadad, Yam, Mot, Anat ve yedi başlı Lotan.',
-  'Yunan': 'Antik Yunan destanlarının labirent, ada ve dağ varlıkları: Minotor, Medusa, Khimaira, Siren ve Hidra.',
-  'İskandinav': 'Kuzey diyarlarının buz, orman ve mezar höyüğü efsaneleri.',
-  'Slav': 'Kuzey ve Doğu Avrupa orman, nehir ve ocak ruhları.',
-  'Mısır': 'Nil vadisi, Duat yeraltı nehri, çöl tapınakları ve kadim Mısır tanrıları: Ra, Horus, Osiris, Isis, Set, Nephthys, Geb, Nut, Şu, Tefnut, Hathor, Bastet, Amun, Mut, Khonsu, Khnum, Neith, Wadjet, Serqet, Khepri, Heryshef, Min, Apep, Anubis, Sekhmet, Sobek, Thoth ve Sfenks.',
-  'Japon (Yokai)': 'Japon halk anlatılarından şekil değiştirenler, dağ ruhları ve kış efsaneleri.',
-  'Kelt': 'İrlanda, İskoçya ve Britanya kıyılarının peri, göl ve gece anlatıları.',
-  'Pers': 'Şehname ve Antik Pers destanlarının zirve kuşları, devleri ve koruyucuları.',
+  'Kenan': 'Ugarit tabletleri ve Levant geleneğinden El, Aşera, Baal Hadad, Yam, Mot, Anat, Reşef, Kothar-wa-Khasis ve Lotan.',
+  'Yunan': 'Antik Yunan destanlarının labirent, ada ve boğaz varlıkları: Minotor, Medusa, Kerberos, Skylla, Kiklop, Pegasos ve Hidra.',
+  'İskandinav': 'Kuzey diyarlarının buz, deniz ve mezar höyüğü efsaneleri: Draugr, Valkür, Fenrir soyu, Kraken, Níðhögg, Fossegrim ve Mara.',
+  'Slav': 'Doğu Avrupa orman, nehir ve ocak ruhları: Baba Yaga, Koşçey Ölümsüz, Leşiy, Vodyanoy, Rusalka, Kikimora, Liho ve Alkonost.',
+  'Mısır': 'Nil vadisi, Duat yeraltı nehri, çöl tapınakları ve kadim Mısır tanrıları: Ra, Horus, Osiris, Isis, Set, Anubis, Sekhmet, Thoth ve Sfenks.',
+  'Japon (Yokai)': 'Japon halk anlatılarından şekil değiştirenler, dağ ruhları ve kış efsaneleri: Kitsune, Tengu, Kappa, Oni, Yuki-Onna ve Jorogumo.',
+  'Kelt': 'İrlanda, İskoçya ve Orkney kıyılarının peri ve deniz anlatıları: Banshee, Nuckelavee, Fomorian, Cù-Sìth, Redcap, Kelpie ve Selkie.',
+  'Pers': 'Şehname ve Avesta destanlarının zirve kuşları, ejderhaları ve kadim varlıkları: Simurg, Zahhak, Div-i Sefid, Azhdaha, Ruh Kuşu ve Karkadann.',
   'Afrika': 'Batı, Orta, Doğu ve Güney Afrika sözlü geleneğinden 10 varlık: Anansi, Grootslang, Tikoloshe, Asanbosam, Popobawa ve dahası.',
-  'Maya': 'Yucatán ormanları ve Popol Vuh destanından Camazotz, Alux, Xtabay, Balam ve Zipacna.',
-  'Aztek': 'Tenochtitlan göl ve gök mitolojisinden Quetzalcoatl Elçisi, Ahuizotl, Cipactli, Chaneque ve Tzitzimime.',
-  'Klasik Fantastik': 'Masaüstü FRP zindanlarının tanıdık yaratıkları: Kızıl Ejderha, Lich, Vampir, Trol, Ogre, Mimic, Kan Tazısı, Ork, İskelet, Zombi, Goblin ve Kobold (SRD 5.1 uyumlu).',
+  'Maya': 'Yucatán ormanları, Popol Vuh ve kodekslerden Kukulkan, Ah Puch, Chaac, Camazotz, Cabracán, Wayob, Balam ve Zipacna.',
+  'Aztek': 'Tenochtitlan göl ve gök mitolojisinden Quetzalcoatl Elçisi, Xolotl, Tlaltecuhtli, Xiuhcoatl, Nagual, Cihuateteo, Ahuizotl ve Cipactli.',
+  'Hint': 'Vedalar, Mahabharata, Ramayana ve Purana geleneğinden Garuda, Naga, Rakşasa, Asura, Vetala, Makara, Yakşa, Apsara, Pişaça ve Airavata.',
+  'Çin ve Doğu Asya': 'Shan Hai Jing, Qing anlatıları ve Kore folklorundan Long, Qilin, Fenghuang, Taotie, Jiangshi, Huli Jing, Bai Ze, Pixiu, Nian ve Dokkaebi.',
+  'Klasik Fantastik': 'Masaüstü FRP zindanlarının tanıdık yaratıkları: Kızıl Ejderha, Lich, Vampir, Trol, Ogre, Mimic, Kan Tazısı, Ork, İskelet, Zombi, Goblin ve Kobold (SRD 5.2 uyumlu).',
 };
 
 const MIT_KAPAK_ES = {
@@ -43,6 +54,8 @@ const MIT_KAPAK_ES = {
   afrika: 'img/varlik/anansi.jpg',
   maya: 'img/varlik/balam.jpg',
   aztek: 'img/varlik/quetzalcoatl-elcisi.jpg',
+  hint: 'img/bestiyer/garuda.jpg',
+  'cin-dogu-asya': 'img/bestiyer/qilin.jpg',
 };
 const mitFotoYol = (m) => {
   const s = mitolojiSlug(m);
