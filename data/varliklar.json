@@ -12009,5 +12009,1897 @@
         ]
       ]
     }
+  },
+  {
+    "slug": "kerberos",
+    "ad": "Kerberos",
+    "mitoloji": "Yunan",
+    "cevre": "Yeraltı ve Harabe",
+    "ozet": "Hades'in bronz kapısını bekleyen, yılan yeleli ve üç başlı yeraltı tazısı.",
+    "hikaye": [
+      "Hesiodos'un Theogonia'sında Ekhidna ile Typhon'un oğlu olarak anılan Kerberos, ölülerin Hades'e girişine ses çıkarmaz; fakat geri dönmeye kalkan her ruhu dişleriyle durdurur. Tunçtan sesi yeraltı mağaralarında yankılanır, salyasının düştüğü yerde zehirli kurtboğan otu biter.",
+      "Orpheus lirinin ezgisiyle onu uyutmuş, Sibylla bal ve haşhaşlı çöreklerle oyalamış, Herakles ise on ikinci görevinde çıplak elleriyle dize getirip gün ışığına çıkarmıştır."
+    ],
+    "kancalar": [
+      "Eski bir nekropolün mühürlü kapısı aralandı; köylüler üç ayrı boğazdan aynı anda yükselen uluma duyuyor ve çevredeki otlar zehire kesmiş.",
+      "Bir ozan, ölen eşinin ruhunu geri getirmek için gruba eşlik ediyor; kapı bekçisini öldürmeden yalnızca müzikle yatıştırmak istiyor.",
+      "Bir simyacı, Kerberos'un salyasından yeşeren kurtboğan kökünü istiyor; ancak tazı yeraltı eşiğinden ayrılanları kokusundan tanıyor."
+    ],
+    "kaynak": "Hesiodos, Theogonia (311–312, 769–773); Apollodoros, Bibliotheka (II.5.12).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Cerberus",
+    "istatistik": {
+      "tur": "Devasa canavar, Kuralcı Nötr",
+      "zs": "16 (doğal zırh)",
+      "cp": "152 (16d10 + 64)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 21,
+        "cev": 12,
+        "day": 18,
+        "zek": 6,
+        "bil": 15,
+        "kar": 10
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +8, DAY +7, BİL +5"
+        ],
+        [
+          "Beceriler",
+          "Algı +8"
+        ],
+        [
+          "Hasar Direnci",
+          "Ateş, Nekrotik"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Kör, Büyülenmiş, Sağır, Korkmuş, Sersemlemiş, Bilinçsiz"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 18"
+        ],
+        [
+          "Zorluk",
+          "8 (3.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Üç Baş",
+          "Algı testlerinde ve kör, büyülenmiş, sağır, korkmuş, sersemlemiş veya bilinçsiz kalmaya karşı kurtarma atışlarında avantaj alır."
+        ],
+        [
+          "Eşik Nöbetçisi",
+          "Hades kapısına veya koruduğu geçide sırtını dönen yaratıklara karşı fırsat saldırılarını avantajla yapar."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Kerberos üç ısırık saldırısı yapar; en fazla ikisi aynı hedefe yöneltilebilir."
+        ],
+        [
+          "Isırık",
+          "Yakın dövüş: isabet +8, 3 m. İsabet: 16 (2d10 + 5) delici + 4 (1d8) nekrotik hasar."
+        ],
+        [
+          "Tunç Uluma (Yenileme 5–6)",
+          "18 m yarıçapındaki tüm düşmanlar ZD 15 Dayanıklılık kurtarma atışı yapar; başarısız olanlar 22 (4d10) gök gürültüsü hasarı alır ve 1 tur korkar, başarılı olanlar yarı hasar alır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "pegasos",
+    "ad": "Pegasos",
+    "mitoloji": "Yunan",
+    "cevre": "Dağ",
+    "ozet": "Medusa'nın kanından doğan, toynağıyla pınarlar açan kanatlı gök atı.",
+    "hikaye": [
+      "Perseus Gorgon Medusa'nın başını kestiğinde, dökülen kandan ak kanatlı Pegasos sıçrayarak göğe yükselir. Helikon Dağı'na indiğinde toynağının vurduğu kayadan ilham perilerinin kutsal pınarı Hippokrene fışkırır.",
+      "Korinthoslu Bellerophontes, Athena'nın verdiği altın gemle onu evcilleştirip Khimaira'yı gökten avlar; fakat kahraman Olympos'a çıkmaya yeltendiğinde Pegasos onu sırtından atıp Zeus'un yıldırımlarını taşımaya döner."
+    ],
+    "kancalar": [
+      "Kuraklığa teslim olan bir dağ köyü, yalnızca kanatlı atın toynağının değdiği kayadan yeniden su çıkacağına inanıyor.",
+      "Bir soylu, altın bir gemle Pegasos'u yakalamaları için maceracıları tuttu; ancak at kibirli binicileri asla sırtında tutmuyor.",
+      "Yaralı bir Pegasos fırtınada yüksek bir uçuruma sığındı; onu izleyen avcılar hem tüylerinin hem de pınar suyunun peşinde."
+    ],
+    "kaynak": "Hesiodos, Theogonia (280–286); Pindaros, Olimpia XIII; Apollodoros, Bibliotheka (II.3.2).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Pegasus",
+    "istatistik": {
+      "tur": "Büyük göksel, Kaotik İyi",
+      "zs": "12",
+      "cp": "59 (7d10 + 21)",
+      "hiz": "18 m, uçma 27 m",
+      "yetenek": {
+        "guc": 18,
+        "cev": 15,
+        "day": 16,
+        "zek": 10,
+        "bil": 15,
+        "kar": 13
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +4, BİL +4, KAR +3"
+        ],
+        [
+          "Beceriler",
+          "Algı +6"
+        ],
+        [
+          "Duyular",
+          "Pasif Algı 16"
+        ],
+        [
+          "Diller",
+          "Göksel, Elfçe, Ortak Dil anlar fakat konuşamaz"
+        ],
+        [
+          "Zorluk",
+          "2 (450 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Kibir Sınaması",
+          "Kötü yönelimli bir binici Pegasos'u sürmeye çalışırsa her tur başında ZD 14 Hayvan İdaresi testi geçmek zorundadır; yoksa düşer."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Toynaklar",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 11 (2d6 + 4) ezici hasar."
+        ],
+        [
+          "Pınar Vuruşu (1/Gün)",
+          "Pegasos sert zemine veya kayaya vurur; 1,5 m çapında berrak su pınarı açılır ve içen en fazla 4 dost yaratık 1d8 + 3 can puanı kazanır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "harpya",
+    "ad": "Harpya",
+    "mitoloji": "Yunan",
+    "cevre": "Deniz ve Su",
+    "ozet": "Fırtına rüzgârlarıyla inip sofraları yağmalayan, kadın yüzlü ve yırtıcı kuş gövdeli avcı.",
+    "hikaye": [
+      "Antik Yunan'da \"kapıp götürenler\" anlamına gelen Harpyalar, Thaumas ile Elektra'nın kızlarıdır. Başlangıçta hızlı rüzgârların kişileşmesi iken, Trakya Kralı Phineus'un sofrasına musallat olan keskin pençeli, leş kokulu kuş-kadınlar olarak ün kazanırlar.",
+      "Argonotlar arasında yer alan kuzey rüzgârı Boreas'ın kanatlı oğulları onları Strophades Adaları'na kadar kovalar; fakat rüzgâr döndüğünde kayalık kıyılardan yeniden süzülürler."
+    ],
+    "kancalar": [
+      "Kıyı kasabasının kâhini, her akşam sofrasına inen üç Harpya yüzünden açlıktan ölmek üzere; onları öldürmek tanrısal laneti tetikleyebilir.",
+      "Fırtınalı bir geçitte kervan erzakları havadan kapılıyor; Harpyaların yuvası erişilmez bir deniz feneri harabesinin tepesinde.",
+      "Bir denizci, Harpyaların şarkısını duymadan kayalıklardan geçmek için gruba balmumu dağıtıyor."
+    ],
+    "kaynak": "Hesiodos, Theogonia (265–269); Apollonios Rhodios, Argonautika (II.178–300).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Harpy",
+    "istatistik": {
+      "tur": "Orta boy canavar, Kaotik Kötü",
+      "zs": "12",
+      "cp": "38 (7d8 + 7)",
+      "hiz": "6 m, uçma 12 m",
+      "yetenek": {
+        "guc": 12,
+        "cev": 14,
+        "day": 12,
+        "zek": 7,
+        "bil": 10,
+        "kar": 13
+      },
+      "satirlar": [
+        [
+          "Duyular",
+          "Pasif Algı 10"
+        ],
+        [
+          "Diller",
+          "Ortak Dil"
+        ],
+        [
+          "Zorluk",
+          "1 (200 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Fırtına Dalışı",
+          "Harpya en az 6 m düz uçup bir hedefe vurursa 7 (2d6) ek kesici hasar verir ve hedef ZD 12 Güç kurtarma atışında başarısız olursa elindeki küçük bir eşyayı düşürür."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Harpya iki saldırı yapar: biri pençe, biri gaga veya sopa ile."
+        ],
+        [
+          "Pençeler",
+          "Yakın dövüş: isabet +4, 1,5 m. İsabet: 7 (2d4 + 2) kesici hasar."
+        ],
+        [
+          "Cezbeden Çığlık",
+          "90 m içinde Harpya'yı duyabilen her insansı ve dev ZD 11 Bilgelik kurtarma atışı yapar; başarısız olanlar büyülenir ve her tur Harpya'ya doğru yürür. Kurtarma atışı her hasar alışta veya tur sonunda yinelenebilir."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "kiklop",
+    "ad": "Kiklop",
+    "mitoloji": "Yunan",
+    "cevre": "Dağ",
+    "ozet": "Alnının ortasında tek göz taşıyan, mağaralarda koyun güden ve kaya savuran kadim dev.",
+    "hikaye": [
+      "Yunan geleneği iki Kiklop soyunu ayırır: Uranos ile Gaia'nın oğulları Brontes, Steropes ve Arges, Zeus'a yıldırımı, Poseidon'a üç dişli mızrağı ve Hades'e görünmezlik miğferini döven eşsiz demircilerdir.",
+      "Odysseia'da karşılaşılan Polyphemos ve adadaki soydaşları ise yasa tanımayan, devasa kayalarla mağara ağzını kapatan çoban devlerdir. Odysseus kendini \"Hiç Kimse\" diye tanıtarak ve kızıla kesmiş zeytin kazığıyla gözünü kör ederek mağaradan kurtulur."
+    ],
+    "kancalar": [
+      "Sarp bir ada koyunda gemi karaya oturdu; tek tatlı su kaynağı dev bir çobanın sürüsünü suladığı mağaranın içinde.",
+      "Yanardağ eteklerindeki terk edilmiş demirci ocağında kadim bir Kiklop ustası yaşıyor; yıldırım çeliği dövmek için karşılığında nadir bir cevher istiyor.",
+      "Bölgedeki ticaret yolunu kapatan kaya heyelanı aslında iki Kiklop'un sınır kavgasından kalma."
+    ],
+    "kaynak": "Homeros, Odysseia (IX.105–542); Hesiodos, Theogonia (139–146).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Cyclops",
+    "istatistik": {
+      "tur": "Devasa dev, Kaotik Nötr",
+      "zs": "14 (doğal zırh)",
+      "cp": "138 (12d12 + 60)",
+      "hiz": "9 m",
+      "yetenek": {
+        "guc": 22,
+        "cev": 11,
+        "day": 20,
+        "zek": 8,
+        "bil": 8,
+        "kar": 10
+      },
+      "satirlar": [
+        [
+          "Duyular",
+          "Pasif Algı 9"
+        ],
+        [
+          "Diller",
+          "Devce"
+        ],
+        [
+          "Zorluk",
+          "6 (2.300 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Zayıf Derinlik Algısı",
+          "Tek gözü yüzünden 9 m'den uzak hedeflere yaptığı menzilli saldırılarda dezavantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Kiklop iki büyük sopa saldırısı yapar."
+        ],
+        [
+          "Büyük Sopa",
+          "Yakın dövüş: isabet +9, 3 m. İsabet: 19 (3d8 + 6) ezici hasar."
+        ],
+        [
+          "Kaya Fırlatma",
+          "Menzilli silah saldırısı: isabet +9, 9/36 m. İsabet: 28 (4d10 + 6) ezici hasar."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "skilla",
+    "ad": "Skylla",
+    "mitoloji": "Yunan",
+    "cevre": "Deniz ve Su",
+    "ozet": "Dar deniz boğazının yüksek mağarasında gizlenen, altı uzun boyunlu ve on iki ayaklı deniz canavarı.",
+    "hikaye": [
+      "Homeros'un Odysseia'sında Skylla, karşı yakasında gemileri yutan girdap Kharybdis'in bulunduğu dar boğazın sarp kayalığında pusu kurar. Altı uzun boynunun her birinde üç sıra dişli birer baş vardır; geçen gemiden her seferinde altı denizciyi aynı anda kapar.",
+      "Ovidius'un aktardığı geç anlatıda ise Skylla eskiden bir deniz perisidir; büyücü Kirke'nin kıskançlıkla suya döktüğü zehir yüzünden belinden aşağısı uluyan köpek başlarına dönüşür."
+    ],
+    "kancalar": [
+      "Kraliyet donanmasının erzak gemisi dar boğazdan geçmek zorunda; kaptan, ya girdap Kharybdis'e yaklaşacak ya da Skylla'nın kayalığına sürtünecek.",
+      "Eski bir deniz haritası, Skylla'nın mağarasının gerisinde batık bir tunç çağ gemisinin hazinesini gösteriyor.",
+      "Boğazdaki balıkçılar, son günlerde suyun altından altı değil yedi gölgenin yükseldiğini fısıldıyor."
+    ],
+    "kaynak": "Homeros, Odysseia (XII.85–110, 234–259); Ovidius, Metamorphoses (XIII–XIV).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Scylla",
+    "istatistik": {
+      "tur": "Devasa canavar, Kaotik Kötü",
+      "zs": "16 (doğal zırh)",
+      "cp": "175 (14d12 + 84)",
+      "hiz": "6 m, yüzme 15 m",
+      "yetenek": {
+        "guc": 23,
+        "cev": 14,
+        "day": 22,
+        "zek": 9,
+        "bil": 14,
+        "kar": 11
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +10, DAY +10, BİL +6"
+        ],
+        [
+          "Beceriler",
+          "Algı +6, Gizlilik +6"
+        ],
+        [
+          "Hasar Direnci",
+          "Soğuk"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 16"
+        ],
+        [
+          "Zorluk",
+          "10 (5.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Amfibi",
+          "Skylla hem havada hem su altında nefes alabilir."
+        ],
+        [
+          "Altı Boyun",
+          "Skylla aynı anda altı ayrı yaratığı yakalanmış durumda tutabilir; boyunları 6 m menzile uzanır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Skylla üç ısırık saldırısı yapar."
+        ],
+        [
+          "Isırık",
+          "Yakın dövüş: isabet +10, 6 m. İsabet: 19 (3d8 + 6) delici hasar; hedef Büyük veya daha küçükse yakalanır (kurtulma ZD 17) ve Skylla onu 3 m kendine çeker."
+        ],
+        [
+          "Kayalığa Çarpma",
+          "Yakalanmış bir yaratığı sarp duvara savurur; hedef ZD 18 Güç kurtarma atışı yapar, başarısız olursa 27 (6d8) ezici hasar alır ve sersemler (tur sonuna kadar), başarılı olursa yarı hasar alır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "fenrir-kurdu",
+    "ad": "Fenrir Soylu Ulukurt",
+    "mitoloji": "İskandinav",
+    "cevre": "Orman",
+    "ozet": "Demir Orman'da (Járnviðr) yetişen, zincirleri kıran ve güneşin peşinden koşan kadim kurt soyu.",
+    "hikaye": [
+      "Snorri Sturluson'un Nesir Edda'sında Loki ile dev kadın Angrboða'nın oğlu Fenrir, cücelerin dağ kökleri ve kedi ayak sesi gibi altı imkânsız şeyden ördüğü Gleipnir bağıyla güçlükle bağlanır; Tyr sağ elini kurdun çenesine rehin bırakır.",
+      "Fenrir'in soyundan gelen Sköll, Hati ve Demir Orman'ın (Járnviðr) dev kurtları, uzun kışlar yaklaştığında kuzey geçitlerine iner; sıradan çelik onları yalnızca öfkelendirir."
+    ],
+    "kancalar": [
+      "Üç haftadır gün ışığı soluk; kuzeyli bir kâhin, Demir Orman'dan inen bir Fenrir soyu kurdunun vadiyi kuşattığını söylüyor.",
+      "Bir cüce demirci, normal zincirleri kemiren dev kurdu tutabilmek için gruptan \"imkânsız malzemeler\" toplamasını istiyor.",
+      "Yaralı bir ulukurt, kutsal bir mezar höyüğünün önünde bekliyor; kabile reisi ona tek elle yem götürerek barış yemini etmek zorunda."
+    ],
+    "kaynak": "Snorri Sturluson, Nesir Edda (Gylfaginning 25, 34); Şiir Edda (Völuspá 40).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Fenrir",
+    "istatistik": {
+      "tur": "Devasa canavar, Kaotik Kötü",
+      "zs": "16 (doğal zırh)",
+      "cp": "168 (16d12 + 64)",
+      "hiz": "15 m",
+      "yetenek": {
+        "guc": 23,
+        "cev": 15,
+        "day": 19,
+        "zek": 9,
+        "bil": 14,
+        "kar": 12
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +10, ÇEV +6, DAY +8"
+        ],
+        [
+          "Beceriler",
+          "Algı +6, Gizlilik +6"
+        ],
+        [
+          "Hasar Direnci",
+          "Soğuk; büyülü olmayan silahlardan gelen ezici, delici, kesici"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 16"
+        ],
+        [
+          "Diller",
+          "Devce ve Ortak Dil anlar fakat konuşamaz"
+        ],
+        [
+          "Zorluk",
+          "9 (5.000 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Zincir Kıran",
+          "Kısıtlanmış veya yakalanmış durumdan kurtulmak için yaptığı Güç testlerinde avantaj alır; büyülü olmayan kelepçe ve zincirlere çift hasar verir."
+        ],
+        [
+          "Sürü İçgüdüsü",
+          "Kurdun 1,5 m içinde bilinçli bir müttefiki varsa saldırı atışlarında avantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "İki ısırık veya bir ısırık ve bir pençe saldırısı yapar."
+        ],
+        [
+          "Çene Kapanı (Isırık)",
+          "Yakın dövüş: isabet +10, 3 m. İsabet: 22 (3d10 + 6) delici hasar; hedef ZD 17 Güç kurtarma atışı yapmazsa yere serilir ve yakalanır (kurtulma ZD 17)."
+        ],
+        [
+          "Buzul Uluma (Yenileme 5–6)",
+          "18 m içindeki düşmanlar ZD 16 Dayanıklılık kurtarma atışı yapar; başarısız olanlar 27 (6d8) soğuk hasarı alır ve hızı 1 tur yarıya iner."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "kraken",
+    "ad": "Kraken",
+    "mitoloji": "İskandinav",
+    "cevre": "Deniz ve Su",
+    "ozet": "Norveç ve Grönland açıklarında yüzen bir ada sanılan, gemileri direklerinden aşağı çeken dev deniz canavarı.",
+    "hikaye": [
+      "Bergen Piskoposu Erik Pontoppidan, 1752 tarihli Norveç Doğa Tarihi eserinde Kraken'i sırtı iki kilometreyi aşan, yüzeye çıktığında balıkçıların ada sanıp üzerine çıktığı bir dev olarak betimler. Canavar dalarken oluşturduğu anafor, en sağlam uzun gemileri bile dibe çeker.",
+      "Daha eski İzlanda sagalarında (Örvar-Odds saga) Hafgufa adıyla anılan bu yaratık, ağzını su yüzeyinde iki kaya gibi açıp içine dolan balıkları ve yolunu şaşıran tekneleri tek hamlede yutar."
+    ],
+    "kancalar": [
+      "Haritalarda görünmeyen yosunlu bir adacık aniden fiyort ağzında belirdi; etrafında olağanüstü bol balık var ama eski kaptanlar yaklaştırmıyor.",
+      "Kraliyet vergi gemisi sakin havada iz bırakmadan battı; tek kurtulan, direği kavrayan vantuzlu kolları anlatıyor.",
+      "Bir denizci loncası, Kraken'in uykuya daldığı derin çukuru geçmek için sessiz kürekli bir gece seferi planlıyor."
+    ],
+    "kaynak": "Erik Pontoppidan, Det første Forsøg paa Norges naturlige Historie (1752); Örvar-Odds saga.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Kraken",
+    "istatistik": {
+      "tur": "Devasa canavar, Kaotik Nötr",
+      "zs": "17 (doğal zırh)",
+      "cp": "207 (18d12 + 90)",
+      "hiz": "6 m, yüzme 18 m",
+      "yetenek": {
+        "guc": 25,
+        "cev": 11,
+        "day": 20,
+        "zek": 12,
+        "bil": 14,
+        "kar": 10
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +11, DAY +9, BİL +6"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Soğuk, Yıldırım"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Korkmuş, Felç"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 12"
+        ],
+        [
+          "Zorluk",
+          "12 (8.400 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Gemi Kıran",
+          "Kraken yapılara ve deniz araçlarına çift hasar verir."
+        ],
+        [
+          "Derinlik Anaforu",
+          "Kraken su altında 12 m'den fazla daldığında, 18 m yarıçapındaki yüzey yaratıkları ZD 17 Güç kurtarma atışı yapmazsa 6 m aşağı çekilir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Kraken üç dokunaç saldırısı yapar; her birinin yerine yakaladığı bir hedefi fırlatabilir."
+        ],
+        [
+          "Dokunaç",
+          "Yakın dövüş: isabet +11, 6 m. İsabet: 18 (3d6 + 7) ezici hasar ve hedef yakalanır (kurtulma ZD 18)."
+        ],
+        [
+          "Mürekkep Bulutu (Yenileme 5–6)",
+          "Su altında 15 m yarıçaplı koyu mürekkep bulutu salar; alan 1 dakika boyunca ağır örtülü olur ve içindeki yaratıklar ZD 17 Dayanıklılık kurtarma atışı yapmazsa 18 (4d8) zehir hasarı alır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "niddhogg",
+    "ad": "Níðhögg",
+    "mitoloji": "İskandinav",
+    "cevre": "Yeraltı ve Harabe",
+    "ozet": "Dünya Ağacı Yggdrasil'in en derin kökünü kemiren, Niflheim sisinde kanat açan ölü yiyici ejder.",
+    "hikaye": [
+      "Şiir Edda'nın Grímnismál ve Völuspá dizelerinde Níðhögg, buzlu Niflheim'ın altındaki Hvergelmir kaynağında Yggdrasil'in kökünü aralıksız kemirir. Sincap Ratatoskr, ağacın tepesindeki kartal ile Níðhögg arasında hakaret dolu haberler taşır.",
+      "Völuspá'nın son dizelerinde Níðhögg, kanatlarının altında cesetlerle koyu dağlardan süzülerek karanlık bir çağın eşiğine iner; zehri hem toprağı hem de yemin bozanların ruhunu çürütür."
+    ],
+    "kancalar": [
+      "Bölgedeki tüm yaşlı dişbudak ağaçları aynı gece köklerinden kurudu; altlarındaki mağarada soğuk, zehirli bir nefes hissediliyor.",
+      "Bir rün ustası, Yggdrasil'in bir kök dalını korumak için gruba buz mağarasına inip Níðhögg'un yavrusunu geri püskürtme görevi veriyor.",
+      "Yeminini bozan bir derebeyi, geceleri kanat hışırtısıyla uyanıyor; Níðhögg'un elçisi onu Naströnd'e çekmeye geldi."
+    ],
+    "kaynak": "Şiir Edda (Grímnismál 32, Völuspá 39, 66); Snorri Sturluson, Nesir Edda (Gylfaginning 16).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/N%C3%AD%C3%B0h%C3%B6ggr",
+    "istatistik": {
+      "tur": "Devasa ejderha, Nötr Kötü",
+      "zs": "18 (doğal zırh)",
+      "cp": "195 (17d12 + 85)",
+      "hiz": "12 m, kazma 9 m, uçma 18 m",
+      "yetenek": {
+        "guc": 23,
+        "cev": 12,
+        "day": 21,
+        "zek": 13,
+        "bil": 15,
+        "kar": 14
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +5, DAY +9, BİL +6, KAR +6"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Nekrotik, Zehir"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Zehirlenmiş"
+        ],
+        [
+          "Duyular",
+          "Kör görüş 18 m, Karanlık görüş 36 m, Pasif Algı 12"
+        ],
+        [
+          "Diller",
+          "Ejderce, Devce"
+        ],
+        [
+          "Zorluk",
+          "11 (7.200 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Kök Çürüten",
+          "Níðhögg'un 6 m içindeki bitkiler kurur; bitki türü yaratıklar ona karşı saldırılarda dezavantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir ısırık ve iki pençe saldırısı yapar."
+        ],
+        [
+          "Isırık",
+          "Yakın dövüş: isabet +10, 3 m. İsabet: 17 (2d10 + 6) delici + 9 (2d8) nekrotik hasar."
+        ],
+        [
+          "Pençe",
+          "Yakın dövüş: isabet +10, 1,5 m. İsabet: 13 (2d6 + 6) kesici hasar."
+        ],
+        [
+          "Naströnd Nefesi (Yenileme 5–6)",
+          "18 m çizgi (1,5 m genişlik), ZD 17 Dayanıklılık kurtarma atışı: başarısız olanlar 45 (10d8) nekrotik hasar alır ve 1 dakika boyunca can yenileyemez; başarılı olanlar yarı hasar alır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "fossegrim",
+    "ad": "Fossegrim",
+    "mitoloji": "İskandinav",
+    "cevre": "Deniz ve Su",
+    "ozet": "Kuzey şelalelerinin köpüğünde keman çalan, karşılığında sunu isteyip insanlara büyülü ezgi öğreten su ruhu.",
+    "hikaye": [
+      "Norveç halk inancında Fossegrim (veya Grim), çağlayanların ve değirmen bentlerinin altında oturur; Hardanger kemanından çıkan ezgiler rüzgârı, yaprakları ve nehir taşlarını bile oynatır. İsveç geleneğindeki Strömkarlen ile kardeştir.",
+      "Ondan çalgı öğrenmek isteyen ozan, bir Perşembe gecesi yüzünü çevirmeden şelaleye beyaz bir keçi (ya da yağlı bir kuzu budu) bırakmalıdır. Sunu cömertse Fossegrim öğrencinin sağ elini kanayana dek tutup kemanın sırrını öğretir; cimriyse yalnızca akort yapmayı gösterir."
+    ],
+    "kancalar": [
+      "Köyün en iyi kemancısı şelaleden döndüğünden beri elleri kanıyor ama çaldığı her havada dinleyenler kendinden geçip nehre yürüyor.",
+      "Bir ozan, kraliyet yarışmasını kazanmak için Perşembe gecesi şelaleye gidecek; sununun gerçekten kabul edildiğinden emin olmak için grubu yanına çağırıyor.",
+      "Değirmen çarkı durmaksızın ters dönüyor; bent altındaki Fossegrim, suya atılan demir cürufu yüzünden öfkeli."
+    ],
+    "kaynak": "Norveç halk anlatıları; Peter Christen Asbjørnsen & Jørgen Moe; Faye, Norske Folke-Sagn (1833).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Fossegrim",
+    "istatistik": {
+      "tur": "Orta boy peri, Kaotik Nötr",
+      "zs": "13",
+      "cp": "58 (9d8 + 18)",
+      "hiz": "9 m, yüzme 15 m",
+      "yetenek": {
+        "guc": 11,
+        "cev": 16,
+        "day": 14,
+        "zek": 13,
+        "bil": 14,
+        "kar": 18
+      },
+      "satirlar": [
+        [
+          "Beceriler",
+          "Gösteri +8, Algı +4, Gizlilik +5"
+        ],
+        [
+          "Hasar Direnci",
+          "Soğuk"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 14"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Ormanca"
+        ],
+        [
+          "Zorluk",
+          "3 (700 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Amfibi",
+          "Fossegrim hem havada hem su altında nefes alabilir."
+        ],
+        [
+          "Şelale Örtüsü",
+          "Akan suyun veya şelalenin içindeyken Gizlilik testlerinde avantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Su Kırbacı",
+          "Yakın dövüş büyü saldırısı: isabet +6, 4,5 m. İsabet: 13 (2d8 + 4) ezici hasar ve hedef ZD 14 Güç kurtarma atışı yapmazsa 3 m suya doğru çekilir."
+        ],
+        [
+          "Büyülü Yay (1/Tur)",
+          "18 m içindeki en fazla üç yaratık ZD 14 Bilgelik kurtarma atışı yapar; başarısız olanlar büyülenir ve turunda yalnızca dans ederek 4,5 m şelaleye yaklaşır."
+        ],
+        [
+          "Girdap Akoru (Yenileme 5–6)",
+          "9 m yarıçaplı su ve ses dalgası; ZD 14 Dayanıklılık kurtarma atışı, başarısız olanlar 18 (4d8) gök gürültüsü hasarı alır ve 1 tur sağır kalır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "mare",
+    "ad": "Mara",
+    "mitoloji": "İskandinav",
+    "cevre": "Yerleşim ve Gece",
+    "ozet": "Uyuyanların göğsüne çöküp nefesini kesen, atların yelelerini geceleri düğümleyen kâbus ruhu.",
+    "hikaye": [
+      "İskandinav ve Cermen folklorunda Mara (Eski Norsça mara), \"nightmare\" sözcüğüne adını veren gece varlığıdır. Snorri Sturluson'un Ynglinga saga'sında Kral Vanlandi, Finlandiyalı büyücü Huld'un gönderdiği bir Mara tarafından uykusunda ezilerek ölür.",
+      "Halk inancına göre Mara anahtar deliğinden ya da tahta budağından sızar; insanları boğucu düşlere hapseder, ahırlara girdiğinde ise atları ter içinde bırakıp yelelerini çözülmez örgülere (\"mara düğümü\") çevirir."
+    ],
+    "kancalar": [
+      "Kışla muhafızları üç gecedir aynı rüyayı görüp sabah nefes nefese uyanıyor; ahırdaki savaş atlarının yeleleri sıkıca düğümlenmiş.",
+      "Bir yargıç, haksız yere mahkûm ettiği bir ailenin gönderdiği Mara yüzünden uyumaktan korkuyor; uyku kaçıran iksirler artık işe yaramıyor.",
+      "Mara'yı durdurmak için odadaki tek budak deliğini tıkayıp onu içeride kıstırmak gerekiyor; fakat gün doğmadan kimliği açığa çıkarsa intikamı ağır olur."
+    ],
+    "kaynak": "Snorri Sturluson, Heimskringla (Ynglinga saga 13); İskandinav halk folkloru.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Mare_(folklore)",
+    "istatistik": {
+      "tur": "Orta boy iblis, Nötr Kötü",
+      "zs": "14",
+      "cp": "65 (10d8 + 20)",
+      "hiz": "0 m, uçma 12 m (süzülme)",
+      "yetenek": {
+        "guc": 8,
+        "cev": 18,
+        "day": 14,
+        "zek": 13,
+        "bil": 15,
+        "kar": 16
+      },
+      "satirlar": [
+        [
+          "Beceriler",
+          "Gizlilik +6, Sezgi +4"
+        ],
+        [
+          "Hasar Direnci",
+          "Soğuk, Nekrotik; büyülü olmayan silahlardan gelen ezici, delici, kesici"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Yakalanmış, Felç, Kısıtlanmış, Yere Serilmiş"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 12"
+        ],
+        [
+          "Diller",
+          "Ortak Dil ve kurbanının bildiği diller (telepati 18 m)"
+        ],
+        [
+          "Zorluk",
+          "4 (1.100 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Anahtar Deliğinden Sızma",
+          "Mara 2,5 cm kadar dar aralıklardan sıkışmadan geçebilir."
+        ],
+        [
+          "Demir ve Gümüş Ürküntüsü",
+          "Gümüşlenmiş veya soğuk demir silahla vurulduğunda bir sonraki turunun sonuna kadar görünmez olamaz."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Kâbus Pençesi",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 14 (3d6 + 4) psişik hasar."
+        ],
+        [
+          "Göğse Çökme",
+          "Uyuyan veya yere serilmiş bir yaratığın üzerine çöker; hedef ZD 14 Bilgelik kurtarma atışı yapmazsa 18 (4d8) psişik hasar alır, 1 seviye yorgunluk kazanır ve Mara bu hasarın yarısı kadar can yeniler."
+        ],
+        [
+          "Gölgeye Çekilme (1/Kısa Dinlenme)",
+          "Mara loş ışıkta veya karanlıkta saldırana ya da büyü yapana dek görünmez olur."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "koscey",
+    "ad": "Koşçey Ölümsüz",
+    "mitoloji": "Slav",
+    "cevre": "Yeraltı ve Harabe",
+    "ozet": "Ölümünü bir iğne ucuna, yumurtaya, ördeğe, tavşana ve meşe altındaki demir sandığa saklayan kemikli büyücü.",
+    "hikaye": [
+      "Aleksandr Afanasyev'in derlediği Rus masallarında Koşçey Bessmertnıy, \"kemikli\" görünümüyle ölüme meydan okuyan karanlık bir hükümdardır. Kılıçla biçilse de yeniden toparlanır; çünkü ruhu bedeninde değil, Buyan Adası'ndaki yaşlı meşenin altında gömülü bir sandığın içindeki yumurtanın iğnesindedir.",
+      "Prenses Marya Morevna'yı kaçıran Koşçey, yalnızca üç günlük büyülü bir atla yetişilebilecek kadar hızlıdır ve onu alt etmenin tek yolu gizli iğneyi bulup kırmaktır."
+    ],
+    "kancalar": [
+      "Demir zırhlı bir şövalye Koşçey'i iki kez devirdi, ama büyücü ertesi şafak kalesinde yeniden belirdi; grup Buyan Adası'ndaki meşeyi aramak zorunda.",
+      "Bir köylü pazarda garip, buz gibi bir ördek yumurtası satıyor; arkasından kara bulutlar ve kemikli bir süvari yaklaşıyor.",
+      "Koşçey'in zindanında zincirli bir esir, büyücünün zayıflığını yalnızca üç hayvana iyilik yapanların öğrenebileceğini fısıldıyor."
+    ],
+    "kaynak": "Aleksandr Afanasyev, Narodnye russkie skazki (Marya Morevna ve Koşçey masalları).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Koschei",
+    "istatistik": {
+      "tur": "Orta boy ölümsüz, Kuralcı Kötü",
+      "zs": "17 (büyülü zırh)",
+      "cp": "153 (18d8 + 72)",
+      "hiz": "9 m",
+      "yetenek": {
+        "guc": 14,
+        "cev": 14,
+        "day": 18,
+        "zek": 20,
+        "bil": 15,
+        "kar": 16
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "DAY +8, ZEK +9, BİL +6"
+        ],
+        [
+          "Beceriler",
+          "Gizem +9, Tarih +9, Algı +6"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Nekrotik, Zehir"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Büyülenmiş, Yorgunluk, Korkmuş, Zehirlenmiş"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 16"
+        ],
+        [
+          "Diller",
+          "Ortak Dil ve dört kadim dil"
+        ],
+        [
+          "Zorluk",
+          "10 (5.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Saklı İğne",
+          "Koşçey'in ruhunu barındıran iğne kırılmadığı sürece 0 CP'ye düştüğünde 1d4 gün sonra kalesinde tam canla yeniden belirir."
+        ],
+        [
+          "Büyü Direnci",
+          "Büyülere ve diğer büyülü etkilere karşı kurtarma atışlarında avantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Koşçey iki Kemik Asası veya iki Karanlık Şimşek saldırısı yapar."
+        ],
+        [
+          "Kemik Asası",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 9 (1d8 + 2) ezici + 14 (4d6) nekrotik hasar."
+        ],
+        [
+          "Karanlık Şimşek",
+          "Menzilli büyü saldırısı: isabet +9, 36 m. İsabet: 22 (4d10) nekrotik hasar ve hedef 1 tur can yenileyemez."
+        ],
+        [
+          "Zincir Fermanı (Yenileme 5–6)",
+          "18 m içindeki en fazla üç yaratık ZD 17 Bilgelik kurtarma atışı yapar; başarısız olanlar 27 (6d8) psişik hasar alır ve 1 dakika boyunca felç olur (tur sonunda kurtarma yinelenir)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "vodyanoy",
+    "ad": "Vodyanoy",
+    "mitoloji": "Slav",
+    "cevre": "Deniz ve Su",
+    "ozet": "Değirmen bentlerinin ve derin göletlerin altında hüküm süren, yosun sakallı ve yayın balığına binen su beyi.",
+    "hikaye": [
+      "Doğu Slav folklorunda Vodyanoy, nehirlerin, göletlerin ve özellikle su değirmenlerinin efendisidir. Şişkin karnı, çamur yeşili sakalı ve perdeli elleriyle kimi zaman yaşlı bir köylü, kimi zaman da dev bir yayın balığı biçiminde görünür.",
+      "Değirmenciler çarkları kırılmasın diye ona ilk öğütülen undan, tütünden ya da siyah bir horozdan pay ayırır. Öfkelendiğinde bentleri yıkar, balık ağlarını parçalar ve öğle vakti veya gece yarısı suya giren dikkatsiz yüzücüleri dibe çeker."
+    ],
+    "kancalar": [
+      "Üç değirmenin çarkı aynı hafta kırıldı; değirmenci yeni bir sunu yapmak için nehir kıyısına gece gitmeye korkuyor.",
+      "Gölette kaybolan bir çocuğun ayakkabısı kıyıda bulundu; yaşlı balıkçılar Vodyanoy'un yayın balığını çağırdığını söylüyor.",
+      "İki köy arasındaki köprü inşaatı durmadan çöküyor; Vodyanoy, suyunun yönünü değiştiren mühendisle yüz yüze anlaşmak istiyor."
+    ],
+    "kaynak": "Slav folkloru; Aleksandr Afanasyev; Vladimir Dal, Rus Halkının İnançları.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Vodyanoy",
+    "istatistik": {
+      "tur": "Büyük peri, Nötr Kötü",
+      "zs": "15 (doğal zırh)",
+      "cp": "102 (12d10 + 36)",
+      "hiz": "6 m, yüzme 15 m",
+      "yetenek": {
+        "guc": 19,
+        "cev": 12,
+        "day": 16,
+        "zek": 11,
+        "bil": 14,
+        "kar": 13
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +7, DAY +6"
+        ],
+        [
+          "Hasar Direnci",
+          "Asit, Soğuk"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 12"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Su Dili"
+        ],
+        [
+          "Zorluk",
+          "5 (1.800 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Amfibi",
+          "Vodyanoy hem havada hem su altında nefes alabilir."
+        ],
+        [
+          "Suyun Gücü",
+          "Tamamen suyun içindeyken her turunun başında 10 can puanı yeniler (ateş veya yıldırım hasarı alırsa o tur çalışmaz)."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "İki pençe veya bir pençe ve bir yosun ağı saldırısı yapar."
+        ],
+        [
+          "Perdeli Pençe",
+          "Yakın dövüş: isabet +7, 3 m. İsabet: 15 (2d10 + 4) ezici hasar; hedef Orta boy veya küçükse yakalanır (kurtulma ZD 15)."
+        ],
+        [
+          "Bent Dalgası (Yenileme 5–6)",
+          "9 m koni biçiminde çamurlu su fışkırtır; ZD 14 Güç kurtarma atışı, başarısız olanlar 22 (5d8) ezici hasar alır, 4,5 m itilir ve yere serilir."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "kikimora",
+    "ad": "Kikimora",
+    "mitoloji": "Slav",
+    "cevre": "Yerleşim ve Gece",
+    "ozet": "Fırın arkasına ya da bataklık sazlığına yerleşen, gece iplik eğirip tembel evleri karıştıran ufak tefek ruh.",
+    "hikaye": [
+      "Slav halk inancında Kikimora'nın iki yüzü vardır: bataklıkta yaşayanı Leşiy'in eşi sayılır ve yolcuları sazlığa çeker; ev Kikimorası ise sobanın arkasına ya da bodruma yerleşen ufak, tavuk ayaklı bir kocakarıdır.",
+      "Ev düzenli ve temiz tutulursa Kikimora tavuklara göz kulak olur ve gece sessizce işlere yardım eder. Ev ihmal edilirse ya da temeli uğursuz bir yere atılmışsa gece boyunca çıkrık çevirir, kap kacak kırar ve uyuyanları gıdıklayıp uyutmaz."
+    ],
+    "kancalar": [
+      "Yeni yapılan hanın mutfağında her gece tabaklar kırılıyor ve un çuvalları düğümleniyor; hancı temel taşının altındaki muskayı arıyor.",
+      "Bataklık kenarındaki kulübede gece boyu durmayan bir çıkrık sesi duyuluyor; sesin peşinden giden iki oduncu geri dönmedi.",
+      "Bir Kikimora, evdeki çocuğun kayıp gümüş haçını geri getirirlerse haneyi rahat bırakacağına söz verdi."
+    ],
+    "kaynak": "Doğu Slav halk inançları; Vladimir Dal; Levkievskaya, Slav Mitolojisi.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Kikimora",
+    "istatistik": {
+      "tur": "Küçük peri, Kaotik Nötr",
+      "zs": "13",
+      "cp": "44 (8d6 + 16)",
+      "hiz": "9 m",
+      "yetenek": {
+        "guc": 8,
+        "cev": 16,
+        "day": 14,
+        "zek": 12,
+        "bil": 14,
+        "kar": 13
+      },
+      "satirlar": [
+        [
+          "Beceriler",
+          "Gizlilik +7, El Çabukluğu +5, Algı +4"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 14"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Ormanca"
+        ],
+        [
+          "Zorluk",
+          "2 (450 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Ocak Gölgesi",
+          "İç mekânda loş ışıkta veya mobilya arkasında ek eylemle saklanabilir."
+        ],
+        [
+          "Kırık İğ Büyüsü",
+          "Kikimora elindeki iplikle bir kapıyı veya sandığı 1 saatliğine kilitleyebilir (açma ZD 14)."
+        ]
+      ],
+      "eylemler": [
+        [
+          "İğne Pençe",
+          "Yakın dövüş: isabet +5, 1,5 m. İsabet: 10 (2d6 + 3) delici hasar."
+        ],
+        [
+          "Düğümleyen İplik",
+          "9 m içindeki bir yaratık ZD 13 Çeviklik kurtarma atışı yapmazsa büyülü ipliklerle kısıtlanır (kurtulma ZD 13 Güç) ve tur başında 5 (1d10) kesici hasar alır."
+        ],
+        [
+          "Gece Çıkrığı (1/Gün)",
+          "9 m içindeki düşmanlar ZD 13 Bilgelik kurtarma atışı yapmazsa 1 tur sersemler ve rahatsız edici fısıltılarla odaklanmasını kaybeder."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "likho",
+    "ad": "Liho",
+    "mitoloji": "Slav",
+    "cevre": "Orman",
+    "ozet": "Kötü talihin ve kıtlığın bedenleşmiş hâli, tek gözlü ve zayıf bedenli orman devi.",
+    "hikaye": [
+      "Afanasyev'in derlediği \"Tek Gözlü Liho\" masalında bir demirci, talihsizliğin neye benzediğini merak edip yola çıkar ve ormanda kulübesinde yaşayan, alnında tek gözü bulunan uzun boylu, sıska bir kadınla karşılaşır.",
+      "Liho bir insanın omzuna bindiğinde artık inmez; kurbanını felaketten felakete sürükler. Demirci onu kızgın demirle kör edip kaçmayı başarsa da Liho'nun lanetlediği baltayı tuttuğu anda eli baltaya yapışır ve kurtulmak için kendi elini feda etmek zorunda kalır."
+    ],
+    "kancalar": [
+      "Bir tüccarın girdiği her iş batıyor, bindiği her araba kırılıyor; sırtında görünmez bir ağırlık taşıdığına yemin ediyor.",
+      "Orman ortasındaki terk edilmiş demirci kulübesinde altın saplı bir balta duruyor; ona dokunan kişi Liho'nun hedefi hâline geliyor.",
+      "Kıtlık çeken bir kasabada köylüler, Liho'yu sınırın dışına çıkarmak için boş bir arabayı gece ormana sürecek gönüllüler arıyor."
+    ],
+    "kaynak": "Aleksandr Afanasyev, Narodnye russkie skazki (Tek Gözlü Liho / Likho Odnoglazoye).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Likho",
+    "istatistik": {
+      "tur": "Büyük peri, Kaotik Kötü",
+      "zs": "15 (doğal zırh)",
+      "cp": "110 (13d10 + 39)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 18,
+        "cev": 15,
+        "day": 16,
+        "zek": 12,
+        "bil": 15,
+        "kar": 16
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +5, BİL +5, KAR +6"
+        ],
+        [
+          "Beceriler",
+          "Gizlilik +5, Gözdağı +6"
+        ],
+        [
+          "Hasar Direnci",
+          "Nekrotik, Psişik"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 12"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Ormanca"
+        ],
+        [
+          "Zorluk",
+          "6 (2.300 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Kara Talih Halesi",
+          "Liho'nun 9 m içinde olan düşmanlar, doğal 1 veya 2 attıklarında silahlarını düşürür veya yere serilir."
+        ],
+        [
+          "Omuza Yapışma",
+          "Liho yakaladığı bir yaratığın sırtına tırmanabilir; bu durumdayken hedefin tüm saldırı ve yetenek testleri dezavantajlıdır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Liho iki sıska pençe saldırısı yapar."
+        ],
+        [
+          "Sıska Pençe",
+          "Yakın dövüş: isabet +7, 3 m. İsabet: 13 (2d8 + 4) kesici + 7 (2d6) nekrotik hasar."
+        ],
+        [
+          "Uğursuz Nazar (Yenileme 5–6)",
+          "18 m içindeki bir yaratık ZD 15 Bilgelik kurtarma atışı yapar; başarısız olursa 27 (6d8) psişik hasar alır ve 1 dakika boyunca lanetlenir (saldırı ve kurtarma atışlarında 1d4 çıkarır)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "alkonost",
+    "ad": "Alkonost",
+    "mitoloji": "Slav",
+    "cevre": "Deniz ve Su",
+    "ozet": "Sesini duyanlara bütün kederi ve dünyayı unutturan, cennet bahçesinden süzülen kuş gövdeli kadın.",
+    "hikaye": [
+      "17. yüzyıl Rus Azbukovnik yazmalarında ve halk baskılarında (lubok) Alkonost, parlak tüylü bir kuşun gövdesine ve taçlı bir kadının yüzüne sahiptir. Adı, Antik Yunan'daki deniz kuşu Alkyone'den gelir; yumurtalarını kışın kıyıya bırakır ve yedi gün boyunca deniz fırtınasız, sütliman kalır.",
+      "Kız kardeşi Sirin hüzünlü ağıtlar söylerken Alkonost neşeli ve yatıştırıcı ezgiler okur; fakat şarkısına uzun süre kapılan ölümlü, açlığı ve zamanı unutup kıyı kayalarında donakalır."
+    ],
+    "kancalar": [
+      "Fırtınalı kış denizinde yedi günlük olağanüstü bir durgunluk başladı; kaçakçılar bunu fırsat bilip yumurta yuvasını yağmalamak istiyor.",
+      "Bir köyün yarısı sahilden gelen ezgiye kapılıp işini gücünü bıraktı; gülümseyerek denize bakıyorlar ama yemek yemeyi unutuyorlar.",
+      "Bir şifacı, derin kederden aklını yitiren bir prensi iyileştirmek için Alkonost'un tek bir tüyünü ve kısa bir ezgisini arıyor."
+    ],
+    "kaynak": "Rus lubok geleneği ve 17. yüzyıl Azbukovnik derlemeleri; Viktor Vasnetsov (1896).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Alkonost",
+    "istatistik": {
+      "tur": "Orta boy göksel, Nötr İyi",
+      "zs": "14",
+      "cp": "78 (12d8 + 24)",
+      "hiz": "6 m, uçma 18 m",
+      "yetenek": {
+        "guc": 10,
+        "cev": 16,
+        "day": 14,
+        "zek": 14,
+        "bil": 16,
+        "kar": 19
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "BİL +5, KAR +6"
+        ],
+        [
+          "Beceriler",
+          "Gösteri +8, İkna +6, Algı +5"
+        ],
+        [
+          "Hasar Direnci",
+          "Işıldayan, Gök Gürültüsü"
+        ],
+        [
+          "Duyular",
+          "Pasif Algı 15"
+        ],
+        [
+          "Diller",
+          "Göksel, Ortak Dil"
+        ],
+        [
+          "Zorluk",
+          "4 (1.100 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Fırtına Yatıştıran",
+          "Alkonost'un 30 m çevresinde şiddetli rüzgâr ve yağmur diner; deniz araçları devrilmeye karşı avantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Gümüş Pençe",
+          "Yakın dövüş: isabet +5, 1,5 m. İsabet: 10 (2d6 + 3) kesici + 7 (2d6) ışıldayan hasar."
+        ],
+        [
+          "Unutturan Ezgi",
+          "30 m içindeki seçili yaratıklar ZD 14 Bilgelik kurtarma atışı yapar; başarısız olanlar 1 dakika boyunca büyülenir ve savaşmayı bırakıp hayranlıkla dinler (hasar alınca veya tur sonunda kurtarma yinelenir)."
+        ],
+        [
+          "Şafak Çığlığı (Yenileme 5–6)",
+          "9 m koni, ZD 14 Dayanıklılık kurtarma atışı: düşmanlar 21 (6d6) gök gürültüsü hasarı alır; aynı alandaki dostlar korku ve büyülenmiş durumundan kurtulur."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "nuckelavee",
+    "ad": "Nuckelavee",
+    "mitoloji": "Kelt",
+    "cevre": "Deniz ve Su",
+    "ozet": "Derisi olmayan, kara kanlı damarları açıkta parlayan, at ile süvarinin tek gövdede kaynaştığı Orkney deniz iblisi.",
+    "hikaye": [
+      "Orkney Adaları'nın en korkulan varlığı Nuckelavee, Walter Traill Dennison'un 1891 derlemesinde derisiz bir at ve onun sırtından yükselen kolsuz ya da uzun kollu bir insan gövdesinin tek parça birleşimi olarak anlatılır. Kırmızı etleri ve siyah damarları çıplaktır; nefesi ekinleri kurutur, sığırlara veba salar.",
+      "Denizden çıkıp kıyı çiftliklerini kasıp kavursa da tek bir zayıflığı vardır: tatlı akan suya dayanamaz. Peşine düştüğü köylü, bir dereyi ya da çayı geçtiği anda Nuckelavee kıyıda öfkeyle durmak zorunda kalır."
+    ],
+    "kancalar": [
+      "Kıyı köylerinde yosun yakılarak yapılan tuz ocakları çalışmaya başladığından beri ekinler bir gecede kararıyor; yaşlılar dumanın Nuckelavee'yi uyandırdığını söylüyor.",
+      "Adanın tek taş köprüsü selde yıkıldı; gece bastırırken fırtınalı sahilden derisiz bir süvarinin nal sesleri yükseliyor.",
+      "Bir deniz cadısı, Nuckelavee'yi kış uykusuna geri göndermek için tatlı su kaynağını deniz kıyısına yönlendirecek bir hendek kazılmasını istiyor."
+    ],
+    "kaynak": "Walter Traill Dennison, Scottish Antiquary (1891), Orkney Folkloru.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Nuckelavee",
+    "istatistik": {
+      "tur": "Büyük iblis, Kaotik Kötü",
+      "zs": "16 (doğal zırh)",
+      "cp": "142 (15d10 + 60)",
+      "hiz": "15 m, yüzme 15 m",
+      "yetenek": {
+        "guc": 20,
+        "cev": 14,
+        "day": 18,
+        "zek": 10,
+        "bil": 13,
+        "kar": 12
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +8, DAY +7"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Zehir"
+        ],
+        [
+          "Hasar Direnci",
+          "Soğuk, Nekrotik"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Zehirlenmiş"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 11"
+        ],
+        [
+          "Zorluk",
+          "8 (3.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Tatlı Su Zaafı",
+          "Nuckelavee akan tatlı suyun içinden geçemez; tatlı suyla ıslatıldığında (örneğin bir kova veya yağmur büyüsü) 10 (3d6) ışıldayan hasar alır ve hızı 1 tur yarıya iner."
+        ],
+        [
+          "Veba Soluğu",
+          "Nuckelavee'nin 3 m içinde turuna başlayan her canlı ZD 15 Dayanıklılık kurtarma atışı yapmazsa 1 tur zehirlenir."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Nuckelavee bir uzun kol darbesi ve iki toynak saldırısı yapar."
+        ],
+        [
+          "Uzun Kol",
+          "Yakın dövüş: isabet +8, 3 m. İsabet: 14 (2d8 + 5) kesici + 7 (2d6) zehir hasarı."
+        ],
+        [
+          "Toynak",
+          "Yakın dövüş: isabet +8, 1,5 m. İsabet: 12 (2d6 + 5) ezici hasar."
+        ],
+        [
+          "Kıran Nefesi (Yenileme 5–6)",
+          "9 m koni, ZD 15 Dayanıklılık kurtarma atışı: başarısız olanlar 36 (8d8) zehir hasarı alır ve 1 dakika zehirlenir (tur sonunda kurtarma yinelenir); başarılı olanlar yarı hasar alır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "cu-sith",
+    "ad": "Cù-Sìth",
+    "mitoloji": "Kelt",
+    "cevre": "Orman",
+    "ozet": "İskoç Yaylaları'nda sessizce süzülen, koyu yeşil tüylü ve üç kez havlamasıyla ölüm getiren dev peri tazısı.",
+    "hikaye": [
+      "İskoç Gal folklorunda Cù-Sìth, bir dana iriliğinde, koyu yeşil kıvırcık tüylü ve sırtına kıvrılmış uzun kuyruklu bir peri köpeğidir. Koca pençeleri bataklık çamurunda bile çıt çıkarmaz; çoğu zaman peri tepelerinin (sìthean) koruyucusu olarak gezer.",
+      "Avlanırken yalnızca üç kez, kilometrelerce öteden duyulan derin bir sesle havlar. İnanışa göre üçüncü havlamadan önce güvenli bir çatı altına sığınamayan yolcu korkudan can verir; bu yüzden yayla çobanları ilk seste kapıları sürgüler."
+    ],
+    "kancalar": [
+      "Siste yolunu kaybeden kervan ilk derin havlamayı duydu; en yakın taş kulübe on dakika uzakta ve karanlık hızla çöküyor.",
+      "Bir klan şefinin süt annesi ortadan kayboldu; izler yeşil tüylerin takıldığı eski bir peri höyüğüne uzanıyor.",
+      "Yayla avcıları, sürülerine zarar vermeyen ama sınırı geçen yabancıları kovalayan Cù-Sìth ile anlaşma yolunu arıyor."
+    ],
+    "kaynak": "John Gregorson Campbell, Superstitions of the Highlands and Islands of Scotland (1900).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/C%C3%B9-s%C3%ACth",
+    "istatistik": {
+      "tur": "Büyük peri, Tam Nötr",
+      "zs": "14 (doğal zırh)",
+      "cp": "75 (10d10 + 20)",
+      "hiz": "15 m",
+      "yetenek": {
+        "guc": 18,
+        "cev": 16,
+        "day": 15,
+        "zek": 8,
+        "bil": 15,
+        "kar": 12
+      },
+      "satirlar": [
+        [
+          "Beceriler",
+          "Algı +6, Gizlilik +7"
+        ],
+        [
+          "Hasar Direnci",
+          "Psişik"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 16"
+        ],
+        [
+          "Diller",
+          "Ormanca anlar fakat konuşamaz"
+        ],
+        [
+          "Zorluk",
+          "4 (1.100 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Sessiz Adım",
+          "Cù-Sìth doğal arazide ve siste yaptığı Gizlilik testlerinde avantaj alır."
+        ],
+        [
+          "Koku Takibi",
+          "Koku ve işitmeye dayalı Algı testlerinde avantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Cù-Sìth iki ısırık saldırısı yapar."
+        ],
+        [
+          "Isırık",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 13 (2d8 + 4) delici hasar; hedef ZD 14 Güç kurtarma atışı yapmazsa yere serilir."
+        ],
+        [
+          "Üçüncü Havlama (Yenileme 5–6)",
+          "18 m içindeki düşmanlar ZD 14 Bilgelik kurtarma atışı yapar; başarısız olanlar 21 (6d6) psişik hasar alır ve 1 dakika korkar (tur sonunda kurtarma yinelenir)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "redcap",
+    "ad": "Redcap",
+    "mitoloji": "Kelt",
+    "cevre": "Yeraltı ve Harabe",
+    "ozet": "Demir çizmelerle yıkık sınır kulelerinde yaşayan, başlığını kurbanlarının kanıyla ıslak tutan gaddar cin.",
+    "hikaye": [
+      "İskoçya-İngiltere sınırındaki kanlı kule harabelerinde anlatılan Redcap, kırmızı gözlü, uzun dişli ve demir tabanlı çizmeler giyen yaşlı bir cindir. Ağır çizmelerine rağmen insanüstü bir hızla koşar ve elinde uzun bir mızrak ya da kaya taşır.",
+      "Başlığındaki kan kurursa öleceğine inanılır; bu yüzden sığınak arayan gezginleri taş kulelere çekip pusuya düşürür. Fiziksel güçle alt edilmesi güçtür, ancak kutsal bir metin okunduğunda ya da haç gösterildiğinde çığlık atıp dişini bırakarak kaçar."
+    ],
+    "kancalar": [
+      "Yağmurdan kaçan gezginler terk edilmiş bir sınır kulesine girdi; ocakta taze köz ve taş zeminde demir çizme izleri var.",
+      "Eski sınır kalesini onarmaya gelen taş ustaları her gece taşlanıyor; ustabaşı, kulede bir Redcap yuvalandığından emin.",
+      "Bir gezginin çaldığı gümüş kutsal kitap, kuledeki Redcap'i uzak tutan tek şeydi ve şimdi kitap kayıp."
+    ],
+    "kaynak": "Walter Scott, Minstrelsy of the Scottish Border (1802); John Leyden, İskoç Sınır Folkloru.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Redcap",
+    "istatistik": {
+      "tur": "Küçük peri, Kaotik Kötü",
+      "zs": "14 (doğal zırh)",
+      "cp": "52 (8d6 + 24)",
+      "hiz": "9 m",
+      "yetenek": {
+        "guc": 18,
+        "cev": 13,
+        "day": 16,
+        "zek": 10,
+        "bil": 12,
+        "kar": 9
+      },
+      "satirlar": [
+        [
+          "Beceriler",
+          "Atletizm +6, Algı +3"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 13"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Ormanca"
+        ],
+        [
+          "Zorluk",
+          "3 (700 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Ağır Demir Çizmeler",
+          "Gizlilik testlerinde dezavantaj alır; ancak yere serilmeye veya itilmeye karşı kurtarma atışlarında avantajlıdır."
+        ],
+        [
+          "Kızıl Başlık",
+          "Redcap 3 gün boyunca başlığını taze kana bulamazsa zayıflar ve her gün 1 seviye yorgunluk kazanır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Redcap orak veya mızrağıyla iki saldırı yapar."
+        ],
+        [
+          "Paslı Orak",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 11 (2d6 + 4) kesici hasar."
+        ],
+        [
+          "Demir Çizme Tekmesi",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 15 (2d10 + 4) ezici hasar; hedef ZD 14 Güç kurtarma atışı yapmazsa yere serilir."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "fomorian",
+    "ad": "Fomorian",
+    "mitoloji": "Kelt",
+    "cevre": "Deniz ve Su",
+    "ozet": "İrlanda'nın ilk çağlarında sisli denizlerden gelip Tuatha Dé Danann ile savaşan, tek gözlü veya biçimsiz kadim dev.",
+    "hikaye": [
+      "Lebor Gabála Érenn ve İkinci Magh Tuired Savaşı anlatılarında Fomorianlar (Fomóiri), İrlanda'nın yabanıl, kaotik deniz devleridir. Kimi tek kollu, kimi tek bacaklı, kimi de keçi başlı betimlenir; en ünlüsü, tek gözü açıldığında orduları yakan Kötü Gözlü Balor'dur.",
+      "Tuatha Dé Danann'ın zanaat ve ışık düzenine karşı Fomorianlar, kıyı kalelerinden haraç toplar, sis ve fırtınayı silah olarak kullanır. Yenilseler de kuzeyin kayalık adalarında ve derin mağaralarda izleri sürer."
+    ],
+    "kancalar": [
+      "Kuzey adalarından gelen sisli uzun gemiler her sonbahar kıyı kasabasından buğday ve gümüş haracı alıyor; bu yıl haracı vermeyen köyü bir Fomorian akıncısı bastı.",
+      "Yeraltındaki deniz mağarasında tek gözlü bir Fomorian şefi, kayıp bir Tuatha Dé Danann mızrağını saklıyor.",
+      "Bir kâhin, yaklaşan güneş tutulmasında Fomorianların eski cam kulelerinden yeniden çıkacağını öngörüyor."
+    ],
+    "kaynak": "Lebor Gabála Érenn (İrlanda İstila Kitabı); Cath Maige Tuired (Magh Tuired Savaşı).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Fomorians",
+    "istatistik": {
+      "tur": "Devasa dev, Kaotik Kötü",
+      "zs": "15 (doğal zırh)",
+      "cp": "149 (13d12 + 65)",
+      "hiz": "9 m, yüzme 9 m",
+      "yetenek": {
+        "guc": 23,
+        "cev": 10,
+        "day": 20,
+        "zek": 10,
+        "bil": 14,
+        "kar": 9
+      },
+      "satirlar": [
+        [
+          "Beceriler",
+          "Algı +8, Gizlilik +3"
+        ],
+        [
+          "Hasar Direnci",
+          "Soğuk"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 18"
+        ],
+        [
+          "Diller",
+          "Devce, Ormanca"
+        ],
+        [
+          "Zorluk",
+          "8 (3.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Sis Denizinin Oğlu",
+          "Yoğun sis ve yağmur Fomorian'ın görüşünü engellemez."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Fomorian iki büyük sopa saldırısı yapar veya bir sopa ile bir Kötü Göz kullanır."
+        ],
+        [
+          "Büyük Sopa",
+          "Yakın dövüş: isabet +9, 4,5 m. İsabet: 19 (3d8 + 6) ezici hasar."
+        ],
+        [
+          "Kötü Göz",
+          "18 m içinde gördüğü bir yaratık ZD 15 Karizma kurtarma atışı yapar; başarısız olursa 27 (6d8) psişik hasar alır ve 1 tur hızı yarıya inip saldırılarda dezavantaj yaşar (başarılıysa yarı hasar)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "leprechaun",
+    "ad": "Leprikon",
+    "mitoloji": "Kelt",
+    "cevre": "Orman",
+    "ozet": "Tek bir kundurayı sonsuza dek onaran, keskin zekâlı ve üç dilek pazarlığında ustalaşmış İrlanda peri zanaatkârı.",
+    "hikaye": [
+      "Orta Çağ İrlanda metni Echtra Fergusa maic Léti'den başlayıp 19. yüzyıl derlemelerine uzanan Leprikon (leipreachán), yeşil ya da eski anlatılarda kırmızı ceketli, küçük boylu bir peri kunduracısıdır. Çalılıkların arasında ince çekiç sesiyle tanınır.",
+      "Göz teması kesilmediği sürece kaçamaz; yakalanırsa özgürlüğü karşılığında gizli altın küpünü göstermeyi ya da üç dilek vermeyi teklif eder. Ancak söz oyunlarında ustadır ve dikkati bir an dağılan avcıyı eli boş bırakır."
+    ],
+    "kancalar": [
+      "Orman kenarında ince bir çekiç tıkırtısı duyuluyor; bir köylü, tarlasının sınır taşını çalan Leprikon'u yakalamak için yardım istiyor.",
+      "Bir soylunun elindeki altın sikkeler ertesi sabah kuru meşe yaprağına dönüştü; izler eski bir peri kunduracısına çıkıyor.",
+      "Leprikon, çalınan gümüş kundura çekicini geri getirenlere bataklıktaki gizli geçidin haritasını çizeceğine söz verdi."
+    ],
+    "kaynak": "Echtra Fergusa maic Léti; William Butler Yeats, Fairy and Folk Tales of the Irish Peasantry (1888).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Leprechaun",
+    "istatistik": {
+      "tur": "Küçük peri, Kaotik Nötr",
+      "zs": "14",
+      "cp": "27 (6d6 + 6)",
+      "hiz": "9 m",
+      "yetenek": {
+        "guc": 8,
+        "cev": 18,
+        "day": 12,
+        "zek": 15,
+        "bil": 14,
+        "kar": 16
+      },
+      "satirlar": [
+        [
+          "Beceriler",
+          "Aldatma +5, El Çabukluğu +6, Gizlilik +6"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 18 m, Pasif Algı 12"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Ormanca"
+        ],
+        [
+          "Zorluk",
+          "1 (200 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Göz Teması Bağlayıcısı",
+          "Bir yaratık Leprikon'u yakalayıp gözünü üzerinden ayırmadığı sürece Leprikon Sisli Adım kullanamaz; bakış 1 an bile kayarsa anında ışınlanabilir."
+        ],
+        [
+          "Büyü Direnci",
+          "Büyülere karşı kurtarma atışlarında avantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Kundura Çekici",
+          "Yakın dövüş: isabet +6, 1,5 m. İsabet: 7 (1d6 + 4) ezici hasar."
+        ],
+        [
+          "Yaprak Altını (1/Gün)",
+          "9 m içindeki bir yaratığın önüne parlayan bir kese altın yanılsaması atar; hedef ZD 13 Bilgelik kurtarma atışı yapmazsa tepkisini kaybeder ve bakışını keseye çevirir."
+        ],
+        [
+          "Sisli Adım (Yenileme 5–6)",
+          "Göz teması altında değilse 9 m içindeki gördüğü boş bir alana ışınlanır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "seri-ve-hurri",
+    "ad": "Şeri ve Hurri",
+    "mitoloji": "Anadolu",
+    "cevre": "Dağ ve Geçit",
+    "ozet": "Hitit fırtına tanrısı Tarhunna'nın savaş arabasını çeken, \"Gün\" ve \"Gece\" adlı iki kutsal gök boğası.",
+    "hikaye": [
+      "Hattuşa çivi yazılı tabletlerinde ve Yazılıkaya kaya tapınağının kabartmalarında Şeri (\"Gün\") ile Hurri (\"Gece\"), Fırtına Tanrısı Teşub/Tarhunna'nın yanında duran iki kutsal boğadır. Tanrının gök arabasını dağ zirvelerinin üzerinde çeker, ölümlülerin yakarışlarını ona iletirler.",
+      "Hitit dualarında yalnızca gök gürültüsünün taşıyıcıları değil, aynı zamanda dağ geçitlerinde yolunu yitiren elçilerin koruyucusu olarak anılırlar; öfkelendiklerinde ise boynuzlarından şimşek çakar."
+    ],
+    "kancalar": [
+      "İki dağ kenti arasındaki yüksek geçit kara bulutlarla kapandı; kayalıkta parlayan iki tunç boynuz, barış yemini bozulan elçilerin geçişine izin vermiyor.",
+      "Eski bir Hitit sunağından çalınan boğa biçimli riton (içki kabı) yüzünden yaylada her gece gök gürültüsü kopuyor.",
+      "Fırtına mevsiminde kutsal bir boğanın izini süren rahip, kayıp tabletin saklandığı mağarayı bulmak için gruptan yardım istiyor."
+    ],
+    "kaynak": "Hitit çivi yazılı metinleri (CTH 345, Ullikummi Şarkısı); Yazılıkaya kaya kabartmaları.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Seri_and_Hurri",
+    "istatistik": {
+      "tur": "Büyük göksel, Kuralcı Nötr",
+      "zs": "16 (doğal zırh)",
+      "cp": "114 (12d10 + 48)",
+      "hiz": "15 m, uçma 12 m (fırtınada)",
+      "yetenek": {
+        "guc": 21,
+        "cev": 12,
+        "day": 18,
+        "zek": 11,
+        "bil": 15,
+        "kar": 14
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "GÜÇ +8, DAY +7, BİL +5"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Yıldırım, Gök Gürültüsü"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 12"
+        ],
+        [
+          "Diller",
+          "Göksel, Ortak Dil anlar"
+        ],
+        [
+          "Zorluk",
+          "6 (2.300 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Gök Hücumu",
+          "Boğa en az 6 m düz koşup boynuzla vurursa 14 (4d6) ek yıldırım hasarı verir ve hedef ZD 16 Güç kurtarma atışı yapmazsa yere serilir."
+        ],
+        [
+          "İkiz Bağ",
+          "Şeri ve Hurri birlikte savaşıyorsa birbirlerinin 9 m içindeyken kurtarma atışlarında avantaj alırlar."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Bir boynuz ve bir toynak saldırısı yapar."
+        ],
+        [
+          "Yıldırım Boynuzu",
+          "Yakın dövüş: isabet +8, 1,5 m. İsabet: 14 (2d8 + 5) delici + 7 (2d6) yıldırım hasarı."
+        ],
+        [
+          "Toynak",
+          "Yakın dövüş: isabet +8, 1,5 m. İsabet: 12 (2d6 + 5) ezici hasar."
+        ],
+        [
+          "Gök Kükremesi (Yenileme 5–6)",
+          "9 m yarıçapındaki düşmanlar ZD 15 Dayanıklılık kurtarma atışı yapar; başarısız olanlar 27 (6d8) gök gürültüsü hasarı alır ve 3 m itilir."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "agdistis",
+    "ad": "Agdistis",
+    "mitoloji": "Anadolu",
+    "cevre": "Dağ",
+    "ozet": "Frigya'nın Agdos kayasından doğan, dağların yabanıl öfkesini ve badem ağacının doğurganlığını taşıyan kadim dağ ruhu.",
+    "hikaye": [
+      "Pausanias ve Arnobius'un aktardığı Frigya söylencesinde Agdistis, Pessinus yakınlarındaki Agdos kayasından doğan, hem eril hem dişil gücü tek bedende toplayan dizginsiz bir dağ varlığıdır. Yabanıl taşkınlığı tanrıları bile ürkütür.",
+      "Dionysos bir pınarı şaraba çevirerek onu uyutur ve gücünü bağlar; dökülen kanından ilk badem ağacı (bazı anlatılarda nar) yeşerir. Pessinus ve Batı Anadolu yazıtlarında Agdistis, dağların ve kutsal koruların korkulan koruyucusu olarak anılır."
+    ],
+    "kancalar": [
+      "Frigya yaylasındaki eski badem korusunu kesen taş ocağı işçileri garip bir coşku nöbetine tutuldu; dağdan davul sesleri geliyor.",
+      "Bir gezgin, kurumuş bir dağ pınarından şarap aktığını gördü; gece o pınardan içenler Agdistis'in rüyasına kapılıyor.",
+      "Kaya tapınağının mühürlü odasında eski bir Frigya yazıtı bulundu; yazıtı yüksek sesle okuyan rahip dağın ruhunu uyandırdı."
+    ],
+    "kaynak": "Pausanias, Yunanistan'ın Tasviri (VII.17.10–12); Arnobius, Adversus Nationes (V.5–7).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Agdistis",
+    "istatistik": {
+      "tur": "Büyük peri, Kaotik Nötr",
+      "zs": "16 (doğal zırh)",
+      "cp": "136 (16d10 + 48)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 20,
+        "cev": 14,
+        "day": 17,
+        "zek": 12,
+        "bil": 16,
+        "kar": 18
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "DAY +6, BİL +6, KAR +7"
+        ],
+        [
+          "Beceriler",
+          "Doğa +4, Algı +6, Gözdağı +7"
+        ],
+        [
+          "Hasar Direnci",
+          "Ezici, Delici, Kesici (büyülü olmayan)"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Büyülenmiş, Korkmuş"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 16"
+        ],
+        [
+          "Diller",
+          "Ortak Dil, Ormanca, Toprak Dili"
+        ],
+        [
+          "Zorluk",
+          "7 (2.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Şarap Pınarı Zaafı",
+          "Zehirli veya sarhoş edici içkilere karşı kurtarma atışlarında dezavantaj alır."
+        ],
+        [
+          "Kaya Kökü",
+          "Doğal kaya veya dağ toprağı üzerindeyken yere serilemez ve zorla hareket ettirilemez."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Agdistis iki kaya yumruğu saldırısı yapar."
+        ],
+        [
+          "Kaya Yumruğu",
+          "Yakın dövüş: isabet +8, 3 m. İsabet: 16 (2d10 + 5) ezici hasar."
+        ],
+        [
+          "Yabanıl Coşku (Yenileme 5–6)",
+          "18 m içindeki düşmanlar ZD 15 Bilgelik kurtarma atışı yapar; başarısız olanlar 21 (6d6) psişik hasar alır ve 1 tur boyunca en yakınındaki canlıya saldırmak zorunda kalır."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "resheph",
+    "ad": "Reşef",
+    "mitoloji": "Kenan",
+    "cevre": "Çöl ve Vaha",
+    "ozet": "Ugarit tabletlerinde oklarıyla salgın getiren ve aynı zamanda kapıları salgından koruyan ateşli savaş ve veba tanrısı.",
+    "hikaye": [
+      "Kenan, Ugarit ve Fenike yazıtlarında Reşef (\"Alev\" veya \"Yıldırım\"), elinde yay ve ok, başında ceylan boynuzlu başlıkla betimlenen savaş ve salgın tanrısıdır. Güneş tanrıçası Şapaş'ın akşam battığı yeraltı kapısının bekçisi sayılır.",
+      "Kral Keret destanında ailesinin bir kısmını Reşef'in okları alır; fakat Karatepe çift dilli yazıtında olduğu gibi, adak sunulan kentlerde aynı oklar bu kez hastalığı surlardan uzak tutan bir kalkan işlevi görür."
+    ],
+    "kancalar": [
+      "Kervan kentine gizemli bir ateşli hastalık indi; hekimler, sur kapısındaki eski Reşef kabartmasının yüzünün kazındığını fark etti.",
+      "Çöl harabesinde ceylan boynuzlu bir tunç heykel bulundu; heykelin ok kılıfından alınan tek bir ok, dokunduğu suyu kaynatıyor.",
+      "Bir tarikat, düşman kaleye veba yaymak için gün batımında Reşef'in kapı duasını tersinden okumaya hazırlanıyor."
+    ],
+    "kaynak": "Ugarit tabletleri (KTU 1.14, 1.78, 1.82); Karatepe Fenike-Luvi çift dilli yazıtı.",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Resheph",
+    "istatistik": {
+      "tur": "Büyük göksel, Kuralcı Nötr",
+      "zs": "17 (tunç zırh)",
+      "cp": "161 (17d10 + 68)",
+      "hiz": "12 m",
+      "yetenek": {
+        "guc": 19,
+        "cev": 18,
+        "day": 18,
+        "zek": 14,
+        "bil": 16,
+        "kar": 17
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "ÇEV +8, DAY +8, BİL +7"
+        ],
+        [
+          "Beceriler",
+          "Algı +7, Gözdağı +7"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Ateş, Zehir"
+        ],
+        [
+          "Durum Bağışıklığı",
+          "Zehirlenmiş, Hastalıklı"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 17"
+        ],
+        [
+          "Diller",
+          "Göksel, Ortak Dil"
+        ],
+        [
+          "Zorluk",
+          "9 (5.000 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Kapı Bekçisi",
+          "Reşef bir geçidi veya kapıyı korumaya yemin ettiğinde, oradan geçmeye çalışan düşmanlara karşı saldırılarda avantaj alır."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Reşef iki Ateş Oku veya iki Tunç Mızrak saldırısı yapar."
+        ],
+        [
+          "Tunç Mızrak",
+          "Yakın dövüş: isabet +8, 3 m. İsabet: 13 (2d8 + 4) delici + 9 (2d8) ateş hasarı."
+        ],
+        [
+          "Ateş ve Salgın Oku",
+          "Menzilli silah saldırısı: isabet +8, 45/180 m. İsabet: 13 (2d8 + 4) delici + 11 (2d10) ateş hasarı ve hedef ZD 16 Dayanıklılık kurtarma atışı yapmazsa 1 dakika zehirlenir."
+        ],
+        [
+          "Kızıl Ok Yağmuru (Yenileme 5–6)",
+          "36 m içinde 6 m yarıçaplı alana ateş okları yağar; ZD 16 Çeviklik kurtarma atışı, başarısız olanlar 35 (10d6) ateş hasarı alır (başarılıysa yarısı)."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "kothar-wa-khasis",
+    "ad": "Kothar-wa-Khasis",
+    "mitoloji": "Kenan",
+    "cevre": "Deniz ve Su",
+    "ozet": "Ugarit mitolojisinin usta demircisi, büyücüsü ve mimarı; Baal'a sarayını kuran ve Yam'ı deviren gürzleri döven zanaatkâr.",
+    "hikaye": [
+      "Adı \"Hünerli ve Bilge\" anlamına gelen Kothar-wa-Khasis, Ugarit'in Baal Döngüsü'nde hem Mısır'ın Memfis kentinde hem de Girit (Kaftor) adasında ocağı bulunan efsanevi zanaatkârdır. Baal, deniz tanrısı Yam ile çarpışmadan önce ona \"Kovucu\" (Yagrush) ve \"Sürücü\" (Aymur) adlı iki büyülü gürz döver; bu silahlar sahibinin elinden kartal gibi fırlayıp hedefi kendiliğinden bulur.",
+      "Baal'ın sedir ve gümüşten sarayını inşa eden de, kahraman Akhat'ın eşsiz yayını yapan da odur. Savaşçı değil, aklın ve sanatın temsilcisidir; ancak ocağına göz dikenlere karşı kendi dövdüğü hareketli silahları salar."
+    ],
+    "kancalar": [
+      "Eski bir kıyı atölyesinde iki adlandırılmış tunç gürz bulundu; adlarını bilmeden tutanların elinden kurtulup duvarlara çarpıyorlar.",
+      "Bir kuşatma öncesi kent ustaları, yıkılan sur kapısını bir gecede onaracak efsanevi planı Kothar'ın takipçilerinden istemek zorunda.",
+      "Bir koleksiyoncu, Akhat'ın kayıp yayının kırık parçasını buldu; onu yeniden birleştirebilecek tek ocak deniz aşırı bir mağarada yanıyor."
+    ],
+    "kaynak": "Ugarit Baal Döngüsü (KTU 1.2 IV, 1.4 V–VII) ve Akhat Destanı (KTU 1.17).",
+    "kaynakUrl": "https://en.wikipedia.org/wiki/Kothar-wa-Khasis",
+    "istatistik": {
+      "tur": "Orta boy göksel, Kuralcı Nötr",
+      "zs": "17 (büyülü tunç önlük)",
+      "cp": "119 (14d8 + 56)",
+      "hiz": "9 m",
+      "yetenek": {
+        "guc": 18,
+        "cev": 14,
+        "day": 18,
+        "zek": 21,
+        "bil": 16,
+        "kar": 15
+      },
+      "satirlar": [
+        [
+          "Kurtarma Atışları",
+          "DAY +7, ZEK +8, BİL +6"
+        ],
+        [
+          "Beceriler",
+          "Gizem +8, Tarih +8, İnceleme +8"
+        ],
+        [
+          "Hasar Bağışıklığı",
+          "Ateş"
+        ],
+        [
+          "Duyular",
+          "Karanlık görüş 36 m, Pasif Algı 13"
+        ],
+        [
+          "Diller",
+          "Tüm diller"
+        ],
+        [
+          "Zorluk",
+          "7 (2.900 TP)"
+        ]
+      ],
+      "ozellikler": [
+        [
+          "Büyülü Zanaatkâr",
+          "Kothar'ın yaptığı tüm silah saldırıları büyülü sayılır; yapılara ve mekanik yaratıklara çift hasar verir."
+        ],
+        [
+          "İsimli Silahlar",
+          "Kothar'ın fırlattığı gürzler saldırıdan sonra anında eline geri uçar."
+        ]
+      ],
+      "eylemler": [
+        [
+          "Çoklu Saldırı",
+          "Kothar iki Aymur veya Yagrush saldırısı yapar."
+        ],
+        [
+          "Yagrush (Kovucu Gürz)",
+          "Yakın veya menzilli (18 m): isabet +8. İsabet: 15 (2d8 + 6) ezici hasar ve hedef ZD 16 Güç kurtarma atışı yapmazsa 4,5 m geri itilir."
+        ],
+        [
+          "Aymur (Sürücü Gürz)",
+          "Yakın veya menzilli (18 m): isabet +8. İsabet: 15 (2d8 + 6) ezici + 7 (2d6) gök gürültüsü hasarı ve hedef ZD 16 Dayanıklılık kurtarma atışı yapmazsa yere serilir."
+        ],
+        [
+          "Ocak Kıvılcımı (Yenileme 5–6)",
+          "9 m koni biçiminde kor ve erimiş tunç püskürtür; ZD 16 Çeviklik kurtarma atışı, başarısız olanlar 28 (8d6) ateş hasarı alır (başarılıysa yarısı)."
+        ]
+      ]
+    }
   }
 ]
