@@ -1,35 +1,86 @@
 import assert from 'node:assert/strict';
-import { ALIGNMENTLAR, SINIFLAR, SORULAR, sonucHesapla, kodCoz, uyumHesapla, paylasimMetni, aiPromptUret } from '../assets/tools/kisilik-testi.js';
+import {
+  EKSENLER, ROLLER, YONELIMLER, ALIGNMENTLAR, SINIFLAR, SORULAR,
+  sonucHesapla, kodCoz, uyumHesapla, paylasimMetni, aiPromptUret,
+} from '../assets/tools/kisilik-testi.js';
+import { monteCarloCalistir } from './monte-carlo-kisilik.mjs';
 
+// 1. Yapısal doğrulamalar
 assert.equal(Object.keys(SINIFLAR).length, 12, '12 D&D 5e sınıfı olmalı');
-assert.equal(Object.keys(ALIGNMENTLAR).length, 9, '9 alignment olmalı');
-assert.equal(SORULAR.length, 10, '10 senaryo sorusu olmalı');
+assert.equal(Object.keys(YONELIMLER).length, 9, '9 yönelim olmalı');
+assert.equal(ALIGNMENTLAR, YONELIMLER, 'ALIGNMENTLAR geriye dönük takma adı korunmalı');
+assert.equal(EKSENLER.length, 6, '6 davranış ekseni olmalı');
+assert.ok(SORULAR.length >= 16 && SORULAR.length <= 20, `16-20 arası soru olmalı, bulunan: ${SORULAR.length}`);
 
 for (const s of Object.values(SINIFLAR)) {
   assert.equal(s.altSiniflar.length, 2, `${s.id} için 2 alt sınıf olmalı`);
   assert.ok(s.guclu.length >= 2 && s.kor.length >= 2, `${s.id} güçlü ve kör noktalar`);
+  assert.ok(ROLLER[s.rol], `${s.id} geçerli bir parti rolüne sahip olmalı`);
+  for (const e of EKSENLER) {
+    assert.equal(typeof s.vektor?.[e.id], 'number', `${s.id}.vektor.${e.id} sayısal olmalı`);
+  }
 }
+
 for (const q of SORULAR) {
   assert.equal(q.secenekler.length, 4, `${q.id} 4 seçenek içermeli`);
+  for (const sec of q.secenekler) {
+    assert.ok(sec.metin && sec.tepki, `${q.id} seçenek metni ve tepkisi dolu olmalı`);
+    assert.ok(sec.v && typeof sec.duzen === 'number' && typeof sec.etik === 'number', `${q.id} eksen ve yönelim ağırlıkları eksiksiz olmalı`);
+  }
 }
 
-// Tüm 0. seçenekler / tüm 3. seçenekler deterministik geçerli sonuç üretmeli
-const r0 = sonucHesapla(Array(10).fill(0));
-const r3 = sonucHesapla(Array(10).fill(3));
-assert.ok(r0.sinif && r0.altSinif && r0.alignment);
-assert.ok(r3.sinif && r3.altSinif && r3.alignment);
+// 2. Deterministik uç yanıtlar, güven yüzdesi ve eksen skorları
+const r0 = sonucHesapla(Array(SORULAR.length).fill(0));
+const r3 = sonucHesapla(Array(SORULAR.length).fill(3));
+assert.ok(r0.sinif && r0.altSinif && r0.yonelim && r0.partiRolu);
+assert.ok(r3.sinif && r3.altSinif && r3.yonelim && r3.partiRolu);
 assert.notEqual(r0.kod, r3.kod, 'farklı cevaplar farklı profil üretmeli');
+assert.ok(r0.guven >= 45 && r0.guven <= 98, `güven yüzdesi aralıkta olmalı: ${r0.guven}`);
+assert.ok(r0.duzenSkor >= -100 && r0.duzenSkor <= 100, 'düzen skoru [-100, 100]');
+assert.ok(r0.etikSkor >= -100 && r0.etikSkor <= 100, 'etik skoru [-100, 100]');
+for (const e of EKSENLER) {
+  const y = r0.eksenler[e.id];
+  assert.ok(y >= 0 && y <= 100, `eksen ${e.id} 0-100 aralığında olmalı`);
+}
 
-// Kod çözme ve arkadaş uyumu
+// 3. Kod çözme (yeni 5 parçalı + eski 3 parçalı geriye dönük format)
 const cozulen = kodCoz(r0.kod);
-assert.ok(cozulen && cozulen.sinif.id === r0.sinif.id && cozulen.alignment.kod === r0.alignment.kod);
+assert.ok(cozulen && cozulen.sinif.id === r0.sinif.id && cozulen.yonelim.kod === r0.yonelim.kod);
+assert.equal(cozulen.duzenSkor, r0.duzenSkor);
+assert.equal(cozulen.etikSkor, r0.etikSkor);
+
+const eskiFormat = kodCoz('paladin-0-lg');
+assert.ok(eskiFormat && eskiFormat.sinif.id === 'paladin' && eskiFormat.yonelim.kod === 'lg');
 assert.equal(kodCoz('gecersiz-9-xx'), null);
 
+// 4. Arkadaş uyumu
 const uyum = uyumHesapla(r0, r3);
-assert.ok(uyum && uyum.etiket && uyum.anlasma && uyum.tamamlama && uyum.surtusme);
+assert.ok(uyum && uyum.etiket && uyum.anlasma && uyum.tamamlama && uyum.surtusme && uyum.masaNotu);
+assert.ok(uyum.puan >= 25 && uyum.puan <= 98, `uyum puanı aralıkta olmalı: ${uyum.puan}`);
+assert.ok(uyum.rolUyumu >= 0 && uyum.etikUyumu >= 0 && uyum.taktikDenge >= 0);
 
-// Paylaşım metni ve AI prompt
-assert.ok(paylasimMetni(r0, 'https://rpgcommunity.live/araclar/kisilik-testi/?k=' + r0.kod).includes(r0.sinif.ad));
-assert.ok(aiPromptUret(r0).includes(r0.altSinif.ad) && aiPromptUret(r0).includes(r0.alignment.en));
+// 5. Paylaşım metni ve AI prompt
+const paylas = paylasimMetni(r0, 'https://rpgcommunity.live/araclar/kisilik-testi/?k=' + r0.kod);
+assert.ok(paylas.includes(r0.sinif.ad) && paylas.includes(r0.yonelim.ad));
+const prompt = aiPromptUret(r0);
+assert.ok(prompt.includes(r0.altSinif.ad) && prompt.includes(r0.yonelim.en) && prompt.includes(r0.partiRolu.ad));
 
-console.log('kisilik-testi testleri geçti (12 sınıf, 24 alt sınıf, 9 alignment, 10 senaryo)');
+// 6. Monte Carlo regresyon testi (10.000 rastgele + 12 sınıf + 9 yönelim arketipi)
+const mc = monteCarloCalistir(10000, 20261207);
+
+for (const [sid, adet] of Object.entries(mc.sinifSayac)) {
+  const oran = (adet / mc.n) * 100;
+  assert.ok(oran >= 4.0 && oran <= 14.0, `Sınıf dağılımı bozuldu: ${sid} = %${oran.toFixed(2)} (beklenen %4–%14)`);
+  assert.ok(mc.sinifArketip[sid].eslesti, `Sınıf arketipi ulaşılamaz: ${sid} -> ${mc.sinifArketip[sid].sonuc}`);
+}
+
+for (const [kod, adet] of Object.entries(mc.yonelimSayac)) {
+  const oran = (adet / mc.n) * 100;
+  assert.ok(oran >= 5.0 && oran <= 18.0, `Yönelim dağılımı bozuldu: ${kod} = %${oran.toFixed(2)} (beklenen %5–%18)`);
+  assert.ok(mc.yonelimArketip[kod].eslesti, `Yönelim arketipi ulaşılamaz: ${kod} -> ${mc.yonelimArketip[kod].sonuc}`);
+}
+
+const alt0Oran = (mc.altSayac[0] / mc.n) * 100;
+assert.ok(alt0Oran >= 35 && alt0Oran <= 65, `Alt sınıf dengesi bozuldu: alt0 = %${alt0Oran.toFixed(1)}`);
+
+console.log(`kisilik-testi testleri geçti (12 sınıf, 24 alt sınıf, 9 yönelim, ${SORULAR.length} senaryo, 10.000 Monte Carlo dengeli)`);
