@@ -27,7 +27,7 @@ const BUYULU = [
   { ad: 'Alev Rünü', tetik: 'Mühürlü kapıya şifresiz dokunulduğunda 4,5 m yarıçapta patlar.', ipucu: 'Kapı eşiğinde neredeyse silik kızıl tebeşir çizgileri parlar (Büyü Algılama ile belirgin).', sifirlama: 'Şafakta yenilenir (24 saat)', kurtarma: 'ÇEV', tur: 'ateş', cozum: 'Büyü Bozma (Dispel Magic) veya Arkana testiyle rün çizgisi bozulur.' },
   { ad: 'Dondurucu Sis Mührü', tetik: 'Oda kapısı kapanınca havalandırmadan soğuk buhar yayılır.', ipucu: 'Kapı menteşelerinde mevsimsiz kırağı birikmiştir.', sifirlama: 'Her tur aktif (kristal kırılana dek)', kurtarma: 'DAY', tur: 'soğuk', cozum: 'Köşedeki mavi kristal kırılır (ZS 13, 15 CP) veya kapı kilidi açılır.' },
   { ad: 'Yıldırım Sütunu', tetik: 'Metal zırhlı biri iki sütun arasından geçtiğinde boşalır.', ipucu: 'Sütun başlıklarında bakır teller ve havada ozon kokusu vardır.', sifirlama: 'Otomatik (1 tur şarj)', kurtarma: 'ÇEV', tur: 'yıldırım', cozum: 'Sütun tabanındaki topraklama zinciri birleştirilir veya metal çıkarılır.' },
-  { ad: 'Gölge Fısıltısı', tetik: 'Sunaktaki nesne yerinden oynatılınca zihne baskı kurar.', ipucu: 'Odanın gölgeleri meşale yönünün tersine doğru uzar.', sifirlama: 'Sürekli (nesne geri konana dek)', kurtarma: 'BİL', tur: 'psişik', cozum: 'Nesne yerine konur veya kulaklar tıkanıp rün silinir.' },
+  { ad: 'Gölge Uğultusu', tetik: 'Sunaktaki nesne yerinden oynatılınca zihne baskı kurar.', ipucu: 'Odanın gölgeleri meşale yönünün tersine doğru uzar.', sifirlama: 'Sürekli (nesne geri konana dek)', kurtarma: 'BİL', tur: 'psişik', cozum: 'Nesne yerine konur veya kulaklar tıkanıp rün silinir.' },
 ];
 
 const BILMECELER = [

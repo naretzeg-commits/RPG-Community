@@ -971,7 +971,7 @@ export const EK_SENARYOLAR = {
     sahneler: {
       giris: {
         id: 'giris', adimNo: 1, atmosfer: 'sis',
-        gorsel: '../../img/sanat/yusufacar-anomaly-house.jpg', gorselAlt: 'Fırtınalı Karadeniz kayalığında taş deniz feneri',
+        gorsel: '../../img/arac/ambiyans.jpg', gorselAlt: 'Fırtınalı Karadeniz kayalığında taş deniz feneri',
         baslik: '1. Sahne — 1926, Karadeniz\'de Sönen Fener (d100)',
         metin: '1926 sonbaharı, 23:15. Üç gündür ışık vermeyen taş deniz fenerine sandalla çıktın. Demir kapı rüzgârda ağır ağır çarpıyor; içeriden tuzlu yosun, pas ve ıslak kâğıt kokusu geliyor. Aşağıdan boğuk, ritmik bir tunç çan vuruyor. d100\'de beceri değerinin ALTINDA atmalısın.',
         gmGiris: 'Bekçi odasına mı çıkacaksın, iskeledeki telsiz kulübesine mi uğrayacaksın, yoksa doğrudan mahzene mi ineceksin?',
@@ -1014,7 +1014,7 @@ export const EK_SENARYOLAR = {
       },
       oda: {
         id: 'oda', adimNo: 2, atmosfer: 'mesale',
-        gorsel: '../../img/sanat/yusufacar-anomaly-house.jpg', gorselAlt: 'Fener bekçisinin masası ve seyir defteri',
+        gorsel: '../../img/arac/ambiyans.jpg', gorselAlt: 'Fener bekçisinin masası ve seyir defteri',
         baslik: '2. Sahne — Bekçinin Seyir Defteri ve Gaz Deposu',
         metin: 'Masada mürekkebi dağılmış bir seyir defteri, cızırtılı bir telsiz ve duvara tebeşirle çizilmiş sekiz köşeli bir şema var. Yan dolapta yedek gaz yağı bidonları duruyor; aşağıdan su şıpırtısı yükseliyor.',
         gmGiris: 'Defteri okuyup mührü mü çözeceksin, telsizden vapuru mu öğreneceksin, yoksa fener yakıtını mı alacaksın?',
@@ -1335,7 +1335,7 @@ export const EK_SENARYOLAR = {
       son_bedelli: {
         id: 'son_bedelli', adimNo: 5, bitis: true,
         sonTip: 'Bedelli Zafer · Kırık Fener', sonUnvan: 'Yaralı Tanık',
-        atmosfer: 'sis', gorsel: '../../img/sanat/yusufacar-anomaly-house.jpg', gorselAlt: 'Hasarlı taş deniz feneri',
+        atmosfer: 'sis', gorsel: '../../img/arac/ambiyans.jpg', gorselAlt: 'Hasarlı taş deniz feneri',
         baslik: 'Yolcular Kurtuldu — Fener Sustu',
         metin: 'Vapur kayalıklardan sıyrılıp limana vardı ama fenerin kubbesi ve temeli ağır hasar aldı. Sahil teknesi seni alırken tuzlu rüzgârda hâlâ başın dönüyor.',
         gmGiris: 'Kozmik korkuda kurtuluş çoğu zaman ağır bir bedelle gelir.',
@@ -1344,7 +1344,7 @@ export const EK_SENARYOLAR = {
       son_can: {
         id: 'son_can', adimNo: 5, bitis: true,
         sonTip: 'Açık Son · Su Altındaki Çan', sonUnvan: 'Çanı Duyan',
-        atmosfer: 'sis', gorsel: '../../img/sanat/yusufacar-anomaly-house.jpg', gorselAlt: 'Sisli deniz feneri',
+        atmosfer: 'sis', gorsel: '../../img/arac/ambiyans.jpg', gorselAlt: 'Sisli deniz feneri',
         baslik: 'Vapur Kurtuldu — Ama Çan Hâlâ Çalıyor',
         metin: 'Yolcular sağ salim limana vardı. Fakat fenerden ayrılırken rüzgârın arasında hâlâ su altından gelen o ritmik tunç vuruşunu duyuyorsun — ve artık uyuyunca da duyacaksın.',
         gmGiris: 'Klasik kozmik korku açık sonu: kurtuldun ama bildiğini unutamıyorsun.',
@@ -1371,7 +1371,7 @@ export const EK_SENARYOLAR = {
     sahneler: {
       giris: {
         id: 'giris', adimNo: 1, atmosfer: 'yagmur',
-        gorsel: '../../img/sanat/yusufacar-vampir-kalesi.jpg', gorselAlt: 'Yağmurlu gece Beyoğlu ara sokağı',
+        gorsel: '../../img/arac/senaryolar.jpg', gorselAlt: 'Yağmurlu gece Beyoğlu ara sokağı',
         baslik: '1. Sahne — Beyoğlu, 02:30: Kırılan Maske (Vampire d10)',
         metin: 'Yağmur asfaltı parlatıyor. Telefonun titreşiyor: ölümlü bir foto muhabiri eski bir Beyoğlu kulübünde Maskeli Balo\'yu (Masquerade) bozacak kareyi çekmiş. Şafak üç saat sonra. d10 havuzunda 6+ başarıdır; kırmızı Açlık Zarları içindeki Canavarı dürter.',
         gmGiris: 'Arka servisten mi süzüleceksin, ön kapıdan VIP salona mı gireceksin, yoksa sokağı mı tarayacaksın?',
@@ -1736,7 +1736,7 @@ export const EK_SENARYOLAR = {
       son_canavar: {
         id: 'son_canavar', adimNo: 5, bitis: true,
         sonTip: 'Karanlık Zafer · Uyanan Canavar', sonUnvan: 'Kanlı Şafak',
-        atmosfer: 'yagmur', gorsel: '../../img/sanat/yusufacar-vampir-kalesi.jpg', gorselAlt: 'Karanlık gece silueti',
+        atmosfer: 'yagmur', gorsel: '../../img/arac/senaryolar.jpg', gorselAlt: 'Karanlık gece silueti',
         baslik: 'Kıl Payı Kurtuluş — Canavar Kontrolü Aldı',
         metin: 'Sığınağa vardın ama bu gece ağır iz bıraktı. Açlık artık bastırılamıyor; yarın gece Beyoğlu\'nda adını duyanlar sokağını değiştirecek.',
         gmGiris: 'İnsanlık ve Açlık dengesi her gecenin gerçek sınavıdır.',
@@ -1754,7 +1754,7 @@ export const EK_SENARYOLAR = {
       son_yenilgi: {
         id: 'son_yenilgi', adimNo: 5, bitis: true,
         sonTip: 'Yenilgi · Şafak Yaktı', sonUnvan: 'Küle Dönen',
-        atmosfer: 'yagmur', gorsel: '../../img/sanat/yusufacar-vampir-kalesi.jpg', gorselAlt: 'Karanlık gece',
+        atmosfer: 'yagmur', gorsel: '../../img/arac/senaryolar.jpg', gorselAlt: 'Karanlık gece',
         baslik: 'Kontrolü Kaybettin — Gece Kapandı',
         metin: 'İnsanlığın ve direncin tükendi; şafak çizgisi belirirken rakip elçinin adamları kartı alıp seni karanlık bir bodruma kilitledi.',
         gmGiris: 'Geri Al ile dönüp daha temkinli bir hamle seçebilirsin.',

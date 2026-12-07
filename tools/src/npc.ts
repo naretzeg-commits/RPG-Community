@@ -202,7 +202,7 @@ export const NPC_5E_ROLES: NpcRoleTemplate[] = [
     ],
     traits: [
       'Büyü Odaklanması: Konsantrasyon testlerinde Avantaj.',
-      'Gizemli Kütüphane: Kadim rün ve tılsımlar konusunda ansiklopedik bilgi.',
+      'Gizemli Kütüphane: Eski rün ve tılsımlar konusunda ansiklopedik bilgi.',
     ],
     lootPool: ['Büyü kitabı (Spellbook)', 'Kristal odak küresi', 'Spell Scroll (2. Seviye) & 4d10 gp'],
   },
@@ -427,7 +427,7 @@ const APPEARANCES = [
 
 const MANNERISMS = [
   'Konuşurken sürekli bir gümüş sikkeyi parmaklarının arasında çevirir.',
-  'Cümlelere başlamadan önce kısık sesle etrafı süzer ve fısıldar.',
+  'Cümlelere başlamadan önce kısık sesle etrafı süzer ve mırıldanır.',
   'Her sohbete eski bir atasözü veya destan dizesi sıkıştırır.',
   'Sinirlendiğinde masaya ritmik şekilde parmaklarıyla vurur.',
   'Yabancılara hep takma isimler takar ve gür bir kahkaha atar.',
@@ -798,7 +798,7 @@ export function generateDnd5eNpc(opts: Partial<NpcGeneratorOptions> = {}): Gener
     appearance: pick(APPEARANCES),
     mannerism: pick(MANNERISMS),
     temperament: `Sakinken ${pick(['sıcakkanlı', 'mesafeli', 'alaycı', 'sabırlı', 'meraklı', 'resmî', 'neşe dolu', 'ketum'])}, stresliyken ${pick(['aşırı korumacı', 'titiz ve sert', 'panikleyen', 'şüpheci', 'soğukkanlı ve sessiz', 'fevri', 'pazarlıkçı', 'inatçı'])}.`,
-    voice: pick(['Boğuk ve yavaş konuşur, cümle sonlarını yutar.', 'Hızlı, enerjik ve el kol hareketleriyle konuşur.', 'Fısıldar gibi alçak sesle ama net telaffuzla konuşur.', 'Derin, otoriter ve tok bir sesi vardır.', 'Sürekli eski deyimler ve atasözleri kullanır.', 'Resmî, mesafeli ve ölçülmüş kelimeler seçer.', 'Konuşurken sık sık hafifçe öksürür veya boğazını temizler.', 'Şakacı, alaycı tonla ama gözleri hep tetikte konuşur.']),
+    voice: pick(['Boğuk ve yavaş konuşur, cümle sonlarını yutar.', 'Hızlı, enerjik ve el kol hareketleriyle konuşur.', 'Mırıldanır gibi alçak sesle ama net telaffuzla konuşur.', 'Derin, otoriter ve tok bir sesi vardır.', 'Sürekli eski deyimler ve atasözleri kullanır.', 'Resmî, mesafeli ve ölçülmüş kelimeler seçer.', 'Konuşurken sık sık hafifçe öksürür veya boğazını temizler.', 'Şakacı, alaycı tonla ama gözleri hep tetikte konuşur.']),
     motivation,
     bond,
     flaw,
@@ -825,6 +825,6 @@ export function rerollNpcTrait(field: 'appearance' | 'mannerism' | 'temperament'
     const p = TAGGED_HOOKS.filter((x) => x.tags.includes(archetype));
     return (p.length ? pick(p) : pick(TAGGED_HOOKS)).text;
   }
-  if (field === 'voice') return pick(['Boğuk ve yavaş konuşur, cümle sonlarını yutar.', 'Hızlı, enerjik ve el kol hareketleriyle konuşur.', 'Fısıldar gibi alçak sesle ama net telaffuzla konuşur.', 'Derin, otoriter ve tok bir sesi vardır.', 'Sürekli eski deyimler ve atasözleri kullanır.', 'Resmî, mesafeli ve ölçülmüş kelimeler seçer.', 'Konuşurken sık sık hafifçe öksürür veya boğazını temizler.', 'Şakacı, alaycı tonla ama gözleri hep tetikte konuşur.']);
+  if (field === 'voice') return pick(['Boğuk ve yavaş konuşur, cümle sonlarını yutar.', 'Hızlı, enerjik ve el kol hareketleriyle konuşur.', 'Mırıldanır gibi alçak sesle ama net telaffuzla konuşur.', 'Derin, otoriter ve tok bir sesi vardır.', 'Sürekli eski deyimler ve atasözleri kullanır.', 'Resmî, mesafeli ve ölçülmüş kelimeler seçer.', 'Konuşurken sık sık hafifçe öksürür veya boğazını temizler.', 'Şakacı, alaycı tonla ama gözleri hep tetikte konuşur.']);
   return `Sakinken ${pick(['sıcakkanlı', 'mesafeli', 'alaycı', 'sabırlı', 'meraklı', 'resmî', 'neşe dolu', 'ketum'])}, stresliyken ${pick(['aşırı korumacı', 'titiz ve sert', 'panikleyen', 'şüpheci', 'soğukkanlı ve sessiz', 'fevri', 'pazarlıkçı', 'inatçı'])}.`;
 }

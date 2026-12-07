@@ -1400,3 +1400,22 @@ footer.closing:not(:has(.closing__cta)) > .wrap { height: auto; display: block; 
 .benzer-kart b { font: 500 1.125rem/1.25 var(--font-display); }
 .benzer-kart__zorluk { justify-self: start; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); font: 600 .75rem/1.6 var(--font-mono); }
 .benzer-kart__ozet { color: var(--muted); font-size: var(--t-small, .875rem); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---- A4 Baskı / Yazdırma Cilası (Tüm araçlar, statblock'lar ve senaryo kitapçıkları) ---- */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: #fff !important; color: #111 !important; font-size: 10.5pt; line-height: 1.45; }
+  header, footer, .nav, .site-header, .site-footer, .btn-row, .icindekiler-bar, .motif-ayrac,
+  .detay-bar, #kl-dal-hap, #profil-bar, #kul-form, .skip-link, nav[aria-label] { display: none !important; }
+  main, .wrap, .section, .page-top { padding: 0 !important; margin: 0 !important; max-width: 100% !important; width: 100% !important; }
+  .grid { display: block !important; }
+  .statblock, .ui-panel, .rapor, .detay-bolum, .kulup, .sn-kart {
+    background: #fff !important; color: #111 !important; border: 1px solid #bbb !important;
+    box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; margin-bottom: 10pt;
+  }
+  .muted, .t-small { color: #333 !important; }
+  a { color: #111 !important; text-decoration: none !important; }
+  img { max-width: 100% !important; break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #999 !important; padding: 4pt 6pt !important; color: #111 !important; background: #fff !important; }
+}

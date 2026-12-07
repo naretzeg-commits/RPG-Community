@@ -35,8 +35,8 @@ const HAVUZ = {
   },
   elf: {
     ad: ['Aelar', 'Caelia', 'Elowen', 'Faelar', 'Galin', 'Lia', 'Lirael', 'Naeris', 'Sariel', 'Sylvar', 'Theren', 'Vaela', 'Yelena', 'Zephira'],
-    lakap: ['Aydalı', 'Yıldızizi', 'Yaprakfısıltı', 'Gümüşyay', 'Şafakgöz', 'Söğütgölge', 'Rüzgârşarkı', 'Berraksu'],
-    mekanOn: ['Ayışığı', 'Gümüş', 'Söğüt', 'Zümrüt', 'Yıldız', 'Kristal', 'Fısıltı', 'Çiy'],
+    lakap: ['Aydalı', 'Yıldızizi', 'Yaprakhışırtı', 'Gümüşyay', 'Şafakgöz', 'Söğütgölge', 'Rüzgârşarkı', 'Berraksu'],
+    mekanOn: ['Ayışığı', 'Gümüş', 'Söğüt', 'Zümrüt', 'Yıldız', 'Kristal', 'Hışırtı', 'Çiy'],
     mekanAd: ['Kemerli Köşk', 'Yaprak Salonu', 'Pınar Bahçesi', 'Kule', 'Gölge Kıyısı', 'Şarkı Avlusu'],
     yer: ['Elenor Korusu', 'Ayvadisi', 'Söğütlü Doruk', 'Gümüşpınar', 'Yıldızsınırı', 'Zümrüt Kıyı'],
   },

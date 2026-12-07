@@ -24,7 +24,7 @@ export const ROLLER = ['Oyuncu', 'Oyun Yöneticisi (GM)', 'Hem Oyuncu Hem GM', '
 export const SISTEMLER = ['D&D 5e', 'Pathfinder 2e', 'Call of Cthulhu', 'Vampire V5', 'Fate Condensed', 'Cairn (OSR)', 'Text RP'];
 const UNVANLAR = [
   'Han Yolcusu', 'Çırak Maceracı', 'Kâşif', 'Zindan Rehberi', 'Kıdemli Maceracı',
-  'Usta Anlatıcı', 'Efsanevi Kahraman', 'Diyar Koruyucusu', 'Kadim Bilge', 'Masa Efsanesi',
+  'Usta Anlatıcı', 'Efsanevi Kahraman', 'Diyar Koruyucusu', 'Eski Bilge', 'Masa Efsanesi',
 ];
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -111,9 +111,9 @@ export const AVATARLAR = [
   { id: 'img/sanat/vexmoor-hilal.jpg', ad: 'Hilal Muhafızı (Vexmoor)' },
   { id: 'img/sanat/vexmoor-portre.jpg', ad: 'Kızıl Gözlü Portre (Vexmoor)' },
   { id: 'img/sanat/vexmoor-balik.png', ad: 'Kızıl Balık (Vexmoor)' },
-  { id: 'img/sanat/yusufacar-sovalye.jpg', ad: 'Şövalye (Yusuf Açar)' },
-  { id: 'img/sanat/yusufacar-zirh.jpg', ad: 'Savaşçı (Yusuf Açar)' },
-  { id: 'img/sanat/yusufacar-demon.jpg', ad: 'Büyübağlı (Yusuf Açar)' },
+  { id: 'img/arac/hosgeldin.jpg', ad: 'Şövalye (Edmund Blair Leighton)' },
+  { id: 'img/arac/canta.jpg', ad: 'Zırhlı Savaşçı (Francesco Noletti)' },
+  { id: 'img/arac/kriz.jpg', ad: 'Fırtına Kâhini (John Martin)' },
 ];
 
 export function profilOku() {

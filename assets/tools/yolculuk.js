@@ -52,7 +52,7 @@ const OLAYLAR = {
   'Kıyı ve Deniz': [
     { baslik: 'Karaya vurmuş sandık', sahne: 'Sabah gelgiti yosunlu bir sedir sandığı kumsala atmış. Kilidi paslı ama kapağında bilinmeyen bir liman mührü var.', secenek: 'Kilidi aç (ZD 12 El Çabukluğu) veya yakın limana bildir.', tehlike: 'Orta' },
     { baslik: 'Fener bekçisinin işareti', sahne: 'Kayalık burundaki fener gündüz vakti iki kez yanıp söner: denizciler arasında bu, yardım veya uyarı çağrısıdır.', secenek: 'Kayalıklara tırman ya da tekneyle yanaş.', tehlike: 'Orta' },
-    { baslik: 'Balıkçıların fısıltısı', sahne: 'Ağlarını onaran balıkçılar, son üç gecedir açıkta fener gibi parlayan bir gölge gördüklerini ve o koya girmediklerini anlatır.', secenek: 'Koya yönel veya haritada işaretle.', tehlike: 'Yüksek' },
+    { baslik: 'Balıkçıların uğultusu', sahne: 'Ağlarını onaran balıkçılar, son üç gecedir açıkta fener gibi parlayan bir gölge gördüklerini ve o koya girmediklerini anlatır.', secenek: 'Koya yönel veya haritada işaretle.', tehlike: 'Yüksek' },
     { baslik: 'Tuzlu mağara', sahne: 'Sular çekilince ortaya çıkan kıyı mağarasında eski bir gemi enkazının kaburgaları görünür.', secenek: 'Sular yükselmeden (1 saat) hızla ara.', tehlike: 'Yüksek' },
   ],
 };

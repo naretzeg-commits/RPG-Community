@@ -371,7 +371,7 @@ function sistemDonusturucuKur() {
       sonKopyaMetin = `**${ad}** — Fate Condensed\nYüksek Kavram: ${ad} (${tur})\nYönler: ${ekYon}\nZirve +${tepe} · Stres ${stres} · Sonuçlar: ${kosul}\nDublör: ${dublor}`;
       return `
         <p style="margin:0;"><b>${esc(ad)}</b> · Fate Condensed Uyarlaması</p>
-        <p style="margin:0;"><b>Yüksek Kavram:</b> ${esc(ad)} (${esc(tur || 'Kadim Varlık')})<br><b>Ek Yönler:</b> ${esc(ekYon)}</p>
+        <p style="margin:0;"><b>Yüksek Kavram:</b> ${esc(ad)} (${esc(tur || 'Eski Varlık')})<br><b>Ek Yönler:</b> ${esc(ekYon)}</p>
         <div class="hz-conv__grid">
           <div class="hz-conv__kutu"><b>+${tepe}</b><span>Zirve Yetenek</span></div>
           <div class="hz-conv__kutu"><b>+${tepe - 1} / +${Math.max(1, tepe - 2)}</b><span>İkincil</span></div>

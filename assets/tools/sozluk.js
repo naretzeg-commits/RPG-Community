@@ -37,7 +37,7 @@ export const SOZLUK = [
   // Beceriler (18 SRD becerisi)
   { en: 'Acrobatics', tr: 'Akrobasi', kat: 'Beceriler', aciklama: 'ÇEV — Denge kurma, takla, dar yüzeyde yürüme.' },
   { en: 'Animal Handling', tr: 'Hayvan İdaresi', kat: 'Beceriler', aciklama: 'BİL — Binek veya evcil hayvanı sakinleştirme ve yönlendirme.' },
-  { en: 'Arcana', tr: 'Büyü İlmi', kat: 'Beceriler', aciklama: 'ZEK — Büyüler, büyülü eşyalar ve kadim simgeler hakkında bilgi.' },
+  { en: 'Arcana', tr: 'Büyü İlmi', kat: 'Beceriler', aciklama: 'ZEK — Büyüler, büyülü eşyalar ve eski simgeler hakkında bilgi.' },
   { en: 'Athletics', tr: 'Atletizm', kat: 'Beceriler', aciklama: 'GÜÇ — Tırmanma, yüzme, zıplama ve kavrama.' },
   { en: 'Deception', tr: 'Aldatma', kat: 'Beceriler', aciklama: 'KAR — Yalan söyleme, kılık değiştirme veya gerçeği gizleme.' },
   { en: 'History', tr: 'Tarih', kat: 'Beceriler', aciklama: 'ZEK — Eski krallıklar, savaşlar ve efsaneleri hatırlama.' },

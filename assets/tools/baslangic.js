@@ -150,7 +150,7 @@ export const ORNEK_MACERA = {
     {
       ad: '1. Kar Altındaki Han (30 dk)',
       yer: 'Yol hanı',
-      metin: 'Tipide yol kenarındaki hana sığınan karakterler, hancının çırağının odunluktan dönmediğini öğrenir. Eşikte kül rengi izler ve soğuk bir fısıltı vardır (ZD 11 Araştırma veya Hayatta Kalma ile izler kilere gider).',
+      metin: 'Tipide yol kenarındaki hana sığınan karakterler, hancının çırağının odunluktan dönmediğini öğrenir. Eşikte kül rengi izler ve soğuk bir hışırtı vardır (ZD 11 Araştırma veya Hayatta Kalma ile izler kilere gider).',
     },
     {
       ad: '2. Karanlık Kiler (45 dk)',

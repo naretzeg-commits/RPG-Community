@@ -45,7 +45,7 @@ export const CAS2 = {
       'Varışlarından birkaç gün sonra ilk araştırma ekibi **Kızıl Keşiş Ağacı\'nı** ve meyvesinin mucizevi iyileştirme gücünü keşfetti. Ağacı daha kolay hasat etmek için nehri **[C9](#cn-c9)** bölgesinde bir barajla kapattılar. Meyve toplandıktan sonra yarasalar ağaçtaki yuvalarından kaçıp **[C6](#cn-c6)** bölgesine sığındı ve Olm\'lar çok acıktı. Bazıları Boru Solucanı etiyle beslenmeye başladı ve bu, içlerindeki uykuda yatan etçil dürtüyü uyandırdı. Bu arada **Yüce Okutman Geteli** Boru Solucanı etini yedikten sonra delirdi, yerel mağara kaşifi **Jhel-Fries** ise **[C10b](#cn-c10b)** odasına kapanmış durumda.',
     ] },
     { baslik: 'Bekçi bilgileri: Dokuzlar Düzeni', icerik: [
-      'Tüccarlardan, bilginlerden ve çok güçlülerden oluşan bir birlik. Amaçlarına, geniş servetlerine ve geniş bir casus ağına dayanarak ulaşırlar. Asıl odakları **Kapılar (Gates)** olarak adlandırılan geçitlerin keşfi, tanımlanması ve düzenlenmesidir. **Kadim eşyaların (Relics)** **Köklere (Roots)** derinden bağlı olduğuna inanırlar ve ikisiyle ilgili bilgiye cömertçe öderler.',
+      'Tüccarlardan, bilginlerden ve çok güçlülerden oluşan bir birlik. Amaçlarına, geniş servetlerine ve geniş bir casus ağına dayanarak ulaşırlar. Asıl odakları **Kapılar (Gates)** olarak adlandırılan geçitlerin keşfi, tanımlanması ve düzenlenmesidir. **Eski eşyaların (Relics)** **Köklere (Roots)** derinden bağlı olduğuna inanırlar ve ikisiyle ilgili bilgiye cömertçe öderler.',
     ] },
     { baslik: 'Bekçi bilgileri: Keşif ekibi', icerik: [[
       '**Yüce Okutman Geteli**: Bir Yazıcı (Scrivener). En iyi gününde bile kibirli. **_SAĞ_**.',

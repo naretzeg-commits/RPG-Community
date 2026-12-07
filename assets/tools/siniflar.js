@@ -75,7 +75,7 @@ export const SINIFLAR = [
   },
   {
     slug: 'buyubagli', karakterId: 'antlasmaci', en: 'Warlock', tr: 'Büyübağlı', rol: 'Büyücü', canZari: 'd8', ana: 'Karizma', kurtarma: 'BİL, KAR', zirh: 'Hafif zırh', gorsel: 'kara-buyucu.jpg',
-    ozet: 'Kısa dinlenmede yenilenen büyü yuvaları, Esrarengiz Işın ve kadim bir varlıkla yapılan anlaşma.',
+    ozet: 'Kısa dinlenmede yenilenen büyü yuvaları, Esrarengiz Işın ve eski bir varlıkla yapılan anlaşma.',
     kime: 'Karanlık/gizemli hikâye ve kısa dinlenmede yenilenen büyü isteyenlere.',
     ozellikler: ['1. Seviye — Öte Dünya Hamisi (SRD: İblis) & Antlaşma Büyüsü: Büyü yuvaların kısa dinlenmede yenilenir.', '1. Seviye — Esrarengiz Işın (Eldritch Blast): Güçlü ve güvenilir temel büyü saldırısı.', '2. Seviye — Esrarengiz Çağrılar (Invocations): Büyülerini kalıcı pasif güçlerle özelleştirme.'],
     ipuclari: ['Az büyü yuvan var diye çekinme; kısa dinlenme aldığında hepsi en yüksek seviyeden geri gelir.', 'Haminle yaptığın anlaşma GM için harika bir rol yapma ve hikâye kancasıdır.'],

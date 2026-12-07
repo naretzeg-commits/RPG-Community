@@ -67,7 +67,7 @@ export const BALANCED_5E_LOOT_POOL: LootTemplate[] = [
   { name: 'Vorpal Sword', category: 'item', description: '+3 kesici silah; doğal 20 zarında kritik + efsanevi kesme etkisi (Legendary).', weight: 8, minTier: 4, maxTier: 4 },
   { name: 'Ring of Regeneration', category: 'item', description: 'Her 10 dakikada 1d6 HP yeniler ve kopan uzuvları onarır (Very Rare).', weight: 9, minTier: 4, maxTier: 4 },
   { name: 'Spell Scroll: Wish / True Resurrection (Lv 9)', category: 'scroll', description: 'Tek kullanımlık 9. seviye efsanevi büyü parşömeni.', weight: 8, minTier: 4, maxTier: 4 },
-  { name: 'Kadim Ejderha Taç Mücevheri (5.000 gp)', category: 'trinket', description: 'Krallık hazinelerine denk kadim elmas ve altın işlemeli taç parçası.', weight: 10, minTier: 4, maxTier: 4 },
+  { name: 'Eski Ejderha Taç Mücevheri (5.000 gp)', category: 'trinket', description: 'Krallık hazinelerine denk eski elmas ve altın işlemeli taç parçası.', weight: 10, minTier: 4, maxTier: 4 },
 ];
 
 const randInt = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;

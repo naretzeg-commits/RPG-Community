@@ -93,7 +93,7 @@ function konusanBul(senId, sId, sisId) {
   }
   if (sisId === 'd100') {
     if (sId === 'giris') return { ad: 'Anlatıcı', rol: '1926 · Karadeniz', img: '../../img/portre/npc-anlatici.jpg' };
-    return { ad: 'Fenerin Fısıltısı', rol: 'Bilinmeyen', img: '../../img/pd/kara-buyucu.jpg' };
+    return { ad: 'Fenerin Uğultusu', rol: 'Bilinmeyen', img: '../../img/pd/kara-buyucu.jpg' };
   }
   if (sisId === 'pf2e') return { ad: sId === 'catisma' ? 'Pusu Lideri' : 'Kervan Rehberi', rol: 'Demir Köprü', img: sId === 'catisma' ? '../../img/pd/barbar.jpg' : '../../img/pd/korucu.jpg' };
   if (sisId === 'fate') return { ad: sId === 'giris' ? 'Antik Saatçi' : 'Pelerinli Hırsız', rol: 'Galata', img: sId === 'giris' ? '../../img/portre/npc-hanci.jpg' : '../../img/pd/duzenbaz.jpg' };
@@ -146,13 +146,13 @@ document.addEventListener('keydown', (e) => {
 
 const SANATCI_ATIF = {
   'kis-hani': ['Adriaen van Ostade', 'https://commons.wikimedia.org/wiki/File:Adriaen_van_Ostade_015.jpg'],
-  'kayip-muhur': ['Yusuf Açar (@yusufacart)', 'https://www.instagram.com/p/C7MEhWrKy9V/'],
+  'kayip-muhur': ['Kamu Malı / Müze Arşivi', 'https://commons.wikimedia.org/'],
   kizkalesi: ['Arnold Böcklin', 'https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Die_Toteninsel_V_(Museum_der_bildenden_K%C3%BCnste_Leipzig).jpg'],
-  bozkir: ['Yusuf Açar (@yusufacart)', 'https://www.instagram.com/p/C2moWTYKopd/'],
+  bozkir: ['Kamu Malı / Müze Arşivi', 'https://commons.wikimedia.org/'],
   'pf2e-kopru': ['Carl Blechen', 'https://commons.wikimedia.org/wiki/File:Carl_Blechen_-_Bau_der_Teufelsbr%C3%BCcke_(1833).jpg'],
   'fate-galata': ['NuancedReality (DeviantArt)', 'https://www.deviantart.com/nuancedreality/art/The-Clockwork-Citadel-1276718073'],
-  'cthulhu-fener': ['Yusuf Açar (@yusufacart)', 'https://www.instagram.com/p/C_GJKfEqVRn/'],
-  'vampire-beyoglu': ['Yusuf Açar (@yusufacart)', 'https://www.instagram.com/p/C5GHkJzKEgj/'],
+  'cthulhu-fener': ['Kamu Malı / Müze Arşivi', 'https://commons.wikimedia.org/'],
+  'vampire-beyoglu': ['Kamu Malı / Müze Arşivi', 'https://commons.wikimedia.org/'],
 };
 
 const KESIF_NOKTALARI = {

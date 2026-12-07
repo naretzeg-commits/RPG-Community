@@ -9,7 +9,7 @@ const GECMISLER = ['Simyacı çırağı', 'Kervan koruyucusu', 'Oduncu', 'Tuz to
 const SILAHLAR = ['Hançer (d6)', 'Mızrak (d8, iri)', 'El baltası (d6)', 'Uzun kılıç (d8)', 'Kısa yay (d6, iri)', 'Demir topuz (d6)'];
 const ZIRHLAR = ['Zırhsız (0 Zırh)', 'Yün ceket (1 Zırh)', 'Zincir gömlek (2 Zırh, iri)', 'Deri yelek ve kalkan (2 Zırh)'];
 const ESYALAR = ['Meşale (3 adet)', '15 m halat', 'Tebeşir ve mum', 'Demir levye', 'Kuru kumanya (3 gün)', 'Şifalı ot kesesi', 'Çelik ayna', 'Büyük çuval', 'Çakmaktaşı ve kav', 'Düdük'];
-const OZELLIKLER = ['Yüzünde eski bir yara izi var', 'Hep fısıldayarak konuşur', 'Sol elinde gümüş bir yüzük taşır', 'Yüksek yerlerden çekinir', 'Karanlıkta şarkı mırıldanır', 'Not defterini yanından ayırmaz'];
+const OZELLIKLER = ['Yüzünde eski bir yara izi var', 'Hep alçak sesle söyleyerek konuşur', 'Sol elinde gümüş bir yüzük taşır', 'Yüksek yerlerden çekinir', 'Karanlıkta şarkı mırıldanır', 'Not defterini yanından ayırmaz'];
 
 const d = (n, rng) => Math.floor(rng() * n) + 1;
 const roll3d6 = (rng) => d(6, rng) + d(6, rng) + d(6, rng);

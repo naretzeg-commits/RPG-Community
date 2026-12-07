@@ -42,7 +42,7 @@ const OLCEK_PROFIL = {
     ekonomi: ['Balıkçılık, gemi onarımı ve deniz ticareti', 'Baharat, ipek ve gümrük transit ticareti'],
     yapilar: ['Kıyı Feneri ve Tersane İskelesi', 'Lonca Deposu ve Tartı Evi', 'Yabancı Kaptanlar Hanı ve Çarşı', 'Gümrük Kulesi ve Karantina İskelesi', 'Eski Hamam ve Denizciler Pazarı'],
     gerilim: ['Kervan ve liman vergisi iki katına çıktı; kaptanlar yük boşaltmayı durdurdu.', 'Gece sisinde rıhtıma yanaşan işaretsiz tekneler muhafızları alarma geçirdi.'],
-    kancalar: ['Limana yanaşan geminin kaptanı, kargodaki bir sandığın kendiliğinden açıldığını fısıldıyor.', 'Tersane ustası, batık bir kadırgadan çıkarılan mühürlü pusulayı inceleyecek uzman arıyor.'],
+    kancalar: ['Limana yanaşan geminin kaptanı, kargodaki bir sandığın kendiliğinden açıldığını mırıldanıyor.', 'Tersane ustası, batık bir kadırgadan çıkarılan mühürlü pusulayı inceleyecek uzman arıyor.'],
   },
 };
 

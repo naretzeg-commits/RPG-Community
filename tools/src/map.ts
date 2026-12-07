@@ -220,7 +220,7 @@ const ROOM_ROLES: { role: DungeonRoomRole; label: string }[] = [
   { role: 'treasure', label: 'Hazine Odası' },
   { role: 'armory', label: 'Cephanelik' },
   { role: 'storage', label: 'Kiler & Mahzen' },
-  { role: 'crypt', label: 'Kadim Kripta' },
+  { role: 'crypt', label: 'Eski Kripta' },
 ];
 
 /* ================= 2D VALUE NOISE & FBM ORGANİK DOKU MOTORU ================= */
@@ -2890,7 +2890,7 @@ function drawDungeon(
     const cy = ry + rh / 2;
 
     if (rm.role === 'ritual') {
-      // Kadim rünlü ayin çemberi
+      // Eski rünlü ayin çemberi
       const rad = Math.min(rw, rh) * 0.34;
       ctx.save();
       const rg = ctx.createRadialGradient(cx, cy, 4, cx, cy, rad * 1.3);
@@ -3803,7 +3803,7 @@ function drawForest(
         drawPillar(ctx, px + Math.cos(a) * gr, py + Math.sin(a) * gr, 12 * sf);
         if (i % 2 === 0) drawTorch(ctx, px + Math.cos(a) * gr, py + Math.sin(a) * gr, 58);
       }
-      drawLabel(ctx, 'Kadim Druid Çemberi', px, py + gr + 20, '#6ee7b7');
+      drawLabel(ctx, 'Eski Druid Çemberi', px, py + gr + 20, '#6ee7b7');
       blockZone(px, py, gr + 32);
       recordChestSpot(px + gr * 0.52, py - 10, 'Druid Kalıntı Sandığı');
     } else if (type === 'bandit_cave') {

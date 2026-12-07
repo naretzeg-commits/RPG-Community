@@ -203,7 +203,7 @@ const TEMA_HAVUZ = {
       'Eski şövalye salonunda sesli yankı veren taş karolar; doğru taşlara basmak (ZD {zd} Algı/Akrobasi) ok tuzağını susturur.',
     ],
     oda3: [
-      'Haydutların rehin tuttuğu kervan kâtibi, kalede geceleri gerçek bir ruhun dolaştığını ve haydutların da korktuğunu fısıldar.',
+      'Haydutların rehin tuttuğu kervan kâtibi, kalede geceleri gerçek bir ruhun dolaştığını ve haydutların da korktuğunu mırıldanır.',
       'Silah deposu sandıklarının altında kalenin eski sahibine ait gizli bir günlük ve kuleye çıkan dar merdiven keşfedilir.',
     ],
     oda4: [

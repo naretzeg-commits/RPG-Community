@@ -48,7 +48,7 @@ const HANCILAR = [
 ];
 
 const MUDAVIMLER = [
-  ['Yorgun Kervancı', 'Çizmeleri çamurlu, haritasına gizlice not alıyor.', 'Kuzey geçidinde son iki gündür garip ateşler görüldüğünü fısıldıyor.'],
+  ['Yorgun Kervancı', 'Çizmeleri çamurlu, haritasına gizlice not alıyor.', 'Kuzey geçidinde son iki gündür garip ateşler görüldüğünü mırıldanıyor.'],
   ['Emekli Muhafız', 'Köşe masada tek başına oturuyor, kapıya sırtını dönmüyor.', 'Şehir bekçilerinin gece devriyesini yarıya indirdiğini söylüyor.'],
   ['Gezgin Ozan', 'Sazının teli kopuk, içki karşılığı eski türküler söylüyor.', 'Yakındaki eski değirmende geceleri ışık yandığını iddia ediyor.'],
   ['Ketum Tüccar', 'Mühürlü bir deri çantayı kucağından ayırmıyor.', 'Güvenilir iki eskort arıyor ama rotayı henüz açıklamıyor.'],

@@ -39,7 +39,7 @@ const TABLO = {
   yaban: [
     ['Mavi Kıvılcım Yağmuru', '6 metre çevredeki tüm meşaleler ve fenerler mavi alevle parlar; 1 dakika boyunca loş ışık parlak olur.', 'Hafif', '1 dakika', 15],
     ['Hafif Yerçekimi', '1 tur boyunca zıplama mesafen iki katına çıkar; düşme hasarı yarılanır.', 'Taktiksel', '1 tur', 14],
-    ['Görünmez Yankı', 'Söylediğin her cümle 1 dakika boyunca 1 saniye gecikmeli fısıltı gibi yankılanır.', 'Hafif', '1 dakika', 16],
+    ['Görünmez Yankı', 'Söylediğin her cümle 1 dakika boyunca 1 saniye gecikmeli hışırtı gibi çınlar.', 'Hafif', '1 dakika', 16],
     ['Canlandırıcı Dalga', 'Kendin ve 3 m içindeki bir müttefik 1d6 geçici can puanı kazanır.', 'Taktiksel', 'Geçici CP', 13],
     ['Kısa Sis Bulutu', 'Ayaklarının dibinde 3 m yarıçaplı yoğun sis oluşur (2 tur sürer).', 'Taktiksel', '2 tur', 14],
     ['Rastgele Işınlanma', 'İstediğin 4,5 metre içindeki boş bir kareye anında ışınlanırsın.', 'Ağır', 'Anlık', 10],

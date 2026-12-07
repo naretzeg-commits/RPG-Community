@@ -485,9 +485,9 @@ export const SORULAR = [
   {
     id: 'antik-vadi',
     sahne: 'Sahne 7 · Antik Sütunlar',
-    gorsel: '../../img/sanat/yusufacar-yaratilis-sutunlari.jpg',
-    sanatci: 'Yusuf Açar (@yusufacart)',
-    sanatciUrl: 'https://www.instagram.com/yusufacart/',
+    gorsel: '../../img/arac/evren.jpg',
+    sanatci: 'Kamu Malı / Müze Arşivi',
+    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Erzak azaldı. Önünde iki rota var: dört günlük güvenli kervan yolu, ya da bir günlük ama kimsenin dönmediği antik vadi.',
     secenekler: [
       {
@@ -519,9 +519,9 @@ export const SORULAR = [
   {
     id: 'seytan-gecidi',
     sahne: 'Sahne 8 · Şeytan Geçidi',
-    gorsel: '../../img/sanat/yusufacar-devil-passage.jpg',
-    sanatci: 'Yusuf Açar (@yusufacart)',
-    sanatciUrl: 'https://www.instagram.com/yusufacart/',
+    gorsel: '../../img/arac/tuzak.jpg',
+    sanatci: 'Kamu Malı / Müze Arşivi',
+    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Yeraltı odasında ağır taş kapı kapandı ve hava hızla azalıyor. Duvarda rün kilidi, ortada çatlak bir sütun, kenarda paslı menteşe var.',
     secenekler: [
       {
@@ -649,9 +649,9 @@ export const SORULAR = [
   {
     id: 'lanetli-kilise',
     sahne: 'Sahne 12 · Çökük Sütunlar',
-    gorsel: '../../img/sanat/yusufacar-antik-sutunlar.jpg',
-    sanatci: 'Yusuf Açar (@yusufacart)',
-    sanatciUrl: 'https://www.instagram.com/yusufacart/',
+    gorsel: '../../img/arac/sunucu-rp.jpg',
+    sanatci: 'Kamu Malı / Müze Arşivi',
+    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Eski bir tapınakta yaralı bir orman ruhu, köyün avcılarını lanetlemiş. Köylüler ruhu yok etmeni istiyor; ruh ise avcıların kutsal koruyu yaktığını söylüyor.',
     secenekler: [
       {
@@ -683,9 +683,9 @@ export const SORULAR = [
   {
     id: 'dar-gecit-savasi',
     sahne: 'Sahne 13 · Demir Şövalye',
-    gorsel: '../../img/sanat/yusufacar-sovalye.jpg',
-    sanatci: 'Yusuf Açar (@yusufacart)',
-    sanatciUrl: 'https://www.instagram.com/yusufacart/',
+    gorsel: '../../img/arac/hosgeldin.jpg',
+    sanatci: 'Kamu Malı / Müze Arşivi',
+    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Savaşın üçüncü turunda partinin büyücüsü yere düştü. Düşman komutanı hem ona hem de çıkış köprüsüne aynı anda bastırıyor.',
     secenekler: [
       {
@@ -717,9 +717,9 @@ export const SORULAR = [
   {
     id: 'eski-zirh',
     sahne: 'Sahne 14 · Boş Zırh',
-    gorsel: '../../img/sanat/yusufacar-zirh.jpg',
-    sanatci: 'Yusuf Açar (@yusufacart)',
-    sanatciUrl: 'https://www.instagram.com/yusufacart/',
+    gorsel: '../../img/arac/canta.jpg',
+    sanatci: 'Kamu Malı / Müze Arşivi',
+    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Ustan veya eski bir komutanın, masum bir kasabayı "büyük savaş için gerekli fedakârlık" diyerek yakma emri verdi.',
     secenekler: [
       {
@@ -751,9 +751,9 @@ export const SORULAR = [
   {
     id: 'tuhaf-ev',
     sahne: 'Sahne 15 · Garip Malikâne',
-    gorsel: '../../img/sanat/yusufacar-anomaly-house.jpg',
-    sanatci: 'Yusuf Açar (@yusufacart)',
-    sanatciUrl: 'https://www.instagram.com/yusufacart/',
+    gorsel: '../../img/arac/ambiyans.jpg',
+    sanatci: 'Kamu Malı / Müze Arşivi',
+    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Terk edilmiş bir malikânede oda düzeni her on dakikada bir yer değiştiriyor. Ekip yorgun ve sinirler gerildi.',
     secenekler: [
       {
@@ -785,9 +785,9 @@ export const SORULAR = [
   {
     id: 'kemik-bekci',
     sahne: 'Sahne 16 · Kemik Bekçisi',
-    gorsel: '../../img/sanat/yusufacar-kemik-adam.jpg',
-    sanatci: 'Yusuf Açar (@yusufacart)',
-    sanatciUrl: 'https://www.instagram.com/yusufacart/',
+    gorsel: '../../img/varlik/iskelet.jpg',
+    sanatci: 'Kamu Malı / Müze Arşivi',
+    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Eski bir mezarlıkta konuşan bir iskelet bekçi yolunu kesti. "Geçiş için ya unutulmuş bir gerçeği anlat ya da bir anını bırak" diyor.',
     secenekler: [
       {
@@ -819,9 +819,9 @@ export const SORULAR = [
   {
     id: 'karanlik-teklif',
     sahne: 'Sahne 17 · Karanlık Anlaşma',
-    gorsel: '../../img/sanat/yusufacar-demon.jpg',
-    sanatci: 'Yusuf Açar (@yusufacart)',
-    sanatciUrl: 'https://www.instagram.com/yusufacart/',
+    gorsel: '../../img/arac/kriz.jpg',
+    sanatci: 'Kamu Malı / Müze Arşivi',
+    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Büyük düşmanı yenmek için son şansınız daraldı. Gölgelerin içinden bir varlık, tek bir iyilik karşılığında sana kesin zafer gücü teklif ediyor.',
     secenekler: [
       {
@@ -853,9 +853,9 @@ export const SORULAR = [
   {
     id: 'kuzey-kalesi',
     sahne: 'Sahne 18 · Kuzey Kalesi',
-    gorsel: '../../img/sanat/yusufacar-vampir-kalesi.jpg',
-    sanatci: 'Yusuf Açar (@yusufacart)',
-    sanatciUrl: 'https://www.instagram.com/yusufacart/',
+    gorsel: '../../img/arac/senaryolar.jpg',
+    sanatci: 'Kamu Malı / Müze Arşivi',
+    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Uzun sefer bitti. Şehir seni kahraman ilan edip mecliste kalıcı bir koltuk teklif etti. Yarın sabah nasıl uyanmak istersin?',
     secenekler: [
       {
