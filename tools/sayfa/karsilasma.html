@@ -1,19 +1,37 @@
-  <style>@media(max-width:639px){#k-liste li{grid-template-columns:1fr!important;gap:6px}#k-liste .rows__value{justify-self:start;flex-wrap:wrap}}</style>
+  <style>
+    .kr-svg{width:100%;height:auto;display:block;margin:12px 0 14px}
+    .kr-rozetler{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+    .kr-rozet{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid currentColor;opacity:.92}
+    .kr-notlar{margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.28);background:rgba(148,163,184,.07)}
+    .kr-notlar h3{margin:0 0 6px;font-size:.9rem}
+    .kr-notlar ul{margin:0;padding-left:1.1rem;display:grid;gap:4px;font-size:.88rem}
+    @media(max-width:639px){#k-liste li{grid-template-columns:1fr!important;gap:6px}#k-liste .rows__value{justify-self:start;flex-wrap:wrap}}
+    @media print{
+      @page{size:A4;margin:14mm}
+      header.nav,footer.footer,.detay-foto,.span-5,.rapor-araclar,#k-durum,#k-liste .rows__value,button{display:none!important}
+      .grid{display:block!important}
+      .span-7{width:100%!important;max-width:100%!important}
+      .statblock,.ui-panel{box-shadow:none!important;border:1px solid #333!important;background:#fff!important;color:#111!important;break-inside:avoid}
+      .kr-notlar{background:#f7f7f7!important;border-color:#999!important}
+    }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 prose">
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">Karşılaşma Hesaplayıcı</h1>
-          <p class="t-lead">Grup seviyesi ve oyuncu sayısına göre D&amp;D 5e karşılaşma dengesini ve TP ödülünü hesapla.</p>
+          <p class="t-lead">D&amp;D 5e CR/TP bütçesi, tur başı aksiyon ekonomisi ve ortam sinerjisiyle dengeli karşılaşma kur.</p>
           <form id="karsilasma-form" class="form" novalidate>
             <div class="field"><label for="k-oyuncu">Oyuncu sayısı</label>
               <input id="k-oyuncu" type="number" min="1" max="12" value="4"></div>
             <div class="field"><label for="k-seviye">Grup seviyesi</label>
               <input id="k-seviye" type="number" min="1" max="20" value="3"></div>
+            <div class="field"><label for="k-ortam">Ortam ve arazi sinerjisi</label>
+              <select id="k-ortam"></select></div>
             <div class="field"><label for="k-hedef-zor">Öneri zorluğu</label>
               <select id="k-hedef-zor"><option value="kolay">Kolay</option><option value="orta" selected>Orta</option><option value="zor">Zor</option><option value="olumcul">Ölümcül</option></select></div>
-            <div class="field"><label for="k-bestiyer">178 varlıklı bestiyer</label>
+            <div class="field field--full"><label for="k-bestiyer">Bestiyerden varlık ekle</label>
               <select id="k-bestiyer"></select></div>
             <div class="btn-row rapor-araclar">
               <button class="btn btn--primary" type="button" id="k-b-ekle">Bestiyerden ekle</button>
@@ -27,8 +45,9 @@
               <button class="btn btn--secondary" type="button" id="k-c-ekle">Serbest düşman ekle</button>
               <button class="btn btn--secondary" type="button" id="k-inis-gonder">İnisiyatif Takipçisine Gönder →</button>
               <button class="btn btn--secondary" type="button" id="k-inis">Hızlı İnisiyatif At</button>
-              <button class="btn btn--secondary" type="button" id="k-kopya">Discord'a kopyala</button>
+              <button class="btn btn--secondary" type="button" id="k-kopya">Markdown / Discord kopyala</button>
               <button class="btn btn--secondary" type="button" id="k-paylas">Bağlantıyla paylaş</button>
+              <button class="btn btn--secondary" type="button" id="k-yazdir">A4 yazdır</button>
               <button class="btn btn--secondary" type="button" id="k-temizle">Temizle</button>
             </div>
             <p class="form__status" role="status" id="k-durum"></p>

@@ -43,78 +43,12 @@
 <link rel="modulepreload" href="../../assets/moments/moments.js">
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/bes-oda/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/bes-oda/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"5 odalı zindan ve harabe tasarımcısı","description":"Tek oturumluk zindan veya harabeyi klasik 5 oda yapısıyla planla, A4 yazdır veya Obsidian (.md) indir.","url":"https://rpgcommunity.live/araclar/bes-oda/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"5 odalı zindan ve harabe tasarımcısı","item":"https://rpgcommunity.live/araclar/bes-oda/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -137,6 +71,20 @@
   </div>
 </header>
 <main id="top">
+  <style>
+    .bo-harita{width:100%;height:auto;display:block;margin:0 0 14px}
+    .bo-kilit-kutu{margin:0 0 14px;padding:10px 14px;border-radius:10px;border:1px solid rgba(245,158,11,.42);background:rgba(245,158,11,.08)}
+    .bo-kilit-kutu h3{margin:0 0 6px;font-size:.95rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .bo-ok{font-size:.75rem;padding:2px 8px;border-radius:999px;border:1px solid rgba(34,197,94,.5);color:#22c55e;font-weight:700}
+    @media print{
+      @page{size:A4;margin:14mm}
+      header.nav,footer.footer,.detay-foto,.span-5,.rapor-araclar,#bo-durum,button{display:none!important}
+      .grid{display:block!important}
+      .span-7{width:100%!important;max-width:100%!important}
+      .bo-rapor{box-shadow:none!important;border:1px solid #333!important;background:#fff!important;color:#111!important;padding:16px!important}
+      .bo-kilit-kutu{background:#fff8eb!important;border-color:#b45309!important}
+    }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sanat/yusufacar-devil-passage.jpg" alt="5 odalı zindan ve harabe tasarımcısı | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://www.instagram.com/p/C2moWTYKopd/" target="_blank" rel="noopener">Yusuf Açar (@yusufacart)</a></figcaption></figure>
@@ -144,11 +92,16 @@
         <div class="span-5 prose">
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">5 odalı zindan ve harabe tasarımcısı</h1>
-          <p class="t-lead">Tek akşamlık zindan veya harabeyi klasik 5 oda yapısıyla planla: hazır şablon seç, kendi notlarınla düzenle, A4 yazdır veya Obsidian (.md) indir.</p>
+          <p class="t-lead">Düğüm grafı, çözülebilir kilit/anahtar döngüsü ve otomatik SVG haritayla tek akşamlık zindan kur; düzenle, kopyala veya A4 yazdır.</p>
           <div class="btn-row" id="bo-tema-hap" role="group" aria-label="Hazır zindan şablonları" style="margin-bottom: var(--s-3);"></div>
           <form id="besoda-form" class="form" novalidate>
-            <div class="field"><label for="bo-tema">Hazır şablon yükle</label><select id="bo-tema"></select></div>
+            <div class="field"><label for="bo-tema">Zindan teması</label><select id="bo-tema"></select></div>
+            <div class="field"><label for="bo-topo">Düğüm grafı topolojisi</label><select id="bo-topo"></select></div>
+            <div class="field"><label for="bo-kademe">Seviye kademesi</label><select id="bo-kademe"></select></div>
             <div class="field"><label for="bo-ad">Zindan / harabe adı</label><input id="bo-ad" type="text" maxlength="70"></div>
+            <div class="btn-row rapor-araclar" style="grid-column:1/-1;margin-bottom:var(--s-2);">
+              <button class="btn btn--primary" type="button" id="bo-varyasyon">Yeni varyasyon üret</button>
+            </div>
             <div class="field field--full"><label for="bo-1">1. Giriş ve Muhafız</label><textarea id="bo-1" rows="2"></textarea></div>
             <div class="field field--full"><label for="bo-2">2. Bulmaca / Rol Yapma</label><textarea id="bo-2" rows="2"></textarea></div>
             <div class="field field--full"><label for="bo-3">3. Dönüm Noktası</label><textarea id="bo-3" rows="2"></textarea></div>
@@ -157,28 +110,6 @@
           </form>
         </div>
         <div class="span-7">
-          <svg class="bo-sema" viewBox="0 0 600 92" role="img" aria-label="5 odalı zindan akış şeması: Giriş, Bulmaca, Dönüm Noktası, Zirve ve Ödül" style="width:100%;height:auto;display:block;margin-bottom:var(--s-3);">
-            <defs><marker id="bo-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#e4002b"/></marker></defs>
-            <line x1="106" y1="46" x2="124" y2="46" stroke="#e4002b" stroke-width="2" marker-end="url(#bo-ok)"/>
-            <line x1="226" y1="46" x2="244" y2="46" stroke="#e4002b" stroke-width="2" marker-end="url(#bo-ok)"/>
-            <line x1="346" y1="46" x2="364" y2="46" stroke="#e4002b" stroke-width="2" marker-end="url(#bo-ok)"/>
-            <line x1="466" y1="46" x2="484" y2="46" stroke="#e4002b" stroke-width="2" marker-end="url(#bo-ok)"/>
-            <rect x="6" y="14" width="100" height="64" rx="10" fill="rgba(228,0,43,.1)" stroke="rgba(228,0,43,.45)"/>
-            <text x="56" y="38" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">1. GİRİŞ</text>
-            <text x="56" y="56" text-anchor="middle" fill="currentColor" opacity=".75" font-size="10">Muhafız</text>
-            <rect x="126" y="14" width="100" height="64" rx="10" fill="rgba(228,0,43,.1)" stroke="rgba(228,0,43,.45)"/>
-            <text x="176" y="38" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">2. BULMACA</text>
-            <text x="176" y="56" text-anchor="middle" fill="currentColor" opacity=".75" font-size="10">Rol Yapma</text>
-            <rect x="246" y="14" width="100" height="64" rx="10" fill="rgba(228,0,43,.1)" stroke="rgba(228,0,43,.45)"/>
-            <text x="296" y="38" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">3. DÖNÜM</text>
-            <text x="296" y="56" text-anchor="middle" fill="currentColor" opacity=".75" font-size="10">Sürpriz</text>
-            <rect x="366" y="14" width="100" height="64" rx="10" fill="rgba(228,0,43,.16)" stroke="#e4002b"/>
-            <text x="416" y="38" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">4. ZİRVE</text>
-            <text x="416" y="56" text-anchor="middle" fill="currentColor" opacity=".8" font-size="10">Büyük Çatışma</text>
-            <rect x="486" y="14" width="108" height="64" rx="10" fill="rgba(228,0,43,.1)" stroke="rgba(228,0,43,.45)"/>
-            <text x="540" y="38" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">5. ÖDÜL</text>
-            <text x="540" y="56" text-anchor="middle" fill="currentColor" opacity=".75" font-size="10">Ganimet &amp; Sır</text>
-          </svg>
           <div id="bo-kart" aria-live="polite"></div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--primary" type="button" id="bo-kopyala">Markdown kopyala</button>
@@ -210,18 +141,27 @@
   </div>
 </footer>
 <script type="module">
-import { ZINDAN_TEMALARI, besOdaUret, besOdaHtml, besOdaMetin } from '../../assets/tools/bes-oda.js';
+import { ZINDAN_TEMALARI, TOPOLOJILER, KADEMELER, besOdaUret, besOdaHtml, besOdaMetin } from '../../assets/tools/bes-oda.js';
 import { mdIndir, oturumaAktar } from '../../assets/tools/disa-aktar.js';
 
 const $ = (id) => document.getElementById(id);
+let tohum = 0;
+let sonZindan = null;
+
 $('bo-tema').innerHTML = ZINDAN_TEMALARI.map((t) => `<option value="${t}">${t}</option>`).join('');
+if ($('bo-topo')) {
+  $('bo-topo').innerHTML = Object.values(TOPOLOJILER).map((t) => `<option value="${t.id}">${t.ad}</option>`).join('');
+}
+if ($('bo-kademe')) {
+  $('bo-kademe').innerHTML = Object.entries(KADEMELER).map(([k, v]) => `<option value="${k}">${v.ad}</option>`).join('');
+}
 if ($('bo-tema-hap')) {
   $('bo-tema-hap').innerHTML = ZINDAN_TEMALARI.map((t, i) => `<button type="button" class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" data-bo-tema="${t}" aria-pressed="${i === 0 ? 'true' : 'false'}">${t}</button>`).join('');
   $('bo-tema-hap').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-bo-tema]');
     if (!b) return;
     $('bo-tema').value = b.dataset.boTema;
-    yukle(b.dataset.boTema);
+    yukle();
   });
 }
 
@@ -234,9 +174,14 @@ function hapGuncelle() {
   }
 }
 
-function yukle(tema) {
+function yukle() {
   hapGuncelle();
-  const z = besOdaUret(tema);
+  const z = besOdaUret($('bo-tema').value, {
+    topoloji: $('bo-topo')?.value || 'dongu',
+    kademe: Number($('bo-kademe')?.value) || 1,
+    tohum,
+  });
+  sonZindan = z;
   $('bo-ad').value = z.ad;
   $('bo-1').value = z.oda1;
   $('bo-2').value = z.oda2;
@@ -248,6 +193,7 @@ function yukle(tema) {
 
 function oku() {
   return {
+    ...(sonZindan || besOdaUret($('bo-tema').value)),
     ad: $('bo-ad').value.trim() || '5 Odalı Zindan',
     oda1: $('bo-1').value.trim(),
     oda2: $('bo-2').value.trim(),
@@ -261,7 +207,10 @@ function ciz() {
   $('bo-kart').innerHTML = besOdaHtml(oku());
 }
 
-$('bo-tema').addEventListener('change', () => yukle($('bo-tema').value));
+$('bo-tema').addEventListener('change', yukle);
+$('bo-topo')?.addEventListener('change', yukle);
+$('bo-kademe')?.addEventListener('change', yukle);
+$('bo-varyasyon')?.addEventListener('click', () => { tohum += 1; yukle(); $('bo-durum').textContent = 'Yeni zindan varyasyonu üretildi.'; });
 $('besoda-form').addEventListener('input', ciz);
 $('besoda-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
 $('bo-yazdir').addEventListener('click', () => window.print());
@@ -275,16 +224,15 @@ $('bo-md').addEventListener('click', () => {
 });
 $('bo-oturum').addEventListener('click', () => {
   const z = oku();
-  oturumaAktar({ alan: 'mekanlar', metin: z.ad });
+  oturumaAktar({ alan: 'mekanlar', metin: `${z.ad} (${z.topolojiAd || ''})` });
   oturumaAktar({ alan: 'sahneler', metin: `1) ${z.oda1}\n2) ${z.oda2}\n3) ${z.oda3}` });
   oturumaAktar({ alan: 'karsilasma', metin: `${z.oda4} | Ödül: ${z.oda5}` });
   $('bo-durum').textContent = 'Oturum hazırlık kâğıdına aktarıldı.';
 });
 
-yukle(ZINDAN_TEMALARI[0]);
+yukle();
 </script>
 <script type="module" src="../../assets/system.js"></script>
 <script type="module" src="../../assets/motion/motion.js"></script>
-<script type="module" src="../../assets/layout/layout.js"></script>
 </body>
 </html>

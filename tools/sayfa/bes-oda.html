@@ -1,14 +1,33 @@
+  <style>
+    .bo-harita{width:100%;height:auto;display:block;margin:0 0 14px}
+    .bo-kilit-kutu{margin:0 0 14px;padding:10px 14px;border-radius:10px;border:1px solid rgba(245,158,11,.42);background:rgba(245,158,11,.08)}
+    .bo-kilit-kutu h3{margin:0 0 6px;font-size:.95rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .bo-ok{font-size:.75rem;padding:2px 8px;border-radius:999px;border:1px solid rgba(34,197,94,.5);color:#22c55e;font-weight:700}
+    @media print{
+      @page{size:A4;margin:14mm}
+      header.nav,footer.footer,.detay-foto,.span-5,.rapor-araclar,#bo-durum,button{display:none!important}
+      .grid{display:block!important}
+      .span-7{width:100%!important;max-width:100%!important}
+      .bo-rapor{box-shadow:none!important;border:1px solid #333!important;background:#fff!important;color:#111!important;padding:16px!important}
+      .bo-kilit-kutu{background:#fff8eb!important;border-color:#b45309!important}
+    }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 prose">
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">5 odalı zindan ve harabe tasarımcısı</h1>
-          <p class="t-lead">Tek akşamlık zindan veya harabeyi klasik 5 oda yapısıyla planla: hazır şablon seç, kendi notlarınla düzenle, A4 yazdır veya Obsidian (.md) indir.</p>
+          <p class="t-lead">Düğüm grafı, çözülebilir kilit/anahtar döngüsü ve otomatik SVG haritayla tek akşamlık zindan kur; düzenle, kopyala veya A4 yazdır.</p>
           <div class="btn-row" id="bo-tema-hap" role="group" aria-label="Hazır zindan şablonları" style="margin-bottom: var(--s-3);"></div>
           <form id="besoda-form" class="form" novalidate>
-            <div class="field"><label for="bo-tema">Hazır şablon yükle</label><select id="bo-tema"></select></div>
+            <div class="field"><label for="bo-tema">Zindan teması</label><select id="bo-tema"></select></div>
+            <div class="field"><label for="bo-topo">Düğüm grafı topolojisi</label><select id="bo-topo"></select></div>
+            <div class="field"><label for="bo-kademe">Seviye kademesi</label><select id="bo-kademe"></select></div>
             <div class="field"><label for="bo-ad">Zindan / harabe adı</label><input id="bo-ad" type="text" maxlength="70"></div>
+            <div class="btn-row rapor-araclar" style="grid-column:1/-1;margin-bottom:var(--s-2);">
+              <button class="btn btn--primary" type="button" id="bo-varyasyon">Yeni varyasyon üret</button>
+            </div>
             <div class="field field--full"><label for="bo-1">1. Giriş ve Muhafız</label><textarea id="bo-1" rows="2"></textarea></div>
             <div class="field field--full"><label for="bo-2">2. Bulmaca / Rol Yapma</label><textarea id="bo-2" rows="2"></textarea></div>
             <div class="field field--full"><label for="bo-3">3. Dönüm Noktası</label><textarea id="bo-3" rows="2"></textarea></div>
@@ -17,28 +36,6 @@
           </form>
         </div>
         <div class="span-7">
-          <svg class="bo-sema" viewBox="0 0 600 92" role="img" aria-label="5 odalı zindan akış şeması: Giriş, Bulmaca, Dönüm Noktası, Zirve ve Ödül" style="width:100%;height:auto;display:block;margin-bottom:var(--s-3);">
-            <defs><marker id="bo-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#e4002b"/></marker></defs>
-            <line x1="106" y1="46" x2="124" y2="46" stroke="#e4002b" stroke-width="2" marker-end="url(#bo-ok)"/>
-            <line x1="226" y1="46" x2="244" y2="46" stroke="#e4002b" stroke-width="2" marker-end="url(#bo-ok)"/>
-            <line x1="346" y1="46" x2="364" y2="46" stroke="#e4002b" stroke-width="2" marker-end="url(#bo-ok)"/>
-            <line x1="466" y1="46" x2="484" y2="46" stroke="#e4002b" stroke-width="2" marker-end="url(#bo-ok)"/>
-            <rect x="6" y="14" width="100" height="64" rx="10" fill="rgba(228,0,43,.1)" stroke="rgba(228,0,43,.45)"/>
-            <text x="56" y="38" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">1. GİRİŞ</text>
-            <text x="56" y="56" text-anchor="middle" fill="currentColor" opacity=".75" font-size="10">Muhafız</text>
-            <rect x="126" y="14" width="100" height="64" rx="10" fill="rgba(228,0,43,.1)" stroke="rgba(228,0,43,.45)"/>
-            <text x="176" y="38" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">2. BULMACA</text>
-            <text x="176" y="56" text-anchor="middle" fill="currentColor" opacity=".75" font-size="10">Rol Yapma</text>
-            <rect x="246" y="14" width="100" height="64" rx="10" fill="rgba(228,0,43,.1)" stroke="rgba(228,0,43,.45)"/>
-            <text x="296" y="38" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">3. DÖNÜM</text>
-            <text x="296" y="56" text-anchor="middle" fill="currentColor" opacity=".75" font-size="10">Sürpriz</text>
-            <rect x="366" y="14" width="100" height="64" rx="10" fill="rgba(228,0,43,.16)" stroke="#e4002b"/>
-            <text x="416" y="38" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">4. ZİRVE</text>
-            <text x="416" y="56" text-anchor="middle" fill="currentColor" opacity=".8" font-size="10">Büyük Çatışma</text>
-            <rect x="486" y="14" width="108" height="64" rx="10" fill="rgba(228,0,43,.1)" stroke="rgba(228,0,43,.45)"/>
-            <text x="540" y="38" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">5. ÖDÜL</text>
-            <text x="540" y="56" text-anchor="middle" fill="currentColor" opacity=".75" font-size="10">Ganimet &amp; Sır</text>
-          </svg>
           <div id="bo-kart" aria-live="polite"></div>
           <div class="btn-row rapor-araclar" style="margin-top: var(--s-4);">
             <button class="btn btn--primary" type="button" id="bo-kopyala">Markdown kopyala</button>
