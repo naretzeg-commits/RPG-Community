@@ -1,13 +1,26 @@
 {
-  "guncelleme": "2026-12-07T07:06:19.837Z",
+  "guncelleme": "2026-12-07T12:51:06.023Z",
   "haberler": [
     {
+      "id": "kayip-rihtim-1",
+      "baslik": "Örümcek Evreninin Merakla Beklenen Finalinden İlk Fragman Yayınlandı",
+      "ozet": "Sony’nin beğeni toplayan animasyon üçlemesi sona yaklaşırken merakla beklenen devam filminden ilk fragman geldi. Spider-Man: Beyond the Spider-Verse, önceki filmin finalinde kendisini yanlış evrende bulan Mile…",
+      "url": "https://kayiprihtim.com/haber/spider-man-beyond-the-spider-verse-fragman/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Spider-Man-Beyond-the-Spider-Verse-Ilk-Fragman.jpg",
+      "tarih": "2026-12-07T12:46:04.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
       "id": "frpnet-1",
-      "baslik": "Cryptozoo İncelemesi",
-      "ozet": "Cryptozoo’nun fikri ilk bakışta gayet sağlam. 1960’ların sonundaki karşı kültür ortamı, savaş karşıtı rüyalar, mitolojik yaratıkları avcılardan kurtarmak için kurulan gizli bir yeraltı parkı… Bunları yan yana…",
-      "url": "https://frpnet.net/incelemeler/cryptozoo-incelemesi",
-      "gorsel": "",
-      "tarih": "2026-12-06T22:27:07.000Z",
+      "baslik": "Rebuild of Evangelion Filmleri 18 Aralık’ta Netflix’e Geliyor: Dörtleme Tamamlanıyor",
+      "ozet": "Dört Rebuild of Evangelion filmi 18 Aralık 2026'da Netflix'e geliyor. Hideaki Anno'nun film serisi, orijinal anime ve iki klasik sinema filmiyle aynı platformda buluşuyor. Rebuild of Evangelion Filmleri 18 Ara…",
+      "url": "https://frpnet.net/haberler/sinema-haberleri/rebuild-of-evangelion-filmleri-18-aralikta-netflixe-geliyor-dortleme-tamamlaniyor",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/evangelion-rebuild-netflix-18-aralik-2026.jpg",
+      "tarih": "2026-12-07T10:43:00.000Z",
       "kaynak": "FRPNET",
       "kaynakId": "frpnet",
       "kaynakUrl": "https://frpnet.net/",
@@ -16,11 +29,11 @@
     },
     {
       "id": "merlinin-kazani-1",
-      "baslik": "Fallout New Vegas New Vegas Drivables Modu Yeni Araçlar Ekliyor",
-      "ozet": "Yeni yayınlanan Fallout: New Vegas New Vegas Drivables modu ile oyunun dünyasına çok çeşitli ve çılgın araçlar ekleniyor. Modu kaçırmamanızı öneriyoruz.",
-      "url": "https://www.merlininkazani.com/fallout-new-vegas-new-vegas-drivables-modu-yeni-araclar-ekliyor-haber-264880",
+      "baslik": "Baldur's Gate 3, DLSS 5 ile Nasıl Görünüyor?",
+      "ozet": "Baldur's Gate 3, NVIDIA DLSS 5 teknolojisiyle yeniden yorumlandı. RTX 5060 Ti ile gerçekleştirilen testte hem görüntü kalitesi hem de performans öne çıkıyor.",
+      "url": "https://www.merlininkazani.com/baldur-s-gate-3-dlss-5-ile-nasil-gorunuyor-haber-264893",
       "gorsel": "",
-      "tarih": "2026-12-06T21:40:00.000Z",
+      "tarih": "2026-12-07T10:02:00.000Z",
       "kaynak": "Merlin'in Kazanı",
       "kaynakId": "merlinin-kazani",
       "kaynakUrl": "https://www.merlininkazani.com/",
@@ -29,14 +42,53 @@
     },
     {
       "id": "merlinin-kazani-2",
-      "baslik": "Star Wars'ın Efsane Oyunu 23 Yıl Sonra PC'ye Geldi",
-      "ozet": "Star Wars Rogue Squadron III: Rebel Strike, 23 yıl sonra hayran yapımı bir projeyle PC'ye taşındı. Klasik oyun artık 4K ve 60 FPS desteğiyle oynanabiliyor.",
-      "url": "https://www.merlininkazani.com/star-wars-in-efsane-oyunu-23-yil-sonra-pc-ye-geldi-haber-264878",
+      "baslik": "Final Fantasy 7 Rebirth Path Tracing Moduyla Görsellik Göz Alacak",
+      "ozet": "Bir mod üreticisinin üzerinde çalıştığı Final Fantasy 7 Rebirth Path Tracing modu, oyuna görsel anlamda evrim geçirtecek. Oyun çok daha güzel görünecek.",
+      "url": "https://www.merlininkazani.com/final-fantasy-7-rebirth-path-tracing-moduyla-gorsellik-goz-alacak-haber-264891",
       "gorsel": "",
-      "tarih": "2026-12-06T21:03:00.000Z",
+      "tarih": "2026-12-07T09:51:00.000Z",
       "kaynak": "Merlin'in Kazanı",
       "kaynakId": "merlinin-kazani",
       "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "merlinin-kazani-3",
+      "baslik": "Final Fantasy 17, Devil May Cry'a mı Benzeyecek?",
+      "ozet": "Final Fantasy 17 hakkında ortaya çıkan yeni iddialar, oyunun dövüş sisteminden ana karakterine kadar birçok ayrıntıyı ve muhtemel çıkış tarihini ortaya koydu.",
+      "url": "https://www.merlininkazani.com/final-fantasy-17-devil-may-cry-a-mi-benzeyecek-haber-264888",
+      "gorsel": "",
+      "tarih": "2026-12-07T09:16:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "merlinin-kazani-4",
+      "baslik": "Bethesda, Hasta Hayranına The Elder Scrolls 6: Sentinel Oynattı",
+      "ozet": "Ewing sarkomu hastası bir The Elder Scrolls hayranı, The Elder Scrolls 6: Sentinel'ın çıkışını göremeyeceğinden korkuyordu. Bethesda ise harika fırsatı sundu.",
+      "url": "https://www.merlininkazani.com/bethesda-kanser-hastasi-hayranina-the-elder-scrolls-6-sentinel-oynatti-haber-264883",
+      "gorsel": "",
+      "tarih": "2026-12-07T07:46:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-2",
+      "baslik": "Cryptozoo İncelemesi",
+      "ozet": "Cryptozoo’nun fikri ilk bakışta gayet sağlam. 1960’ların sonundaki karşı kültür ortamı, savaş karşıtı rüyalar, mitolojik yaratıkları avcılardan kurtarmak için kurulan gizli bir yeraltı parkı… Bunları yan yana…",
+      "url": "https://frpnet.net/incelemeler/cryptozoo-incelemesi",
+      "gorsel": "",
+      "tarih": "2026-12-06T22:27:07.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -54,7 +106,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-1",
+      "id": "kayip-rihtim-2",
       "baslik": "100 Milyondan Fazla Okunmaya Ulaşan Webtoon Animeye Uyarlanıyor",
       "ozet": "Güney Kore yapımı fantastik webtoon Not-Sew-Wicked Stepmom, anime olmaya hazırlanıyor. Kakao’nun dijital çizgi roman platformları Kakao Page ve Kakao Webtoon ile Tapas’ta toplam 100 milyondan fazla görüntülenm…",
       "url": "https://kayiprihtim.com/haber/100-milyondan-fazla-okunmaya-ulasan-webtoon-animeye-uyarlaniyor/",
@@ -67,7 +119,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-2",
+      "id": "kayip-rihtim-3",
       "baslik": "Anime Tarihine Damga Vuran Bilimkurgu Serisinin Tüm Filmleri Netflix’e Geliyor",
       "ozet": "1995 yılında yayımlanmaya başlayan ve anime tarihinin en etkili bilimkurgu yapımları arasında gösterilen Neon Genesis Evangelion, film serisinin tamamıyla Netflix’e geliyor. Platform, Hideaki Anno imzalı Rebui…",
       "url": "https://kayiprihtim.com/haber/neon-genesis-evangelion-filmleri-netflix/",
@@ -76,19 +128,6 @@
       "kaynak": "Kayıp Rıhtım",
       "kaynakId": "kayip-rihtim",
       "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "merlinin-kazani-3",
-      "baslik": "Deus Ex: Invisible War Aslında Çok Daha Büyük Olacakmış",
-      "ozet": "Deus Ex: Invisible War'ın geliştirme sürecinde nelerin değiştiği ortaya çıktı. Senarist Sheldon Pacotti, teknik sınırlar yüzünden çıkarılan içerikleri anlattı.",
-      "url": "https://www.merlininkazani.com/deus-ex-invisible-war-aslinda-cok-daha-buyuk-olacakmis-haber-264872",
-      "gorsel": "",
-      "tarih": "2026-12-06T09:07:00.000Z",
-      "kaynak": "Merlin'in Kazanı",
-      "kaynakId": "merlinin-kazani",
-      "kaynakUrl": "https://www.merlininkazani.com/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -106,20 +145,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-4",
-      "baslik": "Electronic Arts, Bu Yıl İçerisinde 15 Oyununun Fişini Çekti",
-      "ozet": "Electronic Arts, diğer pek çok yayıncı gibi artık rağbet görmeyen oyunlarına olan desteğini büyük ölçüde kesiyor. Bu yıl ile 15 oyun daha listeye eklendi.",
-      "url": "https://www.merlininkazani.com/electronic-arts-bu-yil-icerisinde-15-oyununun-fisini-cekti-haber-264858",
-      "gorsel": "",
-      "tarih": "2026-12-05T22:42:00.000Z",
-      "kaynak": "Merlin'in Kazanı",
-      "kaynakId": "merlinin-kazani",
-      "kaynakUrl": "https://www.merlininkazani.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-3",
+      "id": "kayip-rihtim-4",
       "baslik": "Jane Austen’ın İkna Romanı Büyülü Bir Fantastik Hikâyeye Dönüşüyor",
       "ozet": "İngiliz yazar Wren James, Jane Austen’ın klasik romanlarından esinlenen üç kitaplık yeni bir fantastik seriye imza atmaya hazırlanıyor. Bloomsbury’nin yayınevi Head of Zeus tarafından yayımlanacak serinin ilk…",
       "url": "https://kayiprihtim.com/haber/jane-austen-ikna-romani-fantastik-uyarlama/",
@@ -145,7 +171,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-4",
+      "id": "kayip-rihtim-5",
       "baslik": "Isekai Türüne Hollywood’un En Azılı Köpekbalıklarını Getiren Manga Animeye Uyarlanıyor",
       "ozet": "Isekai türünün fantastik dünyasına bu kez Hollywood’un korku filmlerinden fırlamış köpekbalıkları konuk oluyor. kuboken imzalı Killer Shark in Another World mangasının televizyon animesine uyarlanacağı duyurul…",
       "url": "https://kayiprihtim.com/haber/killer-shark-in-another-world-anime-oluyor/",
@@ -158,7 +184,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-2",
+      "id": "frpnet-3",
       "baslik": "George R. R. Martin, Game of Thrones: The Mad King’i Övdü: Londra Gösterimi 2027’de",
       "ozet": "George R. R. Martin'in övgüsünü alan Game of Thrones: The Mad King tiyatro oyunu, 2026'daki Stratford gösterimlerinden sonra 2027'de Londra'ya geliyor. George R. R. Martin, Game of Thrones: The Mad King’i Övdü…",
       "url": "https://frpnet.net/haberler/edebiyat-haberleri/george-r-r-martin-game-of-thrones-the-mad-kingi-ovdu-londra-gosterimi-2027de",
@@ -171,25 +197,12 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-3",
+      "id": "frpnet-4",
       "baslik": "Yule Ruhu Ankara’da Canlanıyor: Feast of Swords",
       "ozet": "Başkentin taze alt kültür oluşumlarından Ankara Alternatif Kültür Derneği yılı şövalyeler, lordlar, leydiler ve ozanlar eşliğinde büyük bir Yule şöleniyle kapatmaya hazırlanıyor. 25 Aralık’ta Ankara The Rasa C…",
       "url": "https://frpnet.net/haberler/yule-ruhu-ankarada-canlaniyor-feast-of-swords",
       "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/Feast-of-swords-a-yule-celebration.png",
       "tarih": "2026-12-05T07:30:15.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-4",
-      "baslik": "Star Wars: Episode X İçin Oyuncu Seçmeleri Başlıyor: Dört İsim Gündemde",
-      "ozet": "Jon Watts'ın Star Wars: Episode X filmi için kamera testleri düzenleniyor. Lucasfilm'in iki genç başrol aradığı, dört oyuncunun görüşmelerde olduğu öne sürüldü. Star Wars: Episode X İçin Oyuncu Seçmeleri Başlı…",
-      "url": "https://frpnet.net/haberler/sinema-haberleri/star-wars-episode-x-icin-oyuncu-secmeleri-basliyor-dort-isim-gundemde",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/star-wars-Cormac-McAlinden-Gilli-1024x577.jpg",
-      "tarih": "2026-12-05T07:17:00.000Z",
       "kaynak": "FRPNET",
       "kaynakId": "frpnet",
       "kaynakUrl": "https://frpnet.net/",
@@ -251,15 +264,26 @@
   ],
   "videolar": [
     {
-      "id": "AgAIAJksTFc",
-      "baslik": "Warhammer Slums of Estalia 7.Bölüm RPG/FRP",
-      "kanal": "NeonateRPG",
-      "kanalId": "neonaterpg",
-      "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=AgAIAJksTFc",
-      "kapak": "https://i.ytimg.com/vi/AgAIAJksTFc/hqdefault.jpg",
-      "tarih": "2026-12-06T19:36:31.000Z"
+      "id": "5SApJs0dJHY",
+      "baslik": "Elder Scrolls evrenindeki orklar ELF SOYUNDANMIŞ!",
+      "kanal": "Help Action",
+      "kanalId": "help-action",
+      "kanalUrl": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=5SApJs0dJHY",
+      "kapak": "https://i.ytimg.com/vi/5SApJs0dJHY/hqdefault.jpg",
+      "tarih": "2026-12-07T12:35:34.000Z"
+    },
+    {
+      "id": "E8xC59kgiOI",
+      "baslik": "Alpharius ve Omegon: Alpha Legion'un İki Primarch'ı | Warhammer 40K Lore Türkçe | Primarch'lar",
+      "kanal": "Titusinyt",
+      "kanalId": "titusinyt",
+      "kanalUrl": "https://www.youtube.com/channel/UC7lInRHM0OV4oXgbWKSdkNQ",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=E8xC59kgiOI",
+      "kapak": "https://i.ytimg.com/vi/E8xC59kgiOI/hqdefault.jpg",
+      "tarih": "2026-12-07T10:00:16.000Z"
     },
     {
       "id": "IQ5h7m2Z2yI",
@@ -270,18 +294,18 @@
       "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=IQ5h7m2Z2yI",
       "kapak": "https://i.ytimg.com/vi/IQ5h7m2Z2yI/hqdefault.jpg",
-      "tarih": "2026-12-06T17:22:51.000Z"
+      "tarih": "2026-12-07T09:31:53.000Z"
     },
     {
-      "id": "U1nbDFPApsM",
-      "baslik": "Elder Scrolls Evreninde DND OYNAMAK! Birlikte Supplement yazıyoruz | Bölüm 1: Irklar",
-      "kanal": "Help Action",
-      "kanalId": "help-action",
-      "kanalUrl": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=U1nbDFPApsM",
-      "kapak": "https://i.ytimg.com/vi/U1nbDFPApsM/hqdefault.jpg",
-      "tarih": "2026-12-06T13:56:03.000Z"
+      "id": "AgAIAJksTFc",
+      "baslik": "Warhammer Slums of Estalia 7.Bölüm RPG/FRP",
+      "kanal": "NeonateRPG",
+      "kanalId": "neonaterpg",
+      "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=AgAIAJksTFc",
+      "kapak": "https://i.ytimg.com/vi/AgAIAJksTFc/hqdefault.jpg",
+      "tarih": "2026-12-06T19:36:31.000Z"
     },
     {
       "id": "siwglQVaduo",
@@ -318,7 +342,7 @@
     },
     {
       "id": "8w811T28c1s",
-      "baslik": "Thronebreakers IV : Umut",
+      "baslik": "THRONEBREAKERS 4.Sezon 1. Bölüm (5e - Custom Evren) - Fırtına Sonrası Sessizlik",
       "kanal": "Zindanlar ve Türkler",
       "kanalId": "zindanlar-ve-turkler",
       "kanalUrl": "https://www.youtube.com/channel/UCK9pXZp4_t8s23bHotLULDA",
@@ -502,17 +526,6 @@
       "url": "https://www.youtube.com/watch?v=dZ2wisfULzM",
       "kapak": "https://i.ytimg.com/vi/dZ2wisfULzM/hqdefault.jpg",
       "tarih": "2026-12-02T15:00:31.000Z"
-    },
-    {
-      "id": "Xfa0oxBYZ-8",
-      "baslik": "Ferrus Manus: Medusa'nın Gorgon'u ve Isstvan'daki İhanet | Warhammer 40K Lore Türkçe | Primarch'lar",
-      "kanal": "Titusinyt",
-      "kanalId": "titusinyt",
-      "kanalUrl": "https://www.youtube.com/channel/UC7lInRHM0OV4oXgbWKSdkNQ",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=Xfa0oxBYZ-8",
-      "kapak": "https://i.ytimg.com/vi/Xfa0oxBYZ-8/hqdefault.jpg",
-      "tarih": "2026-12-02T10:00:00.000Z"
     },
     {
       "id": "RHojoF7ib_o",
