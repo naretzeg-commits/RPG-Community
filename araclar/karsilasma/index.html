@@ -43,78 +43,12 @@
 <link rel="modulepreload" href="../../assets/moments/moments.js">
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/karsilasma/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/karsilasma/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Karşılaşma Hesaplayıcı","description":"Grup seviyesi ve oyuncu sayısına göre D&D 5e SRD karşılaşma zorluğunu (Kolay, Orta, Zor, Ölümcül) ve TP ödülünü hesapla; Türk mitolojisi bestiyerinden tek tıkla varlık ekle.","url":"https://rpgcommunity.live/araclar/karsilasma/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Karşılaşma Hesaplayıcı","item":"https://rpgcommunity.live/araclar/karsilasma/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -137,7 +71,23 @@
   </div>
 </header>
 <main id="top">
-  <style>@media(max-width:639px){#k-liste li{grid-template-columns:1fr!important;gap:6px}#k-liste .rows__value{justify-self:start;flex-wrap:wrap}}</style>
+  <style>
+    .kr-svg{width:100%;height:auto;display:block;margin:12px 0 14px}
+    .kr-rozetler{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+    .kr-rozet{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid currentColor;opacity:.92}
+    .kr-notlar{margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.28);background:rgba(148,163,184,.07)}
+    .kr-notlar h3{margin:0 0 6px;font-size:.9rem}
+    .kr-notlar ul{margin:0;padding-left:1.1rem;display:grid;gap:4px;font-size:.88rem}
+    @media(max-width:639px){#k-liste li{grid-template-columns:1fr!important;gap:6px}#k-liste .rows__value{justify-self:start;flex-wrap:wrap}}
+    @media print{
+      @page{size:A4;margin:14mm}
+      header.nav,footer.footer,.detay-foto,.span-5,.rapor-araclar,#k-durum,#k-liste .rows__value,button{display:none!important}
+      .grid{display:block!important}
+      .span-7{width:100%!important;max-width:100%!important}
+      .statblock,.ui-panel{box-shadow:none!important;border:1px solid #333!important;background:#fff!important;color:#111!important;break-inside:avoid}
+      .kr-notlar{background:#f7f7f7!important;border-color:#999!important}
+    }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sahne/kayip-muhur.jpg" alt="D&amp;D 5e SRD karşılaşma zorluğu hesaplayıcı | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://www.deviantart.com/linuxwelcomehome/art/Castle-of-Shadows-%7C-Dark-Fantasy-Wallpaper-1353126511" target="_blank" rel="noopener">Linuxwelcomehome (DeviantArt)</a></figcaption></figure>
@@ -145,15 +95,17 @@
         <div class="span-5 prose">
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">Karşılaşma Hesaplayıcı</h1>
-          <p class="t-lead">Grup seviyesi ve oyuncu sayısına göre D&amp;D 5e karşılaşma dengesini ve TP ödülünü hesapla.</p>
+          <p class="t-lead">D&amp;D 5e CR/TP bütçesi, tur başı aksiyon ekonomisi ve ortam sinerjisiyle dengeli karşılaşma kur.</p>
           <form id="karsilasma-form" class="form" novalidate>
             <div class="field"><label for="k-oyuncu">Oyuncu sayısı</label>
               <input id="k-oyuncu" type="number" min="1" max="12" value="4"></div>
             <div class="field"><label for="k-seviye">Grup seviyesi</label>
               <input id="k-seviye" type="number" min="1" max="20" value="3"></div>
+            <div class="field"><label for="k-ortam">Ortam ve arazi sinerjisi</label>
+              <select id="k-ortam"></select></div>
             <div class="field"><label for="k-hedef-zor">Öneri zorluğu</label>
               <select id="k-hedef-zor"><option value="kolay">Kolay</option><option value="orta" selected>Orta</option><option value="zor">Zor</option><option value="olumcul">Ölümcül</option></select></div>
-            <div class="field"><label for="k-bestiyer">178 varlıklı bestiyer</label>
+            <div class="field field--full"><label for="k-bestiyer">Bestiyerden varlık ekle</label>
               <select id="k-bestiyer"></select></div>
             <div class="btn-row rapor-araclar">
               <button class="btn btn--primary" type="button" id="k-b-ekle">Bestiyerden ekle</button>
@@ -167,8 +119,9 @@
               <button class="btn btn--secondary" type="button" id="k-c-ekle">Serbest düşman ekle</button>
               <button class="btn btn--secondary" type="button" id="k-inis-gonder">İnisiyatif Takipçisine Gönder →</button>
               <button class="btn btn--secondary" type="button" id="k-inis">Hızlı İnisiyatif At</button>
-              <button class="btn btn--secondary" type="button" id="k-kopya">Discord'a kopyala</button>
+              <button class="btn btn--secondary" type="button" id="k-kopya">Markdown / Discord kopyala</button>
               <button class="btn btn--secondary" type="button" id="k-paylas">Bağlantıyla paylaş</button>
+              <button class="btn btn--secondary" type="button" id="k-yazdir">A4 yazdır</button>
               <button class="btn btn--secondary" type="button" id="k-temizle">Temizle</button>
             </div>
             <p class="form__status" role="status" id="k-durum"></p>
@@ -202,7 +155,7 @@
 </footer>
 <script type="application/json" id="bestiyer-veri">[{"slug":"tepegoz","ad":"Tepegöz","cr":"11"},{"slug":"sahmeran","ad":"Şahmeran","cr":"8"},{"slug":"albasti","ad":"Albastı (Al Karısı)","cr":"4"},{"slug":"tulpar","ad":"Tulpar","cr":"3"},{"slug":"karakoncolos","ad":"Karakoncolos","cr":"2"},{"slug":"yelbegen","ad":"Yelbegen","cr":"10"},{"slug":"evren","ad":"Evren (Türk ejderhası)","cr":"11"},{"slug":"gulyabani","ad":"Gulyabani","cr":"3"},{"slug":"umaci","ad":"Umacı","cr":"1"},{"slug":"su-iyesi","ad":"Su İyesi","cr":"5"},{"slug":"sureli","ad":"Şüreli (Şürale)","cr":"3"},{"slug":"zumruduanka","ad":"Zümrüdüanka (Simurg)","cr":"10"},{"slug":"huma","ad":"Hüma Kuşu","cr":"4"},{"slug":"bozkurt","ad":"Bozkurt (Asena)","cr":"5"},{"slug":"yalmavuz","ad":"Yalmavuz Kempir","cr":"9"},{"slug":"karabasan","ad":"Karabasan (Kâbus)","cr":"4"},{"slug":"hortlak","ad":"Hortlak","cr":"3"},{"slug":"ocak-iyesi","ad":"Ocak İyesi","cr":"2"},{"slug":"peri","ad":"Peri","cr":"3"},{"slug":"cin","ad":"Cin","cr":"5"},{"slug":"bay-terek","ad":"Bay Terek (Kutsal Kayın)","cr":"7"},{"slug":"itbarak","ad":"İtbarak","cr":"2"},{"slug":"kormos","ad":"Körmös","cr":"3"},{"slug":"bukrek","ad":"Bükrek","cr":"9"},{"slug":"arcura","ad":"Arçura","cr":"4"},{"slug":"yutpa","ad":"Yutpa","cr":"8"},{"slug":"abra","ad":"Abra","cr":"7"},{"slug":"yel-iyesi","ad":"Yel İyesi","cr":"5"},{"slug":"dag-iyesi","ad":"Dağ İyesi","cr":"6"},{"slug":"carsamba-karisi","ad":"Çarşamba Karısı","cr":"2"},{"slug":"sangal","ad":"Sangal","cr":"10"},{"slug":"kamos","ad":"Kamos","cr":"2"},{"slug":"kayisbacak","ad":"Kayışbacak","cr":"3"},{"slug":"merkut","ad":"Merküt (Gök Kartalı)","cr":"6"},{"slug":"alageyik","ad":"Alageyik","cr":"3"},{"slug":"erbuke","ad":"Erbüke","cr":"5"},{"slug":"emegen","ad":"Emegen","cr":"5"},{"slug":"cor","ad":"Çor","cr":"1"},{"slug":"ev-iyesi","ad":"Ev İyesi","cr":"1"},{"slug":"orman-iyesi","ad":"Orman İyesi","cr":"5"},{"slug":"gol-iyesi","ad":"Göl İyesi","cr":"4"},{"slug":"tas-iyesi","ad":"Taş İyesi","cr":"4"},{"slug":"kuyu-iyesi","ad":"Kuyu İyesi","cr":"2"},{"slug":"od-iyesi","ad":"Od İyesi (Ateş Ruhu)","cr":"3"},{"slug":"yel-ana","ad":"Yel Ana","cr":"7"},{"slug":"kiymac","ad":"Kıymaç","cr":"2"},{"slug":"kongur","ad":"Kongur (Bozkır Kurdu Ruhu)","cr":"3"},{"slug":"tepegol","ad":"Demirkıynak","cr":"5"},{"slug":"kizil-yilki","ad":"Kızıl Yılkı (Ateş Atı)","cr":"3"},{"slug":"karakurt","ad":"Ak Yılan","cr":"1"},{"slug":"lamassu","ad":"Lamassu","cr":"7"},{"slug":"humbaba","ad":"Humbaba","cr":"9"},{"slug":"anzu","ad":"Anzu","cr":"6"},{"slug":"pazuzu","ad":"Pazuzu","cr":"6"},{"slug":"mushussu","ad":"Muşhuşşu","cr":"5"},{"slug":"minotor","ad":"Minotor","cr":"3"},{"slug":"medusa","ad":"Gorgon (Medusa)","cr":"6"},{"slug":"himera","ad":"Khimaira (Kimera)","cr":"6"},{"slug":"siren","ad":"Siren","cr":"2"},{"slug":"hidra","ad":"Hidra (Lerna Ejderi)","cr":"8"},{"slug":"draugr","ad":"Draugr","cr":"3"},{"slug":"jormungand-yavrusu","ad":"Lindworm (İskandinav Ejderi)","cr":"7"},{"slug":"huldra","ad":"Huldra","cr":"3"},{"slug":"valkyrie","ad":"Valkür","cr":"7"},{"slug":"jotun","ad":"Buz Jötunn'u (Ayaz Devi)","cr":"8"},{"slug":"leshy","ad":"Leşiy (Orman Beyi)","cr":"5"},{"slug":"rusalka","ad":"Rusalka","cr":"3"},{"slug":"baba-yaga","ad":"Baba Yaga (Orman Cadısı)","cr":"8"},{"slug":"domovoy","ad":"Domovoy","cr":"1"},{"slug":"zmey-gorynych","ad":"Zmey Gorıniç","cr":"9"},{"slug":"sfenks","ad":"Büyük Sfenks","cr":"8"},{"slug":"ammut","ad":"Ammut (Ruh Yiyici)","cr":"6"},{"slug":"serpopard","ad":"Serpopard","cr":"4"},{"slug":"usabti-muhafiz","ad":"Uşabti Muhafızı","cr":"2"},{"slug":"bennu","ad":"Bennu (Mısır Anka Kuşu)","cr":"6"},{"slug":"kitsune","ad":"Kitsune (Dokuz Kuyruklu Tilki)","cr":"5"},{"slug":"tengu","ad":"Tengu","cr":"4"},{"slug":"kappa","ad":"Kappa","cr":"2"},{"slug":"oni","ad":"Oni","cr":"7"},{"slug":"yuki-onna","ad":"Yuki-Onna (Kar Kadını)","cr":"5"},{"slug":"banshee","ad":"Banshee","cr":"4"},{"slug":"kelpie","ad":"Kelpie","cr":"4"},{"slug":"dullahan","ad":"Dullahan","cr":"6"},{"slug":"selkie","ad":"Selkie","cr":"2"},{"slug":"pooka","ad":"Pooka","cr":"2"},{"slug":"manticore","ad":"Mantikor (Martikhora)","cr":"3"},{"slug":"simurg","ad":"Simurg","cr":"10"},{"slug":"div-i-sefid","ad":"Ak Dev (Div-i Sefid)","cr":"8"},{"slug":"azhdaha","ad":"Ejderha (Azhdaha)","cr":"9"},{"slug":"gopatshah","ad":"Gopatşah","cr":"5"},{"slug":"anansi","ad":"Anansi'nin Elçisi","cr":"3"},{"slug":"grootslang","ad":"Grootslang","cr":"8"},{"slug":"impundulu","ad":"İmpundulu (Şimşek Kuşu)","cr":"5"},{"slug":"mokele-mbembe","ad":"Mokele-Mbembe","cr":"6"},{"slug":"adaro","ad":"Adaro (Gökkuşağı Savaşçısı)","cr":"3"},{"slug":"camazotz","ad":"Camazotz (Gece Yarasası)","cr":"5"},{"slug":"ahuizotl","ad":"Ahuizotl","cr":"3"},{"slug":"cipactli","ad":"Cipactli Yavrusu","cr":"7"},{"slug":"chaneque","ad":"Chaneque","cr":"1"},{"slug":"quetzalcoatl-elcisi","ad":"Tüylü Yılan Elçisi","cr":"6"},{"slug":"jorogumo","ad":"Jorogumo (Örümcek Kadın)","cr":"5"},{"slug":"satori","ad":"Satori (Zihin Okuyan)","cr":"3"},{"slug":"hashihime","ad":"Hashihime (Köprü Prensesi)","cr":"6"},{"slug":"kuda-gitsune","ad":"Kuda-gitsune (Boru Tilkisi)","cr":"1/2"},{"slug":"zashiki-warashi","ad":"Zashiki-warashi (Salon Çocuğu)","cr":"1"},{"slug":"illuyanka","ad":"İlluyanka","cr":"9"},{"slug":"ullikummi","ad":"Ullikummi","cr":"10"},{"slug":"kurunta-geyigi","ad":"Kurunta'nın Kutsal Geyiği","cr":"4"},{"slug":"kibele-aslani","ad":"Kibele'nin Tapınak Aslanı","cr":"5"},{"slug":"telkhin","ad":"Anadolu Demircisi (Telkhin)","cr":"3"},{"slug":"tikoloshe","ad":"Tikoloshe","cr":"2"},{"slug":"asanbosam","ad":"Asanbosam","cr":"4"},{"slug":"popobawa","ad":"Popobawa","cr":"4"},{"slug":"kongamato","ad":"Kongamato","cr":"5"},{"slug":"bultungin","ad":"Bultungin","cr":"3"},{"slug":"alux","ad":"Alux","cr":"1"},{"slug":"xtabay","ad":"Xtabay","cr":"4"},{"slug":"balam","ad":"Balam (Jaguar Ruhu)","cr":"5"},{"slug":"zipacna","ad":"Zipacna","cr":"8"},{"slug":"tzitzimime","ad":"Tzitzimime","cr":"6"},{"slug":"tiamat","ad":"Tiamat","cr":"16"},{"slug":"marduk","ad":"Marduk'un Avatârı","cr":"15"},{"slug":"nammu","ad":"Nammu","cr":"12"},{"slug":"inanna","ad":"İnanna / İştar","cr":"14"},{"slug":"ereshkigal","ad":"Ereşkigal","cr":"14"},{"slug":"baal-hadad","ad":"Baal Hadad","cr":"14"},{"slug":"yam","ad":"Yam (Yamm)","cr":"13"},{"slug":"mot","ad":"Mot","cr":"14"},{"slug":"anat","ad":"Anat","cr":"13"},{"slug":"lotan","ad":"Lotan (Yedi Başlı Deniz Yılanı)","cr":"15"},{"slug":"apep","ad":"Apep (Apophis)","cr":"16"},{"slug":"anubis","ad":"Anubis","cr":"13"},{"slug":"sekhmet","ad":"Sekhmet","cr":"14"},{"slug":"sobek","ad":"Sobek","cr":"12"},{"slug":"thoth","ad":"Thoth","cr":"13"},{"slug":"ra","ad":"Ra","cr":"21"},{"slug":"hathor","ad":"Hathor","cr":"13"},{"slug":"isis","ad":"Isis","cr":"15"},{"slug":"osiris","ad":"Osiris","cr":"17"},{"slug":"set","ad":"Set","cr":"15"},{"slug":"bastet","ad":"Bastet","cr":"8"},{"slug":"heryshef","ad":"Heryshef","cr":"11"},{"slug":"min","ad":"Min","cr":"8"},{"slug":"khepri","ad":"Khepri","cr":"16"},{"slug":"horus","ad":"Horus","cr":"17"},{"slug":"geb","ad":"Geb","cr":"15"},{"slug":"nut","ad":"Nut","cr":"15"},{"slug":"nephthys","ad":"Nephthys","cr":"13"},{"slug":"shu","ad":"Şu","cr":"14"},{"slug":"tefnut","ad":"Tefnut","cr":"14"},{"slug":"amun","ad":"Amun","cr":"19"},{"slug":"mut","ad":"Mut","cr":"14"},{"slug":"khonsu","ad":"Khonsu","cr":"12"},{"slug":"khnum","ad":"Khnum","cr":"13"},{"slug":"neith","ad":"Neith","cr":"14"},{"slug":"wadjet","ad":"Wadjet","cr":"12"},{"slug":"serqet","ad":"Serqet","cr":"11"},{"slug":"goblin","ad":"Goblin","cr":"1/4"},{"slug":"ork","ad":"Ork","cr":"1/2"},{"slug":"ogre","ad":"Ogre","cr":"2"},{"slug":"iskelet","ad":"İskelet","cr":"1/4"},{"slug":"zombi","ad":"Zombi","cr":"1/4"},{"slug":"trol","ad":"Trol","cr":"5"},{"slug":"mimic","ad":"Mimic","cr":"2"},{"slug":"lich","ad":"Lich","cr":"21"},{"slug":"kan-tazisi","ad":"Kan Tazısı","cr":"3"},{"slug":"kizil-ejderha","ad":"Kızıl Ejderha","cr":"17"},{"slug":"vampir","ad":"Vampir","cr":"13"},{"slug":"kobold","ad":"Kobold","cr":"1/8"},{"slug":"el","ad":"El","cr":"20"},{"slug":"asera","ad":"Aşera","cr":"14"},{"slug":"astarte","ad":"Astarte","cr":"14"},{"slug":"enki","ad":"Enki","cr":"17"},{"slug":"enlil","ad":"Enlil","cr":"19"},{"slug":"enkidu","ad":"Enkidu","cr":"10"},{"slug":"kibele","ad":"Kibele","cr":"16"},{"slug":"attis","ad":"Attis","cr":"11"},{"slug":"hekate","ad":"Hekate","cr":"15"}]</script>
 <script type="module">
-import { CR_TP, hesapla, esc } from '../../assets/tools/karsilasma.js';
+import { CR_TP, ORTAMLAR, hesapla, karsilasmaSvg, karsilasmaMetin, esc } from '../../assets/tools/karsilasma.js';
 import { linkKodla, linkCoz } from '../../assets/tools/disa-aktar.js';
 
 const $ = (id) => document.getElementById(id);
@@ -210,6 +163,9 @@ const bestiyer = JSON.parse(document.getElementById('bestiyer-veri')?.textConten
 
 $('k-bestiyer').innerHTML = bestiyer.map((v) => `<option value="${esc(v.slug)}">${esc(v.ad)} (Zorluk ${esc(v.cr)})</option>`).join('');
 $('k-cr').innerHTML = Object.keys(CR_TP).map((cr) => `<option value="${cr}" ${cr === '1' ? 'selected' : ''}>Zorluk ${cr} (${CR_TP[cr]} TP)</option>`).join('');
+if ($('k-ortam')) {
+  $('k-ortam').innerHTML = Object.values(ORTAMLAR).map((o) => `<option value="${esc(o.id)}">${esc(o.ad)} — ${esc(o.etiket)}</option>`).join('');
+}
 
 let dusmanlar = [];
 
@@ -224,32 +180,39 @@ function ciz() {
   const r = hesapla({
     oyuncuSayisi: $('k-oyuncu').value,
     seviye: $('k-seviye').value,
+    ortam: $('k-ortam')?.value || 'acik',
     dusmanlar,
   });
 
-  const oran = r.esikler.olumcul ? Math.min(100, Math.round((r.duzeltilmisTp / r.esikler.olumcul) * 100)) : 0;
-  const renk = r.derece.includes('Ölümcül') ? '#e4002b'
-    : r.derece.includes('Zor') ? '#f97316'
-    : r.derece.includes('Orta') ? '#eab308'
+  const renk = r.etkinDerece === 'Ölümcül' ? '#e4002b'
+    : r.etkinDerece === 'Zor' ? '#f97316'
+    : r.etkinDerece === 'Orta' ? '#eab308'
     : '#22c55e';
-  const crSayi = (c) => (c === '1/8' ? 0.125 : c === '1/4' ? 0.25 : c === '1/2' ? 0.5 : Number(c) || 0);
-  const toplamCr = dusmanlar.reduce((t, d) => t + crSayi(d.cr) * d.adet, 0);
-  const maksCr = dusmanlar.reduce((m, d) => Math.max(m, crSayi(d.cr)), 0);
-  const sfEsik = (r.oyuncuSayisi * r.seviye) * (r.seviye <= 4 ? 0.25 : 0.5);
-  const sfUyari = toplamCr > sfEsik || (r.seviye >= 2 && maksCr > r.seviye * 1.5);
+
   const sfHtml = dusmanlar.length
-    ? `<p class="t-small" style="margin:8px 0 0;padding:8px 10px;border-radius:8px;border:1px solid ${sfUyari ? 'rgba(228,0,43,.45)' : 'rgba(34,197,94,.38)'};background:${sfUyari ? 'rgba(228,0,43,.09)' : 'rgba(34,197,94,.08)'};"><b>Tembel GM (Sly Flourish) Ölümcül Sınırı:</b> Toplam ZD <b>${Math.round(toplamCr * 100) / 100}</b> / Eşik <b>${sfEsik}</b> → ${sfUyari ? '<b style="color:#f87171;">Ölümcül olabilir!</b> (Tek yaratık veya toplam ZD eşiği aştı)' : '<b style="color:#4ade80;">Dengeli aralıkta</b>'}</p>`
+    ? `<p class="t-small" style="margin:8px 0 0;padding:8px 10px;border-radius:8px;border:1px solid ${r.sfUyari ? 'rgba(228,0,43,.45)' : 'rgba(34,197,94,.38)'};background:${r.sfUyari ? 'rgba(228,0,43,.09)' : 'rgba(34,197,94,.08)'};"><b>Tembel GM (Sly Flourish) Ölümcül Sınırı:</b> Toplam ZD <b>${r.toplamCr}</b> / Eşik <b>${r.sfEsik}</b> → ${r.sfUyari ? '<b style="color:#f87171;">Ölümcül olabilir!</b> (Tek yaratık veya toplam ZD eşiği aştı)' : '<b style="color:#4ade80;">Dengeli aralıkta</b>'}</p>`
     : '';
+
+  const notlarHtml = r.taktikNotlar.length
+    ? `<div class="kr-notlar"><h3>Ortam &amp; Taktik Değerlendirme</h3><p class="t-small" style="margin:0 0 6px;"><b>${esc(r.ortam.ad)}:</b> ${esc(r.ortam.etki)}</p><p class="t-small" style="margin:0 0 6px;"><b>Aksiyon Ekonomisi (${esc(r.aksiyonEkonomisi.durum)}):</b> ${esc(r.aksiyonEkonomisi.not)}</p><ul>${r.taktikNotlar.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`
+    : `<div class="kr-notlar"><h3>Ortam Etkisi — ${esc(r.ortam.ad)}</h3><p class="t-small" style="margin:0;">${esc(r.ortam.etki)} Düşman eklediğinde aksiyon ekonomisi ve taktik öneriler otomatik hesaplanır.</p></div>`;
+
   $('k-ozet').innerHTML = `
-<p class="statblock__name">${esc(r.derece)}</p>
-<p class="statblock__type">${r.oyuncuSayisi} oyuncu · Seviye ${r.seviye} · ${r.toplamAdet} düşman (çarpan ×${r.carpan})</p>
-<div class="kr-bar" role="progressbar" aria-label="Karşılaşma zorluk göstergesi" aria-valuenow="${oran}" aria-valuemin="0" aria-valuemax="100"><div class="kr-bar__dolgu" style="width:${oran}%;background:${renk};"></div></div>
+<p class="statblock__name">${esc(r.etkinDerece)}</p>
+<p class="statblock__type">${r.oyuncuSayisi} oyuncu · Seviye ${r.seviye} · ${r.toplamAdet} düşman (çarpan ×${r.grupCarpan}${r.ortam.carpan !== 1 ? ` · ortam ×${r.ortam.carpan}` : ''})</p>
+<div class="kr-rozetler">
+  <span class="kr-rozet" style="color:${renk};">Zorluk: ${esc(r.etkinDerece)}</span>
+  <span class="kr-rozet">Aksiyon: ${esc(r.aksiyonEkonomisi.durum)} (×${r.aksiyonEkonomisi.oran})</span>
+  <span class="kr-rozet">Ortam: ${esc(r.ortam.etiket)}</span>
+  <span class="kr-rozet">Günlük Bütçe: %${r.gunlukYuzde}</span>
+</div>
+${karsilasmaSvg(r)}
 <dl class="statblock__core">
-  <div><dt>Düzeltilmiş TP</dt><dd>${r.duzeltilmisTp.toLocaleString('tr-TR')}</dd></div>
+  <div><dt>Etkin TP</dt><dd>${r.ortamliTp.toLocaleString('tr-TR')}</dd></div>
   <div><dt>Ham TP</dt><dd>${r.hamTp.toLocaleString('tr-TR')}</dd></div>
   <div><dt>Kişi başı TP</dt><dd>${r.kisiBasiTp.toLocaleString('tr-TR')}</dd></div>
 </dl>
-<p class="t-small muted">Grup eşikleri — Kolay: ${r.esikler.kolay} · Orta: ${r.esikler.orta} · Zor: ${r.esikler.zor} · Ölümcül: ${r.esikler.olumcul} TP</p>${sfHtml}`;
+<p class="t-small muted">Grup eşikleri — Kolay: ${r.esikler.kolay.toLocaleString('tr-TR')} · Orta: ${r.esikler.orta.toLocaleString('tr-TR')} · Zor: ${r.esikler.zor.toLocaleString('tr-TR')} · Ölümcül: ${r.esikler.olumcul.toLocaleString('tr-TR')} TP</p>${sfHtml}${notlarHtml}`;
 
   $('k-liste').innerHTML = dusmanlar.length
     ? dusmanlar.map((d, i) => `<li>
@@ -266,8 +229,8 @@ $('k-b-ekle').addEventListener('click', () => {
 });
 $('k-oner').addEventListener('click', () => {
   if (!bestiyer.length) return;
-  const o = $('k-oyuncu').value, s = $('k-seviye').value;
-  const esikler = hesapla({ oyuncuSayisi: o, seviye: s, dusmanlar: [] }).esikler;
+  const o = $('k-oyuncu').value, s = $('k-seviye').value, ortam = $('k-ortam')?.value || 'acik';
+  const esikler = hesapla({ oyuncuSayisi: o, seviye: s, ortam, dusmanlar: [] }).esikler;
   const hedef = $('k-hedef-zor')?.value || 'orta';
   const aralik = hedef === 'kolay' ? [esikler.kolay * 0.7, esikler.orta]
     : hedef === 'zor' ? [esikler.zor, esikler.olumcul]
@@ -276,21 +239,21 @@ $('k-oner').addEventListener('click', () => {
   const uygun = [];
   for (const v of bestiyer) {
     for (const adet of [1, 2, 3]) {
-      const r = hesapla({ oyuncuSayisi: o, seviye: s, dusmanlar: [{ ad: v.ad, cr: v.cr, adet }] });
-      if (r.duzeltilmisTp >= aralik[0] && r.duzeltilmisTp <= aralik[1]) {
+      const r = hesapla({ oyuncuSayisi: o, seviye: s, ortam, dusmanlar: [{ ad: v.ad, cr: v.cr, adet }] });
+      if (r.ortamliTp >= aralik[0] && r.ortamliTp <= aralik[1] && r.aksiyonEkonomisi.oran <= 1.8) {
         uygun.push([{ ad: v.ad, cr: v.cr, adet, slug: v.slug }]);
       }
     }
   }
-  const havuz = [...bestiyer].sort(() => Math.random() - 0.5).slice(0, 36);
+  const havuz = [...bestiyer].sort(() => Math.random() - 0.5).slice(0, 40);
   for (let i = 0; i < havuz.length; i++) {
     for (let j = i + 1; j < Math.min(i + 8, havuz.length); j++) {
       const a = havuz[i], b = havuz[j];
       if ((CR_TP[a.cr] || 0) <= (CR_TP[b.cr] || 0)) continue;
       for (const yard of [2, 3]) {
         const grup = [{ ad: a.ad, cr: a.cr, adet: 1, slug: a.slug }, { ad: b.ad, cr: b.cr, adet: yard, slug: b.slug }];
-        const r = hesapla({ oyuncuSayisi: o, seviye: s, dusmanlar: grup });
-        if (r.duzeltilmisTp >= aralik[0] && r.duzeltilmisTp <= aralik[1]) uygun.push(grup);
+        const r = hesapla({ oyuncuSayisi: o, seviye: s, ortam, dusmanlar: grup });
+        if (r.ortamliTp >= aralik[0] && r.ortamliTp <= aralik[1]) uygun.push(grup);
       }
     }
   }
@@ -299,7 +262,7 @@ $('k-oner').addEventListener('click', () => {
     : [{ ad: bestiyer[Math.floor(Math.random() * bestiyer.length)].ad, cr: '1', adet: 1, slug: '' }];
   dusmanlar = secim.map((x) => ({ id: Date.now() + Math.random(), ...x }));
   ciz();
-  $('k-durum').textContent = secim.length > 1 ? `Hedef (${hedef}) için taktiksel lider + yardımcı grubu önerildi.` : `Hedef (${hedef}) için dengeli karşılaşma önerildi.`;
+  $('k-durum').textContent = secim.length > 1 ? `Hedef (${hedef}) ve seçili ortam için taktiksel lider + yardımcı grubu önerildi.` : `Hedef (${hedef}) ve seçili ortam için dengeli karşılaşma önerildi.`;
 });
 $('k-inis-gonder')?.addEventListener('click', () => {
   if (!dusmanlar.length) { $('k-durum').textContent = 'Önce karşılaşmaya düşman ekle.'; return; }
@@ -321,6 +284,7 @@ $('k-c-ekle').addEventListener('click', () => {
   ekle(`Zorluk ${cr} varlık`, cr, Math.max(1, Number($('k-adet').value) || 1));
 });
 $('k-temizle').addEventListener('click', () => { dusmanlar = []; if ($('k-inis-kutu')) $('k-inis-kutu').hidden = true; ciz(); });
+$('k-yazdir')?.addEventListener('click', () => window.print());
 $('k-inis')?.addEventListener('click', () => {
   const kutu = $('k-inis-kutu');
   if (!kutu) return;
@@ -333,13 +297,12 @@ $('k-inis')?.addEventListener('click', () => {
 });
 $('k-kopya')?.addEventListener('click', async () => {
   if (!dusmanlar.length) { $('k-durum').textContent = 'Önce karşılaşmaya düşman ekle.'; return; }
-  const r = hesapla({ oyuncuSayisi: $('k-oyuncu').value, seviye: $('k-seviye').value, dusmanlar });
-  const metin = `**Karşılaşma: ${r.derece}** (${r.oyuncuSayisi} oyuncu · Sv ${r.seviye})\n` + dusmanlar.map((d) => `- ${d.ad} ×${d.adet} (CR ${d.cr})`).join('\n') + `\nToplam: ${r.hamTp} ham TP / Kişi başı ${r.kisiBasiTp} TP`;
-  try { await navigator.clipboard.writeText(metin); $('k-durum').textContent = 'Karşılaşma özeti Discord biçiminde kopyalandı.'; }
+  const r = hesapla({ oyuncuSayisi: $('k-oyuncu').value, seviye: $('k-seviye').value, ortam: $('k-ortam')?.value || 'acik', dusmanlar });
+  try { await navigator.clipboard.writeText(karsilasmaMetin(r, dusmanlar)); $('k-durum').textContent = 'Karşılaşma özeti Markdown/Discord biçiminde kopyalandı.'; }
   catch { $('k-durum').textContent = 'Pano izni yok.'; }
 });
 $('k-paylas')?.addEventListener('click', async () => {
-  const url = linkKodla({ o: $('k-oyuncu').value, s: $('k-seviye').value, d: dusmanlar.map((x) => ({ ad: x.ad, cr: x.cr, adet: x.adet, slug: x.slug || '' })) });
+  const url = linkKodla({ o: $('k-oyuncu').value, s: $('k-seviye').value, m: $('k-ortam')?.value || 'acik', d: dusmanlar.map((x) => ({ ad: x.ad, cr: x.cr, adet: x.adet, slug: x.slug || '' })) });
   try { await navigator.clipboard.writeText(url); $('k-durum').textContent = 'Karşılaşma bağlantısı panoya kopyalandı.'; }
   catch { $('k-durum').textContent = 'Pano izni yok.'; }
 });
@@ -360,13 +323,14 @@ $('k-liste').addEventListener('click', (e) => {
   ciz();
 });
 $('karsilasma-form').addEventListener('input', ciz);
+$('karsilasma-form').addEventListener('change', ciz);
 $('karsilasma-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
 
-// #veri= veya ?ekle=<slug> ile gelen karşılaşmayı yükle
 const paylasilan = linkCoz();
 if (paylasilan && Array.isArray(paylasilan.d)) {
   if (paylasilan.o) $('k-oyuncu').value = paylasilan.o;
   if (paylasilan.s) $('k-seviye').value = paylasilan.s;
+  if (paylasilan.m && $('k-ortam')) $('k-ortam').value = paylasilan.m;
   dusmanlar = paylasilan.d.map((x) => ({ id: Date.now() + Math.random(), ad: x.ad, cr: x.cr, adet: Number(x.adet) || 1, slug: x.slug || '' }));
   ciz();
 } else {
@@ -378,6 +342,5 @@ if (paylasilan && Array.isArray(paylasilan.d)) {
 </script>
 <script type="module" src="../../assets/system.js"></script>
 <script type="module" src="../../assets/motion/motion.js"></script>
-<script type="module" src="../../assets/layout/layout.js"></script>
 </body>
 </html>

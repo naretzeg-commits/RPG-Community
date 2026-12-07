@@ -43,72 +43,6 @@
 <link rel="modulepreload" href="../../assets/moments/moments.js">
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -137,26 +71,41 @@
   </div>
 </header>
 <main id="top">
+  <style>
+    .npc-svg{width:100%;height:auto;display:block;margin:10px 0 12px}
+    .npc-rozetler{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+    .npc-rozet{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;border:1px solid rgba(148,163,184,.45)}
+    .npc-tutarli{margin:10px 0 14px;padding:10px 12px;border-radius:10px;border:1px solid rgba(228,0,43,.32);background:rgba(228,0,43,.06);font-size:.88rem}
+    @media print{
+      @page{size:A4;margin:14mm}
+      header.nav,footer.footer,.detay-foto,#npc-form,.btn-row,#npc-durum,button[data-npc-rz]{display:none!important}
+      .grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px!important}
+      .span-6,.start-7{grid-column:auto!important;width:100%!important}
+      .statblock,.ui-panel{box-shadow:none!important;border:1px solid #333!important;background:#fff!important;color:#111!important;break-inside:avoid}
+      .npc-tutarli{background:#f7f7f7!important;border-color:#999!important}
+    }
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/sahne/kis-hani.jpg" alt="D&amp;D NPC üretici han sahnesi" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="https://commons.wikimedia.org/wiki/File:Adriaen_van_Ostade_015.jpg" target="_blank" rel="noopener">Adriaen van Ostade</a></figcaption></figure>
       <div class="grid grid--top">
         <div class="span-6 prose">
           <h1 id="h">D&amp;D NPC üretici</h1>
-          <p class="t-lead">Rastgele bir NPC üret: Türkçe ya da Göktürk ismi, meslek, istatistik bloğu, sır ve macera kancası.</p>
+          <p class="t-lead">Soy, meslek, yönelim, motivasyon ve gerçek 5e istatistik bloğu birbiriyle tutarlı NPC üret; kopyala veya A4 yazdır.</p>
           <form id="npc-form" class="form" novalidate>
             <div class="field"><label for="f-rol">Meslek</label><select id="f-rol" name="role"><option value="random">Rastgele</option></select></div>
             <div class="field"><label for="f-irk">Irk</label><select id="f-irk" name="race"><option value="random">Rastgele</option></select></div>
             <div class="field"><label for="f-cr">Zorluk derecesi</label><select id="f-cr" name="cr"><option value="random">Rastgele</option></select></div>
-            <div class="field"><label for="f-tavir">Tavır</label><select id="f-tavir" name="attitude"><option value="random">Rastgele</option></select></div>
-            <div class="field field--full"><label for="f-isim">İsim stili</label>
+            <div class="field"><label for="f-yonelim">Yönelim</label><select id="f-yonelim" name="alignment"><option value="random">Mesleğe uyumlu (Rastgele)</option></select></div>
+            <div class="field"><label for="f-tavir">Tavır</label><select id="f-tavir" name="attitude"><option value="random">Yönelime uyumlu (Rastgele)</option></select></div>
+            <div class="field"><label for="f-isim">İsim stili</label>
               <select id="f-isim" name="nameStyle"><option value="mixed">Karışık</option><option value="gokturk">Göktürk</option><option value="fantasy">Fantastik</option></select></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">NPC üret</button><button class="btn btn--secondary" type="button" id="npc-kopya">Discord'a kopyala</button></div><p class="form__status" role="status" id="npc-durum"></p>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">NPC üret</button><button class="btn btn--secondary" type="button" id="npc-kopya">Markdown / Discord kopyala</button><button class="btn btn--secondary" type="button" id="npc-yazdir">A4 yazdır</button></div><p class="form__status" role="status" id="npc-durum"></p>
           </form>
           <div id="npc-story" class="prose" aria-live="polite"></div>
         </div>
         <div class="span-6 start-7"><div id="npc-card" aria-live="polite"></div>
-          <p class="t-small muted">İstatistikler SRD içerikli kurallara göre rastgele kurulur.</p></div>
+          <p class="t-small muted">İstatistikler SRD 5.2 kurallarına göre yetenek, zırh türü ve yeterlilik hesabıyla üretilir.</p></div>
       </div>
     </div>
   </section>
@@ -178,7 +127,7 @@
   </div>
 </footer>
 <script type="module">
-import { generateDnd5eNpc, rerollNpcTrait, NPC_5E_RACES, NPC_5E_ROLES, NPC_CR_OPTIONS, NPC_ATTITUDE_LABELS } from '../../assets/tools/npc.js';
+import { generateDnd5eNpc, rerollNpcTrait, NPC_5E_RACES, NPC_5E_ROLES, NPC_5E_ALIGNMENTS, NPC_CR_OPTIONS, NPC_ATTITUDE_LABELS } from '../../assets/tools/npc.js';
 import { terimle, trTerim } from '../../assets/tools/terimler.js';
 import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
 hizliZarBagla(document.getElementById('npc-card'));
@@ -191,10 +140,25 @@ const opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
 $('f-rol').insertAdjacentHTML('beforeend', NPC_5E_ROLES.map((r) => opt(r.id, r.label)).join(''));
 $('f-irk').insertAdjacentHTML('beforeend', NPC_5E_RACES.map((r) => opt(r.name, trTerim(r.name))).join(''));
 $('f-cr').insertAdjacentHTML('beforeend', NPC_CR_OPTIONS.map((c) => opt(c.cr, c.cr)).join(''));
+$('f-yonelim').insertAdjacentHTML('beforeend', NPC_5E_ALIGNMENTS.map((a) => opt(a, trTerim(a))).join(''));
 $('f-tavir').insertAdjacentHTML('beforeend', Object.entries(NPC_ATTITUDE_LABELS).map(([k, v]) => opt(k, v)).join(''));
 
 const AD = { STR: 'GÜÇ', DEX: 'ÇEV', CON: 'DAY', INT: 'ZEK', WIS: 'BİL', CHA: 'KAR' };
 const list = (baslik, items, ad) => items?.length ? `<h3>${baslik}</h3>${items.map((x) => `<p>${zarla(x, ad + ' · ' + baslik)}</p>`).join('')}` : '';
+function yetenekSvg(stats, renk) {
+  const keys = Object.keys(AD);
+  return `<svg class="npc-svg" viewBox="0 0 360 76" role="img" aria-label="Yetenek puanları profili">
+    ${keys.map((k, i) => {
+      const val = Number(stats[k]) || 10;
+      const pct = Math.min(100, Math.round((val / 22) * 100));
+      const y = i * 12 + 2;
+      return `<text x="0" y="${y + 9}" fill="currentColor" font-size="9.5" font-weight="700">${AD[k]}</text>
+      <rect x="36" y="${y + 1}" width="276" height="8" rx="4" fill="currentColor" opacity=".11"/>
+      <rect x="36" y="${y + 1}" width="${(pct * 2.76).toFixed(1)}" height="8" rx="4" fill="${renk || '#e4002b'}" opacity=".85"/>
+      <text x="358" y="${y + 9}" text-anchor="end" fill="currentColor" font-size="9.5" font-weight="700">${val} (${modStr(val)})</text>`;
+    }).join('')}
+  </svg>`;
+}
 function portreSec(n) {
   const r = String(n.roleId || n.roleLabel || '').toLocaleLowerCase('tr');
   if (/guard|knight|soldier|mercenary|muhafız|şövalye|asker|savaşçı|paralı/.test(r)) return '../../img/portre/savasci.jpg';
@@ -211,11 +175,16 @@ function ciz(n) {
   <div>
     <p class="statblock__name">${esc(n.name)}</p>
     <p class="statblock__type">${esc(n.size)} ${esc(n.creatureType)}, ${esc(n.alignment)}</p>
-    <p class="t-small muted" style="margin-top:6px;">${esc(n.roleLabel)} · ${esc(n.race)}</p>
+    <div class="npc-rozetler">
+      <span class="npc-rozet">${esc(n.roleLabel)}</span>
+      <span class="npc-rozet">${esc(n.race)}</span>
+      <span class="npc-rozet">ZD ${esc(n.cr)} · +${n.profBonus}</span>
+    </div>
   </div>
 </div>
 <dl class="statblock__core"><div><dt>Zırh sınıfı</dt><dd>${n.ac} (${esc(n.armorDesc)})</dd></div><div><dt>Can puanı</dt><dd>${n.hpMax} (${zarla(n.hitDiceFormula, n.name + ' · Can Zarı')})</dd></div><div><dt>Hız</dt><dd>${esc(n.speed)}</dd></div></dl>
 <dl class="statblock__abil">${Object.entries(AD).map(([k, ad]) => `<div><dt>${ad}</dt><dd><button type="button" class="hz-chip" data-hz-zar="1d20${modStr(n.stats[k])}" data-hz-ad="${esc(n.name)} · ${ad} Testi">${esc(n.stats[k])}</button></dd></div>`).join('')}</dl>
+${yetenekSvg(n.stats, n.accentColor)}
 <p><b>Kurtarma.</b> ${esc(n.savingThrows.join(', ') || '-')}</p>
 <p><b>Beceriler.</b> ${esc(n.skills.join(', ') || '-')}</p>
 <p><b>Duyular.</b> ${esc(n.senses)}</p>
@@ -226,6 +195,10 @@ ${list('Özellikler', n.traits, n.name)}${list('Eylemler', n.attacks, n.name)}${
   const rz = (alan) => `<button type="button" data-npc-rz="${alan}" title="Sadece bu özelliği yeniden zarla" style="border:0;background:transparent;color:var(--muted,#a6a29d);cursor:pointer;font-size:13px;padding:0 4px;">↻</button>`;
   $('npc-story').innerHTML = `<h2>${esc(n.name)}, ${esc(n.race)}</h2>
 <p><b>${esc(n.roleLabel)}.</b> ${esc(n.attitudeLabel)}.</p>
+${n.coherenceNote ? `<div class="npc-tutarli"><b>Profil Tutarlılığı:</b> ${esc(n.coherenceNote)}</div>` : ''}
+${n.motivation ? `<p><b>Motivasyon.</b> ${esc(n.motivation)} ${rz('motivation')}</p>` : ''}
+${n.bond ? `<p><b>Bağ.</b> ${esc(n.bond)} ${rz('bond')}</p>` : ''}
+${n.flaw ? `<p><b>Kusur.</b> ${esc(n.flaw)} ${rz('flaw')}</p>` : ''}
 <p><b>Görünüş.</b> ${esc(n.appearance)} ${rz('appearance')}</p>
 ${n.temperament ? `<p><b>Mizaç (Sakin / Stresli).</b> ${esc(n.temperament)} ${rz('temperament')}</p>` : ''}
 ${n.voice ? `<p><b>Ses &amp; Konuşma.</b> ${esc(n.voice)} ${rz('voice')}</p>` : ''}
@@ -238,26 +211,26 @@ $('npc-story').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-npc-rz]');
   if (!b || !sonNpc) return;
   const alan = b.dataset.npcRz;
-  sonNpc[alan] = trTerim(rerollNpcTrait(alan));
+  sonNpc[alan] = trTerim(rerollNpcTrait(alan, sonNpc.archetype || 'urban'));
   ciz(sonNpc);
 });
 $('npc-form').addEventListener('submit', (e) => {
   e.preventDefault();
-  e.stopImmediatePropagation(); // sistemin form betiği bu formu göndermeye çalışmasın
+  e.stopImmediatePropagation();
   const f = new FormData(e.target);
-  ciz(terimle(generateDnd5eNpc({ role: f.get('role'), race: f.get('race'), cr: f.get('cr'), attitude: f.get('attitude'), nameStyle: f.get('nameStyle') })));
+  ciz(terimle(generateDnd5eNpc({ role: f.get('role'), race: f.get('race'), cr: f.get('cr'), alignment: f.get('alignment'), attitude: f.get('attitude'), nameStyle: f.get('nameStyle') })));
 });
+$('npc-yazdir')?.addEventListener('click', () => window.print());
 $('npc-kopya')?.addEventListener('click', async () => {
   if (!sonNpc) return;
   const n = sonNpc;
-  const metin = `**${n.name}** (${n.race} · ${n.roleLabel} · CR ${n.cr})\nZS ${n.ac} · CP ${n.hpMax} (${n.hitDiceFormula}) · Hız ${n.speed}\n` + Object.entries(AD).map(([k, ad]) => `${ad} ${n.stats[k]}`).join(' | ') + `\n**Tavır:** ${n.attitudeLabel} · **Sır:** ${n.secret}\n**Kanca:** ${n.plotHook}`;
-  try { await navigator.clipboard.writeText(metin); $('npc-durum').textContent = 'NPC özeti Discord biçiminde kopyalandı.'; }
+  const metin = `**${n.name}** (${n.race} · ${n.roleLabel} · ${n.alignment} · Zorluk ${n.cr})\nZS ${n.ac} · CP ${n.hpMax} (${n.hitDiceFormula}) · Hız ${n.speed}\n` + Object.entries(AD).map(([k, ad]) => `${ad} ${n.stats[k]} (${modStr(n.stats[k])})`).join(' | ') + `\n**Tavır:** ${n.attitudeLabel}\n**Motivasyon:** ${n.motivation || '-'}\n**Sır:** ${n.secret}\n**Kanca:** ${n.plotHook}`;
+  try { await navigator.clipboard.writeText(metin); $('npc-durum').textContent = 'NPC özeti Markdown/Discord biçiminde kopyalandı.'; }
   catch { $('npc-durum').textContent = 'Pano izni yok.'; }
 });
 ciz(terimle(generateDnd5eNpc()));
 </script>
 <script type="module" src="../../assets/system.js"></script>
 <script type="module" src="../../assets/motion/motion.js"></script>
-<script type="module" src="../../assets/layout/layout.js"></script>
 </body>
 </html>

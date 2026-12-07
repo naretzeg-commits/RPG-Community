@@ -20,6 +20,7 @@
                
                  
                     
+                     
                
                        
                     
@@ -33,6 +34,7 @@
                          
                 
                     
+                             
           
                 
                 
@@ -50,6 +52,12 @@
                    
                      
                     
+                       
+                 
+                      
+                
+                
+                         
                  
                    
                
@@ -510,6 +518,135 @@ export const NPC_CR_OPTIONS                                                     
   { cr: '15', num: 15, xp: 13000, prof: 5 },
 ];
 
+                                                                
+                                                                                                            
+
+const SKILL_ABILITY                             = {
+  Athletics: 'STR',
+  Acrobatics: 'DEX',
+  'Sleight of Hand': 'DEX',
+  Stealth: 'DEX',
+  Arcana: 'INT',
+  History: 'INT',
+  Investigation: 'INT',
+  Nature: 'INT',
+  Religion: 'INT',
+  'Animal Handling': 'WIS',
+  Insight: 'WIS',
+  Medicine: 'WIS',
+  Perception: 'WIS',
+  Survival: 'WIS',
+  Deception: 'CHA',
+  Intimidation: 'CHA',
+  Performance: 'CHA',
+  Persuasion: 'CHA',
+};
+
+const ROLE_META                                                                                                                                     = {
+  innkeeper: { archetype: 'urban', armorType: 'none', hitDie: 8, alignWeights: ['Neutral Good (Nötr İyi)', 'True Neutral (Tam Nötr)', 'Chaotic Good (Kaotik İyi)', 'Lawful Neutral (Kuralcı Nötr)'] },
+  guard_captain: { archetype: 'martial', armorType: 'heavy', hitDie: 10, alignWeights: ['Lawful Good (Kuralcı İyi)', 'Lawful Neutral (Kuralcı Nötr)', 'Lawful Evil (Kuralcı Kötü)'] },
+  blacksmith: { archetype: 'urban', armorType: 'light', hitDie: 10, alignWeights: ['Lawful Neutral (Kuralcı Nötr)', 'Neutral Good (Nötr İyi)', 'True Neutral (Tam Nötr)'] },
+  arcane_mage: { archetype: 'arcane', armorType: 'light', hitDie: 6, alignWeights: ['True Neutral (Tam Nötr)', 'Lawful Neutral (Kuralcı Nötr)', 'Chaotic Neutral (Kaotik Nötr)', 'Neutral Good (Nötr İyi)'] },
+  bard_diplomat: { archetype: 'urban', armorType: 'light', hitDie: 8, alignWeights: ['Chaotic Good (Kaotik İyi)', 'Chaotic Neutral (Kaotik Nötr)', 'Neutral Good (Nötr İyi)'] },
+  merchant: { archetype: 'trade', armorType: 'light', hitDie: 8, alignWeights: ['True Neutral (Tam Nötr)', 'Lawful Neutral (Kuralcı Nötr)', 'Neutral Evil (Nötr Kötü)', 'Chaotic Neutral (Kaotik Nötr)'] },
+  rogue_guild: { archetype: 'underworld', armorType: 'light', hitDie: 8, alignWeights: ['Chaotic Neutral (Kaotik Nötr)', 'Neutral Evil (Nötr Kötü)', 'Chaotic Evil (Kaotik Kötü)', 'True Neutral (Tam Nötr)'] },
+  cleric_healer: { archetype: 'faith', armorType: 'medium', hitDie: 8, alignWeights: ['Lawful Good (Kuralcı İyi)', 'Neutral Good (Nötr İyi)', 'Lawful Neutral (Kuralcı Nötr)'] },
+  ranger_scout: { archetype: 'wilderness', armorType: 'light', hitDie: 10, alignWeights: ['Neutral Good (Nötr İyi)', 'Chaotic Good (Kaotik İyi)', 'True Neutral (Tam Nötr)'] },
+  alchemist: { archetype: 'arcane', armorType: 'none', hitDie: 6, alignWeights: ['True Neutral (Tam Nötr)', 'Chaotic Neutral (Kaotik Nötr)', 'Neutral Good (Nötr İyi)'] },
+  noble: { archetype: 'noble', armorType: 'medium', hitDie: 8, alignWeights: ['Lawful Neutral (Kuralcı Nötr)', 'Lawful Evil (Kuralcı Kötü)', 'Lawful Good (Kuralcı İyi)', 'Neutral Evil (Nötr Kötü)'] },
+};
+
+const MOTIVATIONS                              = {
+  urban: ['Dükkanını ve mahallesini dış baskılardan ayakta tutmak.', 'Lonca borcunu kapatıp kendi sözünün geçtiği bir yer kurmak.', 'Kasabadaki sıradan insanların hakkını sessizce korumak.'],
+  martial: ['Garnizon disiplinini bozmadan sınır güvenliğini sağlamak.', 'Eski bir yenilginin lekesini onurlu bir zaferle silmek.', 'Üst rütbeli bir komutanın yozlaşmasını kanıtlamak.'],
+  arcane: ['Kayıp bir büyü kuramını kanıtlayacak antik metni bulmak.', 'Kontrolsüz bir büyülü sızıntıyı şehir duymadan mühürlemek.', 'Akademi kurulunda kendi araştırmasını kabul ettirmek.'],
+  underworld: ['Lonca içindeki rakibini saf dışı bırakıp bölgeyi devralmak.', 'Eski bir suç ortağını yakalanmadan sınır dışına çıkarmak.', 'Tek bir büyük vurgunla yeraltı dünyasından çekilmek.'],
+  trade: ['Kuzey geçidindeki yeni ticaret tekelini ilk kuran olmak.', 'Kayıp kervanının sigorta zararını kurtaracak nadir mal bulmak.', 'Rakip tüccar evinin kaçakçılık ağını ortaya çıkarmak.'],
+  wilderness: ['Ormanın dengesini bozan yabancı yaratığın izini sürmek.', 'Sınır köylerine yaklaşan tehlikeyi zamanında haber vermek.', 'Kaybolan bir keşif kolunun son kamp yerini bulmak.'],
+  noble: ['Hanesinin zayıflayan siyasi nüfuzunu yeni bir ittifakla güçlendirmek.', 'Konseydeki rakibinin gizli mali açığını ele geçirmek.', 'Bölgedeki vergi isyanını kan dökülmeden bastırmak.'],
+  faith: ['Tapınağın unutulmuş kutsal emanetini geri getirmek.', 'Salgının kaynağını bulup yoksul mahalleyi iyileştirmek.', 'İnanç içinde büyüyen karanlık sapmayı içeriden durdurmak.'],
+};
+
+const BONDS                              = {
+  urban: ['Çırağını kendi çocuğu gibi korur.', 'Hanın/atölyenin temeli dedesinden kalma tek mirastır.'],
+  martial: ['Eski bölüğünden sağ kalan iki silah arkadaşına can borçludur.', 'Taşıdığı kılıç düşmüş bir komutanın emanetidir.'],
+  arcane: ['Bir zamanlar öğrencisi olan kayıp bir büyücüyü hâlâ arar.', 'Not defterinde yılların araştırması kayıtlıdır; onsuz yola çıkmaz.'],
+  underworld: ['Şehir dışındaki hasta kardeşine gizlice para gönderir.', 'Kendisine ilk şansı veren yaşlı kaçakçıya sadıktır.'],
+  trade: ['Aile kervanının itibarı her türlü kârdan önce gelir.', 'Kuzey limanındaki eski ortağıyla yazılı olmayan bir yemini vardır.'],
+  wilderness: ['Sınır korusundaki yaşlı kurdu yıllardır kendi gölgesi gibi bilir.', 'Köyün şifacısına her mevsim nadir ot getirir.'],
+  noble: ['Hanesinin küçük varisini saray entrikalarından uzak tutmaya çalışır.', 'Eski sütannesi onun güvendiği tek sırdaştır.'],
+  faith: ['Tapınağın yetimhanesindeki çocukların geleceğini omuzlar.', 'Gençliğinde hayatını kurtaran gezgin rahibin yolunu sürdürür.'],
+};
+
+const FLAWS_BY_AXIS                                                = {
+  good: ['Tehlikeyi küçümseyip yardıma muhtaç herkese fazla çabuk güvenir.', 'Kendi ilkelerinden ödün vermemek için pratik çözümleri reddeder.', 'Başkalarının yükünü sırtlanıp kendi sınırını gizler.'],
+  neutral: ['Kendi çıkarı tehlikeye girmedikçe taraf seçmekten kaçınır.', 'İnsanları önce cüzdanına ve faydasına göre tartar.', 'Aşırı temkinli olduğu için kritik anlarda karar geciktirir.'],
+  evil: ['Güçsüz gördüğü kişileri araç olarak kullanmakta tereddüt etmez.', 'Kibri yüzünden kendinden daha kurnaz rakipleri hafife alır.', 'Eski bir kini asla unutmaz ve intikam için uzun planlar kurar.'],
+};
+
+const TAGGED_SECRETS                                        = [
+  { text: SECRETS[0], tags: ['underworld', 'urban', 'trade'] },
+  { text: SECRETS[1], tags: ['arcane', 'faith', 'wilderness'] },
+  { text: SECRETS[2], tags: ['urban', 'wilderness', 'trade'] },
+  { text: SECRETS[3], tags: ['noble', 'urban'] },
+  { text: SECRETS[4], tags: ['arcane', 'underworld'] },
+  { text: SECRETS[5], tags: ['trade', 'urban', 'noble'] },
+  { text: SECRETS[6], tags: ['underworld', 'urban', 'martial'] },
+  { text: SECRETS[7], tags: ['urban', 'arcane', 'faith'] },
+  { text: SECRETS[8], tags: ['urban', 'faith', 'arcane'] },
+  { text: SECRETS[9], tags: ['martial', 'noble', 'faith'] },
+  { text: SECRETS[10], tags: ['noble', 'underworld'] },
+  { text: SECRETS[11], tags: ['urban', 'underworld', 'trade'] },
+  { text: SECRETS[12], tags: ['arcane', 'urban'] },
+  { text: SECRETS[13], tags: ['martial', 'wilderness'] },
+  { text: SECRETS[14], tags: ['noble', 'urban', 'arcane'] },
+  { text: SECRETS[15], tags: ['trade', 'noble'] },
+  { text: SECRETS[16], tags: ['faith', 'underworld', 'urban'] },
+  { text: SECRETS[17], tags: ['noble', 'trade', 'underworld'] },
+  { text: SECRETS[18], tags: ['faith', 'arcane', 'wilderness'] },
+  { text: SECRETS[19], tags: ['arcane', 'trade', 'underworld'] },
+  { text: SECRETS[20], tags: ['wilderness', 'martial', 'faith'] },
+  { text: SECRETS[21], tags: ['martial', 'noble', 'underworld'] },
+  { text: SECRETS[22], tags: ['noble', 'urban', 'trade'] },
+  { text: SECRETS[23], tags: ['arcane', 'faith', 'wilderness'] },
+];
+
+const TAGGED_HOOKS                                        = [
+  { text: PLOT_HOOKS[0], tags: ['trade', 'martial', 'wilderness'] },
+  { text: PLOT_HOOKS[1], tags: ['noble', 'underworld', 'trade'] },
+  { text: PLOT_HOOKS[2], tags: ['noble', 'faith', 'underworld'] },
+  { text: PLOT_HOOKS[3], tags: ['trade', 'underworld', 'wilderness'] },
+  { text: PLOT_HOOKS[4], tags: ['urban', 'underworld', 'martial'] },
+  { text: PLOT_HOOKS[5], tags: ['urban', 'wilderness', 'martial'] },
+  { text: PLOT_HOOKS[6], tags: ['arcane', 'wilderness', 'urban'] },
+  { text: PLOT_HOOKS[7], tags: ['arcane', 'faith', 'urban'] },
+  { text: PLOT_HOOKS[8], tags: ['underworld', 'noble', 'urban'] },
+  { text: PLOT_HOOKS[9], tags: ['wilderness', 'faith'] },
+  { text: PLOT_HOOKS[10], tags: ['faith', 'martial', 'arcane'] },
+  { text: PLOT_HOOKS[11], tags: ['arcane', 'trade', 'wilderness'] },
+  { text: PLOT_HOOKS[12], tags: ['arcane', 'urban'] },
+  { text: PLOT_HOOKS[13], tags: ['trade', 'noble', 'martial'] },
+  { text: PLOT_HOOKS[14], tags: ['trade', 'wilderness', 'martial'] },
+  { text: PLOT_HOOKS[15], tags: ['urban', 'arcane'] },
+  { text: PLOT_HOOKS[16], tags: ['trade', 'martial', 'arcane'] },
+  { text: PLOT_HOOKS[17], tags: ['wilderness', 'martial', 'noble'] },
+  { text: PLOT_HOOKS[18], tags: ['faith', 'arcane'] },
+  { text: PLOT_HOOKS[19], tags: ['trade', 'arcane', 'urban'] },
+];
+
+function alignmentAxis(al        )                              {
+  if (/Good|İyi/i.test(al)) return 'good';
+  if (/Evil|Kötü/i.test(al)) return 'evil';
+  return 'neutral';
+}
+
+function coherentAttitude(al        , archetype           )              {
+  const axis = alignmentAxis(al);
+  if (axis === 'good') return pick(archetype === 'martial' ? ['friendly', 'neutral', 'neutral'] : ['friendly', 'friendly', 'neutral']);
+  if (axis === 'evil') return pick(archetype === 'trade' || archetype === 'noble' ? ['greedy', 'suspicious', 'hostile'] : ['hostile', 'suspicious', 'greedy']);
+  return pick(archetype === 'trade' ? ['greedy', 'neutral', 'suspicious'] : ['neutral', 'suspicious', 'greedy', 'friendly']);
+}
+
 export function generateRandomNpcName(style               = 'mixed', raceName         )         {
   const useGokturk = style === 'gokturk' || (style === 'mixed' && Math.random() < 0.38);
   if (useGokturk) return `${pick(GOKTURK_FIRST)} ${pick(GOKTURK_LAST)}`;
@@ -535,6 +672,8 @@ export function generateDnd5eNpc(opts                               = {})       
       ? NPC_5E_ROLES.find((r) => r.id === opts.role) || pick(NPC_5E_ROLES)
       : pick(NPC_5E_ROLES);
 
+  const meta = ROLE_META[roleObj.id] || { archetype: 'urban'             , armorType: 'light'         , hitDie: 8, alignWeights: NPC_5E_ALIGNMENTS };
+
   const crEntry =
     opts.cr && opts.cr !== 'random'
       ? NPC_CR_OPTIONS.find((c) => c.cr === opts.cr) || pick(NPC_CR_OPTIONS)
@@ -543,12 +682,12 @@ export function generateDnd5eNpc(opts                               = {})       
   const alignment =
     opts.alignment && opts.alignment !== 'random'
       ? opts.alignment
-      : pick(NPC_5E_ALIGNMENTS);
+      : (Math.random() < 0.78 ? pick(meta.alignWeights) : pick(NPC_5E_ALIGNMENTS));
 
   const attitude              =
     opts.attitude && opts.attitude !== 'random'
       ? opts.attitude
-      : pick(['friendly', 'neutral', 'suspicious', 'greedy', 'hostile']                 );
+      : coherentAttitude(alignment, meta.archetype);
 
   // 5e CR ölçekli yetenek puanları
   const crBoost = Math.min(7, Math.floor(crEntry.num / 2));
@@ -568,12 +707,20 @@ export function generateDnd5eNpc(opts                               = {})       
     baseStats[key] = Math.min(22, baseStats[key] + (bonus || 0));
   });
 
+  const isSmall = raceObj.name.includes('Halfling') || raceObj.name.includes('Gnome');
+  const hitDie = isSmall && meta.hitDie > 6 ? 6 : meta.hitDie;
+  const dieAvg = hitDie / 2 + 0.5;
+
   const conMod = modOf(baseStats.CON);
   const dexMod = modOf(baseStats.DEX);
+  const wisMod = modOf(baseStats.WIS);
   const primMod = modOf(baseStats[roleObj.primary]);
   const hitDiceCount = Math.max(1, Math.round(1 + crEntry.num * 2.3));
-  const hpMax = Math.max(6, Math.round(hitDiceCount * (4.5 + conMod)));
-  const ac = Math.min(21, roleObj.baseAc + Math.max(0, Math.min(3, dexMod)) + Math.floor(crEntry.num / 4));
+  const hpMax = Math.max(6, Math.round(hitDiceCount * (dieAvg + conMod)));
+
+  // Zırh türüne göre gerçek 5e ZS (AC) hesabı
+  const dexAcKatki = meta.armorType === 'heavy' ? 0 : meta.armorType === 'medium' ? Math.min(2, dexMod) : dexMod;
+  const ac = Math.min(21, Math.max(10, roleObj.baseAc + Math.max(0, dexAcKatki) + Math.floor(crEntry.num / 5)));
   const atkBonus = crEntry.prof + primMod;
   const spellDc = 8 + crEntry.prof + primMod;
 
@@ -582,7 +729,17 @@ export function generateDnd5eNpc(opts                               = {})       
     `${roleObj.secondary} ${fmtMod(modOf(baseStats[roleObj.secondary]) + crEntry.prof)}`,
   ];
 
-  const skills = roleObj.skills.map((s) => `${s} ${fmtMod(primMod + crEntry.prof)}`);
+  // Her beceriyi kendi gerçek yetenek düzenleyicisiyle hesapla
+  const skills = roleObj.skills.map((s) => {
+    const eng = s.split(' (')[0].trim();
+    const abil = SKILL_ABILITY[eng] || roleObj.primary;
+    return `${s} ${fmtMod(modOf(baseStats[abil]) + crEntry.prof)}`;
+  });
+
+  const hasPerception = roleObj.skills.some((s) => s.startsWith('Perception'));
+  const passivePerception = 10 + wisMod + (hasPerception ? crEntry.prof : 0);
+  const baseSense = raceObj.senses.replace(/Pasif Algı \d+/i, '').trim();
+  const senses = baseSense ? `${baseSense}, Pasif Algı ${passivePerception}` : `Pasif Algı ${passivePerception}`;
 
   const spellMode = opts.includeSpells || 'auto';
   let spells           = [];
@@ -599,13 +756,24 @@ export function generateDnd5eNpc(opts                               = {})       
     ];
   }
 
+  const axis = alignmentAxis(alignment);
+  const motivation = pick(MOTIVATIONS[meta.archetype]);
+  const bond = pick(BONDS[meta.archetype]);
+  const flaw = pick(FLAWS_BY_AXIS[axis]);
+  const secretPool = TAGGED_SECRETS.filter((x) => x.tags.includes(meta.archetype));
+  const hookPool = TAGGED_HOOKS.filter((x) => x.tags.includes(meta.archetype));
+  const secret = (secretPool.length ? pick(secretPool) : pick(TAGGED_SECRETS)).text;
+  const plotHook = (hookPool.length ? pick(hookPool) : pick(TAGGED_HOOKS)).text;
+  const coherenceNote = `${alignment} yönelimi, ${roleObj.label.toLocaleLowerCase('tr')} rolü ve ${NPC_ATTITUDE_LABELS[attitude].toLocaleLowerCase('tr')} tavrıyla tutarlı bir profil oluşturur.`;
+
   return {
     id: `npc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     name,
     race: raceObj.name,
     roleId: roleObj.id,
     roleLabel: roleObj.label,
-    size: raceObj.name.includes('Halfling') || raceObj.name.includes('Gnome') ? 'Küçük (Small)' : 'Orta (Medium)',
+    archetype: meta.archetype,
+    size: isSmall ? 'Küçük (Small)' : 'Orta (Medium)',
     creatureType: 'Humanoid',
     alignment,
     attitude,
@@ -615,13 +783,14 @@ export function generateDnd5eNpc(opts                               = {})       
     ac,
     armorDesc: roleObj.armorDesc,
     hpMax,
-    hitDiceFormula: `${hitDiceCount}d8${conMod !== 0 ? (conMod > 0 ? `+${conMod * hitDiceCount}` : `${conMod * hitDiceCount}`) : ''}`,
+    hitDiceFormula: `${hitDiceCount}d${hitDie}${conMod !== 0 ? (conMod > 0 ? `+${conMod * hitDiceCount}` : `${conMod * hitDiceCount}`) : ''}`,
     speed: raceObj.speed,
     profBonus: crEntry.prof,
+    passivePerception,
     stats: baseStats,
     savingThrows,
     skills,
-    senses: raceObj.senses,
+    senses,
     languages: raceObj.langs,
     attacks: roleObj.attacks(atkBonus, primMod, crEntry.num),
     spells,
@@ -630,19 +799,32 @@ export function generateDnd5eNpc(opts                               = {})       
     mannerism: pick(MANNERISMS),
     temperament: `Sakinken ${pick(['sıcakkanlı', 'mesafeli', 'alaycı', 'sabırlı', 'meraklı', 'resmî', 'neşe dolu', 'ketum'])}, stresliyken ${pick(['aşırı korumacı', 'titiz ve sert', 'panikleyen', 'şüpheci', 'soğukkanlı ve sessiz', 'fevri', 'pazarlıkçı', 'inatçı'])}.`,
     voice: pick(['Boğuk ve yavaş konuşur, cümle sonlarını yutar.', 'Hızlı, enerjik ve el kol hareketleriyle konuşur.', 'Fısıldar gibi alçak sesle ama net telaffuzla konuşur.', 'Derin, otoriter ve tok bir sesi vardır.', 'Sürekli eski deyimler ve atasözleri kullanır.', 'Resmî, mesafeli ve ölçülmüş kelimeler seçer.', 'Konuşurken sık sık hafifçe öksürür veya boğazını temizler.', 'Şakacı, alaycı tonla ama gözleri hep tetikte konuşur.']),
-    secret: pick(SECRETS),
-    plotHook: pick(PLOT_HOOKS),
+    motivation,
+    bond,
+    flaw,
+    coherenceNote,
+    secret,
+    plotHook,
     loot: pick(roleObj.lootPool),
     icon: roleObj.icon,
     accentColor: roleObj.color,
   };
 }
 
-export function rerollNpcTrait(field                                                                              )         {
+export function rerollNpcTrait(field                                                                                                               , archetype            = 'urban')         {
   if (field === 'appearance') return pick(APPEARANCES);
   if (field === 'mannerism') return pick(MANNERISMS);
-  if (field === 'secret') return pick(SECRETS);
-  if (field === 'plotHook') return pick(PLOT_HOOKS);
+  if (field === 'motivation') return pick(MOTIVATIONS[archetype] || MOTIVATIONS.urban);
+  if (field === 'bond') return pick(BONDS[archetype] || BONDS.urban);
+  if (field === 'flaw') return pick([...FLAWS_BY_AXIS.good, ...FLAWS_BY_AXIS.neutral, ...FLAWS_BY_AXIS.evil]);
+  if (field === 'secret') {
+    const p = TAGGED_SECRETS.filter((x) => x.tags.includes(archetype));
+    return (p.length ? pick(p) : pick(TAGGED_SECRETS)).text;
+  }
+  if (field === 'plotHook') {
+    const p = TAGGED_HOOKS.filter((x) => x.tags.includes(archetype));
+    return (p.length ? pick(p) : pick(TAGGED_HOOKS)).text;
+  }
   if (field === 'voice') return pick(['Boğuk ve yavaş konuşur, cümle sonlarını yutar.', 'Hızlı, enerjik ve el kol hareketleriyle konuşur.', 'Fısıldar gibi alçak sesle ama net telaffuzla konuşur.', 'Derin, otoriter ve tok bir sesi vardır.', 'Sürekli eski deyimler ve atasözleri kullanır.', 'Resmî, mesafeli ve ölçülmüş kelimeler seçer.', 'Konuşurken sık sık hafifçe öksürür veya boğazını temizler.', 'Şakacı, alaycı tonla ama gözleri hep tetikte konuşur.']);
   return `Sakinken ${pick(['sıcakkanlı', 'mesafeli', 'alaycı', 'sabırlı', 'meraklı', 'resmî', 'neşe dolu', 'ketum'])}, stresliyken ${pick(['aşırı korumacı', 'titiz ve sert', 'panikleyen', 'şüpheci', 'soğukkanlı ve sessiz', 'fevri', 'pazarlıkçı', 'inatçı'])}.`;
 }
