@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-07T00:05:37.187Z",
+  "guncelleme": "2026-12-07T00:35:59.618Z",
   "haberler": [
     {
       "id": "frpnet-1",
@@ -119,19 +119,6 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "gamer-com-tr-1",
-      "baslik": "2.600 TL değerindeki 3 oyun bu hafta sonu Steam'de ücretsiz [3-7 Aralık]",
-      "ozet": "Fallout 76, Starship Troopers: Extermination ve Across the Obelisk bu hafta sonu Steam'de ücretsiz oynanabiliyor (bitiş: 7 Aralık 21.00); normal…",
-      "url": "https://www.gamer.com.tr/haber/steam-ucretsiz-oyunlar-2026-12-03",
-      "gorsel": "https://www.gamer.com.tr/storage/games/fallout-76/hero.jpg",
-      "tarih": "2026-12-05T21:03:22.000Z",
-      "kaynak": "Gamer.com.tr",
-      "kaynakId": "gamer-com-tr",
-      "kaynakUrl": "https://www.gamer.com.tr/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
       "id": "kayip-rihtim-3",
       "baslik": "Jane Austen’ın İkna Romanı Büyülü Bir Fantastik Hikâyeye Dönüşüyor",
       "ozet": "İngiliz yazar Wren James, Jane Austen’ın klasik romanlarından esinlenen üç kitaplık yeni bir fantastik seriye imza atmaya hazırlanıyor. Bloomsbury’nin yayınevi Head of Zeus tarafından yayımlanacak serinin ilk…",
@@ -220,97 +207,6 @@
       "kaynakId": "geekyapar",
       "kaynakUrl": "https://geekyapar.com/",
       "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "gamer-com-tr-2",
-      "baslik": "Warframe Tau Bölümü: 13 Yıllık Oyunun En Büyük Genişlemesi",
-      "ozet": "Warframe'in en büyük genişlemesi Tau bölümü geliyor. Yeni Warframe Brysko, sinematik görevler ve Sentient dünyasını keşfedin.",
-      "url": "https://www.gamer.com.tr/haber/warframe-tau-bolumu-yeni-donemi-basliyor",
-      "gorsel": "https://www.gamer.com.tr/storage/games/warframe/hero.jpg",
-      "tarih": "2026-12-04T20:10:33.000Z",
-      "kaynak": "Gamer.com.tr",
-      "kaynakId": "gamer-com-tr",
-      "kaynakUrl": "https://www.gamer.com.tr/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "bilimkurgu-kulubu-1",
-      "baslik": "Işığın Yolu | Osman Uyur (Kısa Öykü)",
-      "ozet": "Kadın kendisine yaklaşan futbol topunu eline aldığında, liseli genç onu geri istemek için yanına koşuyordu. Aralarında birkaç metre kaldığında genç, kadını dikkatle süzdü. Uzun boylu, altmışlı yaşlarında, son…",
-      "url": "https://www.bilimkurgukulubu.com/edebiyat/kisa-oyku/isigin-yolu-osman-uyur-kisa-oyku/",
-      "gorsel": "",
-      "tarih": "2026-12-04T08:40:55.000Z",
-      "kaynak": "Bilimkurgu Kulübü",
-      "kaynakId": "bilimkurgu-kulubu",
-      "kaynakUrl": "https://bilimkurgukulubu.com/",
-      "tur": "Topluluk",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "gamer-com-tr-3",
-      "baslik": "Warhammer 40K: Dawn of War IV güncellemesi: Stabilite ve denge düzeltmeleri",
-      "ozet": "Warhammer 40,000: Dawn of War IV'ün ilk günü yaması yayımlandı. Stabilite sorunları, birim dengeleri ve arayüz hataları giderilen güncelleme detayları.",
-      "url": "https://www.gamer.com.tr/haber/warhammer-40k-dawn-of-war-iv-guncelleme-stabilite-denge",
-      "gorsel": "https://www.gamer.com.tr/storage/games/warhammer-40000-dawn-of-war-iv/hero-ae64ed5d32.jpg",
-      "tarih": "2026-12-03T20:30:29.000Z",
-      "kaynak": "Gamer.com.tr",
-      "kaynakId": "gamer-com-tr",
-      "kaynakUrl": "https://www.gamer.com.tr/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "bilimkurgu-kulubu-2",
-      "baslik": "Russell’ın Saati ve Yapay Zekâ",
-      "ozet": "Diyelim ki bir sabah evden çıkarken duvardaki saate şöyle bir baktınız. 08.15’i gösteriyor. Saat gerçekten de 08.15. Servisi kaçırmadınız, işinize vaktinde vardınız. Yalnız ufak bir sorun var: Duvardaki saat b…",
-      "url": "https://www.bilimkurgukulubu.com/genel/bilim-teknoloji/russellin-saati-ve-yapay-zeka/",
-      "gorsel": "",
-      "tarih": "2026-12-03T07:14:33.000Z",
-      "kaynak": "Bilimkurgu Kulübü",
-      "kaynakId": "bilimkurgu-kulubu",
-      "kaynakUrl": "https://bilimkurgukulubu.com/",
-      "tur": "Topluluk",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "gamer-com-tr-4",
-      "baslik": "Dead by Daylight 10.3.1 Patch: Büyük Bugfix Güncellemesi Yayınlandı",
-      "ozet": "Dead by Daylight 10.3.1 patch notları: Ses sisteminden karakter tasarımına, gameplay stabilitesinden perk dengesine kadar kapsamlı bugfix güncellemesi.",
-      "url": "https://www.gamer.com.tr/haber/dead-by-daylight-10-3-1-patch-bugfix-guncellemesi",
-      "gorsel": "https://www.gamer.com.tr/storage/games/dead-by-daylight/hero.jpg",
-      "tarih": "2026-12-03T06:01:09.000Z",
-      "kaynak": "Gamer.com.tr",
-      "kaynakId": "gamer-com-tr",
-      "kaynakUrl": "https://www.gamer.com.tr/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "bilimkurgu-kulubu-3",
-      "baslik": "Divine Machinery Akımı: Makineden Tanrıları Anlamak #1",
-      "ozet": "Arızaların ve sosyal medya akışı içinde kaybolan anlamın tekinsiz estetiği Divine Machinery, internette ortaya çıkıp çağdaş sanata sızmasıyla dikkat çeken bir akım. Bu yönüyle, alt kültürün sanat olarak tanınm…",
-      "url": "https://www.bilimkurgukulubu.com/genel/inceleme/divine-machinery-akimi-makineden-tanrilari-anlamak-1/",
-      "gorsel": "",
-      "tarih": "2026-12-02T13:27:32.000Z",
-      "kaynak": "Bilimkurgu Kulübü",
-      "kaynakId": "bilimkurgu-kulubu",
-      "kaynakUrl": "https://bilimkurgukulubu.com/",
-      "tur": "Topluluk",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "bilimkurgu-kulubu-4",
-      "baslik": "Soundtrack’leriyle Hatırlanan Bilimkurgu Filmleri #3",
-      "ozet": "Müzik, sinemanın olmazsa olmazıdır. Bilimkurgu sinemasında da iz bırakan pek çok müzik vardır. Yazı dizimizin ilk iki bölümünde toplamda 20 farklı filmi unutulmaz soundtrackleriyle anmıştık. Üçüncü bölümde de…",
-      "url": "https://www.bilimkurgukulubu.com/sinema/film-listeleri/soundtrackleriyle-hatirlanan-bilimkurgu-filmleri-3/",
-      "gorsel": "",
-      "tarih": "2026-12-01T09:24:18.000Z",
-      "kaynak": "Bilimkurgu Kulübü",
-      "kaynakId": "bilimkurgu-kulubu",
-      "kaynakUrl": "https://bilimkurgukulubu.com/",
-      "tur": "Topluluk",
       "sehir": "Ulusal"
     },
     {
@@ -619,6 +515,17 @@
       "tarih": "2026-12-02T10:00:00.000Z"
     },
     {
+      "id": "RHojoF7ib_o",
+      "baslik": "ÇOCUK YEMEYE GELDİM! YEŞİL CADILAR KİMDİR VE ÖZELLİKLERİ | DND LORE",
+      "kanal": "AloraL",
+      "kanalId": "aloral",
+      "kanalUrl": "https://www.youtube.com/channel/UCsauj-6d_OHpJNVt-JBDlsA",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=RHojoF7ib_o",
+      "kapak": "https://i.ytimg.com/vi/RHojoF7ib_o/hqdefault.jpg",
+      "tarih": "2026-12-01T18:00:34.000Z"
+    },
+    {
       "id": "QTETGltJQ3k",
       "baslik": "Yeni dünya günlükleri: Son deve kuşu bükücü | Bölüm 5",
       "kanal": "Napıyosun? DnD",
@@ -720,6 +627,6 @@
   ],
   "kaynakSayisi": {
     "web": 13,
-    "youtube": 36
+    "youtube": 37
   }
 }
