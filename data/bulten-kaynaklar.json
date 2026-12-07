@@ -18,7 +18,8 @@
       "izinli": false,
       "site": "https://frpnet.net/",
       "rss": "https://frpnet.net/feed",
-      "limit": 5
+      "limit": 5,
+      "konuFiltre": true
     },
     {
       "id": "kayip-rihtim",
@@ -28,7 +29,8 @@
       "izinli": false,
       "site": "https://kayiprihtim.com/",
       "rss": "https://kayiprihtim.com/feed/",
-      "limit": 5
+      "limit": 5,
+      "konuFiltre": true
     },
     {
       "id": "bilimkurgu-kulubu",
@@ -88,7 +90,8 @@
       "izinli": false,
       "site": "https://geekyapar.com/",
       "rss": "https://geekyapar.com/feed/",
-      "limit": 4
+      "limit": 4,
+      "konuFiltre": true
     },
     {
       "id": "savebutonu",
@@ -98,7 +101,8 @@
       "izinli": false,
       "site": "https://www.savebutonu.com/",
       "rss": "https://www.savebutonu.com/feed/",
-      "limit": 4
+      "limit": 4,
+      "konuFiltre": true
     },
     {
       "id": "merlinin-kazani",
@@ -108,17 +112,8 @@
       "izinli": false,
       "site": "https://www.merlininkazani.com/",
       "rss": "https://www.merlininkazani.com/rss",
-      "limit": 4
-    },
-    {
-      "id": "playtusu",
-      "ad": "Playtuşu",
-      "tur": "Portal",
-      "sehir": "Ulusal",
-      "izinli": false,
-      "site": "https://playtusu.com/",
-      "rss": "https://playtusu.com/feed/",
-      "limit": 4
+      "limit": 4,
+      "konuFiltre": true
     },
     {
       "id": "gamer-com-tr",
@@ -128,7 +123,8 @@
       "izinli": false,
       "site": "https://www.gamer.com.tr/",
       "rss": "https://www.gamer.com.tr/feed/",
-      "limit": 4
+      "limit": 4,
+      "konuFiltre": true
     },
     {
       "id": "orta-dunya",

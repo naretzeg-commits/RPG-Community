@@ -11,6 +11,10 @@ const VIDEO_MAX_GUN = 14;   // HİÇBİR KANALDA İSTİSNA YOK: 14 günden eski 
 const FRP_VIDEO_RE = /(?:frp|d&d|dnd|dungeons|pathfinder|cthulhu|vampire|vtm|daggerheart|ttrpg|müryo|masaüstü|rol yapma|zindan|one[\s-]?shot|kampanya|dungeon master|dm |warhammer|cyberpunk red|world of darkness|kutu oyun|board ?game)/i;
 const YASAKLI_VIDEO_RE = /(?:bypass|google lock|android|samsung|xiaomi|redmi|tecno|infinix|vivo|oppo|mipo|factory reset|tmt pro|unlock tool|fivem|gta\s*rp|minecraft|roblox|baldur'?s\s*gate\s*3|bg3|dark alliance|skyrim|elden ring|metin2|knight online|valorant|league of legends|pubg|fortnite|cs2|fc\s*25|fc\s*26)/i;
 
+// Genel haber portalları için konu filtresi: magazin, arkeoloji, battle royale vb. bültene giremez
+const HABER_KONU_RE = /(?:rpg|frp|d&d|dnd|dungeons|pathfinder|ttrpg|kutu oyun|masaüstü|rol yapma|fantastik|bilimkurgu|bilim kurgu|mitoloji|ejderha|zindan|büyü|tolkien|orta dünya|yüzüklerin efendisi|harry potter|game of thrones|house of the dragon|star wars|warhammer|cthulhu|lovecraft|vampir|baldur|witcher|elder scrolls|skyrim|fallout|cyberpunk|elden ring|dark souls|divinity|diablo|warcraft|dragon age|mass effect|persona|final fantasy|disco elysium|indie|bağımsız oyun|çizgi roman|manga|anime|kitap|roman|öykü|edebiyat|dune|arcane|stranger things|lotr|evren)/i;
+const HABER_YASAK_RE = /(?:antik kent|arkeoloji|kazı|hristiyanlık|mobilya|oyunculuğu bırak|fortnite|battle royale|pubg|valorant|counter-strike|cs2|fifa|fc\s*2[567]|nba\s*2k|gta\s*6|grand theft auto|magazin|boşanma|evlendi|sevgili|trafik|deprem|enflasyon|dolar|borsa)/i;
+
 const ENTITIES = {
   '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&apos;': "'", '&nbsp;': ' ',
   '&#8217;': '’', '&#8216;': '‘', '&#8220;': '“', '&#8221;': '”', '&#8211;': '–', '&#8212;': '—', '&#8230;': '…',
@@ -99,6 +103,9 @@ function rssOku(xml, kaynak) {
     const ts = gecerliTarihMs(tagAl(b, 'pubDate') || tagAl(b, 'dc:date'), HABER_MAX_GUN);
     if (!ts) continue;
     const ozet = temizle(tagAl(b, 'description'), 210);
+    const tamMetin = `${baslik} ${ozet}`;
+    if (HABER_YASAK_RE.test(tamMetin)) continue;
+    if (kaynak.konuFiltre && !HABER_KONU_RE.test(tamMetin)) continue;
     const gorsel = gorselBul(b);
     items.push({
       id: `${kaynak.id}-${items.length + 1}`,
