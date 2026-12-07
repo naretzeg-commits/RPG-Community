@@ -8,18 +8,37 @@ import {
 import { sistemTalimatiKur, kopyalaPaketiKur, hikayeMarkdownKur } from '../assets/tools/ai-rp-motoru.js';
 
 assert.equal(ROLLER_DEMO.length, 4, '4 başlangıç rolü olmalı');
-assert.ok(SAHNELER.giris && SAHNELER.kiler && SAHNELER.kopru && SAHNELER.son, 'tüm ana sahneler mevcut olmalı');
+assert.ok(SAHNELER.giris && SAHNELER.kiler && SAHNELER.kopru && SAHNELER.mahzen_muhur && SAHNELER.son_zafer, 'tüm ana sahneler mevcut olmalı');
 assert.equal(Object.keys(SENARYOLAR_DEMO).length, 8, '8 interaktif senaryo (5 sistem) mevcut olmalı');
 assert.equal(Object.keys(SISTEMLER).length, 5, '5 RPG sistemi tanımlı olmalı');
 
+const SLOP_RE = /fısıl|gölge|yankılan|kadim|gizemli|esrarengiz|\baura\b|karanlıkta kaldı/i;
 for (const [id, sen] of Object.entries(SENARYOLAR_DEMO)) {
   const rapor = grafDogrula(sen);
   assert.equal(rapor.gecerli, true, `${id} graf hataları: ${rapor.hatalar.join('; ')}`);
-  assert.ok(rapor.dallanmaSayisi >= 2, `${id} gerçek dallanma içermeli (bulunan: ${rapor.dallanmaSayisi})`);
-  assert.ok(rapor.sonlar.length >= 3, `${id} en az 3 farklı son içermeli (bulunan: ${rapor.sonlar.join(', ')})`);
+  const ara = Object.values(sen.sahneler).filter((s) => !s.bitis && !s.son);
+  assert.ok(ara.length >= 7, `${id} en az 7 oynanabilir sahne içermeli (bulunan: ${ara.length})`);
+  assert.ok(rapor.dallanmaSayisi >= 5, `${id} gerçek çok kollu dallanma içermeli (bulunan: ${rapor.dallanmaSayisi})`);
+  assert.ok(rapor.sonlar.length >= 6, `${id} en az 6 farklı son içermeli (bulunan: ${rapor.sonlar.join(', ')})`);
+  let zarDal = 0;
+  let kritikDal = 0;
+  let felaketDal = 0;
   for (const s of Object.values(sen.sahneler)) {
     assert.ok(s.atmosfer, `${id}/${s.id} atmosfer etiketi olmalı`);
+    assert.equal(SLOP_RE.test(`${s.baslik || ''} ${s.metin || ''}`), false, `${id}/${s.id} AI-slop ifadesi içeriyor`);
+    if (!s.bitis && !s.son) {
+      assert.ok((s.secenekler || []).length >= 3, `${id}/${s.id} en az 3 seçenek içermeli`);
+      for (const sec of s.secenekler) {
+        if (sec.sonrakiBasari && sec.sonrakiBasarisiz && sec.sonrakiBasari !== sec.sonrakiBasarisiz) zarDal++;
+        if (sec.sonrakiKritik) kritikDal++;
+        if (sec.sonrakiFelaket) felaketDal++;
+        assert.equal(SLOP_RE.test(`${sec.etiket || ''} ${sec.basari || ''} ${sec.basarisiz || ''}`), false, `${id}/${s.id}/${sec.id} AI-slop ifadesi içeriyor`);
+      }
+    }
   }
+  assert.ok(zarDal >= 10, `${id} en az 10 zar-sonucu dallanması içermeli (bulunan: ${zarDal})`);
+  assert.ok(kritikDal >= 2, `${id} en az 2 sonrakiKritik içermeli (bulunan: ${kritikDal})`);
+  assert.ok(felaketDal >= 2, `${id} en az 2 sonrakiFelaket içermeli (bulunan: ${felaketDal})`);
 }
 
 // Durum makinesi uçtan uca akış: Kış Gecesi Hanı -> Ocakbaşı -> Çavdar Ekmeği -> Kiler -> Köprü -> Adak Sonu + Geri Al + Kayıt
