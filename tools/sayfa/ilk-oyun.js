@@ -358,14 +358,14 @@ function zarGorselHtml(r) {
 }
 
 const SENARYO_SANAT = {
-  'kis-hani': '../../img/sanat/yusufacar-anomaly-house.jpg',
-  'kayip-muhur': '../../img/sanat/yusufacar-devil-passage.jpg',
-  kizkalesi: '../../img/sanat/yusufacar-antik-sutunlar.jpg',
-  bozkir: '../../img/sanat/yusufacar-sovalye.jpg',
-  'pf2e-kopru': '../../img/sanat/yusufacar-zirh.jpg',
-  'fate-galata': '../../img/sanat/yusufacar-evergreen-files.jpg',
-  'cthulhu-fener': '../../img/sanat/yusufacar-post-apokaliptik.jpg',
-  'vampire-beyoglu': '../../img/sanat/yusufacar-vampir-kalesi.jpg',
+  'kis-hani': '../../img/sahne/kis-hani.jpg',
+  'kayip-muhur': '../../img/sahne/kayip-muhur.jpg',
+  kizkalesi: '../../img/sahne/kizkalesi.jpg',
+  bozkir: '../../img/sahne/bozkir.jpg',
+  'pf2e-kopru': '../../img/sahne/pf2e-kopru.jpg',
+  'fate-galata': '../../img/sahne/fate-galata.jpg',
+  'cthulhu-fener': '../../img/sahne/cthulhu-fener.jpg',
+  'vampire-beyoglu': '../../img/sahne/vampire-beyoglu.jpg',
 };
 
 function cizRolSecimi() {
@@ -397,7 +397,6 @@ function cizRolSecimi() {
     <div class="vn-katman">
       <div class="vn-ust-bar">
         <span class="vn-sistem-hap" style="--sis-renk:${sis.renk};">${esc(sis.ad)} · Keşfedilen Son: ${bulunanSon}/${toplamSon}</span>
-        <span class="t-small" style="opacity:.82;">Art by <a href="https://www.instagram.com/yusufacart/" target="_blank" rel="noopener" style="color:#facc15;text-decoration:underline;">Yusuf Açar (@yusufacart)</a></span>
       </div>
       <div style="margin:auto 0;">
         <h2 style="margin:0 0 6px;font-size:clamp(1.4rem,3vw,2rem);color:#fff;">${esc(sen.ad)}</h2>
@@ -525,7 +524,6 @@ function cizSahne() {
       ${cantaHtml()}
 
       <div class="vn-alt-alan">
-        <p class="t-small" style="margin:0;text-align:right;opacity:.75;font-size:11px;color:#fff;">Art by <a href="https://www.instagram.com/yusufacart/" target="_blank" rel="noopener" style="color:#facc15;text-decoration:underline;">Yusuf Açar (@yusufacart)</a></p>
         <div class="vn-diyalog vn-diyalog--sade">
           <div class="vn-diyalog__metin">
             <p class="vn-konusan"><b>${esc(s.baslik)}</b> <span>${esc(konusan.rol)}</span></p>

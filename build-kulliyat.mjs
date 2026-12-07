@@ -77,12 +77,11 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="section-head"><h2 id="dallar-h">Nereden başlamak istersin?</h2></div>
       <ul class="secenek-izgara">
-        <li><a class="secenek secenek--dal secenek--foto" href="masaustu/"><img class="dal-foto" src="../img/sanat/yusufacar-antik-sutunlar.jpg" alt="Masaüstü FRP — Antik Sütunlar, Yusuf Açar" width="922" height="387" loading="lazy"><b>Masaüstü FRP</b><span>${veri.filter((x) => x.dal === 'Masaüstü FRP').length} oyun, arkadaşlarla masada</span></a></li>
-        <li><a class="secenek secenek--dal secenek--foto" href="dijital/"><img class="dal-foto" src="../img/sanat/yusufacar-beton-agac.jpg" alt="Dijital RPG — Beton Ağaç Anomalisi, Yusuf Açar" width="768" height="768" loading="lazy"><b>Dijital RPG</b><span>${veri.filter((x) => x.dal === 'Bilgisayar ve Konsol RPG').length} oyun, tek başına</span></a></li>
-        <li><a class="secenek secenek--dal secenek--foto" href="yazili-rp/"><img class="dal-foto" src="../img/sanat/yusufacar-vampir-kalesi.jpg" alt="Yazılı RP — Vampir Kalesi, Yusuf Açar" width="690" height="388" loading="lazy"><b>Yazılı RP</b><span>${veri.filter((x) => x.dal === 'Yazılı RP').length} tür, Discord ve forum</span></a></li>
-        <li><a class="secenek secenek--dal secenek--foto" href="solo-larp/"><img class="dal-foto" src="../img/sanat/yusufacar-devil-passage.jpg" alt="Solo ve LARP — Devil Passage, Yusuf Açar" width="922" height="465" loading="lazy"><b>Solo ve LARP</b><span>${veri.filter((x) => x.dal === 'Solo RPG ve LARP').length} yapım, yalnız ya da canlı</span></a></li>
+        <li><a class="secenek secenek--dal secenek--foto" href="masaustu/"><img class="dal-foto" src="../img/kulliyat/dnd-5e.jpg" alt="Masaüstü FRP — Dungeons &amp; Dragons 5e resmî afişi" width="800" height="420" loading="lazy"><b>Masaüstü FRP</b><span>${veri.filter((x) => x.dal === 'Masaüstü FRP').length} oyun, arkadaşlarla masada</span></a></li>
+        <li><a class="secenek secenek--dal secenek--foto" href="dijital/"><img class="dal-foto" src="../img/kulliyat/baldurs-gate-3.jpg" alt="Dijital RPG — Baldur's Gate 3 resmî afişi" width="800" height="420" loading="lazy"><b>Dijital RPG</b><span>${veri.filter((x) => x.dal === 'Bilgisayar ve Konsol RPG').length} oyun, tek başına</span></a></li>
+        <li><a class="secenek secenek--dal secenek--foto" href="yazili-rp/"><img class="dal-foto" src="../img/arac/yazili-rp.jpg" alt="Yazılı RP — tarihî harita ve el yazması" width="800" height="420" loading="lazy"><b>Yazılı RP</b><span>${veri.filter((x) => x.dal === 'Yazılı RP').length} tür, Discord ve forum</span></a></li>
+        <li><a class="secenek secenek--dal secenek--foto" href="solo-larp/"><img class="dal-foto" src="../img/arac/solo.jpg" alt="Solo ve LARP — macera ve keşif tablosu" width="800" height="420" loading="lazy"><b>Solo ve LARP</b><span>${veri.filter((x) => x.dal === 'Solo RPG ve LARP').length} yapım, yalnız ya da canlı</span></a></li>
       </ul>
-      <p class="t-small muted" style="margin-top: var(--s-3);">Dal kapak çizimleri: <a class="link" href="https://www.instagram.com/yusufacart/" target="_blank" rel="noopener">Yusuf Açar (@yusufacart)</a></p>
     </div>
   </section>
 

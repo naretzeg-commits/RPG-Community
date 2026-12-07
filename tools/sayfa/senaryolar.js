@@ -210,10 +210,10 @@ function katUygun(s, kat) {
 }
 
 const KAPAKLAR = {
-  'lockwood-konagi': ['../../img/sanat/yusufacar-vampir-kalesi.jpg', 'Vampir Kalesi'],
-  'kan-olmlarinin-yukselisi': ['../../img/sanat/yusufacar-devil-passage.jpg', 'Devil Passage'],
-  'tegny-ormani-soleni': ['../../img/sanat/yusufacar-beton-agac.jpg', 'Beton Ağaç Anomalisi'],
-  'ikiz-gollerde-dert': ['../../img/sanat/yusufacar-antik-sutunlar.jpg', 'Antik Sütunlar'],
+  'lockwood-konagi': ['../../img/sahne/vampire-beyoglu.jpg', 'Lockwood Konağı — gotik gece'],
+  'kan-olmlarinin-yukselisi': ['../../img/arac/bes-oda.jpg', 'Kan Olmlarının Yükselişi — yeraltı zindanı'],
+  'tegny-ormani-soleni': ['../../img/arac/yolculuk.jpg', 'Tegny Ormanı Şöleni — karanlık orman'],
+  'ikiz-gollerde-dert': ['../../img/sahne/kizkalesi.jpg', 'İkiz Göller\'de Dert — sisli göl kıyısı'],
 };
 
 function cizListe() {
@@ -222,7 +222,7 @@ function cizListe() {
     ara: $('sn-ara').value,
   });
   const sonuc = temel.filter((s) => katUygun(s, aktifKat));
-  $('sn-sayac').textContent = `${sonuc.length} Türkçe GM kitapçığı gösteriliyor. (Kapak çizimleri: Yusuf Açar / @yusufacart)`;
+  $('sn-sayac').textContent = `${sonuc.length} Türkçe GM kitapçığı gösteriliyor.`;
 
   $('sn-liste').innerHTML = sonuc.length
     ? sonuc.map((s) => {
