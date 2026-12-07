@@ -1,8 +1,8 @@
 import {
   ROLLER, SISTEMLER, AVATARLAR, ARCANE_URL, aktifKullanici, okuJson, profilOku, profilYaz,
-  discordUyeOku, istatistikTopla, seviyeHesapla, rozetlerHesapla, oyuncuKartiPngIndir,
-  discordProfilMetni, bulutDurumDinle, bulutaKaydet, buluttanIndir,
-  bulutSil, hesabiKaliciSil, cikisYap, girisModaliAc, hesapBagla, buildKoduUret, buildKoduYukle, oturumuBaslat,
+  discordUyeOku, istatistikTopla, seviyeHesapla, rozetlerHesapla,
+  bulutDurumDinle, bulutaKaydet, buluttanIndir,
+  bulutSil, hesabiKaliciSil, cikisYap, girisModaliAc, hesapBagla, oturumuBaslat,
 } from './bulut-hesap.js';
 
 const $ = (id) => document.getElementById(id);
@@ -137,19 +137,6 @@ $('pr-giris-btn')?.addEventListener('click', () => {
   if ($('pr-giris-btn').dataset.mod === 'cikis') cikisYap();
   else girisModaliAc();
 });
-$('pr-png-btn')?.addEventListener('click', async () => {
-  $('pr-durum').textContent = 'Oyuncu kartı hazırlanıyor...';
-  await oyuncuKartiPngIndir();
-  $('pr-durum').textContent = '✓ Koleksiyonluk oyuncu kartın PNG (1200×630) olarak indirildi.';
-});
-$('pr-discord-kopya')?.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(discordProfilMetni());
-    $('pr-durum').textContent = '✓ Profil özetin Discord biçiminde panoya kopyalandı.';
-  } catch {
-    $('pr-durum').textContent = 'Pano izni yok.';
-  }
-});
 $('pr-avatar-sec')?.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-pr-av]');
   if (!b) return;
@@ -174,37 +161,6 @@ $('pr-discord-kutu')?.addEventListener('click', async (e) => {
   $('pr-durum').textContent = await hesapBagla(b.dataset.prBagla);
 });
 $('pr-ayar-form')?.addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
-$('pr-kod-uret')?.addEventListener('click', async () => {
-  const r = await buildKoduUret();
-  if (!r.ok) { $('pr-durum').textContent = r.mesaj; return; }
-  if ($('pr-kod-alan')) $('pr-kod-alan').value = r.kod;
-  try { await navigator.clipboard.writeText(r.kod); $('pr-durum').textContent = `✓ Build kodu (${r.gruplar} veri grubu) üretildi ve panoya kopyalandı!`; }
-  catch { $('pr-durum').textContent = `✓ Build kodu üretildi (${r.kod.length} karakter) — kutudan kopyalayabilirsin.`; }
-});
-$('pr-kod-link')?.addEventListener('click', async () => {
-  const r = await buildKoduUret();
-  if (!r.ok) { $('pr-durum').textContent = r.mesaj; return; }
-  if ($('pr-kod-alan')) $('pr-kod-alan').value = r.kod;
-  const link = `${location.origin}${location.pathname}#kod=${r.kod}`;
-  try { await navigator.clipboard.writeText(link); $('pr-durum').textContent = '✓ Paylaşılabilir Build Linki panoya kopyalandı! Arkadaşına atabilirsin.'; }
-  catch { $('pr-durum').textContent = 'Link hazır — kodu kutudan kopyalayabilirsin.'; }
-});
-$('pr-kod-yukle')?.addEventListener('click', async () => {
-  const ham = ($('pr-kod-alan')?.value || '').trim();
-  const kod = ham.includes('#kod=') ? ham.split('#kod=').pop() : ham;
-  const r = await buildKoduYukle(kod);
-  $('pr-durum').textContent = r.mesaj;
-  if (r.ok) {
-    if (location.hash.startsWith('#kod=')) history.replaceState(null, '', location.pathname);
-    profilCiz(aktifKullanici());
-  }
-});
-
-if (location.hash.startsWith('#kod=RPGC')) {
-  const gelen = decodeURIComponent(location.hash.slice(5));
-  if ($('pr-kod-alan')) $('pr-kod-alan').value = gelen;
-  if ($('pr-durum')) $('pr-durum').textContent = 'Paylaşılan Build Kodu algılandı! Yüklemek için aşağıdaki "Yapıştırılan Kodu Yükle" butonuna bas.';
-}
 
 bulutDurumDinle(profilCiz);
 oturumuBaslat();
