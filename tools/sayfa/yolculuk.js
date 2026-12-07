@@ -32,37 +32,30 @@ function hapGuncelle() {
 }
 function uret() {
   hapGuncelle();
-  son = yolculukUret({ arazi: $('y-arazi').value, mevsim: $('y-mevsim').value });
-  const img = `<img class="gv-kart__img io-giris-anim" src="${araziFoto(son.arazi)}" alt="${son.arazi} yolculuk atmosferi (Wikimedia Commons)" width="640" height="200" loading="lazy">`;
-  $('y-kart').innerHTML = img + yolculukHtml(son);
-}
-
-$('yol-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); uret(); });
-$('yol-form').addEventListener('change', uret);
-$('y-kopyala').addEventListener('click', async () => {
-  if (!son) return;
-  try { await navigator.clipboard.writeText(yolculukMetin(son)); $('y-durum').textContent = 'Yolculuk olayı panoya kopyalandı.'; }
-  catch { $('y-durum').textContent = 'Pano izni yok.'; }
-});
-
-function rotaHesapla() {
-  const el = $('y-rota-ozet');
-  if (!el) return;
   const km = Math.max(1, Number($('y-km')?.value) || 120);
   const kisi = Math.max(1, Number($('y-kisi')?.value) || 4);
   const tempo = Number($('y-tempo')?.value) || 36;
   const binek = Number($('y-binek')?.value) || 1;
-  const gunluk = Math.round(tempo * binek);
-  const gun = Math.max(1, Math.ceil(km / gunluk));
-  const kumanya = gun * kisi;
-  const su = gun * kisi * 4;
-  const olaySay = Math.max(1, Math.round(gun * 0.65));
-  const not = tempo === 27 ? 'Grup gizlenerek ilerleyebilir.' : tempo === 48 ? 'Pasif Algı testlerinde −5 ceza uygulanır.' : 'Standart seyir; ek ceza yok.';
-  el.innerHTML = `<b>${gun} gün</b> (${gunluk} km/gün) · <b>${kumanya} günlük kumanya</b> · <b>${su} L su</b> · Tahmini <b>${olaySay} yol olayı</b><br><span class="muted">${not}</span>`;
+  son = yolculukUret({ arazi: $('y-arazi').value, mevsim: $('y-mevsim').value, km, kisi, tempo, binek });
+  const img = `<img class="gv-kart__img io-giris-anim" src="${araziFoto(son.arazi)}" alt="${son.arazi} yolculuk atmosferi (Wikimedia Commons)" width="640" height="200" loading="lazy">`;
+  $('y-kart').innerHTML = img + yolculukHtml(son);
+  const el = $('y-rota-ozet');
+  if (el) {
+    const not = tempo === 27 ? 'Grup gizlenerek ilerleyebilir (-1 Yön ZD).' : tempo === 48 ? 'Pasif Algı −5 ve Yön Bulma +2 ZD.' : 'Standart seyir; biyom ve hava hızı belirler.';
+    el.innerHTML = `<b>${son.toplamGun} gün</b> · <b>${son.toplamKumanya} günlük kumanya</b> · <b>${son.toplamSu} L su</b> · Yön Bulma <b>ZD ${son.yonZD}</b><br><span class="muted">${not}</span>`;
+  }
 }
-['y-km', 'y-kisi', 'y-tempo', 'y-binek'].forEach((id) => {
-  $(id)?.addEventListener('input', rotaHesapla);
-  $(id)?.addEventListener('change', rotaHesapla);
+
+$('yol-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); uret(); });
+$('yol-form').addEventListener('change', uret);
+$('y-yazdir')?.addEventListener('click', () => window.print());
+$('y-kopyala').addEventListener('click', async () => {
+  if (!son) return;
+  try { await navigator.clipboard.writeText(yolculukMetin(son)); $('y-durum').textContent = 'Yolculuk zinciri Markdown biçiminde kopyalandı.'; }
+  catch { $('y-durum').textContent = 'Pano izni yok.'; }
 });
-rotaHesapla();
+
+['y-km', 'y-kisi', 'y-tempo', 'y-binek'].forEach((id) => {
+  $(id)?.addEventListener('change', uret);
+});
 uret();

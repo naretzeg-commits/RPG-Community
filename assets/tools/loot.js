@@ -174,6 +174,41 @@ const TAKAS_MAL = [
   { ad: 'Simya cıvası ve kristal şişeler', gp: 250 },
 ];
 
+                                                                                    
+
+export const RARITY_LABELS                             = {
+  common: 'Yaygın',
+  uncommon: 'Sıra Dışı',
+  rare: 'Nadir',
+  very_rare: 'Çok Nadir',
+  legendary: 'Efsanevi',
+};
+
+export const RARITY_COLORS                             = {
+  common: '#94a3b8',
+  uncommon: '#22c55e',
+  rare: '#3b82f6',
+  very_rare: '#a855f7',
+  legendary: '#f59e0b',
+};
+
+// D&D 5e DMG kademeye göre nadirlik dağılım ağırlıkları
+export const RARITY_WEIGHTS_BY_TIER                                             = {
+  1: { common: 62, uncommon: 34, rare: 4, very_rare: 0, legendary: 0 },
+  2: { common: 22, uncommon: 52, rare: 23, very_rare: 3, legendary: 0 },
+  3: { common: 6, uncommon: 24, rare: 44, very_rare: 23, legendary: 3 },
+  4: { common: 0, uncommon: 8, rare: 24, very_rare: 42, legendary: 26 },
+};
+
+function inferRarity(item              )             {
+  const txt = `${item.name} ${item.description}`;
+  if (/Legendary|Efsanevi|Wish|Vorpal|Invisibility/i.test(txt)) return 'legendary';
+  if (/Very Rare|\+3 |Staff of Power|Regeneration|\+2 Büyülü Zırh/i.test(txt)) return 'very_rare';
+  if (/Rare|\+2 |Flame Tongue|Spell Storing|Amulet of Health|Greater Restoration|1\.000 gp/i.test(txt)) return 'rare';
+  if (/Uncommon|\+1 |Greater Healing|Bag of Holding|Cloak of Protection|Elvenkind|Winged Boots|Fireball|Revivify|250 gp/i.test(txt)) return 'uncommon';
+  return 'common';
+}
+
                                      
                  
                  
@@ -193,11 +228,40 @@ const TAKAS_MAL = [
                                                       
                                                      
                                                        
-                                                                                  
+                                                                                                                           
+                 
+                
+                 
                   
+                       
+               
+                    
+                                           
  
 
 const ITEM_EST_GP                         = { 1: 50, 2: 350, 3: 2500, 4: 15000 };
+const TIER_LABELS                         = {
+  1: 'Kademe 1 (ZD 1–4 · Yerel)',
+  2: 'Kademe 2 (ZD 5–10 · Bölgesel)',
+  3: 'Kademe 3 (ZD 11–16 · Krallık)',
+  4: 'Kademe 4 (ZD 17–20 · Efsanevi)',
+};
+
+function pickCrWeightedItem(pool                , tier        )               {
+  const rWeights = RARITY_WEIGHTS_BY_TIER[tier] || RARITY_WEIGHTS_BY_TIER[1];
+  const scored = pool.map((item) => {
+    const r = inferRarity(item);
+    const rw = Math.max(1, rWeights[r] ?? 5);
+    return { item, w: item.weight * rw };
+  });
+  const total = scored.reduce((s, x) => s + x.w, 0);
+  let roll = Math.random() * total;
+  for (const s of scored) {
+    roll -= s.w;
+    if (roll <= 0) return s.item;
+  }
+  return scored[0].item;
+}
 
 export function generateDonjonHoard(opts                     = {})                    {
   const lvl = Math.max(1, Math.min(20, Math.round(opts.level ?? 3)));
@@ -212,7 +276,8 @@ export function generateDonjonHoard(opts                     = {})              
   const gemMap = new Map                                                     ();
   const artMap = new Map                                                     ();
   const tradeMap = new Map                                                     ();
-  const items                                                                           = [];
+  const items                                                                                                                    = [];
+  const rarityCounts                             = { common: 0, uncommon: 0, rare: 0, very_rare: 0, legendary: 0 };
 
   for (let r = 0; r < count; r++) {
     // 1. Zar tabanlı D&D 5e sikkeler
@@ -256,7 +321,7 @@ export function generateDonjonHoard(opts                     = {})              
       }
     }
 
-    // 3. Büyülü ve nadir eşyalar (kategori & GP üst sınır filtreli)
+    // 3. CR'ye göre ağırlıklı nadirlik dağılımlı büyülü eşyalar
     if (iMult > 0) {
       const baseAdet = mode === 'individual' ? (tier >= 2 ? 1 : 0) : (tier >= 4 ? randInt(3, 5) : tier === 3 ? randInt(2, 4) : randInt(1, 3));
       const adet = Math.round(baseAdet * iMult);
@@ -270,8 +335,17 @@ export function generateDonjonHoard(opts                     = {})              
       });
       const gercekHavuz = havuz.length ? havuz : BALANCED_5E_LOOT_POOL.filter((x) => kat === 'hepsi' || x.category === kat);
       for (let m = 0; m < adet && gercekHavuz.length; m++) {
-        const sec = pickOne(gercekHavuz);
-        items.push({ name: sec.name, category: sec.category, description: sec.description, estGp: ITEM_EST_GP[sec.minTier ?? 1] || 50 });
+        const sec = pickCrWeightedItem(gercekHavuz, tier);
+        const rarity = inferRarity(sec);
+        rarityCounts[rarity]++;
+        items.push({
+          name: sec.name,
+          category: sec.category,
+          rarity,
+          rarityLabel: RARITY_LABELS[rarity],
+          description: sec.description,
+          estGp: ITEM_EST_GP[sec.minTier ?? 1] || 50,
+        });
       }
     }
   }
@@ -300,8 +374,24 @@ export function generateDonjonHoard(opts                     = {})              
   const gems = [...gemMap.values()];
   const art = [...artMap.values()];
   const trade = [...tradeMap.values()];
-  const coinGp = coins.cp / 100 + coins.sp / 10 + coins.ep / 2 + coins.gp + coins.pp * 10;
-  const valGp = gems.reduce((s, x) => s + x.gp * x.count, 0) + art.reduce((s, x) => s + x.gp * x.count, 0) + trade.reduce((s, x) => s + x.gp * x.count, 0);
-  const itemGp = items.reduce((s, x) => s + x.estGp, 0);
-  return { coins, gems, art, trade, items, totalGp: Math.round(coinGp + valGp + itemGp) };
+  const coinGp = Math.round(coins.cp / 100 + coins.sp / 10 + coins.ep / 2 + coins.gp + coins.pp * 10);
+  const valGp = Math.round(gems.reduce((s, x) => s + x.gp * x.count, 0) + art.reduce((s, x) => s + x.gp * x.count, 0) + trade.reduce((s, x) => s + x.gp * x.count, 0));
+  const itemGp = Math.round(items.reduce((s, x) => s + x.estGp, 0));
+  const totalCoins = coins.cp + coins.sp + coins.ep + coins.gp + coins.pp;
+  const coinWeightKg = +(totalCoins * 0.009).toFixed(1); // 50 sikke = 1 lb ≈ 0.45 kg
+  return {
+    coins,
+    gems,
+    art,
+    trade,
+    items,
+    coinGp,
+    valGp,
+    itemGp,
+    totalGp: coinGp + valGp + itemGp,
+    coinWeightKg,
+    tier,
+    tierLabel: TIER_LABELS[tier],
+    rarityCounts,
+  };
 }

@@ -98,3 +98,17 @@ assert.ok(buyuSecenekleri('antlasmaci', { hile: 2, bilinen: 2 }));
 assert.equal(buyuSecenekleri('druid', { hile: 99, hazirla: 3 }), null, 'havuz yetersizse null');
 assert.ok(buyuSecenekleri('buyucu', { hile: 3, buyuKitabi: 6 }));
 console.log('Ekipman ve büyü seçimi testi geçti');
+
+// 27 Puan Satın Alma, çok seviyeli büyü yuvası ve taşıma kapasitesi
+import { puanSatinAlHesapla, buyuYuvalariHesapla, karakterSvg } from '../assets/tools/karakter.js';
+const pbStd = puanSatinAlHesapla({ GÜÇ: 15, ÇEV: 14, DAY: 13, ZEK: 12, BİL: 10, KAR: 8 });
+assert.equal(pbStd.harcanan, 27);
+assert.equal(pbStd.gecerli, true);
+assert.deepEqual(buyuYuvalariHesapla('buyucu', 5).yuvalar, [4, 3, 2]);
+assert.deepEqual(buyuYuvalariHesapla('sovalye', 2).yuvalar, [2]);
+assert.equal(buyuYuvalariHesapla('sovalye', 1), null);
+const pal2 = karakterHesapla({ irk: 'insan', sinif: 'sovalye', seviye: 5, temel: standartDagit(SINIFLAR.find((s) => s.id === 'sovalye')), sinifBecerileri: ['Athletics', 'Persuasion'], gecmis: 'acolyte' });
+assert.deepEqual(pal2.buyu.yuvalar, [4, 2]);
+assert.ok(pal2.tasimaKg === Math.round(pal2.puan.GÜÇ * 7.5));
+assert.ok(karakterSvg(pal2).includes('<svg'));
+console.log('Puan satın alma ve çok seviyeli büyü yuvası testi geçti');

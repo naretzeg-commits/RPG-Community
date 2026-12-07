@@ -145,7 +145,20 @@ const menuDuzelt = (h, dizinSayfasi) => h
   .replace(/<li><a href="[^"]*">Araçlar<\/a><\/li>/, dizinSayfasi ? '<li><a href="./">Araçlar</a></li>' : '<li><a href="../">Araçlar</a></li>');
 
 // ---- Hazine üretici (Donjon tarzı çok satırlı yığın oluşturucu, 5e zar tabanlı sikke/mücevher/sanat/eşya motoru)
-const hazineGovde = `  <section class="section page-top" aria-labelledby="h">
+const hazineGovde = `  <style>
+    .hz-svg{width:100%;height:auto;display:block;margin:10px 0 12px}
+    .hz-rozet{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:.72rem;font-weight:700;border:1px solid currentColor;margin-left:6px;vertical-align:middle}
+    .hz-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+    .hz-chip-meta{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;border:1px solid rgba(148,163,184,.45)}
+    @media print{
+      @page{size:A4;margin:14mm}
+      header.nav,footer.footer,.detay-foto,.span-6:first-child,.hazine-gorsel,.rapor-araclar,#h-durum,button{display:none!important}
+      .grid{display:block!important}
+      .span-6.start-7{width:100%!important;max-width:100%!important}
+      .statblock,.ui-panel{box-shadow:none!important;border:1px solid #333!important;background:#fff!important;color:#111!important}
+    }
+  </style>
+  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6 prose">
@@ -208,11 +221,26 @@ const hazineGovde = `  <section class="section page-top" aria-labelledby="h">
     </div>
   </section>`;
 const hazineScript = `<script type="module">
-import { generateDonjonHoard, COIN_NAMES } from '../../assets/tools/loot.js';
+import { generateDonjonHoard, COIN_NAMES, RARITY_COLORS } from '../../assets/tools/loot.js';
 import { terimle } from '../../assets/tools/terimler.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 let sonMetin = '';
+function dagilimSvg(h) {
+  const tot = Math.max(1, h.totalGp);
+  const w1 = (h.coinGp / tot) * 360;
+  const w2 = (h.valGp / tot) * 360;
+  const w3 = Math.max(0, 360 - w1 - w2);
+  return \`<svg class="hz-svg" viewBox="0 0 360 52" role="img" aria-label="Hazine değer dağılımı grafiği">
+    <text x="0" y="12" fill="currentColor" font-size="9.5" font-weight="700">DEĞER DAĞILIMI (Sikke · Taş/Sanat · Büyülü Eşya)</text>
+    <rect x="0" y="18" width="\${w1.toFixed(1)}" height="12" rx="3" fill="#f59e0b"/>
+    <rect x="\${w1.toFixed(1)}" y="18" width="\${w2.toFixed(1)}" height="12" fill="#38bdf8"/>
+    <rect x="\${(w1 + w2).toFixed(1)}" y="18" width="\${w3.toFixed(1)}" height="12" rx="3" fill="#a855f7"/>
+    <text x="0" y="45" fill="#f59e0b" font-size="9" font-weight="700">● Sikke: \${h.coinGp.toLocaleString('tr-TR')} AP</text>
+    <text x="125" y="45" fill="#38bdf8" font-size="9" font-weight="700">● Değerli: \${h.valGp.toLocaleString('tr-TR')} AP</text>
+    <text x="250" y="45" fill="#a855f7" font-size="9" font-weight="700">● Eşya: \${h.itemGp.toLocaleString('tr-TR')} AP</text>
+  </svg>\`;
+}
 function ciz(h, baslik, mod) {
   const paralar = Object.entries(h.coins).filter(([, n]) => n > 0);
   const gorsel = mod === 'hoard' ? '../../img/hazine-sandik.jpg' : '../../img/hazine-ganimet.jpg';
@@ -221,24 +249,30 @@ function ciz(h, baslik, mod) {
     : 'Pieter van der Heyden (1558) kamu malı gravürü: para keseleri ve sandıklar mücadelesi';
   const listeSatir = (arr) => arr.map((x) => (x.count > 1 ? x.count + '× ' : '') + x.name + ' (' + x.gp.toLocaleString('tr-TR') + ' AP)');
   sonMetin = [
-    '**' + baslik + '** (Tahmini Toplam: ' + h.totalGp.toLocaleString('tr-TR') + ' AP)',
+    '**' + baslik + '** (' + (h.tierLabel || '') + ' · Toplam: ' + h.totalGp.toLocaleString('tr-TR') + ' AP · Sikke Ağırlığı: ' + h.coinWeightKg + ' kg)',
     paralar.length ? 'Paralar: ' + paralar.map(([k, n]) => n.toLocaleString('tr-TR') + ' ' + COIN_NAMES[k]).join(', ') : 'Para yok',
     ...(h.gems.length ? ['Değerli Taşlar: ' + listeSatir(h.gems).join(', ')] : []),
     ...(h.art.length ? ['Sanat Eserleri: ' + listeSatir(h.art).join(', ')] : []),
     ...(h.trade.length ? ['Takas Malları: ' + listeSatir(h.trade).join(', ')] : []),
-    ...(h.items.length ? ['Eşyalar:', ...h.items.map((i) => '- ' + i.name + ': ' + i.description)] : []),
+    ...(h.items.length ? ['Eşyalar:', ...h.items.map((i) => '- ' + i.name + ' [' + i.rarityLabel + ']: ' + i.description)] : []),
   ].join('\\n');
   $('hazine-kart').innerHTML = \`<div class="ui ui-panel statblock">
 <img class="hazine-gorsel" src="\${gorsel}" alt="\${gorselAlt}" width="800" height="450">
 <p class="statblock__name">\${esc(baslik)}</p>
 <p class="statblock__type">Tahmini Toplam Değer: <b>\${h.totalGp.toLocaleString('tr-TR')} Altın (AP)</b></p>
+<div class="hz-meta">
+  <span class="hz-chip-meta">\${esc(h.tierLabel || '')}</span>
+  <span class="hz-chip-meta">Sikke Ağırlığı: \${h.coinWeightKg} kg</span>
+  <span class="hz-chip-meta">\${h.items.length} büyülü/özel eşya</span>
+</div>
+\${dagilimSvg(h)}
 <h3>Paralar</h3>
 \${paralar.length ? \`<dl class="statblock__coins">\${paralar.map(([k, n]) => \`<div><dt>\${esc(COIN_NAMES[k])}</dt><dd>\${n.toLocaleString('tr-TR')}</dd></div>\`).join('')}</dl>\` : '<p>Para yok.</p>'}
 \${h.gems.length ? \`<h3>Değerli Taşlar</h3><p>\${listeSatir(h.gems).map(esc).join(' · ')}</p>\` : ''}
 \${h.art.length ? \`<h3>Sanat Eserleri</h3><p>\${listeSatir(h.art).map(esc).join(' · ')}</p>\` : ''}
 \${h.trade.length ? \`<h3>Kervan &amp; Takas Malları</h3><p>\${listeSatir(h.trade).map(esc).join(' · ')}</p>\` : ''}
-<h3>Eşyalar</h3>
-\${h.items.length ? h.items.map((i) => \`<p><b>\${esc(i.name)}.</b> \${esc(i.description)}</p>\`).join('') : '<p>Eşya yok.</p>'}
+<h3>Eşyalar (CR Nadirlik Dağılımlı)</h3>
+\${h.items.length ? h.items.map((i) => \`<p><b>\${esc(i.name)}</b><span class="hz-rozet" style="color:\${RARITY_COLORS[i.rarity] || '#94a3b8'};">\${esc(i.rarityLabel)}</span> — \${esc(i.description)}</p>\`).join('') : '<p>Eşya yok.</p>'}
 </div>\`;
 }
 function uretVeCiz() {
