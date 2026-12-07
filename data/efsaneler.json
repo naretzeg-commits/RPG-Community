@@ -21,7 +21,8 @@
       "not": "Anlatım kaynaklara göre değişir. Şahmeran'ı ilk bulanın Cemşab değil Lokman Hekim olduğunu söyleyen varyantlar vardır.",
       "kaynak": "https://www.kulturportali.gov.tr/turkiye/mersin/kulturatlasi/sahmeran-tarsus",
       "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Şahmaran efsanesi, Tarsus",
-      "bestiyer": "sahmeran"
+      "bestiyer": "sahmeran",
+      "foto": "tarsus"
     },
     {
       "id": "sahmeran-yilankale",
@@ -32,7 +33,8 @@
       "not": "Şahmeran'ın hangi yerde yaşadığı konusunda kaynaklar ayrışır: Tarsus ve Adana, anlatıyı kendi çevresine bağlar.",
       "kaynak": "https://www.kulturportali.gov.tr/turkiye/adana/gezilecekyer/yilan-kale",
       "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Yılan Kalesi, Adana",
-      "bestiyer": "sahmeran"
+      "bestiyer": "sahmeran",
+      "foto": "yilankale"
     },
     {
       "id": "akdamar-efsanesi",
@@ -53,7 +55,8 @@
       "ozet": "Kültür Portalı'na göre Kız Kulesi pek çok efsaneye konu olmuştur; bunlardan en bilineni, kuleye adını da veren Leandros anlatısıdır. Leandros boğazın dalgalarına gömülür, acısına dayanamayan Hero kuleden atlayarak hayatına son verir.",
       "not": "Kültür Portalı'nın Kızkalesi sayfası, yılanlı kehanet hikâyesinin İstanbul'daki kule için de anlatıldığını söyler. İstanbul sayfasında bu anlatımı görmediğimiz için onu yalnızca Mersin'deki Kızkalesi'ne yazdık.",
       "kaynak": "https://www.kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/kiz-kules",
-      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Kız Kulesi, İstanbul"
+      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Kız Kulesi, İstanbul",
+      "foto": "kiz-kulesi"
     },
     {
       "id": "ferhat-ile-sirin-amasya",
@@ -63,7 +66,8 @@
       "ozet": "Usta bir nakkaş olan Ferhat, hükümdarın kız kardeşi Şirin'e âşık olur. Hükümdar, kentin suyunu dağdan getirebilirse Şirin'i vereceğini söyler. Ferhat dağı kazarken Şirin'in öldüğü haberi gelir. Ferhat demir kazmasını havaya fırlatır, kazma üstüne düşer ve ölür. Şirin de kayalıklarda kendi canına kıyar.",
       "not": "Kanalın uzunluğu kaynaklarda 6 km ile 20 km'nin üstü arasında değişir. Aynı hikâyeyi başka iller de kendi çevresine bağlar, örneğin Yalova.",
       "kaynak": "https://www.kulturportali.gov.tr/turkiye/amasya/kulturatlasi/ferhat-ile-sirin",
-      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Ferhat ile Şirin, Amasya"
+      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Ferhat ile Şirin, Amasya",
+      "foto": "ferhat-ile-sirin"
     },
     {
       "id": "sumela-kurulus",
@@ -85,7 +89,8 @@
       "ozet": "Anlatıya göre Nemrut, İbrahim'i büyük bir ateşe attırır. İbrahim ateşe düşerken bir mucize olur: ateş suya, odunlar balığa dönüşür. Balıkların sırtındaki siyah lekelerin o ateşin izi olduğu söylenir ve yöre halkı balıklara saygı gösterir.",
       "not": "Başka bir anlatımda Nemrut'un evlatlık kızı Zeliha, İbrahim'e inandığı için kendini ateşe atar, yakındaki Aynzeliha Gölü onun yerinde ya da gözyaşından oluşmuştur. Kaynaklar, Kur'an'ın olayın yerini ve kralın adını belirtmediğini, Balıklıgöl bağlantısının yerel gelenek olduğunu ve bu bağlantının ne kadar eski olduğu konusunda ayrıştığını yazar.",
       "kaynak": "https://www.kulturportali.gov.tr/turkiye/sanliurfa/gezilecekyer/balikligol",
-      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Balıklıgöl, Şanlıurfa"
+      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Balıklıgöl, Şanlıurfa",
+      "foto": "balikligol"
     },
     {
       "id": "yanartas-khimaira",
@@ -96,7 +101,8 @@
       "not": "Bir anlatımda Bellerophon'un zaferi bir yarışla kutlanır: atletler meşalelerini bu ateşten tutuşturup Olympos kentine koşar. Yanartaş'a Hephaisteion adı da verilmiştir. Müze kaynakları alevin yer altından çıkan gazdan geldiğini yazar, yani efsane doğal bir olaya bağlanmıştır.",
       "kaynak": "https://www.kulturportali.gov.tr/turkiye/antalya/gezilecekyer/yanartas",
       "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Yanartaş, Antalya",
-      "bestiyer": "himera"
+      "bestiyer": "himera",
+      "foto": "yanartas"
     },
     {
       "id": "latmos-endymion",
@@ -106,7 +112,8 @@
       "ozet": "Ay tanrıçası Selene, Latmos Dağları'nda koyun güden Endymion adlı güzel bir çobana âşık olur ve onu sonsuz bir uykuya mahkûm eder. Bugün Beşparmak Dağları denilen Latmos, bu mitin geçtiği yer olarak anılır.",
       "not": "Kültür Portalı, antik Herakleia kentinin Ege'nin bir uzantısı olan Latmos Körfezi'ne kıyısı olduğunu, körfezin Menderes'in taşıdığı alüvyonla dolarak bugünkü Bafa Gölü'ne dönüştüğünü yazar. Endymion mitinin Karya'daki Latmos Dağı ile ilişkilendirilmesi eski kaynaklara dayanır.",
       "kaynak": "https://www.kulturportali.gov.tr/turkiye/mugla/gezilecekyer/herakleia",
-      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Herakleia, Muğla"
+      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Herakleia, Muğla",
+      "foto": "latmos"
     },
     {
       "id": "kazdagi-paris",
@@ -116,7 +123,8 @@
       "ozet": "Eris'in attığı altın elma yüzünden Hera, Athena ve Afrodit arasında kimin en güzel olduğu tartışması çıkar. Zeus, adaletiyle tanınan Troyalı Paris'i hakem seçer. Hera ona hükümranlık, Athena bilgelik ve savaş yeteneği, Afrodit ise dünyanın en güzel kadını Helen'i vaat eder. Paris elmayı Afrodit'e verir. Bu yargı Troya Savaşı'nın başlangıcı sayılır, hikâye de İda Dağı'nda geçer.",
       "not": "Dağ Çanakkale ile Balıkesir arasında uzanır. Mitin burada geçtiğine dair tarihî bir kanıt yoktur, anlatı dağın kutsal sayılmasıyla birleşmiştir.",
       "kaynak": "https://tr.wikipedia.org/wiki/Kaz_Da%C4%9F%C4%B1",
-      "kaynakAd": "Vikipedi: Kaz Dağı (CC BY-SA)"
+      "kaynakAd": "Vikipedi: Kaz Dağı (CC BY-SA)",
+      "foto": "kazdagi"
     },
     {
       "id": "nemrut-bitlis",
@@ -126,7 +134,8 @@
       "ozet": "Nemrut Dağı'nda yaşayan bir kralın beş yüz yaşındaki biricik oğlu Van Gölü'nde boğulur. Kral acısından dağı lanetler ve yas tutarak ölür. Yanardağ da bu ayrılığa dayanamayıp kederinden patlar. O günden beri dağın krala ve oğluna yas tuttuğuna inanılır.",
       "not": "Anlatı Kültür Portalı'nda Van Kültür Atlası altında yer alır, dağ ise Bitlis sınırları içindedir. Dağın krater gölü, Büyük İskender'in doğu seferinde keşfettiği düşünüldüğü için \"Büyük İskender'in Cenneti\" olarak da anılır.",
       "kaynak": "https://www.kulturportali.gov.tr/turkiye/van/kulturatlasi/-nemrut-dagi-efsanesi",
-      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Nemrut Dağı Efsanesi"
+      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Nemrut Dağı Efsanesi",
+      "foto": "nemrut-krater"
     },
     {
       "id": "harbiye-daphne",
@@ -136,7 +145,8 @@
       "ozet": "Apollon'un peşine düştüğü Daphne bir defne ağacına dönüşür. Harbiye yöresinin eski adı Daphne ya da Defne olarak anılır ve halk, bölgenin ünlü şelalelerinin hâlâ Daphne'nin gözyaşlarından aktığına inanır. Şelalelere \"Defne'nin Gözyaşları\" denir, sular defne ağaçlarının arasından akar.",
       "not": "Anlatı yerel gelenektir. Mitin tam bu yerde geçtiğini gösteren bağımsız bir kanıt yoktur. Antakya Arkeoloji Müzesi'ndeki Apollon ile Daphne mozaiği anlatıyı destekleyen delillerden biri sayılır.",
       "kaynak": "https://www.kulturportali.gov.tr/turkiye/hatay/kulturatlasi/defne-apollon-efsanesi",
-      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Daphne ile Apollon Efsanesi, Hatay"
+      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Daphne ile Apollon Efsanesi, Hatay",
+      "foto": "harbiye"
     },
     {
       "id": "hierapolis-plutonion",
@@ -146,7 +156,8 @@
       "ozet": "Pamukkale'deki antik Hierapolis kentinde, Apollon Kutsal Alanı'nın güneyinde Plutonion adlı bir yer bulunur. Roma döneminde burası yeraltı dünyasının, yani cehennemin girişi olarak kabul edilirdi ve kapı hakkında anlatılan hikâyeler özellikle ilgi çekici bulunur.",
       "not": "Vikipedi'ye göre 5. yüzyılda Hıristiyanlar girişi taşlarla doldurmuştur. Burada bir zehirli gaz ya da başka bir ayrıntı anlatımı kaynaklarda doğrulayamadığımız için yazmadık.",
       "kaynak": "https://www.kulturportali.gov.tr/turkiye/denizli/gezilecekyer/pamukkale-hierapolis-antik-kenti",
-      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Pamukkale-Hierapolis, Denizli"
+      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Pamukkale-Hierapolis, Denizli",
+      "foto": "hierapolis"
     },
     {
       "id": "niobe-aglayan-kaya",
@@ -156,7 +167,8 @@
       "ozet": "Niobe'nin yedi kızı ve yedi oğlu vardır. Yalnızca iki çocuğu olan Leto'ya çocuk sayısıyla böbürlenince, çocukları Apollon ve Artemis'in okuyla ölür. Kültür Portalı'na göre Niobe çocuklarının başında gece gündüz ağlar, Zeus da onu taşa çevirerek acısına son verir. Spil Dağı'nın eteğinde, güneyden bakınca kadın başı silüeti veren doğal kaya Niobe'nin kayası ya da Ağlayan Kaya diye anılır.",
       "not": "Kaynaklar kayanın yerini biraz farklı tarif eder. Şekillenmenin doğal olduğu konusunda ortak görüş vardır. Bazı kaynaklar kayayı aynı dağdaki Hitit Kybele kabartmasıyla karıştırır.",
       "kaynak": "https://www.kulturportali.gov.tr/turkiye/manisa/kulturenvanteri/nobe-kaya-aniti-aglayan-kaya",
-      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Niobe Kaya Anıtı (Ağlayan Kaya), Manisa"
+      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Niobe Kaya Anıtı (Ağlayan Kaya), Manisa",
+      "foto": "niobe"
     },
     {
       "id": "midas-esek-kulaklari",
@@ -166,7 +178,8 @@
       "ozet": "Apollon ile Pan'ın flüt yarışmasında Kral Midas Pan'ı destekler. Buna kızan Apollon, Midas'ın kulaklarını eşek kulağına çevirir. Midas kulaklarını başlığının altında saklar, ama berberi sırrı bir kuyuya fısıldar ve sır bütün ülkeye yayılır.",
       "not": "Midas, Asur kaynaklarında Muşkili Mita adıyla geçen tarihî bir kraldır; eşek kulakları onun efsanevi yüzüdür. Eskişehir Han'daki Midas Anıtı MÖ 6. yüzyılda, yani Midas'tan sonra yapılmıştır ve adını anıttaki Frigce \"Midai\" yazıtından alır.",
       "kaynak": "https://tr.wikipedia.org/wiki/Kral_Midas",
-      "kaynakAd": "Vikipedi: Kral Midas (CC BY-SA)"
+      "kaynakAd": "Vikipedi: Kral Midas (CC BY-SA)",
+      "foto": "midas-aniti"
     },
     {
       "id": "koroglu-magarasi",
@@ -176,7 +189,8 @@
       "ozet": "Sivas yöresinde anlatılan bir efsaneye göre Köroğlu ve annesi bir mağarada yaşar. Köroğlu'nun atı Kırat, mağaradaki şelalenin suyundan içince ölümsüz olur. Yöre halkı bu suyun ölümsüzlük suyu olduğuna inanır.",
       "not": "Köroğlu destanındaki Çamlıbel'in yeri bilinmez: anlatılar onu Bolu Dağları, Malatya, Bingöl ve başka yerlere bağlar. Bolu da Köroğlu ile anılan bir yerdir.",
       "kaynak": "https://www.kulturportali.gov.tr/turkiye/sivas/kulturatlasi/koroglu-magarasi",
-      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Köroğlu Mağarası Efsanesi, Sivas"
+      "kaynakAd": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı: Köroğlu Mağarası Efsanesi, Sivas",
+      "foto": "koroglu"
     },
     {
       "id": "truva-ati",
@@ -186,7 +200,8 @@
       "ozet": "Odysseus'un hilesiyle yapılan dev ahşap at, Truvalılara bırakılmış bir armağan sanılır. Kassandra ve Laokoon almamalarını söyler, ama Truvalılar atı sevinçle surların içine çeker. Sinon, Bozcaada'da bekleyen donanmaya işaret verir, attan çıkan askerler nöbetçileri öldürür.",
       "not": "Atın gerçekten var olup olmadığı tartışmalıdır. Bir görüş, atı deprem tanrısı Poseidon'un simgesi sayar ve surların bir depremle çöküşünü anlattığını düşünür. Çanakkale şehir merkezinde duran at, 2004 yapımı Troy filminin dekorudur.",
       "kaynak": "https://tr.wikipedia.org/wiki/Truva_At%C4%B1",
-      "kaynakAd": "Vikipedi: Truva Atı (CC BY-SA)"
+      "kaynakAd": "Vikipedi: Truva Atı (CC BY-SA)",
+      "foto": "truva"
     },
     {
       "id": "halikarnas-artemisia",
@@ -196,7 +211,8 @@
       "ozet": "Karya satrabı Mausolos için yapılan anıt mezar, Antik Dünya'nın Yedi Harikası'ndan biridir. Antik anlatıya göre Mausolos'un dul eşi ve kız kardeşi Artemisia, yas içinde her gün kocasının küllerini içeceğine karıştırır ve iki yıl içinde bitkin düşer.",
       "not": "Kül içme ayrıntısı tarihten çok antik anlatı sayılır. İnşa ve yıkılış tarihleri kaynaklarda ayrışır: yapı 12. ile 15. yüzyıllar arasında depremlerle yıkılmış, taşları Bodrum Kalesi'nde kullanılmıştır.",
       "kaynak": "https://tr.wikipedia.org/wiki/Halikarnas_Mozolesi",
-      "kaynakAd": "Vikipedi: Halikarnas Mozolesi (CC BY-SA)"
+      "kaynakAd": "Vikipedi: Halikarnas Mozolesi (CC BY-SA)",
+      "foto": "halikarnas"
     }
   ]
 }
