@@ -141,15 +141,6 @@
 .gz-yt-etiket{position:absolute;left:7px;bottom:7px;padding:3px 7px;background:rgba(16,16,16,.88);border:1px solid rgba(255,255,255,.2);color:#fff;font:600 10px/1 var(--font-mono);letter-spacing:.05em;text-transform:uppercase}
 .gz-yt-kart h3{margin:3px 0 0;font:600 16px/1.26 var(--font-serif);color:var(--gz-ink);transition:color .15s}
 .gz-yt-kart:hover h3{color:var(--gz-accent)}
-/* Küçük İlanlar — Açık Masalar */
-.gz-ilan-ust{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:2px solid var(--gz-line-strong);margin-bottom:14px}
-.gz-ilan-ust h2{margin:0;font:700 18px/1.1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gz-ink)}
-.gz-ilan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:820px){.gz-ilan-grid{grid-template-columns:1fr}}
-.gz-ilan{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px dashed var(--gz-line-strong);text-decoration:none;color:inherit;transition:border-color .15s}
-.gz-ilan:hover{border-color:var(--gz-accent)}
-.gz-ilan b{font:600 12px/1.2 var(--font-mono);color:var(--gz-gold)}
-.gz-ilan p{margin:0;font:400 13px/1.45 var(--font-text);color:var(--gz-muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .gz-dip{margin-top:22px;padding-top:16px;border-top:1px solid var(--gz-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 </style>
 <link rel="stylesheet" href="../page.css">
@@ -247,18 +238,6 @@
           </div>
           <div id="bl-yt-alan" aria-live="polite">
             <p class="t-small muted">Bağımsız FRP kanalları hazırlanıyor...</p>
-          </div>
-        </section>
-
-        <div class="gz-fleuron" aria-hidden="true">✦ — ✦</div>
-
-        <section aria-labelledby="ilan-h">
-          <div class="gz-ilan-ust">
-            <h2 id="ilan-h">Küçük İlanlar · Açık Masalar</h2>
-            <a class="gz-oku" href="../duyurular/">Tüm oyun ilanları ↗</a>
-          </div>
-          <div class="gz-ilan-grid" id="bl-ilanlar">
-            <p class="t-small muted">Açık masa ilanları yükleniyor...</p>
           </div>
         </section>
 

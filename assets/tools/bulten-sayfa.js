@@ -321,25 +321,3 @@ fetch('../data/gunun-varliklari.json')
     }
   })
   .catch(() => {});
-
-// Küçük İlanlar: Discord Açık Masalar
-fetch('../data/duyurular.json')
-  .then((r) => (r.ok ? r.json() : null))
-  .then((d) => {
-    const kutu = $('bl-ilanlar');
-    if (!kutu) return;
-    const msj = Array.isArray(d?.mesajlar) ? d.mesajlar.slice(0, 3) : [];
-    if (!msj.length) {
-      kutu.innerHTML = '<p class="t-small muted">Şu an listelenen açık masa ilanı yok.</p>';
-      return;
-    }
-    kutu.innerHTML = msj.map((m) => `
-      <a class="gz-ilan" href="../duyurular/">
-        <b>${esc(m.yazar || 'Oyun Yöneticisi')} · ${esc(goreliGun(m.tarih))}</b>
-        <p>${esc((m.metin || '').replace(/\s+/g, ' ').slice(0, 180))}</p>
-      </a>
-    `).join('');
-  })
-  .catch(() => {
-    if ($('bl-ilanlar')) $('bl-ilanlar').innerHTML = '';
-  });
