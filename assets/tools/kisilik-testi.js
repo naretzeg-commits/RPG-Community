@@ -281,7 +281,7 @@ export const SINIFLAR = {
     ],
     masaRol: 'Zorlu pazarlıkları yöneten, gizli kozları tutan ve hedefe kilitlenen keskin stratejist.',
     altSiniflar: [
-      { ad: 'Büyük Kadim', en: 'The Great Old One', ozet: 'Derin, mesafeli ve alışılmadık bilgileri sessizce toplayan keskin bir zihnin var.' },
+      { ad: 'Ulu Eskiler', en: 'The Great Old One', ozet: 'Derin, mesafeli ve alışılmadık bilgileri sessizce toplayan keskin bir zihnin var.' },
       { ad: 'Şeytani Pazarlık', en: 'The Fiend', ozet: 'Hırslı, sonuç odaklı ve masanın kurallarını kendi çıkarına çeviren bir kararlılığın var.' },
     ],
   },
@@ -443,7 +443,7 @@ export const SORULAR = [
         sinif: { duzenbaz: 3, korucu: 2 }, duzen: -2, etik: 0, alt: 1,
       },
       {
-        metin: 'Başkanın rakibini devirecek bilgiyi fısıldar, karşılığında bize özel dokunulmazlık mührü alırım.',
+        metin: 'Başkanın rakibini devirecek bilgiyi alçak sesle iletir, karşılığında bize özel dokunulmazlık mührü alırım.',
         tepki: 'Herkes vergi öderken sana özel geçiş sancağı verildi; güç doğru kapıda açılır.',
         v: { cephe: -1, taktik: 1, gizlilik: 1, etki: 2, destek: -2, dogaclama: 0 },
         sinif: { buyubagli: 3, duzenbaz: 1 }, duzen: 2, etik: -2, alt: 1,
@@ -504,7 +504,7 @@ export const SORULAR = [
       },
       {
         metin: 'Antik vadiye dalarım! Orada ne saklı olduğunu görmeden uzun yolda sürünmem.',
-        tepki: 'Vadi tekinsiz fısıltılarla doluydu ama hiç bilinmeyen bir sunak keşfettin.',
+        tepki: 'Vadi tekinsiz hışırtılarla doluydu ama hiç bilinmeyen bir sunak keşfettin.',
         v: { cephe: 1, taktik: -2, gizlilik: 0, etki: 1, destek: -1, dogaclama: 2 },
         sinif: { sihirbaz: 3, barbar: 2, ozan: 1 }, duzen: -2, etik: -1, alt: 1,
       },

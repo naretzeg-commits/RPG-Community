@@ -50,14 +50,14 @@ export const CAS2 = {
     { baslik: 'Bekçi bilgileri: Keşif ekibi', icerik: [[
       '**Yüce Okutman Geteli**: Bir Yazıcı (Scrivener). En iyi gününde bile kibirli. **_SAĞ_**.',
       '**Jhel-Fries**: Yerel biri, mağaracılık deneyimi için tutulmuş. **_SAĞ_**.',
-      '**Faraj**: Bir Yazıcı ve kadim eşya uzmanı. Düzen üyesi. **_ÖLÜ_**.',
+      '**Faraj**: Bir Yazıcı ve yadigâr uzmanı. Düzen üyesi. **_ÖLÜ_**.',
       '**Oren**: Bir Sessiz Gezgin (Prowler) ve koruma. **_ÖLÜ_**.',
     ]] },
     { baslik: 'Bekçi bilgileri: Kökler', icerik: [
       'Eski Dünya\'dan kalan, yeraltında ölçülemez uzaklıklara uzanan kıvrımlı oyuklar; şehirlerin kanalizasyonlarını uzak harabelere bağlar. **Köklere** açılan girişler (**Kapılar** denir) ülkenin her yerinde bulunabilir, ama korunur ya da akıllıca gizlenmiştir.',
     ] },
     { baslik: 'Bekçi bilgileri: Gümüşipek Nehri', icerik: [
-      'Şehirlerin ana su kaynağı; **Parmaklar (Fingers)** denen dar bir kanyondan akar. Son aylarda kadim nehir suyunun büyük kısmını yitirdi ve [büyük, mavi halkalı bir mağarayı](#cn-c2) açığa çıkardı. Bu çekilme yüzünden mağaranın içindeki su seviyeleri de ciddi biçimde düştü.',
+      'Şehirlerin ana su kaynağı; **Parmaklar (Fingers)** denen dar bir kanyondan akar. Son aylarda eski nehir suyunun büyük kısmını yitirdi ve [büyük, mavi halkalı bir mağarayı](#cn-c2) açığa çıkardı. Bu çekilme yüzünden mağaranın içindeki su seviyeleri de ciddi biçimde düştü.',
     ] },
     { baslik: 'Bekçi bilgileri: Kızıl Keşiş Ağacı', icerik: [
       'Baş aşağı büyür, yarı su altındaki mağaralarda tavandan sarkar. Yaşamak için suya ve metana ihtiyaç duyar. Sukabağı benzeri meyvesi önce tatlıdır, bir gün sonra kahverengiye döner ve leş gibi kokar. Meyve bir lezzettir; taze yenirse yaraları kapatır ve kanı canlandırır (günde bir kez 1 GÜÇ geri kazandırır ve yoksunluğu giderir). **Mavi Ağız Mağaraları**\'nda büyüyen ağaç, keşif ekibinin **[C9. Kan Olm Yuvası](#cn-c9)**\'na kurduğu geçici baraj yüzünden su bulamadığı için ölüyor.',
@@ -167,7 +167,7 @@ export const CAS2 = {
       ],
     ] },
     { baslik: 'C8. Olm İni', id: 'cn-c8', icerik: [
-      'Sıcak ve dar. 10-14 **Olm** uyuyor, yiyor, fısıldaşıyor. **Duvarlar** renk patlamalarıyla boyanmış sıkıştırılmış çamur. Kuzeydoğu tarafında küçük bir **bölme** su dolu. Oda çok nemli ve sıcak. Zemini çürüyen meyve ve dışkı kaplamış.',
+      'Sıcak ve dar. 10-14 **Olm** uyuyor, yiyor, alçak sesle mırıldanıyor. **Duvarlar** renk patlamalarıyla boyanmış sıkıştırılmış çamur. Kuzeydoğu tarafında küçük bir **bölme** su dolu. Oda çok nemli ve sıcak. Zemini çürüyen meyve ve dışkı kaplamış.',
       [
         { m: '**Olm\'lar**: Hastalıklı. Çok çeşitli boylarda. Bazıları hareketsiz görünüyor.', alt: [
           'Üzerlerinde taze meyve yoksa (kokusunu alırlar) karakterleri yok sayarlar.',
@@ -248,7 +248,7 @@ export const CAS2 = {
       '**6 KP, 11 GÜÇ, 15 ÇEV, 17 İRA**, bilenmiş çivi (d6). Delirmiş, uzun boylu, kibirli bir Yazıcı.',
       [
         'Nehri [C9. Kan Olm Yuvası](#cn-c9)\'nda barajladıktan birkaç gün sonra bir Boru Solucanı\'nın etinden yedi. Bu onu yavaşça çıldırttı ve gözleri koyu kızıla döndü. **Jhel-Fries**\'i öldürmeye çalıştı, ama başaramadı.',
-        'Çamur Eleği\'nin nasıl çalıştığını anlatan küçük bir parşömen (ufak) taşıyor. Sayfanın altında, Kadim Eşya\'nın yeniden dolduğunda kaç şarjı olduğunu gösteren 3 siyah işaret var.',
+        'Çamur Eleği\'nin nasıl çalıştığını anlatan küçük bir parşömen (ufak) taşıyor. Sayfanın altında, Yadigâr\'nın yeniden dolduğunda kaç şarjı olduğunu gösteren 3 siyah işaret var.',
         'Ancak Şehirlerde özel bir tedaviyle iyileştirilebilir. Mağaralardan ayrılma girişimlerine direnecek ve karşılaştığı her canlıyı öldürmeye çalışacak.',
       ],
     ] },
@@ -273,7 +273,7 @@ export const CAS2 = {
         'Şu an [Çamur Eleği](#cn-camur-elegi)\'ni elinde tutuyor.',
       ],
     ] },
-    { baslik: 'Kadim eşya: Çamur Eleği', id: 'cn-camur-elegi', icerik: [
+    { baslik: 'Yadigâr: Çamur Eleği', id: 'cn-camur-elegi', icerik: [
       'Avuç içine sığan, hilal biçimli bir taş. Taşıyıcısının çamuru su gibi şekillendirmesine ve ayırmasına izin verir. 3 şarj.',
       [
         '**Yeniden dolum**: Bir gece ve bir gün boyunca coşkun bir nehirde bırakılırsa geri kazanılır.',

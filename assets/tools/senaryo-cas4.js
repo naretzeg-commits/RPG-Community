@@ -125,7 +125,7 @@ export const CAS4 = {
       [
         { m: '**Kapılar**: 3,5 m yüksekliğinde ve aralık, ama yalnızca sırt çantası taşımayan ince biri sıyrılıp geçebilecek kadar geniş. Üstüne "Lockwood" kelimesi oyulmuş ve ortadan bölünmüş.', alt: [
           '"Lock" kelimesindeki "O" harfine 25 altın değerinde küçük bir mücevher gömülü.',
-          'Kapı kanatları daha fazla açılırsa, bölgede yankılanan yüksek bir gıcırtı çıkarırlar ([Zindan Olayı](#cn4-olaylar) zarı at).',
+          'Kapı kanatları daha fazla açılırsa, bölgede tüm koridorda çınlayan yüksek bir gıcırtı çıkarırlar ([Zindan Olayı](#cn4-olaylar) zarı at).',
           'Parmaklıkların öbür tarafında yeşillik, zeminden bakıldığında görüşü engelleyecek kadar yüksek.',
         ] },
         { m: '**Çitler**: 3 m yüksekliğinde, birkaç yüz metre boyunca iki yönde uzanıp sonra paralel olarak kuzeye dönüyorlar.', alt: [
@@ -279,7 +279,7 @@ export const CAS4 = {
       [
         '**Açıklık**: Burada yosun büyümüyor, taşların üzerinde bile.',
         { m: '**Kayalar**: Ağır; temizlemek 3 Tur sürer. Kayaların altında kararmış toprak var.', alt: [
-          'Kayaların altında Isobel için doğaçlama bir mezar var. Cesedi hâlâ taze; sanki birkaç saat önce boğazı kesilerek ölmüş gibi. Boynunda bir [Beyaz Kuzgun](#cn4-beyaz-kuzgunlar) dövmesi var.',
+          'Kayaların altında Isobel için doğaçlama bir mezar var. Cesedi hâlâ taze; birkaç saat önceymiş gibi boğazı kesilerek ölmüş gibi. Boynunda bir [Beyaz Kuzgun](#cn4-beyaz-kuzgunlar) dövmesi var.',
           'Toprak çamurlu ve çiğ; çünkü Isobel\'in nekrotik enerjileri alttaki yeraltı suyuna ve [9. Kuyu](#cn4-9)\'daki kuyuya aktı.',
         ] },
       ],

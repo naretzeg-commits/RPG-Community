@@ -43,7 +43,23 @@ assert.ok(et.eylem && et.tema);
 const rapor = grafDogrula(SOLO_MACERA);
 assert.equal(rapor.gecerli, true, `Solo macera graf hataları: ${rapor.hatalar.join('; ')}`);
 assert.ok(rapor.dallanmaSayisi >= 2, 'Solo macera gerçek dallanma içermeli');
-assert.ok(rapor.sonlar.length >= 4, 'Solo macera en az 4 farklı son içermeli');
+assert.ok(rapor.sonlar.length >= 6, `Solo macera en az 6 farklı son içermeli (bulunan: ${rapor.sonlar.length})`);
+const kararSahneleri = Object.values(SOLO_MACERA.sahneler).filter((x) => !x.bitis);
+for (const ks of kararSahneleri) {
+  assert.ok((ks.secenekler || []).length >= 3, `solo/${ks.id} en az 3 seçenek içermeli`);
+}
+assert.ok(kararSahneleri.filter((x) => x.adimNo === 3).length >= 2, 'Solo macera en az 2 ayrı final hattı içermeli');
+assert.ok(!/\b(fısıl\w*|kadim\w*|yankılan\w*)\b/i.test(JSON.stringify(SOLO_MACERA)), 'Solo macera AI-slop içermemeli');
+
+// 2. Final hattı (İskele -> Kaçakçı Anlaşması) E2E testi
+let d2 = durumBaslat(SOLO_MACERA, SOLO_ROL);
+d2 = secenekUygula(SOLO_MACERA, d2, 'sol-iskele', 15).durum;
+assert.equal(d2.sahneId, 'iskeleye_in');
+d2 = secenekUygula(SOLO_MACERA, d2, 'sol-sandik-bak', 15).durum;
+assert.equal(d2.sahneId, 'kacakci_iskelesi');
+d2 = secenekUygula(SOLO_MACERA, d2, 'sol-isk-pazarlik', 14).durum;
+assert.equal(d2.sahneId, 'son_kacakci_anlasma');
+assert.equal(d2.bitti, true);
 
 let d = durumBaslat(SOLO_MACERA, SOLO_ROL);
 d = secenekUygula(SOLO_MACERA, d, 'sol-orman', 15).durum;

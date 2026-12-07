@@ -30,14 +30,23 @@ for (const s of SENARYOLAR) {
 }
 
 // Oynanabilir interaktif senaryolar (Özgün CC BY + Kamu Malı / Public Domain uyarlamaları)
+const SLOP_RE = /\b(fısıl\w*|kadim\w*|yankılan\w*|gizemli\s+aura|gölgelerin\s+dans)\b/i;
 assert.ok(INTERAKTIF_SENARYOLAR.length >= 4, 'en az 4 oynanabilir interaktif senaryo olmalı');
 for (const s of INTERAKTIF_SENARYOLAR) {
   assert.match(s.lisans, /Public Domain|CC BY/i, `${s.id} açık lisans veya kamu malı olmalı`);
   assert.ok(s.yazar && s.kaynakUrl?.startsWith('https://'), `${s.id} yazar ve kaynak URL taşımalı`);
+  assert.ok(!/yusufacar/i.test(s.kapak || ''), `${s.id} Yusuf Açar kapağı kullanmamalı`);
+  assert.ok(!SLOP_RE.test(JSON.stringify(s)), `${s.id} AI-slop klişesi içermemeli`);
   const rapor = grafDogrula(s);
   assert.equal(rapor.gecerli, true, `${s.id} graf hataları: ${rapor.hatalar.join('; ')}`);
   assert.ok(rapor.dallanmaSayisi >= 2, `${s.id} gerçek dallanma içermeli (bulunan: ${rapor.dallanmaSayisi})`);
-  assert.ok(rapor.sonlar.length >= 4, `${s.id} en az 4 farklı son içermeli (bulunan: ${rapor.sonlar.join(', ')})`);
+  assert.ok(rapor.sonlar.length >= 6, `${s.id} en az 6 farklı son içermeli (bulunan: ${rapor.sonlar.join(', ')})`);
+  const kararSahneleri = Object.values(s.sahneler).filter((x) => !x.bitis);
+  for (const ks of kararSahneleri) {
+    assert.ok((ks.secenekler || []).length >= 3, `${s.id}/${ks.id} en az 3 seçenek içermeli`);
+  }
+  const finalHatlari = kararSahneleri.filter((x) => x.adimNo === 3);
+  assert.ok(finalHatlari.length >= 2, `${s.id} tek final darboğazına düşmemeli (>=2 final hattı)`);
 }
 
 // Uçtan uca oynanabilir senaryo testi: Tepegöz'ün Mağarası (Koç Postu -> Kurnazlık Sonu + Geri Al)

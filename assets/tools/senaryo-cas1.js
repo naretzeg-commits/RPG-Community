@@ -177,7 +177,7 @@ export const CAS1 = {
       'Nehirlerin ve göllerin küçük tanrısı Rivulus\'a tapan hiyerarşik bir dinî mezhep. Gruba bağlı olmayanlar bile, zaman zaman katılımcıları öldüren bir ritüel boğulma olan başlangıç törenini bilir. Hayatta kalanlar "Gelgitdoğmuş" diye anılır ve su ile ilgili yeni bir lakap alır (Sazan, Kamış, Menderes vb.). Yalnızca din adamlarının ritüele katılması gerekir; ancak son yıllarda kırsal halk arasındaki takipçileri, özellikle su kaynaklarına yakın köylerde artmıştır.',
     ] },
     { baslik: 'Dokuzlar Düzeni (Order of Nine)', icerik: [
-      'Tüccarlardan, bilginlerden ve çok güçlülerden oluşan bir birlik. Düzen, amaçlarına ulaşmak için hatırı sayılır servetine ve geniş bir casus ağına dayanır. Asıl odakları Kadim Eşyaların (Relic) keşfi, tanımlanması ve düzenlenmesidir. Son yıllarda odaklarını Kökler\'e çevirdiler; çünkü çoğu Kadim Eşya\'nın kaynağının burası olduğuna inanıyorlar ve Kapılar hakkında her bilgiye cömertçe ödüyorlar.',
+      'Tüccarlardan, bilginlerden ve çok güçlülerden oluşan bir birlik. Düzen, amaçlarına ulaşmak için hatırı sayılır servetine ve geniş bir casus ağına dayanır. Asıl odakları Yadigârların (Relic) keşfi, tanımlanması ve düzenlenmesidir. Son yıllarda odaklarını Kökler\'e çevirdiler; çünkü çoğu Yadigâr\'nın kaynağının burası olduğuna inanıyorlar ve Kapılar hakkında her bilgiye cömertçe ödüyorlar.',
     ] },
     { baslik: 'Doldurulmuş Han', id: 'cn1-han', icerik: [
       'Isthmus Kasabası\'ndaki tek taverna ve yolcuların güvenle dinlenebileceği tek yer. Ortak odada bir gece konaklama 10 altın; buna soğan çorbası ve zayıf bira dahil. Bitişikteki ahır, gecesi 5 altına temel barınma sunuyor. Han Reeve Trellis\'e ait, ama asıl işi çoğunlukla Drum ve yerel bir aşçı yapıyor.',
@@ -306,8 +306,8 @@ export const CAS1 = {
         ] },
         '**Kanatlar**: Güney tarafından büyük ölçüde gizli; yalnızca parlak, solmamış beyaza boyanmış bir kanadın ucu görünüyor. (2)\'ye bakın.',
         { m: '**Adam**: Bir zaman döngüsünün parçası.', alt: [
-          'Her 30 saniyede bir değirmenin kapısı açılır ve bir adam (Jandy) dışarı çıkar. Hızla geriye bakar, sanki bir ses duymuş gibi. Sonunda omuz silker, yeniden döner ve bataklık kuma düşerek ölür. Duyduğu ses aslında cihazın son döngüsünden sonra yeniden şarj olmasıdır.',
-          'Döngü iki yolla kırılabilir: **Jandy**\'yi kurtararak ya da Kadim Eşya\'yı taştan kurtarıp kısa bir mesafe uzağa taşıyarak.',
+          'Her 30 saniyede bir değirmenin kapısı açılır ve bir adam (Jandy) dışarı çıkar. Hızla geriye bakar, bir ses duymuşçasına. Sonunda omuz silker, yeniden döner ve bataklık kuma düşerek ölür. Duyduğu ses aslında cihazın son döngüsünden sonra yeniden şarj olmasıdır.',
+          'Döngü iki yolla kırılabilir: **Jandy**\'yi kurtararak ya da Yadigâr\'yı taştan kurtarıp kısa bir mesafe uzağa taşıyarak.',
         ] },
       ],
     ] },
@@ -329,9 +329,9 @@ export const CAS1 = {
       'Bir çift sağlam su çarkı **kanadı** hareketsiz duruyor. Dere yatağı tamamen kuru ve **ölü yapraklar** ile diğer döküntülerle dolu.',
       [
         { m: '**Kanatlar**: Çürüme belirtisi yok, boyaları boyandıkları gün kadar beyaz. İnceleme, her iki kanada da **alışılmadık bir yazı** kazındığını ortaya çıkarır.', alt: [
-          'Kanatları elle itmek içerideki **değirmen taşını**, altındaki **Kadim Eşya**\'yı çekip çıkarmaya yetecek kadar çevirir. İşlem en az iki sağlam kişi gerektirir.',
+          'Kanatları elle itmek içerideki **değirmen taşını**, altındaki **Yadigâr**\'yı çekip çıkarmaya yetecek kadar çevirir. İşlem en az iki sağlam kişi gerektirir.',
         ] },
-        '**Yazı**: Yalnızca Giva, Jandy ya da kadim metinler bilen biri çözebilir. Şöyle yazıyor: "Hazırlamak için saat yönünün tersine çevir."',
+        '**Yazı**: Yalnızca Giva, Jandy ya da eski yazıtlar bilen biri çözebilir. Şöyle yazıyor: "Hazırlamak için saat yönünün tersine çevir."',
         { m: '**Yapraklar**: Döküntü ve kurumuş humusun arasında kısmen gizli, iyi korunmuş taşınabilir bir **demir kafes** var.', alt: [
           'Kafes aslında Annafranax\'ın bir Wisp hapsettiği bir Wisp Feneri\'dir. Bir haftadan uzun süredir burada ve Jandy\'nin birçok ölümünü emiyor. Wisp o kadar büyümüş ki kafes neredeyse ona fazla küçük kalıyor. Demirle temas Wisp\'ler için çok acı vericidir ve sürekli bir ıstırap içindedir. Yalnızca özgürlüğü ve intikamını diler. Annafranax dönmeden serbest bırakılırsa doğrudan cadının evine uçar; intikamının ardında bir ateş izi bırakır.',
         ] },
@@ -533,12 +533,12 @@ export const CAS1 = {
       'Durdurulmazsa **Annafranax**, macera başladıktan iki gün sonra **Kökler**\'e bir Kapı açar. Deadmill ve çevresindeki koru, yalnızca tırmanış aletleriyle erişilebilen büyük bir obrukla değiştirilir. Birkaç hafta içinde bu topraklarda binlerce yıldır görülmemiş yaratıklar derinliklerden yükselir ve manzarayı kalıcı olarak değiştirir. Yakındaki bir yerleşime yakınlığı yüzünden ölü sayısı yüksek olacaktır. Etkisinin haberi yayıldıkça Şehirler, ormanın çevresinde bir çevre oluşturmak için en güçlü güçlerini toplayacak. Isthmus Kasabası ayakta kalacak, ama yalnızca adıyla: artık yeni bir sınırda askerî bir karakol ve son sığınak olarak hizmet edecek.',
     ] },
     { baslik: 'Vuk yeniden doğduysa ve Kapı açıldıysa…', icerik: [
-      'Kapı açıldıktan haftalar sonra Vuk, kendi çağından kayıp eserleri aramak için ordularını Kökler\'e götürür. Yavaşça dünyanın dört bir yanındaki Kapılar kapanmaya başlar ve kayıtlı tarihteki her ordudan daha büyük bir ordunun güçlerini topladığı ve savaşa hazırlandığına dair fısıltılar dolaşır…',
+      'Kapı açıldıktan haftalar sonra Vuk, kendi çağından kayıp eserleri aramak için ordularını Kökler\'e götürür. Yavaşça dünyanın dört bir yanındaki Kapılar kapanmaya başlar ve kayıtlı tarihteki her ordudan daha büyük bir ordunun güçlerini topladığı ve savaşa hazırlandığına dair alçak sesler dolaşır…',
     ] },
     { baslik: 'Vuk durdurulduysa ve Kapı açılmadıysa…', icerik: [
-      'Takip eden haftalarda Isthmus Kasabası\'nı yenilenmiş bir huzur kaplar. Şehirler arasında kadim tapınaklarla ve tuhaf eserlerle dolu bir bölge söylentisi yayıldıkça köy, eski görkemli günleriyle yarışan yeni bir ekonomik büyüme görür. Yerliler (belki Giva dışında) bu sonuçtan memnun olsa da, çok geçmeden maceracılar, bilginler ve kâşifler Taş Orman\'a göz dikmeye, Orman\'ın hangi sırları barındırdığını merak etmeye başlar…',
+      'Takip eden haftalarda Isthmus Kasabası\'nı yenilenmiş bir huzur kaplar. Şehirler arasında eski tapınaklarla ve tuhaf eserlerle dolu bir bölge söylentisi yayıldıkça köy, eski görkemli günleriyle yarışan yeni bir ekonomik büyüme görür. Yerliler (belki Giva dışında) bu sonuçtan memnun olsa da, çok geçmeden maceracılar, bilginler ve kâşifler Taş Orman\'a göz dikmeye, Orman\'ın hangi sırları barındırdığını merak etmeye başlar…',
     ] },
-    { baslik: 'Kadim eşyalar ve nesneler', icerik: [] },
+    { baslik: 'Yadigârlar ve eski nesneler', icerik: [] },
     { baslik: 'Vuk\'un Gözü', id: 'cn1-vuk-gozu', icerik: [
       'İnce bir gümüş zincire dizilmiş ağır bir demir madalyon. Hiçbir Suraru bu tılsımı takan birine saldırmaz.',
       [
@@ -553,7 +553,7 @@ export const CAS1 = {
       ['**Yeniden şarj**: Çubuğu erimiş kurşun fırınında yıka, sonra soğut.'],
     ] },
     { baslik: 'Yankı Kıvılcımı (Echo Spark)', id: 'cn1-yanki', icerik: [
-      'Yalnızca varlığında biri öldüğünde etkinleşen, onları ölümlerinden yaklaşık 30 saniye öncesine zamanda geri çeken bir Kadim Eşya. Ölümlerine dair hiçbir anı korumazlar ama başka bir değişiklik olmaz. Bir şarj.',
+      'Yalnızca varlığında biri öldüğünde etkinleşen, onları ölümlerinden yaklaşık 30 saniye öncesine zamanda geri çeken bir Yadigâr. Ölümlerine dair hiçbir anı korumazlar ama başka bir değişiklik olmaz. Bir şarj.',
       ['**Yeniden şarj**: Bir fil ağırlığıyla ez.'],
     ] },
     { baslik: 'Ay Kumaşı (Moon Cloth)', id: 'cn1-ay-kumasi', icerik: [
