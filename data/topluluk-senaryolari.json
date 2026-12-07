@@ -1,4 +1,23 @@
 {
-  "aciklama": "Yazarın onayıyla yayınlanan, en az bir kez oynatılmış topluluk senaryoları (CC BY 4.0). Alanlar: id, ad, yazar, sistem, seviye, sure, oyuncu, oynanma, ozet, sahneler[], tarih.",
-  "senaryolar": []
+  "aciklama": "Yazarın onayıyla yayınlanan, açık lisanslı topluluk ve özgün senaryoları (CC BY 4.0). Alanlar: id, ad, yazar, sistem, seviye, sure, oyuncu, oynanma, ozet, sahneler[], tarih.",
+  "senaryolar": [
+    {
+      "id": "tuz-kuyusunun-bekcisi",
+      "ad": "Tuz Kuyusunun Bekçisi",
+      "yazar": "RPG Community (Özgün Senaryo)",
+      "sistem": "D&D 5e",
+      "seviye": "1–2. seviye",
+      "sure": "15 dk (interaktif) / 1 oturum (masaüstü)",
+      "oyuncu": "1 (solo/interaktif) veya 2–4 oyuncu",
+      "oynanma": 1,
+      "ozet": "İç Anadolu'nun kurak tuz ovasında üç kuşaktır maden çıkaran köyün en derin kuyusundan bir gece ılık, demir kokulu buhar yükselir. Kırık sınır taşı, yeraltı bekçisi ve dört farklı son.",
+      "sahneler": [
+        "Demir Kokulu Buhar — Kuyu ağzı ve ustanın defteri",
+        "Eski Havalandırma Bacası veya Üçüncü Tuz Galerisi",
+        "Kırık Sınır Taşı ve Tuz Bekçisi"
+      ],
+      "lisans": "CC BY 4.0",
+      "tarih": "2026-12-07"
+    }
+  ]
 }

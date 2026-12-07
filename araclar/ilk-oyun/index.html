@@ -98,8 +98,22 @@
     .vn-npc-portre.konusuyor img{outline:2px solid rgba(228,0,43,.65);outline-offset:2px}
     .vn-sars{animation:vnSars .42s cubic-bezier(.36,.07,.19,.97) both}
     @keyframes vnSars{10%,90%{transform:translate3d(-3px,0,0)}20%,80%{transform:translate3d(4px,0,0)}30%,50%,70%{transform:translate3d(-5px,0,0)}40%,60%{transform:translate3d(5px,0,0)}}
-    .vn-zar-don{animation:vnZarDon .12s linear infinite}
-    @keyframes vnZarDon{0%{transform:rotate(-8deg) scale(1.04)}50%{transform:rotate(8deg) scale(.96)}100%{transform:rotate(-8deg) scale(1.04)}}
+    .vn-zar-don{animation:vnZarYuvarlan .52s cubic-bezier(.22,.61,.36,1) infinite}
+    @keyframes vnZarYuvarlan{0%{transform:rotate(0deg) scale(.92)}25%{transform:rotate(95deg) scale(1.08)}50%{transform:rotate(190deg) scale(.95)}75%{transform:rotate(285deg) scale(1.06)}100%{transform:rotate(360deg) scale(.92)}}
+    .vn-d20-at{animation:vnZarInis .36s cubic-bezier(.18,.89,.32,1.28) both}
+    @keyframes vnZarInis{0%{transform:scale(1.28) rotate(-18deg);opacity:.5}100%{transform:scale(1) rotate(0deg);opacity:1}}
+    .vn-d20--kritik{filter:drop-shadow(0 0 14px rgba(250,204,21,.85))}
+    .vn-d20--felaket{filter:drop-shadow(0 0 12px rgba(239,68,68,.75))}
+    .vn-esya--anahtar{border-color:rgba(250,204,21,.45);background:rgba(42,32,12,.78);color:#fef08a;cursor:default}
+    .vn-esya--anahtar:hover{transform:none;border-color:rgba(250,204,21,.65)}
+    .vn-itibar-hap{padding:3px 9px;border-radius:999px;background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.35);color:#e2e8f0;font:600 11px/1.2 var(--font-mono,monospace)}
+    .vn-secim--kilitli{opacity:.52;cursor:not-allowed;border-style:dashed}
+    .vn-secim--kilitli:hover{transform:none;border-color:rgba(255,255,255,.16)}
+    .vn-secim__avantaj{padding:2px 7px;border-radius:999px;background:rgba(250,204,21,.2);border:1px solid rgba(250,204,21,.55);color:#fef08a;font:700 10.5px/1.2 var(--font-mono,monospace);white-space:nowrap}
+    .vn-secim__kilit{display:block;font-size:11.5px;color:#fca5a5;margin-top:2px}
+    .vn-kayit-serit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(20,20,28,.9);border:1px solid rgba(250,204,21,.48);margin-bottom:var(--s-3);color:#fff}
+    .vn-etki-satir{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 0}
+    .vn-etki-hap{padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fef08a;font:600 11.5px/1.2 var(--font-mono,monospace)}
     .ai-hizli-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--s-2)}
     .ai-hizli-btn{padding:5px 11px;border-radius:999px;border:1px solid var(--line,rgba(241,239,236,.18));background:var(--p-bg);color:var(--p-ink);font:500 12px/1.2 var(--font-sans,sans-serif);cursor:pointer;transition:border-color .15s,background .15s}
     .ai-hizli-btn:hover{border-color:var(--p-accent);background:color-mix(in srgb,var(--p-accent) 14%,var(--p-bg))}
@@ -119,7 +133,8 @@
     .vn-diyalog--sade{display:block!important;padding:16px 18px!important}
     .io-ust-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:var(--s-4)}
     .io-ust-bar h1{font-size:clamp(24px,2.8vw,32px);margin:0;line-height:1.15}
-    html.az-hareket .vn-npc-portre.konusuyor img,html.az-hareket .vn-sars,html.az-hareket .vn-zar-don{animation:none}
+    html.az-hareket .vn-npc-portre.konusuyor img,html.az-hareket .vn-sars,html.az-hareket .vn-zar-don,html.az-hareket .vn-d20-at{animation:none}
+    @media (prefers-reduced-motion:reduce){.vn-sars,.vn-zar-don,.vn-d20-at{animation:none!important}}
     @media (max-width:900px){.vn-sen-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (max-width:639px){.ai-preset-grid{grid-template-columns:1fr}.vn-sen-kart{min-height:76px;padding:8px 10px}}
   </style>
@@ -299,7 +314,11 @@
 </footer>
 <script type="module">
 import { ROLLER_DEMO, SENARYOLAR_DEMO, YETENEK_AD } from '../../assets/tools/ilk-oyun.js';
-import { SISTEMLER, sistemZarAt, sistemZarCoz } from '../../assets/tools/sistem-motoru.js';
+import { SISTEMLER, sistemZarAt } from '../../assets/tools/sistem-motoru.js';
+import {
+  durumBaslat, secenekDurumu, secenekUygula, esyaKullan,
+  geriAl, durumSerilestir, durumYukle,
+} from '../../assets/tools/senaryo-motoru.js';
 import { AI_SAGLAYICILAR, sistemTalimatiKur, kopyalaPaketiKur, aiYanitAl, hikayeMarkdownKur } from '../../assets/tools/ai-rp-motoru.js';
 import { kartPngIndir, mdIndir } from '../../assets/tools/disa-aktar.js';
 
@@ -486,22 +505,42 @@ const KESIF_NOKTALARI = {
   ],
 };
 
+const ITIBAR_ETIKET = {
+  koy: 'Köy', golge: 'Gölge', lonca: 'Lonca', sokak: 'Sokak',
+  efsane: 'Efsane', oba: 'Oba', bozkir: 'Bozkır', kervan: 'Kervan',
+  taktik: 'Taktik', vicdan: 'Vicdan', bilgi: 'Bilgi', akil: 'Akıl',
+  insanlik: 'İnsanlık', saray: 'Saray',
+};
+
+const KAYIT_ONEK = 'rpgcommunity-ilk-oyun-kayit-v2:';
+const SONLAR_DEPO = 'rpgcommunity-ilk-oyun-sonlar-v2';
+const TAMAM_DEPO = 'rpgcommunity-ilk-oyun-tamam-v1';
+
 let senaryoId = 'kis-hani';
-let rol = null;
-let cp = 0;
-let sahneId = 'rol';
-let bekleyenSonraki = null;
+let durum = null;
 let bekleyenSecim = null;
-let atisSayisi = 0;
-let basariSayisi = 0;
-let bayraklar = new Set();
-let secimIzleri = [];
-let kesifler = new Set();
-let canta = [];
-let aktifBonus = 0;
-let gunluk = [];
+let bekleyenGecis = false;
 let gunlukAcik = false;
-let daktiloTimer = null;
+let tamamlanan = new Set();
+let kesfedilenSonlar = {};
+
+try {
+  const k = JSON.parse(localStorage.getItem(TAMAM_DEPO) || '[]');
+  if (Array.isArray(k)) tamamlanan = new Set(k);
+  const s = JSON.parse(localStorage.getItem(SONLAR_DEPO) || '{}');
+  if (s && typeof s === 'object') kesfedilenSonlar = s;
+} catch {}
+
+function durumKaydet(d) {
+  if (!d) return;
+  try { localStorage.setItem(KAYIT_ONEK + d.senaryoId, durumSerilestir(d)); } catch {}
+}
+function kayitOku(sen) {
+  try { return durumYukle(localStorage.getItem(KAYIT_ONEK + sen.id), sen); } catch { return null; }
+}
+function kayitSil(id) {
+  try { localStorage.removeItem(KAYIT_ONEK + id); } catch {}
+}
 
 function kesifSesi() {
   const ctx = sesBaglami();
@@ -519,35 +558,13 @@ function kesifSesi() {
   } catch {}
 }
 
-function sonHesapla(sisId) {
-  const oran = atisSayisi ? basariSayisi / atisSayisi : 1;
-  const karanlik = bayraklar.has('kanDoktu') || cp <= Math.ceil((rol?.cp || 10) * 0.45) || oran < 0.4;
-  const altin = !karanlik && (oran >= 0.75 || bayraklar.has('tilsimBuldu') || bayraklar.has('izSilindi') || bayraklar.has('cirakGuvende'));
-  if (sisId === 'vampire') {
-    if (karanlik) return { tip: 'Karanlık Son · Canavar Uyandı', unvan: 'Kanlı Şafak', yazi: 'Maskeli Balo bu gece kıl payı ayakta kaldı ama içindeki Açlık artık fısıldamıyor — haykırıyor. Şehirde adını duyanlar sokağını değiştirecek.' };
-    if (bayraklar.has('prensBorcu')) return { tip: "Siyasi Son · Prens'in Borçlusu", unvan: 'Saray Piyonu', yazi: "Fotoğraflar yok edildi ve şafak güvenle geldi. Ama Prens'e verdiğin kan borcu bir sonraki gecede seni çok daha tehlikeli bir masaya çağıracak." };
-    if (altin) return { tip: 'Altın Son · İz Bırakmadan', unvan: 'Gecenin Efendisi', yazi: 'Ne bir damla gereksiz kan, ne tek bir iz! Gazeteci güvende, kart elinde ve Beyoğlu gecesi tamamen senin kontrolünde.' };
-    return { tip: 'Gölge Son · Sessiz Kurtuluş', unvan: 'Gece Yürüyeni', yazi: 'Zorlu bir geceyi atlatıp şafaktan önce sığınağına ulaştın. Sırların şimdilik güvende.' };
-  }
-  if (karanlik) return { tip: 'Karanlık Son · Ağır Bedel', unvan: 'Yaralı Kurtulan', yazi: 'Hayatta kaldın ama bu gece izini bıraktı. Verilen kararların bedeli bir sonraki macerada karşına yeniden çıkacak.' };
-  if (altin) return { tip: 'Altın Son · Efsanevi Zafer', unvan: 'Şafak Kahramanı', yazi: 'Keskin kararların ve cesaretinle tüm tehlikeyi en az kayıpla aştın! Masada adın uzun süre anlatılacak.' };
-  return { tip: 'Gölge Son · Bedelli Zafer', unvan: 'Kurnaz Gezgin', yazi: 'Her şey planladığın gibi gitmese de kıvrak kararlarınla işi bitirmeyi başardın. Gerçek bir FRP macerası tam olarak böyle yaşanır!' };
-}
-
-const TAMAM_DEPO = 'rpgcommunity-ilk-oyun-tamam-v1';
-let tamamlanan = new Set();
-try {
-  const k = JSON.parse(localStorage.getItem(TAMAM_DEPO) || '[]');
-  if (Array.isArray(k)) tamamlanan = new Set(k);
-} catch {}
-
 function ilerlemeGuncelle() {
   const toplam = Object.keys(SENARYOLAR_DEMO).length;
   const adet = [...tamamlanan].filter((id) => SENARYOLAR_DEMO[id]).length;
   const el = $('io-ilerleme');
   if (el) {
     el.textContent = adet === toplam
-      ? `Tebrikler! ${adet} / ${toplam} senaryonun tamamını bitirdin.`
+      ? `Tüm senaryolar tamamlandı: ${adet} / ${toplam} (5 sistem)`
       : `Tamamlanan senaryolar: ${adet} / ${toplam} (5 sistem)`;
   }
   for (const b of document.querySelectorAll('button[data-senaryo]')) {
@@ -621,7 +638,26 @@ document.addEventListener('click', (e) => {
   cizRolSecimi();
 });
 
+function d20SvgHtml(deger, { kritik = false, felaket = false, donuyor = false, sistem = '5e' } = {}) {
+  const dolgu = kritik ? '#b45309' : felaket ? '#18181b' : '#7f1d1d';
+  const kenar = kritik ? '#facc15' : felaket ? '#ef4444' : '#f87171';
+  const cls = donuyor
+    ? 'vn-zar-don'
+    : `vn-d20-at ${kritik ? 'vn-d20--kritik' : felaket ? 'vn-d20--felaket' : ''}`;
+  return `<svg class="${cls}" viewBox="0 0 100 100" width="98" height="98" aria-hidden="true">
+    <polygon points="50,4 90,26 90,74 50,96 10,74 10,26" fill="${dolgu}" stroke="${kenar}" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="50,18 81,70 19,70" fill="rgba(255,255,255,0.06)" stroke="${kenar}" stroke-width="1.4" opacity="0.65"/>
+    <line x1="50" y1="4" x2="50" y2="18" stroke="${kenar}" stroke-width="1.3" opacity="0.55"/>
+    <line x1="90" y1="26" x2="81" y2="70" stroke="${kenar}" stroke-width="1.2" opacity="0.45"/>
+    <line x1="10" y1="26" x2="19" y2="70" stroke="${kenar}" stroke-width="1.2" opacity="0.45"/>
+    <line x1="50" y1="96" x2="81" y2="70" stroke="${kenar}" stroke-width="1.2" opacity="0.45"/>
+    <line x1="50" y1="96" x2="19" y2="70" stroke="${kenar}" stroke-width="1.2" opacity="0.45"/>
+    <text id="${donuyor ? 'vn-zar-sayi' : 'vn-zar-sonuc'}" x="50" y="59" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,monospace" font-size="${sistem === 'd100' ? '24' : '30'}" font-weight="700">${esc(deger)}</text>
+  </svg>`;
+}
+
 function zarGorselHtml(r) {
+  if (r.zarYok) return '';
   if (r.sistem === 'fate' && Array.isArray(r.zarlar)) {
     return `<div class="vn-zar-grup">${r.zarlar.map((v, i) => {
       const sym = v > 0 ? '+' : v < 0 ? '−' : '0';
@@ -633,56 +669,55 @@ function zarGorselHtml(r) {
     const kutu = (n, aclik, i) => `<span class="vn-kup vn-kup--at ${aclik ? 'vn-kup--aclik' : ''} ${n >= 6 ? 'vn-kup--basari' : ''}" style="animation-delay:${i * 55}ms;">${n}</span>`;
     return `<div class="vn-zar-grup" title="Kırmızı zarlar: Açlık Zarları">${r.normaller.map((n, i) => kutu(n, false, i)).join('')}${r.acliklar.map((n, i) => kutu(n, true, r.normaller.length + i)).join('')}</div>`;
   }
-  const deger = r.d20 ?? r.toplam;
-  const dolgu = r.kritik ? '#b91c1c' : r.felaket ? '#18181b' : '#7f1d1d';
-  const kenar = r.kritik ? '#facc15' : r.felaket ? '#a1a1aa' : '#ef4444';
-  return `<svg class="vn-d20-at ${r.kritik ? 'vn-d20--kritik' : ''}" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true">
-    <polygon points="50,5 89,27 89,73 50,95 11,73 11,27" fill="${dolgu}" stroke="${kenar}" stroke-width="3.5" stroke-linejoin="round"/>
-    <polygon points="50,18 78,68 22,68" fill="none" stroke="${kenar}" stroke-width="1.5" opacity="0.5"/>
-    <text x="50" y="60" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,monospace" font-size="${r.sistem === 'd100' ? '26' : '32'}" font-weight="700">${deger}</text>
-  </svg>`;
+  return d20SvgHtml(r.d20 ?? r.toplam, { kritik: r.kritik, felaket: r.felaket, sistem: r.sistem });
 }
 
 const SENARYO_SANAT = {
   'kis-hani': '../../img/sanat/yusufacar-anomaly-house.jpg',
   'kayip-muhur': '../../img/sanat/yusufacar-devil-passage.jpg',
-  'kizkalesi': '../../img/sanat/yusufacar-antik-sutunlar.jpg',
-  'bozkir': '../../img/sanat/yusufacar-sovalye.jpg',
+  kizkalesi: '../../img/sanat/yusufacar-antik-sutunlar.jpg',
+  bozkir: '../../img/sanat/yusufacar-sovalye.jpg',
   'pf2e-kopru': '../../img/sanat/yusufacar-zirh.jpg',
   'fate-galata': '../../img/sanat/yusufacar-evergreen-files.jpg',
   'cthulhu-fener': '../../img/sanat/yusufacar-post-apokaliptik.jpg',
   'vampire-beyoglu': '../../img/sanat/yusufacar-vampir-kalesi.jpg',
 };
 
-function daktiloYaz(el, tamMetin) {
-  if (daktiloTimer) { clearInterval(daktiloTimer); daktiloTimer = null; }
-  if (el) el.textContent = tamMetin;
-}
-
 function cizRolSecimi() {
-  if (daktiloTimer) { clearInterval(daktiloTimer); daktiloTimer = null; }
-  rol = null; cp = 0; sahneId = 'rol'; bekleyenSonraki = null; bekleyenSecim = null;
-  atisSayisi = 0; basariSayisi = 0; bayraklar = new Set(); secimIzleri = [];
-  kesifler = new Set(); aktifBonus = 0; gunluk = []; gunlukAcik = false;
-  canta = [
-    { id: 'iksir', ad: 'Toparlan (+4)', tip: 'sifa', deger: 4 },
-    { id: 'odak', ad: 'Odaklan (+3 Zar)', tip: 'bonus', deger: 3 },
-  ];
+  durum = null;
+  bekleyenSecim = null;
+  bekleyenGecis = false;
+  gunlukAcik = false;
   const sis = aktifSistem();
   const sen = aktifSenaryo();
   const roller = sistemRolleri(sis.id);
   const kapak = SENARYO_SANAT[senaryoId] || sen.sahneler.giris.gorsel;
+  const kayit = kayitOku(sen);
+  const toplamSon = Object.values(sen.sahneler).filter((x) => x.bitis || !x.secenekler?.length).length;
+  const bulunanSon = (kesfedilenSonlar[sen.id] || []).length;
+
+  const kayitBanner = kayit && !kayit.bitti
+    ? `<div class="vn-kayit-serit">
+        <span><b>Kayıtlı ilerleme var:</b> ${esc(kayit.rol?.ad || '')} · ${esc(sen.sahneler[kayit.sahneId]?.baslik || kayit.sahneId)} (${kayit.cp}/${kayit.maxCp})</span>
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary" id="io-kayit-devam">Kaldığın Yerden Devam Et</button>
+          <button type="button" class="btn btn--secondary" id="io-kayit-sil">Kaydı Sil</button>
+        </div>
+      </div>`
+    : '';
+
   $('io-sahne-kutu').innerHTML = `<div class="vn-sahne vn-sahne--secim">
     <img class="vn-arka" src="${esc(kapak)}" alt="${esc(sen.ad)}" width="960" height="540">
     <div class="vn-karartma" aria-hidden="true"></div>
     <div class="vn-katman">
       <div class="vn-ust-bar">
-        <span class="vn-sistem-hap" style="--sis-renk:${sis.renk};">${esc(sis.ad)}</span>
+        <span class="vn-sistem-hap" style="--sis-renk:${sis.renk};">${esc(sis.ad)} · Keşfedilen Son: ${bulunanSon}/${toplamSon}</span>
         <span class="t-small" style="opacity:.82;">Art by <a href="https://www.instagram.com/yusufacart/" target="_blank" rel="noopener" style="color:#facc15;text-decoration:underline;">Yusuf Açar (@yusufacart)</a></span>
       </div>
       <div style="margin:auto 0;">
         <h2 style="margin:0 0 6px;font-size:clamp(1.4rem,3vw,2rem);color:#fff;">${esc(sen.ad)}</h2>
-        <p style="margin:0 0 var(--s-4);color:rgba(241,239,236,.85);max-width:58ch;">${esc(sis.kuralOzet)}</p>
+        <p style="margin:0 0 var(--s-3);color:rgba(241,239,236,.85);max-width:60ch;">${esc(sis.kuralOzet)}</p>
+        ${kayitBanner}
         <div class="vn-rol-grid">
           ${roller.map((r) => `<button type="button" class="vn-rol-kart" data-rol="${esc(r.id)}">
             <div class="vn-rol-kart__ust"><b>${esc(r.ad)}</b><span>${esc(sis.kaynakAd.split(' ')[0])} ${r.cp}</span></div>
@@ -696,36 +731,52 @@ function cizRolSecimi() {
 }
 
 function cantaHtml() {
-  const incelendi = kesifler.has(senaryoId + ':' + sahneId);
-  const kesifBtn = sahneId === 'giris' && !incelendi
-    ? `<button type="button" class="vn-esya" data-kesif-tara="1">Çevreyi İncele</button>`
-    : '';
-  const statlar = rol ? `<div class="vn-stat-serit" id="vn-stat-serit">${Object.entries(rol.bonus || {}).map(([k, v]) =>
+  if (!durum) return '';
+  const itibarlar = Object.entries(durum.itibar || {})
+    .filter(([, v]) => v !== 0)
+    .map(([k, v]) => `<span class="vn-itibar-hap">${esc(ITIBAR_ETIKET[k] || k)}: ${v > 0 ? '+' : ''}${v}</span>`)
+    .join('');
+  const statlar = `<div class="vn-stat-serit" id="vn-stat-serit">${Object.entries(durum.rol?.bonus || {}).map(([k, v]) =>
     `<span class="vn-stat-hap" data-stat="${esc(k)}">${esc((YETENEK_AD[k] || k).slice(0, 3).toUpperCase())} ${v >= 0 ? '+' : ''}${v}</span>`
-  ).join('')}</div>` : '';
-  return `<div class="vn-canta" id="vn-canta">${kesifBtn}${canta.map((e) =>
-    `<button type="button" class="vn-esya ${e.tip === 'bonus' && aktifBonus === e.deger ? 'aktif' : ''}" data-esya="${esc(e.id)}">${esc(e.ad)}</button>`
-  ).join('')}${aktifBonus ? `<span class="vn-bonus-rozet">+${aktifBonus} Hazır</span>` : ''}${statlar}</div>`;
+  ).join('')}</div>`;
+
+  const esyalar = (durum.envanter || []).map((e) => {
+    if (e.tip === 'sifa' || e.tip === 'bonus') {
+      return `<button type="button" class="vn-esya" data-esya="${esc(e.id)}" title="${esc(e.aciklama || '')}">${esc(e.ad)}</button>`;
+    }
+    return `<span class="vn-esya vn-esya--anahtar" title="${esc(e.aciklama || 'İlgili sahnede kendiliğinden etki eder')}">${esc(e.ad)}</span>`;
+  }).join('');
+
+  return `<div class="vn-canta" id="vn-canta">${esyalar}${durum.aktifBonus ? `<span class="vn-bonus-rozet">+${durum.aktifBonus} Hazır</span>` : ''}${itibarlar}${statlar}</div>`;
 }
 
-function cizSahne(id) {
-  sahneId = id;
-  bekleyenSonraki = null;
+function cizSahne() {
+  if (!durum) return;
   bekleyenSecim = null;
+  bekleyenGecis = false;
   const sen = aktifSenaryo();
-  const s = sen.sahneler[id];
+  const s = sen.sahneler[durum.sahneId];
   if (!s) return;
   const sis = aktifSistem();
-  const bitis = id === 'son';
-  if (bitis && !tamamlanan.has(senaryoId)) {
-    tamamlanan.add(senaryoId);
-    try { localStorage.setItem(TAMAM_DEPO, JSON.stringify([...tamamlanan])); } catch {}
+  const bitis = Boolean(durum.bitti || s.bitis || !s.secenekler?.length);
+
+  durumKaydet(durum);
+
+  if (bitis) {
+    if (!tamamlanan.has(senaryoId)) {
+      tamamlanan.add(senaryoId);
+      try { localStorage.setItem(TAMAM_DEPO, JSON.stringify([...tamamlanan])); } catch {}
+    }
+    const mevcutSonlar = new Set(kesfedilenSonlar[senaryoId] || []);
+    mevcutSonlar.add(s.id);
+    kesfedilenSonlar[senaryoId] = [...mevcutSonlar];
+    try { localStorage.setItem(SONLAR_DEPO, JSON.stringify(kesfedilenSonlar)); } catch {}
     ilerlemeGuncelle();
   }
-  const konusan = konusanBul(senaryoId, id, sis.id);
-  const pct = Math.max(8, Math.round((cp / rol.cp) * 100));
-  const sanatci = id === 'giris' ? (SANATCI_ATIF[senaryoId] || '') : '';
-  const topAdim = Math.max(4, sen.adimlar.length - 1);
+
+  const konusan = konusanBul(senaryoId, s.id, sis.id);
+  const pct = Math.max(0, Math.round((durum.cp / durum.maxCp) * 100));
+  const topAdim = Math.max(4, (sen.adimlar?.length || 6) - 1);
   const mevcutAdim = bitis ? topAdim : (s.adimNo || 1);
   const yolHtml = `<div class="vn-yol" aria-label="Sahne ilerleyişi">${Array.from({ length: topAdim }, (_, i) => {
     const n = i + 1;
@@ -733,7 +784,39 @@ function cizSahne(id) {
     return `<span class="vn-yol-nokta ${cls}"></span>${n < topAdim ? '<span class="vn-yol-cizgi"></span>' : ''}`;
   }).join('')}</div>`;
 
+  const toplamSon = Object.values(sen.sahneler).filter((x) => x.bitis || !x.secenekler?.length).length;
+  const bulunanSon = (kesfedilenSonlar[sen.id] || []).length;
   const arkaSanat = SENARYO_SANAT[senaryoId] || s.gorsel;
+
+  const secimlerHtml = bitis
+    ? `<div class="vn-final-bar">
+        <div style="margin-bottom:var(--s-3);padding:12px 14px;border-radius:10px;background:rgba(14,14,18,.9);border:1px solid var(--p-accent);color:#fff;">
+          <p class="t-small" style="margin:0 0 4px;color:#facc15;font-weight:700;text-transform:uppercase;letter-spacing:.06em;">${esc(s.sonTip || 'Son')} · Unvan: ${esc(s.sonUnvan || 'Gezgin')} · Keşfedilen Son: ${bulunanSon}/${toplamSon}</p>
+          <p style="margin:0;font-size:14px;line-height:1.55;">${esc(s.gmGiris || '')}</p>
+          <p class="t-small muted" style="margin:8px 0 0;">İstatistik: ${durum.atisSayisi} zar (${durum.basariSayisi} başarı${durum.kritikSayisi ? `, ${durum.kritikSayisi} kritik` : ''}) · Kalan ${esc(sis.kaynakAd.split(' ')[0])}: ${durum.cp}/${durum.maxCp}</p>
+        </div>
+        <div class="btn-row">
+          ${durum.gecmis.length ? '<button type="button" class="btn btn--secondary" id="io-geri-al">↶ Son Karara Dön</button>' : ''}
+          <button type="button" class="btn btn--primary" id="io-sonraki-senaryo">Sıradaki Senaryo</button>
+          <button type="button" class="btn btn--secondary" id="io-ai-gec">AI Roleplay\'de Devam Et</button>
+          <button type="button" class="btn btn--secondary" id="io-tekrar">Baştan Oyna</button>
+        </div>
+      </div>`
+    : `<div class="vn-secimler">
+        ${(s.secenekler || []).map((o, idx) => {
+          const k = secenekDurumu(durum, o);
+          if (!k.gorunur) return '';
+          const temiz = o.etiket.replace(/\s*\([^)]+\)\s*$/, '');
+          const etiketSag = o.zarYok ? 'Karar' : (YETENEK_AD[o.yetenek] || '');
+          return `<button type="button" class="vn-secim ${k.acik ? '' : 'vn-secim--kilitli'}" data-secim="${esc(o.id)}" data-yetenek="${esc(o.yetenek || '')}" ${k.acik ? '' : 'disabled'}>
+            <span class="vn-secim__no">${idx + 1}</span>
+            <span class="vn-secim__yazi">${esc(temiz)}${!k.acik ? `<span class="vn-secim__kilit">Kilitli: ${esc(k.neden)}</span>` : ''}</span>
+            ${k.otomatikBonus > 0 ? `<span class="vn-secim__avantaj">+${k.otomatikBonus} Avantaj</span>` : ''}
+            <span class="vn-secim__etiket">${esc(etiketSag)}</span>
+          </button>`;
+        }).join('')}
+      </div>`;
+
   $('io-sahne-kutu').innerHTML = `<div class="vn-sahne" id="vn-sahne-kok">
     <img class="vn-arka" src="${esc(arkaSanat)}" alt="${esc(s.baslik)}" width="960" height="540">
     <div class="vn-karartma" aria-hidden="true"></div>
@@ -741,15 +824,16 @@ function cizSahne(id) {
       <div class="vn-ust-bar">
         <div class="vn-oyuncu-hud" id="io-hp-kutu">
           <div class="vn-oyuncu-hud__bilgi">
-            <b>${esc(rol.ad)}</b>
-            <div class="vn-bar-satir"><span>${esc(sis.kaynakAd)}</span><b id="io-hp-yazi">${cp}/${rol.cp}</b></div>
+            <b>${esc(durum.rol.ad)}</b>
+            <div class="vn-bar-satir"><span>${esc(sis.kaynakAd)}</span><b id="io-hp-yazi">${durum.cp}/${durum.maxCp}</b></div>
             <div class="io-hp-iz"><div class="io-hp-dolgu" id="io-hp-dolgu" style="width:${pct}%;"></div></div>
           </div>
         </div>
         <div class="vn-sag-hud">
           ${yolHtml}
           <span class="vn-sistem-hap" style="--sis-renk:${sis.renk};">${esc(sis.kisa)} · ${mevcutAdim}/${topAdim}</span>
-          <button type="button" class="vn-mini-btn" id="io-gunluk-btn">Günlük (${gunluk.length})</button>
+          ${durum.gecmis.length ? '<button type="button" class="vn-mini-btn" id="io-geri-al" title="Bir önceki sahneye geri dön">↶ Geri</button>' : ''}
+          <button type="button" class="vn-mini-btn" id="io-gunluk-btn">Günlük (${durum.gunluk.length})</button>
           <button type="button" class="vn-mini-btn" id="io-tekrar">Baştan</button>
         </div>
       </div>
@@ -760,28 +844,10 @@ function cizSahne(id) {
         <div class="vn-diyalog vn-diyalog--sade">
           <div class="vn-diyalog__metin">
             <p class="vn-konusan"><b>${esc(s.baslik)}</b> <span>${esc(konusan.rol)}</span></p>
-            <p class="vn-yazi" id="vn-diyalog-yazi"></p>
+            <p class="vn-yazi" id="vn-diyalog-yazi">${esc(s.metin)}</p>
           </div>
         </div>
-
-        ${bitis ? (() => { const sn = sonHesapla(sis.id); return `<div class="vn-final-bar">
-          <div style="margin-bottom:var(--s-3);padding:12px 14px;border-radius:10px;background:rgba(14,14,18,.88);border:1px solid var(--p-accent);color:#fff;">
-            <p class="t-small" style="margin:0 0 4px;color:#facc15;font-weight:700;text-transform:uppercase;letter-spacing:.06em;">${esc(sn.tip)} · Unvan: ${esc(sn.unvan)}</p>
-            <p style="margin:0;font-size:14px;line-height:1.5;">${esc(sn.yazi)}</p>
-            ${secimIzleri.length ? `<p class="t-small muted" style="margin:8px 0 0;">Kararlarının İzleri: ${esc(secimIzleri.join(' · '))}</p>` : ''}
-          </div>
-          <div class="btn-row">
-            <button type="button" class="btn btn--primary" id="io-sonraki-senaryo">Sıradaki Senaryo</button>
-            <button type="button" class="btn btn--secondary" id="io-ai-gec">AI Roleplay'de Devam Et</button>
-            <button type="button" class="btn btn--secondary" id="io-tekrar">Farklı Son İçin Tekrar Oyna</button>
-          </div>
-        </div>`; })() : `<div class="vn-secimler">
-          ${s.secenekler.map((o, idx) => `<button type="button" class="vn-secim" data-secim="${esc(o.id)}" data-yetenek="${esc(o.yetenek || '')}">
-            <span class="vn-secim__no">${idx + 1}</span>
-            <span class="vn-secim__yazi">${esc(o.etiket.replace(/\s*\([^)]+\)\s*$/, ''))}</span>
-            <span class="vn-secim__etiket">${esc(YETENEK_AD[o.yetenek] || '')}</span>
-          </button>`).join('')}
-        </div>`}
+        ${secimlerHtml}
       </div>
     </div>
     <div class="vn-zar-katman" id="vn-zar-katman" hidden></div>
@@ -789,7 +855,6 @@ function cizSahne(id) {
   </div>`;
 
   parcacikBaslat($('vn-parcacik'), s.atmosfer || 'kar');
-  daktiloYaz($('vn-diyalog-yazi'), s.metin);
 }
 
 $('io-sahne-kutu').addEventListener('mouseover', (e) => {
@@ -805,16 +870,24 @@ $('io-sahne-kutu').addEventListener('mouseout', (e) => {
 });
 
 function zarMasasiAc(secim) {
+  if (!durum) return;
+  if (secim.zarYok) {
+    bekleyenSecim = secim;
+    zarCozVeGoster();
+    return;
+  }
   bekleyenSecim = secim;
+  const kontrol = secenekDurumu(durum, secim);
   const katman = $('vn-zar-katman');
   const yetAd = YETENEK_AD[secim.yetenek] || 'Yetenek';
-  const rolBon = rol.bonus[secim.yetenek] ?? 0;
-  const topBon = rolBon + aktifBonus;
+  const rolBon = durum.rol.bonus[secim.yetenek] ?? 0;
+  const esyaBon = (durum.aktifBonus || 0) + kontrol.otomatikBonus;
+  const topBon = rolBon + esyaBon;
   katman.hidden = false;
   katman.innerHTML = `<div class="vn-zar-kart">
-    <p class="t-small" style="margin:0;color:#facc15;font-weight:700;letter-spacing:.06em;text-transform:uppercase;">${esc(yetAd)} Sınaması</p>
-    <p class="vn-zar-durum" style="font-size:1.1rem;">${esc(secim.etiket.replace(/\s*\([^)]+\)\s*$/, ''))}</p>
-    <p class="vn-zar-ozet">Karakter: ${rolBon >= 0 ? '+' : ''}${rolBon}${aktifBonus ? ` · Eşya Bonusu: +${aktifBonus}` : ''} → Toplam ${topBon >= 0 ? '+' : ''}${topBon}</p>
+    <p class="t-small" style="margin:0;color:#facc15;font-weight:700;letter-spacing:.06em;text-transform:uppercase;">${esc(yetAd)} Sınaması · Hedef ${esc(secim.zd)}</p>
+    <p class="vn-zar-durum" style="font-size:1.08rem;">${esc(secim.etiket.replace(/\s*\([^)]+\)\s*$/, ''))}</p>
+    <p class="vn-zar-ozet">Karakter: ${rolBon >= 0 ? '+' : ''}${rolBon}${esyaBon ? ` · Eşya/Keşif: +${esyaBon}` : ''} → Toplam ${topBon >= 0 ? '+' : ''}${topBon}</p>
     <div class="btn-row" style="justify-content:center;margin-top:var(--s-2);">
       <button type="button" class="btn btn--primary" id="io-zar-at">Zarı Fırlat (Space)</button>
       <button type="button" class="btn btn--secondary" id="io-zar-iptal">Geri Dön</button>
@@ -824,133 +897,123 @@ function zarMasasiAc(secim) {
 }
 
 function zarCozVeGoster() {
-  if (!bekleyenSecim || !rol) return;
+  if (!bekleyenSecim || !durum) return;
   const secim = bekleyenSecim;
   bekleyenSecim = null;
+  const sen = aktifSenaryo();
   const sisId = aktifSistem().id;
-  const ek = aktifBonus;
-  aktifBonus = 0;
-  const sanalRol = ek ? { ...rol, bonus: { ...rol.bonus, [secim.yetenek]: (rol.bonus[secim.yetenek] ?? 0) + ek } } : rol;
-  const hamZar = sistemZarAt(sisId, Math.max(3, 4 + Math.max(0, sanalRol.bonus[secim.yetenek] ?? 0)), 2);
-  const r = sistemZarCoz(sisId, sanalRol, secim, hamZar);
+  const sonuc = secenekUygula(sen, durum, secim.id);
+  if (sonuc.engellendi) return;
+
+  durum = sonuc.durum;
+  const r = sonuc.zarSonuc;
 
   const bitir = () => {
-    atisSayisi++;
-    if (r.basarili) basariSayisi++;
-    if (r.bayrak && r.basarili) bayraklar.add(r.bayrak);
-    if (r.etki) secimIzleri.push(r.etki + (r.basarili ? ' ✓' : ' (Bedelli)'));
-    gunluk.push(`${secim.etiket.replace(/\s*\([^)]+\)\s*$/, '')} → ${r.ozet} (${r.basarili ? 'Başarılı' : 'Bedelli'})`);
+    bekleyenGecis = true;
     zarSesiCal(r.kritik);
-    cp = Math.max(1, cp - r.hasar);
-    bekleyenSonraki = r.sonraki;
 
     const hpDolgu = $('io-hp-dolgu');
-    if (hpDolgu) hpDolgu.style.width = `${Math.max(8, Math.round((cp / rol.cp) * 100))}%`;
-    if ($('io-hp-yazi')) $('io-hp-yazi').textContent = `${cp}/${rol.cp}`;
-    if (r.hasar > 0) {
+    if (hpDolgu) hpDolgu.style.width = `${Math.max(0, Math.round((durum.cp / durum.maxCp) * 100))}%`;
+    if ($('io-hp-yazi')) $('io-hp-yazi').textContent = `${durum.cp}/${durum.maxCp}`;
+    if (r.cpDegisim < 0) {
       const kok = $('vn-sahne-kok');
       kok?.classList.remove('io-hp-darbe', 'vn-sars');
       void kok?.offsetWidth;
       kok?.classList.add('io-hp-darbe', 'vn-sars');
     }
 
+    const hedefSahne = sen.sahneler[durum.sahneId];
+    const hedefBitis = Boolean(durum.bitti || hedefSahne?.bitis || !hedefSahne?.secenekler?.length);
+    const durumBaslik = r.zarYok
+      ? 'Karar Uygulandı'
+      : r.kritik ? 'Kritik Başarı!' : r.felaket ? 'Kritik Başarısızlık!' : r.basarili ? 'Başarılı!' : 'Bedelli İlerleme';
+
+    const etkiHtml = r.etkiler?.length
+      ? `<div class="vn-etki-satir">${r.etkiler.map((x) => `<span class="vn-etki-hap">${esc(x)}</span>`).join('')}</div>`
+      : '';
+
     const katman = $('vn-zar-katman');
-    const durum = r.kritik ? 'Kritik Başarı!' : r.felaket ? 'Karanlık Dönemeç!' : r.basarili ? 'Başarılı!' : 'Bedelli İlerleme';
     katman.hidden = false;
     katman.innerHTML = `<div class="vn-zar-kart ${r.basarili ? 'vn-zar-kart--basari' : 'vn-zar-kart--bedel'}">
-      <div class="vn-zar-sahne">${zarGorselHtml(r)}</div>
-      <p class="vn-zar-durum">${esc(durum)}</p>
-      <p class="vn-zar-ozet">${esc(r.ozet)}${ek ? ` (+${ek} Eşya)` : ''}</p>
+      ${r.zarYok ? '' : `<div class="vn-zar-sahne">${zarGorselHtml(r)}</div>`}
+      <p class="vn-zar-durum">${esc(durumBaslik)}</p>
+      <p class="vn-zar-ozet">${esc(r.ozet)}${r.ekBonus ? ` (+${r.ekBonus} Avantaj)` : ''}</p>
+      ${etkiHtml}
       <p class="vn-zar-metin">${esc(r.sonucMetin)}</p>
       <div class="btn-row" style="justify-content:center;margin-top:var(--s-3);">
-        <button type="button" class="btn btn--primary" id="io-devam">${r.sonraki === 'son' ? 'Finali Gör' : 'Devam Et (Space)'}</button>
+        <button type="button" class="btn btn--primary" id="io-devam">${hedefBitis ? 'Sonucu Gör (Space)' : 'Devam Et (Space)'}</button>
       </div>
     </div>`;
     $('io-devam')?.focus();
   };
 
-  if (azHareketMi()) { bitir(); return; }
+  if (r.zarYok || azHareketMi()) { bitir(); return; }
   const katman = $('vn-zar-katman');
   katman.hidden = false;
   katman.innerHTML = `<div class="vn-zar-kart">
-    <div class="vn-zar-sahne"><svg class="vn-zar-don" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><polygon points="50,5 89,27 89,73 50,95 11,73 11,27" fill="#7f1d1d" stroke="#facc15" stroke-width="3.5" stroke-linejoin="round"/><text id="vn-zar-sayi" x="50" y="60" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-size="30" font-weight="700">?</text></svg></div>
+    <div class="vn-zar-sahne">${d20SvgHtml('?', { donuyor: true, sistem: sisId })}</div>
     <p class="vn-zar-durum">Zar yuvarlanıyor...</p>
   </div>`;
   let adim = 0;
-  const maxD = sisId === 'd100' ? 100 : sisId === 'vampire' ? 10 : 20;
+  const maxD = sisId === 'd100' ? 100 : sisId === 'vampire' ? 10 : sisId === 'fate' ? 3 : 20;
   const t = setInterval(() => {
     adim++;
-    if ($('vn-zar-sayi')) $('vn-zar-sayi').textContent = String(1 + Math.floor(Math.random() * maxD));
+    const el = $('vn-zar-sayi');
+    if (el) el.textContent = sisId === 'fate' ? ['−', '0', '+'][Math.floor(Math.random() * 3)] : String(1 + Math.floor(Math.random() * maxD));
     daktiloSesi();
-    if (adim >= 8) { clearInterval(t); bitir(); }
-  }, 62);
+    if (adim >= 9) { clearInterval(t); bitir(); }
+  }, 56);
 }
 
 $('io-sahne-kutu').addEventListener('click', (e) => {
+  if (e.target.id === 'io-kayit-devam') {
+    const kayit = kayitOku(aktifSenaryo());
+    if (kayit) { durum = kayit; cizSahne(); }
+    return;
+  }
+  if (e.target.id === 'io-kayit-sil') {
+    kayitSil(senaryoId);
+    cizRolSecimi();
+    return;
+  }
   const rb = e.target.closest('button[data-rol]');
   if (rb) {
     const roller = sistemRolleri(aktifSistem().id);
-    rol = roller.find((x) => x.id === rb.dataset.rol);
-    cp = rol.cp;
-    gunluk = [`${aktifSenaryo().ad} — ${rol.ad} olarak sahneye girdin.`];
-    cizSahne('giris');
-    return;
-  }
-  const kt = e.target.closest('button[data-kesif-tara]');
-  if (kt && rol) {
-    const anahtar = senaryoId + ':' + sahneId;
-    if (kesifler.has(anahtar)) return;
-    kesifler.add(anahtar);
-    const liste = KESIF_NOKTALARI[senaryoId] || [];
-    const n = liste[Math.floor(Math.random() * liste.length)];
-    kesifSesi();
-    if (n) {
-      const temizEsya = n.esya.replace(/^[^\wÇĞİÖŞÜçğıöşü]+/u, '');
-      canta.push({ id: 'k-' + n.id, ad: temizEsya, tip: 'bonus', deger: 2 });
-      gunluk.push(`Gözlem: ${n.not}`);
-      const dy = $('vn-diyalog-yazi');
-      if (dy) {
-        if (daktiloTimer) { clearInterval(daktiloTimer); daktiloTimer = null; }
-        dy.textContent = `${aktifSenaryo().sahneler[sahneId].metin} — [Gözlem: ${n.not}]`;
-      }
-    }
-    const c = $('vn-canta');
-    if (c) c.outerHTML = cantaHtml();
-    const gb = $('io-gunluk-btn');
-    if (gb) gb.textContent = `Günlük (${gunluk.length})`;
+    const secilenRol = roller.find((x) => x.id === rb.dataset.rol);
+    durum = durumBaslat(aktifSenaryo(), secilenRol);
+    cizSahne();
     return;
   }
   const eb = e.target.closest('button[data-esya]');
-  if (eb && rol) {
-    const idx = canta.findIndex((x) => x.id === eb.dataset.esya);
-    if (idx < 0) return;
-    const esya = canta[idx];
-    kesifSesi();
-    if (esya.tip === 'sifa') {
-      cp = Math.min(rol.cp, cp + esya.deger);
-      canta.splice(idx, 1);
-      gunluk.push(`Eşya kullanıldı: ${esya.ad} (Can: ${cp}/${rol.cp})`);
-      if ($('io-hp-dolgu')) $('io-hp-dolgu').style.width = `${Math.max(8, Math.round((cp / rol.cp) * 100))}%`;
-      if ($('io-hp-yazi')) $('io-hp-yazi').textContent = `${cp}/${rol.cp}`;
-    } else {
-      aktifBonus += esya.deger;
-      canta.splice(idx, 1);
-      gunluk.push(`Avantaj hazırlandı: ${esya.ad}`);
+  if (eb && durum) {
+    const res = esyaKullan(durum, eb.dataset.esya);
+    if (res.kullanildi) {
+      durum = res.durum;
+      durumKaydet(durum);
+      kesifSesi();
+      cizSahne();
     }
-    const c = $('vn-canta');
-    if (c) c.outerHTML = cantaHtml();
     return;
   }
-  if (e.target.id === 'io-gunluk-btn') {
+  if (e.target.id === 'io-geri-al' && durum) {
+    const res = geriAl(durum);
+    if (res.geriAlindi) {
+      durum = res.durum;
+      durumKaydet(durum);
+      cizSahne();
+    }
+    return;
+  }
+  if (e.target.id === 'io-gunluk-btn' && durum) {
     const gk = $('vn-gunluk-katman');
     if (!gk) return;
     gunlukAcik = !gunlukAcik;
     gk.hidden = !gunlukAcik;
     if (gunlukAcik) {
       gk.innerHTML = `<div class="vn-zar-kart" style="text-align:left;">
-        <p class="vn-zar-durum" style="margin:0 0 8px;">📜 Macera Günlüğü</p>
+        <p class="vn-zar-durum" style="margin:0 0 8px;">Macera Günlüğü</p>
         <ul style="margin:0;padding-left:1.2em;display:grid;gap:6px;max-height:240px;overflow-y:auto;font-size:14px;">
-          ${gunluk.map((g) => `<li>${esc(g)}</li>`).join('')}
+          ${durum.gunluk.map((g) => `<li>${esc(g.metin)}${g.etkiler?.length ? ` <span class="muted">(${esc(g.etkiler.join(' · '))})</span>` : ''}</li>`).join('')}
         </ul>
         <div class="btn-row" style="justify-content:flex-end;margin-top:var(--s-3);">
           <button type="button" class="btn btn--primary" id="io-gunluk-kapat">Kapat</button>
@@ -962,10 +1025,10 @@ $('io-sahne-kutu').addEventListener('click', (e) => {
   if (e.target.id === 'io-gunluk-kapat') { gunlukAcik = false; if ($('vn-gunluk-katman')) $('vn-gunluk-katman').hidden = true; return; }
   if (e.target.id === 'io-zar-iptal') { bekleyenSecim = null; if ($('vn-zar-katman')) $('vn-zar-katman').hidden = true; return; }
   if (e.target.id === 'io-zar-at') { zarCozVeGoster(); return; }
-  if (e.target.id === 'io-tekrar') { cizRolSecimi(); return; }
+  if (e.target.id === 'io-tekrar') { kayitSil(senaryoId); cizRolSecimi(); return; }
   if (e.target.id === 'io-ai-gec') {
     $('ai-sistem').value = aktifSistem().id;
-    if (rol) $('df-karakter').value = `${rol.ad} (${aktifSistem().kisa})`;
+    if (durum?.rol) $('df-karakter').value = `${durum.rol.ad} (${aktifSistem().kisa})`;
     modSec(true);
     return;
   }
@@ -974,28 +1037,28 @@ $('io-sahne-kutu').addEventListener('click', (e) => {
     const idx = anahtarlar.indexOf(senaryoId);
     senaryoId = anahtarlar[(idx + 1) % anahtarlar.length];
     for (const b of document.querySelectorAll('button[data-senaryo]')) {
-      b.className = 'btn ' + (b.dataset.senaryo === senaryoId ? 'btn--primary' : 'btn--secondary');
+      b.classList.toggle('secili', b.dataset.senaryo === senaryoId);
     }
     cizRolSecimi();
     return;
   }
-  if (e.target.id === 'io-sertifika' && rol) {
+  if (e.target.id === 'io-sertifika' && durum?.rol) {
     kartPngIndir({
       baslik: `RPG Community — ${aktifSenaryo().ad}`,
-      alt: `Sistem: ${aktifSistem().ad} · Kahraman: ${rol.ad} (${cp}/${rol.cp}) · ${atisSayisi} Zar`,
+      alt: `Sistem: ${aktifSistem().ad} · Kahraman: ${durum.rol.ad} (${durum.cp}/${durum.maxCp}) · ${durum.atisSayisi} Zar`,
       satirlar: [
-        'Bu geceki interaktif macerayı başarıyla tamamladı!',
+        'Bu geceki interaktif macerayı tamamladı.',
         'Sen de ücretsiz dene: rpgcommunity.live',
       ],
       dosyaAdi: `${senaryoId}-macera-kartim.png`,
     });
     return;
   }
-  if (e.target.id === 'io-devam' && bekleyenSonraki) { cizSahne(bekleyenSonraki); return; }
+  if (e.target.id === 'io-devam' && bekleyenGecis) { cizSahne(); return; }
 
   const sb = e.target.closest('button[data-secim]');
-  if (!sb || !rol || bekleyenSonraki || bekleyenSecim) return;
-  const s = aktifSenaryo().sahneler[sahneId];
+  if (!sb || !durum || bekleyenGecis || bekleyenSecim || sb.disabled) return;
+  const s = aktifSenaryo().sahneler[durum.sahneId];
   const secim = s?.secenekler.find((x) => x.id === sb.dataset.secim);
   if (!secim) return;
   zarMasasiAc(secim);
@@ -1006,10 +1069,10 @@ document.addEventListener('keydown', (e) => {
   if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
   if (e.key === ' ' || e.key === 'Enter') {
     if (bekleyenSecim) { e.preventDefault(); zarCozVeGoster(); return; }
-    if (bekleyenSonraki) { e.preventDefault(); cizSahne(bekleyenSonraki); return; }
+    if (bekleyenGecis) { e.preventDefault(); cizSahne(); return; }
   }
-  if (['1', '2', '3'].includes(e.key) && rol && !bekleyenSecim && !bekleyenSonraki) {
-    const btns = document.querySelectorAll('#io-sahne-kutu button[data-secim]');
+  if (['1', '2', '3', '4'].includes(e.key) && durum && !bekleyenSecim && !bekleyenGecis) {
+    const btns = document.querySelectorAll('#io-sahne-kutu button[data-secim]:not([disabled])');
     const hedef = btns[Number(e.key) - 1];
     if (hedef) { e.preventDefault(); hedef.click(); }
   }

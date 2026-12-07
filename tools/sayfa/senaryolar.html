@@ -23,32 +23,61 @@
     .ak-kart h3{margin:2px 0 0;font-size:1.02rem;line-height:1.35}
     .ak-kart p{margin:0;font-size:.9rem;line-height:1.48;color:var(--muted,#b4b0aa)}
     .ak-kart__alt{margin-top:auto;padding-top:10px;border-top:1px solid var(--line,rgba(255,255,255,.08));display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+    .sn-oyun-panel{margin-top:var(--s-4);padding:20px;border:1px solid var(--p-accent);border-radius:14px;background:var(--surface,rgba(255,255,255,.03));display:grid;gap:14px}
+    .sn-oyun-hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line,rgba(255,255,255,.12))}
+    .sn-oyun-secimler{display:grid;gap:8px}
+    .sn-oyun-secim{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.18));background:var(--p-bg);color:var(--p-ink);text-align:left;cursor:pointer;transition:border-color .15s,transform .15s}
+    .sn-oyun-secim:hover:not(:disabled){border-color:var(--p-accent);transform:translateY(-1px)}
+    .sn-oyun-secim:disabled{opacity:.5;cursor:not-allowed;border-style:dashed}
+    .sn-oyun-zar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.16));background:var(--p-bg)}
+    .sn-zar-svg{flex:0 0 auto;animation:snZarInis .34s cubic-bezier(.18,.89,.32,1.28) both}
+    @keyframes snZarInis{0%{transform:scale(1.25) rotate(-18deg);opacity:.5}100%{transform:scale(1) rotate(0deg);opacity:1}}
+    @media (prefers-reduced-motion:reduce){.sn-zar-svg{animation:none!important}}
+    @media print{.sn-no-print{display:none!important}}
   </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <div class="prose" style="max-width: 72ch;">
-        <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../ilk-oyun/">10 Dk İnteraktif İlk Oyun (Oyna)</a></p>
-        <h1 id="h">Hazır Türkçe macera ve senaryo kütüphanesi</h1>
-        <p class="t-lead">Açık lisanslı, insan yazımı maceraların Türkçe çevirileri. Bir maceraya tıkla; kendi okuma sayfasında A4 GM kitapçığı yazdır, oturum kâğıdına aktar veya Obsidian (.md) indir.</p>
-        <div class="btn-row" style="margin-top: var(--s-4);">
+      <div class="prose" style="max-width: 74ch;">
+        <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../ilk-oyun/">10 Dk İnteraktif İlk Oyun (5 Sistem)</a> · <a class="link" href="../solo/">Solo FRP Masası</a></p>
+        <h1 id="h">Hazır Türkçe macera ve oynanabilir senaryo kütüphanesi</h1>
+        <p class="t-lead">Tarayıcıda doğrudan oynanabilen özgün (CC BY 4.0) ve kamu malı (Public Domain) dallanan maceralar ile açık lisanslı masaüstü GM kitapçıkları. A4 yazdır, oturum kâğıdına aktar veya tarayıcıda oyna.</p>
+        <div class="btn-row sn-no-print" style="margin-top: var(--s-4);">
+          <a class="btn btn--primary" href="#oynanabilir-maceralar">Oynanabilir Maceralar</a>
+          <a class="btn btn--secondary" href="#masaustu-kitapciklar">Masaüstü GM Kitapçıkları</a>
           <a class="btn btn--secondary" href="../senaryo-gonder/">Kendi senaryonu gönder</a>
         </div>
       </div>
 
-      <form id="senaryo-form" class="sn-filtre-kutu" novalidate>
-        <div class="sn-kat-grup" id="sn-kat-bar" role="group" aria-label="Kategori filtresi">
-          <button type="button" class="btn btn--primary" data-sn-kat="tumu">Tümü</button>
-          <button type="button" class="btn btn--secondary" data-sn-kat="gizem-korku">Gizem &amp; Korku</button>
-          <button type="button" class="btn btn--secondary" data-sn-kat="kesif-zindan">Keşif &amp; Zindan</button>
+      <div id="oynanabilir-maceralar" style="margin-top: var(--s-6);">
+        <div class="section-head">
+          <h2>Oynanabilir İnteraktif Maceralar. <span class="muted">Dallanan durum makinesi, envanter, geri alma ve 4 farklı son.</span></h2>
+          <p>Özgün CC BY 4.0 ve gerçek Kamu Malı (Edgar Allan Poe, Dede Korkut, H. P. Lovecraft) uyarlamaları; ilerlemen tarayıcında otomatik saklanır.</p>
         </div>
-        <div class="sn-form-satir">
-          <div class="field"><label for="sn-sistem">Sistem</label><select id="sn-sistem"></select></div>
-          <div class="field"><label for="sn-ara">Ara</label><input id="sn-ara" type="search" autocomplete="off" placeholder="Örn. konak, olm, orman"></div>
-        </div>
-      </form>
+        <ul class="sn-izgara" id="sn-interaktif-liste"></ul>
+        <div id="sn-oyun-kutu" class="sn-oyun-panel" hidden aria-live="polite"></div>
+      </div>
 
-      <p class="t-small muted" id="sn-sayac" style="margin-top: var(--s-3);" aria-live="polite"></p>
-      <ul class="sn-izgara" id="sn-liste"></ul>
+      <div id="masaustu-kitapciklar" style="margin-top: var(--s-7);">
+        <div class="section-head">
+          <h2>Masaüstü GM Kitapçıkları. <span class="muted">Açık lisanslı (CC BY-SA 4.0) Türkçe çeviriler.</span></h2>
+          <p>Bir maceraya tıkla; kendi okuma sayfasında A4 GM kitapçığı yazdır, oturum kâğıdına aktar veya Obsidian (.md) indir.</p>
+        </div>
+
+        <form id="senaryo-form" class="sn-filtre-kutu sn-no-print" novalidate>
+          <div class="sn-kat-grup" id="sn-kat-bar" role="group" aria-label="Kategori filtresi">
+            <button type="button" class="btn btn--primary" data-sn-kat="tumu">Tümü</button>
+            <button type="button" class="btn btn--secondary" data-sn-kat="gizem-korku">Gizem &amp; Korku</button>
+            <button type="button" class="btn btn--secondary" data-sn-kat="kesif-zindan">Keşif &amp; Zindan</button>
+          </div>
+          <div class="sn-form-satir">
+            <div class="field"><label for="sn-sistem">Sistem</label><select id="sn-sistem"></select></div>
+            <div class="field"><label for="sn-ara">Ara</label><input id="sn-ara" type="search" autocomplete="off" placeholder="Örn. konak, olm, orman"></div>
+          </div>
+        </form>
+
+        <p class="t-small muted" id="sn-sayac" style="margin-top: var(--s-3);" aria-live="polite"></p>
+        <ul class="sn-izgara" id="sn-liste"></ul>
+      </div>
     </div>
   </section>
 

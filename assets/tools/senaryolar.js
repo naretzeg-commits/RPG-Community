@@ -4,6 +4,7 @@ import { CAS1 } from './senaryo-cas1.js';
 import { CAS2 } from './senaryo-cas2.js';
 import { CAS3 } from './senaryo-cas3.js';
 import { CAS4 } from './senaryo-cas4.js';
+export { INTERAKTIF_SENARYOLAR } from './senaryolar-interaktif.js';
 
 export const SENARYO_SISTEMLER = ['Tümü', 'Cairn'];
 

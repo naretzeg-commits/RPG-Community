@@ -1,37 +1,117 @@
+  <style>
+    .sl-panel{padding:18px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:14px;background:var(--surface,rgba(255,255,255,.03));margin-bottom:var(--s-4)}
+    .sl-kaynak-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:var(--s-3) 0}
+    .sl-kaynak{padding:10px 12px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:10px;background:var(--p-bg);display:grid;gap:6px;text-align:center}
+    .sl-kaynak b{font-size:1.25rem;font-family:var(--font-mono,monospace)}
+    .sl-kaynak__btn{display:flex;justify-content:center;gap:6px}
+    .sl-kaynak__btn button{min-width:32px;padding:4px 8px}
+    .sl-sonuc-kutu{padding:12px 14px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.16));background:var(--p-bg);margin-top:var(--s-3);min-height:48px}
+    .sl-sonuc-kutu--guclu{border-color:#22c55e}
+    .sl-sonuc-kutu--zayif{border-color:#facc15}
+    .sl-sonuc-kutu--basarisiz{border-color:#ef4444}
+    .sl-oyun-kutu{padding:20px;border-radius:14px;border:1px solid var(--line,rgba(255,255,255,.16));background:var(--surface,rgba(255,255,255,.03));display:grid;gap:14px}
+    .sl-hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line,rgba(255,255,255,.12))}
+    .sl-hap{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font:600 12px/1.3 var(--font-mono,monospace);border:1px solid var(--line,rgba(255,255,255,.18))}
+    .sl-secimler{display:grid;gap:8px}
+    .sl-secim{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.18));background:var(--p-bg);color:var(--p-ink);text-align:left;cursor:pointer;transition:border-color .15s,transform .15s}
+    .sl-secim:hover:not(:disabled){border-color:var(--p-accent);transform:translateY(-1px)}
+    .sl-secim:disabled{opacity:.5;cursor:not-allowed}
+    .sl-gunluk-liste{margin:0;padding-left:1.2em;display:grid;gap:6px;max-height:220px;overflow-y:auto;font-size:.9rem}
+    @media (max-width:720px){.sl-kaynak-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media print{.sl-no-print{display:none!important}}
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 prose">
-          <nav class="btn-row sis-gecis" aria-label="Açık lisanslı FRP sistemleri" style="margin-bottom: var(--s-3);">
-            <a class="btn btn--secondary" href="../baslangic/">D&amp;D 5e</a>
-            <a class="btn btn--secondary" href="../pf2e/">Pathfinder 2e</a>
-            <a class="btn btn--secondary" href="../cairn/">Cairn (OSR)</a>
-            <a class="btn btn--secondary" href="../fate/">Fate Condensed</a>
-            <a class="btn btn--primary" href="./" aria-current="page">Solo (Ironsworn)</a>
-          </nav>
-          <h1 id="h">Solo FRP rehberi ve Ironsworn yemin defteri</h1>
-          <p class="t-lead">Grup bulamadığın akşam tek başına oynayabileceğin Ironsworn (CC BY 4.0) sisteminin temel döngüsü ve yerel kayıtlı 10 kutuluk Demir Yemin (Vow) defteri.</p>
-          <form id="solo-form" class="form" novalidate>
-            <div class="field field--full"><label for="sl-baslik">Demir Yemin (Hedef)</label>
-              <input id="sl-baslik" type="text" maxlength="90" placeholder="Örn. Kayıp kervanı kış gelmeden bul" required></div>
-            <div class="field"><label for="sl-derece">Zorluk derecesi</label>
-              <select id="sl-derece"></select></div>
-            <div class="field"><label for="sl-not">Kısa not (isteğe bağlı)</label>
-              <input id="sl-not" type="text" maxlength="100" placeholder="Örn. İlk ipucu Demirkale'de"></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Yemin ekle</button></div>
-          </form>
-          <p class="t-small muted" style="margin-top: var(--s-4);">Yeminlerin yalnızca bu tarayıcıda saklanır. Toplu yedek için <a class="link" href="../yedek/">Merkezi yedekleme</a> aracını kullan.</p>
+      <div class="prose" style="max-width: 78ch; margin-bottom: var(--s-4);">
+        <nav class="btn-row sis-gecis sl-no-print" aria-label="Açık lisanslı FRP sistemleri" style="margin-bottom: var(--s-3);">
+          <a class="btn btn--secondary" href="../baslangic/">D&amp;D 5e</a>
+          <a class="btn btn--secondary" href="../pf2e/">Pathfinder 2e</a>
+          <a class="btn btn--secondary" href="../cairn/">Cairn (OSR)</a>
+          <a class="btn btn--secondary" href="../fate/">Fate Condensed</a>
+          <a class="btn btn--primary" href="./" aria-current="page">Solo (Ironsworn)</a>
+        </nav>
+        <h1 id="h">Solo FRP masası ve Ironsworn yemin defteri</h1>
+        <p class="t-lead">GM olmadan tek başına oyna: Ironsworn (CC BY 4.0) Hareket Zarı, Evet/Hayır Kâhini, Demir Yemin defteri ve 5 dakikalık oynanabilir dallanan solo giriş macerası.</p>
+        <div class="btn-row sl-no-print" role="tablist" aria-label="Solo araç görünümü" style="margin-top: var(--s-3);">
+          <button type="button" class="btn btn--primary" id="sl-tab-masa" role="tab" aria-selected="true">Solo Masa &amp; Yemin Defteri</button>
+          <button type="button" class="btn btn--secondary" id="sl-tab-oyun" role="tab" aria-selected="false">Oynanabilir Solo Giriş (Demir Kıyı)</button>
         </div>
-        <div class="span-7">
-          <p class="form__status" role="status" id="sl-durum"></p>
-          <ul class="rows" id="sl-liste" aria-live="polite"></ul>
-          <div class="prose" style="margin-top: var(--s-6);">
-            <h2>Solo FRP 3 adımda nasıl oynanır?</h2>
-            <ul>
-              <li><b>1. Bir yemin et:</b> Karakterinin peşine düşeceği somut bir hedef belirle ve zorluk derecesini seç.</li>
-              <li><b>2. Sahneyi kur, soruyu sor:</b> "Burada kim var?" veya "Kapı kilitli mi?" gibi belirsiz soruları kâhin tablosuna (Evet/Hayır) ya da fiziksel zarlarına sor.</li>
-              <li><b>3. İlerleme işaretle:</b> Her dönüm noktasında yemin çubuğunda bir adım ilerle; yeterince kutu dolunca yemini tamamlamayı dene.</li>
-            </ul>
+      </div>
+
+      <div id="sl-panel-oyun" hidden>
+        <div class="sl-oyun-kutu" id="sl-oyun-kutu" aria-live="polite"></div>
+      </div>
+
+      <div id="sl-panel-masa">
+        <div class="grid grid--top">
+          <div class="span-5">
+            <div class="sl-panel">
+              <h2 style="margin-top:0;font-size:1.15rem;">Karakter Kaynakları (Ironsworn)</h2>
+              <div class="sl-kaynak-grid" id="sl-kaynak-grid"></div>
+            </div>
+
+            <div class="sl-panel">
+              <h2 style="margin-top:0;font-size:1.15rem;">Hareket Zarı (1d6 + Yetenek vs 2d10)</h2>
+              <form id="sl-zar-form" class="form" novalidate>
+                <div class="field"><label for="sl-yet">Yetenek (1–4)</label>
+                  <input id="sl-yet" type="number" min="0" max="5" value="2"></div>
+                <div class="field"><label for="sl-ek">Ek Bonus</label>
+                  <input id="sl-ek" type="number" min="-3" max="4" value="0"></div>
+                <div class="btn-row"><button class="btn btn--primary" type="submit">Hareket Zarı At</button></div>
+              </form>
+              <div class="sl-sonuc-kutu" id="sl-zar-sonuc" aria-live="polite">
+                <p class="t-small muted" style="margin:0;">1d6 + yetenek skoru iki 10'luk Meydan Okuma Zarını geçerse Güçlü Başarı, birini geçerse Zayıf Başarı olur.</p>
+              </div>
+            </div>
+
+            <div class="sl-panel">
+              <h2 style="margin-top:0;font-size:1.15rem;">Kâhin (Oracle)</h2>
+              <form id="sl-kahin-form" class="form" novalidate>
+                <div class="field field--full"><label for="sl-olasilik">Sorunun Olasılığı</label>
+                  <select id="sl-olasilik"></select></div>
+                <div class="btn-row">
+                  <button class="btn btn--primary" type="submit">Kâhine Sor (Evet/Hayır)</button>
+                  <button class="btn btn--secondary" type="button" id="sl-ilham-btn">Eylem + Tema Çek</button>
+                </div>
+              </form>
+              <div class="sl-sonuc-kutu" id="sl-kahin-sonuc" aria-live="polite">
+                <p class="t-small muted" style="margin:0;">"Kapı kilitli mi?", "Burada dost biri var mı?" gibi belirsiz soruları Kâhine sor.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="span-7">
+            <div class="sl-panel">
+              <h2 style="margin-top:0;font-size:1.15rem;">Demir Yemin Defteri</h2>
+              <form id="solo-form" class="form" novalidate>
+                <div class="field field--full"><label for="sl-baslik">Demir Yemin (Hedef)</label>
+                  <input id="sl-baslik" type="text" maxlength="90" placeholder="Örn. Kayıp kervanı kış gelmeden bul" required></div>
+                <div class="field"><label for="sl-derece">Zorluk derecesi</label>
+                  <select id="sl-derece"></select></div>
+                <div class="field"><label for="sl-not">Kısa not (isteğe bağlı)</label>
+                  <input id="sl-not" type="text" maxlength="100" placeholder="Örn. İlk ipucu Demirkale'de"></div>
+                <div class="btn-row"><button class="btn btn--primary" type="submit">Yemin ekle</button></div>
+              </form>
+              <p class="form__status" role="status" id="sl-durum" style="margin-top:8px;"></p>
+              <ul class="rows" id="sl-liste" aria-live="polite"></ul>
+            </div>
+
+            <div class="sl-panel">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                <h2 style="margin:0;font-size:1.15rem;">Solo Oturum Günlüğü</h2>
+                <div class="btn-row sl-no-print">
+                  <button type="button" class="btn btn--secondary" id="sl-md-indir">.md İndir</button>
+                  <button type="button" class="btn btn--secondary" id="sl-gunluk-temizle">Temizle</button>
+                </div>
+              </div>
+              <form id="sl-not-form" class="form sl-no-print" novalidate style="margin-bottom:10px;">
+                <div class="field field--full"><label for="sl-oturum-not">Sahne notu ekle</label>
+                  <input id="sl-oturum-not" type="text" maxlength="220" placeholder="Örn. Sisin içinden kırık bir fener buldum..."></div>
+                <div class="btn-row"><button type="submit" class="btn btn--secondary">Günlüğe Ekle</button></div>
+              </form>
+              <ul class="sl-gunluk-liste" id="sl-gunluk-liste" aria-live="polite"></ul>
+              <p class="t-small muted" style="margin:12px 0 0;">Tüm veriler yalnızca bu tarayıcıda saklanır. Toplu yedek için <a class="link" href="../yedek/">Merkezi yedekleme</a> aracını kullan.</p>
+            </div>
           </div>
         </div>
       </div>
