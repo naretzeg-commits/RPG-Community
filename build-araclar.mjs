@@ -8,16 +8,77 @@ import { BUYULER as SRD_BUYULER } from './assets/tools/buyuler.js';
 import { SENARYOLAR as HAZIR_SENARYOLAR } from './assets/tools/senaryolar.js';
 
 const daAtif = new Map(JSON.parse(readFileSync('data/foto-atiflar.json', 'utf8')).map((f) => [f.dosya, f]));
+const ARAC_BASLIK_ES = [
+  ['Ambiyans mikseri', 'ambiyans'],
+  ['Sitede ara', 'ara'],
+  ['Atasözü çek', 'atasozu'],
+  ['5 odalı zindan', 'bes-oda'],
+  ['Text RP bölge ve harita', 'bolge-defteri'],
+  ['SRD büyü hızlı başvuru', 'buyuler'],
+  ['Cairn 10 saniyelik', 'cairn'],
+  ['Tek ekranda GM çalışma masası', 'calisma-masasi'],
+  ['Masa Çantam', 'canta'],
+  ['Etkinlik defteri', 'defter'],
+  ['Discord FRP ve Text RP', 'discord-sablon'],
+  ['Dükkân, han ve tüccar', 'dukkan'],
+  ['SRD 14 durum', 'durumlar'],
+  ['Etkinlik duyurusu', 'duyuru'],
+  ['SRD ekipman', 'ekipman'],
+  ['SRD 36 büyülü eşya', 'esyalar'],
+  ['Text RP evren', 'evren'],
+  ['Fate Condensed', 'fate'],
+  ['FRP nedir', 'frp-nedir'],
+  ['Karakter geçmişi', 'gecmis'],
+  ['Soruşturma, İpucu Ağı', 'gizem'],
+  ['İlk Oyun GM Çantası', 'gm-cantasi'],
+  ['GM ekranı', 'gm-ekrani'],
+  ['İlk kez GM olacaklara', 'gm-rehberi'],
+  ['Oyuncu Güvenlik Destesi', 'guvenlik'],
+  ['Han Menüsü', 'han'],
+  ['hazine üretici', 'hazine'],
+  ['Üniversite standı', 'hosgeldin'],
+  ['Text RP ilişki', 'iliski'],
+  ['Savaş ve İnisiyatif', 'inisiyatif'],
+  ['Türkçe isim', 'isim'],
+  ['Kamp, Nöbet Vardiyası', 'kamp'],
+  ['Kampanya görev', 'kampanya'],
+  ['Tek oturumluk macera', 'kanca'],
+  ['karakter oluşturucu', 'karakter'],
+  ['karşılaşma zorluğu', 'karsilasma'],
+  ['Sıfırdan kasaba', 'kasaba'],
+  ['Kritik Vuruş', 'kritik'],
+  ['Ülke RP turluk kriz', 'kriz'],
+  ['FRP kulübü kur', 'kulup-kurma'],
+  ['Masa günlüğü', 'masa-gunlugu'],
+  ['Kulüp masa dağılım', 'masa-plani'],
+  ['NPC üretici', 'npc'],
+  ['GM oturum hazırlık', 'oturum'],
+  ['Oyuncu oturum notu', 'oyuncu-notu'],
+  ['Oyuncular için masa başı', 'oyuncu-rehberi'],
+  ['hazır tema başlangıç paketi', 'paket'],
+  ['Han ilan panosu', 'pano'],
+  ['Pathfinder 2e', 'pf2e'],
+  ['RP Masası', 'rp-masasi'],
+  ['Senaryonu gönder', 'senaryo-gonder'],
+  ['Hazır Türkçe macera', 'senaryolar'],
+  ['seviye atlama', 'seviye'],
+  ['12 temel sınıf', 'siniflar'],
+  ['Açık kaynak ve ücretsiz FRP', 'sistemler'],
+  ['Solo FRP rehberi', 'solo'],
+  ['soy ağacı', 'soyagaci'],
+  ['terimler sözlüğü', 'sozluk'],
+  ['GTA 5 ve FiveM', 'sunucu-rp'],
+  ['Kurgusal takvim', 'takvim'],
+  ['5 duyu sahne tasvir', 'tasvir'],
+  ['Zindan Tuzağı', 'tuzak'],
+  ['homebrew yaratık', 'yaratik-yap'],
+  ['Yazdırılabilir A4', 'yazdir'],
+  ['Text RP şablon', 'yazili-rp'],
+  ['Merkezi veri yedekleme', 'yedek'],
+  ['Anadolu ve bozkır yolculuk', 'yolculuk'],
+  ['Zar atıcı', 'zar'],
+];
 const SAYFA_DA_HAVUZ = [
-  'img/sanat/yusufacar-vampir-kalesi.jpg',
-  'img/sanat/yusufacar-yaratilis-sutunlari.jpg',
-  'img/sanat/yusufacar-devil-passage.jpg',
-  'img/sanat/yusufacar-post-apokaliptik.jpg',
-  'img/sanat/yusufacar-sovalye.jpg',
-  'img/sanat/yusufacar-evergreen-files.jpg',
-  'img/sanat/yusufacar-anomaly-house.jpg',
-  'img/sanat/yusufacar-antik-sutunlar.jpg',
-  'img/sanat/yusufacar-beton-agac.jpg',
   'img/sahne/kayip-muhur.jpg',
   'img/sahne/fate-galata.jpg',
   'img/sahne/kis-hani.jpg',
@@ -28,6 +89,12 @@ const SAYFA_DA_HAVUZ = [
   'img/sahne/vampire-beyoglu.jpg',
 ];
 function kapakSec(baslik) {
+  for (const [anahtar, slug] of ARAC_BASLIK_ES) {
+    if (baslik.toLocaleLowerCase('tr').includes(anahtar.toLocaleLowerCase('tr'))) {
+      const d = `img/arac/${slug}.jpg`;
+      if (existsSync(d) && daAtif.has(d)) return d;
+    }
+  }
   let h = 0;
   for (let i = 0; i < baslik.length; i++) h = (h * 31 + baslik.charCodeAt(i)) >>> 0;
   for (let k = 0; k < SAYFA_DA_HAVUZ.length; k++) {
@@ -43,7 +110,7 @@ function gorselBannerEkle(govde, baslik, yol) {
   if (!f) return govde;
   const prefix = yol || '../../';
   const temizAd = baslik.replace(/ — .*$/, '').replace(/["<>]/g, '');
-  const fig = `\n      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="${prefix}${d}" alt="${temizAd}" width="960" height="200" loading="eager"><figcaption class="t-small muted">Art by <a class="link" href="${f.kaynak}" target="_blank" rel="noopener">${f.yazar}</a></figcaption></figure>`;
+  const fig = `\n      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="${prefix}${d}" alt="${temizAd}" width="960" height="200" loading="eager"><figcaption class="t-small muted">${f.yazar}${f.lisans ? ` (${f.lisans})` : ''} · <a class="link" href="${f.kaynak}" target="_blank" rel="noopener">Kaynak</a></figcaption></figure>`;
   return govde.replace(/<div class="wrap">/, `<div class="wrap">${fig}`);
 }
 

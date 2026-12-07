@@ -478,7 +478,7 @@ for (let i = 0; i < veri.length; i++) {
   const g3 = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="detay-hero">
-        <img class="detay-hero__img" src="../../${temaDosya}" alt="${esc(x.tema)} atmosferi" width="800" height="450" loading="eager">
+        <img class="detay-hero__img" src="../../${temaDosya}" alt="${esc(x.ad)} — ${esc(x.tema)} görseli" width="800" height="450" loading="eager">
         <div class="detay-hero__ic">
           <p class="t-small"><a class="link" href="../">RPG Külliyatı</a> · <a class="link" href="../${dSlug}/">${esc(x.dal)}</a></p>
           <h1 id="h">${esc(x.ad)}</h1>
@@ -496,7 +496,7 @@ for (let i = 0; i < veri.length; i++) {
           <button type="button" class="btn btn--secondary" id="kl-oynadim">Oynadım</button>
           <button type="button" class="btn btn--secondary" id="kl-listem">Listeme ekle</button>
         </div>
-        ${temaAtif ? `<span class="t-small muted">Fotoğraf: ${esc(temaAtif.yazar)}, <a class="link" href="${esc(temaAtif.kaynak)}" rel="noopener">${esc(temaAtif.lisans)}</a></span>` : ''}
+        ${temaAtif ? `<span class="t-small muted">Görsel: ${esc(temaAtif.yazar)}, <a class="link" href="${esc(temaAtif.kaynak)}" target="_blank" rel="noopener">${esc(temaAtif.lisans)}</a></span>` : ''}
       </div>
       <p class="form__status" role="status" id="kl-durum"></p>
       <div class="grid grid--top" style="margin-top: var(--s-5);">
