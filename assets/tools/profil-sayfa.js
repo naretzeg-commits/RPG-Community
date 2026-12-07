@@ -2,8 +2,8 @@ import {
   ROLLER, SISTEMLER, AVATARLAR, ARCANE_URL, aktifKullanici, okuJson, profilOku, profilYaz,
   discordUyeOku, istatistikTopla, seviyeHesapla, rozetlerHesapla,
   bulutDurumDinle, bulutaKaydet, buluttanIndir,
-  bulutSil, hesabiKaliciSil, cikisYap, girisModaliAc, hesapBagla, oturumuBaslat,
-} from './bulut-hesap.js';
+  bulutSil, hesabiKaliciSil, cikisYap, girisModaliAc, hesapBagla, bulutHesapBaslat,
+} from './bulut-hesap.js?v=5';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -78,9 +78,13 @@ function profilCiz(user) {
   const dk = $('pr-discord-kutu');
   if (dk) {
     const du = discordUyeOku();
-    const kimlikler = (user?.identities || []).map((i) => i.provider);
-    const discordBagli = kimlikler.includes('discord');
-    const googleBagli = kimlikler.includes('google');
+    const kimlikler = new Set([
+      ...(user?.identities || []).map((i) => i.provider),
+      ...(Array.isArray(user?.app_metadata?.providers) ? user.app_metadata.providers : []),
+      user?.app_metadata?.provider,
+    ].filter(Boolean));
+    const discordBagli = kimlikler.has('discord');
+    const googleBagli = kimlikler.has('google');
     const baglaBtnler = user
       ? `<div class="btn-row" style="margin-top:10px;">${!discordBagli ? '<button type="button" class="btn btn--primary btn--discord" data-pr-bagla="discord">Discord Hesabını Bağla</button>' : '<button type="button" class="btn btn--secondary" data-pr-bagla="discord">Discord Rollerini Yenile</button>'}${!googleBagli ? '<button type="button" class="btn btn--secondary" data-pr-bagla="google">Google (Gmail) Bağla</button>' : ''}</div>`
       : '';
@@ -163,4 +167,4 @@ $('pr-discord-kutu')?.addEventListener('click', async (e) => {
 $('pr-ayar-form')?.addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
 
 bulutDurumDinle(profilCiz);
-oturumuBaslat();
+bulutHesapBaslat();

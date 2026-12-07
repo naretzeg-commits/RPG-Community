@@ -1,4 +1,4 @@
-import { bulutHesapBaslat } from "./bulut-hesap.js";
+import { bulutHesapBaslat } from "./bulut-hesap.js?v=5";
 import "./kisalt.js";
 import "./canta.js";
 // Site geneli hızlı arama (Ctrl+K + Enter ile /araclar/ara/), güneş/ay tema geçişi, sağ alt erişilebilirlik düğmesi ve Discord rozeti.

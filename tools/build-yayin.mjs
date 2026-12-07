@@ -650,7 +650,7 @@ const profilGovde = `  <style>
       </div>
     </div>
   </section>`;
-const profilScript = `<script type="module" src="../assets/tools/profil-sayfa.js?v=3"></script>\n`;
+const profilScript = `<script type="module" src="../assets/tools/profil-sayfa.js?v=4"></script>\n`;
 const profilHtml = kabuk({
   baslik: 'RPG Oyuncu Profilim: Karakterler, Rozetler ve Bulut Eşitleme | RPG Community',
   aciklama: 'Kayıtlı D&D karakterlerin, Büyü Kitabın, Masa Çantam, RPG seviyen, rozetlerin ve isteğe bağlı Discord/Google bulut senkronizasyonu.',

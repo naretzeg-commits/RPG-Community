@@ -474,6 +474,7 @@ export async function cikisYap() {
 }
 
 export function girisModaliAc() {
+  stilEkle();
   modalKur();
   modalCiz();
   modal.classList.add('acik');
