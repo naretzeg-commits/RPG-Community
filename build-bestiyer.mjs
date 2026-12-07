@@ -5,7 +5,7 @@ import { dizinGovde, mitolojiSlug, MITOLOJI_OZET, mitolojiArma } from './tools/b
 const SITE_URL = 'https://rpgcommunity.live';
 const fotoAtif = new Map(JSON.parse(readFileSync('data/foto-atiflar.json', 'utf8')).map((f) => [f.dosya, f]));
 const pdAtif = new Map(JSON.parse(readFileSync('data/pd-atiflar.json', 'utf8')).map((f) => [f.ad, f]));
-const MIT_FOTO_ES = { turk: 'img/foto/mit-turk-ve-anadolu.jpg', anadolu: 'img/varlik/illuyanka.jpg', kenan: 'img/varlik/baal-hadad.jpg', 'klasik-fantastik': 'img/varlik/lich.jpg', yunan: 'img/foto/mit-yunan-ve-ege.jpg', pers: 'img/foto/mit-pers-ve-iran.jpg', maya: 'img/varlik/balam.jpg', aztek: 'img/foto/mit-maya-ve-aztek.jpg', hint: 'img/bestiyer/garuda.jpg', 'cin-dogu-asya': 'img/bestiyer/qilin.jpg' };
+const MIT_FOTO_ES = { turk: 'img/foto/mit-turk-ve-anadolu.jpg', anadolu: 'img/varlik/illuyanka.jpg', kenan: 'img/varlik/baal-hadad.jpg', 'klasik-fantastik': 'img/varlik/lich.jpg', yunan: 'img/foto/mit-yunan-ve-ege.jpg', pers: 'img/foto/mit-pers-ve-iran.jpg', maya: 'img/varlik/balam.jpg', aztek: 'img/foto/mit-maya-ve-aztek.jpg', hint: 'img/bestiyer/garuda.jpg', 'cin-ve-dogu-asya': 'img/bestiyer/qilin.jpg' };
 const mitolojiFoto = (m) => {
   const s = mitolojiSlug(m);
   const dosya = MIT_FOTO_ES[s] || `img/foto/mit-${s}.jpg`;
