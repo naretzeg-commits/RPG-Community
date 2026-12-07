@@ -1334,12 +1334,12 @@
   },
   {
     "dosya": "img/sahne/kayip-muhur.jpg",
-    "ad": "Castle of Shadows (Kayıp Mühür)",
-    "yazar": "Linuxwelcomehome (DeviantArt)",
-    "lisans": "DeviantArt · Sanatçı Atıflı",
-    "lisansUrl": "https://www.deviantart.com/linuxwelcomehome",
-    "kaynak": "https://www.deviantart.com/linuxwelcomehome/art/Castle-of-Shadows-%7C-Dark-Fantasy-Wallpaper-1353126511",
-    "boyut": 85114
+    "ad": "Magna Carta (British Library Cotton MS Augustus II.106)",
+    "yazar": "Original authors were the barons and King John of England. Uploaded by Earthsound.",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Magna_Carta_(British_Library_Cotton_MS_Augustus_II.106).jpg",
+    "boyut": 314589
   },
   {
     "dosya": "img/sahne/kizkalesi.jpg",
@@ -1370,12 +1370,12 @@
   },
   {
     "dosya": "img/sahne/fate-galata.jpg",
-    "ad": "The Clockwork Citadel (Galata Saati)",
-    "yazar": "NuancedReality (DeviantArt)",
-    "lisans": "DeviantArt · Sanatçı Atıflı",
-    "lisansUrl": "https://www.deviantart.com/nuancedreality",
-    "kaynak": "https://www.deviantart.com/nuancedreality/art/The-Clockwork-Citadel-1276718073",
-    "boyut": 78758
+    "ad": "Galata Tower - Turkey - Istanbul City - Tourist attractions - Monument 08",
+    "yazar": "Mostafameraji",
+    "lisans": "CC BY-SA 3.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Galata_Tower_-_Turkey_-_Istanbul_City_-_Tourist_attractions_-_Monument_08.jpg",
+    "boyut": 98986
   },
   {
     "dosya": "img/sahne/cthulhu-fener.jpg",
@@ -3015,5 +3015,887 @@
     "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "kaynak": "https://commons.wikimedia.org/wiki/File:IMG-20200607-WA0013.jpg",
     "boyut": 486029
+  },
+  {
+    "dosya": "img/kulliyat/dnd-5e.jpg",
+    "ad": "RPG Barnstar 1600px",
+    "yazar": "Aguy2014",
+    "lisans": "CC BY-SA 3.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:RPG_Barnstar_1600px.png",
+    "boyut": 725331
+  },
+  {
+    "dosya": "img/kulliyat/pathfinder-2e.jpg",
+    "ad": "The Torment of Unbelievers and Heretics",
+    "yazar": "Simon Marmion",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Marmion,_Simon_%E2%80%94_Les_Visions_du_chevalier_Tondal,_Ms._30_(87.MN.141.14),_fol._14v_%E2%80%94_The_Torment_of_Unbelievers_and_Heretics_%E2%80%94_1475_(no_text).jpg",
+    "boyut": 293435
+  },
+  {
+    "dosya": "img/kulliyat/fate-condensed.jpg",
+    "ad": "Aeronautics 2",
+    "yazar": "Noah Webster",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Aeronautics_2.jpg",
+    "boyut": 194188
+  },
+  {
+    "dosya": "img/kulliyat/ironsworn.jpg",
+    "ad": "Sakrisøy village and mountains Lofoten Norway",
+    "yazar": "Smtunli",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Sakris%C3%B8y_village_and_mountains_Lofoten_Norway.jpg",
+    "boyut": 183511
+  },
+  {
+    "dosya": "img/kulliyat/traveller.jpg",
+    "ad": "Hubble ultra deep field",
+    "yazar": "NASA and the European Space Agency.",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Hubble_ultra_deep_field.jpg",
+    "boyut": 227581
+  },
+  {
+    "dosya": "img/kulliyat/mork-borg.jpg",
+    "ad": "De triomf van de DoodsThe Triumph of Death",
+    "yazar": "Pieter Bruegel the Elder",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg",
+    "boyut": 289812
+  },
+  {
+    "dosya": "img/kulliyat/alien-rpg.jpg",
+    "ad": "NGC 3372a-full",
+    "yazar": "NASA, ESA, N. Smith (University of California, Berkeley), and The Hubble Heritage Team (ST",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:NGC_3372a-full.jpg",
+    "boyut": 123128
+  },
+  {
+    "dosya": "img/kulliyat/shadowdark.jpg",
+    "ad": "The Sawhorse, from Carceri d'invenzione (Imaginary Prisons)",
+    "yazar": "Giovanni Battista Piranesi",
+    "lisans": "CC0",
+    "lisansUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:The_Sawhorse,_from_Carceri_d%27invenzione_(Imaginary_Prisons)_MET_DP828186.jpg",
+    "boyut": 374441
+  },
+  {
+    "dosya": "img/kulliyat/gurps.jpg",
+    "ad": "Tableau Uranographique et Cosmographique.",
+    "yazar": "http://www.geographicus.com/mm5/cartographers/vuillemin.txt",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:1852_Vuillemin_Astronomical_and_Cosmographical_Chart_-_Geographicus_-_Cosmographique-vuillemin-1852.jpg",
+    "boyut": 306661
+  },
+  {
+    "dosya": "img/kulliyat/starfinder.jpg",
+    "ad": "Pillars of creation 2014 HST WFC3-UVIS full-res denoised",
+    "yazar": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg",
+    "boyut": 162537
+  },
+  {
+    "dosya": "img/kulliyat/werewolf-wta.jpg",
+    "ad": "Flickr - law keven - It's hot out there....",
+    "yazar": "Keven Law from Los Angeles, USA",
+    "lisans": "CC BY-SA 2.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Flickr_-_law_keven_-_It%27s_hot_out_there.....jpg",
+    "boyut": 240422
+  },
+  {
+    "dosya": "img/kulliyat/mage-mta.jpg",
+    "ad": "The Alchemist in Search of the Philosopher's Stonelabel QS:Len,\"The Alchemist in Search of the Philosopher's Stone\"label QS:Lde,\"Der Alchemist beim Suchen nach dem Stein der Weisen\"",
+    "yazar": "Joseph Wright of Derby",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Hennig_Brand_(Joseph_Wright).jpeg",
+    "boyut": 231097
+  },
+  {
+    "dosya": "img/kulliyat/ulke-rp.jpg",
+    "ad": "Portvgalliae que olim Lusitania, novissima &amp; exactissima descriptio, Aucto re Vernando Aluaro Secco (A very new &amp; exact depiction of Portugal, once called Lusitania, by Vernandus Alvarus Secco).",
+    "yazar": "Abraham Ortelius",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:1579_Ortelius_Map_of_Portugal_(_Porvgalliae_)_-_Geographicus_-_Portugalliae-ortelius-1587.jpg",
+    "boyut": 316444
+  },
+  {
+    "dosya": "img/kulliyat/forum-rp.jpg",
+    "ad": "Canal taken with a high ISO setting (painting like), Grimburgwal with Bridge 201, Sleutelbrug, (5822028762)",
+    "yazar": "Jorge Láscar from Australia",
+    "lisans": "CC BY 2.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/2.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Canal_taken_with_a_high_ISO_setting_(painting_like),_Grimburgwal_with_Bridge_201,_Sleutelbrug,_(5822028762).jpg",
+    "boyut": 142691
+  },
+  {
+    "dosya": "img/kulliyat/salon-larp.jpg",
+    "ad": "Portrait of a woman holding a mask half-length (Venice 18c)",
+    "yazar": "Attributed to Alessandro Longhi",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_holding_a_mask_half-length_(Venice_18c).jpg",
+    "boyut": 310598
+  },
+  {
+    "dosya": "img/kulliyat/sunucu-rp.jpg",
+    "ad": "History of Europe, ancient and medieval- Earliest man, the Orient, Greece and Rome (1920) (14595869548)",
+    "yazar": "Internet Archive Book Images",
+    "lisans": "No restrictions",
+    "lisansUrl": "https://www.flickr.com/commons/usage/",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:History_of_Europe,_ancient_and_medieval-_Earliest_man,_the_Orient,_Greece_and_Rome_(1920)_(14595869548).jpg",
+    "boyut": 190628
+  },
+  {
+    "dosya": "img/arac/ara.jpg",
+    "ad": "Some old historic landmarks of Virginia and Maryland, described in a hand-book for the tourist over the Washington, Alexandria and Mount Vernon electric railway (1902) (14596983017)",
+    "yazar": "Internet Archive Book Images",
+    "lisans": "No restrictions",
+    "lisansUrl": "https://www.flickr.com/commons/usage/",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Some_old_historic_landmarks_of_Virginia_and_Maryland,_described_in_a_hand-book_for_the_tourist_over_the_Washington,_Alexandria_and_Mount_Vernon_electric_railway_(1902)_(14596983017).jpg",
+    "boyut": 240260
+  },
+  {
+    "dosya": "img/arac/atasozu.jpg",
+    "ad": "Keir-Collection-Calligraphy-Ottoman-Poetry-Anthology",
+    "yazar": "Unknown authorUnknown author",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Keir-Collection-Calligraphy-Ottoman-Poetry-Anthology.jpg",
+    "boyut": 232793
+  },
+  {
+    "dosya": "img/arac/bolge-defteri.jpg",
+    "ad": "Persia, Arabia &amp; C.",
+    "yazar": "Samuel Augustus Mitchell",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:1850_Mitchell_Map_of_Arabia,_Persia,_Afghanistan_-_Geographicus_-_Arabia-mitchell-1850.jpg",
+    "boyut": 344978
+  },
+  {
+    "dosya": "img/arac/cairn.jpg",
+    "ad": "Belarus, Homjel, Narovlja - Denysovychi WMID7225739",
+    "yazar": "Sly4",
+    "lisans": "CC BY-SA 3.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Belarus,_Homjel,_Narovlja_-_Denysovychi_WMID7225739.jpg",
+    "boyut": 227056
+  },
+  {
+    "dosya": "img/arac/calisma-masasi.jpg",
+    "ad": "Scholar in his study with Death entering label QS:Len,\"Scholar at his Desk\"label QS:Lcs,\"Učenec u stolu\"label QS:Lnl,\"Geleerde achter zijn bureau\"",
+    "yazar": "Jan Steen",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Jan_Steen_-_Scholar_at_his_Desk.JPG",
+    "boyut": 185403
+  },
+  {
+    "dosya": "img/arac/defter.jpg",
+    "ad": "Blank Notebook Given to Charles Lindbergh by Estelle Carpenter",
+    "yazar": "Wikimedia Commons",
+    "lisans": "No restrictions",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Blank_Notebook_Given_to_Charles_Lindbergh_by_Estelle_Carpenter_-_DPLA_-_445cdea0eb7306d3abdaa5dcae36ce0f_(page_9).jpg",
+    "boyut": 59745
+  },
+  {
+    "dosya": "img/arac/dukkan.jpg",
+    "ad": "Oost-Indisch marktstalletje",
+    "yazar": "AnonymousUnknown author",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Oost-Indisch_marktstalletje_Rijksmuseum_SK-A-4070.jpeg",
+    "boyut": 190055
+  },
+  {
+    "dosya": "img/arac/ekipman.jpg",
+    "ad": "Sacrifice of a Lion",
+    "yazar": "Master of the Mars and Venus Plaque (French)",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Master_of_the_Mars_and_Venus_Plaque_-_Sacrifice_of_a_Lion_-_Walters_4450.jpg",
+    "boyut": 130219
+  },
+  {
+    "dosya": "img/arac/evren.jpg",
+    "ad": "Cellarius ptolemaic system",
+    "yazar": "Jan van Loon",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Cellarius_ptolemaic_system.jpg",
+    "boyut": 298489
+  },
+  {
+    "dosya": "img/arac/gizem.jpg",
+    "ad": "Portrait of Sherlock Holmes by Sidney Paget",
+    "yazar": "Sidney Paget",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sherlock_Holmes_by_Sidney_Paget.jpg",
+    "boyut": 229525
+  },
+  {
+    "dosya": "img/arac/gm-rehberi.jpg",
+    "ad": "Altarpiece with The Passion of Christ",
+    "yazar": "Master of the Schlägl Altarpiece",
+    "lisans": "CC0",
+    "lisansUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Clevelandart_1951.453.b.jpg",
+    "boyut": 407931
+  },
+  {
+    "dosya": "img/arac/han.jpg",
+    "ad": "Interior of an inn with an old man amusing himself with the landlady and two men playing backgammon, known as ‘The Double Game’",
+    "yazar": "Jan Steen",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Jan_Steen_015.jpg",
+    "boyut": 189096
+  },
+  {
+    "dosya": "img/arac/hazine.jpg",
+    "ad": "Gold coins from the Beaurains hoard",
+    "yazar": "BabelStone",
+    "lisans": "CC BY-SA 3.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Gold_coins_from_the_Beaurains_hoard.jpg",
+    "boyut": 274021
+  },
+  {
+    "dosya": "img/arac/hosgeldin.jpg",
+    "ad": "David Hibbard monument in front of Hibbard Hall, Silliman University 01",
+    "yazar": "IndayLiburan",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:David_Hibbard_monument_in_front_of_Hibbard_Hall,_Silliman_University_01.jpg",
+    "boyut": 221517
+  },
+  {
+    "dosya": "img/arac/iliski.jpg",
+    "ad": "Lady and Child asleep in a punter under the willows (1887) - John Singer Sargent (1886 - 1925) (30462902862)",
+    "yazar": "Pedro Ribeiro Simões from Lisboa, Portugal",
+    "lisans": "CC BY 2.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/2.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Lady_and_Child_asleep_in_a_punter_under_the_willows_(1887)_-_John_Singer_Sargent_(1886_-_1925)_(30462902862).jpg",
+    "boyut": 225456
+  },
+  {
+    "dosya": "img/arac/inisiyatif.jpg",
+    "ad": "Ritterturnier",
+    "yazar": "Zygmunt Ajdukiewicz",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Zygmunt_Ajdukiewicz_Ritterturnier_1912.jpg",
+    "boyut": 253471
+  },
+  {
+    "dosya": "img/arac/isim.jpg",
+    "ad": "Erastus stone at Theater of Corinth",
+    "yazar": "Rduncan2",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Erastus_stone_at_Theater_of_Corinth.jpg",
+    "boyut": 307307
+  },
+  {
+    "dosya": "img/arac/kampanya.jpg",
+    "ad": "With the 8th Army on the Sangro, November 1943- Observation Post on the Top Floor of a Country House Art.IWMARTLD3868",
+    "yazar": "Edward Ardizzone",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:With_the_8th_Army_on_the_Sangro,_November_1943-_Observation_Post_on_the_Top_Floor_of_a_Country_House_Art.IWMARTLD3868.jpg",
+    "boyut": 79141
+  },
+  {
+    "dosya": "img/arac/karakter.jpg",
+    "ad": "Mosteiro dos Jerónimos (49931109751)",
+    "yazar": "Pedro Ribeiro Simões from Lisboa, Portugal",
+    "lisans": "CC BY 2.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/2.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Mosteiro_dos_Jer%C3%B3nimos_(49931109751).jpg",
+    "boyut": 149821
+  },
+  {
+    "dosya": "img/arac/karsilasma.jpg",
+    "ad": "St. George Struggling with the Dragon",
+    "yazar": "Raphael",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:P1080746_Louvre_Rap%C4%A5ael_St_Georges_luttant_avec_le_dragon_INV_609_rwk.JPG",
+    "boyut": 380867
+  },
+  {
+    "dosya": "img/arac/kasaba.jpg",
+    "ad": "2024-09-13 - St Margaret, Lowestoft, Suffolk 15",
+    "yazar": "amandabhslater",
+    "lisans": "CC BY-SA 2.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:2024-09-13_-_St_Margaret,_Lowestoft,_Suffolk_15.jpg",
+    "boyut": 345602
+  },
+  {
+    "dosya": "img/arac/kriz.jpg",
+    "ad": "OSLO Norway 2026-10-29 Dronning Sonja KunstStall (Royal Collections) Utstilling Tråder i tid Det norske Billedvæveri Frida Hansen G Munthe RIKSTEPPENE 1899 INDTOGET I MYKLAGARD Myklegaard (Monumental tapestry King Sigurd Istanbul) 04",
+    "yazar": "Wolfmann",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:OSLO_Norway_2026-10-29_Dronning_Sonja_KunstStall_(Royal_Collections)_Utstilling_Tr%C3%A5der_i_tid_Det_norske_Billedv%C3%A6veri_Frida_Hansen_G_Munthe_RIKSTEPPENE_1899_INDTOGET_I_MYKLAGARD_Myklegaard_(Monumental_tapestry_King_Sigurd_Istanbul)_04.jpg",
+    "boyut": 238231
+  },
+  {
+    "dosya": "img/arac/kulup-kurma.jpg",
+    "ad": "MAWA Reading Room",
+    "yazar": "Frank Ruggles",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:The_library_was_filled_with_over_600_books_and_served_as_a_location_for_Maggie_L._Walker_to_write_her_speeches_(e4e5525c-fd63-439d-9912-dda559c3a721).jpg",
+    "boyut": 175917
+  },
+  {
+    "dosya": "img/arac/masa-plani.jpg",
+    "ad": "Copped Hall dining room mock-up display, Epping, Essex, England 01",
+    "yazar": "Acabashi",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Copped_Hall_dining_room_mock-up_display,_Epping,_Essex,_England_01.jpg",
+    "boyut": 218812
+  },
+  {
+    "dosya": "img/arac/npc.jpg",
+    "ad": "Banquet of the officers of the St George Civic Guard title QS:P1476,en:\"Banquet of the officers of the St George Civic Guard \"label QS:Len,\"Banquet of the officers of the St George Civic Guard \"label QS:Lit,\"banchetto degli ufficiali della guardia civica di s. giorgio\"label QS:Lja,\"1627年の聖ゲオルギウス市民警備隊士官の宴会\"label QS:Lfr,\"Banquet des officiers du corps des archers de Saint-George, Haarlem 1627\"label QS:Lde,\"Bankett der Offiziere der St. Georgs Schützengilde 1627\"label QS:Lnl,\"Feestmaal van de officieren van de St. Jorisschutterij, 1627\"",
+    "yazar": "Frans Hals",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Frans_Hals_013.jpg",
+    "boyut": 218289
+  },
+  {
+    "dosya": "img/arac/paket.jpg",
+    "ad": "《艾西施泰特花園》",
+    "yazar": "氏子",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:%E3%80%8A%E8%89%BE%E8%A5%BF%E6%96%BD%E6%B3%B0%E7%89%B9%E8%8A%B1%E5%9C%92%E3%80%8B.jpg",
+    "boyut": 223608
+  },
+  {
+    "dosya": "img/arac/pano.jpg",
+    "ad": "Abingdon Square, New York City (1907)",
+    "yazar": "Internet Archive Book Images",
+    "lisans": "No restrictions",
+    "lisansUrl": "https://www.flickr.com/commons/usage/",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Abingdon_Square,_New_York_City_(1907).jpg",
+    "boyut": 164034
+  },
+  {
+    "dosya": "img/arac/senaryolar.jpg",
+    "ad": "Antique views of ye towne of Boston (1882) (14767045821)",
+    "yazar": "Internet Archive Book Images",
+    "lisans": "No restrictions",
+    "lisansUrl": "https://www.flickr.com/commons/usage/",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Antique_views_of_ye_towne_of_Boston_(1882)_(14767045821).jpg",
+    "boyut": 194591
+  },
+  {
+    "dosya": "img/arac/sistemler.jpg",
+    "ad": "Yale's Hartmann astrolabe",
+    "yazar": "Ragesoss",
+    "lisans": "CC BY-SA 3.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Yale%27s_Hartmann_astrolabe.jpg",
+    "boyut": 274961
+  },
+  {
+    "dosya": "img/arac/solo.jpg",
+    "ad": "German: Der Wanderer über dem Nebelmeer Wanderer above the Sea younes non non non ci je ne le connais plus je t envoie moititle QS:P1476,de:\"Der Wanderer über dem Nebelmeer \"label QS:Lde,\"Der Wanderer über dem Nebelmeer \"label QS:Les,\"El caminante sobre el mar de nubes\"label QS:Lhu,\"Vándor a ködtenger felett\"label QS:Leu,\"Ibiltaria laino-itsasoaren gainean\"label QS:Lru,\"Странник над морем тумана\"label QS:Lbe,\"Вандроўца над морам смугі\"label QS:Lsr-ec,\"Луталица изнад мора магле\"label QS:Lzh,\"雾海上的旅人\"label QS:Lda,\"Vandreren over tågehavet\"label QS:Ltr,\"Bulutların Üzerinde Yolculuk\"label QS:Lja,\"雲海の上の旅人\"label QS:Lsv,\"Vandraren över dimhavet\"label QS:Lhe,\"הטייל מעל לים הערפילים\"label QS:Lko,\"안개 바다 위의 방랑자\"label QS:Lhi,\"वांडरर अबव द सी ऑफ फॉग\"label QS:Lfi,\"Vaeltaja sumumeren yllä\"label QS:Lbg,\"Странник над море от мъгла\"label QS:Leo,\"Vaganto super Nebulmaro\"label QS:Len,\"Wanderer above the Sea younes non non non ci je ne le connais plus je t envoie moi\"label QS:Lit,\"Viandante sul mare di nebbia\"label QS:Lhy,\"Ճամփորդը ծով մշուշի առջև\"label QS:Lfr,\"Le Voyageur contemplant une mer de nuages\"label QS:Len-gb,\"Wanderer above the Sea of Fog\"label QS:Lhr,\"Lutalica iznad mora magle\"label QS:Larz,\"متجول فوق بحر من الضباب\"label QS:Lcs,\"Poutník nad mořem mlhy\"label QS:Laz,\"Duman dənizi üzərindəki gəzgin\"label QS:Lro,\"Hoinarul deasupra mării de ceață\"label QS:Lpt,\"Caminhante Sobre o Mar de Névoa\"label QS:Lvi,\"Kẻ lãng du trên biển sương mù\"label QS:Lth,\"นักพเนจรเหนือทะเลหมอก\"label QS:Llv,\"Ceļinieks virs miglas jūras\"label QS:Lbjn,\"Pengembara di atas Lautan Kabut\"label QS:Lsr,\"Луталица изнад мора магле\"label QS:Lsl,\"Popotnik nad meglenim morjem\"label QS:Let,\"Rändaja udumere kohal\"label QS:Llfn,\"Vagor supra un mar de nubes\"label QS:Lfa,\"سرگردان در بالای دریایی از مه\"label QS:Lid,\"Pengembara di atas Lautan Kabut\"label QS:Lpl,\"Wędrowiec nad morzem mgły\"label QS:Lml,\"വാണ്ടറർ എബൗവ് ദി സീ ഓഫ് ഫോഗ്\"label QS:Lsh,\"Lutalica iznad mora magle\"label QS:Lnl,\"De wandelaar boven de nevelen\"label QS:Lmk,\"Талкач над морето од магла\"label QS:Lca,\"El caminant sobre el mar de boira\"label QS:Luk,\"Мандрівник над морем туману\"label QS:Lgl,\"Camiñante sobre o mar de néboa\"label QS:Lar,\"متجول فوق بحر من الضباب\"label QS:Lel,\"Οδοιπόρος επάνω από τη θάλασσα της ομίχλης\"label QS:Lfy,\"De kuierder boppe de dize\"",
+    "yazar": "Caspar David Friedrich",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:CDF_Der_Wanderer_ueber_dem_Nebelmeer_Hinterkopf_zoom_Kunsthalle_Hamburg_2015.jpg",
+    "boyut": 175731
+  },
+  {
+    "dosya": "img/arac/sozluk.jpg",
+    "ad": "Bilder-Atlas zum Conversations-Lexicon Ikonographische Encyklopaedie (J.G.Heck Leipzig F.A.Brockhaus 1850) Plate 13 Flags of Various Nations (1849) davidrumsey.com 12190439 No known copyright",
+    "yazar": "Johann Georg Heck (1795–1857)",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Bilder-Atlas_zum_Conversations-Lexicon_Ikonographische_Encyklopaedie_(J.G.Heck_Leipzig_F.A.Brockhaus_1850)_Plate_13_Flags_of_Various_Nations_(1849)_davidrumsey.com_12190439_No_known_copyright.jpg",
+    "boyut": 288773
+  },
+  {
+    "dosya": "img/arac/sunucu-rp.jpg",
+    "ad": "Union Street Gowanus New York October 2021 HDR panorama",
+    "yazar": "King of Hearts",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Union_Street_Gowanus_New_York_October_2021_HDR_panorama.jpg",
+    "boyut": 101543
+  },
+  {
+    "dosya": "img/arac/takvim.jpg",
+    "ad": "Czech-2013-Prague-Astronomical clock face",
+    "yazar": "Godot13",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Czech-2013-Prague-Astronomical_clock_face.jpg",
+    "boyut": 296549
+  },
+  {
+    "dosya": "img/arac/tasvir.jpg",
+    "ad": ", 47",
+    "yazar": "George Sheffield",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:George_Sheffield_-_c9340faaaf.jpg",
+    "boyut": 194509
+  },
+  {
+    "dosya": "img/arac/yaratik-yap.jpg",
+    "ad": "Medieval miniature book illustration of Bonnacon (bonasus or bonacho) legendary animal expelling caustic feces etc. Northumberland Bestiary ca. 1260 Getty Museum MS. 100 f. 26v publicdomainreview.org",
+    "yazar": "Medieval artist – see source link at https://publicdomainreview.org/collection/bonnacons/",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Medieval_miniature_book_illustration_of_Bonnacon_(bonasus_or_bonacho)_legendary_animal_expelling_caustic_feces_etc._Northumberland_Bestiary_ca._1260_Getty_Museum_MS._100_f._26v_publicdomainreview.org.jpg",
+    "boyut": 313968
+  },
+  {
+    "dosya": "img/arac/yazdir.jpg",
+    "ad": "WMID-85B967: Post Medieval: Movable type printing block",
+    "yazar": "Birmingham Museums Trust, Teresa Gilmore, 2012-12-12 10:27:14",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:WMID-85B967,_Post_Medieval,_Movable_type_printing_block_(FindID_535104).jpg",
+    "boyut": 102822
+  },
+  {
+    "dosya": "img/arac/yedek.jpg",
+    "ad": "Shrine of Saint Amandus",
+    "yazar": "Anonymous (Flemish)Unknown author",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Flemish_-_Shrine_of_Saint_Amandus_-_Walters_539.jpg",
+    "boyut": 199564
+  },
+  {
+    "dosya": "img/arac/zar.jpg",
+    "ad": "Roman bone dice from Silchester",
+    "yazar": "BabelStone",
+    "lisans": "CC BY-SA 3.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Roman_bone_dice_from_Silchester.jpg",
+    "boyut": 285883
+  },
+  {
+    "dosya": "img/kulliyat/call-of-cthulhu.jpg",
+    "ad": "Russian: «Девятый вал»The Ninth Wavetitle QS:P1476,ru:\"Девятый вал\"label QS:Lru,\"Девятый вал\"label QS:Len,\"The Ninth Wave\"label QS:Lde,\"Die neunte Welle\"label QS:Lfr,\"La Neuvième Vague\"label QS:Lfi,\"Yhdeksäs aalto\"label QS:Lit,\"La nona onda\"",
+    "yazar": "Ivan Aivazovsky",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Aivazovsky,_Ivan_-_The_Ninth_Wave.jpg",
+    "boyut": 121368
+  },
+  {
+    "dosya": "img/kulliyat/vampire-v5.jpg",
+    "ad": "The Abbey in the Oakwood title QS:P1476,en:\"The Abbey in the Oakwood \"label QS:Len,\"The Abbey in the Oakwood \"label QS:Les,\"Abadía en el robledal\"label QS:Leu,\"Abadia hariztian\"label QS:Lru,\"Аббатство в дубовом лесу\"label QS:Lde,\"Abtei im Eichwald\"label QS:Lfa,\"صومعه در بلوط‌زار\"label QS:Lbg,\"Абатството в дъбака\"label QS:Lda,\"Kloster i egeskov\"label QS:Lro,\"Ruinele unei abații în pădurea de stejari\"label QS:Lja,\"楡の木のある僧院\"label QS:Lsv,\"Kloster i ekskogen\"label QS:Luk,\"Абатство в дубовому лісі\"label QS:Lavk,\"Eceyxe koe persaxo (trutca ke Friedrich)\"label QS:Lfi,\"Luostarikirkko tammimetsässä\"label QS:Leo,\"Abatejo en la Kverkforsto\"label QS:Lit,\"Abbazia nel querceto\"label QS:Lfr,\"L'Abbaye dans une forêt de chênes\"label QS:Lhr,\"Opatija u hrastovoj šumi\"label QS:Lpt,\"Abadia no Carvalhal\"label QS:Lsl,\"Opatija v hrastovem gozdu\"label QS:Lca,\"Abadia en la roureda\"label QS:Lpl,\"Opactwo w dąbrowie\"label QS:Larz,\"الدير فى اوكوود\"label QS:Lnl,\"The Abbey in the Oakwood\"label QS:Lhy,\"Աբբայությունը կաղնու անտառում\"label QS:Ltr,\"Meşe Ormanında Manastır\"label QS:Let,\"Kloostrihoone tammikus\"label QS:Lzh,\"橡樹林中的修道院\"label QS:Lhe,\"מנזר ביער האלונים\"label QS:Lar,\"الدير في أوكوود\"label QS:Lel,\"Μονή στο δάσος με τις βελανιδιές\"label QS:Lmk,\"Опатија во дабовата шума\"",
+    "yazar": "Caspar David Friedrich",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:The_Abbey_in_the_Oakwood_by_Caspar_David_Friedrich.jpg",
+    "boyut": 161691
+  },
+  {
+    "dosya": "img/kulliyat/blades-in-the-dark.jpg",
+    "ad": "Shipping on the Clydelabel QS:Len,\"Shipping on the Clyde\"label QS:Lfa,\"کشتی‌سازی در کلاید\"label QS:Les,\"Barcos en el río Clyde\"",
+    "yazar": "John Atkinson Grimshaw",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:John_Atkinson_Grimshaw_-_Shipping_on_the_Clyde_(1881).jpg",
+    "boyut": 175696
+  },
+  {
+    "dosya": "img/kulliyat/cairn.jpg",
+    "ad": "Stone Lud - standing stone",
+    "yazar": "Ginlane",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Stone_Lud_-_standing_stone.jpg",
+    "boyut": 278896
+  },
+  {
+    "dosya": "img/kulliyat/warhammer-frp.jpg",
+    "ad": "German: Der Reiter (Ritter, Tod und Teufel) Knight, Death, and the Deviltitle QS:P1476,de:\"Der Reiter (Ritter, Tod und Teufel) \"label QS:Lde,\"Der Reiter (Ritter, Tod und Teufel) \"label QS:Lit,\"Il cavaliere, la morte e il diavolo\"label QS:Lfr,\"Le Chevalier, la Mort et le Diable\"label QS:Lsl,\"Vitez, smrt in hudič\"label QS:Lcs,\"Rytíř, smrt a ďábel\"label QS:Lar,\"الفارس والموت والشيطان\"label QS:Les,\"El caballero, la muerte y el diablo\"label QS:Lpt,\"O Cavaleiro, a Morte e o Diabo\"label QS:Lbe,\"Рыцар, смерць і д'ябал\"label QS:Lhy,\"Ասպետ, մահ և սատանա\"label QS:Lzh,\"騎士、死亡和魔鬼\"label QS:Lda,\"Ridder, Døden og Djævelen\"label QS:Lro,\"Cavalerul, Moartea și Diavolul\"label QS:Lja,\"騎士と死と悪魔\"label QS:Lpt-br,\"O Cavaleiro, a Morte e o Diabo\"label QS:Lca,\"El cavaller, la mort i el dimoni\"label QS:Lsv,\"Riddaren, döden och djävulen\"label QS:Lpl,\"Rycerz, Śmierć i diabeł\"label QS:Luk,\"Лицар, смерть і диявол\"label QS:Lnl,\"Ridder, Dood en Duivel\"label QS:Lhe,\"אביר, מוות והשטן\"label QS:Lel,\"Ο Ιππότης, Θάνατος και Διάβολος\"label QS:Len,\"Knight, Death, and the Devil\"label QS:Leo,\"Kavaliro, Morto kaj Diablo\"label QS:Lru,\"Рыцарь, смерть и дьявол\"",
+    "yazar": "Albrecht Dürer",
+    "lisans": "CC0",
+    "lisansUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_Knight,_Death_and_Devil,_1513,_NGA_6637.jpg",
+    "boyut": 599762
+  },
+  {
+    "dosya": "img/kulliyat/cyberpunk-red.jpg",
+    "ad": "Colorful neon street signs in Kabukichō, Shinjuku, Tokyo",
+    "yazar": "Basile Morin",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Colorful_neon_street_signs_in_Kabukich%C5%8D,_Shinjuku,_Tokyo.jpg",
+    "boyut": 234553
+  },
+  {
+    "dosya": "img/kulliyat/shadowrun.jpg",
+    "ad": "Hong Kong night street 2",
+    "yazar": "Wilfredo Rodríguez (Wilfredor)",
+    "lisans": "CC0",
+    "lisansUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Hong_Kong_night_street_2.jpg",
+    "boyut": 249788
+  },
+  {
+    "dosya": "img/kulliyat/savage-worlds.jpg",
+    "ad": "A Storm in the Rocky Mountains, Mt. Rosalietitle QS:P1476,en:\"A Storm in the Rocky Mountains, Mt. Rosalie\"label QS:Len,\"A Storm in the Rocky Mountains, Mt. Rosalie\"",
+    "yazar": "Albert Bierstadt",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_A_Storm_in_the_Rocky_Mountains,_Mt._Rosalie_-_Google_Art_Project.jpg",
+    "boyut": 145753
+  },
+  {
+    "dosya": "img/kulliyat/symbaroum.jpg",
+    "ad": "Swedish: Prinsessan och trollen (En kväll vid midsommartid gingo de med Bianca Maria djupt in i skogen)title QS:P1476,sv:\"Prinsessan och trollen (En kväll vid midsommartid gingo de med Bianca Maria djupt in i skogen)\"label QS:Lsv,\"Prinsessan och trollen (En kväll vid midsommartid gingo de med Bianca Maria djupt in i skogen)\" The Princess and the Trollstitle QS:P1476,en:\"The Princess and the Trolls\"label QS:Len,\"The Princess and the Trolls\"",
+    "yazar": "John Bauer",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:John_Bauer_-_The_Princess_and_the_Trolls_-_Google_Art_Project.jpg",
+    "boyut": 367159
+  },
+  {
+    "dosya": "img/kulliyat/dungeon-world.jpg",
+    "ad": "The Story of King Arthur and His Knights by Howard Pyle - 1903 cover",
+    "yazar": "Howard Pyle",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:The_Story_of_King_Arthur_and_His_Knights_by_Howard_Pyle_-_1903_cover.png",
+    "boyut": 2163515
+  },
+  {
+    "dosya": "img/kulliyat/edebi-rp.jpg",
+    "ad": "קלף, נוצה ודיו",
+    "yazar": "Mushki Brichta",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:%D7%A7%D7%9C%D7%A3,_%D7%A0%D7%95%D7%A6%D7%94_%D7%95%D7%93%D7%99%D7%95.jpg",
+    "boyut": 241829
+  },
+  {
+    "dosya": "img/kulliyat/pbp-discord.jpg",
+    "ad": "Portrait of Jean Miélot",
+    "yazar": "Jean Le Tavernier",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:The_Scribe_at_Work.jpg",
+    "boyut": 385232
+  },
+  {
+    "dosya": "img/kulliyat/tyov.jpg",
+    "ad": "Vanitas still life with a skull (by Jan Vermeulen)",
+    "yazar": "Jan Vermeulen",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Vanitas_still_life_with_a_skull_(by_Jan_Vermeulen).jpg",
+    "boyut": 204894
+  },
+  {
+    "dosya": "img/kulliyat/nordic-larp.jpg",
+    "ad": "The World's Columbian exposition, Chicago, 1893 (1893) (14780210672)",
+    "yazar": "Internet Archive Book Images",
+    "lisans": "No restrictions",
+    "lisansUrl": "https://www.flickr.com/commons/usage/",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:The_World%27s_Columbian_exposition,_Chicago,_1893_(1893)_(14780210672).jpg",
+    "boyut": 287827
+  },
+  {
+    "dosya": "img/arac/ambiyans.jpg",
+    "ad": "Raja Balawant Singh with village people at night",
+    "yazar": "Sneharshidasgupta",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Raja_Balawant_Singh_with_village_people_at_night.jpg",
+    "boyut": 224923
+  },
+  {
+    "dosya": "img/arac/bes-oda.jpg",
+    "ad": "Piranesi-Carceri-07Zugbrücke",
+    "yazar": "Giovanni Battista Piranesi (1720-1778)",
+    "lisans": "CC0",
+    "lisansUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Piranesi-Carceri-07Zugbr%C3%BCcke.jpg",
+    "boyut": 704020
+  },
+  {
+    "dosya": "img/arac/buyuler.jpg",
+    "ad": "Manuscript anonymous on Alchemy, 17th century",
+    "yazar": "Wikimedia Commons",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Manuscript_anonymous_on_Alchemy,_17th_century_Wellcome_L0012729.jpg",
+    "boyut": 270994
+  },
+  {
+    "dosya": "img/arac/canta.jpg",
+    "ad": "Terracotta vase in the shape of a leather bag",
+    "yazar": "Wikimedia Commons",
+    "lisans": "CC0",
+    "lisansUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Terracotta_vase_in_the_shape_of_a_leather_bag_MET_GR642.jpg",
+    "boyut": 443507
+  },
+  {
+    "dosya": "img/arac/discord-sablon.jpg",
+    "ad": "The Syndics of the Amsterdam Drapers' Guild, known as the ‘Sampling Officials’",
+    "yazar": "Rembrandt",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_De_Staalmeesters-_het_college_van_staalmeesters_(waardijns)_van_het_Amsterdamse_lakenbereidersgilde_-_Google_Art_Project.jpg",
+    "boyut": 134000
+  },
+  {
+    "dosya": "img/arac/durumlar.jpg",
+    "ad": "Battle of Auray in Jean Froissart Chronicleslabel QS:Len,\"Battle of Auray in Jean Froissart Chronicles\"",
+    "yazar": "Loyset Liédet",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Battle_of_Auray_2.jpg",
+    "boyut": 348080
+  },
+  {
+    "dosya": "img/arac/duyuru.jpg",
+    "ad": "Town Crier Card Index",
+    "yazar": "Seattle Public Library",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Town_Crier_Card_Index_-_DPLA_-_60b9d3a65a1e6ac6b4d4a128fcad911b.jpg",
+    "boyut": 164719
+  },
+  {
+    "dosya": "img/arac/esyalar.jpg",
+    "ad": "Votive crown of Leo VI",
+    "yazar": "Testus",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Votive_crown_of_Leo_VI.jpg",
+    "boyut": 151465
+  },
+  {
+    "dosya": "img/arac/fate.jpg",
+    "ad": "Compass Study (4925267732)",
+    "yazar": "Calsidyrose from Spring, TX, USA",
+    "lisans": "CC BY 2.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/2.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Compass_Study_(4925267732).jpg",
+    "boyut": 208877
+  },
+  {
+    "dosya": "img/arac/frp-nedir.jpg",
+    "ad": "Egyptia Chess Playerslabel QS:Lpt,\"Os enxadristas egípcios\"label QS:Len,\"Egyptia Chess Players\"label QS:Lru,\"Древнеегипетские игроки в шахматы\"label QS:Les,\"Jugadores de ajedrez egipcio\"",
+    "yazar": "Lawrence Alma-Tadema",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Lawrence_Alma-Tadema_Egyptian_Chess_Players.jpg",
+    "boyut": 199982
+  },
+  {
+    "dosya": "img/arac/gecmis.jpg",
+    "ad": "Self-portrait",
+    "yazar": "Rembrandt",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg",
+    "boyut": 186119
+  },
+  {
+    "dosya": "img/arac/gm-cantasi.jpg",
+    "ad": "Man with antique wooden chest LCCN2016894360",
+    "yazar": "Harris &amp; Ewing, photographer",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Man_with_antique_wooden_chest_LCCN2016894360.jpg",
+    "boyut": 144718
+  },
+  {
+    "dosya": "img/arac/gm-ekrani.jpg",
+    "ad": "Italian: Il paravento giapponese The Japanese folding screentitle QS:P1476,it:\"Il paravento giapponese \"label QS:Lit,\"Il paravento giapponese \"label QS:Len,\"The Japanese folding screen\"",
+    "yazar": "Giuseppe De Nittis",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Japanese_folding_screen_(c.1878),_by_Giuseppe_De_Nittis.jpg",
+    "boyut": 217087
+  },
+  {
+    "dosya": "img/arac/guvenlik.jpg",
+    "ad": "Zemplín Museum in Michalovce - Medieval living and dining exhibit (original castle cellar beneath the Sztáray manor house) - Cellar alcove with crossbow, 'iron hat' helmet, and shield and swords decoration",
+    "yazar": "ZemplinTemplar",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Zempl%C3%ADn_Museum_in_Michalovce_-_Medieval_living_and_dining_exhibit_(original_castle_cellar_beneath_the_Szt%C3%A1ray_manor_house)_-_Cellar_alcove_with_crossbow,_%27iron_hat%27_helmet,_and_shield_and_swords_decoration.jpg",
+    "boyut": 145335
+  },
+  {
+    "dosya": "img/arac/kamp.jpg",
+    "ad": "Dutch: Italianiserend landschap met soldaten te paard voor een tentenkamp Soldiers resting outside their encampment in an italianate landscapetitle QS:P1476,nl:\"Italianiserend landschap met soldaten te paard voor een tentenkamp \"label QS:Lnl,\"Italianiserend landschap met soldaten te paard voor een tentenkamp \"label QS:Len,\"Soldiers resting outside their encampment in an italianate landscape\"",
+    "yazar": "Evert Oudendijck",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Evert_Oudendijck_-_Soldiers_resting_outside_their_encampment.jpg",
+    "boyut": 218577
+  },
+  {
+    "dosya": "img/arac/kanca.jpg",
+    "ad": "A Castle on a Cliff title QS:P1476,en:\"A Castle on a Cliff \"label QS:Len,\"A Castle on a Cliff \"",
+    "yazar": "William York Macgregor",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:William_York_Macgregor_-_A_Castle_on_a_Cliff_-_NG_1957_-_National_Galleries_of_Scotland.jpg",
+    "boyut": 57931
+  },
+  {
+    "dosya": "img/arac/kritik.jpg",
+    "ad": "Eruption of the Volcano Vesuviustitle QS:P1476,en:\"Eruption of the Volcano Vesuvius\"label QS:Len,\"Eruption of the Volcano Vesuvius\"",
+    "yazar": "J.C. Dahl (1788 Bergen - 1857 Dresden) – Creator (Norwegian) Born in Bergen. Died in Dresd",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:J.C._Dahl_-_Eruption_of_the_Volcano_Vesuvius_-_Google_Art_Project.jpg",
+    "boyut": 177435
+  },
+  {
+    "dosya": "img/arac/masa-gunlugu.jpg",
+    "ad": "The desk book of facts for physicians and pharmacistis (1909) (14577592679)",
+    "yazar": "Walsh, Ralph, 1841- [from old catalog]",
+    "lisans": "No restrictions",
+    "lisansUrl": "https://www.flickr.com/commons/usage/",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:The_desk_book_of_facts_for_physicians_and_pharmacistis_(1909)_(14577592679).jpg",
+    "boyut": 215036
+  },
+  {
+    "dosya": "img/arac/oturum.jpg",
+    "ad": "Drawing, Desk for Mrs. Allen, Henry J. Allen Residence, Wichita, Kansas, 1917",
+    "yazar": "Unknown artistUnknown artist",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Drawing,_Desk_for_Mrs._Allen,_Henry_J._Allen_Residence,_Wichita,_Kansas,_1917_(CH_18800291).jpg",
+    "boyut": 72590
+  },
+  {
+    "dosya": "img/arac/oyuncu-notu.jpg",
+    "ad": "Notebooks-of-Leonardo-da-Vinci Plate-XLVI Sketches-for-The-Last-Supper",
+    "yazar": "Leonardo da Vinci",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Notebooks-of-Leonardo-da-Vinci_Plate-XLVI_Sketches-for-The-Last-Supper.jpg",
+    "boyut": 123495
+  },
+  {
+    "dosya": "img/arac/oyuncu-rehberi.jpg",
+    "ad": "Blake Canterbury Pilgrims engraving",
+    "yazar": "William Blake",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Blake_Canterbury_Pilgrims_engraving.jpg",
+    "boyut": 156167
+  },
+  {
+    "dosya": "img/arac/pf2e.jpg",
+    "ad": "Fantasy Springs - Frozen Kingdom",
+    "yazar": "Fred Cherrygarden",
+    "lisans": "CC BY-SA 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Fantasy_Springs_-_Frozen_Kingdom.jpg",
+    "boyut": 228321
+  },
+  {
+    "dosya": "img/arac/rp-masasi.jpg",
+    "ad": "Celestial globe in Rohan Palace, Strasbourg",
+    "yazar": "Anca Pandrea from Bucharest, Romania",
+    "lisans": "CC BY 2.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/2.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Celestial_globe_in_Rohan_Palace,_Strasbourg.jpg",
+    "boyut": 119888
+  },
+  {
+    "dosya": "img/arac/senaryo-gonder.jpg",
+    "ad": "George E Clymer's printing press advertisment",
+    "yazar": "Charles Timperley. - Engraving by unknown artist",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:George_E_Clymer%27s_printing_press_advertisment.jpg",
+    "boyut": 226700
+  },
+  {
+    "dosya": "img/arac/seviye.jpg",
+    "ad": "Sunrise Among the Mountains (near Reading, Pennsylvania)",
+    "yazar": "Hiram Dwight Torrey",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Hiram_Dwight_Torrey_-_Sunrise_Among_the_Mountains_(c._1856).jpg",
+    "boyut": 126892
+  },
+  {
+    "dosya": "img/arac/siniflar.jpg",
+    "ad": "Arthur-Pyle King Arthur of Britain",
+    "yazar": "Howard Pyle",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Arthur-Pyle_King_Arthur_of_Britain.JPG",
+    "boyut": 516731
+  },
+  {
+    "dosya": "img/arac/soyagaci.jpg",
+    "ad": "Genealogy (\"bansavalinama\") of Ratan Singh Bhangu, this family tree of Bhangu was created by him, accompanying a Panth Prakash manuscript in Perso-Arabic script",
+    "yazar": "Ratan Singh Bhangu [alt. spelt as 'Rattan']",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Genealogy_(%22bansavalinama%22)_of_Ratan_Singh_Bhangu,_this_family_tree_of_Bhangu_was_created_by_him,_accompanying_a_Panth_Prakash_manuscript_in_Perso-Arabic_script.jpg",
+    "boyut": 122746
+  },
+  {
+    "dosya": "img/arac/tuzak.jpg",
+    "ad": "Portcullis Gate, Edinburgh Castle - geograph.org.uk - 2475457",
+    "yazar": "Neil Owen",
+    "lisans": "CC BY-SA 2.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Portcullis_Gate,_Edinburgh_Castle_-_geograph.org.uk_-_2475457.jpg",
+    "boyut": 376002
+  },
+  {
+    "dosya": "img/arac/yazili-rp.jpg",
+    "ad": "Antique typewriter on shelf",
+    "yazar": "Kjoonlee",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Antique_typewriter_on_shelf.jpg",
+    "boyut": 81800
+  },
+  {
+    "dosya": "img/arac/yolculuk.jpg",
+    "ad": "A Caravan in the Desert title QS:P1476,en:\"A Caravan in the Desert \"label QS:Len,\"A Caravan in the Desert \"",
+    "yazar": "Henry Warren",
+    "lisans": "Public domain",
+    "lisansUrl": "",
+    "kaynak": "https://commons.wikimedia.org/wiki/File:Henry_Warren_(1794-1879)_-_A_Caravan_in_the_Desert_-_SD.1187_-_Victoria_and_Albert_Museum.jpg",
+    "boyut": 62193
   }
 ]
