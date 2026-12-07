@@ -641,9 +641,10 @@ const profilGovde = `  <style>
             <label class="tam">Kısa Motto / Masa Notu<input id="pr-not" type="text" maxlength="120" placeholder="Örn. Cuma akşamları D&amp;D 5e one-shot oynatıyorum"></label>
           </form>
           <div class="btn-row" style="margin-top:6px;">
-            <button type="button" class="btn btn--primary" id="pr-kaydet">Kaydet &amp; Eşitle</button>
+            <button type="button" class="btn btn--primary" id="pr-kaydet">Kaydet</button>
             <button type="button" class="btn btn--secondary" id="pr-indir" hidden>Buluttan İndir</button>
             <button type="button" class="btn btn--secondary" id="pr-sil" hidden>Bulut Verimi Sil</button>
+            <button type="button" class="btn btn--secondary" id="pr-hesap-sil" hidden style="border-color:rgba(228,0,43,.45);color:#ff6b81;">Hesabımı Kalıcı Sil</button>
           </div>
         </div>
       </div>

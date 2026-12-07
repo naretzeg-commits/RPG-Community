@@ -851,9 +851,7 @@ function modalCiz() {
     </div>
     <div class="bh-islem">
       <a class="ana" href="${esc(kok)}profil/">Tam Profil Sayfamı Aç</a>
-      <button type="button" data-bh-act="kaydet">Buluta Eşitle</button>
       <button type="button" data-bh-act="cikis">Çıkış Yap</button>
-      <button type="button" class="bh-tehlike" data-bh-act="hesap-sil">Hesabımı Sil</button>
     </div>
     <p class="bh-durum" id="bh-durum" role="status">Değişikliklerin oturum açıkken otomatik buluta eşitlenir.</p>`;
   kirikAvatarKoru(ic.querySelector('.bh-profil'));
