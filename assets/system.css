@@ -1409,9 +1409,13 @@ footer.closing:not(:has(.closing__cta)) > .wrap { height: auto; display: block; 
   .detay-bar, #kl-dal-hap, #profil-bar, #kul-form, .skip-link, nav[aria-label] { display: none !important; }
   main, .wrap, .section, .page-top { padding: 0 !important; margin: 0 !important; max-width: 100% !important; width: 100% !important; }
   .grid { display: block !important; }
-  .statblock, .ui-panel, .rapor, .detay-bolum, .kulup, .sn-kart {
+  .kulup, .sn-kart, .detay-bolum {
     background: #fff !important; color: #111 !important; border: 1px solid #bbb !important;
     box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; margin-bottom: 10pt;
+  }
+  .rapor {
+    background: #fff !important; color: #111 !important; border: 1px solid #bbb !important;
+    box-shadow: none !important; margin-bottom: 10pt;
   }
   .muted, .t-small { color: #333 !important; }
   a { color: #111 !important; text-decoration: none !important; }
