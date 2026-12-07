@@ -25,15 +25,26 @@ export function kulliyatSuz(veri, { ara = '', dal = 'Tümü', tema = 'Tümü', z
   });
 }
 
+const ZORLUK_SIRA = { 'Başlangıç': 0, Orta: 1, Derin: 2 };
+
 export function rpgOner(veri, { ortam = 'Masaüstü FRP', tema = 'Fantezi', zorluk = 'Başlangıç', ucretsiz = 'fark-etmez' } = {}) {
+  const maxPuan = ucretsiz === 'evet' ? 100 : 90;
   return [...veri]
     .map((x) => {
       let puan = 0;
-      if (x.dal === ortam) puan += 5;
-      if (x.tema === tema || x.tema === 'Evrensel') puan += 3;
-      if (x.zorluk === zorluk) puan += 2;
-      if (ucretsiz === 'evet' && x.acikLisans) puan += 3;
-      return { x, puan };
+      const nedenler = [];
+      if (x.dal === ortam) { puan += 45; nedenler.push(x.dal); }
+      if (x.tema === tema) { puan += 30; nedenler.push(x.tema); }
+      else if (x.tema === 'Evrensel') { puan += 15; nedenler.push('Her temaya uyar'); }
+      const zFark = Math.abs((ZORLUK_SIRA[x.zorluk] ?? 1) - (ZORLUK_SIRA[zorluk] ?? 1));
+      if (zFark === 0) { puan += 15; nedenler.push(`${x.zorluk} seviye`); }
+      else if (zFark === 1) { puan += 6; }
+      if (ucretsiz === 'evet' && x.acikLisans) { puan += 10; nedenler.push('Ücretsiz / açık lisans'); }
+      const uyum = Math.min(99, Math.max(25, Math.round((puan / maxPuan) * 100)));
+      return {
+        x: { ...x, _uyum: uyum, _gerekce: nedenler.slice(0, 3).join(' · ') },
+        puan,
+      };
     })
     .sort((a, b) => b.puan - a.puan || a.x.ad.localeCompare(b.x.ad, 'tr'))
     .slice(0, 3)
@@ -111,11 +122,15 @@ export function kapakSvg(x, kok = '../') {
 export function kulliyatKartHtml(x, durum = '', kok = '../') {
   const oynadi = durum === 'oynadim';
   const listede = durum === 'listem';
+  const gerekce = x._uyum
+    ? `<p class="t-small" style="margin:4px 0 0;color:var(--accent);font-weight:600;">%${x._uyum} uyum${x._gerekce ? ` · ${esc(x._gerekce)}` : ''}</p>`
+    : '';
   return `<li class="kul-kart">
     <a href="${esc(x.id)}/" aria-label="${esc(x.ad)} detay sayfası, ${esc(x.yil)}">${kapakSvg(x, kok)}</a>
     <div class="kul-govde">
       <h3><a href="${esc(x.id)}/">${esc(x.ad)}</a></h3>
       <p class="t-small muted" style="margin:0;">${esc(x.tema)} · ${esc(x.zorluk)}${x.acikLisans ? ' · Ücretsiz' : ''}</p>
+      ${gerekce}
       <div class="kul-alt">
         <button type="button" class="btn ${oynadi ? 'btn--primary' : 'btn--secondary'}" data-oynadim="${esc(x.id)}">${oynadi ? 'Oynadım ✓' : 'Oynadım'}</button>
         <button type="button" class="btn ${listede ? 'btn--primary' : 'btn--secondary'}" data-listem="${esc(x.id)}">${listede ? 'Listemde ✓' : 'Listem'}</button>
@@ -127,7 +142,7 @@ export function kulliyatKartHtml(x, durum = '', kok = '../') {
 export function kiyaslaHtml(a, b) {
   if (!a || !b) return '<p class="muted">Karşılaştırmak için iki yapım seç.</p>';
   const araclar = (x) => (x.araclar || []).map(([ad, u]) => `<a class="link" href="${esc(u)}">${esc(ad)}</a>`).join(', ') || '—';
-  return `<div class="rapor">
+  return `<div class="rapor" style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;">
     <table>
       <thead><tr><th>Özellik</th><th>${esc(a.ad)}</th><th>${esc(b.ad)}</th></tr></thead>
       <tbody>

@@ -419,30 +419,17 @@ const OZEL_NOTLAR = {
 };
 
 function detayNotu(x) {
-  if (OZEL_NOTLAR[x.id]) return OZEL_NOTLAR[x.id];
-  const kimler = x.dal === 'Masaüstü FRP'
-    ? 'Arkadaş grubuyla veya Discord sesli odasında ortak hikâye kurmayı sevenler.'
-    : x.dal === 'Yazılı RP'
-      ? 'Kendi temposunda yazarak karakter veya devlet yönetmeyi sevenler.'
-      : x.dal === 'Solo RPG ve LARP'
-        ? 'Grup beklemeden tek başına günlük tutarak ya da canlı sahneyle rol yapmak isteyenler.'
-        : 'Tek başına derin hikâye, seçim özgürlüğü ve karakter gelişimi arayan oyuncular.';
-  const egr = x.zorluk === 'Başlangıç'
-    ? 'Kural yükü hafif; ilk akşamdan rahatça öğrenip oynayabilirsin.'
-    : x.zorluk === 'Orta'
-      ? 'Dengeli kural yapısı; birkaç oturumda sisteme tamamen ısınırsın.'
-      : 'Derin mekanikler ve uzun soluklu taktiksel planlama sunar.';
-  const erisim = x.acikLisans
-    ? 'Temel kuralları ücretsiz ve açık lisanslı; hiçbir şey satın almadan deneyebilirsin.'
-    : `${x.yil} çıkışlı ticari yapım; ${x.tema.toLocaleLowerCase('tr')} atmosferini sevenler için öne çıkar.`;
-  const ipucu = x.dal === 'Masaüstü FRP'
-    ? 'İlk oturumu 2–3 saatlik tek oturumluk (one-shot) bir senaryo ve hazır karakterlerle aç; kuralları oynarken öğren.'
-    : x.dal === 'Yazılı RP'
-      ? 'Başlamadan önce 24–48 saatlik net tur süresi ve kısa bir kural özeti koymak oyunun akmasını sağlar.'
-      : x.dal === 'Solo RPG ve LARP'
-        ? '20 dakikalık kısa bir sahneyle başla; her sahnede tek bir somut soru sor ve cevabı günlüğüne yaz.'
-        : 'İlk oynayışta rehberlere boğulma; karakterinin doğasına göre karar ver, yanlış seçim bile iyi hikâye çıkarır.';
-  return { neden: [kimler, egr, erisim], ipucu };
+  const ozel = OZEL_NOTLAR[x.id];
+  const neden = ozel ? [...ozel.neden] : [];
+  if (x.kimlerIcin && !neden.includes(x.kimlerIcin)) neden.unshift(x.kimlerIcin);
+  if (x.ucretsizBaslangic) neden.push(x.ucretsizBaslangic);
+  const ipucu = x.ilkOturum || ozel?.ipucu || 'İlk oturumu kısa bir tek oturumluk (one-shot) sahneyle aç; kuralları oynarken öğren.';
+  return {
+    neden,
+    ipucu,
+    kimlerIcin: x.kimlerIcin || '',
+    ucretsizBaslangic: x.ucretsizBaslangic || '',
+  };
 }
 
 const dalSlugMap = new Map(DAL_SAYFALARI.map((d) => [d.dal, d.slug]));

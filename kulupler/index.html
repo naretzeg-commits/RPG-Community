@@ -83,7 +83,11 @@
           <h1 id="h">FRP kulüpleri haritası</h1>
           <p class="t-lead">Türkiye'deki FRP kulüplerini il il bul. Bir il seç, oradaki kulüpleri gör. Kulübün haritada yoksa ekle.</p>
         </div>
-        <div class="span-8" style="position:sticky;top:88px;">
+        <style>
+          .harita-kutu { position: sticky; top: 88px; }
+          @media (max-width: 860px) { .harita-kutu { position: static; } }
+        </style>
+        <div class="span-8 harita-kutu">
           <svg class="tr-harita" id="tr-harita" viewBox="0 0 1000 422" role="group" aria-label="Türkiye il haritası. Bir il seç.">
 <path d="M536.4 351.1L529.8 357.6L523.5 358.3L519.8 361.3L519.4 360L517.6 362.6L518 363.7L520.1 361.8L520.8 362.7L521.6 360.4L522.4 361.8L524.8 361.3L520.2 364L519.5 366.2L524.1 362.3L522.1 364.3L520.3 369.2L516.8 370.2L513.3 368.5L512.7 369.5L515.5 370.6L511 369.6L505.8 373.3L489.9 363L484.2 360.8L491.2 356.2L490.4 345L492 340.8L490 338.6L486.8 338.8L484.3 336.9L483.2 333.1L483 326.2L480.5 324.2L476.8 316.5L477 311.8L479.9 308.2L480.7 305.4L478.7 296.8L480.4 294.4L485.7 295.5L490.8 294.6L497.7 287.6L506.7 288.3L517.9 292.1L520.6 290.8L519.5 278.5L538.9 264.9L545.3 254.4L547.6 248.8L553.9 244.6L558.1 243.5L560.9 244.7L566.4 253.7L563.4 256.5L561.8 260.6L557.6 276.8L556.9 283.3L558.7 293.4L554.6 297.6L545.7 297.9L536.8 317.7L536.8 322.9L538.4 327.8L544.4 329.6L545.4 334.3L543.2 341.9L540.9 341.2L535.6 346.9L536.4 351.1Z" data-plaka="1" data-ad="Adana" tabindex="0" role="button" aria-pressed="false" aria-label="Adana"><title>Adana</title></path>
 <path d="M624.8 307.7L616.1 302.9L614.2 299.9L614.2 295.9L616.3 293.2L621.7 287.4L633.8 284L638.6 283.3L643 284.4L651.1 281.7L654.3 278.8L654.4 275.3L655.8 272.6L659.8 270.4L666.9 261L676.7 260.6L677 262.8L673.9 265.5L674.3 266.9L679.1 268.7L686.4 269.3L697.5 266.6L702.7 262.4L704 263.3L708.3 261.6L709.9 263.3L708.4 271.1L700.4 275.4L698.8 280.4L695.5 281.7L695.5 286.8L692.6 287.1L691.3 288.5L690.9 289.5L694.3 288.7L694.8 291.4L690.9 292.8L692.6 294.6L686.2 295.7L689.8 298.8L678.2 300.6L670.3 308.9L658.6 310.5L658.3 312L654.8 312.4L653.8 314.9L649.4 312.1L647.2 313.2L642.4 308.9L636.3 306.5L624.8 307.7Z" data-plaka="2" data-ad="Adıyaman" tabindex="0" role="button" aria-pressed="false" aria-label="Adıyaman"><title>Adıyaman</title></path>
@@ -169,6 +173,8 @@
           </svg>
         </div>
         <div class="span-4">
+          <div class="field" style="margin-bottom: var(--s-3);"><label for="harita-ara">Kulüp, ilçe veya sistem ara</label>
+            <input id="harita-ara" type="search" autocomplete="off" placeholder="Örn. İstanbul, D&D, kafe, ODTÜ"></div>
           <div class="field" style="margin-bottom: var(--s-3);"><label for="harita-il">İle göre hızlı seç</label>
             <select id="harita-il"><option value="">Tüm Türkiye</option><option value="1">Adana</option><option value="2">Adıyaman</option><option value="3">Afyonkarahisar</option><option value="4">Ağrı</option><option value="68">Aksaray</option><option value="5">Amasya</option><option value="6">Ankara</option><option value="7">Antalya</option><option value="75">Ardahan</option><option value="8">Artvin</option><option value="9">Aydın</option><option value="10">Balıkesir</option><option value="74">Bartın</option><option value="72">Batman</option><option value="69">Bayburt</option><option value="11">Bilecik</option><option value="12">Bingöl</option><option value="13">Bitlis</option><option value="14">Bolu</option><option value="15">Burdur</option><option value="16">Bursa</option><option value="17">Çanakkale</option><option value="18">Çankırı</option><option value="19">Çorum</option><option value="20">Denizli</option><option value="21">Diyarbakır</option><option value="81">Düzce</option><option value="22">Edirne</option><option value="23">Elâzığ</option><option value="24">Erzincan</option><option value="25">Erzurum</option><option value="26">Eskişehir</option><option value="27">Gaziantep</option><option value="28">Giresun</option><option value="29">Gümüşhane</option><option value="30">Hakkâri</option><option value="31">Hatay</option><option value="76">Iğdır</option><option value="32">Isparta</option><option value="34">İstanbul</option><option value="35">İzmir</option><option value="46">Kahramanmaraş</option><option value="78">Karabük</option><option value="70">Karaman</option><option value="36">Kars</option><option value="37">Kastamonu</option><option value="38">Kayseri</option><option value="71">Kırıkkale</option><option value="39">Kırklareli</option><option value="40">Kırşehir</option><option value="79">Kilis</option><option value="41">Kocaeli</option><option value="42">Konya</option><option value="43">Kütahya</option><option value="44">Malatya</option><option value="45">Manisa</option><option value="47">Mardin</option><option value="33">Mersin</option><option value="48">Muğla</option><option value="49">Muş</option><option value="50">Nevşehir</option><option value="51">Niğde</option><option value="52">Ordu</option><option value="80">Osmaniye</option><option value="53">Rize</option><option value="54">Sakarya</option><option value="55">Samsun</option><option value="56">Siirt</option><option value="57">Sinop</option><option value="58">Sivas</option><option value="63">Şanlıurfa</option><option value="73">Şırnak</option><option value="59">Tekirdağ</option><option value="60">Tokat</option><option value="61">Trabzon</option><option value="62">Tunceli</option><option value="64">Uşak</option><option value="65">Van</option><option value="77">Yalova</option><option value="66">Yozgat</option><option value="67">Zonguldak</option></select></div>
           <div class="field" style="margin-bottom: var(--s-3);"><label for="harita-tur">Kulüp türüne göre süz</label>
@@ -278,7 +284,21 @@ const panel = document.getElementById('il-panel');
 const ilSecici = document.getElementById('harita-il');
 const turSecici = document.getElementById('harita-tur');
 const yeniSecici = document.getElementById('harita-yeni');
-const suzVeri = () => veri.filter((k) => (!turSecici?.value || k.tur === turSecici.value) && (!yeniSecici?.checked || k.yeniOyuncu));
+const araSecici = document.getElementById('harita-ara');
+const katla = (s) => String(s || '').toLocaleLowerCase('tr').trim();
+const ilAdMap = new Map(yollar.map((p) => [Number(p.dataset.plaka), p.dataset.ad || '']));
+const suzVeri = () => {
+  const q = katla(araSecici?.value);
+  return veri.filter((k) => {
+    if (turSecici?.value && k.tur !== turSecici.value) return false;
+    if (yeniSecici?.checked && !k.yeniOyuncu) return false;
+    if (q) {
+      const hay = katla([k.ad, k.ilce, k.tur, k.aciklama, ilAdMap.get(k.il), ...(k.oyunlar || [])].join(' '));
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+};
 let seciliPlaka = null;
 function boya() {
   const s = new Map();
@@ -377,6 +397,15 @@ if (ilSecici) ilSecici.addEventListener('change', () => {
 const yenile = () => { if (seciliPlaka) sec(seciliPlaka); else genel(); };
 turSecici?.addEventListener('change', yenile);
 yeniSecici?.addEventListener('change', yenile);
+araSecici?.addEventListener('input', () => {
+  const q = katla(araSecici.value);
+  if (!q) { yenile(); return; }
+  const aktif = suzVeri();
+  boya();
+  panel.innerHTML = aktif.length
+    ? '<p class="statblock__name">' + aktif.length + ' eşleşme</p>' + aktif.slice(0, 12).map(kart).join('')
+    : '<p class="statblock__name">Eşleşen kulüp yok</p><p>Aramayı temizleyebilir ya da kulübünü ekleyebilirsin.</p>';
+});
 const m = location.hash.match(/il=(\d+)/);
 if (m && yollar.some((p) => p.dataset.plaka === m[1])) sec(Number(m[1])); else genel();
 function basvuruBilgisi() {
@@ -446,6 +475,5 @@ document.getElementById('k-kopyala')?.addEventListener('click', async () => {
 </script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
-<script type="module" src="../assets/layout/layout.js"></script>
 </body>
 </html>

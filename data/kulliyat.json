@@ -21,7 +21,10 @@
         "144 SRD Büyü",
         "../araclar/buyuler/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Türkiye'de en kolay masa ve oyuncu bulmak isteyen, kahramanca fantezi ve dengeli sınıf gelişimi arayan gruplar.",
+    "ilkOturum": "İlk akşamda tüm kural kitabını okumak yerine 1. seviye hazır karakterle 2 saatlik tek oturumluk (one-shot) bir han-zindan akışıyla başla.",
+    "ucretsizBaslangic": "SRD 5.1/5.2 temel kuralları CC BY 4.0 ile ücretsiz; sitedeki Başlangıç Kiti, 12 Sınıf ve 144 Büyü araçları doğrudan açık."
   },
   {
     "id": "pathfinder-2e",
@@ -41,7 +44,10 @@
         "Açık Sistemler",
         "../araclar/sistemler/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Her turda 3 eylem ekonomisi, ±10 kritik kuralı ve sağlam matematiksel denge arayan taktik odaklı oyuncular.",
+    "ilkOturum": "1. seviyeden başla; üçüncü eylemini saldırmak yerine kalkan kaldırma, konum alma veya takım arkadaşına destek için kullan.",
+    "ucretsizBaslangic": "ORC açık lisansı sayesinde tüm sınıflar, büyüler ve canavarlar Archives of Nethys ve sitedeki PF2e yardımcısıyla yasal olarak ücretsiz."
   },
   {
     "id": "call-of-cthulhu",
@@ -61,7 +67,10 @@
         "İlan Panosu",
         "../araclar/pano/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Savaş yerine araştırma, ipucu toplama, kütüphane taraması ve Akıl Sağlığı gerilimi seven korku-gizem masaları.",
+    "ilkOturum": "d100 altında kal mantığını 2 dakikada anlat; ilk senaryoda küçük bir kasaba gizemi seç ve çatışmanın son çare olduğunu baştan söyle.",
+    "ucretsizBaslangic": "Chaosium'un ücretsiz Quick-Start Rules PDF'i ve 'The Haunting' başlangıç senaryosuyla sıfır maliyetle masaya kurulabilir."
   },
   {
     "id": "vampire-v5",
@@ -81,7 +90,10 @@
         "Karakter Geçmişi",
         "../araclar/gecmis/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Kılıç-büyü yerine şehir içi siyaset, klan entrikası, kişisel dram ve Açlık Zarları (Hunger Dice) gerilimi arayan hikâye masaları.",
+    "ilkOturum": "İlk gecede tüm klan tarihini anlatma; tek bir şehir bölgesi, 1–2 Açlık Zarı ve somut bir Maskeli Balo ikilemiyle aç.",
+    "ucretsizBaslangic": "Ticari temel kitap gerektirir; ancak hızlı karakter konseptleri için ücretsiz V5 başlangıç özetleri ve karakter kâğıtları erişilebilir."
   },
   {
     "id": "blades-in-the-dark",
@@ -101,7 +113,10 @@
         "Açık Sistemler",
         "../araclar/sistemler/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Saatlerce soygun planlamak yerine doğrudan aksiyona girmek ve gerektiğinde Geriye Dönüş (Flashback) ile plan kurmak isteyenler.",
+    "ilkOturum": "Çete tipini 10 dakikada seç ve ilk soygunun hemen kapısından başlat; İlerleme Saatlerini masanın ortasına çiz ki gerilim görünsün.",
+    "ucretsizBaslangic": "Blades in the Dark SRD (CC BY 3.0) internet üzerinden tamamen ücretsiz okunabilir ve kendi çete oyununu kurmaya yeter."
   },
   {
     "id": "fate-condensed",
@@ -121,7 +136,10 @@
         "Açık Sistemler",
         "../araclar/sistemler/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Kendi kurduğu evrende (bilimkurgu, Osmanlı, dedektiflik vb.) hızlı, sinematik ve Yön (Aspect) odaklı hikâye anlatmak isteyenler.",
+    "ilkOturum": "Herkes yalnızca 1 Yüksek Kavram ve 1 Sorun Yönü yazsın; ilk sahnede Fate Puanı harcatarak mekaniği 5 dakikada öğret.",
+    "ucretsizBaslangic": "Fate Condensed metni CC BY 3.0 ile tamamen ücretsiz; sitedeki Fate yardımcısıyla doğrudan masada kullanılabilir."
   },
   {
     "id": "cairn",
@@ -141,7 +159,10 @@
         "5 Odalı Zindan",
         "../araclar/bes-oda/"
       ]
-    ]
+    ],
+    "kimlerIcin": "20 sayfalık hafif kural, sınıfsız envanter tabanlı karakter ve eski okul (OSR) ölümcül keşif arayan masalar.",
+    "ilkOturum": "Karakteri 3 dakikada zarla çıkar, Yorgunluk yuvalarını çantada işaretle ve sitedeki 4 Türkçe Cairn senaryosundan biriyle hemen oyna.",
+    "ucretsizBaslangic": "Cairn 1e ve 2e metinleri CC BY-SA 4.0 ile tamamen ücretsiz; sitedeki Cairn aracı ve 4 çeviri kitapçık anında hazır."
   },
   {
     "id": "ironsworn",
@@ -161,7 +182,10 @@
         "Yolculuk Olayları",
         "../araclar/yolculuk/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Oyun yöneticisi olmadan tek başına (solo) veya 2 kişi eşli (co-op) olarak karanlık kuzey fantezisi oynamak isteyenler.",
+    "ilkOturum": "Demir Yeminini tek cümlede yaz, sitedeki Solo FRP aracını aç ve 20 dakikalık ilk sahneyi kâhin tablolarıyla ilerlet.",
+    "ucretsizBaslangic": "Ironsworn temel kural kitabı CC BY 4.0 ile PDF olarak tamamen ücretsiz indirilebilir."
   },
   {
     "id": "warhammer-frp",
@@ -181,7 +205,10 @@
         "Kasaba Üretici",
         "../araclar/kasaba/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Seçilmiş kahramanlar yerine fare avcısı, nöbetçi veya gezgin gibi sıradan karakterlerle çamurlu, acımasız karanlık fantezi sevenler.",
+    "ilkOturum": "Kariyerini rastgele zarla belirle; ilk oturumda küçük bir kasaba yolsuzluğu veya kanalizasyon göreviyle tonu oturt.",
+    "ucretsizBaslangic": "Ticari sistemdir; başlangıç için resmi Starter Set (Ubersreik) veya kısa d100 deneme oturumları önerilir."
   },
   {
     "id": "cyberpunk-red",
@@ -201,7 +228,10 @@
         "İlişki Ağı",
         "../araclar/iliski/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Yüksek teknoloji–düşük yaşam, sokak çeteleri, siber donanım bedeli (İnsanlık kaybı) ve stil odaklı aksiyon arayanlar.",
+    "ilkOturum": "İlk oturumda tek bir gece işi (kargo çalma veya rehine kurtarma) seç; netrunning kurallarını ikinci oturuma bırak.",
+    "ucretsizBaslangic": "R. Talsorian'ın ücretsiz 'Cyberpunk RED Easy Mode' başlangıç kitapçığı temel kuralları ve hazır karakterleri bedava sunar."
   },
   {
     "id": "shadowrun",
@@ -217,7 +247,10 @@
         "Kampanya Saatleri",
         "../araclar/kampanya/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Siberpunk şirket entrikalarını ejderhalar, büyücüler ve elflerle birleştiren detaylı d6 havuzlu planlama oyunlarını sevenler.",
+    "ilkOturum": "İlk görevde Matrix, Astral ve fiziksel çatışmayı aynı sahneye yığma; sade bir sızma işiyle temel d6 havuzunu oturt.",
+    "ucretsizBaslangic": "Ticari sistemdir; Catalyst Game Labs'in ücretsiz Quick-Start Rules kitapçığıyla temel akış denenebilir."
   },
   {
     "id": "traveller",
@@ -237,7 +270,10 @@
         "RP Masası (Uzay)",
         "../araclar/rp-masasi/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Yıldızlararası ticaret, gemi borcu ödeme, keşif ve karakterin geçmişini mini-oyunla yaratma keyfini arayan sert bilimkurgu masaları.",
+    "ilkOturum": "İlk oturumu tamamen 'Hayat Yolu' (Lifepath) karakter yaratımına ve gemi borcu belirlemeye ayır; hikâye kendiliğinden doğar.",
+    "ucretsizBaslangic": "Cepheus Engine SRD (Traveller açık türevi) ücretsiz erişilebilir; 2d6 temel mekaniği dakikalar içinde öğrenilir."
   },
   {
     "id": "mork-borg",
@@ -253,7 +289,10 @@
         "5 Odalı Zindan",
         "../araclar/bes-oda/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Ağır metal estetiği, kıyamet kehanetleri, 2 dakikada yaratılan kırılgan karakterler ve kara mizahlı karanlık fantezi arayanlar.",
+    "ilkOturum": "Karakterleri rastgele üretip ilk zindana sok; ölümcül tuzaklara gülerek yaklaşmak oyunun ruhunun parçasıdır.",
+    "ucretsizBaslangic": "Mörk Borg Bare Bones Edition (resimsiz metin sürümü) resmi sitesinden ücretsiz indirilebilir."
   },
   {
     "id": "savage-worlds",
@@ -269,7 +308,10 @@
         "Oturum Hazırlık",
         "../araclar/oturum/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Hızlı, sinematik ve patlayan zarlarla (Ace) her türde (western, pulp, fantezi, bilimkurgu) tempolu aksiyon isteyen gruplar.",
+    "ilkOturum": "İnisiyatif için normal iskambil destesi kullan ve oyunculara ilk turda Benny harcamayı teşvik et.",
+    "ucretsizBaslangic": "Pinnacle'ın ücretsiz 'Test Drive' başlangıç kitapçığı temel kuralları ve hazır bir tek oturumluk macerayı sunar."
   },
   {
     "id": "alien-rpg",
@@ -285,7 +327,10 @@
         "Güvenlik Araçları",
         "../araclar/baslangic/#guvenlik-rehber"
       ]
-    ]
+    ],
+    "kimlerIcin": "Uzay istasyonunda klaustrofobi, Stres Zarları yüzünden artan panik ve gizli şirket ajandalarıyla tek gecelik korku arayanlar.",
+    "ilkOturum": "Cinematic (Sinematik) modda 3 perdelik tek oturumluk senaryoyla başla; oyunculara gizli kişisel hedeflerini kâğıtla dağıt.",
+    "ucretsizBaslangic": "Ticari sistemdir; ancak Free League'in kısa başlangıç özetleri ve Year Zero Engine SRD (CC BY 4.0) ücretsizdir."
   },
   {
     "id": "symbaroum",
@@ -295,7 +340,7 @@
     "zorluk": "Orta",
     "acikLisans": false,
     "yil": "2014",
-    "ozet": "Kadim ve lanetli Davokar ormanının sınırında hazine avı, yozlaşma ve doğa ruhlarıyla gerilim dolu İsveç FRP'si.",
+    "ozet": "Karanlık ve lanetli Davokar ormanının sınırında hazine avı, yozlaşma ve doğa ruhlarıyla gerilim dolu İsveç FRP'si.",
     "araclar": [
       [
         "Orman Bestiyeri",
@@ -305,7 +350,10 @@
         "Yolculuk Olayları",
         "../araclar/yolculuk/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Davokar Ormanı'nın karanlık kalıntıları, yozlaşma (Corruption) bedeli olan büyüler ve yalnızca oyuncuların zar attığı akıcı sistem arayanlar.",
+    "ilkOturum": "Oyuncular hem saldırı hem savunma zarını attığı için GM olarak yalnızca sahne gerilimine odaklan; ilk seferde yozlaşma sınırını hissettir.",
+    "ucretsizBaslangic": "Ticari sistemdir; Free League'in kısa başlangıç macerası 'The Promised Land' yeni gruplar için en temiz giriş kapısıdır."
   },
   {
     "id": "shadowdark",
@@ -325,7 +373,10 @@
         "Cairn Üretici",
         "../araclar/cairn/"
       ]
-    ]
+    ],
+    "kimlerIcin": "5e'nin modern sadeliğini eski okul zindan keşfiyle birleştiren, gerçek zamanlı 1 saatlik meşale sayacıyla gerilim kuran masalar.",
+    "ilkOturum": "Masaya gerçek bir 60 dakikalık zamanlayıcı koy; meşale söndüğünde karanlığın ne kadar tehlikeli olduğunu ilk odada hissettir.",
+    "ucretsizBaslangic": "Shadowdark Quickstart Set (oyuncu + GM kitapçığı ve zindan) resmi sitesinden tamamen ücretsiz indirilebilir."
   },
   {
     "id": "dungeon-world",
@@ -345,7 +396,10 @@
         "Kanca Üretici",
         "../araclar/kanca/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Taktiksel kare harita yerine sohbet akışıyla ilerleyen, 2d6 kısmi başarılarla hikâyeyi anında dallandıran fantezi masaları.",
+    "ilkOturum": "Haritayı boş bırakıp ilk oturumda oyunculara sorular sor ('Bu köyün surlarını kim yıktı?'); dünyayı birlikte kur.",
+    "ucretsizBaslangic": "Dungeon World metni CC BY 3.0 açık lisanslıdır; tüm sınıf kâğıtları ve kurallar ücretsiz erişilebilir."
   },
   {
     "id": "gurps",
@@ -361,7 +415,10 @@
         "Kurgusal Takvim",
         "../araclar/takvim/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Gerçekçi fizik, tarihsel tutarlılık ve puan tabanlı sınırsız karakter inşası isteyen deneyimli kural meraklıları.",
+    "ilkOturum": "Tüm ek kitapları açma; yalnızca GURPS Lite'taki 32 sayfalık çekirdek kurallarla tek bir tür seçip başla.",
+    "ucretsizBaslangic": "GURPS Lite (32 sayfalık temel kural PDF'i) Steve Jackson Games sitesinden ücretsiz indirilebilir."
   },
   {
     "id": "starfinder",
@@ -381,7 +438,10 @@
         "İsim Üretici (Bilimkurgu)",
         "../araclar/isim/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Uzay gemisi savaşları, sibernetik büyü ve bilim-fantezi evreninde zengin sınıf seçenekleri arayan taktiksel gruplar.",
+    "ilkOturum": "İlk oturumda uzay gemisi savaşını kısa tutup ekip rollerini (pilot, mühendis, topçu) tek bir kaçış sahnesinde tanıt.",
+    "ucretsizBaslangic": "Starfinder SRD ve yeni 2e kuralları ORC/OGL kapsamında Archives of Nethys üzerinden ücretsiz okunabilir."
   },
   {
     "id": "werewolf-wta",
@@ -397,7 +457,10 @@
         "Türk ve Anadolu Bestiyeri",
         "../bestiyer/mitoloji/turk/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Doğa, öfke (Rage), sürü bağları ve modern dünyada ruhlar âlemiyle (Umbra) çatışma üzerine sert aksiyon-dram arayanlar.",
+    "ilkOturum": "Sürünün ortak totemini ve koruduğu bölgeyi ilk oturumda netleştir; Öfke zarlarının hem güç hem risk olduğunu vurgula.",
+    "ucretsizBaslangic": "Ticari sistemdir; karakter yaratımı ve temel kavramlar için resmi World of Darkness özet sayfalarından yararlanılabilir."
   },
   {
     "id": "mage-mta",
@@ -413,7 +476,10 @@
         "Evren Kitapçığı",
         "../araclar/evren/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Gerçekliği iradeyle büken serbest büyü sistemi (9 Küre), felsefi çatışmalar ve Paradoks bedeli seven yaratıcı masalar.",
+    "ilkOturum": "İlk oturumda 2–3 temel Küre ile sınırla; oyuncuların büyülerini 'nasıl gerçekçi göstereceklerini' tarif etmelerini iste.",
+    "ucretsizBaslangic": "Ticari sistemdir; başlamadan önce Paradoks ve 9 Küre özet kartları hazırlamak ilk masayı büyük ölçüde rahatlatır."
   },
   {
     "id": "baldurs-gate-3",
@@ -437,7 +503,10 @@
         "FRP Nedir?",
         "../araclar/frp-nedir/"
       ]
-    ]
+    ],
+    "kimlerIcin": "D&D 5e kurallarını sinematik diyaloglar, çevre etkileşimi ve 4 kişilik eşli (co-op) özgürlükle deneyimlemek isteyenler.",
+    "ilkOturum": "CRPG'ye ilk kez giriyorsan Kâşif zorluğuyla başla; savaş dışında konuşma, gizlilik ve çevre tuzaklarını kullanmaktan çekinme.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; D&D 5e kurallarını önceden ücretsiz denemek için sitedeki Başlangıç Kiti ve 12 Sınıf rehberine bakabilirsin."
   },
   {
     "id": "disco-elysium",
@@ -457,7 +526,10 @@
         "Fate Hazırlayıcı",
         "../araclar/fate/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Savaş olmadan, 24 farklı iç ses, politik-felsefi diyaloglar ve kusurlu bir dedektifin zihniyle hikâye yaşamak isteyenler.",
+    "ilkOturum": "Mükemmel istatistik kurmaya çalışma; başarısız zar atışları çoğu zaman oyunun en komik ve unutulmaz sahnelerini açar.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; benzer diyalog-araştırma hissini masaüstünde ücretsiz denemek için Fate Condensed veya Call of Cthulhu Quick-Start önerilir."
   },
   {
     "id": "planescape-torment",
@@ -473,7 +545,10 @@
         "Terimler Sözlüğü",
         "../araclar/sozluk/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Ölümsüz bir karakterin kimliğini aradığı, yoğun edebi metinli ve felsefi sorularla örülü kült CRPG arayanlar.",
+    "ilkOturum": "Bilgelik, Zekâ ve Karizma puanlarını yüksek tut; oyunun en güçlü çözümleri kılıçta değil gizli diyalog seçeneklerindedir.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; benzer tuhaf düzlem atmosferi için masaüstünde Cairn veya Fate ile ücretsiz evren kurulabilir."
   },
   {
     "id": "divinity-os2",
@@ -489,7 +564,10 @@
         "Karşılaşma Hesaplayıcı",
         "../araclar/karsilasma/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Su-elektrik, yağ-ateş gibi elemental kombolar ve tamamen serbest görev çözümü arayan sıra tabanlı taktik severler.",
+    "ilkOturum": "Fort Joy adasından kaçmanın tek yolu yok; yan görevlerle ekipman topla ve yüzey elementlerini birleştirmeyi öğren.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; taktiksel masaüstü alternatifi olarak Pathfinder 2e kuralları ücretsiz erişilebilir."
   },
   {
     "id": "fallout-new-vegas",
@@ -505,7 +583,10 @@
         "İlişki ve Fraksiyon Matrisi",
         "../araclar/iliski/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Her görevin diplomasi, gizlilik, bilim veya çatışmayla çözülebildiği, fraksiyon seçimlerinin sonu değiştirdiği CRPG severler.",
+    "ilkOturum": "Konuşma (Speech) veya Bilim becerisine yatırım yap; Mojave'deki en akılda kalıcı anlar tek kurşun sıkmadan çözülür.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; benzer kıyamet sonrası fraksiyon oyununu masaüstünde ücretsiz Fate Condensed ile kurabilirsin."
   },
   {
     "id": "morrowind",
@@ -525,7 +606,10 @@
         "Yolculuk Olayları",
         "../araclar/yolculuk/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Görev oku olmadan harita, yol tabelası ve günlük okuyarak yabancı bir adayı keşfetmek isteyen sabırlı oyuncular.",
+    "ilkOturum": "Yorgunluk (Fatigue) çubuğu boşken saldırı ve büyü şansın düşer; yürüyüş temposunu koru ve NPC yön tariflerini not al.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; OpenMW açık kaynak motoruyla modern sistemlerde sorunsuz çalışır (orijinal oyun dosyaları gerekir)."
   },
   {
     "id": "skyrim",
@@ -545,7 +629,10 @@
         "Başlangıç Kiti",
         "../araclar/baslangic/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Ana görevi bir kenara bırakıp kendi yolunu çizebildiği, keşif ve atmosfer odaklı açık dünya fantezisi arayanlar.",
+    "ilkOturum": "İlk saatte haritadaki işaretlere takılma; yolda karşına çıkan bir mağaraya ya da kasabaya sapmak oyunun asıl keyfidir.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; Skyrim'deki lonca ve keşif hissini masaüstünde ücretsiz Cairn veya D&D 5e SRD ile yaşayabilirsin."
   },
   {
     "id": "witcher-3",
@@ -565,7 +652,10 @@
         "Han İlan Panosu",
         "../araclar/pano/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Slav folklorundan beslenen canavar kontratları, gri ahlaki kararlar ve roman derinliğinde yan görevler arayanlar.",
+    "ilkOturum": "Kontrata gitmeden önce bestiyerden yaratığın zayıflığını oku; hazırlık hem atmosferi hem savaş temposunu güçlendirir.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; benzer folklorik av senaryoları için sitedeki 237 varlıklı Bestiyer tamamen ücretsizdir."
   },
   {
     "id": "dragon-age-origins",
@@ -581,7 +671,10 @@
         "Karakter Geçmişi",
         "../araclar/gecmis/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Seçtiğin kökenin (Origin) oyunun ilk saatlerini ve dünyanın tepkisini değiştirdiği, taktiksel ekip yönetimli karanlık fantezi severler.",
+    "ilkOturum": "Duraklat-ve-oyna (RTwP) taktik slotlarını ayarla; kamp alanında yoldaşlarınla her büyük görev sonrası sohbet et.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; benzer karanlık fantezi ekip atmosferini masaüstünde ücretsiz Ironsworn veya Cairn ile kurabilirsin."
   },
   {
     "id": "mass-effect",
@@ -597,7 +690,10 @@
         "İlişki Ağı",
         "../araclar/iliski/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Üç oyun boyunca taşınan kararlar, unutulmaz mürettebat bağları ve uzay operası sinematiği arayan oyuncular.",
+    "ilkOturum": "İlk oyunda tüm yan gezegenlere sapmak yerine ana hikâye ve mürettebat görevlerine odaklan; kararların 2. ve 3. oyuna taşınır.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; benzer uzay mürettebatı oyununu masaüstünde ücretsiz Cepheus Engine / Fate ile deneyebilirsin."
   },
   {
     "id": "pillars-of-eternity",
@@ -613,7 +709,10 @@
         "Evren Kitapçığı",
         "../araclar/evren/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Baldur's Gate geleneğini derin dünya inşası, ruh felsefesi ve zengin sınıf mekanikleriyle sürdüren klasik CRPG severler.",
+    "ilkOturum": "İlk saatlerde sarı isimlikli destekçi NPC'lerin uzun metinlerine takılma; ana görev ve yoldaş diyaloglarına odaklan.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; benzer derin masaüstü taktiği için Pathfinder 2e SRD ücretsiz erişilebilir."
   },
   {
     "id": "pathfinder-wotr",
@@ -633,7 +732,10 @@
         "Seviye Atlama",
         "../araclar/seviye/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Yüzlerce sınıf/alt sınıf kombinasyonu, Mitik Yollar ve destansı bir haçlı seferi ölçeği arayan karakter kurma tutkunları.",
+    "ilkOturum": "İlk oynayışta Normal veya Hikâye zorluğuyla başla; sıra tabanlı ve gerçek zamanlı mod arasında tek tuşla geçiş yap.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; temel Pathfinder kurallarını ücretsiz incelemek için sitedeki PF2e rehberine göz atabilirsin."
   },
   {
     "id": "elden-ring",
@@ -649,7 +751,10 @@
         "178 Varlık Bestiyer",
         "../bestiyer/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Harita işaretçisi olmadan merakla keşfetmek, zorlu boss savaşlarından öğrenmek ve karanlık fantezi atmosferi yaşamak isteyenler.",
+    "ilkOturum": "İlk büyük düşmanda takılırsan güneydeki Ağlayan Yarımada'yı keşfedip seviye ve ekipman topla; geri dönmek oyunun parçasıdır.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; benzer acımasız keşif hissini masaüstünde ücretsiz Cairn veya Shadowdark Quickstart ile kurabilirsin."
   },
   {
     "id": "chrono-trigger",
@@ -665,7 +770,10 @@
         "Kurgusal Takvim",
         "../araclar/takvim/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Gereksiz uzatmalar olmadan sıkı tempolu, zaman yolculuklu, çoklu sonlu ve takım kombolu klasik JRPG deneyimi arayanlar.",
+    "ilkOturum": "Farklı dönemlerde yaptığın küçük iyiliklerin gelecekteki haritayı nasıl değiştirdiğini takip et; her karakterin ikili tekniğini dene.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; zaman yolculuğu temalı kısa masaüstü senaryoları için sitedeki Fate veya Senaryolar araçları ücretsizdir."
   },
   {
     "id": "persona-5",
@@ -681,7 +789,10 @@
         "Japon (Yokai) Bestiyeri",
         "../bestiyer/mitoloji/japon-yokai/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Gündüz okul/sosyal bağ yönetimi ile gece stilize sıra tabanlı zindan keşfini birleştiren uzun soluklu JRPG severler.",
+    "ilkOturum": "Zindanları son güne bırakma; erken bitirip kalan günleri Confidant bağlarına ve sosyal istatistiklere ayır.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; sosyal bağ + gizem mekaniğini masaüstünde ücretsiz Fate Condensed ile kolayca uyarlayabilirsin."
   },
   {
     "id": "final-fantasy-6",
@@ -697,7 +808,10 @@
         "Karakter Geçmişi",
         "../araclar/gecmis/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Tek bir ana kahraman yerine geniş bir karakter kadrosunun ortak dramını ve unutulmaz müziklerini yaşamak isteyenler.",
+    "ilkOturum": "Her karakterin kendine özgü özel komutu (Blitz, Tools, Steal) vardır; ekibi dengeli döndürerek tüm hikâyeleri gör.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; geniş karakter kadrolu fantezi kampanyaları için sitedeki Kampanya ve İlişki Ağı araçları ücretsizdir."
   },
   {
     "id": "gothic",
@@ -713,7 +827,10 @@
         "NPC Üretici",
         "../araclar/npc/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Oyuncuyu elinden tutmayan, kamp hiyerarşisi içinde sıfırdan saygı kazanarak yükselinen sert Avrupa RPG'si arayanlar.",
+    "ilkOturum": "Başlangıçta yoldan sapıp güçlü canavarlara dalma; önce Eski Kamp'taki küçük işlerle zırh ve yakın dövüş eğitimi al.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; benzer sıfırdan hayatta kalma atmosferini masaüstünde ücretsiz Cairn ile kurabilirsin."
   },
   {
     "id": "mount-and-blade",
@@ -737,7 +854,10 @@
         "Türk ve Anadolu Bestiyeri",
         "../bestiyer/mitoloji/turk/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Çizgisel görev olmadan kendi klanını, tüccar kervanını veya krallığını kurup meydan savaşlarına katılmak isteyenler.",
+    "ilkOturum": "İlk saatlerde turnuvalar ve kervan korumalarıyla küçük bir süvari bölüğü kur; hemen bir krallığa bağlılık yemini etme.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; kendi feodal devlet hikâyeni yazılı RP'ye taşımak için sitedeki RP Masası ve Bölge Defteri ücretsizdir."
   },
   {
     "id": "kingdom-come",
@@ -757,7 +877,10 @@
         "Yolculuk Olayları",
         "../araclar/yolculuk/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Büyü ve ejderha olmadan 15. yüzyıl Bohemya'sında okuma-yazma, simya ve tarihsel kılıç dövüşü öğrenmek isteyenler.",
+    "ilkOturum": "Kaptan Bernard ile antrenman yapmadan gerçek çatışmaya girme; oyunda karakterinle birlikte senin de becerin gelişir.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; tarihsel düşük-fantezi masaüstü oturumları için sitedeki Takvim, Kasaba ve Dükkan araçları ücretsizdir."
   },
   {
     "id": "kotor",
@@ -773,7 +896,10 @@
         "12 SRD Sınıf",
         "../araclar/siniflar/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Aydınlık ve karanlık taraf seçimleri, ekip diyalogları ve unutulmaz bir hikâye kırılmasıyla Star Wars evrenine girmek isteyenler.",
+    "ilkOturum": "Taris gezegeninde seviye atlamayı biraz tutup Jedi eğitimine saklamak klasik bir taktiktir; yoldaşlarla gemide sık konuş.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; benzer bilimkurgu ekip macerası için ücretsiz Cepheus Engine veya Starfinder SRD kullanılabilir."
   },
   {
     "id": "baldurs-gate-1-2",
@@ -793,7 +919,10 @@
         "50 SRD Ekipman",
         "../araclar/ekipman/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Unutulmuş Diyarlar'da 1. seviye kırılgan bir maceracıdan efsanevi güce uzanan klasik izometrik D&D yolculuğu arayanlar.",
+    "ilkOturum": "İlk oyunda menzilli silahlar ve uyku (Sleep) büyüsü hayat kurtarır; sık sık hızlı kayıt al ve duraklatmayı bol kullan.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; D&D temel mantığını ücretsiz kavramak için sitedeki Başlangıç Kiti ve İlk Oyun simülatörü hazırdır."
   },
   {
     "id": "fallout-1-2",
@@ -809,7 +938,10 @@
         "Kanca Üretici",
         "../araclar/kanca/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Kara mizah, acımasız çorak toprak atmosferi ve zekâsı düşük/yüksek karaktere göre bile değişen tepkisel dünya arayanlar.",
+    "ilkOturum": "Çeviklik (Agility) puanını yüksek tut ki savaşta daha fazla Eylem Puanın olsun; zaman sınırını (su çipi) gözden kaçırma.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; kıyamet sonrası keşif senaryoları için sitedeki Rastgele Kanca ve Kriz araçları ücretsizdir."
   },
   {
     "id": "neverwinter-nights",
@@ -829,7 +961,10 @@
         "NPC Üretici",
         "../araclar/npc/"
       ]
-    ]
+    ],
+    "kimlerIcin": "D&D 3e kurallarıyla kendi modüllerini yapmak, özel sunucularda kalıcı dünyalarda rol yapmak ve topluluk hikâyeleri oynamak isteyenler.",
+    "ilkOturum": "Ana hikâyeden sonra topluluk yapımı modüllere veya Türkçe/uluslararası rol yapma sunucularına göz at.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; masaüstü/metin tabanlı kalıcı dünya kurmak için sitedeki Evren ve Bölge Defteri ücretsizdir."
   },
   {
     "id": "arcanum",
@@ -845,7 +980,10 @@
         "Dükkân Üretici",
         "../araclar/dukkan/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Sanayi devrimi buhar teknolojisi ile büyü arasındaki çatışmayı derin karakter yaratımıyla keşfetmek isteyen klasik CRPG severler.",
+    "ilkOturum": "Teknoloji ve büyü birbirini bozar; karakterini baştan bir tarafa odakla ve topluluk yamasını (UAP) kurmayı unutma.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; steampunk-fantezi masaüstü evreni için ücretsiz Fate Condensed mükemmel bir başlangıçtır."
   },
   {
     "id": "vtm-bloodlines",
@@ -861,7 +999,10 @@
         "İlişki Ağı",
         "../araclar/iliski/"
       ]
-    ]
+    ],
+    "kimlerIcin": "2000'ler Los Angeles gecelerinde klanına göre tamamen değişen diyaloglar (özellikle Malkavian ve Nosferatu) ve gotik atmosfer arayanlar.",
+    "ilkOturum": "İlk oynayışta Toreador, Ventrue veya Brujah seç; Malkavian'ı ikinci tura sakla ve Unofficial Patch ile oyna.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; gotik gece entrikasını masaüstüne taşımak için sitedeki İlişki Ağı ve Gizem araçları ücretsizdir."
   },
   {
     "id": "cyberpunk-2077",
@@ -877,7 +1018,10 @@
         "İsim Üretici",
         "../araclar/isim/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Night City'nin neon sokaklarında birinci şahıs aksiyon, netrunner sızması ve duygusal karakter hikâyeleri arayanlar.",
+    "ilkOturum": "Ana görevde acele etme; büyük yan hikâye zincirleri (Judy, Panam, River, Johnny) oyunun en güçlü sahnelerini ve sonlarını açar.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; aynı evreni masaüstünde ücretsiz denemek için 'Cyberpunk RED Easy Mode' PDF'i indirilebilir."
   },
   {
     "id": "dark-souls",
@@ -893,7 +1037,10 @@
         "5 Odalı Zindan",
         "../araclar/bes-oda/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Birbirine kestirmelerle bağlanan kusursuz bölüm tasarımı, çevresel hikâye anlatımı ve sabır ödüllendiren dövüş arayanlar.",
+    "ilkOturum": "Mezarlıktaki iskeletlere hemen dalma, yukarıdaki Undead Burg yoluna git; eşya açıklamalarını okumak hikâyenin anahtarıdır.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; benzer karanlık zindan tasarımını masaüstünde ücretsiz Cairn ve 5 Oda Zindan aracıyla kurabilirsin."
   },
   {
     "id": "final-fantasy-7",
@@ -909,7 +1056,10 @@
         "Karakter Geçmişi",
         "../araclar/gecmis/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Materia büyü kombinasyonları, şirket distopyası ve JRPG tarihinin en ikonik anlatılarından birini deneyimlemek isteyenler.",
+    "ilkOturum": "Materia yuvalarını (bağlı çiftleri) akıllı eşleştir; örneğin All + Restore kombinasyonu ilk saatlerden itibaren ekibi taşır.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; eko-distopya fantezi masaüstü kampanyası için ücretsiz Fate Condensed ile hemen başlanabilir."
   },
   {
     "id": "undertale",
@@ -925,7 +1075,10 @@
         "Başlangıç Kiti",
         "../araclar/baslangic/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Her canavarla savaşmak yerine konuşarak, şakalaşarak veya bağışlayarak ilerleyebildiğin, seçimlerini hatırlayan özgün bir RPG arayanlar.",
+    "ilkOturum": "Hiç rehber okumadan ilk turu içgüdünle oyna; oyunun gerçek sürprizleri kendi kararlarının sonuçlarında saklıdır.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; çatışmasız çözüm odaklı masaüstü oyunları için sitedeki İlk Oyun simülatörü ücretsizdir."
   },
   {
     "id": "pentiment",
@@ -945,7 +1098,10 @@
         "Han İlan Panosu",
         "../araclar/pano/"
       ]
-    ]
+    ],
+    "kimlerIcin": "16. yüzyıl Bavyera manastırında el yazması estetiğiyle cinayet çözmek, tarihsel arka plan seçimleriyle sohbetleri şekillendirmek isteyenler.",
+    "ilkOturum": "Her eylem zaman dilimi harcar ve her ipucuna yetişemezsin; içgüdüne güven ve seçtiğin geçmişin açtığı diyalogların tadını çıkar.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; benzer tarihsel gizem kurmak için sitedeki Gizem Üretici ve İlişki Ağı araçları ücretsizdir."
   },
   {
     "id": "kenshi",
@@ -965,7 +1121,10 @@
         "Bölge Defteri",
         "../araclar/bolge-defteri/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Seçilmiş kahraman olmadan, dayak yiyerek güçlendiğin, kendi üssünü kurup ticaret veya yağma yaptığın acımasız sandbox severler.",
+    "ilkOturum": "İlk savaşlarda yenilip hayatta kalmak Dayanıklılık (Toughness) kazandırır; başlangıçta şehir muhafızlarına yakın kal.",
+    "ucretsizBaslangic": "Ticari dijital oyundur; benzer acımasız açık uçlu keşif için masaüstünde ücretsiz Ironsworn veya Cairn önerilir."
   },
   {
     "id": "ulke-rp",
@@ -989,7 +1148,10 @@
         "Bölge Defteri",
         "../araclar/bolge-defteri/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Diplomasi, harita stratejisi, ekonomi ve tarihsel ya da kurgusal devlet yönetimini yazarak oynamak isteyen topluluklar.",
+    "ilkOturum": "Başlamadan önce 24–48 saatlik net tur süresi, basit bütçe/ordu kuralları ve hakem (GM) yetkilerini tek sayfada sabitle.",
+    "ucretsizBaslangic": "Tamamen ücretsiz bir rol yapma biçimidir; sitedeki Bölge Defteri, Takvim ve İlişki Ağı araçları doğrudan bunun için tasarlandı."
   },
   {
     "id": "edebi-rp",
@@ -1013,7 +1175,10 @@
         "Karakter Geçmişi",
         "../araclar/gecmis/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Zar ve ağır istatistik yerine betimleme, diyalog, karakter psikolojisi ve ortak öykü yazımı odaklı oyuncular.",
+    "ilkOturum": "Partnerinle sahne sınırlarını, yanıt sıklığını ve karakterlerin birbiriyle ne kadar kontrol yetkisi olduğunu baştan konuş.",
+    "ucretsizBaslangic": "Tamamen ücretsizdir; sitedeki Yazılı RP aracı, İsim Üretici ve Tasvir Üretici ile hemen başlanabilir."
   },
   {
     "id": "sunucu-rp",
@@ -1037,7 +1202,10 @@
         "Discord Şablonu",
         "../araclar/discord-sablon/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Sesli ve yazılı kurallı rol yapma sunucularında karakter mesleği, şehir ekonomisi ve uzun soluklu topluluk hikâyesi arayanlar.",
+    "ilkOturum": "Kazanma odaklı (powergaming) davranma; diğer oyunculara sahne açmak ve kayıpları rol içinde oynamak seni öne çıkarır.",
+    "ucretsizBaslangic": "Oyun içi istemci dışında rehberlik ve karakter hazırlığı tamamen ücretsizdir; sitedeki Sunucu RP ve Geçmiş araçları hazırdır."
   },
   {
     "id": "forum-rp",
@@ -1057,7 +1225,10 @@
         "Kurgusal Takvim",
         "../araclar/takvim/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Uzun paragraflı, eşzamansız ve kalıcı arşiv bırakan klasik forum hikâyelerinde kendi temposunda yazmak isteyenler.",
+    "ilkOturum": "Kısa ve net bir karakter formuyla başla; aktif bir başlığa dahil olup ilk 2–3 gönderide karakterinin sesini oturt.",
+    "ucretsizBaslangic": "Tamamen ücretsizdir; sitedeki Yazılı RP, Defter ve Evren araçlarıyla forum kampanyanı düzenli tutabilirsin."
   },
   {
     "id": "tyov",
@@ -1073,7 +1244,10 @@
         "Solo FRP Rehberi",
         "../araclar/solo/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Tek başına, yalnızca bir defter ve zarla yüzyıllar süren hüzünlü ve unutulmaz bir vampir günlüğü yazmak isteyenler.",
+    "ilkOturum": "Her oturumda 3–4 kayıt yazıp bırak; yeni anılar kazandıkça eskilerini silmek zorunda kalmanın ağırlığını aceleye getirme.",
+    "ucretsizBaslangic": "Ticari indie oyundur; ancak benzer solo günlük akışını ücretsiz denemek için sitedeki Solo FRP aracını hemen açabilirsin."
   },
   {
     "id": "salon-larp",
@@ -1093,7 +1267,10 @@
         "İlişki Ağı",
         "../araclar/iliski/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Büyük kostüm bütçesi olmadan tek bir odada 6–15 kişiyle cinayet gizemi, balo entrikası veya kriz diplomasi oynamak isteyenler.",
+    "ilkOturum": "2–3 saatlik kısa bir senaryo seç, her oyuncuya 1 sayfalık karakter brifingi + 2 gizli hedef ver ve güvenlik işaretini baştan anlat.",
+    "ucretsizBaslangic": "Açık kaynaklı birçok salon LARP senaryosu ücretsizdir; sitedeki Güvenlik Araçları ve İlişki Ağı hazırlığı kolaylaştırır."
   },
   {
     "id": "nordic-larp",
@@ -1109,7 +1286,10 @@
         "Başlangıç Kiti & Güvenlik",
         "../araclar/baslangic/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Kazanma-kaybetme yerine derin duygusal deneyim, ortak sahne kurma ve oyun sonrası paylaşım (debrief) odaklı canlı rol yapma sevenler.",
+    "ilkOturum": "Oyun öncesi atölye (workshop) ve oyun sonrası değerlendirme (debrief) sürelerini kesinlikle atlama; güvenli alan deneyimi derinleştirir.",
+    "ucretsizBaslangic": "Nordic LARP tasarım rehberleri ve birçok kısa oda senaryosu Nordic Larp Wiki üzerinden ücretsiz erişilebilir."
   },
   {
     "id": "gta-rp-fivem",
@@ -1133,6 +1313,9 @@
         "FRP Nedir?",
         "../araclar/frp-nedir/"
       ]
-    ]
+    ],
+    "kimlerIcin": "Los Santos sokaklarında sesli rol yaparak polis, sağlıkçı, esnaf veya suç örgütü üyesi olarak canlı şehir hikâyesi yaşamak isteyenler.",
+    "ilkOturum": "Başvuru yapmadan önce sunucu kurallarını (RDM, VDM, FailRP) oku ve karakterine abartısız, gelişime açık bir geçmiş yaz.",
+    "ucretsizBaslangic": "FiveM istemcisi ücretsizdir (yasal GTA V lisansı gerekir); karakter hazırlığı için sitedeki Sunucu RP rehberi ücretsizdir."
   }
 ]

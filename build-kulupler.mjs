@@ -99,12 +99,18 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
           <h1 id="h">FRP kulüpleri haritası</h1>
           <p class="t-lead">Türkiye'deki FRP kulüplerini il il bul. Bir il seç, oradaki kulüpleri gör. Kulübün haritada yoksa ekle.</p>
         </div>
-        <div class="span-8" style="position:sticky;top:88px;">
+        <style>
+          .harita-kutu { position: sticky; top: 88px; }
+          @media (max-width: 860px) { .harita-kutu { position: static; } }
+        </style>
+        <div class="span-8 harita-kutu">
           <svg class="tr-harita" id="tr-harita" viewBox="${harita.viewBox}" role="group" aria-label="Türkiye il haritası. Bir il seç.">
 ${yollar}
           </svg>
         </div>
         <div class="span-4">
+          <div class="field" style="margin-bottom: var(--s-3);"><label for="harita-ara">Kulüp, ilçe veya sistem ara</label>
+            <input id="harita-ara" type="search" autocomplete="off" placeholder="Örn. İstanbul, D&D, kafe, ODTÜ"></div>
           <div class="field" style="margin-bottom: var(--s-3);"><label for="harita-il">İle göre hızlı seç</label>
             <select id="harita-il"><option value="">Tüm Türkiye</option>${ilSecenekleri}</select></div>
           <div class="field" style="margin-bottom: var(--s-3);"><label for="harita-tur">Kulüp türüne göre süz</label>
@@ -200,7 +206,21 @@ const panel = document.getElementById('il-panel');
 const ilSecici = document.getElementById('harita-il');
 const turSecici = document.getElementById('harita-tur');
 const yeniSecici = document.getElementById('harita-yeni');
-const suzVeri = () => veri.filter((k) => (!turSecici?.value || k.tur === turSecici.value) && (!yeniSecici?.checked || k.yeniOyuncu));
+const araSecici = document.getElementById('harita-ara');
+const katla = (s) => String(s || '').toLocaleLowerCase('tr').trim();
+const ilAdMap = new Map(yollar.map((p) => [Number(p.dataset.plaka), p.dataset.ad || '']));
+const suzVeri = () => {
+  const q = katla(araSecici?.value);
+  return veri.filter((k) => {
+    if (turSecici?.value && k.tur !== turSecici.value) return false;
+    if (yeniSecici?.checked && !k.yeniOyuncu) return false;
+    if (q) {
+      const hay = katla([k.ad, k.ilce, k.tur, k.aciklama, ilAdMap.get(k.il), ...(k.oyunlar || [])].join(' '));
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+};
 let seciliPlaka = null;
 function boya() {
   const s = new Map();
@@ -299,6 +319,15 @@ if (ilSecici) ilSecici.addEventListener('change', () => {
 const yenile = () => { if (seciliPlaka) sec(seciliPlaka); else genel(); };
 turSecici?.addEventListener('change', yenile);
 yeniSecici?.addEventListener('change', yenile);
+araSecici?.addEventListener('input', () => {
+  const q = katla(araSecici.value);
+  if (!q) { yenile(); return; }
+  const aktif = suzVeri();
+  boya();
+  panel.innerHTML = aktif.length
+    ? '<p class="statblock__name">' + aktif.length + ' eşleşme</p>' + aktif.slice(0, 12).map(kart).join('')
+    : '<p class="statblock__name">Eşleşen kulüp yok</p><p>Aramayı temizleyebilir ya da kulübünü ekleyebilirsin.</p>';
+});
 const m = location.hash.match(/il=(\\d+)/);
 if (m && yollar.some((p) => p.dataset.plaka === m[1])) sec(Number(m[1])); else genel();
 function basvuruBilgisi() {
