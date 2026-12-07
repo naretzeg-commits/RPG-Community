@@ -319,3 +319,111 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
   [data-m-loop] * { animation-duration: var(--m-cycle) !important; animation-iteration-count: infinite !important;
                     animation-delay: calc(-1 * var(--m-still) * var(--m-cycle)) !important; animation-play-state: paused !important; }
 }
+
+/* ================================================================ RPG Community Motion Language v2 (60fps GPU-only: transform & opacity) */
+:root {
+  --m-spring: cubic-bezier(.22, 1, .36, 1);
+  --m-snap: cubic-bezier(.2, .85, .25, 1);
+  --m-elev-dark: 0 10px 28px -12px rgba(0, 0, 0, .62), 0 2px 6px rgba(0, 0, 0, .35);
+  --m-elev-light: 0 10px 26px -12px rgba(20, 18, 15, .18), 0 2px 6px rgba(20, 18, 15, .08);
+}
+
+/* ---------------------------------------------------------------- tactile hover depth (fine pointer only) */
+html:not([data-motion="off"]) :is(.varlik-kart, .kul-kart, .mit-kart, .secenek, .vitrin-kart, .gv-kart, .hizli-kart, .pr-kart, .yenilik, .canta-blok, #katalog .rows > li) {
+  transition: transform var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease), box-shadow var(--m-out) var(--m-ease), background-color var(--m-out) var(--m-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-motion="off"]) :is(.varlik-kart, .kul-kart, .mit-kart, .secenek, .vitrin-kart, .gv-kart, .hizli-kart, .yenilik, #katalog .rows > li):hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--p-accent, #e4002b) 72%, transparent);
+    box-shadow: var(--m-elev-dark);
+    transition-duration: 180ms;
+  }
+  html.acik-tema:not([data-motion="off"]) :is(.varlik-kart, .kul-kart, .mit-kart, .secenek, .vitrin-kart, .gv-kart, .hizli-kart, .yenilik, #katalog .rows > li):hover {
+    box-shadow: var(--m-elev-light);
+  }
+  html:not([data-motion="off"]) :is(.varlik-kart, .kul-kart, .mit-kart, .secenek, .vitrin-kart, .gv-kart, .yenilik):active {
+    transform: translateY(-1px) scale(.99);
+    transition-duration: var(--m-press);
+  }
+}
+
+/* ---------------------------------------------------------------- spell / details unfurl (GPU-only) */
+@keyframes mUnfurl {
+  from { opacity: 0; transform: translateY(-6px) scale(.99); }
+  to   { opacity: 1; transform: none; }
+}
+html:not([data-motion="off"]) :is(.rehber-detay[open] > .rehber-detay__ic, .bestiyer-akordeon details[open] > .ak-ic, .arac-kart[open] > .arac-kart__icerik, .m-spell-unfurl) {
+  animation: mUnfurl 240ms var(--m-spring) both;
+}
+html:not([data-motion="off"]) .rehber-detay > summary::after {
+  transition: transform 200ms var(--m-spring), color var(--m-in) var(--m-ease);
+}
+html:not([data-motion="off"]) .rehber-detay[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+/* ---------------------------------------------------------------- RPG micro-animations: dice roll, card flip, card reveal */
+@keyframes mDiceCrit {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.12) rotate(-4deg); }
+  70%  { transform: scale(1.04) rotate(2deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes mDiceFumble {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-2deg); }
+  45% { transform: translateX(5px) rotate(2deg); }
+  70% { transform: translateX(-3px) rotate(-1deg); }
+}
+@keyframes mCardReveal {
+  from { opacity: 0; transform: translateY(12px) scale(.975); }
+  to   { opacity: 1; transform: none; }
+}
+html:not([data-motion="off"]) .m-dice-crit,
+html:not([data-motion="off"]) .zar-3d-oge--kritik {
+  animation: zarYuvarla .55s var(--m-spring) both, mDiceCrit .42s var(--m-spring) .48s 1;
+}
+html:not([data-motion="off"]) .m-dice-fumble,
+html:not([data-motion="off"]) .zar-3d-oge--felaket {
+  animation: zarYuvarla .55s var(--m-spring) both, mDiceFumble .36s var(--m-snap) .52s 1;
+}
+html:not([data-motion="off"]) .m-card-reveal {
+  animation: mCardReveal 340ms var(--m-spring) both;
+}
+
+/* 3D card flip primitive */
+.m-flip { perspective: 900px; }
+.m-flip__inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 520ms var(--m-spring);
+}
+.m-flip.is-flipped .m-flip__inner { transform: rotateY(180deg); }
+.m-flip__front, .m-flip__back {
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.m-flip__back { transform: rotateY(180deg); }
+
+/* smooth filter / tab pill tactile feedback */
+html:not([data-motion="off"]) [role="group"] .btn[aria-pressed],
+html:not([data-motion="off"]) .gz-tab {
+  transition: background-color var(--m-in) var(--m-ease), color var(--m-in) var(--m-ease), border-color var(--m-in) var(--m-ease), transform var(--m-press) var(--m-ease);
+}
+html:not([data-motion="off"]) [role="group"] .btn[aria-pressed]:active,
+html:not([data-motion="off"]) .gz-tab:active {
+  transform: scale(.97);
+}
+
+/* full reduced-motion & user .az-hareket compliance */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="off"]) :is(.varlik-kart, .kul-kart, .mit-kart, .secenek, .vitrin-kart, .gv-kart, .hizli-kart, .pr-kart, .yenilik, .canta-blok, #katalog .rows > li, .mod-kart):is(:hover, :active),
+  html:not([data-motion="off"]) .rehber-detay[open] > summary::after,
+  html:not([data-motion="off"]) [role="group"] .btn[aria-pressed]:active,
+  html:not([data-motion="off"]) .gz-tab:active { transform: none !important; }
+  html:not([data-motion="off"]) :is(.rehber-detay[open] > .rehber-detay__ic, .bestiyer-akordeon details[open] > .ak-ic, .arac-kart[open] > .arac-kart__icerik, .m-spell-unfurl, .m-card-reveal, .m-dice-crit, .m-dice-fumble, .zar-3d-oge--kritik, .zar-3d-oge--felaket) { animation: none !important; }
+  .m-flip__inner { transition: none !important; }
+}
+html.az-hareket :is(.varlik-kart, .kul-kart, .mit-kart, .secenek, .vitrin-kart, .gv-kart, .hizli-kart, .pr-kart, .yenilik, .canta-blok, #katalog .rows > li, .mod-kart):is(:hover, :active),
+html.az-hareket .btn:is(:hover, :active) { transform: none !important; }
+html.az-hareket :is(.rehber-detay[open] > .rehber-detay__ic, .bestiyer-akordeon details[open] > .ak-ic, .arac-kart[open] > .arac-kart__icerik, .m-spell-unfurl, .m-card-reveal, .m-dice-crit, .m-dice-fumble, .zar-3d-oge, .d20.at) { animation: none !important; }

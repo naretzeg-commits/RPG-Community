@@ -209,13 +209,13 @@ export function seoUygula(dosya, hamHtml, bugun = BUGUN) {
   const norm = dosya.replaceAll('\\', '/').replace(/^\.\//, '');
   let html = hamHtml;
 
-  // Önceki seo bloğunu (CRLF dahil) ve öncesinde birikmiş boş satırları temizle (idempotent)
-  html = html.replace(/(?:\r?\n)*<!-- seo:start -->[\s\S]*?<!-- seo:end -->(?:\r?\n)*/g, eol);
+  // Önceki seo bloğunu (CRLF ve tekil CR dahil) ve öncesinde birikmiş boş satırları temizle (idempotent)
+  html = html.replace(/(?:[ \t]*(?:\r\n|\r|\n))*<!-- seo:start -->[\s\S]*?<!-- seo:end -->(?:[ \t]*(?:\r\n|\r|\n))*/g, eol);
   // Blok dışına taşmış kopya canonical / og:url etiketlerini temizle
   html = html.replace(/^[ \t]*<link\b[^>]*\brel="canonical"[^>]*>\r?\n?/gim, '');
   html = html.replace(/^[ \t]*<meta\b[^>]*\bproperty="og:url"[^>]*>\r?\n?/gim, '');
-  // </head> hemen öncesindeki aşırı boş satırları tek satıra indir
-  html = html.replace(/(?:[ \t]*\r?\n){2,}(?=<\/head>)/i, eol);
+  // </head> hemen öncesindeki aşırı boş satırları (tekil CR dahil) tek satıra indir
+  html = html.replace(/(?:[ \t]*(?:\r\n|\r|\n)){2,}(?=<\/head>)/i, eol);
 
   const url = yolUrl(norm);
   const tamUrl = `${SITE_URL}${url}`;

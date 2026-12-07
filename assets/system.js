@@ -126,9 +126,13 @@ function tabs() {
         parts(t).forEach(el => {
           const was = el.hidden;
           el.hidden = !on;
-          // a panel or a screen in a frame fades in on a chosen tab only (opacity only, nothing moves;
-          // the panel shown at load is there on the first frame, MO-62)
-          if (on && was && !first && !reduced()) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+          // a panel or a screen in a frame fades in with a crisp GPU settle on a chosen tab only
+          if (on && was && !first && !reduced() && !document.documentElement.classList.contains('az-hareket')) {
+            el.animate(
+              [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+              { duration: 240, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+            );
+          }
         });
       });
       if (focus) tab.focus();
@@ -619,7 +623,7 @@ html.acik-tema #ds-kagit.rapor a{color:#b91c1c}
 :root,html,body{--paper:#fff!important;--surface:#fff!important;--surface-2:#f4f4f4!important;--ink:#111!important;--ink-2:#222!important;--muted:#444!important;--line:#bbb!important;--line-2:#888!important;background:#fff!important;color:#111!important;font-size:10pt!important;line-height:1.45!important}
 body{padding:12mm 14mm!important}
 *{box-shadow:none!important;text-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-header.nav,footer.closing,.actionbar,.skip-link,.nav__drawer,.erisim-fab,.canta-fab,.canta-nav-btn,.canta-mobil-btn,.canta-modal,.bh-nav-btn,#bh-mobil-btn,.bh-mobil-btn,.bh-modal,#rpg-hizli-ara,.hz-tepsi,.hz-hp,.hz-sys,.rapor-araclar,.btn-row,button:not(.hz-zar):not(.hz-chip),form,.cn-eylem,.cn-sil,[data-canta-ekle],.canta-ekle,.k-filtre,.b-ara,.detay-foto,.form__status,[role="status"],.sb-meta,.rozet-satir,.devam-serit,#siradaki-adim,.siradaki-adim,[aria-label="Sıradaki adım önerileri"],.hero-bestiyer,.statblock--mini,.arac-kart>summary,#deste-bolum .section-head,main>section.page-top:has(.canta-izgara) .section-head,main>section.page-top:has(.rapor:not(:empty)) .section-head{display:none!important}
+header.nav,footer.closing,.actionbar,.skip-link,.nav__drawer,.erisim-fab,.canta-fab,.canta-nav-btn,.canta-mobil-btn,.canta-modal,.bh-nav-btn,#bh-mobil-btn,.bh-mobil-btn,.bh-modal,#rpg-hizli-ara,.hz-tepsi,.hz-hp,.hz-sys,.rapor-araclar,.btn-row,button:not(.hz-zar):not(.hz-chip),form,.cn-eylem,.cn-sil,[data-canta-ekle],.canta-ekle,.k-filtre,.b-ara,.detay-foto,.form__status,[role="status"],.sb-meta,.rozet-satir,.devam-serit,#siradaki-adim,.siradaki-adim,[aria-label="Sıradaki adım önerileri"],.hero-bestiyer,.statblock--mini,.arac-kart>summary,#deste-bolum .section-head,main>section.page-top:has(.canta-izgara) .section-head,main>section.page-top:has(.rapor:not(:empty)) .section-head,.gz-bar,.gz-kagit-btn,.gz-cek-btn,.gz-d20,.slayt-kontrol,.loop-pause{display:none!important}
 .arac-kart,.arac-kart__icerik{border:none!important;border-radius:0!important;padding:0!important;margin:0!important;max-height:none!important;height:auto!important;overflow:visible!important;background:transparent!important}
 button.hz-zar,button.hz-chip{display:inline!important;background:none!important;border:none!important;padding:0!important;margin:0!important;font:inherit!important;color:#111!important}
 .ozet-serit{background:#f3f3f3!important;border:1px solid #999!important;color:#111!important;border-radius:4px!important}

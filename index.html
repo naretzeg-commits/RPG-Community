@@ -12,7 +12,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <meta name="theme-color" content="#101010">
-<!-- canonical: eklenecek, alan adı belli olunca -->
 <meta name="site-kind" content="gaming">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,13 +98,13 @@
   .slayt-kart.aktif { display: block; }
   .slayt-kart img { display: block; width: 100%; height: 390px; object-fit: cover; object-position: center 22%; }
   .slayt-alt { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 20px 54px; background: linear-gradient(transparent, rgba(10,10,10,.82) 26%, rgba(10,10,10,.96)); color: #f1efec; }
-  .slayt-etiket { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #ff6b6b; margin: 0 0 4px; }
+  .slayt-etiket { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #ff8585; margin: 0 0 4px; }
   .slayt-alt h2 { margin: 0 0 4px; font-size: 1.15rem; color: #ffffff; }
   .slayt-alt p { margin: 0; font-size: 14px; color: #d6d3ce; }
   .slayt-alt a { color: #ffffff; text-decoration: underline; font-weight: 500; }
   .slayt-kontrol { position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 2; }
   .slayt-noktalar { display: flex; gap: 0; }
-  .slayt-nokta { box-sizing: border-box; width: 24px; height: 24px; border-radius: 999px; border: 0; padding: 7px; background: rgba(255,255,255,.35); background-clip: content-box; cursor: pointer; }
+  .slayt-nokta { box-sizing: border-box; width: 24px; height: 24px; border-radius: 999px; border: 0; padding: 7px; background: rgba(255,255,255,.35); background-clip: content-box; cursor: pointer; transition: width .22s cubic-bezier(.22,1,.36,1), background-color .18s ease; }
   .slayt-nokta[aria-current="true"] { width: 38px; background: #ffffff; background-clip: content-box; }
   .slayt-oklar { display: flex; gap: 6px; }
   .slayt-ok { min-width: 34px; min-height: 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(16,16,16,.72); color: #ffffff; font: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
@@ -282,67 +281,14 @@
 .mod-kart:nth-child(3), .vitrin-temiz li:nth-child(3) .vitrin-temiz__kart { animation-delay: .16s; }
 @media (prefers-reduced-motion: reduce) { .mod-kart, .vitrin-temiz__kart { animation: none !important; } .mod-kart:hover .mod-kart__sag img, .vitrin-temiz__kart:hover .vitrin-temiz__img img { transform: none; } }
 @media (max-width: 767px) { .mod-kart { grid-template-columns: 1fr; } .mod-kart__sag { min-height: 150px; order: -1; } .mod-kart__sag::before { background: linear-gradient(0deg, var(--p-surface) 0%, transparent 55%); } .vitrin-temiz { grid-template-columns: 1fr; } }
+html.acik-tema .hizli-kart, html.acik-tema .bestiyer-akordeon details, html.acik-tema .vitrin-temiz__kart, html.acik-tema .mod-kart, html.acik-tema .vitrin-kart, html.acik-tema .gv-kart, html.acik-tema .yenilik, html.acik-tema .secenek { border-color: rgba(20, 20, 20, .16); }
+html.acik-tema .mod-kart:hover { box-shadow: 0 12px 28px rgba(20, 18, 15, .15); }
+@media (hover: hover) and (pointer: fine) {
+  .vitrin-temiz__kart:hover { box-shadow: 0 12px 28px -12px rgba(0,0,0,.55); }
+  html.acik-tema .vitrin-temiz__kart:hover { box-shadow: 0 12px 26px -12px rgba(20,18,15,.18); }
+}
+@media print { .slayt-kontrol, .d20, .d20-sonuc, .erisim-fab { display: none !important; } }
 </style>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/">
 <link rel="manifest" href="manifest.webmanifest">

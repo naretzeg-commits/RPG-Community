@@ -1,6 +1,19 @@
-// RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: rpg-community-20261206).
-const CACHE = 'rpg-community-20261206-3';
-const ONBELLEK = ['./', './page.css', './araclar/', './bestiyer/', './kulupler/', './duyurular/', './data/arama-indeks.json'];
+// RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: rpg-community-20261207).
+const CACHE = 'rpg-community-20261207-1';
+const ONBELLEK = [
+  './',
+  './page.css',
+  './assets/system.css',
+  './assets/system.js',
+  './assets/motion/motion.css',
+  './assets/motion/motion.js',
+  './araclar/',
+  './bestiyer/',
+  './kulupler/',
+  './duyurular/',
+  './profil/',
+  './data/arama-indeks.json',
+];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ONBELLEK)).catch(() => {}));

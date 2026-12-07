@@ -388,6 +388,77 @@ function enter() {
   setTimeout(finish, 2400);   // whatever stalls (a hidden tab), the hero stands after 2.4 s
 }
 
+/* ---------------------------------------------------------------- card entrance choreography & filter transitions (60fps GPU-only) */
+const reducedOrOff = () => reduced() || html.classList.contains('az-hareket') || html.dataset.motion === 'off';
+const STAGGER_GRIDS = '.varlik-grid, .kul-grid, .mit-izgara, .secenek-izgara, .foto-bant, .vitrin, .mod-liste, .pr-grid, .yenilik-izgara, .canta-izgara, #katalog .rows, .gz-yt-grid, [data-m-stagger]';
+
+function staggerCards() {
+  if (reducedOrOff() || shot() || !('IntersectionObserver' in window)) return;
+  const EASE = 'cubic-bezier(.22, 1, .36, 1)';
+  const seen = new WeakSet();
+  const animateItem = (el, idx) => {
+    if (seen.has(el)) return;
+    seen.add(el);
+    const delay = Math.min(idx, 8) * 34;
+    try {
+      el.animate(
+        [{ opacity: 0, transform: 'translateY(14px) scale(.986)' }, { opacity: 1, transform: 'none' }],
+        { duration: 360, delay, easing: EASE, fill: 'backwards' }
+      );
+    } catch { /* fallback: visible as-is */ }
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    let batch = 0;
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target);
+      animateItem(e.target, batch++);
+    }
+  }, { rootMargin: '0px 0px -24px 0px', threshold: 0.04 });
+
+  const wireGrid = (grid) => {
+    if (grid.dataset.mStaggered) return;
+    grid.dataset.mStaggered = '1';
+    const observeChildren = (fresh = false) => {
+      let idx = 0;
+      for (const child of grid.children) {
+        if (seen.has(child) || child.hidden) continue;
+        const r = child.getBoundingClientRect();
+        if (fresh && r.top < innerHeight && r.bottom > 0) {
+          animateItem(child, idx++);
+        } else {
+          io.observe(child);
+        }
+      }
+    };
+    observeChildren(false);
+    // Re-animate newly rendered cards when filters or tabs update the grid
+    new MutationObserver(() => {
+      if (!reducedOrOff()) observeChildren(true);
+    }).observe(grid, { childList: true });
+  };
+
+  document.querySelectorAll(STAGGER_GRIDS).forEach(wireGrid);
+}
+
+/* ---------------------------------------------------------------- smooth filter / live-region transitions */
+function filterFeedback() {
+  if (reducedOrOff() || shot()) return;
+  document.addEventListener('click', (e) => {
+    const pill = e.target.closest('[role="group"] button[aria-pressed], .gz-tab');
+    if (!pill || reducedOrOff()) return;
+    const sec = pill.closest('section, .gz-sheet, main');
+    const target = sec?.querySelector('.dc__liste, .gz-grid, .gz-yt-grid');
+    if (!target) return;
+    try {
+      target.animate([{ opacity: 0.55, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], {
+        duration: 210, easing: 'cubic-bezier(.22, 1, .36, 1)',
+      });
+    } catch { /* ignore */ }
+  });
+}
+
 /* ---------------------------------------------------------------- start */
 export function init() {
   if (html.dataset.motion === 'off') { html.classList.add('m-enter-done'); return; }
@@ -397,6 +468,8 @@ export function init() {
   try { tabs(); } catch (e) { console.warn('motion.js: tabs', e); }
   try { counts(); } catch (e) { console.warn('motion.js: counts', e); }
   try { loops(); } catch (e) { console.warn('motion.js: loops', e); }
+  try { staggerCards(); } catch (e) { console.warn('motion.js: stagger', e); }
+  try { filterFeedback(); } catch (e) { console.warn('motion.js: filter', e); }
 }
 /** call again after the page adds markup (a tab list, a stat, a loop) */
 export const refresh = init;
