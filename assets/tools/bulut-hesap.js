@@ -915,38 +915,11 @@ function modalKur() {
   document.body.appendChild(modal);
 }
 
-export async function bulutHesapBaslat() {
-  if (typeof document === 'undefined') return;
-  const actions = document.querySelector('.nav__actions');
-  if (!actions || document.getElementById('bh-nav-btn')) return;
-  stilEkle();
-  modalKur();
-  yerelKancaKur();
-  navBtn = document.createElement('button');
-  navBtn.id = 'bh-nav-btn';
-  navBtn.type = 'button';
-  navBtn.className = 'bh-nav-btn';
-  navBtn.addEventListener('click', () => { modalCiz(); modal.classList.add('acik'); });
-  actions.prepend(navBtn);
-  const navBar = document.querySelector('.nav__bar');
-  if (navBar && !document.getElementById('bh-mobil-btn')) {
-    mobilNavBtn = document.createElement('button');
-    mobilNavBtn.id = 'bh-mobil-btn';
-    mobilNavBtn.type = 'button';
-    mobilNavBtn.className = 'bh-mobil-btn';
-    mobilNavBtn.addEventListener('click', () => { modalCiz(); modal.classList.add('acik'); });
-    const hedef = navBar.querySelector('.mobil-ara-btn, .nav__toggle');
-    if (hedef) navBar.insertBefore(mobilNavBtn, hedef);
-    else navBar.appendChild(mobilNavBtn);
-  }
-  navGuncelle();
-  icerikBildirButonuKur(async () => {
-    if (!sb) return null;
-    const { data } = await sb.auth.getSession();
-    return data?.session?.access_token || null;
-  }, kokBul());
+let oturumBaslatildi = false;
 
-  if (!bulutHazir()) return;
+export async function oturumuBaslat() {
+  if (oturumBaslatildi || !bulutHazir()) return;
+  oturumBaslatildi = true;
   try {
     const client = await sbYukle();
     const { data } = await client.auth.getSession();
@@ -1007,4 +980,40 @@ export async function bulutHesapBaslat() {
       }
     });
   } catch {}
+}
+
+export async function bulutHesapBaslat() {
+  if (typeof document === 'undefined') return;
+  const actions = document.querySelector('.nav__actions');
+  if (!actions || document.getElementById('bh-nav-btn')) {
+    await oturumuBaslat();
+    return;
+  }
+  stilEkle();
+  modalKur();
+  yerelKancaKur();
+  navBtn = document.createElement('button');
+  navBtn.id = 'bh-nav-btn';
+  navBtn.type = 'button';
+  navBtn.className = 'bh-nav-btn';
+  navBtn.addEventListener('click', () => { modalCiz(); modal.classList.add('acik'); });
+  actions.prepend(navBtn);
+  const navBar = document.querySelector('.nav__bar');
+  if (navBar && !document.getElementById('bh-mobil-btn')) {
+    mobilNavBtn = document.createElement('button');
+    mobilNavBtn.id = 'bh-mobil-btn';
+    mobilNavBtn.type = 'button';
+    mobilNavBtn.className = 'bh-mobil-btn';
+    mobilNavBtn.addEventListener('click', () => { modalCiz(); modal.classList.add('acik'); });
+    const hedef = navBar.querySelector('.mobil-ara-btn, .nav__toggle');
+    if (hedef) navBar.insertBefore(mobilNavBtn, hedef);
+    else navBar.appendChild(mobilNavBtn);
+  }
+  navGuncelle();
+  icerikBildirButonuKur(async () => {
+    if (!sb) return null;
+    const { data } = await sb.auth.getSession();
+    return data?.session?.access_token || null;
+  }, kokBul());
+  await oturumuBaslat();
 }

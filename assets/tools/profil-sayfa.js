@@ -2,7 +2,7 @@ import {
   ROLLER, SISTEMLER, AVATARLAR, ARCANE_URL, aktifKullanici, okuJson, profilOku, profilYaz,
   discordUyeOku, istatistikTopla, seviyeHesapla, rozetlerHesapla, oyuncuKartiPngIndir,
   discordProfilMetni, bulutDurumDinle, bulutaKaydet, buluttanIndir,
-  bulutSil, hesabiKaliciSil, cikisYap, girisModaliAc, hesapBagla, buildKoduUret, buildKoduYukle,
+  bulutSil, hesabiKaliciSil, cikisYap, girisModaliAc, hesapBagla, buildKoduUret, buildKoduYukle, oturumuBaslat,
 } from './bulut-hesap.js';
 
 const $ = (id) => document.getElementById(id);
@@ -207,3 +207,4 @@ if (location.hash.startsWith('#kod=RPGC')) {
 }
 
 bulutDurumDinle(profilCiz);
+oturumuBaslat();
