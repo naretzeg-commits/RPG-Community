@@ -458,6 +458,13 @@ for (const k of KART_KARTLAR.filter((x) => x.mod !== 'vtt')) {
             <option value="zemin" selected>Zemin Kat</option><option value="ust">Üst Kat</option><option value="bodrum">Bodrum</option>
           </select>
           <label class="hr-chk" for="ktg-esya"><input type="checkbox" id="ktg-esya" checked> Eşyalar</label>` : ''}
+          <label class="hr-chk" for="ktg-izgara"><input type="checkbox" id="ktg-izgara"${['zindan', 'bina', 'magara'].includes(k.mod) ? ' checked' : ''}> Izgara</label>
+          <label class="sr-only" for="ktg-izgara-boyut">Izgara boyutu</label><select id="ktg-izgara-boyut" title="Izgara kare boyutu">
+            <option value="28">Sık kare</option>
+            <option value="44" selected>Orta kare</option>
+            <option value="64">Geniş kare</option>
+            <option value="88">Büyük kare</option>
+          </select>
           <label class="sr-only" for="ktg-seed">Tohum</label><input type="text" id="ktg-seed" placeholder="#Tohum">
           <span class="hr-bos"></span>
           <button type="button" class="btn btn--secondary" id="ktg-vtt">VTT'de Oyna</button>
@@ -539,6 +546,7 @@ function ciz(yeniSeed) {
   });
   sonKtg = r;
   $('ktg-svg-alan').innerHTML = r.svg;
+  izgaraUygula();
   metinBagla();
   if (r.notlar && r.notlar.length) {
     $('ktg-notlar-baslik').textContent = r.baslik + ' — GM Notları (tıklayıp düzenleyebilirsin)';
@@ -550,9 +558,44 @@ function ciz(yeniSeed) {
   $('ktg-durum').textContent = r.baslik + ' · #' + r.seed + ' · ' + Math.round(performance.now() - t0) + ' ms';
 }
 
+function izgaraUygula() {
+  const svg = $('ktg-svg-alan').querySelector('svg');
+  const acik = $('ktg-izgara')?.checked ?? false;
+  const boyutSel = $('ktg-izgara-boyut');
+  if (boyutSel) boyutSel.disabled = !acik;
+  if (!svg) return;
+  svg.querySelectorAll('.ktg-ic-izgara').forEach((el) => { el.style.display = 'none'; });
+  svg.querySelector('#ktg-izgara-katman')?.remove();
+  if (acik) {
+    const vb = (svg.getAttribute('viewBox') || '0 0 960 640').trim().split(/\s+/).map(Number);
+    const W = vb[2] || 960, H = vb[3] || 640;
+    const adim = Number(boyutSel?.value || 44);
+    const stil = $('ktg-stil')?.value || 'parsomen';
+    const renk = stil === 'parsomen' ? 'rgba(36,28,21,0.22)' : 'rgba(255,255,255,0.20)';
+    const ns = 'http://www.w3.org/2000/svg';
+    const g = document.createElementNS(ns, 'g');
+    g.setAttribute('id', 'ktg-izgara-katman');
+    g.setAttribute('pointer-events', 'none');
+    g.setAttribute('stroke', renk);
+    g.setAttribute('stroke-width', '0.9');
+    let d = '';
+    for (let x = 18 + adim; x < W - 18; x += adim) d += \`M\${x} 18V\${H - 18}\`;
+    for (let y = 18 + adim; y < H - 18; y += adim) d += \`M18 \${y}H\${W - 18}\`;
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', d);
+    p.setAttribute('fill', 'none');
+    g.appendChild(p);
+    svg.appendChild(g);
+  }
+  if (sonKtg) sonKtg.svg = $('ktg-svg-alan').innerHTML;
+}
+
 $('ktg-yeni').addEventListener('click', () => ciz(true));
 ['ktg-kategori', 'ktg-stil', 'ktg-boyut', 'ktg-gorunum', 'ktg-kat', 'ktg-esya'].forEach((id) => {
   $(id)?.addEventListener('change', () => ciz(false));
+});
+['ktg-izgara', 'ktg-izgara-boyut'].forEach((id) => {
+  $(id)?.addEventListener('change', izgaraUygula);
 });
 $('ktg-seed').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ciz(false); } });
 $('ktg-yazdir').addEventListener('click', () => window.print());
@@ -622,10 +665,19 @@ const savasGovde = `${ktgOrtakStil}
           <label class="sr-only" for="f-olcek">Ölçek</label><select id="f-olcek" name="scale">
             <option value="close">5 ft</option><option value="medium">10 ft</option><option value="far">30 ft</option>
           </select>
+          <label class="sr-only" for="f-boyut">Harita boyutu</label><select id="f-boyut" name="size" title="Harita boyutu">
+            <option value="kucuk">Küçük</option><option value="orta" selected>Orta</option><option value="buyuk">Büyük</option>
+          </select>
           <label class="sr-only" for="f-kat">Kat</label><select id="f-kat" name="floor" hidden>
             <option value="ground">Zemin</option><option value="upper">Üst kat</option><option value="basement">Bodrum</option>
           </select>
           <label class="hr-chk" for="f-izgara"><input type="checkbox" id="f-izgara" name="grid" checked> Izgara</label>
+          <label class="sr-only" for="f-izgara-boyut">Izgara kare boyutu</label><select id="f-izgara-boyut" name="gridSize" title="Izgara kare boyutu">
+            <option value="35">40×26 (Sık)</option>
+            <option value="50" selected>28×18 (Orta)</option>
+            <option value="70">20×13 (Geniş)</option>
+            <option value="100">14×9 (Büyük)</option>
+          </select>
           <span class="hr-bos"></span>
           <button type="button" class="btn btn--secondary" id="vtt-ekle-oyuncu">+Oyuncu</button>
           <button type="button" class="btn btn--secondary" id="vtt-ekle-dusman">+Düşman</button>
@@ -664,6 +716,7 @@ $('f-tema').innerHTML = '<optgroup label="Prosedürel (Her Tıkta Farklı Plan)"
 const katGoster = () => {
   const v = $('f-tema').value;
   const proc = v.startsWith('proc:');
+  $('f-boyut').hidden = !proc;
   $('f-kat').hidden = proc || !INDOOR_THEMES.includes(v);
   $('f-hava').hidden = proc;
   $('f-yogunluk').hidden = proc;
@@ -671,8 +724,8 @@ const katGoster = () => {
 };
 katGoster();
 
-const KARE = 50;
-function izgaraVeVaryasyon(dataUrl, izgara, aynala) {
+let sonHam = null;
+function izgaraVeVaryasyon(dataUrl, izgara, aynala, kare) {
   return new Promise((coz) => {
     const img = new Image();
     img.onload = () => {
@@ -685,8 +738,9 @@ function izgaraVeVaryasyon(dataUrl, izgara, aynala) {
       x.drawImage(img, 0, 0, c.width, c.height);
       x.restore();
       if (izgara) {
-        for (let p = KARE; p < c.width; p += KARE) { x.fillStyle = 'rgba(0,0,0,0.28)'; x.fillRect(p - 1, 0, 1, c.height); x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(p, 0, 1, c.height); }
-        for (let p = KARE; p < c.height; p += KARE) { x.fillStyle = 'rgba(0,0,0,0.28)'; x.fillRect(0, p - 1, c.width, 1); x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(0, p, c.width, 1); }
+        const adim = Math.max(20, Number(kare) || 50);
+        for (let p = adim; p < c.width; p += adim) { x.fillStyle = 'rgba(0,0,0,0.28)'; x.fillRect(p - 1, 0, 1, c.height); x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(p, 0, 1, c.height); }
+        for (let p = adim; p < c.height; p += adim) { x.fillStyle = 'rgba(0,0,0,0.28)'; x.fillRect(0, p - 1, c.width, 1); x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(0, p, c.width, 1); }
       }
       coz(c.toDataURL('image/png'));
     };
@@ -695,36 +749,57 @@ function izgaraVeVaryasyon(dataUrl, izgara, aynala) {
   });
 }
 
+async function izgaraYenile() {
+  const izgara = $('f-izgara').checked;
+  const kare = Number($('f-izgara-boyut')?.value || 50);
+  if ($('f-izgara-boyut')) $('f-izgara-boyut').disabled = !izgara;
+  if (!sonHam) return;
+  const url = await izgaraVeVaryasyon(sonHam.dataUrl, izgara, sonHam.aynala, kare);
+  $('harita-kart').innerHTML = \`<img class="harita-img" src="\${url}" alt="\${esc(sonHam.baslik)}" width="1400" height="900">\`;
+  $('indir').href = url; $('indir').download = sonHam.dosyaAd; $('indir').hidden = false;
+  const sutun = Math.round(1400 / kare), satir = Math.round(900 / kare);
+  $('durum').textContent = sonHam.durumBaz + (izgara ? \` · \${sutun}×\${satir} kare\` : ' · Izgara kapalı');
+}
+
 async function uret() {
   const v = $('f-tema').value;
-  const izgara = $('f-izgara').checked;
   const t0 = performance.now();
   if (v.startsWith('proc:')) {
     const tur = v.slice(5);
     const seed = Math.floor(Math.random() * 899999 + 100000);
-    const r = kartografiUret({ mod: tur === 'orman' ? 'magara' : tur, gorunum: tur === 'orman' ? 'orman' : 'magara', seed, stil: 'karanlik', boyut: 'orta' });
-    const blob = new Blob([r.svg], { type: 'image/svg+xml;charset=utf-8' });
-    const u = URL.createObjectURL(blob);
-    const url = await izgaraVeVaryasyon(u, izgara, 0);
-    URL.revokeObjectURL(u);
-    $('harita-kart').innerHTML = \`<img class="harita-img" src="\${url}" alt="\${esc(r.baslik)}" width="1400" height="900">\`;
-    $('indir').href = url; $('indir').download = 'savas-' + tur + '-' + seed + '.png'; $('indir').hidden = false;
-    $('durum').textContent = r.baslik + ' · #' + seed + ' · ' + Math.round(performance.now() - t0) + ' ms';
+    const boyut = $('f-boyut')?.value || 'orta';
+    const r = kartografiUret({ mod: tur === 'orman' ? 'magara' : tur, gorunum: tur === 'orman' ? 'orman' : 'magara', seed, stil: 'karanlik', boyut });
+    const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(r.svg);
+    sonHam = {
+      dataUrl,
+      aynala: 0,
+      baslik: r.baslik,
+      dosyaAd: 'savas-' + tur + '-' + seed + '.png',
+      durumBaz: r.baslik + ' · #' + seed + ' · ' + Math.round(performance.now() - t0) + ' ms',
+    };
+    await izgaraYenile();
     return;
   }
   const f = new FormData($('harita-form'));
   const kat = INDOOR_THEMES.includes(v) ? f.get('floor') : 'ground';
   const r = generateTopDownMap(v, f.get('density'), f.get('scale'), f.get('atmosphere'), true, true, kat);
   const aynala = Math.floor(Math.random() * 4);
-  const url = await izgaraVeVaryasyon(r.dataUrl, izgara, aynala);
-  $('harita-kart').innerHTML = \`<img class="harita-img" src="\${url}" alt="\${esc(r.mapName)}" width="1400" height="900">\`;
-  $('indir').href = url; $('indir').download = 'savas-' + v + '.png'; $('indir').hidden = false;
-  $('durum').textContent = r.mapName + ' · ' + Math.round(performance.now() - t0) + ' ms' + (izgara ? ' · 28×18 kare' : '');
+  sonHam = {
+    dataUrl: r.dataUrl,
+    aynala,
+    baslik: r.mapName,
+    dosyaAd: 'savas-' + v + '.png',
+    durumBaz: r.mapName + ' · ' + Math.round(performance.now() - t0) + ' ms',
+  };
+  await izgaraYenile();
 }
 
 $('harita-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); uret(); });
-['f-tema', 'f-hava', 'f-yogunluk', 'f-olcek', 'f-kat', 'f-izgara'].forEach((id) => {
+['f-tema', 'f-boyut', 'f-hava', 'f-yogunluk', 'f-olcek', 'f-kat'].forEach((id) => {
   $(id)?.addEventListener('change', () => { if (id === 'f-tema') katGoster(); uret(); });
+});
+['f-izgara', 'f-izgara-boyut'].forEach((id) => {
+  $(id)?.addEventListener('change', () => { izgaraYenile(); });
 });
 window.addEventListener('keydown', (e) => {
   if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement?.tagName || '') && !document.activeElement?.isContentEditable) {
@@ -739,10 +814,16 @@ if (qp.get('vtt') === '1') {
   try {
     const d = JSON.parse(sessionStorage.getItem('vtt_harita') || 'null');
     if (d && d.url) {
-      $('harita-kart').innerHTML = \`<img class="harita-img" src="\${d.url}" alt="\${esc(d.ad || 'VTT Haritası')}" width="1400" height="900">\`;
-      $('indir').href = d.url; $('indir').download = 'vtt-harita.png'; $('indir').hidden = false;
       $('h').textContent = d.ad || 'Savaş Haritası (Mini-VTT)';
-      $('durum').textContent = (d.ad || 'Harita') + ' · Mini-VTT sahnesine aktarıldı';
+      sonHam = {
+        dataUrl: d.url,
+        aynala: 0,
+        baslik: d.ad || 'VTT Haritası',
+        dosyaAd: 'vtt-harita.png',
+        durumBaz: (d.ad || 'Harita') + ' · Mini-VTT sahnesine aktarıldı',
+      };
+      $('f-izgara').checked = false;
+      izgaraYenile();
       aktarildi = true;
     }
   } catch {}

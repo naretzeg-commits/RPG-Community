@@ -105,7 +105,7 @@ export function binaUret({ seed = Date.now(), stil = 'parsomen', boyut = 'orta',
   const baslik = pick(rngSekil, BINA_ADLARI);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
     <rect width="${W}" height="${H}" fill="${st.zemin}"/>
-    ${golgeSvg}${zeminSvg}${izgaraSvg}${esyaSvg}${duvarSvg}${kapiSvg}${etiketSvg}
+    ${golgeSvg}${zeminSvg}<g class="ktg-ic-izgara">${izgaraSvg}</g>${esyaSvg}${duvarSvg}${kapiSvg}${etiketSvg}
     ${cerceveSvg(W, H, baslik, `${tipAd} · ${katAd} · ${odalar.length} Oda · #${s}`, st)}
   </svg>`;
   return { svg, baslik, seed: s, notlar };

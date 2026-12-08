@@ -44,11 +44,11 @@
 <link rel="modulepreload" href="../../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../../assets/moments/counter-rolls/moment.js">
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/harita/koy/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
 <link rel="manifest" href="../../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/harita/koy/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Kırsal Köy","description":"Kıvrımlı yollar, dere, organik tarla parselleri ve seyrek çiftlik evleri. Üzerindeki tüm yazıları düzenle, PNG/SVG indir veya Mini-VTT sahnesinde oyna.","url":"https://rpgcommunity.live/araclar/harita/koy/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Kırsal Köy","item":"https://rpgcommunity.live/araclar/harita/koy/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../../"></script>
 <!-- seo:end -->
@@ -131,6 +131,13 @@
           </select>
           
           
+          <label class="hr-chk" for="ktg-izgara"><input type="checkbox" id="ktg-izgara"> Izgara</label>
+          <label class="sr-only" for="ktg-izgara-boyut">Izgara boyutu</label><select id="ktg-izgara-boyut" title="Izgara kare boyutu">
+            <option value="28">Sık kare</option>
+            <option value="44" selected>Orta kare</option>
+            <option value="64">Geniş kare</option>
+            <option value="88">Büyük kare</option>
+          </select>
           <label class="sr-only" for="ktg-seed">Tohum</label><input type="text" id="ktg-seed" placeholder="#Tohum">
           <span class="hr-bos"></span>
           <button type="button" class="btn btn--secondary" id="ktg-vtt">VTT'de Oyna</button>
@@ -167,7 +174,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../../index.html#topluluk">Topluluk</a></li><li><a href="../../../bestiyer/">Bestiyer</a></li><li><a href="../../../kulliyat/">Külliyat</a></li><li><a href="../../../kulupler/">Kulüpler</a></li><li><a href="../../../duyurular/">Duyurular</a></li><li><a href="../../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../../araclar/ara/">Sitede Ara</a></li><li><a href="../../../site-haritasi/">Site Haritası</a></li><li><a href="../../../hakkinda/">Hakkında</a></li><li><a href="../../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 7 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 8 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -228,6 +235,7 @@ function ciz(yeniSeed) {
   });
   sonKtg = r;
   $('ktg-svg-alan').innerHTML = r.svg;
+  izgaraUygula();
   metinBagla();
   if (r.notlar && r.notlar.length) {
     $('ktg-notlar-baslik').textContent = r.baslik + ' — GM Notları (tıklayıp düzenleyebilirsin)';
@@ -239,9 +247,44 @@ function ciz(yeniSeed) {
   $('ktg-durum').textContent = r.baslik + ' · #' + r.seed + ' · ' + Math.round(performance.now() - t0) + ' ms';
 }
 
+function izgaraUygula() {
+  const svg = $('ktg-svg-alan').querySelector('svg');
+  const acik = $('ktg-izgara')?.checked ?? false;
+  const boyutSel = $('ktg-izgara-boyut');
+  if (boyutSel) boyutSel.disabled = !acik;
+  if (!svg) return;
+  svg.querySelectorAll('.ktg-ic-izgara').forEach((el) => { el.style.display = 'none'; });
+  svg.querySelector('#ktg-izgara-katman')?.remove();
+  if (acik) {
+    const vb = (svg.getAttribute('viewBox') || '0 0 960 640').trim().split(/s+/).map(Number);
+    const W = vb[2] || 960, H = vb[3] || 640;
+    const adim = Number(boyutSel?.value || 44);
+    const stil = $('ktg-stil')?.value || 'parsomen';
+    const renk = stil === 'parsomen' ? 'rgba(36,28,21,0.22)' : 'rgba(255,255,255,0.20)';
+    const ns = 'http://www.w3.org/2000/svg';
+    const g = document.createElementNS(ns, 'g');
+    g.setAttribute('id', 'ktg-izgara-katman');
+    g.setAttribute('pointer-events', 'none');
+    g.setAttribute('stroke', renk);
+    g.setAttribute('stroke-width', '0.9');
+    let d = '';
+    for (let x = 18 + adim; x < W - 18; x += adim) d += `M${x} 18V${H - 18}`;
+    for (let y = 18 + adim; y < H - 18; y += adim) d += `M18 ${y}H${W - 18}`;
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', d);
+    p.setAttribute('fill', 'none');
+    g.appendChild(p);
+    svg.appendChild(g);
+  }
+  if (sonKtg) sonKtg.svg = $('ktg-svg-alan').innerHTML;
+}
+
 $('ktg-yeni').addEventListener('click', () => ciz(true));
 ['ktg-kategori', 'ktg-stil', 'ktg-boyut', 'ktg-gorunum', 'ktg-kat', 'ktg-esya'].forEach((id) => {
   $(id)?.addEventListener('change', () => ciz(false));
+});
+['ktg-izgara', 'ktg-izgara-boyut'].forEach((id) => {
+  $(id)?.addEventListener('change', izgaraUygula);
 });
 $('ktg-seed').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ciz(false); } });
 $('ktg-yazdir').addEventListener('click', () => window.print());
