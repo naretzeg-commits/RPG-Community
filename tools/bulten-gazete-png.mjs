@@ -58,21 +58,68 @@ function jsonOku(yol, varsayilan) {
   }
 }
 
-// Farklı kaynakları öne çıkararak çeşitlilik sağlayan seçici
-export function cesitliSec(liste, adet, anahtarFn, oncedenGorulen = []) {
+// Türkçe katlama + stop-word temizlemeli kelime kümesi (Jaccard tekilleştirme için)
+const DUR_KELIME = new Set(['ve', 'veya', 'ile', 'icin', 'bir', 'bu', 'su', 'o', 'da', 'de', 'ki', 'mi', 'mu', 'en', 'cok', 'yeni', 'son', 'the', 'and', 'for', 'of', 'in', 'to', 'a', 'is', 'on']);
+const ALAKA_RE = /(frp|rpg|d&d|dnd|rol yapma|masaustu|kutu oyun|pathfinder|warhammer|cthulhu|baldur|vampire|fantastik|bilimkurgu|bilim kurgu|ejderha|zindan|oturum|campaign|dm\b|gm\b|zar\b|ttrpg|larp|mitoloji|tolkien|witcher)/i;
+
+function katlaTr(s) {
+  return String(s ?? '')
+    .replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı: 'i', İ: 'i', ş: 's', Ş: 's', ğ: 'g', Ğ: 'g', ü: 'u', Ü: 'u', ö: 'o', Ö: 'o', ç: 'c', Ç: 'c' }[c]))
+    .toLowerCase();
+}
+
+export function kelimeKumesi(metin) {
+  return new Set(
+    katlaTr(metin)
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 3 && !DUR_KELIME.has(w)),
+  );
+}
+
+export function jaccardBenzerlik(a, b) {
+  const sA = a instanceof Set ? a : kelimeKumesi(a);
+  const sB = b instanceof Set ? b : kelimeKumesi(b);
+  if (!sA.size || !sB.size) return 0;
+  let kesisim = 0;
+  for (const w of sA) if (sB.has(w)) kesisim++;
+  return kesisim / (sA.size + sB.size - kesisim);
+}
+
+export function alakaPuani(oge, referansMs = Date.now()) {
+  const metin = katlaTr(`${oge?.baslik || ''} ${oge?.ozet || ''}`);
+  const alaka = ALAKA_RE.test(metin) ? 2.5 : 0;
+  const gorsel = oge?.gorsel ? 0.8 : 0;
+  const t = new Date(oge?.tarih || 0).getTime();
+  const gunFark = Number.isNaN(t) ? 14 : Math.max(0, (referansMs - t) / (24 * 60 * 60 * 1000));
+  const tazelik = Math.max(0, 3 - gunFark * 0.25);
+  return alaka + gorsel + tazelik;
+}
+
+// Jaccard tekilleştirme + gerçek round-robin kaynak çeşitliliği + alaka sıralaması
+export function cesitliSec(liste, adet, anahtarFn, oncedenGorulen = [], oncedenBasliklar = []) {
+  const siralanan = [...liste].sort((a, b) => alakaPuani(b) - alakaPuani(a));
   const secilen = [];
-  const gorulen = new Set(oncedenGorulen.filter(Boolean));
-  for (const oge of liste) {
-    if (secilen.length >= adet) break;
-    const k = anahtarFn(oge);
-    if (!gorulen.has(k)) {
+  const secilenKume = oncedenBasliklar.filter(Boolean).map((b) => kelimeKumesi(b));
+  const kaynakSayac = new Map();
+  for (const k of oncedenGorulen.filter(Boolean)) kaynakSayac.set(k, (kaynakSayac.get(k) || 0) + 1);
+
+  const tekrarMi = (oge) => {
+    const kume = kelimeKumesi(oge?.baslik || '');
+    return secilenKume.some((eski) => jaccardBenzerlik(kume, eski) >= 0.45);
+  };
+
+  // Round-robin: her turda kaynak başına tavanı 1 artır (önce 0 -> 1, sonra 1 -> 2, ...)
+  for (let tavan = 0; tavan < 4 && secilen.length < adet; tavan++) {
+    for (const oge of siralanan) {
+      if (secilen.length >= adet) break;
+      if (secilen.includes(oge)) continue;
+      const k = anahtarFn(oge) || 'diger';
+      if ((kaynakSayac.get(k) || 0) > tavan) continue;
+      if (tekrarMi(oge)) continue;
       secilen.push(oge);
-      gorulen.add(k);
+      secilenKume.push(kelimeKumesi(oge?.baslik || ''));
+      kaynakSayac.set(k, (kaynakSayac.get(k) || 0) + 1);
     }
-  }
-  for (const oge of liste) {
-    if (secilen.length >= adet) break;
-    if (!secilen.includes(oge)) secilen.push(oge);
   }
   return secilen;
 }
@@ -83,19 +130,21 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], tarih
   const kaynakWeb = bulten?.kaynakSayisi?.web ?? 13;
   const kaynakYt = bulten?.kaynakSayisi?.youtube ?? 37;
 
-  // Manşet: görseli olan en güncel haber
-  const manset = haberler.find((h) => h.gorsel) || haberler[0] || null;
+  // Manşet: görseli olan en yüksek alaka+tazelik puanlı haber
+  const gorselli = haberler.filter((h) => h.gorsel).sort((a, b) => alakaPuani(b) - alakaPuani(a));
+  const manset = gorselli[0] || haberler[0] || null;
   const kalanHaberler = haberler.filter((h) => h !== manset);
   const cesitliKalan = cesitliSec(
     kalanHaberler,
     8,
     (h) => h.kaynakId || h.kaynak,
     manset ? [manset.kaynakId || manset.kaynak] : [],
+    manset ? [manset.baslik] : [],
   );
   const altMansetler = cesitliKalan.slice(0, 2);
   const kisaHaberler = cesitliKalan.slice(2, 8);
 
-  // YouTube: farklı kanallardan en yeni 4 video
+  // YouTube: farklı kanallardan Jaccard tekilleştirilmiş ve alaka puanlı 4 video
   const seciliVideolar = cesitliSec(videolar, 4, (v) => v.kanalId || v.kanal);
 
   const mansetHtml = manset ? `

@@ -19,5 +19,9 @@ assert.ok(siteAra(indeks, 'kizkalesi', 'Efsane').length >= 1, 'efsane aranabilir
 assert.ok(siteAra(indeks, 'akdamar').some((x) => x.tur === 'Efsane'));
 // Tam eşleşme, toleranslı eşleşmenin önünde gelir
 assert.equal(siteAra(indeks, 'tepegoz')[0].ad.includes('Tepegöz'), true);
+// Damerau-Levenshtein (bitişik harf yer değiştirme) & BM25 sıralaması
+assert.ok(siteAra(indeks, 'albasit').some((x) => x.ad.includes('Albastı')), 'transposition toleransı (albasit -> Albastı)');
+assert.ok(siteAra(indeks, 'firebal').some((x) => x.ad.includes('Fireball')), 'eksik harf toleransı (firebal -> Fireball)');
+assert.ok(siteAra(indeks, 'vtt').some((x) => x.tur === 'Araç'), 'eş anlamlı/kısaltma (vtt)');
 
 console.log(`arama testleri geçti (${indeks.length} kayıt)`);

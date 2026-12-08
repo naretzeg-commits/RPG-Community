@@ -1,4 +1,4 @@
-import { CR_TP, ORTAMLAR, hesapla, karsilasmaSvg, karsilasmaMetin, esc } from '../../assets/tools/karsilasma.js';
+import { CR_TP, ORTAMLAR, hesapla, karsilasmaOner, karsilasmaSvg, karsilasmaMetin, esc } from '../../assets/tools/karsilasma.js';
 import { linkKodla, linkCoz } from '../../assets/tools/disa-aktar.js';
 
 const $ = (id) => document.getElementById(id);
@@ -73,39 +73,12 @@ $('k-b-ekle').addEventListener('click', () => {
 $('k-oner').addEventListener('click', () => {
   if (!bestiyer.length) return;
   const o = $('k-oyuncu').value, s = $('k-seviye').value, ortam = $('k-ortam')?.value || 'acik';
-  const esikler = hesapla({ oyuncuSayisi: o, seviye: s, ortam, dusmanlar: [] }).esikler;
   const hedef = $('k-hedef-zor')?.value || 'orta';
-  const aralik = hedef === 'kolay' ? [esikler.kolay * 0.7, esikler.orta]
-    : hedef === 'zor' ? [esikler.zor, esikler.olumcul]
-    : hedef === 'olumcul' ? [esikler.olumcul, esikler.olumcul * 1.6]
-    : [esikler.orta, esikler.zor];
-  const uygun = [];
-  for (const v of bestiyer) {
-    for (const adet of [1, 2, 3]) {
-      const r = hesapla({ oyuncuSayisi: o, seviye: s, ortam, dusmanlar: [{ ad: v.ad, cr: v.cr, adet }] });
-      if (r.ortamliTp >= aralik[0] && r.ortamliTp <= aralik[1] && r.aksiyonEkonomisi.oran <= 1.8) {
-        uygun.push([{ ad: v.ad, cr: v.cr, adet, slug: v.slug }]);
-      }
-    }
-  }
-  const havuz = [...bestiyer].sort(() => Math.random() - 0.5).slice(0, 40);
-  for (let i = 0; i < havuz.length; i++) {
-    for (let j = i + 1; j < Math.min(i + 8, havuz.length); j++) {
-      const a = havuz[i], b = havuz[j];
-      if ((CR_TP[a.cr] || 0) <= (CR_TP[b.cr] || 0)) continue;
-      for (const yard of [2, 3]) {
-        const grup = [{ ad: a.ad, cr: a.cr, adet: 1, slug: a.slug }, { ad: b.ad, cr: b.cr, adet: yard, slug: b.slug }];
-        const r = hesapla({ oyuncuSayisi: o, seviye: s, ortam, dusmanlar: grup });
-        if (r.ortamliTp >= aralik[0] && r.ortamliTp <= aralik[1]) uygun.push(grup);
-      }
-    }
-  }
-  const secim = uygun.length
-    ? uygun[Math.floor(Math.random() * uygun.length)]
-    : [{ ad: bestiyer[Math.floor(Math.random() * bestiyer.length)].ad, cr: '1', adet: 1, slug: '' }];
-  dusmanlar = secim.map((x) => ({ id: Date.now() + Math.random(), ...x }));
+  const oneri = karsilasmaOner({ bestiyer, oyuncuSayisi: o, seviye: s, ortam, hedef });
+  dusmanlar = oneri.dusmanlar.map((x) => ({ id: Date.now() + Math.random(), ...x }));
   ciz();
-  $('k-durum').textContent = secim.length > 1 ? `Hedef (${hedef}) ve seçili ortam için taktiksel lider + yardımcı grubu önerildi.` : `Hedef (${hedef}) ve seçili ortam için dengeli karşılaşma önerildi.`;
+  const eco = oneri.sonuc?.aksiyonEkonomisi;
+  $('k-durum').textContent = `${oneri.duzen} önerildi (${hedef}) · Aksiyon: ${eco ? `${eco.durum} (×${eco.oran})` : 'Dengeli'}.`;
 });
 $('k-inis-gonder')?.addEventListener('click', () => {
   if (!dusmanlar.length) { $('k-durum').textContent = 'Önce karşılaşmaya düşman ekle.'; return; }

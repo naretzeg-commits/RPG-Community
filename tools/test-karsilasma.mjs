@@ -1,6 +1,6 @@
 // Kullanım: node tools/test-karsilasma.mjs  →  SRD karşılaşma zorluğu, aksiyon ekonomisi ve ortam sinerjisi hesabını denetler.
 import assert from 'node:assert/strict';
-import { carpan, carpanDuzelt, hesapla, karsilasmaSvg, karsilasmaMetin } from '../assets/tools/karsilasma.js';
+import { carpan, carpanDuzelt, hesapla, karsilasmaOner, karsilasmaSvg, karsilasmaMetin } from '../assets/tools/karsilasma.js';
 
 assert.equal(carpan(1), 1);
 assert.equal(carpan(2), 1.5);
@@ -33,5 +33,22 @@ assert.ok(karsilasmaMetin(r3, [{ ad: 'İtbarak', cr: '2', adet: 1 }]).includes('
 
 // Boş liste
 assert.equal(hesapla({ oyuncuSayisi: 4, seviye: 5, dusmanlar: [] }).derece, 'Düşman eklenmedi');
+
+// Çok-amaçlı Bestiyer karşılaşma optimizatörü (1, 5, 12, 18. seviyeler)
+const ornekBestiyer = [
+  { slug: 'goblin', ad: 'Goblin', cr: '1/4' },
+  { slug: 'iskelet', ad: 'İskelet', cr: '1/2' },
+  { slug: 'al-karisi', ad: 'Al Karısı', cr: '1' },
+  { slug: 'itbarak', ad: 'İtbarak', cr: '2' },
+  { slug: 'tepegoz', ad: 'Tepegöz', cr: '5' },
+  { slug: 'sahmeran', ad: 'Şahmeran', cr: '8' },
+  { slug: 'ejder', ad: 'Bozkır Ejderi', cr: '12' },
+  { slug: 'erliki', ad: 'Yeraltı Beyi', cr: '16' },
+];
+for (const sev of [1, 5, 12, 18]) {
+  const on = karsilasmaOner({ bestiyer: ornekBestiyer, oyuncuSayisi: 4, seviye: sev, hedef: 'orta', rng: () => 0.1 });
+  assert.ok(on.dusmanlar.length >= 1, `Seviye ${sev} için öneri üretilmeli`);
+  assert.ok(on.sonuc.ortamliTp > 0, `Seviye ${sev} TP > 0`);
+}
 
 console.log('karsilasma testleri geçti');

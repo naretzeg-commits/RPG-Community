@@ -305,3 +305,110 @@ export function karsilasmaMetin(r, dusmanlar = []) {
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[c]);
+
+// Çok-amaçlı (TP bütçesi + Aksiyon Ekonomisi + Rol Çeşitliliği + Tembel GM Eşiği) Bestiyer karşılaşma optimizatörü.
+export function karsilasmaOner({ bestiyer = [], oyuncuSayisi = 4, seviye = 1, ortam = 'acik', hedef = 'orta', rng = Math.random } = {}) {
+  if (!bestiyer.length) return { dusmanlar: [], duzen: 'Boş', skor: 0 };
+  const n = Math.max(1, Math.min(12, Math.floor(Number(oyuncuSayisi) || 4)));
+  const sev = Math.max(1, Math.min(20, Math.floor(Number(seviye) || 1)));
+  const baz = hesapla({ oyuncuSayisi: n, seviye: sev, ortam, dusmanlar: [] });
+  const es = baz.esikler;
+  const hedefTp = hedef === 'kolay' ? es.kolay * 1.05
+    : hedef === 'zor' ? es.zor * 1.05
+      : hedef === 'olumcul' ? es.olumcul * 1.18
+        : (es.orta + es.zor) * 0.5;
+  const minTp = hedef === 'kolay' ? es.kolay * 0.65
+    : hedef === 'zor' ? es.zor * 0.85
+      : hedef === 'olumcul' ? es.olumcul * 0.95
+        : es.orta * 0.82;
+  const maxTp = hedef === 'kolay' ? es.orta * 0.98
+    : hedef === 'zor' ? es.olumcul * 1.05
+      : hedef === 'olumcul' ? es.olumcul * 1.65
+        : es.zor * 1.05;
+
+  // Tek atışta oyuncu düşürmeyecek üst ZD sınırı + anlamlı alt sınır
+  const maksCr = Math.min(20, sev + (hedef === 'olumcul' ? 4 : hedef === 'zor' ? 2 : 1));
+  const minCr = sev >= 10 ? 1 : sev >= 5 ? 0.25 : 0;
+  const gecerli = bestiyer.filter((v) => {
+    const tp = CR_TP[String(v.cr)] ?? 0;
+    const cn = crSayi(String(v.cr));
+    return tp > 0 && cn <= maksCr && cn >= minCr;
+  });
+  const havuz = (gecerli.length >= 6 ? gecerli : bestiyer.filter((v) => (CR_TP[String(v.cr)] ?? 0) > 0))
+    .slice()
+    .sort(() => rng() - 0.5);
+
+  const puanla = (grup, duzen) => {
+    const r = hesapla({ oyuncuSayisi: n, seviye: sev, ortam, dusmanlar: grup });
+    const tpSapma = Math.abs(r.ortamliTp - hedefTp) / Math.max(1, hedefTp);
+    const aralikDisi = r.ortamliTp < minTp ? (minTp - r.ortamliTp) / Math.max(1, hedefTp) * 3
+      : r.ortamliTp > maxTp ? (r.ortamliTp - maxTp) / Math.max(1, hedefTp) * 3 : 0;
+    const ecoSapma = Math.abs(r.aksiyonEkonomisi.oran - 1.05);
+    const sfCeza = (hedef !== 'olumcul' && r.sfUyari) ? 0.85 : 0;
+    const cesitBonus = grup.length === 3 ? -0.18 : grup.length === 2 ? -0.12 : 0;
+    const tekilCeza = r.toplamAdet === 1 && r.aksiyonEkonomisi.oran < 0.65 ? 0.4 : 0;
+    const maliyet = tpSapma * 1.6 + aralikDisi + ecoSapma * 0.7 + sfCeza + tekilCeza + cesitBonus;
+    return { dusmanlar: grup, duzen, maliyet, r };
+  };
+
+  const adaylar = [];
+  const ornek = havuz.slice(0, 60);
+
+  // 1) Tekil / Elit / Sürü (1-6 aynı tür)
+  for (const v of ornek) {
+    for (const adet of [1, 2, 3, 4, 6]) {
+      const ham = (CR_TP[String(v.cr)] ?? 0) * adet;
+      if (ham > maxTp * 1.4 || ham * 4 < minTp * 0.5) continue;
+      const duzen = adet === 1 ? 'Tekil Boss / Elit' : adet <= 2 ? 'İkili Elit' : 'Sürü / Takım';
+      adaylar.push(puanla([{ ad: v.ad, cr: String(v.cr), adet, slug: v.slug || '' }], duzen));
+    }
+  }
+
+  // 2) Lider + Minyonlar (farklı CR)
+  const yuksek = ornek.filter((v) => (CR_TP[String(v.cr)] ?? 0) >= hedefTp * 0.14).slice(0, 22);
+  const dusuk = ornek.filter((v) => (CR_TP[String(v.cr)] ?? 0) <= hedefTp * 0.35).slice(0, 26);
+  for (let i = 0; i < yuksek.length; i++) {
+    const a = yuksek[i];
+    const tpA = CR_TP[String(a.cr)] ?? 0;
+    for (let j = 0; j < Math.min(8, dusuk.length); j++) {
+      const b = dusuk[(i * 3 + j) % dusuk.length];
+      if (!b || b.slug === a.slug || (CR_TP[String(b.cr)] ?? 0) >= tpA) continue;
+      for (const yard of [2, 3, 4]) {
+        adaylar.push(puanla([
+          { ad: a.ad, cr: String(a.cr), adet: 1, slug: a.slug || '' },
+          { ad: b.ad, cr: String(b.cr), adet: yard, slug: b.slug || '' },
+        ], 'Lider + Yardımcılar'));
+      }
+    }
+  }
+
+  // 3) Üçlü Taktiksel Ekip (1 Lider + 1 Destek + 2-3 Minyon)
+  for (let i = 0; i < Math.min(12, yuksek.length); i++) {
+    const a = yuksek[i];
+    const b = dusuk[(i * 2) % Math.max(1, dusuk.length)];
+    const c = dusuk[(i * 2 + 1) % Math.max(1, dusuk.length)];
+    if (!a || !b || !c || a.slug === b.slug || a.slug === c.slug || b.slug === c.slug) continue;
+    adaylar.push(puanla([
+      { ad: a.ad, cr: String(a.cr), adet: 1, slug: a.slug || '' },
+      { ad: b.ad, cr: String(b.cr), adet: 1, slug: b.slug || '' },
+      { ad: c.ad, cr: String(c.cr), adet: 2, slug: c.slug || '' },
+    ], 'Üçlü Taktiksel Ekip'));
+  }
+
+  adaylar.sort((a, b) => a.maliyet - b.maliyet);
+  const top = adaylar.slice(0, Math.min(10, adaylar.length));
+  if (!top.length) {
+    const v = havuz[0] || bestiyer[0];
+    return { dusmanlar: [{ ad: v.ad, cr: String(v.cr), adet: 1, slug: v.slug || '' }], duzen: 'Tekil', skor: 0 };
+  }
+  // En iyi 10 aday arasından çeşitlilik için yumuşak ağırlıklı seçim (ilk 4'e öncelik)
+  const agirlik = top.map((_, i) => 1 / (i + 1.5));
+  const toplam = agirlik.reduce((s, x) => s + x, 0);
+  let r = rng() * toplam;
+  let sec = top[0];
+  for (let i = 0; i < top.length; i++) {
+    r -= agirlik[i];
+    if (r <= 0) { sec = top[i]; break; }
+  }
+  return { dusmanlar: sec.dusmanlar, duzen: sec.duzen, sonuc: sec.r, maliyet: Number(sec.maliyet.toFixed(3)) };
+}

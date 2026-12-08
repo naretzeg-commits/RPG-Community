@@ -1,4 +1,5 @@
 import { bulutHesapBaslat } from "./bulut-hesap.js?v=5";
+import { siteAra } from "./arama.js";
 import "./kisalt.js";
 import "./canta.js";
 // Site geneli hızlı arama (Ctrl+K + Enter ile /araclar/ara/), güneş/ay tema geçişi, sağ alt erişilebilirlik düğmesi ve Discord rozeti.
@@ -102,6 +103,7 @@ function modalKur() {
       <button type="button" class="btn btn--secondary" data-ha-kat="Büyü" aria-pressed="false">Büyü</button>
       <button type="button" class="btn btn--secondary" data-ha-kat="Külliyat" aria-pressed="false">Külliyat</button>
       <button type="button" class="btn btn--secondary" data-ha-kat="Efsane" aria-pressed="false">Efsane</button>
+      <button type="button" class="btn btn--secondary" data-ha-kat="Kulüp" aria-pressed="false">Kulüp</button>
     </div>
     <p class="t-small muted" id="ha-durum" style="margin: .5rem 0;"></p>
     <ul class="rows ha-liste" id="ha-liste"></ul>
@@ -138,17 +140,14 @@ function modalKur() {
 
   async function ara() {
     const veri = await yukle();
-    const q = katla(girdi.value);
-    const havuz = aktifKat === 'Tümü'
-      ? veri
-      : veri.filter((x) => katla(x.tur).includes(katla(aktifKat)));
-    const sonuc = q
-      ? havuz.filter((x) => katla(`${x.ad} ${x.ozet} ${x.tur} ${x.etiket || ''}`).includes(q)).slice(0, 12)
-      : (aktifKat === 'Tümü' ? havuz.filter((x) => x.tur === 'Araç') : havuz).slice(0, 8);
+    const hamQ = girdi.value.trim();
+    const sonuc = hamQ
+      ? siteAra(veri, hamQ, aktifKat, 12)
+      : (aktifKat === 'Tümü' ? veri.filter((x) => x.tur === 'Araç') : veri.filter((x) => x.tur === aktifKat)).slice(0, 8);
     seciliIndeks = -1;
-    durumEl.textContent = q
+    durumEl.textContent = hamQ
       ? `${sonuc.length} hızlı sonuç (${aktifKat}) — ↑↓ ile seç veya Enter ile tüm sonuçları gör`
-      : `${aktifKat === 'Tümü' ? 'Öne çıkan araçlar' : aktifKat} — yazarak 600+ kayıtta ara`;
+      : `${aktifKat === 'Tümü' ? 'Öne çıkan araçlar' : aktifKat} — yazarak ${veri.length} kayıtta ara`;
     listeEl.innerHTML = sonuc.length
       ? sonuc.map((x) => `<li><span class="rows__name"><a href="${esc(hedefUrl(x.url))}">${esc(x.ad)}</a></span><p>${esc(x.ozet)}</p><span class="rows__value">${esc(x.tur)}</span></li>`).join('')
       : '<li><span class="rows__name">Eşleşme yok</span><p>Farklı bir sözcük veya kategori dene, ya da Enter ile arama sayfasına git.</p><span class="rows__value">0</span></li>';
