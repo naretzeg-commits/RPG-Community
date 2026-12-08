@@ -595,5 +595,317 @@
     "aciklama": "Resmi topluluk listesinde yer alan başkan iletişim e-postası",
     "iletisim": "https://kku.edu.tr/",
     "kaynak": "https://kku.edu.tr/"
+  },
+  {
+    "id": "adana-alparslan-turkes-bilim-ve-teknoloji-kulup",
+    "ad": "Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi – ATÜ D&D Kutu Oyunları Öğrenci Topluluğu",
+    "il": 1,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://atu.edu.tr/"
+  },
+  {
+    "id": "ankara-bilim-kulup",
+    "ad": "Ankara Bilim Üniversitesi – Bilim Kurgu ve Fantastik Evrenler Topluluğu",
+    "il": 6,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://ankarabilim.edu.tr/"
+  },
+  {
+    "id": "lokman-hekim-kulup",
+    "ad": "Lokman Hekim Üniversitesi – Bilim Kurgu ve Fantazya Topluluğu (LHÜBKFT)",
+    "il": 6,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://lokmanhekim.edu.tr/"
+  },
+  {
+    "id": "cankaya-kulup",
+    "ad": "Bilim Kurgu ve Fantezi Topluluğu (Çankaya BKFT)",
+    "il": 6,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://cankaya.edu.tr/"
+  },
+  {
+    "id": "ihsan-dogramaci-bilkent-kulup",
+    "ad": "İhsan Doğramacı Bilkent Üniversitesi – Bilim Kurgu ve Fantazya Topluluğu (BKFT)",
+    "il": 6,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/bilkentbkft/",
+    "kaynak": "https://bilkent.edu.tr/"
+  },
+  {
+    "id": "akdeniz-kulup",
+    "ad": "Akdeniz Üniversitesi Bilim Kurgu ve Fantezi Topluluğu (Akdeniz BKFT)",
+    "il": 7,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/akdenizbkft/",
+    "kaynak": "https://akdeniz.edu.tr/"
+  },
+  {
+    "id": "alanya-alaaddin-keykubat-kulup",
+    "ad": "Alanya Alaaddin Keykubat Üniversitesi – ALKÜ Bilimkurgu Topluluğu / ALKÜ Kutu Oyunları Topluluğu",
+    "il": 7,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://alanya.edu.tr/"
+  },
+  {
+    "id": "antalya-bilim-kulup",
+    "ad": "Antalya Bilim Üniversitesi – Bilim Kurgu ve Fantastik Topluluğu (ABÜ BKFT)",
+    "il": 7,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/abubkft/",
+    "kaynak": "https://antalya.edu.tr/"
+  },
+  {
+    "id": "bandirma-onyedi-eylul-kulup",
+    "ad": "Bandırma Onyedi Eylül Üniversitesi – Bilimkurgu ve Fantastik Kurgu Öğrenci Topluluğu (BANÜ BKFT)",
+    "il": 10,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/banubkft/",
+    "kaynak": "https://bandirma.edu.tr/"
+  },
+  {
+    "id": "bursa-teknik-kulup",
+    "ad": "Bursa Teknik Üniversitesi – Bilim Kurgu ve Fantastik Kurgu Topluluğu",
+    "il": 16,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://btu.edu.tr/"
+  },
+  {
+    "id": "bursa-uludag-kulup",
+    "ad": "Bursa Uludağ Üniversitesi – Kurgusal Evren Topluluğu",
+    "il": 16,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://uludag.edu.tr/"
+  },
+  {
+    "id": "pamukkale-kulup",
+    "ad": "Pamukkale Üniversitesi – Bilim Kurgu ve Fantastik Topluluğu (PAÜ BKFT)",
+    "il": 20,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/paubkft/",
+    "kaynak": "https://pau.edu.tr/"
+  },
+  {
+    "id": "trakya-kulup",
+    "ad": "Trakya Üniversitesi – Jön Oyun Topluluğu (TÜJOY)",
+    "il": 22,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/tujoy2023/",
+    "kaynak": "https://trakya.edu.tr/"
+  },
+  {
+    "id": "erzincan-binali-yildirim-kulup",
+    "ad": "Erzincan Binali Yıldırım Üniversitesi – Kutu Oyunları Kulübü",
+    "il": 24,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://ebyu.edu.tr/"
+  },
+  {
+    "id": "anadolu-kulup",
+    "ad": "Bilim Kurgu ve Fantezi Kulübü (Anadolu BKFK)",
+    "il": 26,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/anadolubkfk/",
+    "kaynak": "https://anadolu.edu.tr/"
+  },
+  {
+    "id": "iskenderun-teknik-kulup",
+    "ad": "İskenderun Teknik Üniversitesi – Kurgu ve Strateji Oyunları Topluluğu",
+    "il": 31,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://iste.edu.tr/"
+  },
+  {
+    "id": "abdullah-gul-kulup",
+    "ad": "Abdullah Gül Üniversitesi – AGÜ Oyun Kulübü (AGU Game Club)",
+    "il": 38,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/agugamingclub/",
+    "kaynak": "https://agu.edu.tr/"
+  },
+  {
+    "id": "gebze-teknik-kulup",
+    "ad": "Gebze Teknik Üniversitesi – Rol Yapma ve Masa Oyunları Topluluğu",
+    "il": 41,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://gtu.edu.tr/"
+  },
+  {
+    "id": "necmettin-erbakan-kulup",
+    "ad": "Necmettin Erbakan Üniversitesi – Bilim Kurgu Topluluğu",
+    "il": 42,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://konya.edu.tr/"
+  },
+  {
+    "id": "selcuk-kulup",
+    "ad": "Selçuk Üniversitesi – Rol Yapma ve Kutu Oyunları Topluluğu",
+    "il": 42,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://selcuk.edu.tr/"
+  },
+  {
+    "id": "kutahya-saglik-bilimleri-kulup",
+    "ad": "Kütahya Sağlık Bilimleri Üniversitesi – Bilim Kurgu ve Fantezi Topluluğu",
+    "il": 43,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://ksbu.edu.tr/"
+  },
+  {
+    "id": "kirklareli-kulup",
+    "ad": "Kırklareli Üniversitesi – BilimKurgu ve Fantastik Edebiyat Kulübü",
+    "il": 39,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/klubkfek/",
+    "kaynak": "https://kirklareli.edu.tr/"
+  },
+  {
+    "id": "mersin-kulup",
+    "ad": "Mersin Üniversitesi – Bilim Kurgu ve Fantezi Topluluğu",
+    "il": 33,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://mersin.edu.tr/"
+  },
+  {
+    "id": "tarsus-kulup",
+    "ad": "Tarsus Üniversitesi – Oyun Kulübü Öğrenci Topluluğu",
+    "il": 33,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/tarsusunioyun/",
+    "kaynak": "https://tarsus.edu.tr/"
+  },
+  {
+    "id": "sivas-cumhuriyet-kulup",
+    "ad": "Sivas Cumhuriyet Üniversitesi – Bilim Kurgu ve Fantastik Kurgu Kulübü",
+    "il": 58,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://cumhuriyet.edu.tr/"
+  },
+  {
+    "id": "tekirdag-namik-kemal-kulup",
+    "ad": "Tekirdağ Namık Kemal Üniversitesi – Bilim Kurgu ve Fantastik Rol Yapma Topluluğu",
+    "il": 59,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://nku.edu.tr/"
+  },
+  {
+    "id": "acibadem-kulup",
+    "ad": "Acıbadem Üniversitesi – Oyun Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://acibadem.edu.tr/"
+  },
+  {
+    "id": "bogazici-kulup",
+    "ad": "Boğaziçi Üniversitesi Oyun Kulübü (BÜOK)",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/boun_buok/",
+    "kaynak": "https://bogazici.edu.tr/"
+  },
+  {
+    "id": "demiroglu-bilim-kulup",
+    "ad": "Demiroğlu Bilim Üniversitesi – DBÜ Oyun Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://istanbulbilim.edu.tr/"
+  },
+  {
+    "id": "fenerbahce-kulup",
+    "ad": "Fenerbahçe Üniversitesi – Bilim Kurgu Fantastik Kurgu Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://fbu.edu.tr/"
+  },
+  {
+    "id": "halic-kulup",
+    "ad": "Haliç Üniversitesi – Bilim Kurgu ve Fantastik Kültür Kulübü / Oyun Geliştiricileri Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/halic.ogk/",
+    "kaynak": "https://halic.edu.tr/"
+  },
+  {
+    "id": "isik-kulup",
+    "ad": "Işık Üniversitesi Bilim Kurgu ve Fantezi Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/isikbkfk/",
+    "kaynak": "https://isikun.edu.tr/"
+  },
+  {
+    "id": "marmara-kulup",
+    "ad": "Marmara Üniversitesi Bilim Kurgu ve Fantastik Kurgu Kulübü (MÜBKFK)",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/mubkfk/",
+    "kaynak": "https://marmara.edu.tr/"
+  },
+  {
+    "id": "turk-alman-kulup",
+    "ad": "Türk-Alman Üniversitesi – TAÜ Oyun Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/tauoyun/",
+    "kaynak": "https://tau.edu.tr/"
+  },
+  {
+    "id": "yildiz-teknik-kulup",
+    "ad": "YTÜ Bilim Kurgu ve Fantastik Kurgu Kulübü (YıldızBKFK)",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/yildizbkfk/",
+    "kaynak": "https://yildiz.edu.tr/"
+  },
+  {
+    "id": "istanbul-29-mayis-kulup",
+    "ad": "İstanbul 29 Mayıs Üniversitesi – 29 Mayıs Bilim Kurgu ve Fantazya Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/29mayis.bkfk/",
+    "kaynak": "https://29mayis.edu.tr/"
+  },
+  {
+    "id": "istanbul-aydin-kulup",
+    "ad": "İstanbul Aydın Üniversitesi – Oyun ve Tasarım Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/iauotk/",
+    "kaynak": "https://aydin.edu.tr/"
+  },
+  {
+    "id": "istanbul-galata-kulup",
+    "ad": "İstanbul Galata Üniversitesi – Satranç ve Masa Oyunları Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://galata.edu.tr/"
+  },
+  {
+    "id": "istanbul-kultur-kulup",
+    "ad": "İstanbul Kültür Üniversitesi – İKÜ Geek Kulübü (İKÜGEEK)",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://iku.edu.tr/"
+  },
+  {
+    "id": "istanbul-okan-kulup",
+    "ad": "İstanbul Okan Üniversitesi – O’Fiction Topluluğu / Masa Oyunları Topluluğu",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://okan.edu.tr/"
+  },
+  {
+    "id": "istanbul-topkapi-kulup",
+    "ad": "İstanbul Topkapı Üniversitesi – Analog Oyun Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://topkapi.edu.tr/"
+  },
+  {
+    "id": "istanbul-yeni-yuzyil-kulup",
+    "ad": "İstanbul Yeni Yüzyıl Üniversitesi – Oyun Kulübü",
+    "il": 34,
+    "tur": "Üniversite kulübü",
+    "kaynak": "https://yeniyuzyil.edu.tr/"
   }
 ]
