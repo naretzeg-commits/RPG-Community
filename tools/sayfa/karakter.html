@@ -52,6 +52,21 @@
     .kk-katla[open] summary{margin-bottom:10px;color:var(--ink,#f6f4f0)}
     .kk-katla__ic{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     @media (max-width:520px){.kk-katla__ic{grid-template-columns:1fr}}
+    .kk-adim{border:1px solid var(--line,rgba(255,255,255,.13));border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.025);margin-bottom:10px}
+    .kk-adim>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 13.5px/1.3 var(--f-sans,sans-serif);color:var(--ink,#f6f4f0)}
+    .kk-adim>summary::-webkit-details-marker{display:none}
+    .kk-adim>summary::after{content:'▾';color:var(--muted,#9f9b95);font-size:12px;transition:transform .15s}
+    .kk-adim[open]>summary{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line,rgba(255,255,255,.1))}
+    .kk-adim[open]>summary::after{transform:rotate(180deg)}
+    .kk-adim__ic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .kk-adim__ic .field--full{grid-column:1 / -1}
+    @media (max-width:520px){.kk-adim__ic{grid-template-columns:1fr}}
+    .kk-srd-not{margin:0 0 12px;padding:7px 11px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.12));background:rgba(255,255,255,.03);font-size:12px;line-height:1.45;color:var(--muted,#9f9b95)}
+    .kk-ayar-ac{position:relative}
+    .kk-ayar-ac summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:7px;border:1px solid var(--line,rgba(255,255,255,.16));background:var(--p-bg);color:var(--p-ink);font:600 12px/1 var(--f-sans,sans-serif)}
+    .kk-ayar-ac summary::-webkit-details-marker{display:none}
+    .kk-ayar-menu{position:absolute;right:0;top:36px;z-index:20;display:flex;flex-direction:column;gap:7px;min-width:170px;padding:10px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.18));background:var(--p-surface,#1a1a1a);box-shadow:0 12px 28px rgba(0,0,0,.45)}
+    .kk-ayar-menu select{width:100%}
     .kk-durum-ac{margin:0 0 12px}
     .kk-durum-ac summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:600 12px/1.2 var(--f-sans,sans-serif);color:var(--kk-muted);padding:3px 0}
     .kk-durum-ac summary::-webkit-details-marker{display:none}
@@ -129,51 +144,64 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 prose">
-          <nav class="kk-crumb" aria-label="Araç gezintisi"><a href="../">← Tüm araçlar</a><span>·</span><a href="../siniflar/">12 Temel Sınıf</a><span>·</span><a href="../seviye/">Seviye atlama</a></nav>
-          <h1 id="h">D&amp;D 5e karakter oluşturucu</h1>
-          <p class="t-lead">Irk, sınıf ve yetenek puanlarını seç; parşömen karakter kâğıdın anında hesaplansın. Kayıt gerekmez.</p>
-          <div class="kk-eylem-bar" style="margin:0 0 18px;"><button type="button" class="btn btn--primary" id="kk-hizli-roll">Hızlı 4d6 ile Başla</button><button type="button" class="kk-arac-btn" id="kk-rastgele">Rastgele</button></div>
-          <form id="kk-form" class="form" novalidate>
-            <div class="field field--full"><label for="kk-ad">Karakter adı</label><input id="kk-ad" type="text" maxlength="60" autocomplete="off" placeholder="Örn. Torin Taşyürek"></div>
-            <div class="field"><label for="kk-irk">Irk</label><select id="kk-irk"></select></div>
-            <div class="field"><label for="kk-sinif">Sınıf</label><select id="kk-sinif"></select></div>
-            <details class="kk-katla field field--full">
-              <summary>Çoklu sınıf ekle (isteğe bağlı) ▾</summary>
-              <div class="kk-katla__ic">
-                <div class="field"><label for="kk-ek-sinif">2. sınıf</label><select id="kk-ek-sinif"></select></div>
-                <div class="field"><label for="kk-ek-seviye">2. sınıf seviyesi</label><input id="kk-ek-seviye" type="number" min="0" max="19" value="0"></div>
+          <nav class="kk-crumb" aria-label="Araç gezintisi"><a href="../">← Tüm araçlar</a><span>·</span><a href="../siniflar/">12 Temel Sınıf</a><span>·</span><a href="../buyuler/">144 Büyü</a><span>·</span><a href="../seviye/">Seviye atlama</a></nav>
+          <h1 id="h" style="font-size:clamp(26px,3vw,36px);line-height:1.12;margin:0 0 8px;">D&amp;D 5e karakter oluşturucu</h1>
+          <p class="t-lead" style="margin:0 0 10px;">Irk, sınıf, geçmiş ve puanlarını seç; parşömen karakter kâğıdın anında hesaplansın.</p>
+          <p class="kk-srd-not">Açık lisanslı <b>SRD 5.1/5.2 (CC BY 4.0)</b> çekirdek kuralları + 10 hazır geçmiş. Telifli ek kitaplar (<i>Tasha/Xanathar</i>) yasal olarak kapsam dışındadır.</p>
+          <div class="kk-eylem-bar" style="margin:0 0 14px;"><button type="button" class="btn btn--primary" id="kk-hizli-roll">Hızlı 4d6 ile Başla</button><button type="button" class="kk-arac-btn" id="kk-rastgele">Rastgele</button></div>
+          <form id="kk-form" class="form" novalidate style="display:block;">
+            <details class="kk-adim" open>
+              <summary>1. Kimlik, Irk, Sınıf &amp; Geçmiş</summary>
+              <div class="kk-adim__ic">
+                <div class="field field--full"><label for="kk-ad">Karakter adı</label><input id="kk-ad" type="text" maxlength="60" autocomplete="off" placeholder="Örn. Torin Taşyürek"></div>
+                <div class="field"><label for="kk-irk">Irk</label><select id="kk-irk"></select></div>
+                <div class="field"><label for="kk-sinif">Sınıf</label><select id="kk-sinif"></select></div>
+                <div class="field field--full"><label for="kk-gecmis">Geçmiş (10 hazır + özel)</label>
+                  <select id="kk-gecmis"><option value="acolyte">Rahip Çırağı (Acolyte): İç Görü, Din</option><option value="ozel">Özel geçmiş: iki beceri kendin seç</option></select></div>
+                <details class="kk-katla field field--full">
+                  <summary>Çoklu sınıf ekle (isteğe bağlı) ▾</summary>
+                  <div class="kk-katla__ic">
+                    <div class="field"><label for="kk-ek-sinif">2. sınıf</label><select id="kk-ek-sinif"></select></div>
+                    <div class="field"><label for="kk-ek-seviye">2. sınıf seviyesi</label><input id="kk-ek-seviye" type="number" min="0" max="19" value="0"></div>
+                  </div>
+                </details>
               </div>
             </details>
-            <div class="field field--full"><label for="kk-gecmis">Geçmiş</label>
-              <select id="kk-gecmis"><option value="acolyte">Rahip Çırağı (Acolyte): İç Görü, Din</option><option value="ozel">Özel geçmiş: iki beceri kendin seç</option></select></div>
-            <fieldset class="field field--full kk-set"><legend>Yetenek puanları (3 ile 18, ırk bonusu sonradan eklenir)</legend>
-              <div class="kk-puanlar" id="kk-puanlar"></div>
-              <div id="kk-havuz" hidden style="margin:10px 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(228,0,43,.45);background:rgba(228,0,43,.08);">
-                <p class="t-small" id="kk-havuz-not" style="margin:0 0 8px;">Atılan 4d6 zarlarını dağıt: bir zar seçip istediğin yeteneğe tıkla (veya iki yeteneğin değerini takas et).</p>
-                <div class="btn-row" id="kk-havuz-btnler"></div>
-              </div>
-              <div id="kk-pb-kutu" hidden style="margin:10px 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(228,0,43,.45);background:rgba(228,0,43,.08);">
-                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-                  <strong id="kk-pb-kalan" style="font-size:14px;">Kalan Puan: 27 / 27</strong>
-                  <button type="button" class="btn btn--secondary" id="kk-pb-sifirla" style="padding:4px 10px;font-size:12px;">Hepsini 8 yap</button>
+            <details class="kk-adim">
+              <summary>2. Yetenek Puanları (Standart / Point Buy / 4d6)</summary>
+              <fieldset class="field field--full kk-set" style="margin:0;"><legend class="sr-only">Yetenek puanları (3 ile 18, ırk bonusu sonradan eklenir)</legend>
+                <div class="kk-puanlar" id="kk-puanlar"></div>
+                <div id="kk-havuz" hidden style="margin:10px 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(228,0,43,.45);background:rgba(228,0,43,.08);">
+                  <p class="t-small" id="kk-havuz-not" style="margin:0 0 8px;">Atılan 4d6 zarlarını dağıt: bir zar seçip istediğin yeteneğe tıkla (veya iki yeteneğin değerini takas et).</p>
+                  <div class="btn-row" id="kk-havuz-btnler"></div>
                 </div>
-                <p class="t-small muted" style="margin:4px 0 0;">D&amp;D 5e Point Buy (8–15 arası): 13'e kadar her +1 bir puan, 14 ve 15 ikişer puan harcar.</p>
-                <div class="kk-pb-grid" id="kk-pb-grid"></div>
-              </div>
-              <div class="kk-eylem-bar" style="margin-top:10px;">
-                <button type="button" class="kk-arac-btn" id="kk-standart">Standart dizi</button>
-                <button type="button" class="kk-arac-btn" id="kk-pb">Point Buy (27)</button>
-                <button type="button" class="kk-arac-btn" id="kk-zar">4d6 dağıt</button>
-              </div></fieldset>
-            <fieldset class="field field--full kk-set" id="kk-serbest-set" hidden><legend>Yarı-Elf: iki yeteneğe +1 (Karizma hariç)</legend><div class="kk-sec" id="kk-serbest"></div></fieldset>
-            <fieldset class="field field--full kk-set"><legend id="kk-sinif-b">Sınıf becerileri</legend><div class="kk-sec" id="kk-sinif-becerileri"></div></fieldset>
-            <fieldset class="field field--full kk-set"><legend>Başlangıç ekipmanı (zırh sınıfı buna göre değişir)</legend><div id="kk-ekipman"></div></fieldset>
-            <fieldset class="field field--full kk-set" id="kk-buyu-set" hidden><legend id="kk-buyu-b">Büyüler</legend>
-              <p class="t-small muted" id="kk-buyu-not"></p>
-              <p class="t-small" id="kk-hile-b"></p><div class="kk-sec" id="kk-buyu-hile"></div>
-              <p class="t-small" id="kk-sev1-b"></p><div class="kk-sec" id="kk-buyu-sev1"></div></fieldset>
-            <fieldset class="field field--full kk-set" id="kk-ozel-set" hidden><legend>Özel geçmiş becerileri (2)</legend><div class="kk-sec" id="kk-ozel-becerileri"></div></fieldset>
-            <fieldset class="field field--full kk-set" id="kk-ek-set" hidden><legend>Yarı-Elf ek becerileri (2)</legend><div class="kk-sec" id="kk-ek-becerileri"></div></fieldset>
+                <div id="kk-pb-kutu" hidden style="margin:10px 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(228,0,43,.45);background:rgba(228,0,43,.08);">
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+                    <strong id="kk-pb-kalan" style="font-size:14px;">Kalan Puan: 27 / 27</strong>
+                    <button type="button" class="btn btn--secondary" id="kk-pb-sifirla" style="padding:4px 10px;font-size:12px;">Hepsini 8 yap</button>
+                  </div>
+                  <p class="t-small muted" style="margin:4px 0 0;">D&amp;D 5e Point Buy (8–15 arası): 13'e kadar her +1 bir puan, 14 ve 15 ikişer puan harcar.</p>
+                  <div class="kk-pb-grid" id="kk-pb-grid"></div>
+                </div>
+                <div class="kk-eylem-bar" style="margin-top:10px;">
+                  <button type="button" class="kk-arac-btn" id="kk-standart">Standart dizi</button>
+                  <button type="button" class="kk-arac-btn" id="kk-pb">Point Buy (27)</button>
+                  <button type="button" class="kk-arac-btn" id="kk-zar">4d6 dağıt</button>
+                </div>
+              </fieldset>
+              <fieldset class="field field--full kk-set" id="kk-serbest-set" hidden style="margin-top:10px;"><legend>Yarı-Elf: iki yeteneğe +1 (Karizma hariç)</legend><div class="kk-sec" id="kk-serbest"></div></fieldset>
+            </details>
+            <details class="kk-adim">
+              <summary>3. Beceriler, Başlangıç Ekipmanı &amp; Büyüler</summary>
+              <fieldset class="field field--full kk-set"><legend id="kk-sinif-b">Sınıf becerileri</legend><div class="kk-sec" id="kk-sinif-becerileri"></div></fieldset>
+              <fieldset class="field field--full kk-set"><legend>Başlangıç ekipmanı (zırh sınıfı buna göre değişir)</legend><div id="kk-ekipman"></div></fieldset>
+              <fieldset class="field field--full kk-set" id="kk-buyu-set" hidden><legend id="kk-buyu-b">Büyüler</legend>
+                <p class="t-small muted" id="kk-buyu-not"></p>
+                <p class="t-small" id="kk-hile-b"></p><div class="kk-sec" id="kk-buyu-hile"></div>
+                <p class="t-small" id="kk-sev1-b"></p><div class="kk-sec" id="kk-buyu-sev1"></div></fieldset>
+              <fieldset class="field field--full kk-set" id="kk-ozel-set" hidden><legend>Özel geçmiş becerileri (2)</legend><div class="kk-sec" id="kk-ozel-becerileri"></div></fieldset>
+              <fieldset class="field field--full kk-set" id="kk-ek-set" hidden><legend>Yarı-Elf ek becerileri (2)</legend><div class="kk-sec" id="kk-ek-becerileri"></div></fieldset>
+            </details>
           </form>
         </div>
         <div class="span-7 kk-sag-sutun">
@@ -184,22 +212,27 @@
               <button type="button" role="tab" data-ksekme="notlar" aria-selected="false">Notlar</button>
             </div>
             <div class="kk-bar-sag">
-              <label class="sr-only" for="kk-tema-sec">Kâğıt teması</label><select id="kk-tema-sec">
-                <option value="parsomen" selected>Parşömen</option>
-                <option value="mum">Mum Işığı</option>
-                <option value="karanlik">Karanlık</option>
-              </select>
-              <label class="sr-only" for="kk-surum-sec">D&amp;D sürümü</label><select id="kk-surum-sec">
-                <option value="2024" selected>2024 (5.5e)</option>
-                <option value="2014">2014 (5e)</option>
-              </select>
-              <label class="sr-only" for="kk-zar-ses">Zar ayarı</label><select id="kk-zar-ses">
-                <option value="tahta">Zar: Tahta</option>
-                <option value="metal">Zar: Metal</option>
-                <option value="dijital">Zar: Dijital</option>
-                <option value="sessiz">Zar: Sessiz</option>
-                <option value="kapali">Zarlar Kapalı</option>
-              </select>
+              <details class="kk-ayar-ac">
+                <summary>⚙ Görünüm &amp; Sürüm</summary>
+                <div class="kk-ayar-menu">
+                  <label class="sr-only" for="kk-tema-sec">Kâğıt teması</label><select id="kk-tema-sec">
+                    <option value="parsomen" selected>Tema: Parşömen</option>
+                    <option value="mum">Tema: Mum Işığı</option>
+                    <option value="karanlik">Tema: Karanlık</option>
+                  </select>
+                  <label class="sr-only" for="kk-surum-sec">D&amp;D sürümü</label><select id="kk-surum-sec">
+                    <option value="2024" selected>Sürüm: 2024 (5.5e)</option>
+                    <option value="2014">Sürüm: 2014 (5e)</option>
+                  </select>
+                  <label class="sr-only" for="kk-zar-ses">Zar ayarı</label><select id="kk-zar-ses">
+                    <option value="tahta">Zar: Tahta</option>
+                    <option value="metal">Zar: Metal</option>
+                    <option value="dijital">Zar: Dijital</option>
+                    <option value="sessiz">Zar: Sessiz</option>
+                    <option value="kapali">Zarlar Kapalı</option>
+                  </select>
+                </div>
+              </details>
             </div>
           </div>
           <div class="kk-kagit-wrap" id="kk-kagit-wrap" data-tema="parsomen" data-surum="2024">

@@ -984,7 +984,7 @@ const YENI_ARACLAR = [
   { slug: 'senaryo-gonder', baslik: 'Senaryonu gönder: topluluk senaryo rafı | RPG Community', aciklama: 'Oynattığın bir macerayı yazarının adıyla ve CC BY 4.0 lisansıyla yayınlat. Taslak hazırla, e-postayla gönder, topluluk rafında yer al.', og: 'Senaryonu gönder', js: true },
   { slug: 'masa-gunlugu', baslik: 'Masa günlüğü: oynadığın oturumu anlat | RPG Community', aciklama: 'Gerçek bir oturumu kısaca yaz: ne oynandı, ne işe yaradı, ne yaramadı. Yeni GM\'ler için topluluk günlüğü, CC BY 4.0.', og: 'Masa günlüğü', js: true },
   { slug: 'sunucu-rp', baslik: 'GTA 5 ve FiveM sunucu RP rehberi: yeni başlayanlar | RPG Community', aciklama: 'Sunucu rol yapma nedir, nasıl başlanır? İlk hafta adımları, RDM, VDM, metagaming gibi terimler ve dikkat edilecekler. Bir sunucuyu önermez.', og: 'GTA 5 ve FiveM sunucu RP rehberi', js: false },
-  { slug: 'karakter', baslik: 'D&amp;D 5e karakter oluşturucu (1–20. seviye) | RPG Community', aciklama: 'Standart dizi, 27 puanlık Point Buy veya 4d6 ile 1–20. seviye D&amp;D 5e (2014/2024) parşömen karakter kâğıdı; canlı CP, zar ve A4 PDF.', og: 'D&amp;D 5e karakter oluşturucu', js: true },
+  { slug: 'karakter', baslik: 'D&amp;D 5e karakter oluşturucu (1–20. seviye) | RPG Community', aciklama: 'Standart dizi, 27 puanlık Point Buy veya 4d6 ile 1–20. seviye D&amp;D 5e (2014/2024) parşömen karakter kâğıdı; canlı CP, zar ve A4 PDF.', og: 'D&amp;D 5e karakter oluşturucu', js: true, banner: false },
   { slug: 'zar', baslik: 'Zar atıcı: d20, avantaj, dezavantaj ve 4d6 | RPG Community', aciklama: 'Zar ifadesi yaz (2d6+3, d20 avantaj, 4d6k3), at ve sonucu Discord için kopyala. Kayıt yok, tarayıcıda çalışır.', og: 'Zar atıcı', js: true },
   { slug: 'yaratik-yap', baslik: 'Özel homebrew yaratık ve SRD statblock oluşturucu | RPG Community', aciklama: 'Kendi özgün yaratığını D&amp;D 5e SRD biçiminde oluştur; bestiyer stilinde A4 yazdır, PNG kart veya .md indir.', og: 'Homebrew statblock oluşturucu', js: true },
   { slug: 'pano', baslik: 'Han ilan panosu ve söylenti üretici | RPG Community', aciklama: 'Oyunculara elden verilecek (A4) veya Discord\'a atılacak (PNG) iş ilanları, kayıp duyuruları ve söylentiler.', og: 'Han ilan panosu üretici', js: true },
@@ -1018,6 +1018,7 @@ for (const a of YENI_ARACLAR) {
     aciklama: a.aciklama,
     og: a.og,
     govde: readFileSync(`tools/sayfa/${a.slug}.html`, 'utf8').trimEnd(),
+    banner: a.banner !== false,
     script: a.js ? `<script type="module">\n${readFileSync(`tools/sayfa/${a.slug}.js`, 'utf8')}</script>\n` : '',
   }), false));
 }
@@ -1250,8 +1251,9 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
       </div>
       <div class="kat-bar">
         <div class="btn-row" id="kat-sekmeler" role="tablist" aria-label="Araç kategorileri">
-          <button type="button" class="btn btn--primary" data-kat-sec="baslangic" role="tab" aria-selected="true">Yeni Başlayan &amp; Oyuncu</button>
+          <button type="button" class="btn btn--primary" data-kat-sec="oyuncu" role="tab" aria-selected="true">Oyuncu (D&amp;D 5e)</button>
           <button type="button" class="btn btn--secondary" data-kat-sec="gm" role="tab" aria-selected="false">GM &amp; Masa Hazırlığı</button>
+          <button type="button" class="btn btn--secondary" data-kat-sec="baslangic" role="tab" aria-selected="false">Başlangıç &amp; Diğer Sistemler</button>
           <button type="button" class="btn btn--secondary" data-kat-sec="yazili" role="tab" aria-selected="false">Text RP</button>
           <button type="button" class="btn btn--secondary" data-kat-sec="kulup" role="tab" aria-selected="false">Kulüp &amp; Yedekleme</button>
           <button type="button" class="btn btn--secondary" data-kat-sec="tumu" role="tab" aria-selected="false">Tümü</button>
@@ -1340,28 +1342,42 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
             <li><span class="rows__name"><a href="masa-gunlugu/">Masa günlüğü: oynadığın oturumu anlat</a></span><p>Gerçek bir oturumu kısaca yaz ve paylaşılabilir oturum kartı (PNG) üret.</p><span class="rows__value">Günlük</span></li>
           </ul>
         </div>
-        <div data-kat-panel="baslangic">
-          <h3>Yeni başlayan ve açık sistemler</h3>
+        <div data-kat-panel="oyuncu">
+          <h3>Oyuncu araçları (D&amp;D 5e)</h3>
+          <div class="arac-vitrin" aria-label="Oyuncu 3 adımlı başlangıç akışı">
+            <a class="arac-vitrin__kart" href="siniflar/" style="--v-renk:#e4002b;"><span class="arac-vitrin__etiket">Adım 1 · Sınıfını seç</span><b>12 Temel Sınıf Rehberi</b><span>Rol, can zarı ve oyun tarzı karşılaştırması</span></a>
+            <a class="arac-vitrin__kart" href="karakter/" style="--v-renk:#d4a34b;"><span class="arac-vitrin__etiket">Adım 2 · Kâğıdını kur</span><b>Karakter Oluşturucu (1–20. sv)</b><span>Parşömen kâğıt, 10 geçmiş, Point Buy ve A4 PDF</span></a>
+            <a class="arac-vitrin__kart" href="buyuler/" style="--v-renk:#38bdf8;"><span class="arac-vitrin__etiket">Adım 3 · Masaya hazırlan</span><b>144 Büyü &amp; Ekipman</b><span>Büyü kitabı, silahlar, zırhlar ve 14 savaş durumu</span></a>
+          </div>
+          <ul class="rows">
+            <li><span class="rows__name"><a href="karakter/">D&amp;D 5e karakter oluşturucu</a></span><p>9 SRD ırkı, 12 sınıf, 10 hazır geçmiş; ZS, CP, kurtarma, canlı zar ve A4 PDF.</p><span class="rows__value">1–20. sv</span></li>
+            <li><span class="rows__name"><a href="siniflar/">D&amp;D 5e SRD 12 temel sınıf</a></span><p>Barbar\'dan Büyücü\'ye tüm temel sınıflar, rol filtresi ve başlangıç ipuçları.</p><span class="rows__value">12 sınıf</span></li>
+            <li><span class="rows__name"><a href="buyuler/">SRD büyü hızlı başvuru</a></span><p>144 temel SRD 5.1 büyüsü (0–9. seviye), kişisel büyü kitabı ve A4 baskı.</p><span class="rows__value">144 büyü</span></li>
+            <li><span class="rows__name"><a href="ekipman/">SRD ekipman, silah ve zırh rehberi</a></span><p>50 temel SRD silahı, zırhı ve macera eşyası; anında arama.</p><span class="rows__value">50 eşya</span></li>
+            <li><span class="rows__name"><a href="esyalar/">SRD 36 büyülü eşya rehberi</a></span><p>Enderlik ve uyum (attunement) filtresiyle büyülü eşyalar.</p><span class="rows__value">36 eşya</span></li>
+            <li><span class="rows__name"><a href="durumlar/">SRD 14 durum ve yorgunluk kartları</a></span><p>Savaş durumları ve 6 yorgunluk seviyesi; A4 masa kartı.</p><span class="rows__value">14 durum</span></li>
+            <li><span class="rows__name"><a href="seviye/">SRD seviye atlama ve çoklu sınıf rehberi</a></span><p>1–20. seviye uzmanlık, ASI, can zarı ve çoklu sınıf şartları.</p><span class="rows__value">1–20. sv</span></li>
+            <li><span class="rows__name"><a href="gecmis/">Karakter geçmişi ve 10 soruluk röportaj</a></span><p>10 soruda karakter arka planı: Discord/Obsidian biyografisi ve A4 çıktı.</p><span class="rows__value">10 soru</span></li>
+            <li><span class="rows__name"><a href="oyuncu-notu/">Oyuncu notu ve ganimet bölüştürücü</a></span><p>Altın/gümüş/bakırı oyuncu sayısına böl; çanta ve notlarını tut.</p><span class="rows__value">Ganimet</span></li>
+            <li><span class="rows__name"><a href="zar/">Zar atıcı</a></span><p>2d6+3, d20 avantaj ve 4d6k3 gibi ifadeleri at; sonucu Discord için kopyala.</p><span class="rows__value">Zar</span></li>
+            <li><span class="rows__name"><a href="oyuncu-rehberi/">Oyuncular için rol yapma ipuçları</a></span><p>Ekip uyumu, sahne paylaşımı ve not tutma alışkanlıkları.</p><span class="rows__value">Rehber</span></li>
+          </ul>
+        </div>
+        <div data-kat-panel="baslangic" hidden>
+          <h3>Yeni başlayanlar ve diğer sistemler</h3>
           <ul class="rows">
             <li><span class="rows__name"><a href="kisilik-testi/">D&amp;D Sınıf, Alt Sınıf &amp; Alignment Kişilik Testi</a></span><p>10 gerçekçi ikilemle D&amp;D sınıfını, alt sınıfını ve alignment\'ını öğren; linkini paylaşıp arkadaşınla uyumunu karşılaştır.</p><span class="rows__value">Kişilik Testi</span></li>
             <li><span class="rows__name"><a href="ilk-oyun/">10 dakikalık İlk FRP Deneyimi (simülasyon)</a></span><p>Oynayarak d20, ZD ve rol yapma mantığını öğren + isteğe bağlı AI GM.</p><span class="rows__value">İnteraktif</span></li>
             <li><span class="rows__name"><a href="frp-nedir/">FRP nedir, nasıl oynanır?</a></span><p>30 saniyelik oyun örneği, başlangıç yolları ve SSS.</p><span class="rows__value">Rehber</span></li>
             <li><span class="rows__name"><a href="baslangic/">İlk oyun başlangıç kiti</a></span><p>Güvenlik araçları, 4 hazır karakter ve 5 one-shot (Sv 1–4).</p><span class="rows__value">Başlangıç</span></li>
-            <li><span class="rows__name"><a href="sunucu-rp/">GTA 5 ve FiveM sunucu RP rehberi</a></span><p>Sunucu rol yapma nedir, ilk hafta, RDM ve metagaming gibi terimler.</p><span class="rows__value">Sunucu RP</span></li>
-            <li><span class="rows__name"><a href="karakter/">D&amp;D 5e karakter oluşturucu</a></span><p>9 SRD ırkı, 12 sınıf; ZS, CP, kurtarma ve beceri bonusları otomatik, A4 çıktı.</p><span class="rows__value">1. seviye</span></li>
-            <li><span class="rows__name"><a href="zar/">Zar atıcı</a></span><p>2d6+3, d20 avantaj ve 4d6k3 gibi ifadeleri at; sonucu Discord için kopyala.</p><span class="rows__value">Zar</span></li>
-            <li><span class="rows__name"><a href="siniflar/">D&amp;D 5e SRD 12 temel sınıf</a></span><p>Barbar\'dan Büyücü\'ye tüm temel sınıflar ve rol filtresi.</p><span class="rows__value">12 sınıf</span></li>
-            <li><span class="rows__name"><a href="seviye/">SRD seviye atlama ve çoklu sınıf rehberi</a></span><p>1–20. seviye uzmanlık, ASI, can zarı ve çoklu sınıf şartları.</p><span class="rows__value">Oyuncu</span></li>
-            <li><span class="rows__name"><a href="oyuncu-notu/">Oyuncu notu ve ganimet bölüştürücü</a></span><p>Altın/gümüş/bakırı oyuncu sayısına böl; çanta ve notlarını tut.</p><span class="rows__value">Ganimet</span></li>
-            <li><span class="rows__name"><a href="oyuncu-rehberi/">Oyuncular için rol yapma ipuçları</a></span><p>Ekip uyumu, sahne paylaşımı ve not tutma alışkanlıkları.</p><span class="rows__value">Rehber</span></li>
             <li><span class="rows__name"><a href="sozluk/">İngilizce–Türkçe terimler sözlüğü</a></span><p>127 SRD, masa jargonu, Text RP ve çoklu sistem terimi.</p><span class="rows__value">127 terim</span></li>
-            <li><span class="rows__name"><a href="gecmis/">Karakter geçmişi ve 10 soruluk röportaj</a></span><p>10 soruda karakter arka planı: Discord/Obsidian biyografisi ve A4 çıktı.</p><span class="rows__value">10 soru</span></li>
-            <li><span class="rows__name"><a href="ara/">Sitede ara</a></span><p>178 mitoloji varlığı, 144 büyü, 127 terim, kulüpler ve tüm araçlar içinde anında ara.</p><span class="rows__value">Arama</span></li>
             <li><span class="rows__name"><a href="sistemler/">Açık kaynak FRP sistemleri</a></span><p>Pathfinder 2e, D&amp;D SRD, Fate, Cairn, Ironsworn, Blades.</p><span class="rows__value">6 sistem</span></li>
             <li><span class="rows__name"><a href="pf2e/">Pathfinder 2e Türkçe başlangıç rehberi</a></span><p>Üç eylem ekonomisi, ±10 kritik ve 30 PF2e terimi (ORC).</p><span class="rows__value">PF2e</span></li>
             <li><span class="rows__name"><a href="fate/">Fate Condensed yön ve karakter hazırlayıcı</a></span><p>Yönler, beceri piramidi ve A4 yazdırma (CC BY 3.0).</p><span class="rows__value">Fate</span></li>
             <li><span class="rows__name"><a href="cairn/">Cairn 10 saniyelik karakter üretici</a></span><p>Sınıfsız OSR sistemi için tek tıkla karakter ve 10 yuvalık çanta.</p><span class="rows__value">Cairn</span></li>
             <li><span class="rows__name"><a href="solo/">Solo FRP rehberi ve Ironsworn yemin defteri</a></span><p>Tek kişilik FRP döngüsü ve yerel kayıtlı Demir Yemin defteri.</p><span class="rows__value">Solo FRP</span></li>
+            <li><span class="rows__name"><a href="sunucu-rp/">GTA 5 ve FiveM sunucu RP rehberi</a></span><p>Sunucu rol yapma nedir, ilk hafta, RDM ve metagaming gibi terimler.</p><span class="rows__value">Sunucu RP</span></li>
+            <li><span class="rows__name"><a href="ara/">Sitede ara</a></span><p>178 mitoloji varlığı, 144 büyü, 127 terim, kulüpler ve tüm araçlar içinde anında ara.</p><span class="rows__value">Arama</span></li>
           </ul>
         </div>
         <div data-kat-panel="yazili" hidden>
@@ -1510,9 +1526,9 @@ cizSecici();
 const katAra = document.getElementById('kat-ara');
 const katForm = document.getElementById('katalog-suz-form');
 const katla = (s) => String(s || '').replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı:'i', İ:'i', ş:'s', Ş:'s', ğ:'g', Ğ:'g', ü:'u', Ü:'u', ö:'o', Ö:'o', ç:'c', Ç:'c' }[c])).toLowerCase().trim();
-let aktifKat = 'baslangic';
+let aktifKat = 'oyuncu';
 const katAcik = new Set();
-const ILK_LIMIT = 6;
+const ILK_LIMIT = 12;
 
 function uygulaKat() {
   const q = katla(katAra?.value || '');

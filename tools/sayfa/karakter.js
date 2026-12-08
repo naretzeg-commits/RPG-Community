@@ -1,4 +1,4 @@
-import { IRKLAR, SINIFLAR, BECERILER, YETENEKLER, bul, standartDagit, rastgeleDagit, rastgeleGirdi, karakterHesapla, karakterHtml, karakterMetni } from '../../assets/tools/karakter.js';
+import { IRKLAR, SINIFLAR, GECMISLER, BECERILER, YETENEKLER, bul, standartDagit, rastgeleDagit, rastgeleGirdi, karakterHesapla, karakterHtml, karakterMetni } from '../../assets/tools/karakter.js';
 import { EKIPMAN, buyuSecenekleri } from '../../assets/tools/karakter-ekipman.js';
 import { RENK, satirlaraBol, zeminCiz, kilimCiz, pngIndir, dosyaAdi } from '../../assets/tools/kart-ciz.js';
 
@@ -12,6 +12,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 $('kk-irk').innerHTML = IRKLAR.map((i) => `<option value="${i.id}">${i.ad}</option>`).join('');
 $('kk-sinif').innerHTML = SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</option>`).join('');
+$('kk-gecmis').innerHTML = GECMISLER.map((g) => `<option value="${g.id}">${g.ad}: ${g.beceri.map((b) => BECERILER[b]?.[0] || b).join(', ')}</option>`).join('') + '<option value="ozel">Özel geçmiş: iki beceri kendin seç</option>';
 if ($('kk-ek-sinif')) $('kk-ek-sinif').innerHTML = '<option value="">Yok (Tek sınıf)</option>' + SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</option>`).join('');
 const urlSinif = new URLSearchParams(location.search).get('sinif');
 if (urlSinif && SINIFLAR.some((s) => s.id === urlSinif)) $('kk-sinif').value = urlSinif;
@@ -402,7 +403,8 @@ if ($('kk-notlar-txt')) {
 }
 
 function beceriCakismaGuncelle() {
-  const gecmisSabit = $('kk-gecmis').value === 'acolyte' ? new Set(['İç Görü', 'Din']) : new Set();
+  const seciliGecmis = bul(GECMISLER, $('kk-gecmis').value);
+  const gecmisSabit = new Set(seciliGecmis ? seciliGecmis.beceri : []);
   const sbSecili = new Set(secili('sb'));
   const obSecili = new Set(secili('ob'));
   for (const inp of document.querySelectorAll('input[name="ob"]')) {
@@ -581,7 +583,7 @@ function formuDoldur(g) {
   $('kk-ad').value = g.ad ?? '';
   $('kk-irk').value = g.irk;
   $('kk-sinif').value = g.sinif;
-  $('kk-gecmis').value = g.gecmis === 'ozel' ? 'ozel' : 'acolyte';
+  $('kk-gecmis').value = g.gecmis === 'ozel' ? 'ozel' : (bul(GECMISLER, g.gecmis) ? g.gecmis : 'acolyte');
   secenekleriKur();
   puanlariYaz(g.temel);
   const isaretle = (ad, liste) => document.querySelectorAll(`input[name="${ad}"]`).forEach((x) => { x.checked = (liste ?? []).includes(x.value); });

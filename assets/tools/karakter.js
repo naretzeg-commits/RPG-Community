@@ -108,7 +108,19 @@ export const SINIFLAR = [
     ozellikler: ['Büyü Yapma', 'Büyü Kitabı', 'Arkana Toparlanma'], zirh: 'Yok' },
 ];
 
-export const ACOLYTE = { ad: 'Rahip Çırağı (Acolyte)', beceri: ['Insight', 'Religion'], dil: '2 ek dil' };
+export const GECMISLER = [
+  { id: 'acolyte', ad: 'Rahip Çırağı (Acolyte)', beceri: ['Insight', 'Religion'], dil: '2 ek dil' },
+  { id: 'asker', ad: 'Asker / Muhafız', beceri: ['Athletics', 'Intimidation'], dil: '' },
+  { id: 'bilgin', ad: 'Bilgin / Arşivci', beceri: ['Arcana', 'History'], dil: '2 ek dil' },
+  { id: 'gezgin', ad: 'Gezgin / İzci', beceri: ['Nature', 'Survival'], dil: '1 ek dil' },
+  { id: 'halk', ad: 'Halk Kahramanı', beceri: ['Animal Handling', 'Survival'], dil: '' },
+  { id: 'soylu', ad: 'Soylu', beceri: ['History', 'Persuasion'], dil: '1 ek dil' },
+  { id: 'sokak', ad: 'Sokak Çocuğu', beceri: ['Sleight of Hand', 'Stealth'], dil: '' },
+  { id: 'tuccar', ad: 'Tüccar / Lonca Zanaatkârı', beceri: ['Insight', 'Persuasion'], dil: '1 ek dil' },
+  { id: 'denizci', ad: 'Denizci / Korsan', beceri: ['Athletics', 'Perception'], dil: '' },
+  { id: 'meddah', ad: 'Gezgin Ozan / Gösterici', beceri: ['Acrobatics', 'Performance'], dil: '' },
+];
+export const ACOLYTE = GECMISLER[0];
 
 export const mod = (puan) => Math.floor((Number(puan) - 10) / 2);
 export const isaret = (n) => (n >= 0 ? '+' : '') + n;
@@ -164,8 +176,9 @@ export function karakterHesapla(g) {
   const ircTekrar = sinifSec.filter((b) => (irk.beceri ?? []).includes(b));
   if (ircTekrar.length) uyarilar.push(`${ircTekrar.map((b) => BECERILER[b][0]).join(', ')} zaten ırktan geliyor. Sınıf becerisi olarak başka bir beceri seç`);
   sinifSec.forEach((b) => uzman.add(b));
-  const gecmisBeceri = g.gecmis === 'acolyte' ? ACOLYTE.beceri : (g.ozelBecerileri ?? []);
-  if (g.gecmis !== 'acolyte' && new Set(gecmisBeceri).size !== 2) uyarilar.push('Özel geçmiş için iki farklı beceri seç');
+  const gecmisObj = g.gecmis === 'ozel' ? null : (bul(GECMISLER, g.gecmis) || ACOLYTE);
+  const gecmisBeceri = gecmisObj ? gecmisObj.beceri : (g.ozelBecerileri ?? []);
+  if (!gecmisObj && new Set(gecmisBeceri).size !== 2) uyarilar.push('Özel geçmiş için iki farklı beceri seç');
   const tekrar = gecmisBeceri.filter((b) => uzman.has(b));
   // SRD kuralı: aynı beceri iki kaynaktan gelirse başka bir beceriyle değiştirilir
   if (tekrar.length) uyarilar.push(`Aynı beceri iki kaynaktan geliyor: ${tekrar.map((b) => BECERILER[b][0]).join(', ')}. Başka bir beceri seç`);
@@ -254,7 +267,7 @@ export function karakterHesapla(g) {
     ad: (g.ad ?? '').trim(), seviye, ekSinif: ekSeviye > 0 ? ekSinifObj : null, ekSeviye, toplamSeviye, irk, sinif, puan, modlar, uzmanlik, cp, zs, ekipman, saldirilar, algi, beceriler, kurtarma, buyu, uyarilar,
     puanButce, tasimaKg, pasifIcGoru, pasifArastirma,
     hiz: irk.hiz, karanlik: irk.karanlik, inisiyatif: modlar.ÇEV,
-    diller: irk.diller, zirhEgitimi: sinif.zirh, gecmis: g.gecmis === 'acolyte' ? ACOLYTE.ad : 'Özel geçmiş',
+    diller: irk.diller, zirhEgitimi: sinif.zirh, gecmis: gecmisObj ? gecmisObj.ad : 'Özel geçmiş',
   };
 }
 
@@ -334,13 +347,14 @@ export function rastgeleGirdi(rng = Math.random) {
   const sec = (l) => l[Math.floor(rng() * l.length)];
   const karistir = (l) => l.map((x) => [rng(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   const irk = sec(IRKLAR), sinif = sec(SINIFLAR);
-  const acolyte = rng() < 0.5;
+  const uygunGecmisler = GECMISLER.filter((x) => !x.beceri.some((b) => (irk.beceri ?? []).includes(b)));
+  const seciliGecmis = rng() < 0.85 && uygunGecmisler.length ? sec(uygunGecmisler) : null;
   const kullanilan = new Set(irk.beceri ?? []);
   const al = (havuz, n) => { const s = karistir(havuz.filter((b) => !kullanilan.has(b))).slice(0, n); s.forEach((b) => kullanilan.add(b)); return s; };
-  const g = { ad: '', irk: irk.id, sinif: sinif.id, gecmis: acolyte ? 'acolyte' : 'ozel', temel: rastgeleDagit(sinif, rng), serbest: [], sinifBecerileri: [], ozelBecerileri: [], ekBecerileri: [] };
-  if (acolyte) ACOLYTE.beceri.forEach((b) => kullanilan.add(b));
-  g.sinifBecerileri = al(sinif.sec[1].filter((b) => !(acolyte && ACOLYTE.beceri.includes(b))), sinif.sec[0]);
-  if (!acolyte) g.ozelBecerileri = al(TUM_BECERILER, 2);
+  const g = { ad: '', irk: irk.id, sinif: sinif.id, gecmis: seciliGecmis ? seciliGecmis.id : 'ozel', temel: rastgeleDagit(sinif, rng), serbest: [], sinifBecerileri: [], ozelBecerileri: [], ekBecerileri: [] };
+  if (seciliGecmis) seciliGecmis.beceri.forEach((b) => kullanilan.add(b));
+  g.sinifBecerileri = al(sinif.sec[1].filter((b) => !(seciliGecmis && seciliGecmis.beceri.includes(b))), sinif.sec[0]);
+  if (!seciliGecmis) g.ozelBecerileri = al(TUM_BECERILER, 2);
   if (irk.serbest) g.serbest = karistir(YETENEKLER.filter((y) => y !== 'KAR')).slice(0, irk.serbest);
   if (irk.ekBeceri) g.ekBecerileri = al(TUM_BECERILER, irk.ekBeceri);
   g.ekipmanSecim = EKIPMAN[sinif.id].secimler.map((grup) => Math.floor(rng() * grup.length));
