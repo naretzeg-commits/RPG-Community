@@ -4,8 +4,8 @@ import { linkKodla, linkCoz } from '../../assets/tools/disa-aktar.js';
 const $ = (id) => document.getElementById(id);
 const bestiyer = JSON.parse(document.getElementById('bestiyer-veri')?.textContent || '[]');
 
-$('k-bestiyer').innerHTML = bestiyer.map((v) => `<option value="${esc(v.slug)}">${esc(v.ad)} (Zorluk ${esc(v.cr)})</option>`).join('');
-$('k-cr').innerHTML = Object.keys(CR_TP).map((cr) => `<option value="${cr}" ${cr === '1' ? 'selected' : ''}>Zorluk ${cr} (${CR_TP[cr]} TP)</option>`).join('');
+$('k-bestiyer').innerHTML = bestiyer.map((v) => `<option value="${esc(v.slug)}">${esc(v.ad)} (CR ${esc(v.cr)})</option>`).join('');
+$('k-cr').innerHTML = Object.keys(CR_TP).map((cr) => `<option value="${cr}" ${cr === '1' ? 'selected' : ''}>CR ${cr} (${CR_TP[cr]} XP)</option>`).join('');
 if ($('k-ortam')) {
   $('k-ortam').innerHTML = Object.values(ORTAMLAR).map((o) => `<option value="${esc(o.id)}">${esc(o.ad)} — ${esc(o.etiket)}</option>`).join('');
 }

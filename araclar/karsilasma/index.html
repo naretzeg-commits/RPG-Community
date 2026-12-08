@@ -95,7 +95,7 @@
         <div class="span-5 prose">
           <p><a class="link" href="../">Tüm araçlar</a></p>
           <h1 id="h">Karşılaşma Hesaplayıcı</h1>
-          <p class="t-lead">D&amp;D 5e CR/TP bütçesi, tur başı aksiyon ekonomisi ve ortam sinerjisiyle dengeli karşılaşma kur.</p>
+          <p class="t-lead">D&amp;D 5e CR / XP bütçesi, tur başı aksiyon ekonomisi ve ortam sinerjisiyle dengeli karşılaşma hesapla.</p>
           <form id="karsilasma-form" class="form" novalidate>
             <div class="field"><label for="k-oyuncu">Oyuncu sayısı</label>
               <input id="k-oyuncu" type="number" min="1" max="12" value="4"></div>
@@ -147,7 +147,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 8 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 9 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -161,8 +161,8 @@ import { linkKodla, linkCoz } from '../../assets/tools/disa-aktar.js';
 const $ = (id) => document.getElementById(id);
 const bestiyer = JSON.parse(document.getElementById('bestiyer-veri')?.textContent || '[]');
 
-$('k-bestiyer').innerHTML = bestiyer.map((v) => `<option value="${esc(v.slug)}">${esc(v.ad)} (Zorluk ${esc(v.cr)})</option>`).join('');
-$('k-cr').innerHTML = Object.keys(CR_TP).map((cr) => `<option value="${cr}" ${cr === '1' ? 'selected' : ''}>Zorluk ${cr} (${CR_TP[cr]} TP)</option>`).join('');
+$('k-bestiyer').innerHTML = bestiyer.map((v) => `<option value="${esc(v.slug)}">${esc(v.ad)} (CR ${esc(v.cr)})</option>`).join('');
+$('k-cr').innerHTML = Object.keys(CR_TP).map((cr) => `<option value="${cr}" ${cr === '1' ? 'selected' : ''}>CR ${cr} (${CR_TP[cr]} XP)</option>`).join('');
 if ($('k-ortam')) {
   $('k-ortam').innerHTML = Object.values(ORTAMLAR).map((o) => `<option value="${esc(o.id)}">${esc(o.ad)} — ${esc(o.etiket)}</option>`).join('');
 }
