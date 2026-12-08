@@ -13,6 +13,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 $('kk-irk').innerHTML = IRKLAR.map((i) => `<option value="${i.id}">${i.ad}</option>`).join('');
 $('kk-sinif').innerHTML = SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</option>`).join('');
 $('kk-gecmis').innerHTML = GECMISLER.map((g) => `<option value="${g.id}">${g.ad}: ${g.beceri.map((b) => BECERILER[b]?.[0] || b).join(', ')}</option>`).join('') + '<option value="ozel">Özel geçmiş: iki beceri kendin seç</option>';
+if ($('kk-seviye')) $('kk-seviye').innerHTML = Array.from({ length: 20 }, (_, i) => `<option value="${i + 1}">${i + 1}. Seviye</option>`).join('');
 if ($('kk-ek-sinif')) $('kk-ek-sinif').innerHTML = '<option value="">Yok (Tek sınıf)</option>' + SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</option>`).join('');
 const urlSinif = new URLSearchParams(location.search).get('sinif');
 if (urlSinif && SINIFLAR.some((s) => s.id === urlSinif)) $('kk-sinif').value = urlSinif;
@@ -205,6 +206,7 @@ $('kk-canli')?.addEventListener('click', (e) => {
   if (!t || !son) return;
   if (t.dataset.sev) {
     aktifSeviye = Math.max(1, Math.min(20, aktifSeviye + Number(t.dataset.sev)));
+    if ($('kk-seviye')) $('kk-seviye').value = String(aktifSeviye);
     canli.canZari = aktifSeviye;
     ciz();
     if ([4, 8, 12, 16, 19].includes(aktifSeviye)) $('kk-durum').textContent = `${aktifSeviye}. seviye: Yetenek Artışı (+2) veya Hüner (Feat) kazandın!`;
@@ -596,6 +598,35 @@ function formuDoldur(g) {
   isaretle('bs', g.buyuler?.seviye1);
   ciz();
 }
+$('kk-seviye')?.addEventListener('change', () => {
+  aktifSeviye = Math.max(1, Math.min(20, Number($('kk-seviye').value) || 1));
+  canli.canZari = aktifSeviye;
+  ciz();
+  canli.cp = son.cp;
+  canliCiz();
+  if ([4, 8, 12, 16, 19].includes(aktifSeviye)) $('kk-durum').textContent = `${aktifSeviye}. seviye: Yetenek Puanı Artışı (+2) veya Hüner (Feat) kazanırsın!`;
+});
+
+const HAZIR_KARAKTERLER = {
+  savasci: { ad: 'Demir Kıran', irk: 'cuce', sinif: 'savasci', gecmis: 'asker', temel: { GÜÇ: 15, DAY: 14, ÇEV: 13, BİL: 12, KAR: 10, ZEK: 8 }, sinifBecerileri: ['Perception', 'Survival'], ekipmanSecim: [0, 0, 0, 0] },
+  buyucu: { ad: 'Eflâk Müneccim', irk: 'elf', sinif: 'buyucu', gecmis: 'bilgin', temel: { ZEK: 15, ÇEV: 14, DAY: 13, BİL: 12, KAR: 10, GÜÇ: 8 }, sinifBecerileri: ['Insight', 'Investigation'], ekipmanSecim: [0, 0, 0], buyuler: { hile: ['Fire Bolt', 'Mage Hand', 'Light'], seviye1: ['Magic Missile', 'Shield', 'Mage Armor', 'Detect Magic', 'Sleep', 'Identify'] } },
+  duzenbaz: { ad: 'Gölge Pars', irk: 'halfling', sinif: 'duzenbaz', gecmis: 'sokak', temel: { ÇEV: 15, KAR: 14, DAY: 13, BİL: 12, ZEK: 10, GÜÇ: 8 }, sinifBecerileri: ['Acrobatics', 'Deception', 'Investigation', 'Perception'], ekipmanSecim: [0, 0, 0] },
+  rahip: { ad: 'Bilge Dede', irk: 'insan', sinif: 'rahip', gecmis: 'acolyte', temel: { BİL: 15, DAY: 14, GÜÇ: 13, KAR: 12, ÇEV: 10, ZEK: 8 }, sinifBecerileri: ['Medicine', 'Persuasion'], ekipmanSecim: [0, 0, 0, 0], buyuler: { hile: ['Sacred Flame', 'Guidance', 'Spare the Dying'], seviye1: ['Cure Wounds', 'Bless', 'Guiding Bolt', 'Healing Word'] } },
+  ozan: { ad: 'Âşık Kerem', irk: 'yarielf', sinif: 'ozan', gecmis: 'meddah', temel: { KAR: 15, ÇEV: 14, DAY: 13, BİL: 12, ZEK: 10, GÜÇ: 8 }, serbest: ['ÇEV', 'DAY'], sinifBecerileri: ['Deception', 'Insight', 'Persuasion'], ekBecerileri: ['History', 'Perception'], ekipmanSecim: [0, 0, 0], buyuler: { hile: ['Vicious Mockery', 'Minor Illusion'], seviye1: ['Healing Word', 'Faerie Fire', 'Thunderwave', 'Charm Person'] } },
+  korucu: { ad: 'Bozkır Yeli', irk: 'insan', sinif: 'korucu', gecmis: 'gezgin', temel: { ÇEV: 15, BİL: 14, DAY: 13, GÜÇ: 12, ZEK: 10, KAR: 8 }, sinifBecerileri: ['Athletics', 'Perception', 'Stealth'], ekipmanSecim: [0, 0, 0] },
+};
+$('kk-hazir')?.addEventListener('change', () => {
+  const sec = HAZIR_KARAKTERLER[$('kk-hazir').value];
+  if (!sec) return;
+  aktifSeviye = 1;
+  if ($('kk-seviye')) $('kk-seviye').value = '1';
+  formuDoldur(sec);
+  canli.cp = son.cp; canli.canZari = 1;
+  canliCiz();
+  $('kk-durum').textContent = `${sec.ad} yüklendi — masaya oturmaya hazır!`;
+  $('kk-hazir').value = '';
+});
+
 $('kk-rastgele').addEventListener('click', () => {
   const g = rastgeleGirdi(rng);
   g.ad = AD_HAVUZ[Math.floor(rng() * AD_HAVUZ.length)];

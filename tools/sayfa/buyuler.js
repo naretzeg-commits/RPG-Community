@@ -108,6 +108,24 @@ $('bu-liste').addEventListener('keydown', (e) => {
   toggleBuyu(satir.dataset.kitap);
 });
 
+$('bu-karaktere')?.addEventListener('click', () => {
+  const secilenler = BUYULER.filter((b) => secili.includes(b.en)).sort((a, b) => a.sev - b.sev || a.tr.localeCompare(b.tr, 'tr'));
+  if (!secilenler.length) { durum('Önce soldan en az 1 büyü seç (büyüye tıklaman yeterli).'); return; }
+  const OZEL_KEY = 'rpgcommunity-kk-ozel-v1';
+  let mevcut = [];
+  try { const k = JSON.parse(localStorage.getItem(OZEL_KEY) || '[]'); if (Array.isArray(k)) mevcut = k; } catch {}
+  let eklenen = 0;
+  for (const b of secilenler) {
+    const etiket = `${b.tr} (${b.sev === 0 ? 'Küçük' : b.sev + '. sv'})`;
+    if (!mevcut.some((x) => x.ad === etiket)) {
+      mevcut.push({ ad: etiket, sal: b.odak ? 'Odak' : '', has: b.rituel ? 'Ritüel' : '' });
+      eklenen++;
+    }
+  }
+  try { localStorage.setItem(OZEL_KEY, JSON.stringify(mevcut)); } catch {}
+  const d = $('bu-durum');
+  if (d) d.innerHTML = `${eklenen ? eklenen + ' büyü aktif karakter kâğıdına eklendi.' : 'Seçili büyüler zaten karakterinde kayıtlı.'} <a class="link" href="../karakter/">Karakter kâğıdında aç →</a>`;
+});
 $('bu-yazdir').addEventListener('click', () => {
   if (!secili.length) { durum('Önce soldan en az 1 büyü seç (büyüye tıklaman yeterli).'); return; }
   window.print();

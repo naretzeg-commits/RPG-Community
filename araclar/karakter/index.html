@@ -221,12 +221,26 @@
           <h1 id="h" style="font-size:clamp(26px,3vw,36px);line-height:1.12;margin:0 0 8px;">D&amp;D 5e karakter oluşturucu</h1>
           <p class="t-lead" style="margin:0 0 10px;">Irk, sınıf, geçmiş ve puanlarını seç; parşömen karakter kâğıdın anında hesaplansın.</p>
           <p class="kk-srd-not">Açık lisanslı <b>SRD 5.1/5.2 (CC BY 4.0)</b> çekirdek kuralları + 10 hazır geçmiş. Telifli ek kitaplar (<i>Tasha/Xanathar</i>) yasal olarak kapsam dışındadır.</p>
-          <div class="kk-eylem-bar" style="margin:0 0 14px;"><button type="button" class="btn btn--primary" id="kk-hizli-roll">Hızlı 4d6 ile Başla</button><button type="button" class="kk-arac-btn" id="kk-rastgele">Rastgele</button></div>
+          <div class="kk-eylem-bar" style="margin:0 0 14px;">
+            <button type="button" class="btn btn--primary" id="kk-hizli-roll">Hızlı 4d6 ile Başla</button>
+            <button type="button" class="kk-arac-btn" id="kk-rastgele">Rastgele</button>
+            <label class="sr-only" for="kk-hazir">Hazır 1. seviye karakter yükle</label>
+            <select id="kk-hazir" class="kk-arac-btn" style="padding:0 10px;">
+              <option value="">Hazır karakter seç…</option>
+              <option value="savasci">Demir Kıran · Cüce Savaşçı</option>
+              <option value="buyucu">Eflâk · Yüksek Elf Büyücü</option>
+              <option value="duzenbaz">Gölge Pars · Halfling Düzenbaz</option>
+              <option value="rahip">Bilge Dede · İnsan Rahip</option>
+              <option value="ozan">Âşık Kerem · Yarı-Elf Ozan</option>
+              <option value="korucu">Bozkır Yeli · İnsan Korucu</option>
+            </select>
+          </div>
           <form id="kk-form" class="form" novalidate style="display:block;">
             <details class="kk-adim" open>
-              <summary>1. Kimlik, Irk, Sınıf &amp; Geçmiş</summary>
+              <summary>1. Kimlik, Seviye, Irk, Sınıf &amp; Geçmiş</summary>
               <div class="kk-adim__ic">
-                <div class="field field--full"><label for="kk-ad">Karakter adı</label><input id="kk-ad" type="text" maxlength="60" autocomplete="off" placeholder="Örn. Torin Taşyürek"></div>
+                <div class="field"><label for="kk-ad">Karakter adı</label><input id="kk-ad" type="text" maxlength="60" autocomplete="off" placeholder="Örn. Torin Taşyürek"></div>
+                <div class="field"><label for="kk-seviye">Seviye (1–20)</label><select id="kk-seviye"></select></div>
                 <div class="field"><label for="kk-irk">Irk</label><select id="kk-irk"></select></div>
                 <div class="field"><label for="kk-sinif">Sınıf</label><select id="kk-sinif"></select></div>
                 <div class="field field--full"><label for="kk-gecmis">Geçmiş (10 hazır + özel)</label>
@@ -439,6 +453,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 $('kk-irk').innerHTML = IRKLAR.map((i) => `<option value="${i.id}">${i.ad}</option>`).join('');
 $('kk-sinif').innerHTML = SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</option>`).join('');
 $('kk-gecmis').innerHTML = GECMISLER.map((g) => `<option value="${g.id}">${g.ad}: ${g.beceri.map((b) => BECERILER[b]?.[0] || b).join(', ')}</option>`).join('') + '<option value="ozel">Özel geçmiş: iki beceri kendin seç</option>';
+if ($('kk-seviye')) $('kk-seviye').innerHTML = Array.from({ length: 20 }, (_, i) => `<option value="${i + 1}">${i + 1}. Seviye</option>`).join('');
 if ($('kk-ek-sinif')) $('kk-ek-sinif').innerHTML = '<option value="">Yok (Tek sınıf)</option>' + SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</option>`).join('');
 const urlSinif = new URLSearchParams(location.search).get('sinif');
 if (urlSinif && SINIFLAR.some((s) => s.id === urlSinif)) $('kk-sinif').value = urlSinif;
@@ -631,6 +646,7 @@ $('kk-canli')?.addEventListener('click', (e) => {
   if (!t || !son) return;
   if (t.dataset.sev) {
     aktifSeviye = Math.max(1, Math.min(20, aktifSeviye + Number(t.dataset.sev)));
+    if ($('kk-seviye')) $('kk-seviye').value = String(aktifSeviye);
     canli.canZari = aktifSeviye;
     ciz();
     if ([4, 8, 12, 16, 19].includes(aktifSeviye)) $('kk-durum').textContent = `${aktifSeviye}. seviye: Yetenek Artışı (+2) veya Hüner (Feat) kazandın!`;
@@ -1022,6 +1038,35 @@ function formuDoldur(g) {
   isaretle('bs', g.buyuler?.seviye1);
   ciz();
 }
+$('kk-seviye')?.addEventListener('change', () => {
+  aktifSeviye = Math.max(1, Math.min(20, Number($('kk-seviye').value) || 1));
+  canli.canZari = aktifSeviye;
+  ciz();
+  canli.cp = son.cp;
+  canliCiz();
+  if ([4, 8, 12, 16, 19].includes(aktifSeviye)) $('kk-durum').textContent = `${aktifSeviye}. seviye: Yetenek Puanı Artışı (+2) veya Hüner (Feat) kazanırsın!`;
+});
+
+const HAZIR_KARAKTERLER = {
+  savasci: { ad: 'Demir Kıran', irk: 'cuce', sinif: 'savasci', gecmis: 'asker', temel: { GÜÇ: 15, DAY: 14, ÇEV: 13, BİL: 12, KAR: 10, ZEK: 8 }, sinifBecerileri: ['Perception', 'Survival'], ekipmanSecim: [0, 0, 0, 0] },
+  buyucu: { ad: 'Eflâk Müneccim', irk: 'elf', sinif: 'buyucu', gecmis: 'bilgin', temel: { ZEK: 15, ÇEV: 14, DAY: 13, BİL: 12, KAR: 10, GÜÇ: 8 }, sinifBecerileri: ['Insight', 'Investigation'], ekipmanSecim: [0, 0, 0], buyuler: { hile: ['Fire Bolt', 'Mage Hand', 'Light'], seviye1: ['Magic Missile', 'Shield', 'Mage Armor', 'Detect Magic', 'Sleep', 'Identify'] } },
+  duzenbaz: { ad: 'Gölge Pars', irk: 'halfling', sinif: 'duzenbaz', gecmis: 'sokak', temel: { ÇEV: 15, KAR: 14, DAY: 13, BİL: 12, ZEK: 10, GÜÇ: 8 }, sinifBecerileri: ['Acrobatics', 'Deception', 'Investigation', 'Perception'], ekipmanSecim: [0, 0, 0] },
+  rahip: { ad: 'Bilge Dede', irk: 'insan', sinif: 'rahip', gecmis: 'acolyte', temel: { BİL: 15, DAY: 14, GÜÇ: 13, KAR: 12, ÇEV: 10, ZEK: 8 }, sinifBecerileri: ['Medicine', 'Persuasion'], ekipmanSecim: [0, 0, 0, 0], buyuler: { hile: ['Sacred Flame', 'Guidance', 'Spare the Dying'], seviye1: ['Cure Wounds', 'Bless', 'Guiding Bolt', 'Healing Word'] } },
+  ozan: { ad: 'Âşık Kerem', irk: 'yarielf', sinif: 'ozan', gecmis: 'meddah', temel: { KAR: 15, ÇEV: 14, DAY: 13, BİL: 12, ZEK: 10, GÜÇ: 8 }, serbest: ['ÇEV', 'DAY'], sinifBecerileri: ['Deception', 'Insight', 'Persuasion'], ekBecerileri: ['History', 'Perception'], ekipmanSecim: [0, 0, 0], buyuler: { hile: ['Vicious Mockery', 'Minor Illusion'], seviye1: ['Healing Word', 'Faerie Fire', 'Thunderwave', 'Charm Person'] } },
+  korucu: { ad: 'Bozkır Yeli', irk: 'insan', sinif: 'korucu', gecmis: 'gezgin', temel: { ÇEV: 15, BİL: 14, DAY: 13, GÜÇ: 12, ZEK: 10, KAR: 8 }, sinifBecerileri: ['Athletics', 'Perception', 'Stealth'], ekipmanSecim: [0, 0, 0] },
+};
+$('kk-hazir')?.addEventListener('change', () => {
+  const sec = HAZIR_KARAKTERLER[$('kk-hazir').value];
+  if (!sec) return;
+  aktifSeviye = 1;
+  if ($('kk-seviye')) $('kk-seviye').value = '1';
+  formuDoldur(sec);
+  canli.cp = son.cp; canli.canZari = 1;
+  canliCiz();
+  $('kk-durum').textContent = `${sec.ad} yüklendi — masaya oturmaya hazır!`;
+  $('kk-hazir').value = '';
+});
+
 $('kk-rastgele').addEventListener('click', () => {
   const g = rastgeleGirdi(rng);
   g.ad = AD_HAVUZ[Math.floor(rng() * AD_HAVUZ.length)];

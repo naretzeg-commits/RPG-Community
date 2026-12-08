@@ -44,11 +44,11 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/oyuncu-rehberi/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/oyuncu-rehberi/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Oyuncular için masa başı rol yapma ipuçları","description":"FRP masasında ekip uyumu, sahne paylaşımı ve rol yapma derinliği için 6 pratik oyuncu alışkanlığı.","url":"https://rpgcommunity.live/araclar/oyuncu-rehberi/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Oyuncular için masa başı rol yapma ipuçları","item":"https://rpgcommunity.live/araclar/oyuncu-rehberi/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -72,20 +72,75 @@
 </header>
 <main id="top">
   <style>
+    .masa-kartlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: var(--s-6); }
+    @media (max-width: 780px) { .masa-kartlar { grid-template-columns: 1fr; } }
+    .masa-kart { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line, rgba(255,255,255,.12)); border-top: 3px solid var(--p-accent, #e4002b); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 92%, transparent); }
+    .masa-kart h2 { margin: 0 0 10px; font-size: 17px; line-height: 1.25; }
+    .masa-kart ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.48; color: var(--p-muted, #a6a29d); }
+    .masa-kart li b { color: var(--p-ink, #f1efec); }
     .rehber-kartlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 780px) { .rehber-kartlar { grid-template-columns: 1fr; } }
     .rehber-kartlar > li { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line, rgba(255,255,255,.1)); border-top: 3px solid #22c55e; background: color-mix(in srgb, var(--p-surface, #1a1a1a) 88%, transparent); }
     .rehber-kartlar .rows__value { order: -1; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: rgba(34,197,94,.16); color: var(--p-ink, #f1efec); }
     .rehber-kartlar > li > p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--p-muted, #a6a29d); }
+    @media print {
+      header.nav, footer.footer, .detay-foto, .rapor-araclar, .btn-row { display: none !important; }
+      .masa-kart, .rehber-kartlar > li { break-inside: avoid; border: 1px solid #333 !important; background: #fff !important; color: #111 !important; }
+      .masa-kart ul, .masa-kart li b, .rehber-kartlar > li > p { color: #111 !important; }
+    }
   </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/arac/oyuncu-rehberi.jpg" alt="Oyuncular için masa başı rol yapma ipuçları | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">William Blake (Public domain) · <a class="link" href="https://commons.wikimedia.org/wiki/File:Blake_Canterbury_Pilgrims_engraving.jpg" target="_blank" rel="noopener">Kaynak</a></figcaption></figure>
       <div class="section-head">
-        <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../gecmis/">Karakter geçmişi</a></p>
-        <h1 id="h">Oyuncular için masa başı rol yapma ipuçları</h1>
-        <p class="t-lead">İyi bir oyuncu olmak için tiyatro eğitimi ya da kural ezberi gerekmez; masadaki herkesin oyunu rahatlatan 6 basit alışkanlık yeterli.</p>
+        <p class="rapor-araclar"><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../karakter/">Karakter oluştur</a> · <a class="link" href="../buyuler/">144 Büyü</a></p>
+        <h1 id="h">Oyuncu masa kartı ve rol yapma rehberi</h1>
+        <p class="t-lead">Masada tur sırası sana geldiğinde kural kitabı karıştırmadan bakabileceğin tek sayfalık hızlı başvuru kartı ve 6 temel rol yapma alışkanlığı.</p>
+        <div class="btn-row rapor-araclar" style="margin-top: var(--s-3);">
+          <button type="button" class="btn btn--primary" onclick="window.print()">A4 Masa Kartı Yazdır</button>
+          <a class="btn btn--secondary" href="../karakter/">Karakter Kâğıdım</a>
+          <a class="btn btn--secondary" href="../durumlar/">14 Savaş Durumu</a>
+        </div>
       </div>
+
+      <div class="masa-kartlar" aria-label="D&amp;D 5e oyuncu hızlı başvuru kartları">
+        <article class="masa-kart">
+          <h2>1. Savaşta 1 Turda Ne Yapabilirim?</h2>
+          <ul>
+            <li><b>1 Eylem (Action):</b> Saldır, Büyü Yap, Depar (hızın 2×), Geri Çekil (fırsat saldırısı yemezsin), Kaçın (sana saldırılar dezavantajlı), Yardım Et, Saklan, Hazırla.</li>
+            <li><b>1 Bonus Eylem:</b> Yalnızca bir yetenek veya büyü bunu açıkça veriyorsa (ör. İkinci Nefes, Öfke, İyileştirici Söz, çift silah).</li>
+            <li><b>Hareket (Hızın kadar):</b> Saldırıdan önce ve sonra bölerek kullanabilirsin; yere devrilmişsen kalkmak hızının yarısını yer.</li>
+            <li><b>1 Tepki (Reaction — tur dışı):</b> Düşman menzilinden çıkınca Fırsat Saldırısı veya Kalkan (Shield) gibi tepki büyüleri.</li>
+          </ul>
+        </article>
+        <article class="masa-kart">
+          <h2>2. Zar &amp; Beceri Testi Özeti</h2>
+          <ul>
+            <li><b>Temel formül:</b> <code>1d20 + Yetenek Modu + Uzmanlık Bonusu</code> (uzmansan). Sonuç ZD'ye eşit veya büyükse başarılısın.</li>
+            <li><b>Avantaj / Dezavantaj:</b> İki adet d20 at; avantajda büyüğünü, dezavantajda küçüğünü al. İkisi aynı anda varsa birbirini sıfırlar.</li>
+            <li><b>Saldırı &amp; Kritik:</b> Doğal 20 her zaman isabet eder ve hasar zarları iki kat atılır; Doğal 1 her zaman ıskalar.</li>
+            <li><b>Pasif Algı:</b> <code>10 + Algı bonusu</code> — gizli tuzak ve pusular için GM'in kullandığı sabit eşik.</li>
+          </ul>
+        </article>
+        <article class="masa-kart">
+          <h2>3. Kısa Dinlenme vs. Uzun Dinlenme</h2>
+          <ul>
+            <li><b>Kısa Dinlenme (en az 1 saat):</b> Elindeki Can Zarlarından istediğin kadar atıp <code>+ DAY modu</code> kadar CP yenilersin. Savaşçı (İkinci Nefes), Keşiş (Ki), Büyübağlı (Büyü Yuvaları) burada yenilenir.</li>
+            <li><b>Uzun Dinlenme (8 saat, maks. 2 saat nöbet):</b> Tüm CP dolar, harcanan Can Zarlarının yarısı (en az 1) geri gelir, tüm büyü yuvaları ve sınıf güçleri yenilenir.</li>
+            <li><b>Kural sınırı:</b> 24 saat içinde yalnızca 1 kez uzun dinlenme alabilirsin.</li>
+          </ul>
+        </article>
+        <article class="masa-kart">
+          <h2>4. Odaklanma &amp; Ölüm Kurtarma Atışları</h2>
+          <ul>
+            <li><b>Odaklanma (Concentration):</b> Aynı anda yalnız 1 odaklanma büyüsü tutabilirsin. Hasar alınca DAY kurtarma atarsın: <code>ZD = maks(10, alınan hasar / 2)</code>.</li>
+            <li><b>0 CP'ye Düşünce:</b> Bilincini kaybedersin; her tur başında modsuz <code>1d20</code> Ölüm Kurtarma zarı atarsın (10+ başarı, 9- başarısızlık).</li>
+            <li><b>3 Başarı / 3 Başarısızlık:</b> 3 başarıda stabilize olursun; 3 başarısızlıkta karakter ölür. <b>Doğal 20</b> = 1 CP ile hemen uyanırsın; <b>Doğal 1</b> = 2 başarısızlık sayılır.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h2 class="t-h3" style="margin-bottom: var(--s-3);">Masada keyfi katlayan 6 rol yapma alışkanlığı</h2>
       <ul class="rows rehber-kartlar">
         <li><span class="rows__name">1. Maceraya katılmak isteyen karakter yap</span><p>Köşede tek başına somurtup "ben gelmem" diyen karakter yerine ekiple ortak nedeni olan bir karakter kur.</p><span class="rows__value">Ekip uyumu</span></li>
         <li><span class="rows__name">2. "Karakterim böyle yapardı" tuzağı</span><p>Karakterinin tercihi diğer oyuncuların oyun zevkini bozuyorsa, o karakteri gruba uyumlu davranacak şekilde esnet.</p><span class="rows__value">Masa etiği</span></li>
@@ -94,7 +149,7 @@
         <li><span class="rows__name">5. Kısa notlar tut</span><p>Önemli NPC adlarını ve ipuçlarını not etmek hem GM'i mutlu eder hem grubu çıkmazdan kurtarır.</p><span class="rows__value">Not tutma</span></li>
         <li><span class="rows__name">6. Başarısızlıktan keyif al</span><p>Zar 1 geldiğinde oyun bozulmaz; çoğu zaman masanın yıllarca hatırlayacağı en eğlenceli sahneler oradan çıkar.</p><span class="rows__value">Eğlence</span></li>
       </ul>
-      <div class="btn-row" style="margin-top: var(--s-6);">
+      <div class="btn-row rapor-araclar" style="margin-top: var(--s-6);">
         <a class="btn btn--primary" href="../gecmis/">Karakter geçmişi (10 soru)</a>
         <a class="btn btn--secondary" href="../oyuncu-notu/">Oyuncu notu &amp; ganimet</a>
         <a class="btn btn--secondary" href="../seviye/">Seviye atlama rehberi</a>
@@ -112,7 +167,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 7 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 8 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
