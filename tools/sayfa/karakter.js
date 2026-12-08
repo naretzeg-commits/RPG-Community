@@ -15,6 +15,7 @@ $('kk-sinif').innerHTML = SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</
 $('kk-gecmis').innerHTML = GECMISLER.map((g) => `<option value="${g.id}">${g.ad}: ${g.beceri.map((b) => BECERILER[b]?.[0] || b).join(', ')}</option>`).join('') + '<option value="ozel">Özel geçmiş: iki beceri kendin seç</option>';
 if ($('kk-seviye')) $('kk-seviye').innerHTML = Array.from({ length: 20 }, (_, i) => `<option value="${i + 1}">${i + 1}. Seviye</option>`).join('');
 if ($('kk-ek-sinif')) $('kk-ek-sinif').innerHTML = '<option value="">Yok (Tek sınıf)</option>' + SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</option>`).join('');
+let aktifSeviye = 1;
 const urlParams = new URLSearchParams(location.search);
 const urlSinif = urlParams.get('sinif');
 const urlAltSinif = urlParams.get('altsinif');
@@ -88,7 +89,6 @@ const SINIF_GORSEL = {
   duzenbaz: 'duzenbaz.jpg', efsuncu: 'efsuncu.jpg', antlasmaci: 'kara-buyucu.jpg', buyucu: 'buyucu.jpg',
 };
 let son = null;
-let aktifSeviye = 1;
 let aktifSekme = 'ana';
 let canli = { cp: null, gecici: 0, canZari: 1, ilham: false, kons: false, olumB: [false, false, false], olumK: [false, false, false], yuva: [false, false, false, false], durumlar: new Set() };
 

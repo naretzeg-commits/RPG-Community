@@ -44,11 +44,11 @@
 <link rel="modulepreload" href="../../assets/moments/lib.js">
 <link rel="modulepreload" href="../../assets/moments/counter-rolls/moment.js">
 <!-- seo:start -->
-<link rel="canonical" href="https://rpgcommunity.live/araclar/npc/">
+<link rel="canonical" href="https://rpgcommunity.live/araclar/karakter/">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta property="og:url" content="https://rpgcommunity.live/araclar/npc/">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/karakter/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D NPC üretici","description":"D&D 5e için rastgele NPC üret: Türkçe ve Göktürk isimleri, meslek, zorluk derecesi, istatistik bloğu, sır ve macera kancası. Ücretsiz, kayıt gerekmez.","url":"https://rpgcommunity.live/araclar/npc/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D NPC üretici","item":"https://rpgcommunity.live/araclar/npc/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"D&D 5e karakter oluşturucu","description":"Standart dizi, 27 puanlık Point Buy veya 4d6 ile 1–20. seviye D&D 5e (2014/2024) parşömen karakter kâğıdı; canlı CP, zar ve A4 PDF.","url":"https://rpgcommunity.live/araclar/karakter/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"D&D 5e karakter oluşturucu","item":"https://rpgcommunity.live/araclar/karakter/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -220,7 +220,7 @@
           <nav class="kk-crumb" aria-label="Araç gezintisi"><a href="../">← Tüm araçlar</a><span>·</span><a href="../siniflar/">12 Temel Sınıf</a><span>·</span><a href="../buyuler/">144 Büyü</a><span>·</span><a href="../seviye/">Seviye atlama</a></nav>
           <h1 id="h" style="font-size:clamp(26px,3vw,36px);line-height:1.12;margin:0 0 8px;">D&amp;D 5e karakter oluşturucu</h1>
           <p class="t-lead" style="margin:0 0 10px;">Irk, sınıf, geçmiş ve puanlarını seç; parşömen karakter kâğıdın anında hesaplansın.</p>
-          <p class="kk-srd-not">Açık lisanslı <b>SRD 5.1/5.2 (CC BY 4.0)</b> çekirdek kuralları + 10 hazır geçmiş. Telifli ek kitaplar (<i>Tasha/Xanathar</i>) yasal olarak kapsam dışındadır.</p>
+          <p class="kk-srd-not">Açık lisanslı <b>SRD 5.1/5.2 (CC BY 4.0)</b> çekirdek kuralları + 10 hazır geçmiş + 6 özgün Anadolu alt sınıfı. Telifli ek kaynak kitaplar lisans gereği kapsam dışındadır.</p>
           <div class="kk-eylem-bar" style="margin:0 0 14px;">
             <button type="button" class="btn btn--primary" id="kk-hizli-roll">Hızlı 4d6 ile Başla</button>
             <button type="button" class="kk-arac-btn" id="kk-rastgele">Rastgele</button>
@@ -456,6 +456,7 @@ $('kk-sinif').innerHTML = SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</
 $('kk-gecmis').innerHTML = GECMISLER.map((g) => `<option value="${g.id}">${g.ad}: ${g.beceri.map((b) => BECERILER[b]?.[0] || b).join(', ')}</option>`).join('') + '<option value="ozel">Özel geçmiş: iki beceri kendin seç</option>';
 if ($('kk-seviye')) $('kk-seviye').innerHTML = Array.from({ length: 20 }, (_, i) => `<option value="${i + 1}">${i + 1}. Seviye</option>`).join('');
 if ($('kk-ek-sinif')) $('kk-ek-sinif').innerHTML = '<option value="">Yok (Tek sınıf)</option>' + SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</option>`).join('');
+let aktifSeviye = 1;
 const urlParams = new URLSearchParams(location.search);
 const urlSinif = urlParams.get('sinif');
 const urlAltSinif = urlParams.get('altsinif');
@@ -529,7 +530,6 @@ const SINIF_GORSEL = {
   duzenbaz: 'duzenbaz.jpg', efsuncu: 'efsuncu.jpg', antlasmaci: 'kara-buyucu.jpg', buyucu: 'buyucu.jpg',
 };
 let son = null;
-let aktifSeviye = 1;
 let aktifSekme = 'ana';
 let canli = { cp: null, gecici: 0, canZari: 1, ilham: false, kons: false, olumB: [false, false, false], olumK: [false, false, false], yuva: [false, false, false, false], durumlar: new Set() };
 
