@@ -1,4 +1,4 @@
-import { IRKLAR, SINIFLAR, GECMISLER, BECERILER, YETENEKLER, bul, standartDagit, rastgeleDagit, rastgeleGirdi, karakterHesapla, karakterHtml, karakterMetni } from '../../assets/tools/karakter.js';
+import { IRKLAR, SINIFLAR, GECMISLER, ALT_SINIFLAR, BECERILER, YETENEKLER, bul, standartDagit, rastgeleDagit, rastgeleGirdi, karakterHesapla, karakterHtml, karakterMetni } from '../../assets/tools/karakter.js';
 import { EKIPMAN, buyuSecenekleri } from '../../assets/tools/karakter-ekipman.js';
 import { RENK, satirlaraBol, zeminCiz, kilimCiz, pngIndir, dosyaAdi } from '../../assets/tools/kart-ciz.js';
 
@@ -15,8 +15,22 @@ $('kk-sinif').innerHTML = SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</
 $('kk-gecmis').innerHTML = GECMISLER.map((g) => `<option value="${g.id}">${g.ad}: ${g.beceri.map((b) => BECERILER[b]?.[0] || b).join(', ')}</option>`).join('') + '<option value="ozel">Özel geçmiş: iki beceri kendin seç</option>';
 if ($('kk-seviye')) $('kk-seviye').innerHTML = Array.from({ length: 20 }, (_, i) => `<option value="${i + 1}">${i + 1}. Seviye</option>`).join('');
 if ($('kk-ek-sinif')) $('kk-ek-sinif').innerHTML = '<option value="">Yok (Tek sınıf)</option>' + SINIFLAR.map((s) => `<option value="${s.id}">${s.ad}</option>`).join('');
-const urlSinif = new URLSearchParams(location.search).get('sinif');
+const urlParams = new URLSearchParams(location.search);
+const urlSinif = urlParams.get('sinif');
+const urlAltSinif = urlParams.get('altsinif');
 if (urlSinif && SINIFLAR.some((s) => s.id === urlSinif)) $('kk-sinif').value = urlSinif;
+function altSinifleriKur(tercih = '') {
+  const el = $('kk-altsinif');
+  if (!el) return;
+  const liste = ALT_SINIFLAR[$('kk-sinif').value] || [];
+  el.innerHTML = '<option value="">Seçilmedi (Temel sınıf)</option>' + liste.map((a) => `<option value="${a.id}">${a.ad}</option>`).join('');
+  if (tercih && liste.some((a) => a.id === tercih)) el.value = tercih;
+}
+altSinifleriKur(urlAltSinif || '');
+if (urlAltSinif && $('kk-altsinif')?.value === urlAltSinif && $('kk-seviye')) {
+  aktifSeviye = 3;
+  $('kk-seviye').value = '3';
+}
 $('kk-puanlar').innerHTML = YETENEKLER.map((y) => `<label class="kk-puan">${y}<input type="number" min="3" max="18" data-y="${y}" value="10"></label>`).join('');
 
 const kutular = (hedef, ad, liste, sinirla) => {
@@ -63,7 +77,7 @@ function girdi() {
   return {
     ekipmanSecim,
     ...(buyuAcik ? { buyuler: { hile: secili('bh'), seviye1: secili('bs') } } : {}),
-    ad: $('kk-ad').value, seviye: aktifSeviye, ekSinif: $('kk-ek-sinif')?.value || '', ekSeviye: Number($('kk-ek-seviye')?.value || 0), irk: $('kk-irk').value, sinif: $('kk-sinif').value, gecmis: $('kk-gecmis').value,
+    ad: $('kk-ad').value, seviye: aktifSeviye, altSinif: $('kk-altsinif')?.value || '', ekSinif: $('kk-ek-sinif')?.value || '', ekSeviye: Number($('kk-ek-seviye')?.value || 0), irk: $('kk-irk').value, sinif: $('kk-sinif').value, gecmis: $('kk-gecmis').value,
     temel: Object.fromEntries(YETENEKLER.map((y) => [y, document.querySelector(`[data-y="${y}"]`).value])),
     serbest: secili('sy'), sinifBecerileri: secili('sb'), ozelBecerileri: secili('ob'), ekBecerileri: secili('eb'),
   };
@@ -431,6 +445,7 @@ $('kk-form').addEventListener('change', (e) => {
     if (grup && secili(t.name).length > Number(grup.dataset.sinir)) t.checked = false;
   }
   if (t.id === 'kk-irk' || t.id === 'kk-sinif' || t.id === 'kk-gecmis') {
+    if (t.id === 'kk-sinif') altSinifleriKur('');
     secenekleriKur();
     if (t.id === 'kk-sinif') puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value)));
   }
@@ -585,6 +600,7 @@ function formuDoldur(g) {
   $('kk-ad').value = g.ad ?? '';
   $('kk-irk').value = g.irk;
   $('kk-sinif').value = g.sinif;
+  altSinifleriKur(g.altSinif || '');
   $('kk-gecmis').value = g.gecmis === 'ozel' ? 'ozel' : (bul(GECMISLER, g.gecmis) ? g.gecmis : 'acolyte');
   secenekleriKur();
   puanlariYaz(g.temel);

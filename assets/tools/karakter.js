@@ -122,6 +122,52 @@ export const GECMISLER = [
 ];
 export const ACOLYTE = GECMISLER[0];
 
+// SRD temel alt-sınıfları + RPG Community özgün Anadolu/Türk mitolojisi alt-sınıfları (CC BY 4.0)
+export const ALT_SINIFLAR = {
+  barbar: [
+    { id: 'berserker', ad: 'Vahşi Savaşçı Yolu (SRD)', kaynak: 'SRD', ozellikler: [[3, 'Çılgınlık: Öfke sürerken bonus eylemle ek yakın dövüş saldırısı.'], [6, 'Akılsız Öfke: Öfke sırasında korkma ve büyülenmeye bağışıklık.']] },
+    { id: 'alperen', ad: '★ Alperen / Deli Yolu (Özgün)', kaynak: 'Homebrew', ozellikler: [[3, 'Akın Narası: Öfke başlattığında 9 m düşmanlar BİL kurtarma (ZD 8+Uzm+DAY) atar; başarısızda ilk tur dezavantajlı saldırır.'], [6, 'Demir Yürek: Öfkede korkma/büyülenme bağışıklığı ve ilk tur +3 m hız.'], [10, 'Sancak Taşıyan: Bonus eylemle 9 m müttefiklere 1d6+DAY geçici CP (kısa dinlenmede 1).'], [14, 'Son Nefeste Hücum: 0 CP\'de tepkiyle 1 saldırı ve 1 CP ile ayakta kalma (uzun dinlenmede 1).']] },
+  ],
+  ozan: [
+    { id: 'bilgi', ad: 'Bilgi Koleji (SRD)', kaynak: 'SRD', ozellikler: [[3, '3 ek beceri uzmanlığı ve Keskin Sözler (tepkide ilham zarıyla düşman zarını düşür).'], [6, 'Ek Büyülü Sırlar: Herhangi bir sınıftan 2 büyü öğren.']] },
+    { id: 'meddah', ad: '★ Meddah & Âşık Koleji (Özgün)', kaynak: 'Homebrew', ozellikler: [[3, 'Canlı Tasvir: Tepkiyle Ozan İlhamı harcayıp 18 m düşmanın saldırı/kurtarma zarından düş; Performans veya Aldatma uzmanlığı.'], [6, 'Destan Nefesi: Dinlenme Ezgisi müttefiklere 1 saat korkmaya karşı avantaj verir.'], [14, 'Efsane Anlatıcısı: Başarısız olan Ozan İlhamı zarı geri kazanılır (kısa dinlenmede 1).']] },
+  ],
+  rahip: [
+    { id: 'yasam', ad: 'Yaşam Alanı (SRD)', kaynak: 'SRD', ozellikler: [[1, 'Ağır zırh yeterliliği ve iyileştirme büyülerine +2 + büyü seviyesi ek CP.'], [2, 'Yaşamı Koruma: İlahi Güç Aktarımı ile 9 m içinde seviye × 5 toplam şifa.']] },
+  ],
+  druid: [
+    { id: 'toprak', ad: 'Toprak Çemberi (SRD)', kaynak: 'SRD', ozellikler: [[2, 'Doğal Yenilenme: Kısa dinlenmede yarım seviye kadar büyü yuvası geri kazan.'], [6, 'Toprak Adımı: Zorlu arazide hız kaybı yok.']] },
+    { id: 'baksi', ad: '★ Baksı / Kam Çemberi (Özgün)', kaynak: 'Homebrew', ozellikler: [[2, 'Kam Davulu: Vahşi Biçim harcayarak 1 dk boyunca 9 m müttefiklere tur başında 1d4+BİL geçici CP.'], [6, 'Ata İzi: 18 m karanlık görüş ve büyüsel olmayan zorlu arazide serbest hareket.'], [10, 'Ruh Kalkanı: Tepkiyle müttefike gelen nekrotik/zehir/psişik hasarı yarıla.'], [14, 'Gök ve Yer Mührü: İyileştirme büyüsü aynı anda 1 zehir, körlük veya korku durumunu kaldırır.']] },
+  ],
+  savasci: [
+    { id: 'sampiyon', ad: 'Şampiyon (SRD)', kaynak: 'SRD', ozellikler: [[3, 'Gelişmiş Kritik: 19 ve 20 sayıları kritik vuruş sayılır.'], [7, 'Üstün Atletizm: Uzman olmadığın fiziksel testlere yarım yeterlilik bonusu.']] },
+  ],
+  kesis: [
+    { id: 'acik-el', ad: 'Açık El Yolu (SRD)', kaynak: 'SRD', ozellikler: [[3, 'Açık El Tekniği: Darbe Yağmuru isabetinde hedefi yere devir, 4,5 m it veya tepkisini kapat.'], [6, 'Beden Bütünlüğü: Eylemle seviye × 3 CP yenile.']] },
+  ],
+  sovalye: [
+    { id: 'adanmislik', ad: 'Adanmışlık Yemini (SRD)', kaynak: 'SRD', ozellikler: [[3, 'Kutsal Silah: 1 dk silah saldırısına KAR modu eklenir ve silah ışık saçar.'], [7, 'Adanmışlık Halesi: 3 m içindeki müttefikler büyülenemez.']] },
+  ],
+  korucu: [
+    { id: 'avci', ad: 'Avcı (SRD)', kaynak: 'SRD', ozellikler: [[3, 'Dev Katili: Yaralı hedefe turda bir +1d8 ek silah hasarı.'], [7, 'Çoklu Saldırı Savunması: Aynı düşmanın ek saldırılarına +4 ZS.']] },
+    { id: 'akinci', ad: '★ Bozkır Akıncısı (Özgün)', kaynak: 'Homebrew', ozellikler: [[3, 'İlk Ok: İnisiyatife BİL modu ekle; ilk tur oynamamış hedefe +1d8 ek hasar.'], [7, 'Rüzgâr Adımı: Bonus eylemle Geri Çekil veya Depar; fırsat saldırıları sana dezavantajlı.'], [11, 'Yağmur Oku: 3 m alanda tüm düşmanlara silah + 2d6 delici ok yağmuru (kısa dinlenmede 1).'], [15, 'Bozkır Gölgesi: Tepkiyle 3 m yana sıçrayıp gelen saldırıya dezavantaj ver.']] },
+  ],
+  duzenbaz: [
+    { id: 'hirsiz', ad: 'Hırsız (SRD)', kaynak: 'SRD', ozellikler: [[3, 'Hızlı Eller ve İkinci Kat İşi: Tırmanma hız kaybı yok, Kurnaz Eylemle kilit/tuzak.'], [9, 'Üstün Gizlilik: Yarı hızda hareket ederken Gizlilik avantajı.']] },
+    { id: 'kervansaray', ad: '★ Kervansaray Gölgesi (Özgün)', kaynak: 'Homebrew', ozellikler: [[3, 'Çarşı Kulağı & Hızlı El: 10 dk sohbetle yerel güç dengesini sez; Kurnaz Eylemle kilit/nesne/zehir kullan.'], [9, 'Kalabalıkta Kaybol: İki canlı varlığın yakınındayken siper olmadan Saklan.'], [13, 'Şaşırtıcı Hamle: Sinsi Saldırı isabetinde hedef bir sonraki turuna kadar tepki kullanamaz.']] },
+  ],
+  efsuncu: [
+    { id: 'ejder', ad: 'Ejder Soyu (SRD)', kaynak: 'SRD', ozellikler: [[1, 'Zırhsız ZS = 13 + ÇEV ve her seviyede +1 CP.'], [6, 'Elemental Uyum: Soy elementinle büyü hasarına KAR modu ekle.']] },
+  ],
+  antlasmaci: [
+    { id: 'iblis', ad: 'İblis Hamisi (SRD)', kaynak: 'SRD', ozellikler: [[1, 'Karanlık Kutsama: Bir düşmanı 0 CP\'ye düşürünce KAR + seviye geçici CP.'], [6, 'Karanlık Şans: Test veya kurtarmaya +1d10 ekle (kısa dinlenmede 1).']] },
+  ],
+  buyucu: [
+    { id: 'cagrisim', ad: 'Çağrışım / Evocation Okulu (SRD)', kaynak: 'SRD', ozellikler: [[2, 'Büyü Şekillendirme: Alan büyülerin seçtiğin müttefiklere zarar vermez.'], [6, 'Güçlü Küçük Büyü: Kurtarma atan hedefler bile yarım hasar alır.']] },
+    { id: 'muneccim', ad: '★ Müneccim Geleneği (Özgün)', kaynak: 'Homebrew', ozellikler: [[2, 'Yıldız Falı: Uzun dinlenme sonunda 2d20 atıp sakla; 18 m içinde gördüğün d20 zarını tepkiyle bunlardan biriyle değiştir.'], [6, 'Tılsımlı Mühür: 10 dk ritüelle bir müttefike gün içinde 1 kurtarmaya +1d4 veren mühür.'], [10, 'Gök Haritası: Kehanet ritüelleri yarı sürede ve savaş başında şaşırtılamazsın.'], [14, 'Büyük Kavuşum: 2 yerine 3d20 yıldız falı zarı saklarsın.']] },
+  ],
+};
+
 export const mod = (puan) => Math.floor((Number(puan) - 10) / 2);
 export const isaret = (n) => (n >= 0 ? '+' : '') + n;
 export const bul = (liste, id) => liste.find((x) => x.id === id);
@@ -263,8 +309,10 @@ export function karakterHesapla(g) {
   const pasifIcGoru = 10 + (beceriler.find((b) => b.id === 'Insight')?.bonus ?? modlar.BİL);
   const pasifArastirma = 10 + (beceriler.find((b) => b.id === 'Investigation')?.bonus ?? modlar.ZEK);
 
+  const altSinifObj = g.altSinif ? (ALT_SINIFLAR[sinif.id] || []).find((a) => a.id === g.altSinif) || null : null;
+
   return {
-    ad: (g.ad ?? '').trim(), seviye, ekSinif: ekSeviye > 0 ? ekSinifObj : null, ekSeviye, toplamSeviye, irk, sinif, puan, modlar, uzmanlik, cp, zs, ekipman, saldirilar, algi, beceriler, kurtarma, buyu, uyarilar,
+    ad: (g.ad ?? '').trim(), seviye, altSinif: altSinifObj, ekSinif: ekSeviye > 0 ? ekSinifObj : null, ekSeviye, toplamSeviye, irk, sinif, puan, modlar, uzmanlik, cp, zs, ekipman, saldirilar, algi, beceriler, kurtarma, buyu, uyarilar,
     puanButce, tasimaKg, pasifIcGoru, pasifArastirma,
     hiz: irk.hiz, karanlik: irk.karanlik, inisiyatif: modlar.ÇEV,
     diller: irk.diller, zirhEgitimi: sinif.zirh, gecmis: gecmisObj ? gecmisObj.ad : 'Özel geçmiş',
@@ -318,7 +366,12 @@ export function karakterHtml(k) {
   const saldiriSatir = (k.saldirilar || []).length
     ? `<p><b>Saldırılar.</b> ${k.saldirilar.map((s) => `${e(s.ad)}: ${zarBtn('1d20' + isaret(s.saldiri), s.ad + ' Saldırı', isaret(s.saldiri))} · Hasar ${zarBtn(s.hasarZar + (s.hasarMod ? isaret(s.hasarMod) : ''), s.ad + ' Hasar', `${s.hasarZar}${s.hasarMod ? isaret(s.hasarMod) : ''} ${s.hasarTur}`)}${s.ustalik ? ` <span class="kk-ustalik" title="${e(s.ustalik)}">${e(s.ustalik.split(':')[0])}</span>` : ''}`).join(' · ')}</p>`
     : '';
-  const sinifEtiket = k.ekSinif && k.ekSeviye > 0 ? `${k.sinif.ad} ${k.seviye} / ${k.ekSinif.ad} ${k.ekSeviye}` : `${k.sinif.ad} · ${k.seviye || 1}. seviye`;
+  const sinifEtiket = k.ekSinif && k.ekSeviye > 0
+    ? `${k.sinif.ad} ${k.seviye} / ${k.ekSinif.ad} ${k.ekSeviye}`
+    : `${k.sinif.ad}${k.altSinif ? ` (${k.altSinif.ad.replace(/^★\s*/, '')})` : ''} · ${k.seviye || 1}. seviye`;
+  const altOzellik = k.altSinif
+    ? `<p><b>Alt-Sınıf (${e(k.altSinif.ad)}).</b> ${k.altSinif.ozellikler.filter(([sv]) => sv <= (k.seviye || 1)).map(([sv, m]) => `${sv}. sv: ${e(m)}`).join(' · ') || `Özellikleri ${k.altSinif.ozellikler[0][0]}. seviyede açılır (${e(k.altSinif.ozellikler[0][1])})`}</p>`
+    : '';
   const ekOzellik = k.ekSinif && k.ekSeviye > 0 ? `<p><b>İkincil sınıf (${e(k.ekSinif.ad)} ${k.ekSeviye}).</b> ${e(k.ekSinif.ozellikler.join('; '))}.</p>` : '';
   return `${uyari}<article class="ui ui-panel statblock kk-kagit">
 <p class="statblock__name">${e(ad)}</p>
@@ -335,6 +388,7 @@ ${saldiriSatir}
 <p><b>Eğitimler.</b> Zırh: ${e(k.zirhEgitimi)}.</p>
 <p><b>Irk özellikleri.</b> ${e(k.irk.ozellikler.join('; '))}.</p>
 <p><b>Sınıf özellikleri.</b> ${e(k.sinif.ozellikler.join('; '))}.</p>
+${altOzellik}
 ${ekOzellik}
 ${buyu}
 ${buyuListesi}<p><b>Ekipman.</b> ${e(k.ekipman.liste.join('; '))}.</p>

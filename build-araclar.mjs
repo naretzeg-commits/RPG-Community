@@ -1039,6 +1039,15 @@ for (let i = 0; i < SRD_SINIFLAR.length; i++) {
           <p class="t-small"><a class="link" href="../../buyuler/?sinif=${encodeURIComponent(s.tr)}">Tüm ${snEsc(s.tr)} büyülerini gör (144 SRD büyüsü içinde)</a></p>`
     : `<h2>Başlangıç ekipmanı ve karakter kâğıdı</h2>
           <p>${snEsc(s.tr)} büyü yerine silah, zırh ve fiziksel yetenekleriyle öne çıkar. Başlangıç donanımını <a class="link" href="../../ekipman/">50 SRD silah &amp; zırh rehberinden</a> inceleyebilir, tek tıkla <a class="link" href="../../karakter/?sinif=${snEsc(s.karakterId)}">A4 ${snEsc(s.tr)} karakter kâğıdı</a> oluşturabilirsin.</p>`;
+  const ozgunAltHtml = s.ozgunAltSinif
+    ? `<div class="ui ui-panel" style="margin:var(--s-5) 0;padding:18px 20px;border:1px solid rgba(212,163,75,.45);border-left:4px solid #d4a34b;border-radius:12px;background:rgba(212,163,75,.06);">
+            <p class="t-small" style="margin:0 0 4px;color:#d4a34b;font-weight:700;letter-spacing:.04em;text-transform:uppercase;">★ RPG Community Özgün Alt-Sınıf (Homebrew · CC BY 4.0)</p>
+            <h2 style="margin:0 0 6px;">${snEsc(s.ozgunAltSinif.ad)}</h2>
+            <p style="margin:0 0 10px;">${snEsc(s.ozgunAltSinif.ozet)}</p>
+            <ul>${s.ozgunAltSinif.ozellikler.map(([sv, m]) => `<li><b>${sv}. Seviye —</b> ${snEsc(m)}</li>`).join('')}</ul>
+            <p style="margin:12px 0 0;"><a class="btn btn--primary" href="../../karakter/?sinif=${snEsc(s.karakterId)}&amp;altsinif=${snEsc(s.ozgunAltSinif.id)}">Bu alt-sınıf ile karakter oluştur</a></p>
+          </div>`
+    : '';
   const govdeSinif = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -1053,6 +1062,7 @@ for (let i = 0; i < SRD_SINIFLAR.length; i++) {
           </div>
           <h2>1–3. seviye temel özellikleri</h2>
           <ul>${(s.ozellikler || []).map((m) => `<li>${snEsc(m)}</li>`).join('')}</ul>
+          ${ozgunAltHtml}
           ${buyuVeyaEkipmanHtml}
           <h2>İlk kez oynayacaklara ipuçları</h2>
           <ul>${(s.ipuclari || []).map((m) => `<li>${snEsc(m)}</li>`).join('')}</ul>
