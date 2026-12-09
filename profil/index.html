@@ -72,27 +72,16 @@
 </header>
 <main id="top">
   <style>
-    .pr-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 24px; border-radius: var(--r-lg, 18px); border: 1px solid rgba(228,0,43,.38); background: linear-gradient(135deg, rgba(228,0,43,.14), color-mix(in srgb, var(--p-surface, #1a1a1a) 92%, transparent)); margin-bottom: var(--s-5); }
-    .pr-kimlik { display: flex; align-items: center; gap: 16px; flex: 1 1 260px; min-width: 0; }
-    .pr-avatar { width: 72px; height: 72px; border-radius: 999px; border: 2px solid var(--p-accent, #e4002b); object-fit: cover; display: grid; place-items: center; background: color-mix(in srgb, var(--p-ink, #f1efec) 8%, transparent); font-size: 28px; font-weight: 800; flex: 0 0 auto; }
+    .pr-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 24px; border-radius: 18px; border: 1px solid rgba(228,0,43,.35); background: linear-gradient(135deg, rgba(228,0,43,.14), color-mix(in srgb, var(--p-surface, #1a1a1a) 92%, transparent)); margin-bottom: var(--s-5); }
+    .pr-kimlik { display: flex; align-items: center; gap: 16px; flex: 1 1 280px; }
+    .pr-avatar { width: 72px; height: 72px; border-radius: 999px; border: 2px solid var(--p-accent, #e4002b); object-fit: cover; display: grid; place-items: center; background: rgba(255,255,255,.06); font-size: 28px; font-weight: 800; flex: 0 0 auto; }
     .pr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: var(--s-5); }
     @media (max-width: 820px) { .pr-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 639px) { .pr-hero { padding: 18px 16px; } .pr-avatar { width: 58px; height: 58px; font-size: 22px; } }
-    .pr-kart { padding: 18px 20px; border-radius: var(--r-md, 14px); border: 1px solid var(--line, rgba(255,255,255,.14)); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 92%, transparent); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-    .pr-kart h2 { margin: 0; font-size: 17px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .pr-kart { padding: 18px 20px; border-radius: 14px; border: 1px solid var(--line, rgba(255,255,255,.12)); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 90%, transparent); display: flex; flex-direction: column; gap: 10px; }
+    .pr-kart h2 { margin: 0; font-size: 17px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .pr-chipler { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pr-chip { padding: 5px 11px; border-radius: 999px; font-size: 12.5px; border: 1px solid var(--line-strong, rgba(255,255,255,.18)); background: color-mix(in srgb, var(--p-ink, #f1efec) 5%, transparent); text-decoration: none; color: inherit; transition: border-color .16s ease, background-color .16s ease; }
-    .pr-chip:hover, .pr-chip:focus-visible { border-color: var(--p-accent, #e4002b); background: color-mix(in srgb, var(--p-accent, #e4002b) 12%, transparent); }
-    html.acik-tema .pr-hero { background: linear-gradient(135deg, rgba(228,0,43,.09), #fff); border-color: rgba(185,28,28,.32); }
-    html.acik-tema .pr-kart { background: #fff; border-color: rgba(20,20,20,.16); }
-    html.acik-tema .pr-chip { border-color: rgba(20,20,20,.2); background: rgba(20,20,20,.04); }
-    html.acik-tema #pr-hesap-sil { border-color: rgba(185,28,28,.55) !important; color: #b91c1c !important; }
-    @media print {
-      .pr-hero { background: #fff !important; border: 1.5px solid #222 !important; padding: 12px !important; }
-      .pr-kart { background: #fff !important; border: 1px solid #888 !important; break-inside: avoid; page-break-inside: avoid; }
-      .pr-chip { border: 1px solid #777 !important; background: #f5f5f5 !important; color: #111 !important; }
-      #pr-hero-aksiyon, #pr-ayar-form, .pr-kart:has(#pr-ayar-form) { display: none !important; }
-    }
+    .pr-chip { padding: 4px 10px; border-radius: 999px; font-size: 12.5px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); text-decoration: none; color: inherit; }
+    .pr-chip:hover { border-color: var(--p-accent, #e4002b); }
   </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
@@ -113,7 +102,7 @@
       <p class="form__status" role="status" id="pr-durum"></p>
       <div class="bh-statlar" id="pr-statlar" style="grid-template-columns:repeat(auto-fit,minmax(135px,1fr));"></div>
       <div class="pr-kart" style="margin-top:var(--s-4);">
-        <h2>Discord Sunucu Kimliği &amp; Roller <a class="link t-small" href="https://arcane.bot/leaderboard/758990269684121631" target="_blank" rel="noopener">Arcane XP Sıralaması</a></h2>
+        <h2>Discord Sunucu Kimliği &amp; Roller <a class="link t-small" href="https://arcane.bot/leaderboard/758990269684121631" target="_blank" rel="noopener">Arcane XP Sıralaması →</a></h2>
         <div id="pr-discord-kutu"><p class="t-small muted" style="margin:0;">Discord ile giriş yaptığında sunucu üyeliğin, takma adın, katılım tarihin ve özel sunucu rollerin otomatik eşitlenir.</p></div>
       </div>
       <div class="pr-kart" style="margin-top:var(--s-4);">
@@ -122,15 +111,15 @@
       </div>
       <div class="pr-grid">
         <div class="pr-kart">
-          <h2>Kayıtlı Karakterlerim <a class="link t-small" href="../araclar/karakter/">Karakter kur</a></h2>
+          <h2>Kayıtlı Karakterlerim <a class="link t-small" href="../araclar/karakter/">Karakter kur →</a></h2>
           <div class="pr-chipler" id="pr-karakterler"></div>
         </div>
         <div class="pr-kart">
-          <h2>Büyü Kitabım <a class="link t-small" href="../araclar/buyuler/">144 Büyü</a></h2>
+          <h2>Büyü Kitabım <a class="link t-small" href="../araclar/buyuler/">144 Büyü →</a></h2>
           <div class="pr-chipler" id="pr-buyuler"></div>
         </div>
         <div class="pr-kart">
-          <h2>Masa Çantam &amp; Bestiyer Destem <a class="link t-small" href="../araclar/canta/">Çantayı aç</a></h2>
+          <h2>Masa Çantam &amp; Bestiyer Destem <a class="link t-small" href="../araclar/canta/">Çantayı aç →</a></h2>
           <div class="pr-chipler" id="pr-canta"></div>
         </div>
         <div class="pr-kart">
@@ -161,7 +150,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../index.html#topluluk">Topluluk</a></li><li><a href="../bestiyer/">Bestiyer</a></li><li><a href="../kulliyat/">Külliyat</a></li><li><a href="../kulupler/">Kulüpler</a></li><li><a href="../duyurular/">Duyurular</a></li><li><a href="../rp-arsivi/">RP Arşivi</a></li><li><a href="../araclar/">Araçlar</a></li><li><a href="../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../araclar/ara/">Sitede Ara</a></li><li><a href="../site-haritasi/">Site Haritası</a></li><li><a href="../hakkinda/">Hakkında</a></li><li><a href="../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 7 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 9 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -170,6 +159,5 @@
 <script type="module" src="../assets/tools/profil-sayfa.js?v=4"></script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
-<script type="module" src="../assets/layout/layout.js"></script>
 </body>
 </html>
