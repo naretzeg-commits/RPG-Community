@@ -1,6 +1,32 @@
 {
-  "guncelleme": "2026-12-10T13:20:48.843Z",
+  "guncelleme": "2026-12-10T19:00:12.478Z",
   "haberler": [
+    {
+      "id": "frpnet-1",
+      "baslik": "Ücretsiz Türkçe FRP Aracı Dungeon Master Tool v20 Yayınlandı",
+      "ozet": "Dungeon Master Tool v20 çıktı. Türkçe SRD, savaş haritası, dünya ve NPC yönetimi, ikinci ekran desteği ve Aegis: Birinci Perde ücretsiz sunuluyor. Ücretsiz Türkçe FRP Aracı Dungeon Master Tool v20 Yayınlandı i…",
+      "url": "https://frpnet.net/haberler/oyun-haberleri/dungeon-master-tool-v20-ucretsiz-turkce-frp-araci",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/dungeon-master-tool-v20-savas-haritasi.webp",
+      "tarih": "2026-12-10T18:41:43.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "mahzen-dergi-1",
+      "baslik": "YATIRIM TAVSİYESİ DEĞİLDİR: Suat Derviş | Kara Kitap",
+      "ozet": "Bu sefer elimdeki kitap Suat Derviş’in Kara Kitap‘ı, yazarın henüz 17 yaşındayken yazdığı, 1921’de yayımlanan ilk kitabı. İthaki’nin bastığı bu ciltte, o dönem yazdığı dört kısa romanı bir arada buluyoruz: “Ne…",
+      "url": "https://www.mahzendergi.com/2026/12/10/yatirim-tavsiyesi-degildir-suat-dervis-kara-kitap/",
+      "gorsel": "",
+      "tarih": "2026-12-10T14:55:20.000Z",
+      "kaynak": "Mahzen Dergi",
+      "kaynakId": "mahzen-dergi",
+      "kaynakUrl": "https://mahzendergi.com/",
+      "tur": "Dergi",
+      "sehir": "Ulusal"
+    },
     {
       "id": "merlinin-kazani-1",
       "baslik": "Fallout Evreninde Kedi Aradığımız Wasteland Full of Cats Satışa Çıktı",
@@ -158,15 +184,28 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-4",
-      "baslik": "4 Günde Zirvede: Netflix’in Gerilim Dizisi Yeni Sezonuyla Listeleri Altüst Etti",
-      "ozet": "Netflix’in suç ve gerilim türündeki dizisi The Hunting Wives, 2. sezonuyla platformun küresel izlenme listelerinde üst sıralara yerleşti. Amerikalı yazar May Cobb’un 2021 yılında yayımlanan aynı adlı romanında…",
-      "url": "https://kayiprihtim.com/haber/the-hunting-wives-2-sezon-izlenmeler/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/The-Hunting-Wives-2.-Sezon-Izlenmeler-Netflix.jpeg",
-      "tarih": "2026-12-09T17:43:53.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
+      "id": "frpnet-2",
+      "baslik": "Neuromancer Dizisinden Yeni Tanıtım: Apple TV, Vitals Videosunu Yayınladı",
+      "ozet": "Apple TV, William Gibson'ın Neuromancer uyarlamasından Vitals adlı yeni tanıtımı paylaştı. Dizi 22 Ocak 2027'de başlayacak. Neuromancer Dizisinden Yeni Tanıtım: Apple TV, Vitals Videosunu Yayınladı ilk olarak…",
+      "url": "https://frpnet.net/haberler/dizi-haberleri/neuromancer-apple-tv-vitals-yeni-tanitim-2026",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2026/07/neuromancer.jpg",
+      "tarih": "2026-12-09T17:46:53.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-3",
+      "baslik": "Scream 8 Filminin Yönetmenleri Belli Oldu: Isabel May Geri Dönüyor",
+      "ozet": "Scream 8'in yönetmenleri Vanessa ve Joseph Winter oldu. Isabel May, Sidney Prescott'ın kızı Tatum Evans rolüne geri dönecek. Scream 8 Filminin Yönetmenleri Belli Oldu: Isabel May Geri Dönüyor ilk olarak FRPNET…",
+      "url": "https://frpnet.net/haberler/sinema-haberleri/scream-8-yonetmenleri-vanessa-joseph-winter-isabel-may",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2026/02/scream-7.jpg",
+      "tarih": "2026-12-09T14:12:53.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -197,6 +236,19 @@
       "sehir": "Ulusal"
     },
     {
+      "id": "yerli-bilimkurgu-1",
+      "baslik": "YBKYD Sayı 105",
+      "ozet": "The post YBKYD Sayı 105 appeared first on YERLİ BİLİMKURGU YÜKSELİYOR .",
+      "url": "https://yerlibilimkurguyukseliyor.com/ybkyd-sayi-105/",
+      "gorsel": "",
+      "tarih": "2026-11-29T02:17:56.000Z",
+      "kaynak": "Yerli Bilimkurgu Yükseliyor",
+      "kaynakId": "yerli-bilimkurgu",
+      "kaynakUrl": "https://yerlibilimkurguyukseliyor.com/",
+      "tur": "Topluluk",
+      "sehir": "Ulusal"
+    },
+    {
       "id": "savebutonu-1",
       "baslik": "Türkçe Dil Desteği Olan Yeni İndie Oyunlar: 2026’da Çıkan 10 Oyun",
       "ozet": "Steam’de Indie etiketi taşıyıp Türkçe destekleyen ve çıkış tarihi 2026 olan 3 binden fazla oyun var. Bu kalabalıkta “Türkçe destekli” ifadesi de her oyunda aynı anlama gelmiyor. Kimi yalnızca menüleri çeviriyo…",
@@ -211,6 +263,61 @@
     }
   ],
   "videolar": [
+    {
+      "id": "2WFWSp_i3RM",
+      "baslik": "Olanlar Olmaya Devam Ediyor | Kyphlos Kıskacı S3B34 | Kyphlos Kıskacı Canlı D&D Dizisi (Portrait)",
+      "kanal": "Gezginler Kulübü",
+      "kanalId": "gezginler-kulubu",
+      "kanalUrl": "https://www.youtube.com/channel/UC2O0uwOskF-XJb3J9p2yK_w",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=2WFWSp_i3RM",
+      "kapak": "https://i.ytimg.com/vi/2WFWSp_i3RM/hqdefault.jpg",
+      "tarih": "2026-12-10T18:28:00.000Z"
+    },
+    {
+      "id": "0K_jXu-m6wY",
+      "baslik": "Trench Crusade kutu incelemesi!",
+      "kanal": "Zifirikaranlık Hikayeler",
+      "kanalId": "zifirikaranlik",
+      "kanalUrl": "https://www.youtube.com/@zifirikaranlikhikayeler",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=0K_jXu-m6wY",
+      "kapak": "https://i.ytimg.com/vi/0K_jXu-m6wY/hqdefault.jpg",
+      "tarih": "2026-12-10T15:23:04.000Z"
+    },
+    {
+      "id": "oHsZxFT2CaM",
+      "baslik": "Çember mi Çiziyorsunuz?",
+      "kanal": "Shadowstar Chronicles",
+      "kanalId": "shadowstar-chronicles",
+      "kanalUrl": "https://www.youtube.com/channel/UC3JOY6VaC8I9GWR0iloq-NQ",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=oHsZxFT2CaM",
+      "kapak": "https://i.ytimg.com/vi/oHsZxFT2CaM/hqdefault.jpg",
+      "tarih": "2026-12-10T15:20:39.000Z"
+    },
+    {
+      "id": "FLpXuHGU2lY",
+      "baslik": "Super Mario Wonder W6 Deep Magma Bog - Geri Döndük! Ama Biraz Oynamayı Unutmuşuz 😅 Bölüm #13",
+      "kanal": "GameSensei",
+      "kanalId": "gamesensei",
+      "kanalUrl": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=FLpXuHGU2lY",
+      "kapak": "https://i.ytimg.com/vi/FLpXuHGU2lY/hqdefault.jpg",
+      "tarih": "2026-12-10T14:58:58.000Z"
+    },
+    {
+      "id": "vXYRdT1eo_w",
+      "baslik": "Fugu İnceleme ve Kurallar | Ahtapot Mercan İstiyor, Balon Balığı Yalnızlık! 🐙🐡",
+      "kanal": "Meepled",
+      "kanalId": "meepled",
+      "kanalUrl": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=vXYRdT1eo_w",
+      "kapak": "https://i.ytimg.com/vi/vXYRdT1eo_w/hqdefault.jpg",
+      "tarih": "2026-12-10T13:24:29.000Z"
+    },
     {
       "id": "4Vl_PUVXiso",
       "baslik": "D&D beyniniz için en iyi şey olabilir mi?",
@@ -245,26 +352,15 @@
       "tarih": "2026-12-10T09:00:21.000Z"
     },
     {
-      "id": "jfXMfKP2PGE",
-      "baslik": "mage bölüm 2",
-      "kanal": "Zifirikaranlık Hikayeler",
-      "kanalId": "zifirikaranlik",
-      "kanalUrl": "https://www.youtube.com/@zifirikaranlikhikayeler",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=jfXMfKP2PGE",
-      "kapak": "https://i.ytimg.com/vi/jfXMfKP2PGE/hqdefault.jpg",
-      "tarih": "2026-12-10T02:34:51.000Z"
-    },
-    {
-      "id": "EPpusJL6fYo",
-      "baslik": "Warhammer Twin Tailed Comet 66.Bölüm RPG/FRP",
+      "id": "NUuYdqFJEVU",
+      "baslik": "Warhammer Dogs of War 26.Bölüm RPG/FRP",
       "kanal": "NeonateRPG",
       "kanalId": "neonaterpg",
       "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
       "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=EPpusJL6fYo",
-      "kapak": "https://i.ytimg.com/vi/EPpusJL6fYo/hqdefault.jpg",
-      "tarih": "2026-12-09T22:57:44.000Z"
+      "url": "https://www.youtube.com/watch?v=NUuYdqFJEVU",
+      "kapak": "https://i.ytimg.com/vi/NUuYdqFJEVU/hqdefault.jpg",
+      "tarih": "2026-12-09T22:27:50.000Z"
     },
     {
       "id": "fPISlwBp5UA",
@@ -287,17 +383,6 @@
       "url": "https://www.youtube.com/watch?v=WUKgB4F9YaQ",
       "kapak": "https://i.ytimg.com/vi/WUKgB4F9YaQ/hqdefault.jpg",
       "tarih": "2026-12-09T17:10:15.000Z"
-    },
-    {
-      "id": "DbkAWwEdXg4",
-      "baslik": "Targi Expansion Ön İnceleme",
-      "kanal": "GameSensei",
-      "kanalId": "gamesensei",
-      "kanalUrl": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=DbkAWwEdXg4",
-      "kapak": "https://i.ytimg.com/vi/DbkAWwEdXg4/hqdefault.jpg",
-      "tarih": "2026-12-09T16:13:44.000Z"
     },
     {
       "id": "p1VnPeqbRyc",
@@ -331,17 +416,6 @@
       "url": "https://www.youtube.com/watch?v=VUfGrtUC5B0",
       "kapak": "https://i.ytimg.com/vi/VUfGrtUC5B0/hqdefault.jpg",
       "tarih": "2026-12-09T14:30:25.000Z"
-    },
-    {
-      "id": "bUybXaOsXfo",
-      "baslik": "Catan Kart Oyunu Nasıl Oynanır?",
-      "kanal": "Meepled",
-      "kanalId": "meepled",
-      "kanalUrl": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=bUybXaOsXfo",
-      "kapak": "https://i.ytimg.com/vi/bUybXaOsXfo/hqdefault.jpg",
-      "tarih": "2026-12-09T13:30:25.000Z"
     },
     {
       "id": "P1TVA-ySXl4",
@@ -485,17 +559,6 @@
       "url": "https://www.youtube.com/watch?v=GvjAW3mTGFU",
       "kapak": "https://i.ytimg.com/vi/GvjAW3mTGFU/hqdefault.jpg",
       "tarih": "2026-12-04T17:00:35.000Z"
-    },
-    {
-      "id": "0Ep8IoCmL30",
-      "baslik": "Yayının Adı Yok| Kyphlos Kıskacı S3B33 | Kyphlos Kıskacı Canlı D&D Dizisi",
-      "kanal": "Gezginler Kulübü",
-      "kanalId": "gezginler-kulubu",
-      "kanalUrl": "https://www.youtube.com/channel/UC2O0uwOskF-XJb3J9p2yK_w",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=0Ep8IoCmL30",
-      "kapak": "https://i.ytimg.com/vi/0Ep8IoCmL30/hqdefault.jpg",
-      "tarih": "2026-12-03T22:10:25.000Z"
     },
     {
       "id": "gQsvdIT1RcM",
