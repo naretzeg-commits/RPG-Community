@@ -1,8 +1,99 @@
 {
-  "guncelleme": "2026-12-10T19:00:12.478Z",
+  "guncelleme": "2026-12-11T00:56:20.202Z",
   "haberler": [
     {
+      "id": "kayip-rihtim-1",
+      "baslik": "Yıllardır Beklenen Efsanevi Bilimkurgu Oyununun Yeniden Yapımından İlk Fragman Sızdırıldı",
+      "ozet": "Oyun dünyasının en sevilen rol yapma yapımlarından Star Wars: Knights of the Old Republic, yıllardır beklenen yeniden yapımıyla yeniden gündemde. 2021 yılında duyurulmasının ardından geliştirme sürecindeki bel…",
+      "url": "https://kayiprihtim.com/haber/star-wars-knights-of-the-old-republic-remake-fragmani-sizdi/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Star-Wars-Knights-of-the-Old-Republic-Oyun-Fragman-Sizdi.jpg",
+      "tarih": "2026-12-10T23:23:20.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "fantastik-canavarlar-1",
+      "baslik": "Harry Potter Dizisinin Yapımcısı Yılda Bir Sezon Çekmenin Zorluklarını Anlattı",
+      "ozet": "HBO’nun Harry Potter dizisinin baş senaristi ve yürütücü yapımcısı Francesca Gardiner, her yıl yeni bir sezon yetiştirmek istediklerini ancak bu temponun ekibi zorlayabileceğini söyledi. Gardiner, Warner Bros.…",
+      "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizi-cekim-zorluklar/",
+      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/09/Harry-Potter-2.-Sezon-Ilk-Goruntu-HBO-650x366.jpg",
+      "tarih": "2026-12-10T22:19:45.000Z",
+      "kaynak": "Fantastik Canavarlar",
+      "kaynakId": "fantastik-canavarlar",
+      "kaynakUrl": "https://fantastikcanavarlar.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-2",
+      "baslik": "Timothée Chalamet ve Selena Gomez’i Buluşturan Bilimkurgu Yapımından Yeni Fragman",
+      "ozet": "Dune serisinin yıldızı Timothée Chalamet ile Selena Gomez, bu kez uzaydan gelen üç sevimli ziyaretçinin dahil olduğu sıradışı bir macerada buluşuyor. Illumination imzalı Not Alone macerasından yeni bir fragman…",
+      "url": "https://kayiprihtim.com/haber/not-alone-filminden-yeni-fragman/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Not-Alone-Yeni-Fragman-Timothee-Chalamet.jpg",
+      "tarih": "2026-12-10T22:19:17.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "fantastik-canavarlar-2",
+      "baslik": "HBO’nun Harry Potter Dizisinde Voldemort’u Kimin Canlandıracağı Henüz Belirlenmedi",
+      "ozet": "HBO’nun Harry Potter dizisinde Voldemort rolü için henüz oyuncu görüşmeleri başlamadı. The post HBO’nun Harry Potter Dizisinde Voldemort’u Kimin Canlandıracağı Henüz Belirlenmedi appeared first on Fantastik Ca…",
+      "url": "https://fantastikcanavarlar.com/haberler/harry-potter-voldemort-henuz-belli-degil/",
+      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/05/Lord-Voldemort-Daha-Guclu-Karakterler-650x366.jpeg",
+      "tarih": "2026-12-10T22:09:52.000Z",
+      "kaynak": "Fantastik Canavarlar",
+      "kaynakId": "fantastik-canavarlar",
+      "kaynakUrl": "https://fantastikcanavarlar.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-3",
+      "baslik": "George R.R. Martin’in Eşi Parris McBride Hayatını Kaybetti",
+      "ozet": "Bilimkurgu ve fantazi toplulukları üzerine yayın yapan File 770 platformu, Game of Thrones dizisine ilham veren Buz ve Ateşin Şarkısı (A Song of Ice and Fire) serisinin yaratıcısı George R.R. Martin’in eşi Par…",
+      "url": "https://kayiprihtim.com/haber/parris-mcbride-hayatini-kaybetti/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/George-R.-R.-Martin-Esi-Parris-McBride-Olum-Haberi.jpeg",
+      "tarih": "2026-12-10T21:26:16.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-4",
+      "baslik": "Man Asian Edebiyat Ödüllü Kyung-Sook Shin’in Babama Gittim Romanı Türkçede",
+      "ozet": "Güney Kore edebiyatının uluslararası alanda tanınan isimlerinden Kyung-Sook Shin’in Babama Gittim romanı, Timaş Yayınları etiketiyle okurla buluştu. Kızını kaybettikten sonra ailesinden uzaklaşan Heon, annesin…",
+      "url": "https://kayiprihtim.com/haber/babama-gittim-kyung-sook-shin/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Babama-Gittim-Kyung-Sook-Shin-kapak.jpg",
+      "tarih": "2026-12-10T20:33:13.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
       "id": "frpnet-1",
+      "baslik": "Ejderhanı Nasıl Eğitirsin 2 Fragmanı Yayınlandı: Hıçkıdık’ın Annesi Valka Geri Dönüyor",
+      "ozet": "How to Train Your Dragon 2'nin ilk canlı çekim fragmanı yayımlandı. Cate Blanchett Valka rolüyle geri dönüyor. Film 11 Haziran 2027'de vizyona girecek. Ejderhanı Nasıl Eğitirsin 2 Fragmanı Yayınlandı: Hıçkıdık…",
+      "url": "https://frpnet.net/haberler/sinema-haberleri/ejderhani-nasil-egitirsin-2-fragman-valka-2027",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2024/11/how-to-train-your-dragon-r1.jpeg",
+      "tarih": "2026-12-10T19:07:36.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-2",
       "baslik": "Ücretsiz Türkçe FRP Aracı Dungeon Master Tool v20 Yayınlandı",
       "ozet": "Dungeon Master Tool v20 çıktı. Türkçe SRD, savaş haritası, dünya ve NPC yönetimi, ikinci ekran desteği ve Aegis: Birinci Perde ücretsiz sunuluyor. Ücretsiz Türkçe FRP Aracı Dungeon Master Tool v20 Yayınlandı i…",
       "url": "https://frpnet.net/haberler/oyun-haberleri/dungeon-master-tool-v20-ucretsiz-turkce-frp-araci",
@@ -93,7 +184,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-1",
+      "id": "fantastik-canavarlar-3",
       "baslik": "Harry Potter Dizisinin Yönetmeninden Chris Columbus’un Eleştirilerine Yanıt Geldi",
       "ozet": "HBO’nun Harry Potter dizisinin yönetmeni Mark Mylod, Chris Columbus’un yeni uyarlamaya dair eleştirilerine yanıt verdi ve yapım süreci hakkında detaylar paylaştı. The post Harry Potter Dizisinin Yönetmeninden…",
       "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizi-yonetmen-aciklama/",
@@ -106,7 +197,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-2",
+      "id": "fantastik-canavarlar-4",
       "baslik": "Hans Zimmer, Harry Potter Dizisi Hakkındaki Tartışmalı John Williams Açıklamasından Geri Adım Attı",
       "ozet": "Harry Potter dizisinin müziklerini besteleyen Hans Zimmer, John Williams’ın çalışmalarından uzak durmaya yönelik önceki açıklamasına açıklık getirdi. The post Hans Zimmer, Harry Potter Dizisi Hakkındaki Tartış…",
       "url": "https://fantastikcanavarlar.com/haberler/hans-zimmer-harry-potter-aciklama/",
@@ -115,97 +206,6 @@
       "kaynak": "Fantastik Canavarlar",
       "kaynakId": "fantastik-canavarlar",
       "kaynakUrl": "https://fantastikcanavarlar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "fantastik-canavarlar-3",
-      "baslik": "Yeni Harry Potter Dizisinin McGonagall’ından Maggie Smith’e Anlamlı Jest",
-      "ozet": "HBO’nun Harry Potter dizisinde Profesör McGonagall’ı canlandıran Janet McTeer, Maggie Smith’in filmlerde giydiği bir kostümün parçasını yeni dizide üzerinde taşıyor. The post Yeni Harry Potter Dizisinin McGona…",
-      "url": "https://fantastikcanavarlar.com/haberler/harry-potter-mcgonagall-jest/",
-      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/11/Harry-Potter-Dizisinden-Ilk-Sahne-Dumbledore-ve-McGonagall-650x366.jpg",
-      "tarih": "2026-12-09T23:53:57.000Z",
-      "kaynak": "Fantastik Canavarlar",
-      "kaynakId": "fantastik-canavarlar",
-      "kaynakUrl": "https://fantastikcanavarlar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "fantastik-canavarlar-4",
-      "baslik": "HBO’nun Harry Potter Dizisi Romanları Aşacak: Dumbledore için Yepyeni Bir Hikâye",
-      "ozet": "Harry Potter dizisi, Rowling’in romanlarında arka plandaki olaylara ışık tutacak. Dumbledore, ilk sezon boyunca gizemli bir soruşturma yürütecek. The post HBO’nun Harry Potter Dizisi Romanları Aşacak: Dumbledo…",
-      "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizi-dumbledore-hikaye/",
-      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/12/Harry-Potter-ve-Felsefe-Tasi-Dizisi-Fluffy-650x366.jpg",
-      "tarih": "2026-12-09T23:45:23.000Z",
-      "kaynak": "Fantastik Canavarlar",
-      "kaynakId": "fantastik-canavarlar",
-      "kaynakUrl": "https://fantastikcanavarlar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-1",
-      "baslik": "HBO’nun Harry Potter Dizisi Kitapların Dışına Çıkıyor: Dumbledore için Yeni Bir Hikâye Yazıldı",
-      "ozet": "HBO’nun yeni Harry Potter dizisinde Albus Dumbledore karakterine hayat veren John Lithgow, uyarlamanın J.K. Rowling’in romanlarından ayrılacağı noktalardan birini açıkladı. Hogwarts’ın ikonik müdürü, dizinin i…",
-      "url": "https://kayiprihtim.com/haber/harry-potter-dizi-dumbledore-yan-hikaye/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Harry-Potter-Dizisi-Albus-Dumbledore-Yan-Hikayesi.jpeg",
-      "tarih": "2026-12-09T23:43:54.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-2",
-      "baslik": "Yeni Marvel Filmi Daha Vizyona Girmeden Tarihe Geçti",
-      "ozet": "Sony Pictures’ın Örümcek Evreni üçlemesini tamamlayacak olan Spider-Man: Beyond the Spider-Verse, ilk fragmanıyla sinema tarihinin en yüksek izlenmelerinden birine ulaştı. Oscar ödüllü animasyon serisinin üçün…",
-      "url": "https://kayiprihtim.com/haber/spider-man-beyond-the-spider-verse-rekor/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Spider-Man-Beyond-the-Spider-Verse-Film-Fragmani-Rekor.jpg",
-      "tarih": "2026-12-09T22:18:58.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-3",
-      "baslik": "Kült Bilimkurgu Komedisi 40 Yıl Sonra Geri Dönüyor: İşte İlk Fragman",
-      "ozet": "Amazon MGM Studios ve Mel Brooks, 1987 yapımı bilimkurgu komedisi Spaceballs’ın (Uzay Topları) devam filmi Spaceballs: The New One’dan ilk tanıtım fragmanını paylaştı. Yaklaşık kırk yıllık bir aranın ardından…",
-      "url": "https://kayiprihtim.com/haber/spaceballs-the-new-one-film-fragmani/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Spaceballs-The-New-One-Film-Fragmani.jpg",
-      "tarih": "2026-12-09T21:13:47.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-2",
-      "baslik": "Neuromancer Dizisinden Yeni Tanıtım: Apple TV, Vitals Videosunu Yayınladı",
-      "ozet": "Apple TV, William Gibson'ın Neuromancer uyarlamasından Vitals adlı yeni tanıtımı paylaştı. Dizi 22 Ocak 2027'de başlayacak. Neuromancer Dizisinden Yeni Tanıtım: Apple TV, Vitals Videosunu Yayınladı ilk olarak…",
-      "url": "https://frpnet.net/haberler/dizi-haberleri/neuromancer-apple-tv-vitals-yeni-tanitim-2026",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/07/neuromancer.jpg",
-      "tarih": "2026-12-09T17:46:53.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-3",
-      "baslik": "Scream 8 Filminin Yönetmenleri Belli Oldu: Isabel May Geri Dönüyor",
-      "ozet": "Scream 8'in yönetmenleri Vanessa ve Joseph Winter oldu. Isabel May, Sidney Prescott'ın kızı Tatum Evans rolüne geri dönecek. Scream 8 Filminin Yönetmenleri Belli Oldu: Isabel May Geri Dönüyor ilk olarak FRPNET…",
-      "url": "https://frpnet.net/haberler/sinema-haberleri/scream-8-yonetmenleri-vanessa-joseph-winter-isabel-may",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/02/scream-7.jpg",
-      "tarih": "2026-12-09T14:12:53.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -272,7 +272,29 @@
       "kategori": "oturum",
       "url": "https://www.youtube.com/watch?v=2WFWSp_i3RM",
       "kapak": "https://i.ytimg.com/vi/2WFWSp_i3RM/hqdefault.jpg",
-      "tarih": "2026-12-10T18:28:00.000Z"
+      "tarih": "2026-12-10T21:49:57.000Z"
+    },
+    {
+      "id": "NUuYdqFJEVU",
+      "baslik": "Warhammer Dogs of War 26.Bölüm RPG/FRP",
+      "kanal": "NeonateRPG",
+      "kanalId": "neonaterpg",
+      "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=NUuYdqFJEVU",
+      "kapak": "https://i.ytimg.com/vi/NUuYdqFJEVU/hqdefault.jpg",
+      "tarih": "2026-12-10T21:40:48.000Z"
+    },
+    {
+      "id": "e4dQj_Qdoec",
+      "baslik": "Friyas’ın Karanlık Sırları | Bölüm 15: Hastalıktan kurtulduk",
+      "kanal": "Napıyosun? DnD",
+      "kanalId": "napiyosun-dnd",
+      "kanalUrl": "https://www.youtube.com/channel/UC1xgremTmrMkxlA4KWYFIng",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=e4dQj_Qdoec",
+      "kapak": "https://i.ytimg.com/vi/e4dQj_Qdoec/hqdefault.jpg",
+      "tarih": "2026-12-10T21:00:19.000Z"
     },
     {
       "id": "0K_jXu-m6wY",
@@ -352,17 +374,6 @@
       "tarih": "2026-12-10T09:00:21.000Z"
     },
     {
-      "id": "NUuYdqFJEVU",
-      "baslik": "Warhammer Dogs of War 26.Bölüm RPG/FRP",
-      "kanal": "NeonateRPG",
-      "kanalId": "neonaterpg",
-      "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=NUuYdqFJEVU",
-      "kapak": "https://i.ytimg.com/vi/NUuYdqFJEVU/hqdefault.jpg",
-      "tarih": "2026-12-09T22:27:50.000Z"
-    },
-    {
       "id": "fPISlwBp5UA",
       "baslik": "Dungeons & Dragons’a Nasıl Başlanır? (WotC Duymasın!) | DnD Oynayın",
       "kanal": "Savaş Masası",
@@ -427,17 +438,6 @@
       "url": "https://www.youtube.com/watch?v=P1TVA-ySXl4",
       "kapak": "https://i.ytimg.com/vi/P1TVA-ySXl4/hqdefault.jpg",
       "tarih": "2026-12-09T11:52:33.000Z"
-    },
-    {
-      "id": "bBGN8aFb5cs",
-      "baslik": "Yeni dünya günlükleri: Cübbeli Hakan Hoca | Bölüm 6",
-      "kanal": "Napıyosun? DnD",
-      "kanalId": "napiyosun-dnd",
-      "kanalUrl": "https://www.youtube.com/channel/UC1xgremTmrMkxlA4KWYFIng",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=bBGN8aFb5cs",
-      "kapak": "https://i.ytimg.com/vi/bBGN8aFb5cs/hqdefault.jpg",
-      "tarih": "2026-12-08T16:30:05.000Z"
     },
     {
       "id": "Nt6a1olJq94",
