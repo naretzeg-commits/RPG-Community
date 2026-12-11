@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-11T13:07:13.006Z",
+  "guncelleme": "2026-12-11T18:57:39.158Z",
   "haberler": [
     {
       "id": "kayip-rihtim-1",
@@ -184,32 +184,6 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-1",
-      "baslik": "Ejderhanı Nasıl Eğitirsin 2 Fragmanı Yayınlandı: Hıçkıdık’ın Annesi Valka Geri Dönüyor",
-      "ozet": "How to Train Your Dragon 2'nin ilk canlı çekim fragmanı yayımlandı. Cate Blanchett Valka rolüyle geri dönüyor. Film 11 Haziran 2027'de vizyona girecek. Ejderhanı Nasıl Eğitirsin 2 Fragmanı Yayınlandı: Hıçkıdık…",
-      "url": "https://frpnet.net/haberler/sinema-haberleri/ejderhani-nasil-egitirsin-2-fragman-valka-2027",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2024/11/how-to-train-your-dragon-r1.jpeg",
-      "tarih": "2026-12-10T19:07:36.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-2",
-      "baslik": "Ücretsiz Türkçe FRP Aracı Dungeon Master Tool v20 Yayınlandı",
-      "ozet": "Dungeon Master Tool v20 çıktı. Türkçe SRD, savaş haritası, dünya ve NPC yönetimi, ikinci ekran desteği ve Aegis: Birinci Perde ücretsiz sunuluyor. Ücretsiz Türkçe FRP Aracı Dungeon Master Tool v20 Yayınlandı i…",
-      "url": "https://frpnet.net/haberler/oyun-haberleri/dungeon-master-tool-v20-ucretsiz-turkce-frp-araci",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/dungeon-master-tool-v20-savas-haritasi.webp",
-      "tarih": "2026-12-10T18:41:43.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
       "id": "mahzen-dergi-1",
       "baslik": "YATIRIM TAVSİYESİ DEĞİLDİR: Suat Derviş | Kara Kitap",
       "ozet": "Bu sefer elimdeki kitap Suat Derviş’in Kara Kitap‘ı, yazarın henüz 17 yaşındayken yazdığı, 1921’de yayımlanan ilk kitabı. İthaki’nin bastığı bu ciltte, o dönem yazdığı dört kısa romanı bir arada buluyoruz: “Ne…",
@@ -277,6 +251,61 @@
   ],
   "videolar": [
     {
+      "id": "TV5Wc7QfxLc",
+      "baslik": "Tanrılara Meydan Okumak | Tartaria: Yeni Sefer | S1 B18 - FİNAL",
+      "kanal": "Roll 101",
+      "kanalId": "roll-101",
+      "kanalUrl": "https://www.youtube.com/channel/UCSNlV2pVWLk7CdIay-khwgw",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=TV5Wc7QfxLc",
+      "kapak": "https://i.ytimg.com/vi/TV5Wc7QfxLc/hqdefault.jpg",
+      "tarih": "2026-12-11T17:30:30.000Z"
+    },
+    {
+      "id": "8HQx6YA6cA4",
+      "baslik": "Konuşan Kılıç Çöpe Gitti: Khazid'hea ve Obould",
+      "kanal": "Charisma Check",
+      "kanalId": "charisma-check",
+      "kanalUrl": "https://www.youtube.com/channel/UCTH8zKy08VOKEax7R1tU8Eg",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=8HQx6YA6cA4",
+      "kapak": "https://i.ytimg.com/vi/8HQx6YA6cA4/hqdefault.jpg",
+      "tarih": "2026-12-11T16:00:37.000Z"
+    },
+    {
+      "id": "kEPR9ik2LYM",
+      "baslik": "Harmoni Oynadık! En Güçlü Olduğu Oyunda Hanımı Yendim!",
+      "kanal": "GameSensei",
+      "kanalId": "gamesensei",
+      "kanalUrl": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=kEPR9ik2LYM",
+      "kapak": "https://i.ytimg.com/vi/kEPR9ik2LYM/hqdefault.jpg",
+      "tarih": "2026-12-11T15:58:57.000Z"
+    },
+    {
+      "id": "Lz6IBDnNUs8",
+      "baslik": "Şehir Muhafızları - D&D - Son Adım - Act 3 - Bölüm 6",
+      "kanal": "alpisala D&D",
+      "kanalId": "alpisala-dnd",
+      "kanalUrl": "https://www.youtube.com/channel/UCRiWkR_15KTfHYl_8yCXyuw",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=Lz6IBDnNUs8",
+      "kapak": "https://i.ytimg.com/vi/Lz6IBDnNUs8/hqdefault.jpg",
+      "tarih": "2026-12-11T15:00:15.000Z"
+    },
+    {
+      "id": "onPnTU0NAFU",
+      "baslik": "Sea Salt & Paper Nasıl Oynanır? | Ekstra Salt & Ekstra Pepper Dahil Türkçe Kural Anlatımı",
+      "kanal": "Masadaki Kutu",
+      "kanalId": "masadaki-kutu",
+      "kanalUrl": "https://www.youtube.com/channel/UCMUDpKoMqRdZRlpzg2mUBDA",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=onPnTU0NAFU",
+      "kapak": "https://i.ytimg.com/vi/onPnTU0NAFU/hqdefault.jpg",
+      "tarih": "2026-12-11T14:00:21.000Z"
+    },
+    {
       "id": "RZAdvx3nYyE",
       "baslik": "DM'e ters giden ekibin SONU?! | DnD Anıları Yorum Okuma Bölüm 2",
       "kanal": "Help Action",
@@ -299,17 +328,6 @@
       "tarih": "2026-12-11T13:00:08.000Z"
     },
     {
-      "id": "J2tGxeZMGfY",
-      "baslik": "Halat Hilesi Büyüsü Aslında Uydurma Bir Gazete Haberi",
-      "kanal": "Charisma Check",
-      "kanalId": "charisma-check",
-      "kanalUrl": "https://www.youtube.com/channel/UCTH8zKy08VOKEax7R1tU8Eg",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=J2tGxeZMGfY",
-      "kapak": "https://i.ytimg.com/vi/J2tGxeZMGfY/hqdefault.jpg",
-      "tarih": "2026-12-11T09:00:04.000Z"
-    },
-    {
       "id": "2WFWSp_i3RM",
       "baslik": "Olanlar Olmaya Devam Ediyor | Kyphlos Kıskacı S3B34 | Kyphlos Kıskacı Canlı D&D Dizisi (Portrait)",
       "kanal": "Gezginler Kulübü",
@@ -319,17 +337,6 @@
       "url": "https://www.youtube.com/watch?v=2WFWSp_i3RM",
       "kapak": "https://i.ytimg.com/vi/2WFWSp_i3RM/hqdefault.jpg",
       "tarih": "2026-12-10T21:49:57.000Z"
-    },
-    {
-      "id": "NUuYdqFJEVU",
-      "baslik": "Warhammer Dogs of War 26.Bölüm RPG/FRP",
-      "kanal": "NeonateRPG",
-      "kanalId": "neonaterpg",
-      "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=NUuYdqFJEVU",
-      "kapak": "https://i.ytimg.com/vi/NUuYdqFJEVU/hqdefault.jpg",
-      "tarih": "2026-12-10T21:40:48.000Z"
     },
     {
       "id": "e4dQj_Qdoec",
@@ -343,6 +350,17 @@
       "tarih": "2026-12-10T21:00:19.000Z"
     },
     {
+      "id": "_HZ4y9xuI1E",
+      "baslik": "Warhammer City of the Damned 14.Bölüm RPG/FRP",
+      "kanal": "NeonateRPG",
+      "kanalId": "neonaterpg",
+      "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=_HZ4y9xuI1E",
+      "kapak": "https://i.ytimg.com/vi/_HZ4y9xuI1E/hqdefault.jpg",
+      "tarih": "2026-12-10T20:58:57.000Z"
+    },
+    {
       "id": "oHsZxFT2CaM",
       "baslik": "Çember mi Çiziyorsunuz?",
       "kanal": "Shadowstar Chronicles",
@@ -352,17 +370,6 @@
       "url": "https://www.youtube.com/watch?v=oHsZxFT2CaM",
       "kapak": "https://i.ytimg.com/vi/oHsZxFT2CaM/hqdefault.jpg",
       "tarih": "2026-12-10T15:20:39.000Z"
-    },
-    {
-      "id": "FLpXuHGU2lY",
-      "baslik": "Super Mario Wonder W6 Deep Magma Bog - Geri Döndük! Ama Biraz Oynamayı Unutmuşuz 😅 Bölüm #13",
-      "kanal": "GameSensei",
-      "kanalId": "gamesensei",
-      "kanalUrl": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=FLpXuHGU2lY",
-      "kapak": "https://i.ytimg.com/vi/FLpXuHGU2lY/hqdefault.jpg",
-      "tarih": "2026-12-10T14:58:58.000Z"
     },
     {
       "id": "vXYRdT1eo_w",
@@ -398,17 +405,6 @@
       "tarih": "2026-12-09T19:21:47.000Z"
     },
     {
-      "id": "WUKgB4F9YaQ",
-      "baslik": "Astral Ziyaretçiler | Tartaria: Yeni Sefer | S1 B17",
-      "kanal": "Roll 101",
-      "kanalId": "roll-101",
-      "kanalUrl": "https://www.youtube.com/channel/UCSNlV2pVWLk7CdIay-khwgw",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=WUKgB4F9YaQ",
-      "kapak": "https://i.ytimg.com/vi/WUKgB4F9YaQ/hqdefault.jpg",
-      "tarih": "2026-12-09T17:10:15.000Z"
-    },
-    {
       "id": "p1VnPeqbRyc",
       "baslik": "Frekans (Wavelength) Kutu Oyunu Nasıl Oynanır? #shorts #boardgames #kutuoyunu",
       "kanal": "Keepers of Fun",
@@ -440,28 +436,6 @@
       "url": "https://www.youtube.com/watch?v=VUfGrtUC5B0",
       "kapak": "https://i.ytimg.com/vi/VUfGrtUC5B0/hqdefault.jpg",
       "tarih": "2026-12-09T14:30:25.000Z"
-    },
-    {
-      "id": "P1TVA-ySXl4",
-      "baslik": "Tokyo'da Harry Potter Mağazası! Fiyatlar Ne Kadar? ⚡",
-      "kanal": "Masadaki Kutu",
-      "kanalId": "masadaki-kutu",
-      "kanalUrl": "https://www.youtube.com/channel/UCMUDpKoMqRdZRlpzg2mUBDA",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=P1TVA-ySXl4",
-      "kapak": "https://i.ytimg.com/vi/P1TVA-ySXl4/hqdefault.jpg",
-      "tarih": "2026-12-09T11:52:33.000Z"
-    },
-    {
-      "id": "Nt6a1olJq94",
-      "baslik": "1 Saat Dönen Solar",
-      "kanal": "alpisala D&D",
-      "kanalId": "alpisala-dnd",
-      "kanalUrl": "https://www.youtube.com/channel/UCRiWkR_15KTfHYl_8yCXyuw",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=Nt6a1olJq94",
-      "kapak": "https://i.ytimg.com/vi/Nt6a1olJq94/hqdefault.jpg",
-      "tarih": "2026-12-08T16:00:02.000Z"
     },
     {
       "id": "r0V11eRKSSk",
@@ -616,17 +590,6 @@
       "url": "https://www.youtube.com/watch?v=VfHNlGxQFH0",
       "kapak": "https://i.ytimg.com/vi/VfHNlGxQFH0/hqdefault.jpg",
       "tarih": "2026-11-28T14:36:52.000Z"
-    },
-    {
-      "id": "qwNa0EsXdew",
-      "baslik": "Lord Azher Bull? | Yeni Dünya 2. Sezon 2. Bölüm | Türkçe D&D 5e",
-      "kanal": "FRP Sever",
-      "kanalId": "frp-sever",
-      "kanalUrl": "https://www.youtube.com/channel/UCBrusw_XBB6DbdYiEzBHqWw",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=qwNa0EsXdew",
-      "kapak": "https://i.ytimg.com/vi/qwNa0EsXdew/hqdefault.jpg",
-      "tarih": "2026-11-27T13:51:32.000Z"
     }
   ],
   "kaynakSayisi": {
