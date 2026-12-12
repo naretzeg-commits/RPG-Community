@@ -94,6 +94,7 @@
     "il": 34,
     "tur": "Üniversite kulübü",
     "aciklama": "Deneyimli oyun yöneticileriyle gruplar hâlinde FRP etkinlikleri düzenler (son etkinlik: 15 Mart 2026, Topkapı Kampüsü).",
+    "iletisim": "https://www.instagram.com/isubkfk/",
     "kaynak": "https://www.istinye.edu.tr/en/sks/kulupler/news/science-fiction-and-fantasy-culture-club-frp-tabletop-role-playing-game-event"
   },
   {
@@ -128,7 +129,7 @@
     "ilce": "Beşiktaş",
     "tur": "Üniversite kulübü",
     "aciklama": "Fantastik ve bilim kurgu eserlerini tartışır, rol yapma ve kutu oyunlarıyla öğrenciler arası iletişim kurmayı amaçlar.",
-    "iletisim": "https://sks.gsu.edu.tr/tr/ogrenci/ogrenci-kulupleri/fantastik-ve-bilim-kurgu-toplulugu-2024",
+    "iletisim": "https://www.instagram.com/gsufbkt/",
     "kaynak": "https://sks.gsu.edu.tr/tr/ogrenci/ogrenci-kulupleri/fantastik-ve-bilim-kurgu-toplulugu-2024"
   },
   {
@@ -262,15 +263,6 @@
     "aciklama": "Türkiye'nin en önemli fantazya ve bilimkurgu sanatları derneği",
     "iletisim": "https://fabisad.org/",
     "kaynak": "https://fabisad.org/"
-  },
-  {
-    "id": "ozgen-berkol-dogan-bilimkurgu-kutuphanesi-ve-der",
-    "ad": "Özgen Berkol Doğan Bilimkurgu Kütüphanesi ve Derneği",
-    "il": 34,
-    "tur": "Dernek ya da vakıf",
-    "aciklama": "Türkiye'nin ilk bilimkurgu kütüphanesi ve derneği",
-    "iletisim": "https://ozgenberkoldogan.com/",
-    "kaynak": "https://ozgenberkoldogan.com/"
   },
   {
     "id": "the-locals-coffee-and-board-game",
