@@ -356,8 +356,7 @@
     "il": 34,
     "tur": "Üniversite kulübü",
     "aciklama": "Köklü FRP ve bilim kurgu kulübü",
-    "iletisim": "https://sabanciuniv.edu/",
-    "kaynak": "https://sabanciuniv.edu/"
+    "iletisim": "https://www.instagram.com/sabancibkfk/"
   },
   {
     "id": "yeditepe-universitesi-bilim-kurgu-kulubu-yubkk-y",
@@ -382,7 +381,7 @@
     "il": 34,
     "tur": "Üniversite kulübü",
     "aciklama": "Masa oyunları ve fantastik edebiyat kulübü",
-    "kaynak": "https://www.bilgi.edu.tr/"
+    "iletisim": "https://www.instagram.com/bilgibkft/"
   },
   {
     "id": "istanbul-medipol-universitesi-bilim-kurgu-ve-fan",
@@ -390,7 +389,7 @@
     "il": 34,
     "tur": "Üniversite kulübü",
     "aciklama": "Resmi kulüp listesinde kayıtlı öğrenci e-postası",
-    "kaynak": "https://www.medipol.edu.tr/universite/genel-sekreterlik/saglik-kultur-ve-spor-dairesi/kultur/ogrenci-kulupleri"
+    "iletisim": "https://www.instagram.com/medipolbkfk/"
   },
   {
     "id": "istanbul-nisantasi-universitesi-bilim-kurgu-ve-f",
@@ -492,7 +491,7 @@
     "ad": "Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi – ATÜ D&D Kutu Oyunları Öğrenci Topluluğu",
     "il": 1,
     "tur": "Üniversite kulübü",
-    "kaynak": "https://ogrencitopluluk.atu.edu.tr/#!/sayfa/9192/7768/57d9dea0-edc2-4faf-a85a-e979b9d2f705/"
+    "iletisim": "https://www.instagram.com/atudndvekutuoyunlari/"
   },
   {
     "id": "ankara-bilim-kulup",
@@ -590,13 +589,6 @@
     "kaynak": "https://sks.ebyu.edu.tr/kutu-oyunlari-kulubu/"
   },
   {
-    "id": "anadolu-kulup",
-    "ad": "Bilim Kurgu ve Fantezi Kulübü (Anadolu BKFK)",
-    "il": 26,
-    "tur": "Üniversite kulübü",
-    "kaynak": "https://www.anadolu.edu.tr/"
-  },
-  {
     "id": "abdullah-gul-kulup",
     "ad": "Abdullah Gül Üniversitesi – AGÜ Oyun Kulübü (AGU Game Club)",
     "il": 38,
@@ -622,7 +614,7 @@
     "ad": "Mersin Üniversitesi – Bilim Kurgu ve Fantezi Topluluğu",
     "il": 33,
     "tur": "Üniversite kulübü",
-    "kaynak": "https://sks.mersin.edu.tr/tr/idari/saglik-kultur-ve-spor-daire-baskanligi/ogrenci-topluluklari"
+    "iletisim": "https://www.instagram.com/meubkft/"
   },
   {
     "id": "tarsus-kulup",
@@ -667,13 +659,6 @@
     "il": 34,
     "tur": "Üniversite kulübü",
     "kaynak": "https://international.fbu.edu.tr/bilgi/16/ogrenci-kulupleri"
-  },
-  {
-    "id": "halic-kulup",
-    "ad": "Haliç Üniversitesi – Bilim Kurgu ve Fantastik Kültür Kulübü / Oyun Geliştiricileri Kulübü",
-    "il": 34,
-    "tur": "Üniversite kulübü",
-    "kaynak": "https://halic.edu.tr/"
   },
   {
     "id": "isik-kulup",
