@@ -22,7 +22,8 @@
     "il": 6,
     "tur": "Dernek ya da vakıf",
     "aciklama": "Rol yapma oyunları, kutu oyunları, minyatür boyama ve yaratıcı yazarlık meraklılarını bir araya getirmeyi amaçlar.",
-    "kaynak": "https://www.webtekno.com/siginak-dernegi-kuruldu-h160590.html"
+    "iletisim": "https://www.siginak.org.tr/",
+    "kaynak": "https://www.siginak.org.tr/"
   },
   {
     "id": "abra",
@@ -83,16 +84,6 @@
     "tur": "Topluluk ya da arkadaş grubu",
     "aciklama": "Rol yapma oyunları, kutu oyunları ve etkinlikler.",
     "iletisim": "https://www.instagram.com/vanfrp/"
-  },
-  {
-    "id": "flankers",
-    "ad": "Meeples & Peoples (eski Flankers)",
-    "il": 35,
-    "ilce": "Konak",
-    "tur": "Kafe ya da mekân",
-    "aciklama": "Kutu oyunu kafesi: 100'den fazla kutu oyunu.",
-    "iletisim": "https://meeplespeoples.com/",
-    "kaynak": "https://meeplespeoples.com/"
   },
   {
     "id": "goblin",
@@ -457,6 +448,7 @@
     "il": 38,
     "tur": "Üniversite kulübü",
     "aciklama": "Resmi topluluk akademik danışman e-postası",
+    "iletisim": "https://www.instagram.com/eru_scaf/",
     "kaynak": "https://kulup.erciyes.edu.tr/tr/kulup-hakk%C4%B1nda/204/bilim-kurgu-sanat-ve-fantastik-evrenler-toplulugu"
   },
   {
@@ -475,7 +467,7 @@
     "tur": "Üniversite kulübü",
     "aciklama": "Aktif kulüp doğrudan e-postası",
     "kaynak": "https://linktr.ee/mskubkft",
-    "iletisim": "https://linktr.ee/mskubkft"
+    "iletisim": "https://www.instagram.com/mskubkft/"
   },
   {
     "id": "kirikkale-universitesi-bilim-kurgu-ve-fantastik",
@@ -534,6 +526,7 @@
     "ad": "Alanya Alaaddin Keykubat Üniversitesi – ALKÜ Bilimkurgu Topluluğu / ALKÜ Kutu Oyunları Topluluğu",
     "il": 7,
     "tur": "Üniversite kulübü",
+    "iletisim": "https://www.instagram.com/alkukot/",
     "kaynak": "https://kulupler.alanya.edu.tr/bilimkurgu-toplulugu/"
   },
   {
@@ -570,7 +563,7 @@
     "ad": "Pamukkale Üniversitesi – Bilim Kurgu ve Fantastik Topluluğu (PAÜ BKFT)",
     "il": 20,
     "tur": "Üniversite kulübü",
-    "iletisim": "https://linktr.ee/paubkft",
+    "iletisim": "https://www.instagram.com/pau.bkft/",
     "kaynak": "https://linktr.ee/paubkft"
   },
   {
