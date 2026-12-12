@@ -132,6 +132,9 @@ const hakkindaGovde = `  <section class="section page-top" aria-labelledby="h">
             <li>E-posta: <a class="link" href="mailto:rpgcommunitytr@gmail.com">rpgcommunitytr@gmail.com</a></li>
             <li>Kulüp eklemek için: <a class="link" href="../kulupler/#ekle">kulüp formu</a></li>
             <li>Sohbet ve oyun ilanı: <a class="link" href="https://discord.gg/W9HGQgy" rel="noopener">Discord sunucusu</a></li>
+            <li>Reddit topluluğu: <a class="link" href="https://www.reddit.com/r/RPGCommunityTR/" rel="noopener">r/RPGCommunityTR</a></li>
+            <li>Instagram: <a class="link" href="https://www.instagram.com/rpgcommunity1/" rel="noopener">@rpgcommunity1</a></li>
+            <li>Facebook grubu: <a class="link" href="https://www.facebook.com/groups/615994585717544" rel="noopener">RPG Community Facebook</a></li>
           </ul>
         </div>
         <div class="span-6 start-7 prose">

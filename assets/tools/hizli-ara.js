@@ -55,6 +55,25 @@ for (const a of document.querySelectorAll('a.btn[href*="discord.gg"]')) {
   else navLinks.appendChild(item);
 })();
 
+// 2c. Tüm alt sayfa footer'larında topluluk kanalları yoksa ekle
+(() => {
+  const logo = document.querySelector('footer .footer-logo');
+  if (!logo || document.querySelector('footer .footer-sosyal')) return;
+  const kap = logo.parentElement;
+  if (!kap) return;
+  const bar = document.createElement('div');
+  bar.className = 'btn-row footer-sosyal';
+  bar.setAttribute('aria-label', 'Sosyal medya ve topluluk kanalları');
+  bar.style.cssText = 'margin-top:var(--s-3,12px);gap:8px;';
+  bar.innerHTML = [
+    ['https://discord.gg/W9HGQgy', 'Discord'],
+    ['https://www.reddit.com/r/RPGCommunityTR/', 'Reddit'],
+    ['https://www.instagram.com/rpgcommunity1/', 'Instagram'],
+    ['https://www.facebook.com/groups/615994585717544', 'Facebook'],
+  ].map(([u, ad]) => `<a class="btn btn--secondary" href="${u}" rel="noopener">${ad}</a>`).join('');
+  kap.appendChild(bar);
+})();
+
 // 3. Ctrl+K Hızlı Arama Modalı (Enter'a basınca tam arama sayfasına gider!)
 const katla = (s) => String(s || '')
   .replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı: 'i', İ: 'i', ş: 's', Ş: 's', ğ: 'g', Ğ: 'g', ü: 'u', Ü: 'u', ö: 'o', Ö: 'o', ç: 'c', Ç: 'c' }[c]))

@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { SITE_URL, SITE_AD, DISCORD_URL } from './site-config.mjs';
+import { SITE_URL, SITE_AD, SOSYAL_URLS } from './site-config.mjs';
 
 export const KOKLER = ['index.html', 'araclar', 'bestiyer', 'duyurular', 'homebrew', 'misir-mitleri', 'profil', 'rp-arsivi', 'kulliyat', 'kulupler', 'gizlilik', 'hakkinda', 'efsaneler', 'site-haritasi'];
 const BUGUN = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
@@ -53,7 +53,7 @@ export function semalar(dosya, html, url) {
         '@type': 'Organization',
         name: SITE_AD,
         url: `${SITE_URL}/`,
-        sameAs: [DISCORD_URL],
+        sameAs: SOSYAL_URLS,
       },
       {
         '@type': 'WebSite',
