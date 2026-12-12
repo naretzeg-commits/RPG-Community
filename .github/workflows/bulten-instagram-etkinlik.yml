@@ -1,0 +1,36 @@
+name: Kulüp Instagram Etkinlikleri (Haftalık Otomatik)
+
+on:
+  schedule:
+    # Perşembe 19:00 TR (16:00 UTC) ve Pazar 18:30 TR (15:30 UTC - haftalık gazete öncesi)
+    - cron: '0 16 * * 4'
+    - cron: '30 15 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Kulüp Instagram gönderilerinden etkinlikleri çek (Apify)
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: node tools/bulten-instagram-etkinlik.mjs --days=14 --per=2
+      - name: Değişiklik varsa commit ve push
+        run: |
+          if [ -n "$(git status --porcelain data/bulten-etkinlikler.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/bulten-etkinlikler.json
+            git commit -m "chore(bulten): kulup Instagram etkinlikleri guncellendi [skip ci]"
+            git pull --rebase --autostash
+            git push
+          else
+            echo "Yeni kulüp etkinliği yok."
+          fi
