@@ -158,15 +158,6 @@
     "kaynak": "https://sks.dpu.edu.tr/tr/index/sayfa/16352/frp-gecesi"
   },
   {
-    "id": "oyunopya-kutu-oyunu-hobi-mekani",
-    "ad": "Oyunopya (Kutu Oyunu & Hobi Mekanı)",
-    "il": 1,
-    "tur": "Kafe ya da mekân",
-    "aciklama": "Kutu oyunu ve hobi mekanı",
-    "iletisim": "https://oyunopya.com/",
-    "kaynak": "https://oyunopya.com/"
-  },
-  {
     "id": "adana-roleplay-arp",
     "ad": "Adana Roleplay (ARP)",
     "il": 1,
@@ -247,47 +238,12 @@
     "iletisim": "https://www.instagram.com/etubkft/"
   },
   {
-    "id": "baska-ol-kitap-kafe-kutu-oyunu-etkinlik-mekani",
-    "ad": "Başka Ol (Kitap, Kafe & Kutu Oyunu Etkinlik Mekânı)",
-    "il": 7,
-    "tur": "Kafe ya da mekân",
-    "aciklama": "Kutu oyunları ve sosyal etkinlik mekanı",
-    "iletisim": "https://baskaol.com/",
-    "kaynak": "https://baskaol.com/"
-  },
-  {
     "id": "lorekeepers-guild-frp-d-d-mekani",
     "ad": "Lorekeepers Guild (FRP & D&D Mekanı)",
     "il": 7,
     "tur": "Kafe ya da mekân",
     "aciklama": "Masaüstü rol yapma oyunları (D&D/FRP) deneyim mekanı",
     "iletisim": "https://www.instagram.com/lorekeepersguild.antalya/"
-  },
-  {
-    "id": "caddeplus-coffee-game-lounge",
-    "ad": "CaddePlus Coffee & Game Lounge",
-    "il": 16,
-    "tur": "Kafe ya da mekân",
-    "aciklama": "Masaüstü oyunları ve kafe konseptli buluşma noktası",
-    "iletisim": "https://www.instagram.com/caddeplus16/"
-  },
-  {
-    "id": "fink-games-dijital-oyun-masalari-kafe-cozumleri",
-    "ad": "Fink Games (Dijital Oyun Masaları & Kafe Çözümleri)",
-    "il": 16,
-    "tur": "Kafe ya da mekân",
-    "aciklama": "Kafe konseptli oyun masaları merkezi",
-    "iletisim": "https://fink.games/",
-    "kaynak": "https://fink.games/"
-  },
-  {
-    "id": "gaga-game-gorukle-kutu-oyunu-eglence-merkezi",
-    "ad": "GAGA GAME (Görükle Kutu Oyunu & Eğlence Merkezi)",
-    "il": 16,
-    "tur": "Kafe ya da mekân",
-    "aciklama": "60+ kutu oyunu arşivi bulunan eğlence merkezi",
-    "iletisim": "https://gagagame.com.tr/",
-    "kaynak": "https://gagagame.com.tr/"
   },
   {
     "id": "canakkale-onsekiz-mart-universitesi-comu-bilim-k",
@@ -305,15 +261,6 @@
     "tur": "Kafe ya da mekân",
     "aciklama": "Eskişehir'in aktif kutu oyunu kafesi",
     "iletisim": "https://www.instagram.com/meepleboardgamecafe/"
-  },
-  {
-    "id": "thevortex-etkinlik-odasi-kutu-oyunlari",
-    "ad": "TheVortex Etkinlik Odası & Kutu Oyunları",
-    "il": 27,
-    "tur": "Kafe ya da mekân",
-    "aciklama": "Kutu oyunları ve etkinlik mekanı",
-    "iletisim": "https://thevortex.com.tr/",
-    "kaynak": "https://thevortex.com.tr/"
   },
   {
     "id": "suleyman-demirel-universitesi-sdu-bilim-kurgu-ve",
@@ -341,24 +288,6 @@
     "aciklama": "Türkiye'nin ilk bilimkurgu kütüphanesi ve derneği",
     "iletisim": "https://ozgenberkoldogan.com/",
     "kaynak": "https://ozgenberkoldogan.com/"
-  },
-  {
-    "id": "boardgame-store-cafe",
-    "ad": "BoardGame Store & Cafe",
-    "il": 34,
-    "tur": "Kafe ya da mekân",
-    "aciklama": "Masa oyunları mağazası ve kafe alanı",
-    "iletisim": "https://boardgamestore.store/",
-    "kaynak": "https://boardgamestore.store/"
-  },
-  {
-    "id": "the-game-for-big-kids",
-    "ad": "The Game for Big Kids",
-    "il": 34,
-    "tur": "Kafe ya da mekân",
-    "aciklama": "Yetişkin oyun ve eğlence merkezi",
-    "iletisim": "https://thegame.com.tr/",
-    "kaynak": "https://thegame.com.tr/"
   },
   {
     "id": "the-locals-coffee-and-board-game",
@@ -487,15 +416,6 @@
     "aciklama": "FRP, TCG ve kutu oyunları kulübü/kafesi",
     "iletisim": "https://d20tabletopgames.com/",
     "kaynak": "https://d20tabletopgames.com/"
-  },
-  {
-    "id": "kahvr-lounge-kahve-vr-oyun",
-    "ad": "KAHVR Lounge (Kahve, VR & Oyun)",
-    "il": 35,
-    "tur": "Kafe ya da mekân",
-    "aciklama": "Oyun & kafe alanı",
-    "iletisim": "https://kahvr.com/",
-    "kaynak": "https://kahvr.com/"
   },
   {
     "id": "limon-board-game-kafe",
