@@ -26,7 +26,10 @@ function esc(str) {
 }
 
 function kisalt(str, max) {
-  const s = String(str ?? '').replace(/\s+/g, ' ').trim();
+  const s = String(str ?? '')
+    .replace(/\s*The post\b[\s\S]*?\bappeared first on\b[\s\S]*$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (s.length <= max) return s;
   return `${s.slice(0, max - 1).trimEnd()}…`;
 }
@@ -147,6 +150,26 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], tarih
   // YouTube: farklı kanallardan Jaccard tekilleştirilmiş ve alaka puanlı 4 video
   const seciliVideolar = cesitliSec(videolar, 4, (v) => v.kanalId || v.kanal);
 
+  // Kulüp & Dernek Etkinlikleri: farklı şehirlerden en güncel 3 etkinlik (boşluksuz dev kelimeli spam/bozuk postları atla)
+  const gecerliEtkinlik = (Array.isArray(etkinlikler) ? etkinlikler : [])
+    .filter((e) => e && e.baslik && !/\S{30,}/.test(e.baslik));
+  const seciliEtkinlik = cesitliSec(gecerliEtkinlik, 3, (e) => (e.sehir || e.kurum || 'tr').split('/')[0].trim());
+  const etkinliklerHtml = seciliEtkinlik.length ? `
+    <section class="etkinlik-serit">
+      <div class="etkinlik-serit__ust">
+        <h2 class="etkinlik-serit__baslik">Kulüp &amp; Dernek Etkinlikleri</h2>
+        <span class="etkinlik-serit__alt">46 kulüp Instagram &amp; dernek akışından · Tümü rpgcommunity.live/bulten</span>
+      </div>
+      <div class="etkinlik-grid">
+        ${seciliEtkinlik.map((e) => `
+          <article class="etk-kart">
+            <div class="kicker">${esc(e.sehir || 'Türkiye')} <span>· ${esc(tarihKisa(e.tarih))}</span></div>
+            <h3 class="etk-kart__h">${esc(kisalt(e.baslik, 68))}</h3>
+            <p class="etk-kart__kurum">${esc(kisalt(e.kurum || '', 54))}</p>
+          </article>`).join('')}
+      </div>
+    </section>` : '';
+
   const mansetHtml = manset ? `
     <article class="manset ${manset.gorsel ? '' : 'manset--gorselsiz'}">
       ${manset.gorsel ? `<div class="manset__medya"><img src="${esc(manset.gorsel)}" alt=""></div>` : ''}
@@ -205,7 +228,7 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], tarih
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 1200px;
-    height: 1120px;
+    height: 1240px;
     overflow: hidden;
     background: var(--paper);
     color: var(--ink);
@@ -214,7 +237,7 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], tarih
   }
   .sayfa {
     width: 1200px;
-    height: 1120px;
+    height: 1240px;
     padding: 28px 42px 24px;
     display: flex;
     flex-direction: column;
@@ -462,6 +485,55 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], tarih
     color: var(--ink);
   }
 
+  /* KULÜP & DERNEK ETKİNLİKLERİ ŞERİDİ */
+  .etkinlik-serit {
+    padding: 12px 0 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .etkinlik-serit__ust {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .etkinlik-serit__baslik {
+    font: 700 12.5px/1.2 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .etkinlik-serit__alt {
+    font: 500 10.5px/1.2 var(--mono);
+    color: var(--muted);
+  }
+  .etkinlik-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .etk-kart {
+    min-width: 0;
+    padding-left: 12px;
+    border-left: 2.5px solid var(--accent);
+  }
+  .etk-kart__h {
+    font: 700 14.5px/1.25 var(--serif);
+    color: var(--ink);
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .etk-kart__kurum {
+    font: 500 11.5px/1.3 var(--sans);
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   /* ALT KÜNYE */
   .alt-bilgi {
     padding-top: 12px;
@@ -500,7 +572,7 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], tarih
       </div>
       <div class="dateline">
         <span><b>${esc(haftaAraligi(tarih))}</b></span>
-        <span>${kaynakWeb} WEB KAYNAĞI · ${kaynakYt} TÜRKÇE YOUTUBE KANALI</span>
+        <span>${kaynakWeb} WEB · ${kaynakYt} YOUTUBE · 46 KULÜP</span>
         <span class="url">RPGCOMMUNITY.LIVE/BULTEN</span>
       </div>
     </header>
@@ -519,6 +591,8 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], tarih
         </ul>
       </aside>
     </section>
+
+    ${etkinliklerHtml}
 
     <section class="videolar">
       <div class="videolar__ust">
@@ -591,7 +665,7 @@ export function gazetePngUret({
     '--no-sandbox',
     '--hide-scrollbars',
     '--force-device-scale-factor=1.5',
-    '--window-size=1200,1120',
+    '--window-size=1200,1240',
     '--virtual-time-budget=8000',
     `--screenshot=${tamOut}`,
     pathToFileURL(tamHtml).href,
