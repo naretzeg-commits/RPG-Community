@@ -356,6 +356,7 @@
     "il": 34,
     "tur": "Üniversite kulübü",
     "aciklama": "Resmi kulüp e-postası",
+    "iletisim": "https://www.instagram.com/nevbkft/",
     "kaynak": "https://www.nisantasi.edu.tr/sayfa/ogrenci-kulupleri-listesi-321024"
   },
   {
@@ -596,14 +597,6 @@
     "tur": "Üniversite kulübü",
     "kaynak": "https://bkfry.web.nku.edu.tr/",
     "iletisim": "https://www.instagram.com/tnku.bkfr/"
-  },
-  {
-    "id": "acibadem-kulup",
-    "ad": "Acıbadem Üniversitesi – Oyun Kulübü",
-    "il": 34,
-    "tur": "Üniversite kulübü",
-    "kaynak": "https://www.acibadem.edu.tr/ogrenci/acuda-yasam/ogrenci-kulupleri",
-    "iletisim": "https://www.acibadem.edu.tr/ogrenci/acuda-yasam/oyun-kulubu"
   },
   {
     "id": "bogazici-kulup",
