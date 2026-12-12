@@ -597,13 +597,6 @@
     "kaynak": "https://www.anadolu.edu.tr/"
   },
   {
-    "id": "iskenderun-teknik-kulup",
-    "ad": "İskenderun Teknik Üniversitesi – Kurgu ve Strateji Oyunları Topluluğu",
-    "il": 31,
-    "tur": "Üniversite kulübü",
-    "kaynak": "https://iste.edu.tr/kurguoyunlari-toplulugu"
-  },
-  {
     "id": "abdullah-gul-kulup",
     "ad": "Abdullah Gül Üniversitesi – AGÜ Oyun Kulübü (AGU Game Club)",
     "il": 38,
@@ -616,27 +609,6 @@
     "il": 41,
     "tur": "Üniversite kulübü",
     "kaynak": "https://www.gtu.edu.tr/kategori/3490/0/display.aspx"
-  },
-  {
-    "id": "necmettin-erbakan-kulup",
-    "ad": "Necmettin Erbakan Üniversitesi – Bilim Kurgu Topluluğu",
-    "il": 42,
-    "tur": "Üniversite kulübü",
-    "kaynak": "https://topluluk.erbakan.edu.tr/topluluklar/B%C4%B0L%C4%B0M%20KURGU%20TOPLULU%C4%9EU/601"
-  },
-  {
-    "id": "selcuk-kulup",
-    "ad": "Selçuk Üniversitesi – Rol Yapma ve Kutu Oyunları Topluluğu",
-    "il": 42,
-    "tur": "Üniversite kulübü",
-    "kaynak": "https://selcuk.edu.tr/birim/sayfa/5462/ogrenci-topluluklari-listesi-805"
-  },
-  {
-    "id": "kutahya-saglik-bilimleri-kulup",
-    "ad": "Kütahya Sağlık Bilimleri Üniversitesi – Bilim Kurgu ve Fantezi Topluluğu",
-    "il": 43,
-    "tur": "Üniversite kulübü",
-    "kaynak": "https://topluluklar.ksbu.edu.tr/defaultx/topluluk/3/bilim-kurgu-ve-fantezi-toplulugu"
   },
   {
     "id": "kirklareli-kulup",
@@ -660,19 +632,11 @@
     "iletisim": "https://www.instagram.com/tarsusunioyun/"
   },
   {
-    "id": "sivas-cumhuriyet-kulup",
-    "ad": "Sivas Cumhuriyet Üniversitesi – Bilim Kurgu ve Fantastik Kurgu Kulübü",
-    "il": 58,
-    "tur": "Üniversite kulübü",
-    "kaynak": "https://www.cumhuriyet.edu.tr/ogrenci-topluluklari-kulupleri",
-    "iletisim": "https://www.cumhuriyet.edu.tr/kulup/index.php?cubid=214"
-  },
-  {
     "id": "tekirdag-namik-kemal-kulup",
     "ad": "Tekirdağ Namık Kemal Üniversitesi – Bilim Kurgu ve Fantastik Rol Yapma Topluluğu",
     "il": 59,
     "tur": "Üniversite kulübü",
-    "kaynak": "https://topluluklar.nku.edu.tr/ToplulukListesi/0/s/0/13224",
+    "kaynak": "https://bkfry.web.nku.edu.tr/",
     "iletisim": "https://bkfry.web.nku.edu.tr/"
   },
   {
@@ -753,13 +717,6 @@
     "il": 34,
     "tur": "Üniversite kulübü",
     "iletisim": "https://www.instagram.com/iauotk/"
-  },
-  {
-    "id": "istanbul-galata-kulup",
-    "ad": "İstanbul Galata Üniversitesi – Satranç ve Masa Oyunları Kulübü",
-    "il": 34,
-    "tur": "Üniversite kulübü",
-    "kaynak": "https://sks.galata.edu.tr/tr/ogrenci-kulupleri"
   },
   {
     "id": "istanbul-kultur-kulup",
