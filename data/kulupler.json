@@ -48,7 +48,7 @@
     "il": 6,
     "ilce": "Çankaya",
     "tur": "Üniversite kulübü",
-    "iletisim": "https://www.instagram.com/hubkft/"
+    "kaynak": "https://topluluklar.hacettepe.edu.tr/"
   },
   {
     "id": "ege-bkft",
@@ -86,12 +86,13 @@
   },
   {
     "id": "flankers",
-    "ad": "Flankers",
+    "ad": "Meeples & Peoples (eski Flankers)",
     "il": 35,
     "ilce": "Konak",
     "tur": "Kafe ya da mekân",
     "aciklama": "Kutu oyunu kafesi: 100'den fazla kutu oyunu.",
-    "iletisim": "https://www.instagram.com/flankersbge/"
+    "iletisim": "https://meeplespeoples.com/",
+    "kaynak": "https://meeplespeoples.com/"
   },
   {
     "id": "goblin",
@@ -163,7 +164,7 @@
     "il": 1,
     "tur": "Topluluk ya da arkadaş grubu",
     "aciklama": "Yerel FRP topluluğu, etkinlikler sosyal medya/Discord üzerinden",
-    "iletisim": "https://www.instagram.com/adanaroleplay/"
+    "iletisim": "https://www.instagram.com/arpboardgame/"
   },
   {
     "id": "ankara-alternatif-kultur-dernegi-aakd",
@@ -570,14 +571,16 @@
     "ad": "Pamukkale Üniversitesi – Bilim Kurgu ve Fantastik Topluluğu (PAÜ BKFT)",
     "il": 20,
     "tur": "Üniversite kulübü",
-    "iletisim": "https://www.instagram.com/paubkft/"
+    "iletisim": "https://linktr.ee/paubkft",
+    "kaynak": "https://linktr.ee/paubkft"
   },
   {
     "id": "trakya-kulup",
     "ad": "Trakya Üniversitesi – Jön Oyun Topluluğu (TÜJOY)",
     "il": 22,
     "tur": "Üniversite kulübü",
-    "iletisim": "https://www.instagram.com/tujoy2023/"
+    "iletisim": "https://www.jonoyun.com/",
+    "kaynak": "https://www.jonoyun.com/"
   },
   {
     "id": "erzincan-binali-yildirim-kulup",
@@ -591,7 +594,7 @@
     "ad": "Bilim Kurgu ve Fantezi Kulübü (Anadolu BKFK)",
     "il": 26,
     "tur": "Üniversite kulübü",
-    "iletisim": "https://www.instagram.com/anadolubkfk/"
+    "kaynak": "https://www.anadolu.edu.tr/"
   },
   {
     "id": "iskenderun-teknik-kulup",
@@ -706,7 +709,7 @@
     "ad": "Haliç Üniversitesi – Bilim Kurgu ve Fantastik Kültür Kulübü / Oyun Geliştiricileri Kulübü",
     "il": 34,
     "tur": "Üniversite kulübü",
-    "iletisim": "https://www.instagram.com/halic.ogk/"
+    "kaynak": "https://halic.edu.tr/"
   },
   {
     "id": "isik-kulup",
@@ -720,7 +723,8 @@
     "ad": "Marmara Üniversitesi Bilim Kurgu ve Fantastik Kurgu Kulübü (MÜBKFK)",
     "il": 34,
     "tur": "Üniversite kulübü",
-    "iletisim": "https://www.instagram.com/mubkfk/"
+    "iletisim": "https://linktr.ee/mubkfk",
+    "kaynak": "https://linktr.ee/mubkfk"
   },
   {
     "id": "turk-alman-kulup",
