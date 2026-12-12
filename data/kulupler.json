@@ -44,14 +44,6 @@
     "kaynak": "https://ogrencifaaliyetleri.itu.edu.tr/club/itu-frp-kulubu/31"
   },
   {
-    "id": "hubkft",
-    "ad": "Hacettepe Üniversitesi Bilim Kurgu ve Fantezi Topluluğu (HÜBKFT)",
-    "il": 6,
-    "ilce": "Çankaya",
-    "tur": "Üniversite kulübü",
-    "kaynak": "https://topluluklar.hacettepe.edu.tr/"
-  },
-  {
     "id": "ege-bkft",
     "ad": "Ege Üniversitesi Bilim Kurgu ve Fantastik Oyunlar Topluluğu",
     "il": 35,
@@ -109,7 +101,7 @@
     "ilce": "Çankaya",
     "tur": "Üniversite kulübü",
     "aciklama": "D&D ve diğer FRP oyunları, kutu oyunları, anime ve cosplay etkinlikleri düzenler.",
-    "iletisim": "https://society.tedu.edu.tr/en/science-fiction-and-fantasy-society"
+    "iletisim": "https://www.instagram.com/tedubkft/"
   },
   {
     "id": "baskent-bkft",
@@ -117,18 +109,15 @@
     "il": 6,
     "tur": "Üniversite kulübü",
     "aciklama": "1998'de kurulmuş. FRP ve kutu oyunları oynar, film ve kitap yorumlama etkinlikleri düzenler.",
-    "bulusma": "Üniversitenin topluluk sayfasında haftalık oyun etkinlikleri listeleniyor.",
-    "iletisim": "https://topluluk.baskent.edu.tr/bkft",
-    "kaynak": "https://topluluk.baskent.edu.tr/bkft"
+    "iletisim": "https://www.instagram.com/baskentbkft/"
   },
   {
     "id": "gazi-bkfrt",
     "ad": "Gazi Üniversitesi Bilim-Kurgu ve Fantastik Rol Yapma Topluluğu",
     "il": 6,
     "tur": "Üniversite kulübü",
-    "aciklama": "Gazi Üniversitesi'nin resmî topluluk listesinde yer alıyor. Ayrıntı için topluluk sayfasına bak.",
-    "iletisim": "https://topluluklar.gazi.edu.tr/view/page/188529",
-    "kaynak": "https://topluluklar.gazi.edu.tr/view/page/188529"
+    "aciklama": "FRP, bilimkurgu ve fantastik kurgu etkinlikleri düzenleyen öğrenci topluluğu.",
+    "iletisim": "https://www.instagram.com/gazibkft/"
   },
   {
     "id": "gsu-fbkt",
