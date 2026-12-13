@@ -157,6 +157,17 @@
 .gz-etk-cerceve img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
 .gz-yazi:hover .gz-etk-cerceve img{transform:scale(1.03)}
 .gz-dip{margin-top:22px;padding-top:16px;border-top:1px solid var(--gz-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#etk-h{scroll-margin-top:100px}
+.etk-filtre:not([hidden]){display:grid;grid-template-columns:1fr 2fr auto;align-items:end;gap:12px}
+.etk-filtre label{min-width:0;font:600 14px/1.4 var(--font-serif);color:var(--gz-ink)}
+.etk-filtre :is(input,select){display:block;width:100%;margin-top:5px;border:1px solid var(--gz-line-strong);border-radius:3px;background:var(--gz-paper);color:var(--gz-ink);padding:0 10px;font:16px var(--font-serif)}
+.etk-filtre :is(input,select,button){height:44px;box-sizing:border-box}
+.etk-bilgi{display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap;margin:10px 0 16px;font:13px/1.5 var(--font-mono);color:var(--gz-ink)}
+.etk-bilgi span{margin-right:auto}
+.etk-bilgi button{min-height:38px}
+.etk-bilgi a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#bl-filtre :focus-visible,.etk-bilgi :focus-visible{outline:2px solid var(--gz-ink);outline-offset:3px}
+@media(max-width:680px){.etk-filtre:not([hidden]){grid-template-columns:minmax(0,1fr) auto}.etk-filtre label:nth-child(2){grid-area:2/1/3/3}}
 </style>
 <link rel="stylesheet" href="../page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -241,13 +252,20 @@
         <section aria-labelledby="etk-h">
           <div class="gz-ekran-ust">
             <h2 id="etk-h">Kulüp &amp; Dernek Etkinlikleri</h2>
-            <div class="gz-ekran-aks">
-              <div class="gz-sekmeler" id="bl-etk-sehir" role="group" aria-label="Şehir filtresi">
-                <button type="button" class="gz-tab" data-sehir="tumu" aria-pressed="true">Tüm Şehirler</button>
-              </div>
-            </div>
           </div>
-          <div id="bl-etk-alan" aria-live="polite">
+          <p id="bl-kayit" class="t-small" role="status" hidden></p>
+          <div class="etk-filtre" id="bl-filtre" hidden>
+            <label>Şehir<select id="bl-etk-sehir"></select></label>
+            <label>Kulüp veya etkinlik<input type="search" id="bl-etk-ara" maxlength="100" placeholder="Dune, kutu oyunu, BKFK…" autocomplete="off"></label>
+            <button type="button" class="gz-cek-btn" id="bl-sifirla">Temizle</button>
+          </div>
+          <div class="etk-bilgi">
+            <span id="bl-sayac" role="status"></span>
+            <a class="link" id="bl-harita" href="../kulupler/">Kulüp haritası</a>
+            <button type="button" class="gz-kagit-btn" id="bl-guncelle" hidden>Duyuruları güncelle</button>
+            <button type="button" class="gz-kagit-btn" id="bl-paylas" hidden>Bağlantıyı kopyala</button>
+          </div>
+          <div id="bl-etk-alan">
             <p class="t-small muted">Kulüp ve dernek etkinlikleri yükleniyor...</p>
           </div>
         </section>
@@ -299,7 +317,7 @@
     </div>
   </div>
 </footer>
-<script type="module" src="../assets/tools/bulten-sayfa.js?v=18"></script>
+<script type="module" src="../assets/tools/bulten-sayfa.js?v=21"></script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>

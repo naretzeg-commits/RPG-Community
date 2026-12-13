@@ -823,34 +823,70 @@ writeFileSync('manifest.webmanifest', JSON.stringify(manifest, null, 2) + '\n');
 
 // 6. sw.js (Ağ öncelikli + otomatik tarihli önbellek sürümleme + göreceli yollar)
 const swSurum = `rpg-community-${bugun.replaceAll('-', '')}`;
+// Sürümlü adresleri sayfadan ve modülden al. İlk ziyaret sırasında
+// servis henüz sayfayı yönetmediği için bu istekler fetch olayına gelmez.
+const bultenHTML = readFileSync('bulten/index.html', 'utf8');
+const bultenJS = readFileSync('assets/tools/bulten-sayfa.js', 'utf8');
+const bultenDosyalari = [
+  './bulten/',
+  ...Array.from(bultenHTML.matchAll(/(?:href|src)="\.\.\/([^"]+?\.css(?:\?[^"]*)?|assets\/tools\/bulten-sayfa\.js[^"]*)"/g), m => './' + m[1]),
+  ...Array.from(bultenJS.matchAll(/from '\.\/([^']+)'/g), m => './assets/tools/' + m[1]),
+  ...Array.from(bultenJS.matchAll(/fetch\('\.\.\/(data\/[^']+)'/g), m => './' + m[1]),
+];
 const sw = `// RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: ${swSurum}).
 const CACHE = '${swSurum}';
 const ONBELLEK = ['./', './page.css', './araclar/', './bestiyer/', './kulupler/', './duyurular/', './data/arama-indeks.json'];
+const BULTEN = ${JSON.stringify(bultenDosyalari,null,2)};
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ONBELLEK)).catch(() => {}));
-  self.skipWaiting();
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await Promise.all([
+      c.addAll(BULTEN),
+      ...ONBELLEK.map(yol => c.add(yol).catch(() => {})),
+    ]);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
-  self.clients.claim();
+  e.waitUntil(Promise.all([self.clients.claim(), caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('rpg-community-') && k !== CACHE).map((k) => caches.delete(k))))]));
 });
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || !req.url.startsWith(self.location.origin)) return;
-  e.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res.ok && res.type === 'basic') {
-          const kopya = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, kopya)).catch(() => {});
-        }
-        return res;
-      })
-      .catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('./') : undefined)))
-  );
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+
+  // Filtreler tarayıcıda uygulanır. Her arama için aynı sayfayı tekrar saklama.
+  const bulten = req.mode === 'navigate' && url.pathname === new URL('./bulten/', self.registration.scope).pathname;
+  const anahtar = bulten ? url.origin + url.pathname : req;
+  const ag = fetch(req);
+  e.waitUntil(ag.then((res) => {
+    if (!res.ok || res.type !== 'basic') return;
+    const kopya = res.clone();
+    return caches.open(CACHE).then(c => c.put(anahtar, kopya));
+  }).catch(() => {}));
+  const duyuru = url.pathname === new URL('./data/bulten-etkinlikler.json', self.registration.scope).pathname;
+  e.respondWith(ag.catch(() => null).then(async yanit => {
+    if (yanit) {
+      if (yanit.status < 500) return yanit;
+      if (!bulten && !duyuru && !BULTEN.some(yol => new URL(yol, self.registration.scope).href === url.href)) return yanit;
+    }
+    const c = await caches.open(CACHE);
+    const kayit = await c.match(anahtar);
+    if (kayit && duyuru) {
+      const headers = new Headers(kayit.headers);
+      headers.set('X-RPG-Cache', 'offline');
+      return new Response(kayit.body, { headers });
+    }
+    if (kayit) return kayit;
+    if (req.mode === 'navigate') {
+      const anaSayfa = await c.match('./');
+      if (anaSayfa) return anaSayfa;
+    }
+    return yanit || Response.error();
+  }));
 });
 `;
 writeFileSync('sw.js', sw);
