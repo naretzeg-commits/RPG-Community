@@ -1,5 +1,5 @@
-// Dehlizler & Devler (Savaş Masası, CC BY 4.0 — 1981 B/X D&D Türkçe retro-klonu)
-// 1. seviye hızlı karakter üretici.
+// Dehlizler & Devler (Savaş Masası, sürüm 1.0.0, CC BY 4.0 — 1981 B/X D&D Türkçe retro-klonu)
+// Kitabın kendi terminolojisine (Özellikler, 3z6, BÜN, Örgü zırh, Taraf, Kamuca, Kurtulma zarı, as) birebir uyumlu 1. seviye karakter üretici.
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -23,84 +23,91 @@ export const SINIFLAR = {
     ad: 'Savaşçı',
     cz: 8,
     ana: 'KUV',
-    silahlar: ['Uzun Kılıç (1d8) ve Hançer (1d4)', 'Savaş Baltası (1d8) ve Kısa Yay (1d6)', 'Mızrak (1d6) ve Kısa Kılıç (1d6)'],
-    zirh: 'Zincir Zırh ve Kalkan',
+    silahlar: ['Kılıç (10 as) ve Hançer (3 as)', 'Savaş baltası (7 as) ve Yay (25 as)', 'Kargı (5 as) ve Kısa kılıç (7 as)', 'Kocakılıç (15 as) ve Hançer (3 as)'],
+    zirh: 'Örgü (ZS 5) ve Kalkan (-1)',
     zsInen: 4,
     zsCikan: 15,
-    ozellik: 'Tüm silah ve zırhları kullanabilir; 9. seviyede kale kurup asker toplayabilir.',
-    kurtarma: 'Ölüm/Zehir 12 · Asa 13 · Taşlaşma 14 · Ejderha Nefesi 15 · Büyü 16',
+    ozellik: 'Tüm silah ve zırhları kullanabilir; 9. Nam Seviyesinde üs kurup beylik yönetebilir.',
+    kurtulma: 'Ölüm/Zehir 12 · Asa 13 · Taşlaşma 14 · Ejderha Nefesi 15 · Büyü 16',
+    ekstraEsya: [],
   },
   ruhban: {
     id: 'ruhban',
     ad: 'Ruhban',
     cz: 6,
     ana: 'BİL',
-    silahlar: ['Demir Topuz (1d6) ve Sapan (1d4)', 'Savaş Çekici (1d6) ve Kutsal Sembol', 'Asa (1d4) ve Demir Topuz (1d6)'],
-    zirh: 'Zincir Zırh ve Kalkan',
+    silahlar: ['Topuz (5 as) ve Sapan (2 as)', 'Gürz (7 as) ve Değnek (2 as)', 'Külünk / savaş çekici (5 as) ve Sapan (2 as)'],
+    zirh: 'Örgü (ZS 5) ve Kalkan (-1)',
     zsInen: 4,
     zsCikan: 15,
-    ozellik: 'Hortlakları ve yaşayan ölüleri kovabilir (2d6); 2. seviyeden itibaren ilahi büyü yapar.',
-    kurtarma: 'Ölüm/Zehir 11 · Asa 12 · Taşlaşma 14 · Ejderha Nefesi 16 · Büyü 15',
+    ozellik: 'Yalnızca ezici silahlar kullanır; hortlakları kovabilir, 2. seviyeden itibaren İlahi Büyüler yapar.',
+    kurtulma: 'Ölüm/Zehir 11 · Asa 12 · Taşlaşma 14 · Ejderha Nefesi 16 · Büyü 15',
+    ekstraEsya: ['Kutsal simge (25 as)'],
   },
   buyucu: {
     id: 'buyucu',
     ad: 'Büyücü',
     cz: 4,
     ana: 'ZEK',
-    silahlar: ['Hançer (1d4) ve Asa (1d4)'],
-    zirh: 'Zırhsız',
+    silahlar: ['Hançer (3 as) ve Değnek (2 as)'],
+    zirh: 'Zırhsız (ZS 9)',
     zsInen: 9,
     zsCikan: 10,
-    ozellik: 'Günde 1 adet 1. seviye büyü ezberler (Büyü Kitabı: Uyku veya Büyü Okları).',
-    kurtarma: 'Ölüm/Zehir 13 · Asa 14 · Taşlaşma 13 · Ejderha Nefesi 16 · Büyü 15',
+    ozellik: 'Büyü Defteri taşır; 1. seviyede günde 1 Kadim Büyü ezberleyip yapabilir (Hakem ile belirlenir).',
+    kurtulma: 'Ölüm/Zehir 13 · Asa 14 · Taşlaşma 13 · Ejderha Nefesi 16 · Büyü 15',
+    ekstraEsya: ['Büyü Defteri'],
   },
   hirsiz: {
     id: 'hirsiz',
     ad: 'Hırsız',
     cz: 4,
     ana: 'ÇEV',
-    silahlar: ['Kısa Kılıç (1d6) ve 2 Hançer (1d4)', 'Kısa Yay (1d6) ve Hançer (1d4)'],
-    zirh: 'Deri Zırh',
+    silahlar: ['Kısa kılıç (7 as) ve 2 Hançer (6 as)', 'Yay (25 as) ve Hançer (3 as)'],
+    zirh: 'Deri (ZS 7)',
     zsInen: 7,
     zsCikan: 12,
-    ozellik: 'Kilit açma, tuzak bulma/bozma, gizlenme ve arkadan saldırıda +4 isabet / x2 hasar.',
-    kurtarma: 'Ölüm/Zehir 13 · Asa 14 · Taşlaşma 13 · Ejderha Nefesi 16 · Büyü 15',
-  },
-  elf: {
-    id: 'elf',
-    ad: 'Elf',
-    cz: 6,
-    ana: 'KUV / ZEK',
-    silahlar: ['Uzun Kılıç (1d8) ve Uzun Yay (1d6)', 'Kısa Kılıç (1d6) ve Hançer (1d4)'],
-    zirh: 'Zincir Zırh',
-    zsInen: 5,
-    zsCikan: 14,
-    ozellik: 'Hem zırh/kılıç hem 1. seviye büyü kullanır; karanlıkta 18 m görür, gizli kapıları 2/6 şansla fark eder.',
-    kurtarma: 'Ölüm/Zehir 12 · Asa 13 · Taşlaşma 13 · Ejderha Nefesi 15 · Büyü 15',
+    ozellik: 'Kilit açma, tuzak bulma/bozma, gölgede saklanma, sessiz hareket ve arkadan saldırıda +4 isabet / x2 hasar.',
+    kurtulma: 'Ölüm/Zehir 13 · Asa 14 · Taşlaşma 13 · Ejderha Nefesi 16 · Büyü 15',
+    ekstraEsya: ['Maymuncuk takımı (25 as)'],
   },
   cuce: {
     id: 'cuce',
     ad: 'Cüce',
     cz: 8,
     ana: 'KUV',
-    silahlar: ['Savaş Baltası (1d8) ve El Baltası (1d6)', 'Savaş Çekici (1d6) ve Kısa Kılıç (1d6)'],
-    zirh: 'Zincir Zırh ve Kalkan',
+    silahlar: ['Savaş baltası (7 as) ve El baltası (4 as)', 'Külünk / savaş çekici (5 as) ve Kısa kılıç (7 as)'],
+    zirh: 'Örgü (ZS 5) ve Kalkan (-1)',
     zsInen: 4,
     zsCikan: 15,
-    ozellik: 'Karanlıkta 18 m görür; yeraltında tuzak, eğim ve yeni taş işçiliğini 2/6 şansla sezer.',
-    kurtarma: 'Ölüm/Zehir 8 · Asa 9 · Taşlaşma 10 · Ejderha Nefesi 13 · Büyü 12',
+    ozellik: 'Karanlıkta görür; yeraltında tuzak, eğim ve yeni taş işçiliğini 2/6 şansla fark eder.',
+    kurtulma: 'Ölüm/Zehir 8 · Asa 9 · Taşlaşma 10 · Ejderha Nefesi 13 · Büyü 12',
+    ekstraEsya: [],
+  },
+  elf: {
+    id: 'elf',
+    ad: 'Elf',
+    cz: 6,
+    ana: 'KUV / ZEK',
+    silahlar: ['Kılıç (10 as) ve Uzun yay (40 as)', 'Kısa kılıç (7 as) ve Yay (25 as)'],
+    zirh: 'Örgü (ZS 5)',
+    zsInen: 5,
+    zsCikan: 14,
+    ozellik: 'Hem zırh ve kılıç hem 1. seviye Kadim Büyü kullanır; karanlıkta görür, gizli kapıları 2/6 şansla fark eder.',
+    kurtulma: 'Ölüm/Zehir 12 · Asa 13 · Taşlaşma 13 · Ejderha Nefesi 15 · Büyü 15',
+    ekstraEsya: ['Büyü Defteri'],
   },
   bucukluk: {
     id: 'bucukluk',
     ad: 'Buçukluk',
     cz: 6,
     ana: 'ÇEV / KUV',
-    silahlar: ['Sapan (1d4) ve Kısa Kılıç (1d6)', 'Kısa Yay (1d6) ve Hançer (1d4)'],
-    zirh: 'Deri Zırh ve Kalkan',
+    silahlar: ['Sapan (2 as) ve Kısa kılıç (7 as)', 'Yay (25 as) ve Hançer (3 as)'],
+    zirh: 'Deri (ZS 7) ve Kalkan (-1)',
     zsInen: 6,
     zsCikan: 13,
-    ozellik: 'Menzilli saldırılarda +1 isabet, büyük yaratıklara karşı +2 ZS; ormanda neredeyse görünmez olur.',
-    kurtarma: 'Ölüm/Zehir 8 · Asa 9 · Taşlaşma 10 · Ejderha Nefesi 13 · Büyü 12',
+    ozellik: 'Atış (menzilli) saldırılarda +1 isabet, büyük yaratıklara karşı zırh avantajı; yabanlıkta ustaca gizlenir.',
+    kurtulma: 'Ölüm/Zehir 8 · Asa 9 · Taşlaşma 10 · Ejderha Nefesi 13 · Büyü 12',
+    ekstraEsya: [],
   },
 };
 
@@ -108,98 +115,104 @@ const ADLAR = [
   'Alparslan', 'Ayla', 'Boran', 'Demir', 'Ece', 'Erkan', 'Gökçe', 'Hakan',
   'Ilgaz', 'Kaya', 'Lale', 'Murat', 'Nehir', 'Orhan', 'Selin', 'Turgut',
 ];
-const EGILIMLER = ['Düzenli', 'Tarafsız', 'Kaotik'];
+const TARAFLAR = ['Düzen', 'Tarafsızlık', 'Kaos'];
 const ESYALAR = [
-  'Sırt çantası ve 15 m kendir ip',
-  '6 adet meşale ve çakmaktaşı',
-  '7 günlük kuru kumanya ve su matarası',
-  '12 adet demir çivi ve küçük çekiç',
-  '3 m ahşap sırık (tuzak kontrolü için)',
-  'Büyük çuval ve 2 küçük kese',
-  'Tebeşir, küçük ayna ve 1 şişe kandil yağı',
+  'Sırt çantası (5 as) ve İp, 10m (1 as)',
+  'Meşale, 6 adet (1 as) ve Kav kutusu (3 as)',
+  'Azık, kuru 1 haftalık (15 as) ve Kırba (1 as)',
+  'Demir kazık, 12 adet (1 as) ve Çekiç (2 as)',
+  'Sırık, ahşap 2m (1 as) ve Çuval, büyük (2 as)',
+  'Fener (10 as) ve Gazyağı, şişe (2 as)',
+  'Ayna, küçük çelik (5 as) ve Levye (10 as)',
 ];
 
 const d = (n, rng) => Math.floor(rng() * n) + 1;
-const roll3d6 = (rng) => d(6, rng) + d(6, rng) + d(6, rng);
+const roll3z6 = (rng) => d(6, rng) + d(6, rng) + d(6, rng);
 const pick = (arr, rng) => arr[Math.floor(rng() * arr.length)];
 
-function enUygunSinif(n) {
-  if (n.ZEK >= 13 && n.KUV >= 12) return 'elf';
-  if (n.DAY >= 13 && n.KUV >= 12) return 'cuce';
-  if (n.ZEK >= 13) return 'buyucu';
-  if (n.BİL >= 13) return 'ruhban';
-  if (n.ÇEV >= 13 && n.DAY >= 11) return 'bucukluk';
-  if (n.ÇEV >= 12) return 'hirsiz';
+function enUygunSinif(o) {
+  if (o.ZEK >= 13 && o.KUV >= 12) return 'elf';
+  if (o.BÜN >= 13 && o.KUV >= 12) return 'cuce';
+  if (o.ZEK >= 13) return 'buyucu';
+  if (o.BİL >= 13) return 'ruhban';
+  if (o.ÇEV >= 13 && o.BÜN >= 11) return 'bucukluk';
+  if (o.ÇEV >= 12) return 'hirsiz';
   return 'savasci';
 }
 
 export function dehlizlerUret(sinifSecim = 'oto', rng = Math.random) {
-  const nitelikler = {
-    KUV: roll3d6(rng),
-    ÇEV: roll3d6(rng),
-    DAY: roll3d6(rng),
-    ZEK: roll3d6(rng),
-    BİL: roll3d6(rng),
-    KAR: roll3d6(rng),
+  // Kitap s. 13 sırası: KUV, ZEK, BİL, ÇEV, BÜN, KAR
+  const ozellikler = {
+    KUV: roll3z6(rng),
+    ZEK: roll3z6(rng),
+    BİL: roll3z6(rng),
+    ÇEV: roll3z6(rng),
+    BÜN: roll3z6(rng),
+    KAR: roll3z6(rng),
   };
-  const sinifId = sinifSecim && SINIFLAR[sinifSecim] ? sinifSecim : enUygunSinif(nitelikler);
+  const sinifId = sinifSecim && SINIFLAR[sinifSecim] ? sinifSecim : enUygunSinif(ozellikler);
   const sinif = SINIFLAR[sinifId];
-  const dayMod = bxMod(nitelikler.DAY);
-  const cevMod = bxMod(nitelikler.ÇEV);
-  const cp = Math.max(1, d(sinif.cz, rng) + dayMod);
+  const bunMod = bxMod(ozellikler.BÜN);
+  const cevMod = bxMod(ozellikler.ÇEV);
+  const cp = Math.max(1, d(sinif.cz, rng) + bunMod);
   const zsInen = sinif.zsInen - cevMod;
   const zsCikan = sinif.zsCikan + cevMod;
-  const altin = roll3d6(rng) * 10;
+  const servet = roll3z6(rng) * 10;
+  const ekDil = Math.max(0, bxMod(ozellikler.ZEK));
+  const diller = ekDil > 0 ? `Kamuca + ${ekDil} ek dil` : 'Kamuca';
 
   const havuz = [...ESYALAR];
-  const esya = [0, 1, 2, 3].map(() => havuz.splice(Math.floor(rng() * havuz.length), 1)[0]);
+  const secilenler = [0, 1, 2].map(() => havuz.splice(Math.floor(rng() * havuz.length), 1)[0]);
+  const esya = [...sinif.ekstraEsya, ...secilenler];
 
   return {
     ad: pick(ADLAR, rng),
     sinif,
-    egilim: pick(EGILIMLER, rng),
-    nitelikler,
+    taraf: pick(TARAFLAR, rng),
+    ozellikler,
     cp,
     zsInen,
     zsCikan,
-    altin,
+    servet,
+    diller,
     silah: pick(sinif.silahlar, rng),
     esya,
   };
 }
 
 export function dehlizlerMetin(c) {
-  const nSatir = Object.entries(c.nitelikler)
+  const oSatir = Object.entries(c.ozellikler)
     .map(([k, v]) => `${k} ${v} (${modYaz(bxMod(v))})`)
     .join(' | ');
   return [
-    `${c.ad} — 1. Seviye ${c.sinif.ad} (${c.egilim}) · Dehlizler & Devler`,
-    `Nitelikler: ${nSatir}`,
-    `Can Puanı (CP): ${c.cp} (1d${c.sinif.cz}${modYaz(bxMod(c.nitelikler.DAY))}) | Zırh Sınıfı: ${c.zsInen} [yükselen ${c.zsCikan}] | Başlangıç Altını: ${c.altin} AP`,
+    `${c.ad} — 1. Seviye ${c.sinif.ad} (0 DP · Taraf: ${c.taraf}) · Dehlizler & Devler`,
+    `Özellikler: ${oSatir}`,
+    `Can Puanı (CP): ${c.cp} (1z${c.sinif.cz}${modYaz(bxMod(c.ozellikler.BÜN))}) | Zırh Sınıfı: ${c.zsInen} [yükselen ${c.zsCikan}] | Başlangıç Serveti: ${c.servet} as`,
+    `Diller: ${c.diller}`,
     `Silah: ${c.silah} | Zırh: ${c.sinif.zirh}`,
-    `Ekipman: ${c.esya.join(', ')}`,
-    `Sınıf Özelliği: ${c.sinif.ozellik}`,
-    `Kurtarma Atışları: ${c.sinif.kurtarma}`,
+    `Teçhizat: ${c.esya.join(', ')}`,
+    `Sınıf Yeteneği: ${c.sinif.ozellik}`,
+    `Kurtulma Zarları: ${c.sinif.kurtulma}`,
   ].join('\n');
 }
 
 export function dehlizlerHtml(c) {
-  const nKart = Object.entries(c.nitelikler)
+  const oKart = Object.entries(c.ozellikler)
     .map(([k, v]) => `<span><b>${k}:</b> ${v} (${modYaz(bxMod(v))})</span>`)
     .join(' · ');
   return `<article class="rapor">
-<h1>${esc(c.ad)} <small>(1. Seviye ${esc(c.sinif.ad)} · ${esc(c.egilim)})</small></h1>
-<p>${nKart}</p>
-<p><b>Can Puanı (CP):</b> ${c.cp} (1d${c.sinif.cz}) · <b>Zırh Sınıfı (ZS):</b> ${c.zsInen} <small>(yükselen ${c.zsCikan})</small> · <b>Altın:</b> ${c.altin} AP</p>
-<h2>Ekipman &amp; Donanım</h2>
+<h1>${esc(c.ad)} <small>(1. Seviye ${esc(c.sinif.ad)} · ${esc(c.taraf)} · 0 DP)</small></h1>
+<p>${oKart}</p>
+<p><b>Can Puanı (CP):</b> ${c.cp} (1z${c.sinif.cz}) · <b>Zırh Sınıfı (ZS):</b> ${c.zsInen} <small>(yükselen ${c.zsCikan})</small> · <b>Başlangıç Serveti:</b> ${c.servet} as · <b>Dil:</b> ${esc(c.diller)}</p>
+<h2>Servet ve Teçhizat</h2>
 <ul>
   <li><b>Silah:</b> ${esc(c.silah)}</li>
   <li><b>Zırh:</b> ${esc(c.sinif.zirh)}</li>
   ${c.esya.map((e) => `<li>${esc(e)}</li>`).join('')}
 </ul>
-<h2>Sınıf Özelliği &amp; Kurtarma Atışları</h2>
+<h2>Sınıf Yetenekleri &amp; Kurtulma Zarları</h2>
 <p>${esc(c.sinif.ozellik)}</p>
-<p><small><b>Kurtarma:</b> ${esc(c.sinif.kurtarma)}</small></p>
-<p><small>Dehlizler &amp; Devler (Savaş Masası, CC BY 4.0) 1981 B/X klasik kurallarına göre 3d6 sırayla üretilmiştir.</small></p>
+<p><small><b>Kurtulma Zarları:</b> ${esc(c.sinif.kurtulma)}</small></p>
+<p><small>Dehlizler &amp; Devler 1.0.0 (Savaş Masası, CC BY 4.0) 1. Bölüm kurallarına göre 3z6 sırayla (KUV, ZEK, BİL, ÇEV, BÜN, KAR) üretilmiştir.</small></p>
 </article>`;
 }

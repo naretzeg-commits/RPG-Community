@@ -456,10 +456,13 @@ for (let i = 0; i < veri.length; i++) {
     .replace(/ aria-current="page"/g, '')
     .replace(/<a class="nav__link" href="[^"]*kulliyat\/">Külliyat<\/a>/, '<a class="nav__link" href="../" aria-current="page">Külliyat</a>')
     .replace(/<a class="nav__link" href="[^"]*">Araçlar<\/a>/, '<a class="nav__link" href="../../araclar/">Araçlar</a>');
-  const f3 = alt
+  const f3Base = alt
     .replace(/<li><a href="[^"]*kulliyat\/">Külliyat<\/a><\/li>/, '<li><a href="../">Külliyat</a></li>')
     .replace(/<li><a href="[^"]*">Araçlar<\/a><\/li>/, '<li><a href="../../araclar/">Araçlar</a></li>');
-  const temaDosya = kapakYolu(x) || TEMA_FOTO[x.tema] || 'img/foto/tema-evrensel-k.jpg';
+  const f3 = x.lisansNot
+    ? f3Base.replace(/Bu sayfa, Wizards of the Coast LLC'nin SRD 5\.2 belgesinden \(CC BY 4\.0\) materyal içerir\./, esc(x.lisansNot))
+    : f3Base;
+  const temaDosya = x.heroFoto || kapakYolu(x) || TEMA_FOTO[x.tema] || 'img/foto/tema-evrensel-k.jpg';
   const temaAtif = fotoAtif.get(temaDosya);
   const g3 = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">

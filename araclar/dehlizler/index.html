@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dehlizler &amp; Devler Türkçe karakter üretici ve hızlı kural rehberi | RPG Community</title>
-<meta name="description" content="Savaş Masası'nın CC BY 4.0 açık lisanslı Türkçe B/X D&amp;D retro-klonu Dehlizler &amp; Devler için 1. seviye karakter üretici, temel kurallar ve ücretsiz M1 başlangıç macerası.">
+<meta name="description" content="Savaş Masası'nın CC BY 4.0 açık lisanslı Türkçe B/X D&amp;D retro-klonu Dehlizler &amp; Devler (1.0.0) için 1. seviye karakter üretici, kitap terimleriyle hızlı kurallar ve ücretsiz M1 başlangıç macerası.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dehlizler &amp; Devler Türkçe Karakter Üretici ve Kural Rehberi">
 <meta property="og:description" content="1981 B/X D&amp;D'nin tamamen Türkçe ve CC BY 4.0 açık lisanslı retro-klonu Dehlizler &amp; Devler için anında karakter çıkar, temel kurallara bak ve ücretsiz başlangıç macerasına geç.">
@@ -48,7 +48,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta property="og:url" content="https://rpgcommunity.live/araclar/dehlizler/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Dehlizler & Devler karakter üretici","description":"Savaş Masası'nın CC BY 4.0 açık lisanslı Türkçe B/X D&D retro-klonu Dehlizler & Devler için 1. seviye karakter üretici, temel kurallar ve ücretsiz M1 başlangıç macerası.","url":"https://rpgcommunity.live/araclar/dehlizler/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Dehlizler & Devler karakter üretici","item":"https://rpgcommunity.live/araclar/dehlizler/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Dehlizler & Devler karakter üretici","description":"Savaş Masası'nın CC BY 4.0 açık lisanslı Türkçe B/X D&D retro-klonu Dehlizler & Devler (1.0.0) için 1. seviye karakter üretici, kitap terimleriyle hızlı kurallar ve ücretsiz M1 başlangıç macerası.","url":"https://rpgcommunity.live/araclar/dehlizler/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Dehlizler & Devler karakter üretici","item":"https://rpgcommunity.live/araclar/dehlizler/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../"></script>
 <!-- seo:end -->
@@ -72,6 +72,12 @@
 </header>
 <main id="top">
   <style>
+    .dd-kapak-band{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;padding:16px 20px;margin:0 0 var(--s-5);border:1px solid var(--line,rgba(255,255,255,.12));border-radius:14px;background:linear-gradient(135deg,#181411 0%,#12100e 100%)}
+    .dd-kapak-band img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+    .dd-kapak-band h2{margin:0 0 6px;font-size:1.2rem}
+    .dd-kapak-band p{margin:0 0 10px;color:var(--p-muted);font-size:.94rem;line-height:1.5}
+    .dd-kapak-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    @media (max-width:680px){.dd-kapak-band{grid-template-columns:1fr;text-align:left}.dd-kapak-band img{max-width:210px}}
     .pr-parsomen{background:linear-gradient(160deg,#f7efdc 0%,#efe1c4 100%);color:#241911;border:1.5px solid #b89c72;border-radius:14px;padding:18px 20px;box-shadow:0 12px 30px rgba(0,0,0,.32),inset 0 0 32px rgba(110,76,34,.14)}
     .pr-parsomen .statblock,.pr-parsomen .rapor{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:#241911!important}
     .pr-parsomen h1,.pr-parsomen h2,.pr-parsomen .statblock__name{font-family:Georgia,serif;font-variant:small-caps;color:#8b1e24!important;padding-bottom:6px;background:linear-gradient(90deg,#8b1e24 0%,#9a7438 55%,transparent 100%) bottom/100% 2px no-repeat}
@@ -80,12 +86,25 @@
     .pr-eylem-bar .btn--primary{height:38px;padding:0 16px;font-size:13.5px;min-height:38px}
     .pr-arac-btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.18));background:rgba(255,255,255,.04);color:var(--ink,#f6f4f0);font:600 13px/1 var(--f-sans,sans-serif);cursor:pointer;white-space:nowrap}
     .pr-arac-btn:hover{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.09)}
+    html.acik-tema .dd-kapak-band{background:#f5f2ec;border-color:rgba(0,0,0,.12)}
     html.acik-tema .pr-arac-btn{background:#fff;border-color:rgba(0,0,0,.18);color:#141414}
-    @media print{.span-5.prose,.rapor-araclar,#dd-durum,#dd-kurallar,#dd-savasmasasi{display:none!important}.grid.grid--top{display:block!important}.span-7{width:100%!important;max-width:none!important}.pr-parsomen{background:#fff!important;color:#111!important;border:1.5px solid #222!important;box-shadow:none!important}}
+    @media print{.dd-kapak-band,.span-5.prose,.rapor-araclar,#dd-durum,#dd-kurallar,#dd-savasmasasi{display:none!important}.grid.grid--top{display:block!important}.span-7{width:100%!important;max-width:none!important}.pr-parsomen{background:#fff!important;color:#111!important;border:1.5px solid #222!important;box-shadow:none!important}}
   </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/kulliyat/dehlizler-ve-devler.png" alt="Dehlizler &amp; Devler — Savaş Masası Türkçe klasik fantastik rol yapma oyunu" width="960" height="200" loading="eager"><figcaption class="t-small muted">Savaş Masası (CC BY 4.0) · <a class="link" href="https://savasmasasi.itch.io/dehlizler-ve-devler" target="_blank" rel="noopener">Tam kural kitabını ücretsiz indir (itch.io)</a></figcaption></figure>
+      <div class="dd-kapak-band">
+        <img src="../../img/kulliyat/dehlizler-ve-devler.png" alt="Dehlizler &amp; Devler — Savaş Masası kapak görseli" width="180" height="143" loading="eager">
+        <div>
+          <h2>Dehlizler &amp; Devler (1.0.0) · Savaş Masası</h2>
+          <p>1981 klasik B/X Dungeons &amp; Dragons'ın 264+ sayfalık, tamamen Türkçe ve Creative Commons BY 4.0 açık lisanslı kural kitabı. Tek kitapta 7 sınıf, 100+ büyü, 200+ canavar, Nam Seviyesi &amp; Beylik kuralları ve hazır başlangıç macerası.</p>
+          <div class="dd-kapak-meta">
+            <a class="btn btn--primary" href="https://savasmasasi.itch.io/dehlizler-ve-devler" target="_blank" rel="noopener">Tam kitabı ücretsiz indir (PDF)</a>
+            <a class="btn btn--secondary" href="https://savasmasasi.itch.io/m1-kal-tazur" target="_blank" rel="noopener">M1 Başlangıç Macerası</a>
+            <span class="t-small muted">CC BY 4.0 · Kaynak: Savaş Masası</span>
+          </div>
+        </div>
+      </div>
+
       <div class="grid grid--top">
         <div class="span-5 prose">
           <nav class="btn-row sis-gecis" aria-label="Açık lisanslı FRP sistemleri" style="margin-bottom: var(--s-3);">
@@ -97,25 +116,24 @@
             <a class="btn btn--secondary" href="../solo/">Solo (Ironsworn)</a>
           </nav>
           <h1 id="h">Dehlizler &amp; Devler karakter üretici</h1>
-          <p class="t-lead">1981 klasik B/X Dungeons &amp; Dragons'ın tamamen Türkçe ve CC BY 4.0 açık lisanslı retro-klonu için tek tıkla 1. seviye karakter çıkar: 3d6 nitelikler, 7 klasik sınıf, ekipman ve kurtarma atışları.</p>
+          <p class="t-lead">Kitabın 1. Bölüm kurallarına göre 3z6 sırayla (KUV, ZEK, BİL, ÇEV, BÜN, KAR) 1. seviye karakter çıkar; 7 klasik sınıf, servet (as), teçhizat ve kurtulma zarları anında hazır.</p>
           <div class="field" style="margin-top: var(--s-3);">
             <label for="dd-sinif">Sınıf seçimi</label>
             <select id="dd-sinif">
-              <option value="oto">Niteliklere en uygun sınıf (Otomatik)</option>
-              <option value="savasci">Savaşçı (1d8 CP)</option>
-              <option value="ruhban">Ruhban (1d6 CP)</option>
-              <option value="buyucu">Büyücü (1d4 CP)</option>
-              <option value="hirsiz">Hırsız (1d4 CP)</option>
-              <option value="elf">Elf (1d6 CP · Kılıç &amp; Büyü)</option>
-              <option value="cuce">Cüce (1d8 CP · Yeraltı)</option>
-              <option value="bucukluk">Buçukluk (1d6 CP · Menzilli)</option>
+              <option value="oto">Özelliklere en uygun sınıf (Otomatik)</option>
+              <option value="savasci">Savaşçı (1z8 CP)</option>
+              <option value="ruhban">Ruhban (1z6 CP)</option>
+              <option value="buyucu">Büyücü (1z4 CP)</option>
+              <option value="hirsiz">Hırsız (1z4 CP)</option>
+              <option value="cuce">Cüce (1z8 CP · Yeraltı)</option>
+              <option value="elf">Elf (1z6 CP · Kılıç &amp; Büyü)</option>
+              <option value="bucukluk">Buçukluk (1z6 CP · Atış)</option>
             </select>
           </div>
           <div class="pr-eylem-bar">
             <button class="btn btn--primary" type="button" id="dd-uret">Yeni karakter üret</button>
-            <a class="btn btn--secondary" href="https://savasmasasi.itch.io/dehlizler-ve-devler" target="_blank" rel="noopener">Tam kitabı indir (PDF)</a>
           </div>
-          <p class="t-small muted" style="margin-top: var(--s-4);">2–6 kişi (biri Hakem), kalem, kâğıt ve bir zar takımı yeter. İlk oturumu hazırlıksız açmak için kitabın içindeki başlangıç macerasını veya aşağıdaki M1 modülünü kullanabilirsin.</p>
+          <p class="t-small muted" style="margin-top: var(--s-4);">2–6 kişi (biri Hakem), kalem, kâğıt ve bir zar takımı yeter. Bir oturum ortalama 3–4 saat sürer; ortak dil Kamuca, başlangıç deneyimi 0 DP'dir.</p>
         </div>
         <div class="span-7">
           <div class="pr-parsomen"><div id="dd-kart" aria-live="polite"></div></div>
@@ -138,25 +156,25 @@
         <div class="span-4">
           <div class="ui ui-panel statblock">
             <p class="statblock__name">Tek Kitap, Tam Sistem</p>
-            <p class="statblock__type">1981 B/X D&amp;D · CC BY 4.0</p>
-            <p><b>1–9. Seviye &amp; Kale Kurma.</b> 100+ büyü, 200+ canavar, hazine tabloları ve 9. seviyeden sonra kale kurma / ordu toplama kuralları tek Türkçe kitapta.</p>
-            <p><b>Tunç Çağı Çöküşü Ortamı.</b> Küçük bir bölge haritası, kasaba ve başlangıç dehliziyle ilk oturuma sıfır hazırlıkla girilir.</p>
+            <p class="statblock__type">1981 B/X D&amp;D · 1.0.0 · CC BY 4.0</p>
+            <p><b>Nam Seviyesi ve Beylik.</b> 1–9. seviye gelişimi, İlahi ve Kadim büyüler, 200+ canavar, ardından üs kurma, takipçi ve ordu/savaş kuralları tek kitapta.</p>
+            <p><b>Ek B &amp; Ek C.</b> Örnek yabanlık ve bölge haritası, başlangıç kasabası ve ilk oturum için hazır dehliz macerası doğrudan kitabın sonunda yer alır.</p>
           </div>
         </div>
         <div class="span-4">
           <div class="ui ui-panel statblock">
-            <p class="statblock__name">Temel Zarlar</p>
-            <p class="statblock__type">Çatışma · Tepki · Moral</p>
-            <p><b>Keşif Turları.</b> Zindan keşfi 10 dakikalık turlarla ilerler; meşale 6 tur, fener 24 tur yanar. Her 2 turda 1/6 gezgin canavar kontrolü yapılır.</p>
-            <p><b>Tepki &amp; Moral (2d6).</b> Her karşılaşma savaş değildir — 2d6 tepki zarı canavarın tutumunu, moral zarı ise kayıp verince kaçıp kaçmayacağını belirler.</p>
+            <p class="statblock__name">Temel Zarlar &amp; Akış</p>
+            <p class="statblock__type">Dehliz Turu · Tepki · Moral</p>
+            <p><b>Dehliz ve Yabanlık.</b> Zindan keşfi 10 dakikalık Dehliz Turlarıyla, açık arazi yolculuğu Yabanlık Günleriyle ilerler; meşale, ışık ve yük takibi önemlidir.</p>
+            <p><b>Tepki &amp; Moral (2z6).</b> Her karşılaşma çatışma değildir — 2z6 Tepki Zarı canavarın tutumunu, Moral Zarı ise kayıp verince kaçıp kaçmayacağını belirler.</p>
           </div>
         </div>
         <div class="span-4">
           <div class="ui ui-panel statblock">
-            <p class="statblock__name">M1: Kal-Tazur'un Hazinesi</p>
+            <p class="statblock__name">M1: Kal-Tazur</p>
             <p class="statblock__type">Ücretsiz Başlangıç Macerası</p>
-            <p><b>2 Kat, 34 Oda.</b> Dehlizler &amp; Devler için Savaş Masası tarafından yazılmış, özellikle ilk kez Hakemlik yapacak gruplar için test edilmiş başlangıç zindanı.</p>
-            <p><a class="link" href="https://savasmasasi.itch.io/m1-kal-tazur" target="_blank" rel="noopener">M1 macerasını ücretsiz indir (itch.io)</a></p>
+            <p><b>2 Kat, 34 Oda.</b> Dehlizler &amp; Devler için Savaş Masası tarafından yazılmış, özellikle ilk kez Hakemlik yapacaklar düşünülerek sadeleştirilmiş başlangıç zindanı.</p>
+            <p><b>Acemi Gruplarla Testli.</b> Doğrudan masaya kurulabilir — <a class="link" href="https://savasmasasi.itch.io/m1-kal-tazur" target="_blank" rel="noopener">M1 macerasını ücretsiz indir</a>.</p>
           </div>
         </div>
       </div>
@@ -172,17 +190,22 @@
       <ul class="rows">
         <li>
           <span class="rows__name">Sahipkıran (Kılıç &amp; Kalkan / Top &amp; Tüfek)</span>
-          <p>Orta Çağ'dan 19–20. yüzyıl kara barut dönemine iki çağı tek sade kural setiyle oynatan minyatür savaş oyunu. <a class="link" href="https://savasmasasi.itch.io/sahipkiran" target="_blank" rel="noopener">itch.io sayfasına git</a></p>
+          <p>Orta Çağ'dan 19–20. yüzyıl kara barut dönemine iki çağı tek sade kural setiyle oynatan minyatür savaş oyunu. <a class="link" href="https://savasmasasi.itch.io/sahipkiran" target="_blank" rel="noopener">itch.io sayfası</a></p>
           <span class="rows__value">Minyatür Savaş</span>
         </li>
         <li>
-          <span class="rows__name">Afsunküf &amp; Psikonik</span>
-          <p>Sahipkıran sistemi için fantastik büyü/mantar orduları eklentisi (<a class="link" href="https://savasmasasi.itch.io/afsunkuf" target="_blank" rel="noopener">Afsunküf</a>) ve karanlık bilimkurgu eklentisi (<a class="link" href="https://savasmasasi.itch.io/psikonik" target="_blank" rel="noopener">Psikonik</a>).</p>
-          <span class="rows__value">Sahipkıran Eklentisi</span>
+          <span class="rows__name">Afsunküf</span>
+          <p>Sahipkıran: Kılıç &amp; Kalkan için yeni ordular ve afsunlu büyüler ekleyen kapsamlı fantastik savaş eklentisi. <a class="link" href="https://savasmasasi.itch.io/afsunkuf" target="_blank" rel="noopener">itch.io sayfası</a></p>
+          <span class="rows__value">Fantastik Eklenti</span>
+        </li>
+        <li>
+          <span class="rows__name">Psikonik</span>
+          <p>Sahipkıran: Top &amp; Tüfek sistemini karanlık, metafizik bir uzak gelecek savaşına taşıyan bilimkurgu eklentisi. <a class="link" href="https://savasmasasi.itch.io/psikonik" target="_blank" rel="noopener">itch.io sayfası</a></p>
+          <span class="rows__value">Bilimkurgu Eklenti</span>
         </li>
         <li>
           <span class="rows__name">39,000: İnfaz Timi</span>
-          <p>Klasik Shadow War: Armageddon / Necromunda kurallarının dil bariyeri olmadan oynanabilen Türkçe bilimkurgu müfreze savaşı retro-klonu. <a class="link" href="https://savasmasasi.itch.io/infaztimi" target="_blank" rel="noopener">itch.io sayfasına git</a></p>
+          <p>Klasik Shadow War: Armageddon ve Necromunda kurallarının dil bariyeri olmadan oynanabilen Türkçe müfreze savaşı retro-klonu. <a class="link" href="https://savasmasasi.itch.io/infaztimi" target="_blank" rel="noopener">itch.io sayfası</a></p>
           <span class="rows__value">Skirmish · Türkçe</span>
         </li>
       </ul>
@@ -204,7 +227,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 13 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 14 Aralık 2026</span>
         <span class="t-small muted">Dehlizler &amp; Devler içeriği Savaş Masası tarafından Creative Commons BY 4.0 lisansıyla yayımlanmıştır.</span>
       </div>
     </div>

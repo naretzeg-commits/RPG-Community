@@ -172,11 +172,13 @@
     "zorluk": "Başlangıç",
     "acikLisans": true,
     "yil": "2026",
+    "heroFoto": "img/foto/tema-fantezi-k.jpg",
     "ozet": "1981 klasik B/X Dungeons & Dragons sisteminin Savaş Masası tarafından hazırlanan tamamen Türkçe ve CC BY 4.0 açık lisanslı retro-klonu.",
     "resmiLink": {
       "etiket": "Ücretsiz indir (itch.io)",
       "url": "https://savasmasasi.itch.io/dehlizler-ve-devler"
     },
+    "lisansNot": "Dehlizler & Devler içeriği Savaş Masası tarafından Creative Commons BY 4.0 lisansıyla yayımlanmıştır.",
     "araclar": [
       [
         "Dehlizler Karakter Üretici",
@@ -189,15 +191,11 @@
       [
         "5 Odalı Zindan",
         "../araclar/bes-oda/"
-      ],
-      [
-        "Başlangıç Kiti",
-        "../araclar/baslangic/"
       ]
     ],
     "kimlerIcin": "İngilizce dil engeline takılmadan klasik zindan keşfi (OSR / B/X D&D) oynamak isteyen yeni başlayanlar, okul kulüpleri ve Türkçe açık kaynak arayan hakemler.",
     "ilkOturum": "Tek kural kitabındaki hazır başlangıç macerası, bölge haritası ve kasabayla sıfır hazırlıkla 2–6 kişilik 3–4 saatlik ilk oturumu doğrudan masaya kur.",
-    "ucretsizBaslangic": "Savaş Masası tarafından CC BY 4.0 açık lisansıyla tamamen ücretsiz yayımlanır (savasmasasi.itch.io/dehlizler-ve-devler); tek kitapta 1–9. seviye, 100+ büyü, 200+ canavar, kale/ordu kuralları ve hakem rehberi yer alır."
+    "ucretsizBaslangic": "Savaş Masası tarafından CC BY 4.0 açık lisansıyla tamamen ücretsiz yayımlanır; 264+ sayfalık tek kitapta 7 klasik sınıf, 100+ İlahi ve Kadim büyü, 200+ canavar, Nam Seviyesi & Beylik kuralları ve hakem rehberi yer alır."
   },
   {
     "id": "ironsworn",

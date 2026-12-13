@@ -9,7 +9,8 @@ for (const id of Object.keys(SINIFLAR)) {
   const c = dehlizlerUret(id);
   assert.equal(c.sinif.id, id);
   assert.ok(c.cp >= 1);
-  assert.ok(c.altin >= 30 && c.altin <= 180);
+  assert.ok(c.servet >= 30 && c.servet <= 180);
+  assert.deepEqual(Object.keys(c.ozellikler), ['KUV', 'ZEK', 'BİL', 'ÇEV', 'BÜN', 'KAR']);
   assert.ok(dehlizlerHtml(c).includes(c.sinif.ad));
   assert.ok(dehlizlerMetin(c).includes('Dehlizler & Devler'));
 }
