@@ -167,6 +167,45 @@ for (const k of kaynaklar.web || []) {
   }
 }
 
+async function ogGorselBul(url) {
+  if (!url || !/^https?:\/\//i.test(url)) return '';
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 6000);
+  try {
+    const r = await fetch(url, {
+      signal: ctrl.signal,
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; RPGCommunityBulten/1.0)', Accept: 'text/html' },
+    });
+    if (!r.ok) return '';
+    const html = (await r.text()).slice(0, 60000);
+    const aday =
+      html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["'](https?:\/\/[^"']+)["']/i)?.[1] ||
+      html.match(/<meta[^>]+content=["'](https?:\/\/[^"']+)["'][^>]+property=["']og:image["']/i)?.[1] ||
+      html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["'](https?:\/\/[^"']+)["']/i)?.[1] ||
+      '';
+    return aday.replace(/^http:\/\//i, 'https://').replace(/&amp;/g, '&').trim();
+  } catch {
+    return '';
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+const gorselsizler = haberler.filter((h) => !h.gorsel && h.url);
+if (gorselsizler.length) {
+  let bulunan = 0;
+  await Promise.all(
+    gorselsizler.map(async (h) => {
+      const g = await ogGorselBul(h.url);
+      if (g) {
+        h.gorsel = g;
+        bulunan++;
+      }
+    })
+  );
+  console.log(`OG görsel tamamlandı: ${bulunan}/${gorselsizler.length}`);
+}
+
 const videolar = [];
 const gorulenVid = new Set();
 for (const y of kaynaklar.youtube || []) {

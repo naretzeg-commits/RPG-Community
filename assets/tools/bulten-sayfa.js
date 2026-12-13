@@ -135,29 +135,32 @@ function gazeteCiz() {
 
   const yanNotHtml = yanNotlar.map((n) => `
     <a class="gz-not" href="${esc(n.url)}" target="_blank" rel="noopener">
-      <div class="gz-kicker">${esc(n.kaynak)} <span>· ${esc(goreliGun(n.tarih))}</span></div>
-      <h3>${esc(n.baslik)}</h3>
+      ${n.gorsel ? `<img class="gz-not__img" src="${esc(n.gorsel)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+      <div class="gz-not__govde">
+        <div class="gz-kicker">${esc(n.kaynak)} <span>· ${esc(goreliGun(n.tarih))}</span></div>
+        <h3>${esc(n.baslik)}</h3>
+      </div>
     </a>
   `).join('');
 
+  const haberKart = (h) => `
+    <a class="gz-yazi${h.gorsel ? ' gz-yazi--foto' : ''}" href="${esc(h.url)}" target="_blank" rel="noopener">
+      ${h.gorsel ? `<img class="gz-yazi__img" src="${esc(h.gorsel)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+      <div class="gz-yazi__govde">
+        <div class="gz-kicker">${esc(h.kaynak)} <span>· ${esc(goreliGun(h.tarih))}</span></div>
+        <h3>${esc(h.baslik)}</h3>
+      </div>
+    </a>
+  `;
+
   const altMansetHtml = altMansetler.length ? `
     <div class="gz-altmanset">
-      ${altMansetler.map((h) => `
-        <a class="gz-yazi" href="${esc(h.url)}" target="_blank" rel="noopener">
-          <div class="gz-kicker">${esc(h.kaynak)} <span>· ${esc(goreliGun(h.tarih))}</span></div>
-          <h3>${esc(h.baslik)}</h3>
-        </a>
-      `).join('')}
+      ${altMansetler.map(haberKart).join('')}
     </div>` : '';
 
   const sutunHtml = sutunHaberleri.length ? `
     <div class="gz-sutunlar">
-      ${sutunHaberleri.map((h) => `
-        <a class="gz-yazi" href="${esc(h.url)}" target="_blank" rel="noopener">
-          <div class="gz-kicker">${esc(h.kaynak)} <span>· ${esc(goreliGun(h.tarih))}</span></div>
-          <h3>${esc(h.baslik)}</h3>
-        </a>
-      `).join('')}
+      ${sutunHaberleri.map(haberKart).join('')}
     </div>
     ${sutunHavuz.length > 6 ? `<div class="gz-daha"><button type="button" id="bl-daha-btn">${tumHaberAcik ? '− Daha az göster' : `+ ${kalanSayi} haberi daha göster`}</button></div>` : ''}` : '';
 
@@ -290,7 +293,7 @@ $('bl-yt-cek')?.addEventListener('click', () => {
 });
 
 // Ana bülten verisi
-fetch('../data/bulten.json?v=12', { cache: 'no-store' })
+fetch('../data/bulten.json?v=13', { cache: 'no-store' })
   .then((r) => (r.ok ? r.json() : null))
   .then((d) => {
     if (!d) throw new Error('okunamadı');

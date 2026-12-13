@@ -99,14 +99,19 @@
 .gz-yan{border-left:1px solid var(--gz-line);padding-left:20px;display:flex;flex-direction:column}
 @media(max-width:900px){.gz-yan{border-left:0;padding-left:0;border-top:2px solid var(--gz-accent);padding-top:14px}}
 .gz-yan__baslik{margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid var(--gz-accent);font:700 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gz-ink);display:flex;justify-content:space-between;align-items:center}
-.gz-not{display:block;text-decoration:none;color:inherit;padding:9px 0;border-bottom:1px solid var(--gz-line)}
+.gz-not{display:flex;align-items:flex-start;gap:10px;text-decoration:none;color:inherit;padding:9px 0;border-bottom:1px solid var(--gz-line)}
+.gz-not__img{width:54px;height:54px;flex:none;object-fit:cover;border-radius:2px;border:1px solid var(--gz-line);background:#151412;margin-top:2px}
+.gz-not__govde{min-width:0;flex:1}
 .gz-not:last-child{border-bottom:0}
 .gz-not:hover h3,.gz-yazi:hover h3{color:var(--gz-accent)}
-.gz-not h3{margin:3px 0 0;font:600 15.5px/1.28 var(--font-serif);color:var(--gz-ink);transition:color .15s}
+.gz-not h3{margin:3px 0 0;font:600 15px/1.28 var(--font-serif);color:var(--gz-ink);transition:color .15s}
 .gz-sutunlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:14px}
 @media(max-width:900px){.gz-sutunlar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:639px){.gz-sutunlar{grid-template-columns:1fr}}
 .gz-yazi{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.gz-yazi--foto{flex-direction:row;align-items:flex-start;gap:11px}
+.gz-yazi__img{width:92px;height:66px;flex:none;object-fit:cover;border-radius:2px;border:1px solid var(--gz-line);background:#151412;margin-top:2px}
+.gz-yazi__govde{min-width:0;flex:1}
 .gz-sutunlar .gz-yazi{padding:11px 16px;border-right:1px solid var(--gz-line);border-bottom:1px solid var(--gz-line)}
 .gz-sutunlar .gz-yazi:nth-child(3n){border-right:0}
 .gz-sutunlar .gz-yazi:nth-child(3n+1){padding-left:0}
@@ -294,7 +299,7 @@
     </div>
   </div>
 </footer>
-<script type="module" src="../assets/tools/bulten-sayfa.js?v=17"></script>
+<script type="module" src="../assets/tools/bulten-sayfa.js?v=18"></script>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
