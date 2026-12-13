@@ -8,20 +8,21 @@ import { gazetePngUret } from './bulten-gazete-png.mjs';
 
 const VARSAYILAN_ROL_ID = '893572110285414531'; // Bülten Okuru 📰
 
-function mesajMetniUret(bulten, roleId) {
-  const manset = (bulten?.haberler || [])[0];
+function mesajMetniUret(bulten, roleId, secilenManset, etkinlikSayisi = 0) {
+  const manset = secilenManset || (bulten?.haberler || [])[0];
   const videoSayisi = Array.isArray(bulten?.videolar) ? bulten.videolar.length : 0;
   const etiket = roleId ? `<@&${roleId}> ` : '';
+  const etkParca = etkinlikSayisi > 0 ? `, ${etkinlikSayisi} kulüp etkinliği` : '';
   const satirlar = [
     `${etiket}**RPG Community Haftalık Bülteni yayında!**`,
     manset ? `> Manşet: **${manset.baslik}** (${manset.kaynak})` : '',
-    `Bu hafta ${videoSayisi} yeni Türkçe FRP videosu ve güncel haberler tek sayfada.`,
+    `Bu hafta ${videoSayisi} yeni Türkçe FRP videosu${etkParca} ve güncel haberler tek sayfada.`,
     'Tüm tıklanabilir bağlantılar: https://rpgcommunity.live/bulten/',
   ].filter(Boolean);
   return satirlar.join('\n');
 }
 
-async function discordaGonder({ pngYol, bulten }) {
+async function discordaGonder({ pngYol, bulten, manset, etkinlikSayisi }) {
   const webhook = process.env.DISCORD_BULTEN_WEBHOOK?.trim();
   const botToken = process.env.DISCORD_BOT_TOKEN?.trim();
   const channelId = process.env.DISCORD_BULTEN_CHANNEL_ID?.trim();
@@ -38,7 +39,7 @@ async function discordaGonder({ pngYol, bulten }) {
   const tarihDamgasi = new Date().toISOString().slice(0, 10);
   const dosyaAdi = `rpg-community-bulten-${tarihDamgasi}.png`;
   const pngBuffer = readFileSync(pngYol);
-  const icerik = mesajMetniUret(bulten, roleId);
+  const icerik = mesajMetniUret(bulten, roleId, manset, etkinlikSayisi);
 
   const form = new FormData();
   const allowedMentions = roleId ? { parse: [], roles: [roleId] } : { parse: [] };
@@ -64,8 +65,8 @@ async function discordaGonder({ pngYol, bulten }) {
 }
 
 async function calistir() {
-  const { outPath, bulten } = gazetePngUret();
-  await discordaGonder({ pngYol: outPath, bulten });
+  const { outPath, bulten, manset, etkinlikSayisi } = gazetePngUret();
+  await discordaGonder({ pngYol: outPath, bulten, manset, etkinlikSayisi });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

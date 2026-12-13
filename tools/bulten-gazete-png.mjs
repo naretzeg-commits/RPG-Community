@@ -28,6 +28,7 @@ function esc(str) {
 function kisalt(str, max) {
   const s = String(str ?? '')
     .replace(/\s*The post\b[\s\S]*?\bappeared first on\b[\s\S]*$/i, '')
+    .replace(/\s*(?:yazısı\s+)?ilk\s+(?:olarak|önce)\b[\s\S]*$/i, '')
     .replace(/\s+/g, ' ')
     .trim();
   if (s.length <= max) return s;
@@ -127,7 +128,7 @@ export function cesitliSec(liste, adet, anahtarFn, oncedenGorulen = [], oncedenB
   return secilen;
 }
 
-export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], tarih = new Date() }) {
+export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], kulupSayisi = 65, tarih = new Date() }) {
   const haberler = Array.isArray(bulten?.haberler) ? bulten.haberler : [];
   const videolar = Array.isArray(bulten?.videolar) ? bulten.videolar : [];
   const kaynakWeb = bulten?.kaynakSayisi?.web ?? 13;
@@ -158,7 +159,7 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], tarih
     <section class="etkinlik-serit">
       <div class="etkinlik-serit__ust">
         <h2 class="etkinlik-serit__baslik">Kulüp &amp; Dernek Etkinlikleri</h2>
-        <span class="etkinlik-serit__alt">46 kulüp Instagram &amp; dernek akışından · Tümü rpgcommunity.live/bulten</span>
+        <span class="etkinlik-serit__alt">${kulupSayisi} kulüp Instagram &amp; dernek akışından · Tümü rpgcommunity.live/bulten</span>
       </div>
       <div class="etkinlik-grid">
         ${seciliEtkinlik.map((e) => `
@@ -572,7 +573,7 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], tarih
       </div>
       <div class="dateline">
         <span><b>${esc(haftaAraligi(tarih))}</b></span>
-        <span>${kaynakWeb} WEB · ${kaynakYt} YOUTUBE · 46 KULÜP</span>
+        <span>${kaynakWeb} WEB · ${kaynakYt} YOUTUBE · ${kulupSayisi} KULÜP</span>
         <span class="url">RPGCOMMUNITY.LIVE/BULTEN</span>
       </div>
     </header>
@@ -644,11 +645,18 @@ export function gazetePngUret({
   const bulten = jsonOku('data/bulten.json', { haberler: [], videolar: [] });
   const etkinlikler = jsonOku('data/bulten-etkinlikler.json', []);
   const duyurularVeri = jsonOku('data/duyurular.json', { mesajlar: [] });
+  const kulupler = jsonOku('data/kulupler.json', []);
+  const kulupSayisi = (Array.isArray(kulupler) ? kulupler : []).filter((k) => /instagram\.com\//i.test(k?.iletisim || '')).length || 65;
+
+  const haberler = Array.isArray(bulten?.haberler) ? bulten.haberler : [];
+  const gorselli = haberler.filter((h) => h.gorsel).sort((a, b) => alakaPuani(b) - alakaPuani(a));
+  const manset = gorselli[0] || haberler[0] || null;
 
   const html = gazeteHtmlUret({
     bulten,
     etkinlikler,
     duyurular: duyurularVeri.mesajlar || [],
+    kulupSayisi,
     tarih,
   });
 
@@ -671,7 +679,7 @@ export function gazetePngUret({
     pathToFileURL(tamHtml).href,
   ];
   execFileSync(tarayici, args, { stdio: 'pipe', timeout: 45000 });
-  return { outPath: tamOut, htmlPath: tamHtml, bulten };
+  return { outPath: tamOut, htmlPath: tamHtml, bulten, manset, etkinlikSayisi: Array.isArray(etkinlikler) ? etkinlikler.length : 0 };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -9,8 +9,8 @@ name: Haftalık Gazete PNG Discord Yayını
 
 on:
   schedule:
-    # Her Pazar 16:00 UTC (19:00 TR)
-    - cron: '0 16 * * 0'
+    # Her Pazar 15:47 UTC (18:47 TR — boş dakika, saat başı cron kuyruğundan kaçınır)
+    - cron: '47 15 * * 0'
   workflow_dispatch:
 
 permissions:

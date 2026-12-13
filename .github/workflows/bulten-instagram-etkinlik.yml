@@ -2,9 +2,9 @@ name: Kulüp Instagram Etkinlikleri (Haftalık Otomatik)
 
 on:
   schedule:
-    # Perşembe 19:00 TR (16:00 UTC) ve Pazar 18:30 TR (15:30 UTC - haftalık gazete öncesi)
-    - cron: '0 16 * * 4'
-    - cron: '30 15 * * 0'
+    # Perşembe 19:17 TR (16:17 UTC) ve Pazar 18:17 TR (15:17 UTC — haftalık gazete öncesi, boş dakika)
+    - cron: '17 16 * * 4'
+    - cron: '17 15 * * 0'
   workflow_dispatch:
 
 permissions:
