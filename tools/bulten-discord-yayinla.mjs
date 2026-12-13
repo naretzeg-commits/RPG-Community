@@ -2,9 +2,36 @@
 //   Seçenek A (Önerilen - Webhook): DISCORD_BULTEN_WEBHOOK=... node tools/bulten-discord-yayinla.mjs
 //   Seçenek B (Mevcut Bot Token):   DISCORD_BOT_TOKEN=... DISCORD_BULTEN_CHANNEL_ID=... node tools/bulten-discord-yayinla.mjs
 // Haftalık gazete PNG'sini üretir ve Discord kanalına görsel ek olarak yayınlar.
-import { readFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, unlinkSync } from 'node:fs';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gazetePngUret } from './bulten-gazete-png.mjs';
+
+function isoHaftaKodu(d = new Date()) {
+  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  const gun = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - gun);
+  const yilBasi = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  const hafta = Math.ceil((((t - yilBasi) / 86400000) + 1) / 7);
+  return `${t.getUTCFullYear()}-W${String(hafta).padStart(2, '0')}`;
+}
+
+function siteyeGazeteKaydet(pngYol) {
+  const klasor = 'img/bulten';
+  mkdirSync(klasor, { recursive: true });
+  const dosyaAdi = `haftalik-${isoHaftaKodu()}.png`;
+  const hedef = join(klasor, dosyaAdi);
+  copyFileSync(pngYol, hedef);
+  // Depoyu şişirmemek için yalnızca son 4 haftalık baskıyı tut
+  const eskiler = readdirSync(klasor)
+    .filter((f) => /^haftalik-\d{4}-W\d{2}\.png$/.test(f))
+    .sort()
+    .reverse()
+    .slice(4);
+  for (const f of eskiler) unlinkSync(join(klasor, f));
+  console.log(`Gazete PNG siteye kaydedildi: ${hedef}`);
+  return hedef;
+}
 
 const VARSAYILAN_ROL_ID = '893572110285414531'; // Bülten Okuru 📰
 
@@ -66,6 +93,7 @@ async function discordaGonder({ pngYol, bulten, manset, etkinlikSayisi }) {
 
 async function calistir() {
   const { outPath, bulten, manset, etkinlikSayisi } = gazetePngUret();
+  siteyeGazeteKaydet(outPath);
   await discordaGonder({ pngYol: outPath, bulten, manset, etkinlikSayisi });
 }
 
