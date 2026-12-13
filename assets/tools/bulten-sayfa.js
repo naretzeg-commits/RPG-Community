@@ -354,10 +354,10 @@ function etkinlikCiz() {
     alan.innerHTML = '<p class="t-small muted">Bu şehirde güncel kulüp etkinliği bulunamadı.</p>';
     return;
   }
-  const gosterilen = tumEtkAcik ? havuz : havuz.slice(0, 6);
+  const gosterilen = tumEtkAcik ? havuz : havuz.slice(0, 8);
   const kalan = Math.max(0, havuz.length - gosterilen.length);
   alan.innerHTML = `
-    <div class="gz-sutunlar">
+    <div class="gz-etk-grid">
       ${gosterilen.map((e) => `
         <a class="gz-yazi" href="${esc(e.url || '../kulupler/')}" target="_blank" rel="noopener">
           ${e.gorsel ? `<div class="gz-etk-cerceve"><img src="../${esc(e.gorsel)}" alt="${esc(e.baslik)}" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></div>` : ''}
