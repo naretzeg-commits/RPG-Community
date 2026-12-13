@@ -73,14 +73,15 @@
       "limit": 4
     },
     {
-      "id": "ozgen-berkol",
-      "ad": "Özgen Berkol Kütüphanesi",
-      "tur": "Dernek",
-      "sehir": "İstanbul",
+      "id": "roleplayturk",
+      "ad": "Roleplay Turk",
+      "tur": "Portal",
+      "sehir": "Ulusal",
       "izinli": false,
-      "site": "https://ozgenberkoldogan.com/",
-      "rss": "https://ozgenberkoldogan.com/feed/",
-      "limit": 3
+      "site": "https://roleplayturk.net/",
+      "rss": "https://roleplayturk.net/feed/",
+      "limit": 4,
+      "konuFiltre": true
     },
     {
       "id": "geekyapar",
