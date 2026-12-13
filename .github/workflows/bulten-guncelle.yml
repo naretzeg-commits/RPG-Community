@@ -29,16 +29,19 @@ jobs:
             echo "Kanal keşfi günlük (00:00 UTC) çalışır; bu turda atlandı."
           fi
 
-      - name: Güncel haberleri ve son 14 günün FRP videolarını çek
-        run: node tools/bulten-cek.mjs
+      - name: Güncel haberleri, videoları ve RSS akışını güncelle
+        run: |
+          node tools/bulten-cek.mjs
+          node tools/build-rss.mjs
 
       - name: Değişiklik varsa kaydet
         run: |
-          if [ -n "$(git status --porcelain data/bulten.json data/bulten-kaynaklar.json)" ]; then
+          if [ -n "$(git status --porcelain data/bulten.json data/bulten-kaynaklar.json bulten/feed.xml)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/bulten.json data/bulten-kaynaklar.json
-            git commit -m "chore(bulten): güncel haberleri, videoları ve yeni FRP kanallarını güncelle"
+            git add data/bulten.json data/bulten-kaynaklar.json bulten/feed.xml
+            git commit -m "chore(bulten): güncel haberleri, videoları, kanalları ve RSS akışını güncelle"
+            git pull --rebase --autostash
             git push
           else
             echo "Bültende yeni kayıt yok."
