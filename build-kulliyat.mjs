@@ -458,6 +458,7 @@ for (let i = 0; i < veri.length; i++) {
     ? `<figure class="kul-vitrin"><img src="../../${esc(kapakDosya)}" alt="${esc(x.ad)} resmî kapak görseli" width="420" height="334" loading="eager"><figcaption><span>${esc(x.ad)} (${esc(x.yil)})</span><span>${x.acikLisans ? 'Ücretsiz · Açık Lisans' : esc(x.dal)}</span></figcaption></figure>`
     : '';
   const h3 = bas
+    .replace('href="../../page.css"', 'href="../../page.css?v=20261214"')
     .replace(/<title>.*?<\/title>/, `<title>${esc(x.ad)} — ${esc(x.dal)} Rehberi | RPG Community</title>`)
     .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${esc(x.ad)} (${esc(x.yil)}): ${esc(x.ozet)}">`)
     .replace(/<meta property="og:title" content=".*?">/, `<meta property="og:title" content="${esc(x.ad)} — RPG Külliyatı">`)
@@ -517,8 +518,8 @@ for (let i = 0; i < veri.length; i++) {
         <div class="span-5 start-8">
           ${vitrinHtml}
           <h2 class="detay-alt-baslik">Benzer RPG'ler</h2>
-          <ul class="varlik-grid varlik-grid--tek" style="margin-top: var(--s-2);">
-            ${benzerler.map((b) => `<li><a class="varlik-kart varlik-kart--kapak" href="../${esc(b.id)}/"><span class="vk-kapak"><img src="../../${esc(kapakYolu(b))}" alt="" width="56" height="56" loading="lazy"></span><span class="vk-govde"><span class="varlik-kart__ust"><b>${esc(b.ad)}</b></span><span class="t-small muted">${esc(b.tema)} · ${esc(b.yil)} · ${esc(b.zorluk)}</span></span></a></li>`).join('\n            ')}
+          <ul class="kul-benzer-liste">
+            ${benzerler.map((b) => `<li><a href="../${esc(b.id)}/"><img src="../../${esc(kapakYolu(b))}" alt="" width="40" height="40" loading="lazy"><div><b>${esc(b.ad)}</b><span>${esc(b.tema)} · ${esc(b.yil)} · ${esc(b.zorluk)}</span></div></a></li>`).join('\n            ')}
           </ul>
         </div>
       </div>

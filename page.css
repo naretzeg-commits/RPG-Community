@@ -34,19 +34,28 @@ html.acik-tema .erisim-fab{background:#fff;color:#141414;border-color:rgba(20,20
   .gz-kesif,.gz-yt-kart{break-inside:avoid;page-break-inside:avoid;border-color:#999!important}
 }
 /* --- Külliyat Detay: Ferah Editoryal Düzen & Görsel Vitrin --- */
-.kul-vitrin{margin:0 0 var(--s-5);padding:14px;border-radius:14px;border:1px solid var(--line,rgba(241,239,236,.12));background:var(--p-surface)}
-.kul-vitrin img{display:block;width:100%;height:auto;border-radius:9px;box-shadow:0 10px 26px -10px rgba(0,0,0,.6)}
-.kul-vitrin figcaption{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.82rem;color:var(--p-muted)}
-.kul-eylem-sakin{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid rgba(241,239,236,.18);background:transparent;color:var(--p-ink);font:500 .86rem/1.2 var(--font-text);cursor:pointer;transition:border-color .15s,background .15s}
-.kul-eylem-sakin:hover{border-color:rgba(241,239,236,.42);background:rgba(255,255,255,.05)}
-.kul-eylem-sakin.is-secili{border-color:var(--p-accent);background:rgba(228,0,43,.16);color:#fff}
-html.acik-tema .kul-eylem-sakin{border-color:rgba(20,20,20,.2);color:#141414}
+body:has(.kul-sayfa-gecis) .devam-serit{display:none!important}
+.kul-vitrin{margin:0 0 var(--s-5);max-width:360px;padding:12px;border-radius:12px;border:1px solid var(--line,rgba(241,239,236,.1));background:var(--p-surface)}
+.kul-vitrin img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 8px 22px -10px rgba(0,0,0,.55)}
+.kul-vitrin figcaption{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.8rem;color:var(--p-muted)}
+.kul-eylem-sakin{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid rgba(241,239,236,.2);background:rgba(255,255,255,.03);color:var(--p-ink);font:500 .85rem/1.2 var(--font-text);cursor:pointer;transition:border-color .15s,background .15s}
+.kul-eylem-sakin:hover{border-color:rgba(241,239,236,.45);background:rgba(255,255,255,.08)}
+.kul-eylem-sakin.is-secili{border-color:var(--p-accent);background:rgba(228,0,43,.18);color:#fff}
+html.acik-tema .kul-eylem-sakin{border-color:rgba(20,20,20,.2);background:#fff;color:#141414}
 html.acik-tema .kul-eylem-sakin.is-secili{background:rgba(185,28,28,.12);color:#7f1d1d;border-color:#b91c1c}
 .kul-bag-liste{list-style:none;margin:var(--s-3) 0 0;padding:var(--s-3) 0 0;border-top:1px solid var(--line,rgba(241,239,236,.1));display:flex;flex-wrap:wrap;gap:6px 18px}
 .kul-bag-liste a{display:inline-flex;align-items:center;gap:5px;padding:4px 0;color:var(--p-ink);font-size:.9rem;font-weight:500;text-decoration:none;border-bottom:1px solid rgba(241,239,236,.22);transition:border-color .15s,color .15s}
 .kul-bag-liste a:hover{color:var(--p-accent);border-bottom-color:var(--p-accent)}
 .kul-bag-liste a::before{content:"→";color:var(--p-muted);font-size:.85em}
 html.acik-tema .kul-bag-liste a{color:#1a1a1a;border-bottom-color:rgba(20,20,20,.22)}
+.kul-benzer-liste{list-style:none;margin:var(--s-2) 0 0;padding:0;display:grid;gap:0}
+.kul-benzer-liste li{border-top:1px solid var(--line,rgba(241,239,236,.1))}
+.kul-benzer-liste li:first-child{border-top:0}
+.kul-benzer-liste a{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:11px;padding:9px 4px;text-decoration:none;color:var(--p-ink);transition:color .15s,transform .15s}
+.kul-benzer-liste a:hover{color:var(--p-accent);transform:translateX(2px)}
+.kul-benzer-liste img{width:40px;height:40px;border-radius:7px;object-fit:cover;display:block;background:#141418}
+.kul-benzer-liste b{display:block;font-size:.92rem;font-weight:600;line-height:1.25}
+.kul-benzer-liste span{display:block;font-size:.78rem;color:var(--p-muted);line-height:1.3}
 .kul-sayfa-gecis{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:var(--s-4);margin-top:var(--s-4);border-top:1px solid var(--line,rgba(241,239,236,.12))}
 .kul-sayfa-gecis a{display:grid;gap:2px;text-decoration:none;color:var(--p-ink);padding:6px 0;transition:color .15s}
 .kul-sayfa-gecis a:hover{color:var(--p-accent)}
