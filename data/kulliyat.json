@@ -179,6 +179,10 @@
     },
     "araclar": [
       [
+        "Dehlizler Karakter Üretici",
+        "../araclar/dehlizler/"
+      ],
+      [
         "Açık Sistemler",
         "../araclar/sistemler/"
       ],

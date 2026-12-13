@@ -10,6 +10,14 @@ export const SENARYO_SISTEMLER = ['Tümü', 'Cairn'];
 
 export const ACIK_KAYNAK_SENARYOLAR = [
   {
+    ad: "M1: Kal-Tazur'un Hazinesinin Peşinde (Türkçe)",
+    sistem: 'Dehlizler & Devler (B/X OSR)',
+    lisans: 'Ücretsiz / Türkçe',
+    yazar: 'Savaş Masası',
+    ozet: 'Dehlizler & Devler için hazırlanmış, iki katlı ve 34 odalı Türkçe başlangıç zindanı. Özellikle ilk kez Hakemlik yapacaklar için sadeleştirilmiş ve yeni gruplarla test edilmiştir.',
+    url: 'https://savasmasasi.itch.io/m1-kal-tazur',
+  },
+  {
     ad: 'Cairn Resmi Macera ve Zindan Arşivi',
     sistem: 'Cairn (OSR)',
     lisans: 'CC BY-SA 4.0',
