@@ -445,9 +445,18 @@ for (let i = 0; i < veri.length; i++) {
     .sort((a, b) => b.p - a.p || a.y.ad.localeCompare(b.y.ad, 'tr'))
     .slice(0, 3)
     .map((r) => r.y);
-  const aracBtn = (x.araclar || [])
-    .map(([ad, u]) => `<a class="btn btn--secondary" href="${esc(u.replace(/^\.\.\//, '../../'))}">${esc(ad)}</a>`)
-    .join(' ');
+  const aracListesi = (x.araclar || []).map(([ad, u]) => ({ ad, href: u.replace(/^\.\.\//, '../../') }));
+  const anaCta = x.resmiLink
+    ? `<a class="btn btn--primary" href="${esc(x.resmiLink.url)}" target="_blank" rel="noopener">${esc(x.resmiLink.etiket)}</a>`
+    : (aracListesi[0] ? `<a class="btn btn--primary" href="${esc(aracListesi[0].href)}">${esc(aracListesi[0].ad)}</a>` : '');
+  const ikincilAraclar = x.resmiLink ? aracListesi : aracListesi.slice(1);
+  const ikincilHtml = ikincilAraclar.length
+    ? `<ul class="kul-bag-liste" aria-label="İlgili araçlar">${ikincilAraclar.map((a) => `<li><a href="${esc(a.href)}">${esc(a.ad)}</a></li>`).join('')}</ul>`
+    : '';
+  const kapakDosya = kapakYolu(x);
+  const vitrinHtml = x.heroFoto && kapakDosya && kapakDosya !== x.heroFoto
+    ? `<figure class="kul-vitrin"><img src="../../${esc(kapakDosya)}" alt="${esc(x.ad)} resmî kapak görseli" width="420" height="334" loading="eager"><figcaption><span>${esc(x.ad)} (${esc(x.yil)})</span><span>${x.acikLisans ? 'Ücretsiz · Açık Lisans' : esc(x.dal)}</span></figcaption></figure>`
+    : '';
   const h3 = bas
     .replace(/<title>.*?<\/title>/, `<title>${esc(x.ad)} — ${esc(x.dal)} Rehberi | RPG Community</title>`)
     .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${esc(x.ad)} (${esc(x.yil)}): ${esc(x.ozet)}">`)
@@ -482,8 +491,8 @@ for (let i = 0; i < veri.length; i++) {
       </div>
       <div class="detay-bar">
         <div class="btn-row">
-          <button type="button" class="btn btn--secondary" id="kl-oynadim">Oynadım</button>
-          <button type="button" class="btn btn--secondary" id="kl-listem">Listeme ekle</button>
+          <button type="button" class="kul-eylem-sakin" id="kl-oynadim">Oynadım</button>
+          <button type="button" class="kul-eylem-sakin" id="kl-listem">Listeme ekle</button>
         </div>
         ${temaAtif ? `<span class="t-small muted">Görsel: ${esc(temaAtif.yazar)}, <a class="link" href="${esc(temaAtif.kaynak)}" target="_blank" rel="noopener">${esc(temaAtif.lisans)}</a></span>` : ''}
       </div>
@@ -497,17 +506,19 @@ for (let i = 0; i < veri.length; i++) {
           <div class="detay-bolum">
             <h2 class="detay-alt-baslik">Nasıl başlarsın?</h2>
             <p style="margin:0;">${esc(not.ipucu)}</p>
-            ${(x.resmiLink || aracBtn) ? `<div class="btn-row" style="margin-top: var(--s-3);">${x.resmiLink ? `<a class="btn btn--primary" href="${esc(x.resmiLink.url)}" target="_blank" rel="noopener">${esc(x.resmiLink.etiket)}</a>` : ''}${aracBtn}</div>` : ''}
+            ${anaCta ? `<div style="margin-top: var(--s-3);">${anaCta}</div>` : ''}
+            ${ikincilHtml}
           </div>
-          <nav class="btn-row" aria-label="Diğer RPG yapımları" style="margin-top: var(--s-2);">
-            <a class="btn btn--secondary" href="../${esc(onceki.id)}/">← ${esc(onceki.ad)}</a>
-            <a class="btn btn--secondary" href="../${esc(sonraki.id)}/">${esc(sonraki.ad)} →</a>
+          <nav class="kul-sayfa-gecis" aria-label="Diğer RPG yapımları">
+            <a href="../${esc(onceki.id)}/"><small>← Önceki</small><strong>${esc(onceki.ad)}</strong></a>
+            <a href="../${esc(sonraki.id)}/"><small>Sonraki →</small><strong>${esc(sonraki.ad)}</strong></a>
           </nav>
         </div>
         <div class="span-5 start-8">
+          ${vitrinHtml}
           <h2 class="detay-alt-baslik">Benzer RPG'ler</h2>
           <ul class="varlik-grid varlik-grid--tek" style="margin-top: var(--s-2);">
-            ${benzerler.map((b) => `<li><a class="varlik-kart" href="../${esc(b.id)}/"><span class="varlik-kart__ust"><b>${esc(b.ad)}</b><span class="varlik-kart__rozet">${esc(b.zorluk)}</span></span><span class="t-small muted">${esc(b.tema)} · ${esc(b.yil)}</span></a></li>`).join('\n            ')}
+            ${benzerler.map((b) => `<li><a class="varlik-kart varlik-kart--kapak" href="../${esc(b.id)}/"><span class="vk-kapak"><img src="../../${esc(kapakYolu(b))}" alt="" width="56" height="56" loading="lazy"></span><span class="vk-govde"><span class="varlik-kart__ust"><b>${esc(b.ad)}</b></span><span class="t-small muted">${esc(b.tema)} · ${esc(b.yil)} · ${esc(b.zorluk)}</span></span></a></li>`).join('\n            ')}
           </ul>
         </div>
       </div>
@@ -528,9 +539,9 @@ let p = {};
 try { const k = JSON.parse(localStorage.getItem(DEPO) || '{}'); if (k && typeof k === 'object') p = k; } catch {}
 function ciz() {
   const o = p[ID] === 'oynadim', l = p[ID] === 'listem';
-  btnO.className = 'btn ' + (o ? 'btn--primary' : 'btn--secondary');
+  btnO.className = 'kul-eylem-sakin' + (o ? ' is-secili' : '');
   btnO.textContent = o ? 'Oynadım ✓' : 'Oynadım';
-  btnL.className = 'btn ' + (l ? 'btn--primary' : 'btn--secondary');
+  btnL.className = 'kul-eylem-sakin' + (l ? ' is-secili' : '');
   btnL.textContent = l ? 'Listemde ✓' : 'Listeme ekle';
 }
 btnO?.addEventListener('click', () => { p[ID] = p[ID] === 'oynadim' ? '' : 'oynadim'; try { localStorage.setItem(DEPO, JSON.stringify(p)); } catch {} ciz(); durum.textContent = p[ID] ? AD + ' oynadıklarına eklendi.' : 'İşaret kaldırıldı.'; });

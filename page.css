@@ -33,3 +33,24 @@ html.acik-tema .erisim-fab{background:#fff;color:#141414;border-color:rgba(20,20
   .gz-sheet{background:#fff!important;color:#111!important;border:none!important;box-shadow:none!important;padding:0!important;--gz-paper:#fff;--gz-ink:#111;--gz-muted:#444;--gz-line:#ccc;--gz-line-strong:#333;--gz-gold:#111;--gz-accent:#111}
   .gz-kesif,.gz-yt-kart{break-inside:avoid;page-break-inside:avoid;border-color:#999!important}
 }
+/* --- Külliyat Detay: Ferah Editoryal Düzen & Görsel Vitrin --- */
+.kul-vitrin{margin:0 0 var(--s-5);padding:14px;border-radius:14px;border:1px solid var(--line,rgba(241,239,236,.12));background:var(--p-surface)}
+.kul-vitrin img{display:block;width:100%;height:auto;border-radius:9px;box-shadow:0 10px 26px -10px rgba(0,0,0,.6)}
+.kul-vitrin figcaption{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.82rem;color:var(--p-muted)}
+.kul-eylem-sakin{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid rgba(241,239,236,.18);background:transparent;color:var(--p-ink);font:500 .86rem/1.2 var(--font-text);cursor:pointer;transition:border-color .15s,background .15s}
+.kul-eylem-sakin:hover{border-color:rgba(241,239,236,.42);background:rgba(255,255,255,.05)}
+.kul-eylem-sakin.is-secili{border-color:var(--p-accent);background:rgba(228,0,43,.16);color:#fff}
+html.acik-tema .kul-eylem-sakin{border-color:rgba(20,20,20,.2);color:#141414}
+html.acik-tema .kul-eylem-sakin.is-secili{background:rgba(185,28,28,.12);color:#7f1d1d;border-color:#b91c1c}
+.kul-bag-liste{list-style:none;margin:var(--s-3) 0 0;padding:var(--s-3) 0 0;border-top:1px solid var(--line,rgba(241,239,236,.1));display:flex;flex-wrap:wrap;gap:6px 18px}
+.kul-bag-liste a{display:inline-flex;align-items:center;gap:5px;padding:4px 0;color:var(--p-ink);font-size:.9rem;font-weight:500;text-decoration:none;border-bottom:1px solid rgba(241,239,236,.22);transition:border-color .15s,color .15s}
+.kul-bag-liste a:hover{color:var(--p-accent);border-bottom-color:var(--p-accent)}
+.kul-bag-liste a::before{content:"→";color:var(--p-muted);font-size:.85em}
+html.acik-tema .kul-bag-liste a{color:#1a1a1a;border-bottom-color:rgba(20,20,20,.22)}
+.kul-sayfa-gecis{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:var(--s-4);margin-top:var(--s-4);border-top:1px solid var(--line,rgba(241,239,236,.12))}
+.kul-sayfa-gecis a{display:grid;gap:2px;text-decoration:none;color:var(--p-ink);padding:6px 0;transition:color .15s}
+.kul-sayfa-gecis a:hover{color:var(--p-accent)}
+.kul-sayfa-gecis a small{font-size:.76rem;color:var(--p-muted);text-transform:uppercase;letter-spacing:.06em}
+.kul-sayfa-gecis a strong{font-size:.95rem;font-weight:600}
+.kul-sayfa-gecis a:last-child{text-align:right}
+@media(max-width:639px){.kul-sayfa-gecis{flex-direction:column;align-items:stretch}.kul-sayfa-gecis a:last-child{text-align:left}}
