@@ -454,11 +454,11 @@ for (let i = 0; i < veri.length; i++) {
     ? `<ul class="kul-bag-liste" aria-label="İlgili araçlar">${ikincilAraclar.map((a) => `<li><a href="${esc(a.href)}">${esc(a.ad)}</a></li>`).join('')}</ul>`
     : '';
   const kapakDosya = kapakYolu(x);
-  const vitrinHtml = x.heroFoto && kapakDosya && kapakDosya !== x.heroFoto
-    ? `<figure class="kul-vitrin"><img src="../../${esc(kapakDosya)}" alt="${esc(x.ad)} resmî kapak görseli" width="420" height="334" loading="eager"><figcaption><span>${esc(x.ad)} (${esc(x.yil)})</span><span>${x.acikLisans ? 'Ücretsiz · Açık Lisans' : esc(x.dal)}</span></figcaption></figure>`
+  const vitrinHtml = kapakDosya
+    ? `<figure class="kul-vitrin"><img src="../../${esc(kapakDosya)}" alt="${esc(x.ad)} kapak görseli" width="480" height="320" loading="eager"><figcaption><span>${esc(x.ad)} (${esc(x.yil)})</span><span>${x.acikLisans ? 'Ücretsiz · Açık Lisans' : esc(x.dal)}</span></figcaption></figure>`
     : '';
   const h3 = bas
-    .replace('href="../../page.css"', 'href="../../page.css?v=20261214"')
+    .replace('href="../../page.css"', 'href="../../page.css?v=20261214b"')
     .replace(/<title>.*?<\/title>/, `<title>${esc(x.ad)} — ${esc(x.dal)} Rehberi | RPG Community</title>`)
     .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${esc(x.ad)} (${esc(x.yil)}): ${esc(x.ozet)}">`)
     .replace(/<meta property="og:title" content=".*?">/, `<meta property="og:title" content="${esc(x.ad)} — RPG Külliyatı">`)
@@ -472,7 +472,7 @@ for (let i = 0; i < veri.length; i++) {
   const f3 = x.lisansNot
     ? f3Base.replace(/Bu sayfa, Wizards of the Coast LLC'nin SRD 5\.2 belgesinden \(CC BY 4\.0\) materyal içerir\./, esc(x.lisansNot))
     : f3Base;
-  const temaDosya = x.heroFoto || kapakYolu(x) || TEMA_FOTO[x.tema] || 'img/foto/tema-evrensel-k.jpg';
+  const temaDosya = x.heroFoto || TEMA_FOTO[x.tema] || 'img/foto/tema-evrensel-k.jpg';
   const temaAtif = fotoAtif.get(temaDosya);
   const g3 = `  <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
