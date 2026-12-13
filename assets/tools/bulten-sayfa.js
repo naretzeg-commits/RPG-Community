@@ -354,7 +354,7 @@ function etkinlikCiz() {
     alan.innerHTML = '<p class="t-small muted">Bu şehirde güncel kulüp etkinliği bulunamadı.</p>';
     return;
   }
-  const gosterilen = tumEtkAcik ? havuz : havuz.slice(0, 8);
+  const gosterilen = tumEtkAcik ? havuz : havuz.slice(0, 5);
   const kalan = Math.max(0, havuz.length - gosterilen.length);
   alan.innerHTML = `
     <div class="gz-etk-grid">
@@ -363,7 +363,7 @@ function etkinlikCiz() {
           ${e.gorsel ? `<div class="gz-etk-cerceve"><img src="../${esc(e.gorsel)}" alt="${esc(e.baslik)}" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></div>` : ''}
           <div class="gz-kicker">${esc(e.sehir || 'Türkiye')} · ${esc(e.tur || 'Etkinlik')} <span>· ${esc(goreliGun(e.tarih))}</span></div>
           <h3>${esc(e.baslik)}</h3>
-          <p class="t-small" style="margin:6px 0 0;color:var(--gz-muted);line-height:1.45;"><b>${esc(e.kurum || '')}</b>${e.ozet ? ` — ${esc(e.ozet)}` : ''}</p>
+          <p class="gz-etk-ozet"><b>${esc(e.kurum || '')}</b>${e.ozet ? ` — ${esc(e.ozet)}` : ''}</p>
         </a>
       `).join('')}
     </div>
