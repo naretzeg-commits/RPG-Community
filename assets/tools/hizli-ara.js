@@ -431,9 +431,8 @@ try {
   const p = location.pathname;
   const altArac = /\/araclar\/[a-z0-9-]+\//i.test(p);
   const altBestiyer = /\/bestiyer\/(?!mitoloji\/)[a-z0-9-]+\//i.test(p);
-  const altKulliyat = /\/kulliyat\/(?!masaustu\/|dijital\/|yazili-rp\/|solo-larp\/|tarihce\/)[a-z0-9-]+\//i.test(p);
   const efsaneSayfa = /\/efsaneler\/$/i.test(p);
-  if (!altArac && !altBestiyer && !altKulliyat && !efsaneSayfa) return;
+  if (!altArac && !altBestiyer && !efsaneSayfa) return;
 
   let oneriler;
   if (p.includes('/araclar/karakter/')) {
@@ -446,8 +445,6 @@ try {
     oneriler = [['araclar/karakter/', 'Karakter Oluştur'], ['araclar/buyuler/', '144 SRD Büyü'], ['araclar/seviye/', '1–20. Seviye Tablosu']];
   } else if (altBestiyer) {
     oneriler = [['araclar/karsilasma/', 'Karşılaşma Hesapla'], ['araclar/bes-oda/', '5 Odalı Zindan Kur'], ['araclar/canta/', 'Masa Çantam']];
-  } else if (altKulliyat) {
-    oneriler = [['araclar/ilk-oyun/', '10 Dk Masaüstü FRP Dene'], ['araclar/siniflar/', '12 SRD Sınıfı'], ['araclar/karakter/', 'Karakter Oluştur']];
   } else if (efsaneSayfa) {
     oneriler = [['efsaneler/yol/', 'Anadolu Yolu Rotası'], ['araclar/yolculuk/', 'Yolculuk Olayları'], ['bestiyer/', '135 Varlıklı Bestiyer']];
   } else {
