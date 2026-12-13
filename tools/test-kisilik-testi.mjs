@@ -1,3 +1,5 @@
+import { durumBaslat, secenekDurumu } from '../assets/tools/senaryo-motoru.js';
+import { sistemRolleri } from '../assets/tools/ilk-oyun-akis.js';
 import { SENARYOLAR_DEMO } from '../assets/tools/ilk-oyun.js';
 import assert from 'node:assert/strict';
 import {
@@ -133,5 +135,49 @@ for (let t = 0; t < 32; t++) {
   }
 }
 assert.equal(etkiler.size, 2);
+
+
+// Her öneri gerçekten başlangıçta erişilebilir olmalı ve doğru rolü tarif etmeli.
+const oneriler = new Set();
+const esliSorular = new Set();
+for (const sinif of Object.values(SINIFLAR)) {
+  for (const i of [0, 1]) {
+    const m = maceraOner(sinif, i);
+    const sen = SENARYOLAR_DEMO[m.id];
+    const rol = sistemRolleri(sen.sistem).find(x => x.id === m.rol);
+    const secim = sen.sahneler.giris.secenekler.find(o => o.id === m.secim);
+    assert.ok(secim && rol && m.hamle.startsWith(rol.ad + ' rolünde '), sinif.id);
+    assert.ok(secenekDurumu(durumBaslat(sen, rol), secim).acik);
+    assert.ok(rol.bonus[secim.yetenek] > 0);
+    oneriler.add(m.hamle);
+  }
+  for (const diger of Object.values(SINIFLAR)) {
+    const bir = kodCoz(sinif.id + '-0-lg');
+    const iki = kodCoz(diger.id + '-1-cn-m47-p8');
+    const a = uyumHesapla(bir, iki);
+    const b = uyumHesapla(iki, bir);
+    assert.equal(a.masaNotu, b.masaNotu);
+    assert.ok(a.masaNotu && a.masaNotu.length > 30);
+    esliSorular.add(a.masaNotu);
+  }
+}
+assert.equal(oneriler.size, 24);
+assert.equal(esliSorular.size, 15);
+
+// Kullanıcının elinde tam cevaplar, arkadaşında yalnız paylaşım kodu var.
+let tohum = 222;
+const denek = () => sonucHesapla(SORULAR.map(() => {
+  tohum = (Math.imul(tohum, 1664525) + 1013904223) >>> 0;
+  return tohum >>> 30;
+}));
+for (let n = 0; n < 200; n++) {
+  const x = denek(), y = denek();
+  const a = uyumHesapla(x, kodCoz(y.kod));
+  const b = uyumHesapla(y, kodCoz(x.kod));
+  for (const k of ['puan', 'rolUyumu', 'etikUyumu', 'taktikDenge', 'etiket', 'masaNotu']) {
+    assert.equal(a[k], b[k], x.kod + ' / ' + y.kod + ' · ' + k);
+  }
+  assert.equal(uyumHesapla(x, kodCoz(x.kod)).etikUyumu, 100);
+}
 
 console.log(`kisilik-testi testleri geçti (12 sınıf, 24 alt sınıf, 9 yönelim, ${SORULAR.length} senaryo, 10.000 Monte Carlo dengeli)`);

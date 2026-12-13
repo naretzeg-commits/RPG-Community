@@ -1,3 +1,4 @@
+import { kararVer, esyaHazirla, belirleyiciBonus, sistemRolleri, avantajKaynaklari } from '../assets/tools/ilk-oyun-akis.js';
 import { sahneAnlatimi, kapanisMetni, zarHedefi, zarAciklamasi, sonucAyrintisi } from '../assets/tools/ilk-oyun-anlati.js';
 import assert from 'node:assert/strict';
 import { ROLLER_DEMO, SAHNELER, SENARYOLAR_DEMO, zarCoz } from '../assets/tools/ilk-oyun.js';
@@ -243,5 +244,68 @@ assert.deepEqual(tamCan.etkiler, ['Can zaten tam']);
 const kritikHasar = sonucAyrintisi({ sonucMetin: 'Fırtına çıktı (-1 Akıl Sağlığı).', cpDegisim: -3, etkiler: ['Kaynak: -3'] }, 2, 0, 'Akıl Sağlığı');
 assert.equal(kritikHasar.sonucMetin, 'Fırtına çıktı.');
 assert.equal(kritikHasar.cpDegisim, -2);
+
+
+// Eşyaları çantadan hazırlamak, kararı kaydetmek ve geri almak tek akışta çalışmalı.
+{
+  const buyucu = ROLLER_DEMO[2];
+  const ilk = durumBaslat(kis, buyucu);
+  const hazir = esyaHazirla(ilk, 'kivilcim-tasi').durum;
+  assert.equal(hazir.aktifBonus, 3);
+  assert.equal(ilk.aktifBonus, 0);
+  const g = kis.sahneler.giris;
+  const iz = g.secenekler.find(o => o.id === 'iz-sur');
+  const atis = kararVer(kis, hazir, iz, 6);
+  assert.equal(atis.durum.aktifBonus, 0);
+  assert.ok(atis.zarSonuc.etkiler.includes('Kıvılcım Taşı devrede'));
+  assert.ok(atis.zarSonuc.sonucMetin.includes('9 → 12'));
+  assert.deepEqual(geriAl(atis.durum).durum, hazir);
+  const kiler = kararVer(kis, atis.durum, kis.sahneler.avlu.secenekler.find(x => x.id === 'kilere-in'), 14).durum;
+  const tuz = kararVer(kis, kiler, kis.sahneler.kiler.secenekler.find(x => x.id === 'tuz-ve-alev'), 8);
+  assert.ok(tuz.zarSonuc.etkiler.includes('İri Kaya Tuzu devrede'));
+  assert.ok(tuz.zarSonuc.etkiler.includes('Köy +2'));
+  assert.ok(tuz.zarSonuc.sonucMetin.includes('10 → 12'));
+  const geriYukle = durumYukle(durumSerilestir(tuz.durum), kis);
+  assert.equal(geriYukle.gunluk.at(-1).sonucMetin, tuz.zarSonuc.sonucMetin);
+  assert.deepEqual(geriAl(geriYukle).durum, kiler);
+
+  const kopru = { ...hazir, sahneId: 'kopru', envanter: [{ id: 'gumus-muska' }], itibar: { efsane: 2 } };
+  const karar = kararVer(kis, kopru, kis.sahneler.kopru.secenekler.find(x => x.id === 'gercek-ad'));
+  assert.ok(karar.zarSonuc.zarYok);
+  assert.equal(karar.durum.aktifBonus, 3);
+  assert.equal(karar.zarSonuc.ekBonus, 0);
+
+  const baslangic = durumBaslat(kis, ROLLER_DEMO[0]);
+  const sargi = baslangic.envanter[0];
+  assert.equal(esyaHazirla(baslangic, sargi.id).kullanildi, false);
+  assert.equal(esyaHazirla({ ...baslangic, bitti: true, cp: 2 }, sargi.id).kullanildi, false);
+  const iyilesme = esyaHazirla({ ...baslangic, cp: baslangic.cp - 1 }, sargi.id);
+  assert.equal(iyilesme.durum.cp, baslangic.maxCp);
+  assert.equal(iyilesme.durum.envanter.length, 0);
+}
+
+for (const sen of Object.values(SENARYOLAR_DEMO)) {
+  const roller = sistemRolleri(sen.sistem);
+  for (const [i, rol] of roller.entries()) {
+    const basla = durumBaslat(sen, rol);
+    assert.deepEqual(rol.bonus, ROLLER_DEMO[i].bonus);
+    assert.equal(rol.baslangicEsya[0].id, ROLLER_DEMO[i].baslangicEsya[0].id);
+    assert.ok(!rol.baslangicEsya[0].ad.includes('undefined'));
+    const o = sen.sahneler.giris.secenekler[0];
+    const ham = { d100: 52, fate: { zarlar: [1, 0, 0, 1] }, vampire: { normaller: [4, 8], acliklar: [9, 2], basari: 2 } }[sen.sistem] ?? 12;
+    const cevap = kararVer(sen, basla, o, ham);
+    assert.ok(cevap.durum.gunluk.at(-1).sonucMetin);
+    assert.deepEqual(geriAl(cevap.durum).durum, basla);
+  }
+  for (const o of Object.values(sen.sahneler).flatMap(s => s.secenekler)) {
+    for (const ad of [o.avantajBayrak].flat().filter(Boolean)) {
+      const d = durumBaslat(sen, roller[0]);
+      d.bayraklar[ad] = true;
+      assert.ok(avantajKaynaklari(d, secenekDurumu(d, o)).karar, ad);
+    }
+  }
+}
+assert.ok(belirleyiciBonus({ sistem: 'd100', basarili: true, d20: 73, zd: 85, ekBonus: 3 }, 1).includes('60 → 85'));
+assert.equal(belirleyiciBonus({ sistem: 'vampire', basarili: true, ekBonus: 2 }, 1), '');
 
 console.log('test-ilk-oyun: OK (4 rol, 8 dallanan senaryo / 5 sistem, durum makinesi + geri al + kayıt + AI GM)');

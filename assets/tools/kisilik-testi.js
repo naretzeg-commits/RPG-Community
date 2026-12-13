@@ -72,217 +72,217 @@ export const SINIFLAR = {
   savasci: {
     id: 'savasci', ad: 'Savaşçı', en: 'Fighter', gorsel: 'savasci.jpg', karakterId: 'savasci', rol: 'on-saf',
     vektor: { cephe: 0.96, taktik: 0.65, gizlilik: -0.10, etki: -0.20, destek: 0.15, dogaclama: -0.25 },
-    ozet: 'Masada kriz çıktığında tartışmayı kesip ilk somut hamleyi yapan kişisin. Gösterişli planlardan çok çalışan temellere ve soğukkanlı icraya güvenirsin.',
+    ozet: 'Grup köprü başında ne yapacağını tartışırken sen ilk arabayı kimin geçireceğini düşünüyorsun. Kararlarında, arkadaşlarının güvenebileceği bir görev üstlenme isteği öne çıkıyor.',
     guclu: [
-      'Belirsizlikte paniklemezsin; önce alanı güvenli hâle getirir, sonra detaya inersin.',
-      'Kaynak kısıtlıyken bile disiplinli tekrar ve pozisyon bilgisiyle tempoyu düşürmezsin.',
+      'Belirsiz bir planı herkesin takip edebileceği ilk adıma çevirirsin.',
+      'İşler ters gittiğinde arkadaşlarına toparlanacak zaman kazandırırsın.',
     ],
     kor: [
-      'Parti oyalanırken bütün yükü tek başına sırtlanıp gereksiz hasar alma eğilimin var.',
-      'Uzun siyasi pazarlıklar ve dolaylı imalar seni çabuk sabırsızlandırır.',
+      'Öne çıkmadan önce bir başkasının o sahnede denemek istediği bir şey var mı, sor.',
+      'Bir görevi tek başına üstlenirsen yardım isteyen arkadaşını gözden kaçırabilirsin.',
     ],
-    masaRol: 'Dar geçidi tutan, düşmanın dikkatini üzerine çeken ve planı sahada bitiren omurga.',
+    masaRol: 'Sorumluluğu paylaşarak grubun ilk adımı atmasını sağlarsın.',
     altSiniflar: [
-      { ad: 'Savaş Ustası', en: 'Battle Master', ozet: 'Ham vuruştan çok zamanlama, pozisyon ve rakibin açığını zorlayan manevralarla kazanırsın.' },
-      { ad: 'Şampiyon', en: 'Champion', ozet: 'Karmaşık kombinasyonlar yerine sağlam temel, yüksek dayanıklılık ve kesintisiz baskıyla ilerlersin.' },
+      { ad: 'Savaş Ustası', en: 'Battle Master', ozet: 'Kimin nerede durduğunu hesaba katarsın. İyi bir hamle sana göre arkadaşına fırsat yaratır.' },
+      { ad: 'Şampiyon', en: 'Champion', ozet: 'Karar verdiğinde sonuna kadar gidersin. Masada seni en iyi anlatan söz “Önce ben denerim.”' },
     ],
   },
   buyucu: {
     id: 'buyucu', ad: 'Büyücü', en: 'Wizard', gorsel: 'buyucu.jpg', karakterId: 'buyucu', rol: 'strateji',
     vektor: { cephe: -0.55, taktik: 0.98, gizlilik: 0.05, etki: -0.10, destek: 0.15, dogaclama: -0.60 },
-    ozet: 'Kapıyı tekmelemeden önce menteşesini, büyüsünü ve arkasındaki odanın havasını ölçersin. Senin için şans, eksik hazırlığın kibarca söylenmiş hâlidir.',
+    ozet: 'Kapının altından ışık sızdığında önce günün hangi saatinde olduğunuzu soruyorsun. Cevaplarında küçük bir ayrıntıdan bütün sahneyi yeniden anlamlandırma merakı var.',
     guclu: [
-      'Karmaşık bir kuralı veya bulmacayı hızla parçalara ayırıp en az maliyetli çıkışı bulursun.',
-      'Önceden bilgi topladığın hiçbir karşılaşmada hazırlıksız yakalanmazsın.',
+      'Başkalarının birbirinden bağımsız gördüğü ipuçları arasında bağ kurarsın.',
+      'Gözden kaçan bir varsayımı tek soruyla sınayabilirsin.',
     ],
     kor: [
-      'Kusursuz planı ararken aksiyon penceresini kaçırma riskin yüksek.',
-      'Duygusal tepkileri verimsiz görüp masadaki diğer oyunculara mesafeli görünebilirsin.',
+      'Bütün cevapları beklerken iyi bir fırsatın geçip gitmesine dikkat et.',
+      'Kurduğun bağlantıyı masaya anlat. Arkadaşların sonuca nasıl vardığını bilmiyor olabilir.',
     ],
-    masaRol: 'Karşılaşmayı daha ilk turda kontrol altına alan, kritik anda oyunun şartlarını değiştiren stratejist.',
+    masaRol: 'İpuçlarını bir araya getirir, planı değiştirecek ayrıntıyı ararsın.',
     altSiniflar: [
-      { ad: 'Kehanet Okulu', en: 'School of Divination', ozet: 'Olasılıkları önceden daraltır, kritik zarları ve sürprizleri daha başlamadan yönetirsin.' },
-      { ad: 'Evokasyon Okulu', en: 'School of Evocation', ozet: 'Bilgiyi rafta tutmaz, doğru anda yüksek etkili ve net sonuç üreten hamleye çevirirsin.' },
+      { ad: 'Kehanet Okulu', en: 'School of Divination', ozet: 'İki olası sonu da baştan düşünürsün. Tahminin tutmadığında bile elinde ikinci bir yol vardır.' },
+      { ad: 'Evokasyon Okulu', en: 'School of Evocation', ozet: 'Biriken bilgiyi doğru anda kullanmayı seversin. Tek bir kararla sahnenin akışını değiştirmek istersin.' },
     ],
   },
   ozan: {
     id: 'ozan', ad: 'Ozan', en: 'Bard', gorsel: 'ozan.jpg', karakterId: 'ozan', rol: 'sosyal',
     vektor: { cephe: -0.35, taktik: 0.20, gizlilik: 0.25, etki: 0.96, destek: 0.65, dogaclama: 0.45 },
-    ozet: 'Kılıç çekilmeden önce odadaki güç dengesini ve kimin neye ikna olacağını okursun. Partinin dağılmasını engelleyen sosyal tutkal sensin.',
+    ozet: 'Bir tartışmada söz sırası sürekli aynı iki kişiye geliyorsa sen masanın sessiz tarafına dönüyorsun. Başkalarının anlatacaklarını ortaya çıkarmak senin için de bir macera.',
     guclu: [
-      'Gergin bir sahneyi tek doğru cümleyle çevirir, düşmanı bile masaya oturtursun.',
-      'Tek role sıkışmazsın; parti o an neye muhtaçsa o boşluğu yaratıcı biçimde kapatırsın.',
+      'Gergin bir konuşmada iki tarafın da kabul edebileceği bir cümle bulursun.',
+      'Sessiz kalan oyuncuya karakterinin parlayabileceği bir soru yöneltirsin.',
     ],
     kor: [
-      'Herkesin arasını bulmaya çalışırken kendi kırmızı çizgini fazla geç koyabilirsin.',
-      'Aynı anda çok fazla kancaya atlayıp asıl hedefi dağıtma riskin var.',
+      'İyi bir hikâye bulduğunda gerçeği kiminle paylaştığını hatırlamaya çalış.',
+      'Bazen bir arkadaşının kendi adına konuşması gerekir. Sözü ona bırakmayı dene.',
     ],
-    masaRol: 'Sosyal kilitleri açan, takım arkadaşına tam zamanında destek veren ve sahnenin ritmini kuran katalizör.',
+    masaRol: 'İnsanları konuşturur, masadaki sessizliği bir davete çevirirsin.',
     altSiniflar: [
-      { ad: 'Bilgi Koleji', en: 'College of Lore', ozet: 'Keskin gözlem, hikâye hafızası ve doğru anda atılan lafla rakiplerin ritmini bozarsın.' },
-      { ad: 'Cesaret Koleji', en: 'College of Valor', ozet: 'Sadece arkadan konuşmaz, ilham verdiğin insanların yanında cepheye de girersin.' },
+      { ad: 'Bilgi Koleji', en: 'College of Lore', ozet: 'Herkesin unuttuğu bir isim veya eski bir türkü, bir sonraki konuşmanın kapısını sana açabilir.' },
+      { ad: 'Cesaret Koleji', en: 'College of Valor', ozet: 'Başkalarının cesareti kırıldığında ilk sözü sen alırsın. En iyi hikâyelerin çoğunda başrol arkadaşlarındadır.' },
     ],
   },
   duzenbaz: {
     id: 'duzenbaz', ad: 'Düzenbaz', en: 'Rogue', gorsel: 'duzenbaz.jpg', karakterId: 'duzenbaz', rol: 'kesif',
     vektor: { cephe: -0.20, taktik: 0.45, gizlilik: 0.98, etki: 0.45, destek: -0.50, dogaclama: 0.30 },
-    ozet: 'Ön kapıda nöbetçi varsa çatıya bakarsın. Kalabalığın dikkatini çekmeden açığı bulmak, temiz iş çıkarmak ve çıkış kapısını hep açık tutmak senin refleksin.',
+    ozet: 'Çarşıda herkes kaçan ulağı gördü. Sen onu görünce tezgâhını aceleyle kapatan esnafı da fark ettin. Seçimlerin, bir olayın kıyısında kalmış ayrıntılara duyduğun ilgiyi gösteriyor.',
     guclu: [
-      'Resmî yollar tıkandığında kestirme çıkışı ve gizli niyeti herkesten önce fark edersin.',
-      'Kısıtlı kaynakla, kimseye yük olmadan kendi işini sessizce çözersin.',
+      'İlk plan işlemediğinde aklına kısa sürede başka bir yol gelir.',
+      'Birinin anlatmayı özellikle atladığı noktayı sezersin.',
     ],
     kor: [
-      'Kontrolü ve planı paylaşmakta zorlanırsın; güvenmek için gereğinden fazla kanıt beklersin.',
-      'Bazen basit ve doğrudan bir anlaşma varken gereksiz riskli bir yan yola sapabilirsin.',
+      'Ayrı hareket edeceksen gruba nerede buluşacağınızı söyle.',
+      'Sakladığın bilgiyi ne zaman paylaşacağını belirle. Bir sürpriz arkadaşının kararını boşa çıkarabilir.',
     ],
-    masaRol: 'Kilitleri, tuzakları ve rakibin zayıf noktasını çözen, en temiz hamleyi yapan uzman.',
+    masaRol: 'Başkalarının atladığı fırsatları fark eder, gruba yeni bir yol açarsın.',
     altSiniflar: [
-      { ad: 'Zihin Ustası', en: 'Mastermind', ozet: 'İnsanların zaaflarını ve şehir içi çıkar ağlarını satranç gibi okuyup yönlendirirsin.' },
-      { ad: 'Hırsız', en: 'Thief', ozet: 'Çevik, pratik ve eldeki her nesneyi saniyesinde fırsata çeviren bir saha uzmanısın.' },
+      { ad: 'Zihin Ustası', en: 'Mastermind', ozet: 'Önce kimin ne istediğini çözersin. Bir cümlenin etkisini, onu kimin söylediği kadar önemsersin.' },
+      { ad: 'Hırsız', en: 'Thief', ozet: 'Bir anlığına açılan fırsatı değerlendirirsin. Doğaçlama yaparken etraftaki sıradan eşyalar işine yarar.' },
     ],
   },
   rahip: {
     id: 'rahip', ad: 'Rahip', en: 'Cleric', gorsel: 'rahip.jpg', karakterId: 'rahip', rol: 'destek',
     vektor: { cephe: 0.25, taktik: 0.35, gizlilik: -0.50, etki: 0.35, destek: 0.98, dogaclama: -0.25 },
-    ozet: 'Partideki herkes hasar hesabı yaparken sen kimin ayakta kalacağını hesaplarsın. Değerlerine bağlısın; zor anda ilk aranan güvenilir dayanak sensin.',
+    ozet: 'İlk iş olarak masadaki boş sandalyenin sahibini soruyorsun. Seçimlerinde birinin başına gelenleri anlamak ve yoluna devam edebilmesine yardım etmek belirleyici.',
     guclu: [
-      'Başkasının ihtiyacını söylenmeden görür, krizi büyümeden onarırsın.',
-      'İnandığın bir amaç veya yemin söz konusu olduğunda beklenmedik derecede inatçısın.',
+      'Grupta zorlanan kişiyi erken fark edersin.',
+      'Bir iyiliğin iki macera sonra bambaşka bir kapı açabileceğini bilirsin.',
     ],
     kor: [
-      'Partiyi toparlarken kendi kaynaklarını ve sınırlarını en sona atabilirsin.',
-      'Kendi ahlaki ölçütüne uymayan kararları kolayca yargılama eğilimin var.',
+      'Her sorumluluğu üstlenmeden önce karakterinin kendi isteğine de yer aç.',
+      'Yardım etmeye karar verdiğinde karşındaki kişiye ne istediğini sormayı unutma.',
     ],
-    masaRol: 'Grubu yıkımdan döndüren, kritik hataları telafi eden ve moral çapasını tutan destek direği.',
+    masaRol: 'Grubun birbirine güvenmesini sağlar, geride kalanı gözetirsin.',
     altSiniflar: [
-      { ad: 'Yaşam Alanı', en: 'Life Domain', ozet: 'İyileştirici, koruyucu ve masadaki herkesin sırtını güvenle yasladığı sabır gücü.' },
-      { ad: 'Bilgi Alanı', en: 'Knowledge Domain', ozet: 'Destek rolünü soğukkanlı analiz, araştırma ve doğru soruyu sorma ustalığıyla birleştirirsin.' },
+      { ad: 'Yaşam Alanı', en: 'Life Domain', ozet: 'Birinin yeniden ayağa kalkıp kendi kararını verebildiği an, senin için sahnenin dönüm noktasıdır.' },
+      { ad: 'Bilgi Alanı', en: 'Knowledge Domain', ozet: 'Bir geleneğin ardındaki nedeni öğrenmek istersin. Zor bir seçimin ortasında doğru soruyu çoğu kez sen sorarsın.' },
     ],
   },
   paladin: {
     id: 'paladin', ad: 'Paladin', en: 'Paladin', gorsel: 'paladin.jpg', karakterId: 'sovalye', rol: 'on-saf',
     vektor: { cephe: 0.80, taktik: 0.25, gizlilik: -0.55, etki: 0.72, destek: 0.75, dogaclama: -0.45 },
-    ozet: 'Söz verdiysen bedeli ne olursa olsun arkasında durursun. Gri pazarlıklardan hoşlanmaz, en kritik anda öne adım atıp çizgiyi sen çekersin.',
+    ozet: 'Hancı gecenin sonunda sözünü unutabilir. Sen ertesi sabah kimin kapısını çalman gerektiğini hatırlıyorsun. Verdiğin sözler, karakterinin sıradaki hamlesini belirliyor.',
     guclu: [
-      'Net duruşun kararsız kalan partiye cesaret ve yön verir.',
-      'Kolay olan yanlış yerine zor olan doğruyu seçebilecek iradeye sahipsin.',
+      'Karar vermek zorlaştığında masaya ortak amacınızı hatırlatırsın.',
+      'Bir başkasını korumak için bedel ödemeye gönüllüsün.',
     ],
     kor: [
-      'Siyah-beyaz bakışa kayıp diplomasinin gerektiği gri alanlarda çatışmayı gereksiz büyütebilirsin.',
-      'Kendine ve ekibe koyduğun standartlar zaman zaman taşınması zor bir baskıya dönüşür.',
+      'Karakterinin yemini diğer oyuncuları ne kadar bağlıyor? Bunu birlikte konuşun.',
+      'Karşındaki kişi fikrini değiştirdiyse ona bunu gösterebileceği bir fırsat tanı.',
     ],
-    masaRol: 'Ahlaki çizgiyi tutan, cephede siper olan ve kritik anda baskıyı kıran lider.',
+    masaRol: 'Grubun kimlere ne söz verdiğini hatırlatır, zor kararların sorumluluğunu alırsın.',
     altSiniflar: [
-      { ad: 'Adanmışlık Yemini', en: 'Oath of Devotion', ozet: 'Dürüstlük, koruyuculuk ve sözünü tutarak örnek olmak senin temel çizgin.' },
-      { ad: 'İntikam Yemini', en: 'Oath of Vengeance', ozet: 'Haksızlığa karşı sıfır toleranslı, hedefe kilitlenip işi bitiren keskin bir iraden var.' },
+      { ad: 'Adanmışlık Yemini', en: 'Oath of Devotion', ozet: 'Sözünü tutmak zorlaştığında bile insanların sana güvenebilmesini istersin.' },
+      { ad: 'İntikam Yemini', en: 'Oath of Vengeance', ozet: 'Haksızlığa uğrayan kişinin adını ve hikâyesini unutmazsın. Hesabı neyin kapatacağına karar vermek sana düşer.' },
     ],
   },
   korucu: {
     id: 'korucu', ad: 'Korucu', en: 'Ranger', gorsel: 'korucu.jpg', karakterId: 'korucu', rol: 'kesif',
     vektor: { cephe: 0.30, taktik: 0.40, gizlilik: 0.85, etki: -0.50, destek: 0.10, dogaclama: 0.65 },
-    ozet: 'Kalabalık meclislere değil, yerdeki taze ize ve rüzgârın yönüne güvenirsin. Kendi işini gören, az malzemeyle uzun yol yürüyen soğukkanlı bir gözcüsün.',
+    ozet: 'Yağmurdan sonra yol birden ikiye ayrılıyor. Sen en son hangi patikanın kullanıldığını anlamak için çamura bakıyorsun. Kararlarında çevreyi okuyup gruba yol gösterme eğilimi baskın.',
     guclu: [
-      'Değişen arazi ve şartlara hızla uyum sağlar, pusuyu başlamadan bozarsın.',
-      'Gürültünün içinden gerçek tehdit sinyalini ayıklayan sakin bir dikkatin var.',
+      'Bir yere varmadan önce yolculuğun nerede aksayacağını düşünürsün.',
+      'Küçük değişikliklerden birinin az önce buradan geçtiğini çıkarabilirsin.',
     ],
     kor: [
-      'Kendi kabuğuna çekilip partiden yardım istemeyi son ana kadar erteleyebilirsin.',
-      'Uzun şehir içi entrikalar ve gereksiz kalabalık enerjini hızla tüketir.',
+      'Önden giderken arkanda bıraktığın grubun ritmini kontrol et.',
+      'İlk izin seni götürdüğü yer aklına çok yattıysa tersini gösteren bir işaret de ara.',
     ],
-    masaRol: 'Önden yolu tarayan, ekibi pusudan koruyan ve hedefi uzaktan kilitleyen izci.',
+    masaRol: 'Rotayı okur, yolculuğun geri kalanını etkileyen işaretleri seçersin.',
     altSiniflar: [
-      { ad: 'Avcı', en: 'Hunter', ozet: 'Somut veriye, temiz nişana ve tehdidi büyümeden kesmeye odaklanırsın.' },
-      { ad: 'Ufuk Gezgini', en: 'Horizon Walker', ozet: 'Haritanın bittiği yerleri merak eder, bilinmeyen geçitlerde yol açmaktan keyif alırsın.' },
+      { ad: 'Avcı', en: 'Hunter', ozet: 'Bir işaretin peşini kolay bırakmazsın. Birbirini tutmayan ikinci bir iz, merakını iyice artırır.' },
+      { ad: 'Ufuk Gezgini', en: 'Horizon Walker', ozet: 'Haritanın bittiği yerde grubun ilk adımı atmasına yardım edersin. Yolculuk boyunca en çok sınır boylarını merak edersin.' },
     ],
   },
   druid: {
     id: 'druid', ad: 'Druid', en: 'Druid', gorsel: 'druid.jpg', karakterId: 'druid', rol: 'destek',
     vektor: { cephe: 0.05, taktik: 0.15, gizlilik: 0.35, etki: -0.25, destek: 0.78, dogaclama: 0.88 },
-    ozet: 'Kısa vadeli çıkar kavgalarına değil, bir kararın ertesi sezon ne doğuracağına bakarsın. Sakin görünürsün ama denge bozulduğunda en beklenmedik biçimde karşılık verirsin.',
+    ozet: 'Köyün değirmeni dönsün diye derenin yatağı değiştirilecek. Sen, aşağıdaki tarlaları kimin sulayacağını soruyorsun. Tercihlerinde bir kararın ertesi gün yaratacağı sonuçlar da yer tutuyor.',
     guclu: [
-      'Şekilden şekle, rolden role rahat geçer; sıkışmış bir sahneye bambaşka bir açı getirirsin.',
-      'Gösterişli zaferler yerine sürdürülebilir ve kalıcı çözümler kurarsın.',
+      'Çözüm ararken çevreden ve elinizdeki doğal imkânlardan yararlanırsın.',
+      'Bir anlaşmanın masada bulunmayanları nasıl etkileyeceğini düşünürsün.',
     ],
     kor: [
-      'Şehir içi acil bürokrasi veya kısa vadeli pazarlıklar sana anlamsız gelebilir.',
-      'Doğrudan yüzleşmek yerine geri çekilip akışa bırakma eğilimin bazen krizi uzatır.',
+      'Herkesin ihtiyacını gözetmeye çalışırken karar süresini aşabilirsin.',
+      'Seni kaygılandıran uzun vadeli sonucu somut bir örnekle anlatmayı dene.',
     ],
-    masaRol: 'Sahayı dönüştüren, ekibi kollayan ve gerektiğinde bambaşka bir role bürünen uyum ustası.',
+    masaRol: 'Bugünkü kararın yarın kimi etkileyeceğini düşünür, çevreyi oyuna katarsın.',
     altSiniflar: [
-      { ad: 'Toprak Çemberi', en: 'Circle of the Land', ozet: 'Gözleme, saha kontrolüne ve uzun vadeli birikime dayanan sakin bir gücün var.' },
-      { ad: 'Ay Çemberi', en: 'Circle of the Moon', ozet: 'Laf bittiğinde biçim değiştirip doğrudan ön safta sorumluluk alırsın.' },
+      { ad: 'Toprak Çemberi', en: 'Circle of the Land', ozet: 'Aynı patikaya döndüğünde nelerin değiştiğini fark edersin. Araziyi tanımak sana yeni seçenekler verir.' },
+      { ad: 'Ay Çemberi', en: 'Circle of the Moon', ozet: 'Koşullar değişince grubun o anda ihtiyaç duyduğu görevi üstlenirsin. Bazen iz sürer, bazen geride kalanı beklersin.' },
     ],
   },
   barbar: {
     id: 'barbar', ad: 'Barbar', en: 'Barbarian', gorsel: 'barbar.jpg', karakterId: 'barbar', rol: 'on-saf',
     vektor: { cephe: 0.96, taktik: -0.60, gizlilik: -0.25, etki: 0.00, destek: 0.05, dogaclama: 0.92 },
-    ozet: 'Yarım saatlik plan toplantısı yerine kapıyı omzunla açmayı tercih edersin. Maske takmazsın; öfken de sadakatin de masadaki herkes tarafından anında görülür.',
+    ozet: 'Kervanbaşı kararını verene kadar köprünün boşalmasını bekleyebilirdin. Sen ilk arabanın yanına yürüdün. Birinin harekete geçmesi gerektiğinde o kişi olmayı seçiyorsun.',
     guclu: [
-      'Herkes tereddüt ederken ilk adımı atıp kilitlenmiş sahneyi açarsın.',
-      'Samimisin; yanında durduğun insanları hesap yapmadan tüm gücünle korursun.',
+      'Uzayan tartışmayı küçük ve uygulanabilir bir denemeyle sonuçlandırabilirsin.',
+      'Tehlike karşısında ilk adımı atarak çekinen arkadaşına cesaret verirsin.',
     ],
     kor: [
-      'Anlık öfke veya sabırsızlıkla tuzakları ve diplomatik çıkışları erken yakabilirsin.',
-      'Yavaş, çok prosedürlü ve ince hesaplı sahnelerde odaklanman çabuk düşer.',
+      'Harekete geçmeden hemen önce gruba işaret ver. Henüz söyleyemedikleri bir şey olabilir.',
+      'Karakterinin öfkesini nelerin yatıştırdığını da düşün. Bu, ekibe sana ulaşacak bir yol verir.',
     ],
-    masaRol: 'Tıkanan sahneyi tek hamlede yaran, en ağır darbeyi göğüsleyen yüksek tempolu öncü.',
+    masaRol: 'Grup kararsız kaldığında ilk sorumluluğu alır, diğerlerinin harekete geçmesini kolaylaştırırsın.',
     altSiniflar: [
-      { ad: 'Totem Savaşçısı', en: 'Path of the Totem Warrior', ozet: 'Ham içgüdünü koruyucu bir sadakat ve şaşırtıcı bir dayanıklılıkla dengelersin.' },
-      { ad: 'Vahşi Hiddet', en: 'Path of the Berserker', ozet: 'Engel tanımayan saf kararlılık ve rakibe nefes aldırmayan tempo senin imzan.' },
+      { ad: 'Totem Savaşçısı', en: 'Path of the Totem Warrior', ozet: 'Sevdiğin birini korumak için neyi göze alacağını bilirsin. Gücünü nereden aldığını anlatan küçük bir hatıra taşı.' },
+      { ad: 'Vahşi Hiddet', en: 'Path of the Berserker', ozet: 'Sabırsızlandığın anları oyuna katmayı seversin. Arkadaşların hamleni önceden sezebilsin diye bir işaret belirle.' },
     ],
   },
   kesis: {
     id: 'kesis', ad: 'Keşiş', en: 'Monk', gorsel: 'kesis.jpg', karakterId: 'kesis', rol: 'kesif',
     vektor: { cephe: 0.55, taktik: 0.45, gizlilik: 0.72, etki: -0.55, destek: 0.15, dogaclama: -0.35 },
-    ozet: 'Ağır zırha, gürültülü pazarlığa veya fazladan eşyaya bel bağlamazsın. Kendi disiplinini, zamanlamanı ve soğukkanlılığını her dış kaynağın üstünde tutarsın.',
+    ozet: 'Herkes konuşurken bekliyorsun. Kuryenin bakışı bir anlığına kapıya kaydığında harekete geçiyorsun. Cevaplarında zamanlama ve dikkat öne çıkıyor.',
     guclu: [
-      'Kaosun ortasında duygusal tepkiyi kesip berrak karar verebilirsin.',
-      'Hız, denge ve sade ustalıkla en dar alandan bile yara almadan çıkarsın.',
+      'Bir sahnenin hızlandığı anı erken fark edersin.',
+      'Plan bozulduğunda elindeki sınırlı imkânlarla yeni bir yol bulabilirsin.',
     ],
     kor: [
-      'Duygularını fazla bastırdığın için partideki diğer oyunculara ulaşılmaz görünebilirsin.',
-      'Kendine koyduğun katı disiplin yüzünden ufak hataları gereğinden fazla büyütebilirsin.',
+      'Beklerken neyi gözlediğini yüksek sesle anlat. Masadakiler de sana katılabilsin.',
+      'Bir işi tek başına çözebildiğinde bile bir arkadaşına pay bırakmayı dene.',
     ],
-    masaRol: 'Arka saflara hızla sızan, kritik hedefi kilitleyen ve paniksiz hareket eden disiplin ustası.',
+    masaRol: 'Hareket etmek için doğru anı kollar, plan aksadığında hızla uyum sağlarsın.',
     altSiniflar: [
-      { ad: 'Açık El Yolu', en: 'Way of the Open Hand', ozet: 'İç dengeyi ve sade ustalığı doğrudan, net ve ölçülü hamlelerle gösterirsin.' },
-      { ad: 'Gölge Yolu', en: 'Way of Shadow', ozet: 'Sessiz gözlem, karanlıkta konum alma ve görünmeden denge bozma konusunda ustasın.' },
+      { ad: 'Açık El Yolu', en: 'Way of the Open Hand', ozet: 'Birinin duruşundaki küçük değişikliği okursun. Gerilimi düşürmek için araya ne zaman gireceğine dikkat edersin.' },
+      { ad: 'Gölge Yolu', en: 'Way of Shadow', ozet: 'Dikkatler başka yöne döndüğünde senin sıran gelir. Bir sahneye ne zaman gireceğini seçmekten hoşlanırsın.' },
     ],
   },
   sihirbaz: {
     id: 'sihirbaz', ad: 'Sihirbaz', en: 'Sorcerer', gorsel: 'efsuncu.jpg', karakterId: 'efsuncu', rol: 'sosyal',
     vektor: { cephe: -0.25, taktik: -0.38, gizlilik: -0.10, etki: 0.82, destek: -0.10, dogaclama: 0.94 },
-    ozet: 'Kural kitabını ezberlemek yerine anın enerjisini yakalayıp kuralı bükersin. Özgün, karizmatik ve yüksek riskli hamlelerle masanın yönünü tek turda çevirirsin.',
+    ozet: 'Planın tam ortasında beklenmedik bir şey oluyor. Sen hemen “Bunu nasıl kullanabiliriz?” diye soruyorsun. Hazırlıksız yakalandığın anlarda doğaçlamaya güveniyorsun.',
     guclu: [
-      'Başkalarının saatlerce formüle ettiği çıkışı sezgiyle bir anda bulursun.',
-      'Kendi tarzın ve varlığın güçlüdür; girdiğin sahnede ilgiyi kolayca toplarsın.',
+      'Daha önce işe yarayan bir fikri bambaşka bir durumda deneyebilirsin.',
+      'Kendi karakterinin duygularını sahnenin parçası hâline getirirsin.',
     ],
     kor: [
-      'Rutin, yavaş hazırlık ve tekrar eden görevlerde motivasyonun hızla düşer.',
-      'Doğal sezginle fazla güvenip temel tedbirleri atladığında ağır bedel ödeyebilirsin.',
+      'Sürprizin sonucuna bütün grup katlanacaksa önce onların fikrini al.',
+      'Başarılı olduğunda hangi ayrıntının işine yaradığını hatırla. Sonra yine gerekebilir.',
     ],
-    masaRol: 'Beklenmedik anda oyunu kıran, yüksek etki ve karizmayla sahneyi çeviren doğaçlama gücü.',
+    masaRol: 'Beklenmedik gelişmelere hızla karşılık verir, duygularını oyuna taşırsın.',
     altSiniflar: [
-      { ad: 'Ejderha Kanı', en: 'Draconic Bloodline', ozet: 'Yüksek özgüven, doğal otorite ve sahneyi dolduran kararlı bir duruşla ilerlersin.' },
-      { ad: 'Vahşi Büyü', en: 'Wild Magic', ozet: 'Spontane, sürprizlere açık ve belirsizlikten yaratıcı avantaj çıkaran bir oyun tarzın var.' },
+      { ad: 'Ejderha Kanı', en: 'Draconic Bloodline', ozet: 'Geçmişinden gelen bir yükü veya mirası oyuna taşımak istersin. Onu ilk kimin fark ettiğini düşün.' },
+      { ad: 'Vahşi Büyü', en: 'Wild Magic', ozet: 'Sonucu kestiremediğin anlar seni heyecanlandırıyor. Ters giden bir denemeyi hikâyenin devamına çevirebilirsin.' },
     ],
   },
   buyubagli: {
     id: 'buyubagli', ad: 'Büyübağlı', en: 'Warlock', gorsel: 'kara-buyucu.jpg', karakterId: 'antlasmaci', rol: 'strateji',
     vektor: { cephe: -0.15, taktik: 0.65, gizlilik: 0.45, etki: 0.72, destek: -0.62, dogaclama: 0.20 },
-    ozet: 'Herkesin yürüdüğü güvenli ve yavaş yola sabrın yok. Büyük bir hedef uğruna sert pazarlıklara oturur, az ama keskin kozlarla masadaki dengeyi kendi lehine kurarsın.',
+    ozet: 'Kapının anahtarını veren kişi hiçbir şey istemedi. Sen de tam bu yüzden geri dönüp adını sordun. Kararlarında bir teklifin görünmeyen bedelini öğrenme isteği var.',
     guclu: [
-      'Yüksek riskli anlaşmaları soğukkanlılıkla yönetir, kaldıraç kurmakta ustasın.',
-      'Az sayıda ama çok etkili araca odaklanıp hedefine saplantılı bir netlikle yürürsün.',
+      'Başkalarının geri çevirdiği bir teklifte pazarlık payını fark edersin.',
+      'Karakterinin geçmişte verdiği bir sözü bugünkü maceraya taşıyabilirsin.',
     ],
     kor: [
-      'Kısa yollara ve ağır bedelli sözleşmelere fazla çabuk evet deme riskin var.',
-      'Gerçek niyetini sakladığın için ekip arkadaşlarının güvenini zamanla aşındırabilirsin.',
+      'Bir anlaşmayı kabul etmeden önce bedeli kimin ödeyeceğini netleştir.',
+      'Sırrının bir kısmını başka bir oyuncuyla paylaş. Böylece o da hikâyene katılabilir.',
     ],
-    masaRol: 'Zorlu pazarlıkları yöneten, gizli kozları tutan ve hedefe kilitlenen keskin stratejist.',
+    masaRol: 'Teklifleri ve karşılıklarını tartar, gizli kalmış çıkarları masaya getirirsin.',
     altSiniflar: [
-      { ad: 'Ulu Eskiler', en: 'The Great Old One', ozet: 'Derin, mesafeli ve alışılmadık bilgileri sessizce toplayan keskin bir zihnin var.' },
-      { ad: 'Şeytani Pazarlık', en: 'The Fiend', ozet: 'Hırslı, sonuç odaklı ve masanın kurallarını kendi çıkarına çeviren bir kararlılığın var.' },
+      { ad: 'Ulu Eskiler', en: 'The Great Old One', ozet: 'Açıklaması güç bir işaret gördüğünde peşine düşersin. Cevabı öğrenmek için nereye kadar gideceğini düşün.' },
+      { ad: 'Şeytani Pazarlık', en: 'The Fiend', ozet: 'Karşı tarafın senden ne istediğini anlamaya çalışırsın. Pazarlığa oturmadan önce vazgeçmeyeceğin şeyi belirle.' },
     ],
   },
 };
@@ -1184,6 +1184,33 @@ const ROL_SINERJI = {
   sosyal: { 'on-saf': 84, strateji: 85, destek: 90, kesif: 88, sosyal: 72 },
 };
 
+// Aynı rol çifti, davetin yönünden bağımsız olarak aynı masa sorusunu alır.
+const MASA_SORULARI = {
+  'on-saf/on-saf': 'Muhafız kuryeye doğru yürürken ikiniz de ayağa kalktınız. Hanginiz konuşacak, diğeriniz kime göz kulak olacak?',
+  'on-saf/strateji': 'Biriniz hancıyı söze tutarken diğerinizin mührü incelemesi gerekiyor. Sürenin dolduğunu nasıl haber verirsiniz?',
+  'destek/on-saf': 'Kuryenin elleri titriyor. Araya girmeden önce yardım isteyip istemediğini nasıl anlarsınız?',
+  'kesif/on-saf': 'Herkes kapıya bakıyor. Biriniz kalabalığı tutarken diğeriniz kuryeye hangi çıkışı gösterir?',
+  'on-saf/sosyal': 'Muhafız itirazınızı herkesin önünde duymak istiyor. İkinizin de arkasında duracağı ilk cümle ne?',
+  'strateji/strateji': 'Mühür gerçek görünüyor ama tarih yarına ait. Biriniz açıklama bulsun, diğeriniz o açıklamayı sınayacak tek soruyu sorsun.',
+  'destek/strateji': 'Kurye tek bir soruya cevap verecek kadar ayakta kalabiliyor. Önce neyi öğrenmeniz gerekir?',
+  'kesif/strateji': 'Mührün aynısını hancının çekmecesinde gördünüz. Kuryeye ne zaman haber vereceksiniz?',
+  'sosyal/strateji': 'Muhafız konuşurken bazı ayrıntıları değiştiriyor. Hanginiz onu anlatmaya teşvik eder, hanginiz çelişkiyi dile getirir?',
+  'destek/destek': 'Kurye yardım istiyor, hancı da kapıyı kapatmanız için yalvarıyor. Her birine bir söz verebilirsiniz. Ne söylersiniz?',
+  'destek/kesif': 'Kuryenin avucunda ikiye katlanmış bir not var. Onu ürkütmeden nota bakmak için nasıl izin istersiniz?',
+  'destek/sosyal': 'Kurye konuşamayacak kadar yorgun. Onun adına konuşurken söylemeyeceğiniz tek şey ne?',
+  'kesif/kesif': 'Kurye ve muhafız ayrı kapılardan çıktı. Hanginiz kimi izler, sonra nerede buluşursunuz?',
+  'kesif/sosyal': 'Hancı çantayı daha önce görmüş. Biriniz onunla konuşurken diğeriniz salonda kimin tepkisini izler?',
+  'sosyal/sosyal': 'Hancı iki ayrı hikâye duydu. İkiniz de kuryeyi korumak istiyorsunuz. Hangi ayrıntıda anlaşmanız şart?',
+};
+
+const ROL_HAMLESI = {
+  'on-saf': 'Tehlikeyi ilk fark ettiğinde kimi koruyacağını söyle.',
+  kesif: 'Masaya herkesin gözünden kaçmış bir ayrıntı getir.',
+  strateji: 'Planı değiştirecek o tek soruyu sor.',
+  sosyal: 'Henüz konuşmamış birini sohbete kat.',
+  destek: 'Kararsız kalan birine neye ihtiyacı olduğunu sor.',
+};
+
 export function uyumHesapla(ben, arkadas) {
   if (!ben || !arkadas) return null;
   const ayniSinif = ben.sinif.id === arkadas.sinif.id;
@@ -1203,10 +1230,10 @@ export function uyumHesapla(ben, arkadas) {
   const rolUyumu = ROL_SINERJI[ben.sinif.rol]?.[arkadas.sinif.rol] ?? 80;
 
   // 2) Etik & Yönelim uyumu (etik farkı daha kritik, düzen farkı tatlı gerilim üretir)
-  const etikUyumu = Math.round(sinirla(100 - eMesafe * 0.42 - dMesafe * 0.14, 18, 99));
+  const etikUyumu = Math.round(sinirla(100 - eMesafe * 0.42 - dMesafe * 0.14, 18, 100));
 
-  // 3) Taktik denge (vektör kosinüsü: çok zıt değil, birebir aynı da değil -> orta-yüksek tamamlayıcılık)
-  const kos = kosinusBenzerlik(ben.normVektor || ben.sinif.vektor, arkadas.normVektor || arkadas.sinif.vektor);
+  // Kısa kod kişisel eksenleri taşımaz. Her iki tarafta da aynı sınıf verisini kullan.
+  const kos = kosinusBenzerlik(ben.sinif.vektor, arkadas.sinif.vektor);
   // İdeal kosinüs ~ 0.15..0.55 (ortak dil + farklı güç alanı)
   const taktikDenge = Math.round(sinirla(92 - Math.abs(kos - 0.30) * 42, 42, 97));
 
@@ -1220,30 +1247,29 @@ export function uyumHesapla(ben, arkadas) {
   else if (eFark === 2) etiket = 'Yüksek Gerilimli İttifak';
   else if (ayniRol) etiket = 'Aynı Cephenin Ortakları';
 
-  const rolBen = ROLLER[ben.sinif.rol]?.ad || ben.sinif.rol;
-  const rolArk = ROLLER[arkadas.sinif.rol]?.ad || arkadas.sinif.rol;
+  const rolBen = ben.sinif.rol, rolArk = arkadas.sinif.rol;
+  const ayniAlt = ayniSinif && ben.altIdx === arkadas.altIdx;
+  const anlasma = ayniAlt
+    ? `İkinizin de alt sınıfı ${ben.altSinif.ad}. Aynı sahneyi önce biriniz, sonra diğeriniz anlatsın. İlk hangi ayrıntıda ayrılıyorsunuz?`
+    : ayniSinif
+      ? `İkiniz de ${ben.sinif.ad} çıktınız. Senin uzmanlığın ${ben.altSinif.ad}, arkadaşınınki ${arkadas.altSinif.ad}. Aynı soruna iki ayrı yöntem getirebilirsiniz.`
+      : eFark === 0
+        ? 'Birinin yardıma ihtiyacı olduğunda benzer öncelikleriniz var. Handaki kuryeye ilk ne söylerdiniz?'
+        : 'Öncelikleriniz farklı. Bir kararın bedelini kimin ödeyeceğini konuştuğunuzda birbirinizin atladığı bir ihtimali yakalayabilirsiniz.';
 
-  const anlasma = ayniSinif
-    ? `İkiniz de ${ben.sinif.ad} refleksiyle oynuyorsunuz; masada birbirinizin ne yapacağını uzun uzun anlatmadan çözüyorsunuz.`
-    : eFark === 0
-      ? `Etik eksende aynı taraftasınız (${ben.alignment.ad} + ${arkadas.alignment.ad}); bir sahnede kimin yanında durulacağı konusunda zaman kaybetmezsiniz.`
-      : `Farklı önceliklere sahip olmanız (${ben.sinif.ad} + ${arkadas.sinif.ad}) aynı sahnede iki ayrı çıkış yolu görmenizi sağlıyor.`;
-
-  const tamamlama = !ayniRol
-    ? `${ben.sinif.ad} (${rolBen}) ile ${arkadas.sinif.ad} (${rolArk}) birbirinin boşluğunu kapatıyor: biri sahayı veya teması tutarken diğeri çözümü bitiriyor.`
-    : `İkiniz de ${rolBen} alanında güçlüsünüz; görev bölümü yaptığınızda aynı hatta rakiplerin kırabileceği bir gedik bırakmazsınız.`;
+  const tamamlama = ayniRol
+    ? `Ortak rolünüz ${ben.partiRolu.ad}. İlk sahnede biriniz hamle yapsın, diğeriniz sonucunu anlatsın. İkinci sahnede yer değiştirin.`
+    : `${ben.sinif.ad} · ${ROL_HAMLESI[rolBen]} ${arkadas.sinif.ad} · ${ROL_HAMLESI[rolArk]}`;
 
   const surtusme = eFark === 2
-    ? `Etik çizginiz zıt (${ben.alignment.ad} vs ${arkadas.alignment.ad}): ganimet ve tutsak kararlarında masada sert tartışma çıkabilir; kırmızı çizgileri Oturum 0'da konuşun.`
+    ? 'Kuryeyi kurtarmak başkasını zor durumda bırakırsa fikirleriniz ayrılabilir. Hanginizin hangi bedeli kabul etmeyeceğini baştan konuşun.'
     : dFark === 2
-      ? `Karar hızınız farklı: ${d1 > d2 ? ben.sinif.ad : arkadas.sinif.ad} kural ve plan isterken ${d1 < d2 ? ben.sinif.ad : arkadas.sinif.ad} kapıyı çalmadan açmak isteyecek.`
-      : ayniSinif
-        ? `Aynı kör noktaları paylaşma riskiniz var; yanınıza farklı rolden üçüncü bir oyuncu geldiğinde parti çok rahatlar.`
-        : `Yöntem farkı çıksa da kimin konuşup kimin hamle yapacağı netleştiğinde masanın en akıcı ikilisi olursunuz.`;
+      ? 'Biriniz kurallara dayanırken diğeriniz fırsatı kaçırmadan davranmak isteyebilir. Beklemeyi ne zaman bırakacağınıza birlikte karar verin.'
+      : ayniRol
+        ? 'İkiniz de aynı işe yöneldiğinizde geride kalan bir görev var mı? Sahneyi bitirmeden önce bir kez durup etrafa bakın.'
+        : 'Planı ilk söyleyen kişi kararı tek başına vermesin. Diğerinizin gördüğü riski de dinleyin.';
 
-  const masaNotu = !ayniRol
-    ? `Masa önerisi: ${ben.sinif.ad} ilk teması veya hazırlığı açsın, ${arkadas.sinif.ad} ikinci hamleyle kilidi kapatsın.`
-    : `Masa önerisi: Aynı rolde üst üste binmemek için biriniz doğrudan aksiyonu, diğeriniz çevre kontrolünü üstlensin.`;
+  const masaNotu = MASA_SORULARI[[rolBen, rolArk].sort().join('/')];
 
   return {
     puan,
@@ -1260,9 +1286,9 @@ export function uyumHesapla(ben, arkadas) {
 
 export function paylasimMetni(sonuc, url) {
   return [
-    `D&D Kişilik Testi sonucum: ${sonuc.alignment.ad} — ${sonuc.sinif.ad} (${sonuc.altSinif.ad})`,
-    `Parti rolü: ${sonuc.partiRolu.ad} · Eşleşme: %${sonuc.guven} · İkinci yatkınlık: ${sonuc.ikinciSinif.ad}`,
-    `Senin sınıfın ne? Testi çöz, parti uyumumuzu karşılaştıralım: ${url}`,
+    `D&D Kişilik Testi · ${sonuc.alignment.ad} — ${sonuc.sinif.ad} (${sonuc.altSinif.ad})`,
+    `Partideki rolüm ${sonuc.partiRolu.ad} · Netlik %${sonuc.guven} · İkinci sınıfım ${sonuc.ikinciSinif.ad}`,
+    `İlk maceram ${maceraOner(sonuc.sinif).ad}. Sen hangi sınıfsın? Parti uyumumuza bakalım. ${url}`,
   ].join('\n');
 }
 
@@ -1366,7 +1392,60 @@ const MACERA_ESLESMESI = {
   sihirbaz: ['kizkalesi', 'Kızkalesi’nin Sisi'],
 };
 
-export function maceraOner(sinif) {
+// Alt sınıfa göre önerilen rol ve ilk tercih. URL yalnızca macerayı taşır.
+const ILK_HAMLE = {
+  savasci: [
+    ['rahip', 'pf-gozlem', 'Rahip rolünde köprüyü gözle. Kervanbaşına, “Arabaları burada tutsak ne kadar vaktimiz olur?” diye sor.'],
+    ['savasci', 'pf-gizlen', 'Savaşçı rolünde alt kemerden geç. Yola çıkarken kervanbaşına hangi işareti bekleyeceğini söyle.'],
+  ],
+  barbar: [
+    ['rahip', 'pf-gozlem', 'Rahip rolünde gözcüleri incele. Köprüyü geçerken gözünü kervandaki çocuktan ayırma.'],
+    ['duzenbaz', 'pf-bagir', 'Düzenbaz rolünde öne çıkıp seslen. Kervana zaman kazandırmak için gözcülere ne söylersin?'],
+  ],
+  korucu: [
+    ['duzenbaz', 'avci-iz', 'Düzenbaz rolünde avcıların izini sür. Arabaları bırakıp sırta çıkmalarının sebebi ne olabilir?'],
+    ['rahip', 'nal-iz', 'Rahip rolünde nal izlerini takip et. Oba beyine, “Bizi geçide o götürecek,” diye söz ver.'],
+  ],
+  druid: [
+    ['buyucu', 'kagni-incele', 'Büyücü rolünde devrilmiş kağnıyı incele. Fırtınadan önce burada neler olduğunu toprağın izlerinden okumayı dene.'],
+    ['rahip', 'nal-iz', 'Rahip rolünde aksayan atın izini sür. Tulpar’a yaklaşırken onu ürkütmemek için nasıl seslenirsin?'],
+  ],
+  rahip: [
+    ['rahip', 'rahip-dua', 'Rahip rolünde ocağı kutsarken Yusuf’un adını an. Hancıya ateş geri dönene kadar yanında kalmasını söyle.'],
+    ['rahip', 'hanci-sorgula', 'Rahip rolünde hancının eski borcunu sor. “Bu ocak en son ne zaman böyle mor yandı?” diye söze gir.'],
+  ],
+  paladin: [
+    ['rahip', 'hanci-sorgula', 'Rahip rolünde hancının eski borcunu sor. “Verdiğin sözü anlat. Bu gece onu birlikte tutalım.”'],
+    ['duzenbaz', 'sessiz-in', 'Düzenbaz rolünde sessizce arka kapıya yönel. Hancıya Yusuf’u geri getireceğine söz ver.'],
+  ],
+  buyucu: [
+    ['buyucu', 'cc-incele', 'Tarih Profesörü rolünde eşikteki izleri incele. Çanın bir sonraki vuruşunda ne olacağını tahmin et.'],
+    ['savasci', 'cc-mahzen-direkt', 'Eski Denizci rolünde mahzene in. Lambanın ışığında ilk görmek istediğin şeyi aklında tut.'],
+  ],
+  buyubagli: [
+    ['buyucu', 'vt-disari-tara', 'Tremere Okültist rolünde karşı pasajı incele. Sence fotoğrafı bekleyen kim?'],
+    ['rahip', 'vt-karizma', 'Toreador Diplomat rolünde korumayla konuş. Kapıyı açması için ona hangi sözü verirsin?'],
+  ],
+  duzenbaz: [
+    ['duzenbaz', 'duzenbaz-kulak', 'Düzenbaz rolünde çarşıdaki çocuğa kulak ver. Bir bakırın karşılığında ondan hangi sırrı istersin?'],
+    ['duzenbaz', 'kalabalik-iz', 'Düzenbaz rolünde yeşil pelerinli ulağı izle. Onun yerinde olsan kutuyu kime teslim ederdin?'],
+  ],
+  ozan: [
+    ['buyucu', 'ft-dugme', 'Büyücü rolünde gümüş düğmeyi incele. Usta Levon’a, “Bu armayı en son kimin yakasında gördün?” diye sor.'],
+    ['duzenbaz', 'ft-iskele-sor', 'Düzenbaz rolünde iskeledeki hamallarla konuş. Onları söze katmak için saatçinin hikâyesini nasıl anlatırsın?'],
+  ],
+  kesis: [
+    ['savasci', 'dalga-kurek', 'Savaşçı rolünde kayalıklara doğru kürek çek. Sis aralanınca balıkçıya döneceğine dair bir işaret ver.'],
+    ['rahip', 'sis-harita', 'Rahip rolünde sisten bir ışık seçmeye çalış. Fener sönükse o ışığı kim taşıyor?'],
+  ],
+  sihirbaz: [
+    ['buyucu', 'buyucu-ruzgar', 'Büyücü rolünde sisin içine bir kıvılcım gönder. Kemerin altından nasıl bir cevap bekliyorsun?'],
+    ['duzenbaz', 'balikci-efsane', 'Düzenbaz rolünde balıkçıdan efsaneyi dinle. “Adadaki bekçi sana en son ne dedi?” diye sor.'],
+  ],
+};
+
+export function maceraOner(sinif, altIdx = 0) {
   const [id, ad] = MACERA_ESLESMESI[sinif.id];
-  return { id, ad, yol: '../ilk-oyun/?senaryo=' + id + '#io-sahne-kutu' };
+  const [rol, secim, hamle] = ILK_HAMLE[sinif.id][altIdx];
+  return { id, ad, rol, secim, hamle, yol: '../ilk-oyun/?senaryo=' + id + '#io-sahne-kutu' };
 }

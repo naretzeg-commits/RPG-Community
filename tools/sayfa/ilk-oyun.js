@@ -1,8 +1,9 @@
-import { ROLLER_DEMO, SENARYOLAR_DEMO, YETENEK_AD } from '../../assets/tools/ilk-oyun.js';
-import { KISA_KURAL, sahneAnlatimi, kapanisMetni, zarHedefi, zarAciklamasi, sonucAyrintisi } from '../../assets/tools/ilk-oyun-anlati.js';
+import { SENARYOLAR_DEMO, YETENEK_AD } from '../../assets/tools/ilk-oyun.js';
+import { KISA_KURAL, sahneAnlatimi, kapanisMetni, zarHedefi, zarAciklamasi } from '../../assets/tools/ilk-oyun-anlati.js';
+import { ITIBAR_ETIKET, sistemRolleri, kararVer, esyaEngeli, esyaHazirla, avantajKaynaklari } from '../../assets/tools/ilk-oyun-akis.js';
 import { SISTEMLER, sistemZarAt } from '../../assets/tools/sistem-motoru.js';
 import {
-  durumBaslat, secenekDurumu, secenekUygula, esyaKullan,
+  durumBaslat, secenekDurumu,
   geriAl, durumSerilestir, durumYukle,
 } from '../../assets/tools/senaryo-motoru.js';
 import { AI_SAGLAYICILAR, sistemTalimatiKur, kopyalaPaketiKur, aiYanitAl, hikayeMarkdownKur } from '../../assets/tools/ai-rp-motoru.js';
@@ -82,29 +83,6 @@ $('io-mikro-bar')?.addEventListener('click', (e) => {
   if ($('io-mikro-sonuc')) $('io-mikro-sonuc').innerHTML = `<b>${esc(sis.ad)}:</b> <code>${esc(atis.etiket)}</code> — ${esc(sis.kuralOzet)}`;
 });
 
-// Sisteme uygun rol adları (Vampire'da "Savaşçı" yerine gotik roller, CoC'de dedektif rolleri!)
-function sistemRolleri(sisId) {
-  if (sisId === 'vampire') {
-    const adlar = [
-      { ad: 'Brujah İsyancı', unvan: 'Gece Kavgacısı · Art by WandererOfBaator', img: '../../img/portre/vamp-brujah.jpg' },
-      { ad: 'Nosferatu Gölge', unvan: 'Bilgi Avcısı · Art by DirkH', img: '../../img/portre/vamp-nosferatu.jpg' },
-      { ad: 'Tremere Okültist', unvan: 'Kan Büyücüsü · Art by LeksaArt', img: '../../img/portre/vamp-tremere.jpg' },
-      { ad: 'Toreador Diplomat', unvan: 'Salon Büyücüsü · Art by WandererOfBaator', img: '../../img/portre/vamp-toreador.jpg' },
-    ];
-    return ROLLER_DEMO.map((r, i) => ({ ...r, ad: adlar[i].ad, unvan: adlar[i].unvan, gorsel: adlar[i].img }));
-  }
-  if (sisId === 'd100') {
-    const adlar = [
-      { ad: 'Eski Denizci', unvan: 'Dayanıklı & Cesur · Art by Lencarol', img: '../../img/portre/coc-denizci.jpg' },
-      { ad: 'Özel Dedektif', unvan: 'Gözlemci & Çevik · Art by konkapo00', img: '../../img/portre/coc-dedektif.jpg' },
-      { ad: 'Tarih Profesörü', unvan: 'Arşivci & Bilgin · Art by ThresholdArts', img: '../../img/portre/coc-profesor.jpg' },
-      { ad: 'Gazeteci', unvan: 'Sorgulayıcı · Art by haselnusskrokant', img: '../../img/portre/coc-gazeteci.jpg' },
-    ];
-    return ROLLER_DEMO.map((r, i) => ({ ...r, ad: adlar[i].ad, unvan: adlar[i].unvan, gorsel: adlar[i].img }));
-  }
-  return ROLLER_DEMO;
-}
-
 const aiTamBtn = $('ai-tam-ekran');
 const aiWrap = $('ai-sahne-wrap');
 function aiTamEkranAyarla(acik) {
@@ -164,13 +142,6 @@ const KESIF_NOKTALARI = {
     { id: 'flas', x: 26, y: 34, ad: '📷 Flaş Kapsülü', not: 'Gazetecinin ikinci bir yedek hafıza kartı taşıdığını fark ettin!', esya: '📷 Yedek Kart İzi (+2)' },
     { id: 'mendil', x: 72, y: 36, ad: '🩸 Kanlı Mendil', not: 'Üzerindeki arma, kulübün gizli arka çıkışının şifresini veriyor.', esya: '🩸 Klan Arması (+2)' },
   ],
-};
-
-const ITIBAR_ETIKET = {
-  koy: 'Köy', golge: 'Gölge', lonca: 'Lonca', sokak: 'Sokak',
-  efsane: 'Efsane', oba: 'Oba', bozkir: 'Bozkır', kervan: 'Kervan',
-  taktik: 'Taktik', vicdan: 'Vicdan', bilgi: 'Bilgi', akil: 'Akıl',
-  insanlik: 'İnsanlık', saray: 'Saray',
 };
 
 const KAYIT_ONEK = 'rpgcommunity-ilk-oyun-kayit-v2:';
@@ -313,6 +284,25 @@ function parcacikBaslat(tur) {
 
 document.addEventListener('visibilitychange', () => { if (document.hidden) parcacikDurdur(); });
 
+function esyaHareketi(el, yon = 1) {
+  if (!el || azHareketMi()) return;
+  el.animate?.([
+    { transform: 'scale(1)' },
+    { transform: 'scale(1.09) translateY(' + (-3 * yon) + 'px)', offset: .35 },
+    { transform: 'scale(1)' },
+  ], { duration: 380, easing: 'ease-out' });
+}
+
+function yeniKazanimlar() {
+  const once = durum.gecmis.at(-1);
+  if (!once || azHareketMi()) return;
+  const eski = new Set(once.envanter.map(e => e.id));
+  for (const el of $('vn-canta').querySelectorAll('[data-nesne]')) {
+    if (!eski.has(el.dataset.nesne)) esyaHareketi(el);
+  }
+  if (once.cp !== durum.cp) esyaHareketi($('io-hp-yazi'), Math.sign(durum.cp - once.cp));
+}
+
 function sahneGirisi() {
   if (azHareketMi()) return;
   const hedefler = document.querySelectorAll('#vn-sahne-kok .vn-diyalog, #vn-sahne-kok .vn-secim, #vn-sahne-kok .vn-final-bar');
@@ -447,9 +437,11 @@ function cantaHtml() {
 
   const esyalar = (durum.envanter || []).map((e) => {
     if (e.tip === 'sifa' || e.tip === 'bonus') {
-      return `<button type="button" class="vn-esya" data-esya="${esc(e.id)}" title="${esc(e.aciklama || '')}">${esc(e.ad)}</button>`;
+      const engel = esyaEngeli(durum, e);
+      const ipucu = engel || e.aciklama;
+      return `<button type="button" class="vn-esya" data-nesne="${esc(e.id)}" data-esya="${esc(e.id)}" title="${esc(ipucu)}" aria-label="${esc(e.ad)}. ${esc(ipucu)}" aria-disabled="${Boolean(engel)}">${esc(e.ad)}</button>`;
     }
-    return `<span class="vn-esya vn-esya--anahtar" title="${esc(e.aciklama || 'İlgili sahnede kendiliğinden etki eder')}">${esc(e.ad)}</span>`;
+    return `<span class="vn-esya vn-esya--anahtar" data-nesne="${esc(e.id)}" title="${esc(e.aciklama || 'İlgili sahnede kendiliğinden etki eder')}">${esc(e.ad)}</span>`;
   }).join('');
 
   return `<div class="vn-canta" id="vn-canta">${esyalar}${durum.aktifBonus ? `<span class="vn-bonus-rozet">+${durum.aktifBonus} Hazır</span>` : ''}${itibarlar}${statlar}</div>`;
@@ -457,6 +449,7 @@ function cantaHtml() {
 
 function cizSahne() {
   if (!durum) return;
+  const ilerledi = bekleyenGecis;
   parcacikDurdur();
   gunlukAcik = false;
   bekleyenSecim = null;
@@ -562,6 +555,7 @@ function cizSahne() {
 
   parcacikBaslat(s.atmosfer);
   sahneGirisi();
+  if (ilerledi) yeniKazanimlar();
   const baslik = $('vn-sahne-kok').querySelector('.vn-konusan');
   baslik.focus({ preventScroll: true });
   const kutu = baslik.getBoundingClientRect();
@@ -615,11 +609,12 @@ function zarMasasiAc(secim) {
   const rolBon = durum.rol.bonus[secim.yetenek] ?? 0;
   const esyaBon = (durum.aktifBonus || 0) + kontrol.otomatikBonus;
   const onizleme = zarHedefi(aktifSistem().id, secim.zd, rolBon, esyaBon);
+  const { esyalar } = avantajKaynaklari(durum, kontrol);
   katman.hidden = false;
   katman.innerHTML = `<div class="vn-zar-kart">
     <p class="t-small" style="margin:0;color:#facc15;font-weight:700;letter-spacing:.06em;text-transform:uppercase;">${esc(yetAd)} Sınaması · ${esc(onizleme.hedef)}</p>
     <p class="vn-zar-durum" style="font-size:1.08rem;">${esc(secim.etiket.replace(/\s*\([^)]+\)\s*$/, ''))}</p>
-    <p class="vn-zar-ozet">${esc(onizleme.ipucu)}</p>
+    <p class="vn-zar-ozet">${esc(onizleme.ipucu)}${esyalar ? ` · ${esc(esyalar)}` : ''}</p>
     <div class="btn-row" style="justify-content:center;margin-top:var(--s-2);">
       <button type="button" class="btn btn--primary" id="io-zar-at">Zarı Fırlat (Space)</button>
       <button type="button" class="btn btn--secondary" id="io-zar-iptal">Geri Dön</button>
@@ -634,17 +629,10 @@ function zarCozVeGoster() {
   bekleyenSecim = null;
   const sen = aktifSenaryo();
   const sisId = aktifSistem().id;
-  const sonuc = secenekUygula(sen, durum, secim.id);
-  if (sonuc.engellendi) return;
-
-  const kaynak = aktifSistem().kaynakAd.split(/ \(| \//)[0];
-  const r = sonucAyrintisi(sonuc.zarSonuc, durum.cp, sonuc.durum.cp, kaynak);
+  const sonuc = kararVer(sen, durum, secim);
+  if (sonuc.engellendi) { katmanKapat(); return; }
   durum = sonuc.durum;
-  const kayit = durum.gunluk.at(-1);
-  kayit.secimId = secim.id;
-  kayit.sonucMetin = r.sonucMetin;
-  kayit.etkiler = r.etkiler;
-  kayit.metin = kayit.secim + ' → ' + zarAciklamasi(r);
+  const r = sonuc.zarSonuc;
   durumKaydet({ ...durum, bekleyenSonuc: r });
   if (r.zarYok || azHareketMi()) return sonucGoster(r);
 
@@ -719,6 +707,27 @@ function sonucGoster(r, kayittan = false) {
   katmanAc(katman, 'io-devam');
 }
 
+// Açık bir maceranın üstüne yazmadan önce kararını mevcut kayıt şeridinde sor.
+function kayitOnayi(rol = null) {
+  const serit = $('io-sahne-kutu').querySelector('.vn-kayit-serit');
+  if (!serit) return;
+  const eylem = rol ? rol.ad + ' olarak başlarsan mevcut ilerlemen silinecek.' : 'Bu maceradaki ilerlemen silinecek.';
+  serit.querySelector('span').textContent = eylem + ' Keşfettiğin sonlar korunacak.';
+  const evet = serit.querySelector('.btn--primary');
+  evet.id = 'io-kayit-onay';
+  evet.textContent = rol ? 'Yeni Oyuna Başla' : 'Kaydı Sil';
+  evet.dataset.baslat = rol?.id || '';
+  const hayir = serit.querySelector('.btn--secondary');
+  hayir.id = 'io-kayit-vazgec';
+  hayir.textContent = 'Vazgeç';
+  hayir.focus();
+}
+
+function yeniOyun(rol) {
+  durum = durumBaslat(aktifSenaryo(), rol);
+  cizSahne();
+}
+
 $('io-sahne-kutu').addEventListener('click', (e) => {
   const tus = e.target.closest('button');
   if (!tus || zarTimer || tus.disabled) return;
@@ -736,28 +745,49 @@ $('io-sahne-kutu').addEventListener('click', (e) => {
     }
     return;
   }
-  if (id === 'io-kayit-sil') {
-    kayitSil(senaryoId);
+  if (id === 'io-kayit-sil') { kayitOnayi(); return; }
+  if (id === 'io-kayit-vazgec') {
     cizRolSecimi();
+    $('io-kayit-devam')?.focus();
     return;
   }
-  const rb = e.target.closest('button[data-rol]');
-  if (rb) {
-    const roller = sistemRolleri(aktifSistem().id);
-    const secilenRol = roller.find((x) => x.id === rb.dataset.rol);
-    durum = durumBaslat(aktifSenaryo(), secilenRol);
-    cizSahne();
+  if (id === 'io-kayit-onay') {
+    if (tus.dataset.baslat) {
+      const rol = sistemRolleri(aktifSistem().id).find(r => r.id === tus.dataset.baslat);
+      if (rol) yeniOyun(rol);
+    } else {
+      kayitSil(senaryoId);
+      cizRolSecimi();
+      $('io-sahne-kutu').querySelector('.vn-rol-kart')?.focus();
+    }
+    return;
+  }
+  if (tus.dataset.rol) {
+    const rol = sistemRolleri(aktifSistem().id).find(r => r.id === tus.dataset.rol);
+    if (!rol) return;
+    const kayit = kayitOku(aktifSenaryo());
+    if (kayit && (!kayit.bitti || kayit.bekleyenSonuc) && kayit.gunluk.length > 1) kayitOnayi(rol);
+    else yeniOyun(rol);
     return;
   }
   const eb = e.target.closest('button[data-esya]');
   if (eb && durum) {
-    const res = esyaKullan(durum, eb.dataset.esya);
-    if (res.kullanildi) {
-      durum = res.durum;
-      durumKaydet(durum);
-      kesifSesi();
-      cizSahne();
+    const res = esyaHazirla(durum, eb.dataset.esya);
+    if (!res.kullanildi) {
+      if (!durum.bitti) esyaHareketi($('io-hp-yazi'));
+      return;
     }
+    durum = res.durum;
+    durumKaydet(durum);
+    kesifSesi();
+    const canta = $('vn-canta');
+    canta.outerHTML = cantaHtml();
+    $('io-hp-dolgu').style.width = `${100 * durum.cp / durum.maxCp}%`;
+    $('io-hp-yazi').textContent = `${durum.cp}/${durum.maxCp}`;
+    const bonus = $('vn-canta').querySelector('.vn-bonus-rozet');
+    esyaHareketi(bonus || $('io-hp-yazi'));
+    $('io-gunluk-btn').textContent = `Günlük (${durum.gunluk.length})`;
+    $('vn-sahne-kok').querySelector('.vn-konusan')?.focus({ preventScroll: true });
     return;
   }
   if ((id === 'io-geri-al' || id === 'io-son-karar') && durum) {
@@ -792,7 +822,12 @@ $('io-sahne-kutu').addEventListener('click', (e) => {
   }
   if (id === 'io-gunluk-kapat' || id === 'io-zar-iptal') { katmanKapat(); return; }
   if (id === 'io-zar-at') { zarCozVeGoster(); return; }
-  if (id === 'io-tekrar' || id === 'io-bastan-oyna') { kayitSil(senaryoId); cizRolSecimi(); return; }
+  if (id === 'io-tekrar' || id === 'io-bastan-oyna') {
+    if (durum.bitti || durum.gunluk.length < 2) kayitSil(senaryoId);
+    cizRolSecimi();
+    ($('io-kayit-devam') || $('io-sahne-kutu').querySelector('.vn-rol-kart'))?.focus();
+    return;
+  }
   if (id === 'io-ai-gec') {
     $('ai-sistem').value = aktifSistem().id;
     if (durum?.rol) $('df-karakter').value = `${durum.rol.ad} (${aktifSistem().kisa})`;
@@ -828,6 +863,11 @@ $('io-sahne-kutu').addEventListener('click', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('io-kayit-vazgec') && !$('io-panel-hazir').hidden) {
+    e.preventDefault();
+    $('io-kayit-vazgec').click();
+    return;
+  }
   if (e.defaultPrevented || !durum || $('io-panel-hazir').hidden || e.ctrlKey || e.altKey || e.metaKey) return;
   if (e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
   if (e.target !== document.body && !e.target.closest?.('#io-sahne-kutu')) return;
