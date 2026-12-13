@@ -182,8 +182,8 @@ writeFileSync('404.html', kabuk({
   aciklama: 'Aradığın sayfa bulunamadı. RPG Community ana sayfasına, bestiyere, kulüplere ya da araçlara dön.',
   og: 'Sayfa bulunamadı',
   govde: notFoundGovde,
-  kok: '',
-}));
+  kok: '/',
+}).replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, '<meta name="robots" content="noindex">'));
 
 // 2b. site-haritasi/index.html (İnsanlar için tüm site dizini)
 mkdirSync('site-haritasi', { recursive: true });
@@ -191,7 +191,7 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
     <div class="wrap">
       <div class="section-head">
         <h1 id="h">Site haritası ve tam dizin</h1>
-        <p class="t-lead">${bestiyerVeri.length} mitoloji varlığı (15 kategori), 61 RPG Külliyatı yapımı (4 dal + tarihçe), 65+ ücretsiz araç ve Türkiye FRP kulüpleri tek sayfada.</p>
+        <p class="t-lead">${bestiyerVeri.length} mitoloji varlığı (${new Set(bestiyerVeri.map(v => v.mitoloji || 'Türk')).size} kategori), 61 RPG Külliyatı yapımı (4 dal + tarihçe), 65+ ücretsiz araç ve Türkiye FRP kulüpleri tek sayfada.</p>
       </div>
       <div class="grid grid--top">
         <div class="span-6 prose">

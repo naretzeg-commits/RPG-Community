@@ -110,6 +110,18 @@ function intSahneCiz() {
         <div>
           <p class="t-small" style="margin:0 0 4px;font-weight:700;">${esc(s.sonTip || 'Tamamlandı')} · Unvan: ${esc(s.sonUnvan || '')}</p>
           <p class="t-small muted" style="margin:0;">${esc(s.gmGiris || '')}</p>
+          ${s.kart ? `<details style="margin-top:1rem;border-top:1px dashed currentColor;padding-top:.7rem">
+            <summary style="cursor:pointer">Söylenti kartı · ${esc(s.kart[0])} · 2 kişi</summary>
+            <p><i>${esc(s.kart[1])}</i></p><p>${esc(s.kart[2])}</p>
+            <details><summary style="cursor:pointer">İlk karardan sonra aç</summary><p>${esc(s.kart[3])}</p></details>
+            <a class="link" download="tuz-kuyusu-${esc(s.id)}.txt" href="data:text/plain;charset=utf-8,${encodeURIComponent(['Tuz Kuyusunun Bekçisi · ' + s.kart[0], s.kart[1], s.kart[2], '✂ ─── İlk karardan sonra aç ───', s.kart[3]].join('\n\n'))}">Metni indir (TXT)</a><br>
+            <a class="link" download="tuz-kuyusu-${esc(s.id)}.html" href="data:text/html;charset=utf-8,${encodeURIComponent(`<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuz Kuyusunun Bekçisi · ${esc(s.kart[0])}</title><style>
+ @page{size:A4;margin:16mm}body{margin:auto;max-width:145mm;font:17px/1.45 Georgia,serif;color:#34211a}section{padding:7%;border:1px solid;overflow-wrap:anywhere}small,aside{font:bold 14px system-ui}aside{text-align:center;padding:6px;border-block:1px dashed}section:last-child{transform:rotate(180deg)}@media print{body{color:black}section{min-height:77mm;padding:9mm}}
+</style><body><section><small>TUZ KUYUSUNUN BEKÇİSİ ✦ İKİ KİŞİ</small><h2>${esc(s.kart[0])}</h2><i>${esc(s.kart[1])}</i><p>${esc(s.kart[2])}</p><p>Kararımız ______________________</p><small>RPG Community · CC BY 4.0</small></section>
+<aside>Alt kısmı arkaya katla · İlk karardan sonra aç</aside>
+<section><small>İKİNCİ PERDE ✦ SIR</small><p>${esc(s.kart[3])}</p><p>Rolleri değişin. Biriniz olanları köy meclisine anlatır. Diğeriniz tek bir ayrıntıya itiraz eder.</p><p>Köy defterine ne yazıldı?</p>________________________</section></body></html>`)}">Katlanır kartı indir (A4 · HTML)</a>
+          </details>` : ''}
         </div>
       </div>
       <div class="btn-row">

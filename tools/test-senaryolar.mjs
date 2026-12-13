@@ -74,3 +74,12 @@ assert.ok(html.includes('<table>') && html.includes('<b>'), 'tablo ve kalın bi�
 for (const kod of ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10a', 'C10b', 'C11']) assert.ok(html.includes(`>${kod}.`), `${kod} odası var`);
 
 console.log(`test-senaryolar: OK (${SENARYOLAR.length} GM kitapçığı + ${INTERAKTIF_SENARYOLAR.length} oynanabilir dallanan macera)`);
+
+const kuyu = INTERAKTIF_SENARYOLAR.find(s => s.id === 'tuz-kuyusunun-bekcisi');
+const finaller = Object.values(kuyu.sahneler).filter(s => s.bitis);
+assert.equal(finaller.length, 6);
+assert.equal(new Set(finaller.map(s => s.kart[0])).size, finaller.length);
+for (const son of finaller) {
+  assert.equal(son.kart.length, 4);
+  assert.ok(son.kart.every(x => x.trim().length));
+}

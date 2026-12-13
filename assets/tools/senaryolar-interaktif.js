@@ -1064,6 +1064,12 @@ export const INTERAKTIF_SENARYOLAR = [
         baslik: 'Çan Sustu — Kervan Yola Çıktı',
         metin: 'Gaz çatlağı kapandı, tuz ocağı yeniden işliyor. Köyün kervanı şafakta yükünü alıp yola koyulurken bakır çan artık kuyu ağzında bir dostluk nişanı olarak asılı duruyor.',
         gmGiris: 'Geri Al ile tahliye kanalı mühendislik hattını da deneyebilirsin.',
+        kart: [
+          'Çanın dili',
+          'Kervan köprüden geçerken köydeki çan çaldı. Çanın dili hâlâ ustanın cebinde.',
+          'Kervancı geçidi kar basmadan aşmak istiyor. Çırak köye haber götürmek istiyor. Kim geri dönecek?',
+          'Bir daha dinleyin. Ses bu kez arabanın altından geliyor. Hangi yükü açacaksınız?',
+        ],
         secenekler: [],
       },
       son_muhendis: {
@@ -1072,6 +1078,12 @@ export const INTERAKTIF_SENARYOLAR = [
         baslik: 'Zehirli Gaz Boşaldı — Tüm Galeriler Açık',
         metin: 'Eski loncanın tahliye bacası yeniden işler hâle geldi. Tuz Bekçisi görevinin bittiğini görüp sessizce kristale karıştı; köyün tuz ticareti yıllar sonra yeniden canlandı.',
         gmGiris: 'Hazırlık ve keşfin ödüllendirildiği en temiz final.',
+        kart: [
+          'Son yevmiye',
+          'Vana açılınca bacadan bir tomar ücret pusulası düştü.',
+          'Ocak ustası ilk kazançla yeni bir asansör kuracak. Hesapçı aynı parayı yıllardır ücretini alamayan ailelere söz verdi. Önce kime ödeme yaparsınız?',
+          'En eski pusulanın arkasında asansörün çizimi var. Altında işçilerin parmak izleri ve iki kelime duruyor. “Payımız budur.” Asansör kimin olacak?',
+        ],
         secenekler: [],
       },
       son_baris_ocagi: {
@@ -1080,6 +1092,12 @@ export const INTERAKTIF_SENARYOLAR = [
         baslik: 'Bekçi ve Madenciler Aynı Ocağı Paylaşıyor',
         metin: 'Tuz Bekçisi artık geceleri tehlike çanı çalmıyor; madenciler her hafta ocağın ilk tuz çuvalını eski lonca sunağına bırakıyor. Kuyu hem bereketli hem güvenli.',
         gmGiris: 'Çatışmasız, diplomasiyle çözülen bir masaüstü finali.',
+        kart: [
+          'İlk çuval',
+          'Sunaktaki çuval sabah boş çıktı. Tuz izleri fırının kapısında bitiyor.',
+          'Fırıncı bir haftadır köye bedava ekmek dağıtıyor. Nöbetçi yeminini tutmak zorunda. Meclise ne söyleyeceksiniz?',
+          'Fırıncı her somunun altında Bekçi’nin mührünü gösteriyor. Gelecek hafta çuvalı nereye götüreceksiniz?',
+        ],
         secenekler: [],
       },
       son_pazarlik: {
@@ -1088,6 +1106,12 @@ export const INTERAKTIF_SENARYOLAR = [
         baslik: 'Üst Galeri Açıldı — Alt Kat Korunuyor',
         metin: 'Köylüler tuzlarını güvenle çıkarıyor, Tuz Bekçisi ise alt galeride sessiz nöbetine devam ediyor. Her iki tarafın da kazandığı temiz bir anlaşma.',
         gmGiris: 'Masaüstünde oyuncularla diplomasiye dayalı harika bir tek gecelik final.',
+        kart: [
+          'Sınır taşı',
+          'Tuz damarı iki kat arasındaki çizgiyi aştı.',
+          'Madencilerin sözcüsü damarın peşinden gitmek istiyor. Bekçi eski sınırı gösteriyor. Haritada yeni çizgiyi nereye çekersiniz?',
+          'Haritayı ışığa tutunca alt katta bir köy adı okunuyor. Bekçi oranın son sakini. Ona hangi geçiş hakkını tanırsınız?',
+        ],
         secenekler: [],
       },
       son_cokuntu: {
@@ -1096,6 +1120,12 @@ export const INTERAKTIF_SENARYOLAR = [
         baslik: 'Kuyu Kapandı — Ama Hayattasın',
         metin: 'Tavan çökerken halatla son anda yukarı çekildin. Köyün suyu güvende kaldı ama kervan bu kış başka bir tuz ocağı aramak zorunda kalacak.',
         gmGiris: 'Geri Al ile dönüp lonca mührünü ya da vana anahtarını kullanarak farklı son açabilirsin.',
+        kart: [
+          'Kış payı',
+          'Kervan yolunu değiştirdi. Köyde son bir araba tuz kaldı.',
+          'Çoban sürüsü için tuz istiyor. Aşçı kışlık erzakı saklamak için tuza muhtaç. Arabayı nasıl bölüşürsünüz?',
+          'Arabanın dibinde komşu köyün damgası var. Geçen kış aldığınız borcu istemeye geldiler. Kapıyı hanginiz açacak?',
+        ],
         secenekler: [],
       },
       son_yenilgi: {
@@ -1104,6 +1134,12 @@ export const INTERAKTIF_SENARYOLAR = [
         baslik: 'Fenerin Söndü',
         metin: 'Maden soğuğu ve yaraların seni yere serdi. Köyün kurtarma ekibi seni şafakta halatla yukarı çekti.',
         gmGiris: 'Geri Al ile dönüp Üzüm Pekmezini kullanmayı deneyebilirsin.',
+        kart: [
+          'İkinci düğüm',
+          'Seni yukarı çeken ipte iki kurtarma düğümü var. Ekip tek bir kişiyi çıkardı.',
+          'Kurtarıcı kuyunun hemen kapatılmasını istiyor. Sen aşağıdan adını duydun. Bir kez daha seslenecek misiniz?',
+          'İkinci düğüm kendi kendine çözülüyor. Kuyudan kurtarıcının sesi geliyor. “Bu kez beni de sayın.” Yoklamaya kaç kişi yazacaksınız?',
+        ],
         secenekler: [],
       },
     },
