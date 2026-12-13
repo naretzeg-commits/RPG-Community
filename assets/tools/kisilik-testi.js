@@ -297,26 +297,30 @@ export const SORULAR = [
     baslik: 'Fırtınalı gecede handasın. Şehir muhafızı, yorgun bir kuryenin mühürlü çantasını arama emri göstermeden zorla almaya çalışıyor.',
     secenekler: [
       {
-        metin: 'Araya girip yazılı arama emrini isterim; muhafız da olsa yetkisiz el koyamaz.',
-        tepki: 'Muhafız soğukkanlı tonun ve kurallara hâkimiyetin karşısında geri adım attı.',
+        metin: 'Araya girip yazılı arama emrini isterim. Muhafız da olsa çantaya öylece el koyamaz.',
+        tepki: 'Muhafız boş ceplerini yoklayıp kapıya yöneliyor. Kurye masaya bakır bir kırlangıç bırakıyor.',
+        iz: 'handaki muhafızdan yazılı emir istedin', yanki: 'Kurye meclisin ön sırasında. Yakanda onun bakır kırlangıcı var.',
         v: { cephe: 1, taktik: 1, gizlilik: -1, etki: 1, destek: 1, dogaclama: -1 },
         sinif: { paladin: 3, savasci: 1, buyucu: 1 }, duzen: 2, etik: 2, alt: 0,
       },
       {
-        metin: 'Ayağımla tabureyi kaydırıp kargaşa çıkarır, kuryeye arka mutfak kapısını işaret ederim.',
-        tepki: 'İki saniyelik karışıklık yetti; kurye kar fırtınasına karıştı, kanıt kalmadı.',
+        metin: 'Tabureyi devirip herkes o tarafa bakarken kuryeye mutfağın arka kapısını gösteririm.',
+        tepki: 'Kurye avluda gözden kayboluyor. Sabah kapının eşiğinde kardan bir kırlangıç buluyorsun.',
+        iz: 'kuryeye kaçacak bir yol açtın', yanki: 'Arka kapıdan, handa kaçmasına yardım ettiğin kurye giriyor.',
         v: { cephe: 0, taktik: 0, gizlilik: 2, etki: 0, destek: 1, dogaclama: 1 },
         sinif: { duzenbaz: 3, korucu: 1, sihirbaz: 1 }, duzen: -2, etik: 2, alt: 1,
       },
       {
-        metin: 'Yüksek sesle muhafızın komutanını tanıdığımı ima eden bir hikâye açıp masayı soğuturum.',
-        tepki: 'Salonun bakışları muhafıza döndü; rezil olmamak için masadan kalktı.',
+        metin: '“Komutanınla eski dostuz,” diye blöf yaparım. “Gel, çantayı bir de onun önünde açalım.”',
+        tepki: 'Muhafızın eli çantadan çekiliyor. “Komutana benden selam söyle,” diyor kurye, gülerek.',
+        iz: 'komutanın adını kullanıp muhafızı caydırdın', yanki: 'Kurye seni “Komutanın en eski dostu” diye tanıtıyor.',
         v: { cephe: -1, taktik: 0, gizlilik: 0, etki: 2, destek: 1, dogaclama: 1 },
         sinif: { ozan: 3, sihirbaz: 1, rahip: 1 }, duzen: -2, etik: 2, alt: 0,
       },
       {
-        metin: 'Karışmam; çantanın üstündeki mührü ve kimin bu paketin peşinde olduğunu not ederim.',
-        tepki: 'Kurye yakalandı ama muhafızın cebine attığı gizli nişanı yalnız sen gördün.',
+        metin: 'Bir şey söylemem. Mührün şeklini ve çantayı muhafızdan kimin teslim aldığını aklıma yazarım.',
+        tepki: 'Kuryeyi götürüyorlar. Muhafızın cebine bir bakır kırlangıç girdiğini yalnız sen görüyorsun.',
+        iz: 'müdahale etmeden mührün izini sürdün', yanki: 'Kuryeyi götüren muhafız meclise giriyor. Cebindeki bakır kırlangıcı tanıyorsun.',
         v: { cephe: -1, taktik: 1, gizlilik: 1, etki: 0, destek: -2, dogaclama: 0 },
         sinif: { buyubagli: 3, buyucu: 1, kesis: 1 }, duzen: 2, etik: -2, alt: 1,
       },
@@ -326,29 +330,33 @@ export const SORULAR = [
     id: 'sisli-kopru',
     sahne: 'Sahne 2 · Sisli Köprü',
     gorsel: '../../img/sahne/pf2e-kopru.jpg',
-    baslik: 'Dar taş köprüde iki araba kafa kafaya kilitlendi. Arkadan sel geliyor, sürücüler birbirine bağırıp yolu tıkıyor.',
+    baslik: 'İki yük arabası köprünün ortasında burun buruna. Su ilk kemeri yuttu. Arabacılar hâlâ kimin geri gideceğini tartışıyor.',
     secenekler: [
       {
-        metin: 'Öne yürüyüp geçiş sırasını ben kurarım; önce hafif araba geri çekilecek, tartışma bitti.',
-        tepki: 'Net komutun kargaşayı kesti; iki araba da selden önce karşıya geçti.',
+        metin: 'Hafif arabayı geri aldırır, iki yakaya da geçiş sırasını bildiririm.',
+        tepki: 'Son tekerlek kıyıya vardığında köprünün korkuluğu kopuyor. Arabacılar ilk kez birbirine bakıyor.',
+        iz: 'köprüde geçiş sırasını kurdun', yanki: 'Bir vakitler sıraya soktuğun iki arabacı şimdi yaralıları taşıyor.',
         v: { cephe: 2, taktik: 1, gizlilik: -1, etki: 1, destek: 1, dogaclama: -1 },
         sinif: { savasci: 3, paladin: 2 }, duzen: 2, etik: 1, alt: 0,
       },
       {
-        metin: 'Bağıranları bırakır, köprü kemerinin altındaki eski kuru geçidi yoklayıp ekibi oradan geçiririm.',
-        tepki: 'Kimsenin fark etmediği dar patikadan ayakkabın bile ıslanmadan karşıya çıktın.',
+        metin: 'Ekibimi alır, kemerin altındaki eski keçi yoluna bakarım.',
+        tepki: 'İlk adımda taşlar kayıyor. Virajın ardında kuru bir patika var. Yukarıdaki kavga hâlâ duyuluyor.',
+        iz: 'köprüde sıkışınca ikinci bir yol aradın', yanki: 'Köprünün altındaki eski patikayı uzaktan tanıyorsun.',
         v: { cephe: 0, taktik: 0, gizlilik: 2, etki: -1, destek: 0, dogaclama: 2 },
         sinif: { korucu: 3, druid: 2, duzenbaz: 1 }, duzen: -1, etik: 0, alt: 0,
       },
       {
-        metin: 'Öndeki atın dizginini tutup arabayı kenara kendim iterim; beklersek hepimiz gideriz.',
-        tepki: 'Sürücü şaşkınlıkla sustu, yol bir anda açıldı. Bazen tek hamle on laftan iyidir.',
+        metin: 'Atı sakinleştirip arabanın önünü çeviririm. Tartışmayı kıyıda sürdürsünler.',
+        tepki: 'Topuğuna kadar suya batıyorsun. Araba dönünce geridekiler de omuz veriyor.',
+        iz: 'köprüde ilk yükü sen omuzladın', yanki: 'Bir arabacı seni görüp “Köprüde bize yardım eden o!” diye bağırıyor.',
         v: { cephe: 2, taktik: -2, gizlilik: -1, etki: 0, destek: 0, dogaclama: 2 },
         sinif: { barbar: 3, savasci: 1 }, duzen: -2, etik: 2, alt: 1,
       },
       {
-        metin: 'Acelesi olan zengin tüccara yanaşır, ekibimle yolunu açma karşılığında geçiş ücreti isterim.',
-        tepki: 'Keseyi peşin aldın; köprüden hem ilk geçen hem de cebi dolan sen oldun.',
+        metin: 'Acelesi olan tüccara bir fiyat söylerim. Öderse önce onun yükünü geçiririz.',
+        tepki: 'Tüccar keseyi avucuna sıkıştırıyor. Arkadaki yolcular onun armasını unutmuyor.',
+        iz: 'köprüde geçişi bir kazanca çevirdin', yanki: 'Köprüyü geçirdiğin tüccarın arması erzak arabalarında dalgalanıyor.',
         v: { cephe: 0, taktik: 1, gizlilik: 1, etki: 2, destek: -2, dogaclama: 0 },
         sinif: { buyubagli: 2, duzenbaz: 2, ozan: 1 }, duzen: 2, etik: -2, alt: 1,
       },
@@ -358,29 +366,33 @@ export const SORULAR = [
     id: 'yasak-harita',
     sahne: 'Sahne 3 · Kayıp Mühür',
     gorsel: '../../img/sahne/kayip-muhur.jpg',
-    baslik: 'Yanmış bir arşivde hem kayıp bir hazinenin yerini hem de belediye başkanının rüşvet listesini gösteren mühürlü bir harita buldun.',
+    baslik: 'Yanmış arşivde tek bir harita sağlam kalmış. Ön yüzünde gömünün yeri, arkasında başkanın rüşvet defteri var.',
     secenekler: [
       {
-        metin: 'Haritayı kopyalar, şifresini ve tuzak notlarını tamamen çözmeden kimseye tek kelime etmem.',
-        tepki: 'Sabaha kadar kenar notlarını söktün; haritadaki sahte rotayı şimdiden eledin.',
+        metin: 'Haritayı kopyalar, kenar notlarının şifresini çözene kadar beklerim.',
+        tepki: 'Mum tükenmek üzereyken iki yolun aslında aynı uçuruma çıktığını fark ediyorsun.',
+        iz: 'arşivdeki notların şifresini çözdün', yanki: 'Rehberin sattığı yol, haritada şifresini çözdüğün sahte güzergâh.',
         v: { cephe: -1, taktik: 2, gizlilik: 1, etki: -1, destek: 0, dogaclama: -2 },
         sinif: { buyucu: 3, kesis: 2 }, duzen: 2, etik: 0, alt: 0,
       },
       {
-        metin: 'Rüşvet listesini doğrudan şehir meclisinin kapısına çivilerim; saklanan kir büyür.',
-        tepki: 'Şehir çalkalandı. Güçlü düşmanlar kazandın ama kimse gerçeği gömemedi.',
+        metin: 'Listeyi meclisin kapısına asarım. Sabah pazara gelen herkes okusun.',
+        tepki: 'İlk okuyan, tezgâhı elinden alınan bir terzi. Öğlene kadar kapının önü dilekçelerle doluyor.',
+        iz: 'rüşvet listesini herkesin göreceği yere astın', yanki: 'Rehberin alacaklısı, meclis kapısına astığın listede de vardı.',
         v: { cephe: 1, taktik: 0, gizlilik: -1, etki: 1, destek: 2, dogaclama: 0 },
         sinif: { paladin: 2, rahip: 2, ozan: 1 }, duzen: 1, etik: 2, alt: 0,
       },
       {
-        metin: 'Listeyi başkanla kapalı kapı ardında koz olarak kullanır, hazine seferi için resmi izin koparırım.',
-        tepki: 'Başkan soğuk terler içinde mührü bastı. Artık şehrin kapıları sana ücretsiz.',
+        metin: 'Başkanla yalnız görüşürüm. Sessizliğimin karşılığı mühürlü bir sefer izni.',
+        tepki: 'Başkan belgeyi imzalıyor. Ardından kâtibine dönüp senin adını da deftere yazdırıyor.',
+        iz: 'başkanın sırrını sefer iznine çevirdin', yanki: 'Rehberin kesesinde, sefer iznini veren başkanın mührü var.',
         v: { cephe: -1, taktik: 1, gizlilik: 1, etki: 2, destek: -2, dogaclama: 0 },
         sinif: { buyubagli: 3, duzenbaz: 2 }, duzen: 2, etik: -2, alt: 1,
       },
       {
-        metin: 'Siyasete bulaşmam; haritayı katlayıp şafak sökmeden hazineye doğru yola çıkarım.',
-        tepki: 'Şehir kendi pisliğinde kalsın; rüzgâr yüzüne vururken ilk izi çoktan yakaladın.',
+        metin: 'Haritayı alıp şafaktan önce yola çıkarım. Hazineye ilk ulaşan ben olacağım.',
+        tepki: 'Şehrin kapıları açıldığında sen çoktan ilk menzil taşının gölgesindesin.',
+        iz: 'gömünün peşine herkesten önce düştün', yanki: 'Şafak vakti geçtiğin menzil taşı, rakiplerinin haritasında işaretli.',
         v: { cephe: 0, taktik: -1, gizlilik: 1, etki: -1, destek: -1, dogaclama: 2 },
         sinif: { korucu: 2, sihirbaz: 2, barbar: 1 }, duzen: -2, etik: -1, alt: 1,
       },
@@ -390,29 +402,33 @@ export const SORULAR = [
     id: 'gece-nobeti',
     sahne: 'Sahne 4 · Gece Nöbeti',
     gorsel: '../../img/sahne/cthulhu-fener.jpg',
-    baslik: 'Gece nöbetinde kampın dışında yaralı, yabancı bir izci fark ettin. Ekibin uyuyor; yabancının elinde kısa bir bıçak var ama soğuktan titriyor.',
+    baslik: 'Nöbetinde çadırların dışında yaralı bir izci beliriyor. Avucunda bir bıçak var. Soğuktan adını söyleyemiyor.',
     secenekler: [
       {
-        metin: 'Feneri indirip bıçağı bırakmasını söyler, yarasını sararım; korkmuş birine saldırmam.',
-        tepki: 'Bıçağı yere bıraktı ve yakındaki haydut kampının nöbet saatlerini anlattı.',
+        metin: 'Feneri indirip elindekini bırakmasını beklerim. Sonra yarasını sararım.',
+        tepki: 'İzci başını sallıyor. Az sonra sargının ucuna kömürle küçük bir yol çiziyor.',
+        iz: 'yaralı izciye yardım ettin', yanki: 'İzcinin sargıya çizdiği yol burada ikiye ayrılıyor.',
         v: { cephe: 0, taktik: 0, gizlilik: -1, etki: 1, destek: 2, dogaclama: 0 },
         sinif: { rahip: 3, druid: 2, paladin: 1 }, duzen: 1, etik: 2, alt: 0,
       },
       {
-        metin: 'Nefes alışını, ayak izlerini ve çevrede başka biri olup olmadığını sessizce süzerim.',
-        tepki: 'Sakin duruşun onu durdurdu; ne açığını verdin ne de gereksiz gürültü çıkardın.',
+        metin: 'Yerdeki izleri incelerim. Onu buraya kadar izleyen biri var mı?',
+        tepki: 'Karda tek sıra ayak izi uzanıyor. İzci bir kayanın dibine çöküp nefes alıyor.',
+        iz: 'nöbette karar vermeden önce izleri okudun', yanki: 'Nöbet gecesi gördüğün tek sıra ayak izi burada kesiliyor.',
         v: { cephe: 1, taktik: 1, gizlilik: 2, etki: -1, destek: 0, dogaclama: -1 },
         sinif: { kesis: 3, korucu: 2 }, duzen: 1, etik: 0, alt: 0,
       },
       {
-        metin: 'Hemen ekibi uyandırır, yabancının ellerini bağlamadan tek sözüne inanmam.',
-        tepki: 'Kamp güvende kaldı. Sert bir tedbirdi ama kimse uykusunda bıçaklanmadı.',
+        metin: 'Herkesi uyandırırım. Kim olduğunu öğrenene kadar izciyi gözetim altında tutarız.',
+        tepki: 'Sabah tuttuğunuz kayda üç kişi imza atıyor. İzci adını yazdığı satırı katlayıp kapatıyor.',
+        iz: 'izcinin sorumluluğunu bütün ekibe açtın', yanki: 'Nöbet defterinde izcinin gizlediği ad, yol taşına kazınmış.',
         v: { cephe: 2, taktik: 1, gizlilik: -1, etki: 0, destek: 1, dogaclama: -1 },
         sinif: { savasci: 3, paladin: 1, buyucu: 1 }, duzen: 2, etik: 0, alt: 0,
       },
       {
-        metin: 'Karanlıktan arkasına dolanıp bıçağını düşürür, üstündeki harita ve erzağa önce ben bakarım.',
-        tepki: 'Ne olduğunu anlamadan silahsız kaldı. Çantasındaki geçit haritası artık sende.',
+        metin: 'İzcinin düşürdüğü çantayı sessizce alırım. Önce içindeki haritaya ve erzağa bakarım.',
+        tepki: 'Çantadan katlanmış bir geçit haritası çıkıyor. Bir köşesi aceleyle koparılmış.',
+        iz: 'izcinin çantasındaki haritayı kendine aldın', yanki: 'İzciden aldığın haritanın yırtık köşesi tam buraya denk geliyor.',
         v: { cephe: 1, taktik: 0, gizlilik: 2, etki: 0, destek: -2, dogaclama: 1 },
         sinif: { duzenbaz: 3, barbar: 1, buyubagli: 1 }, duzen: -2, etik: -2, alt: 1,
       },
@@ -422,29 +438,33 @@ export const SORULAR = [
     id: 'lonca-vergisi',
     sahne: 'Sahne 5 · Lonca Pazarlığı',
     gorsel: '../../img/sahne/fate-galata.jpg',
-    baslik: 'Liman loncası, ekibinin teknesine piyasanın üç katı çıkış vergisi kesti. Lonca başkanı masada kahvesini yudumluyor.',
+    baslik: 'Liman loncası teknenin çıkış ücretini üçe katladı. Gelgit dönmeden yola çıkamazsanız bir gün kaybedeceksiniz.',
     secenekler: [
       {
-        metin: 'Eski liman tüzüğündeki geçiş muafiyeti maddesini çıkarıp masaya koyarım; kendi kuralıyla yenerim.',
-        tepki: 'Başkanın yüzü düştü; yazılı maddeye itiraz edemedi ve vergiyi yarıya çekti.',
+        metin: 'Liman tüzüğünü açar, muafiyet maddesini başkana yüksek sesle okurum.',
+        tepki: 'Kâtip fazladan yazdığı iki kalemi siliyor. Başkan, tüzüğün ertesi gün değişeceğini söylüyor.',
+        iz: 'limanda muafiyet maddesini buldun', yanki: 'Liman tüzüğünü okuduğun kâtip seni tanıyor.',
         v: { cephe: -1, taktik: 2, gizlilik: 0, etki: 1, destek: 0, dogaclama: -2 },
         sinif: { buyucu: 3, paladin: 1, kesis: 1 }, duzen: 2, etik: 1, alt: 0,
       },
       {
-        metin: 'Başkanın gururunu okşar, dönüşte adını yüceltecek bir ticaret hikâyesi ve ortaklık öneririm.',
-        tepki: 'On dakika sonra başkan kadeh kaldırıyor, geçiş belgesini kendi imzalıyordu.',
+        metin: 'Başkana bir ortaklık teklif ederim. Dönüşte herkes bu seferi onun adıyla anacak.',
+        tepki: 'Başkan geçiş belgesini imzalıyor. Sen daha rıhtıma varmadan teknenin adına kendi adını ekletmiş.',
+        iz: 'lonca başkanını ortaklıkla ikna ettin', yanki: 'Liman ortağın, baloda seni bütün konuklara tanıtmak istiyor.',
         v: { cephe: -1, taktik: 0, gizlilik: 0, etki: 2, destek: 1, dogaclama: 1 },
         sinif: { ozan: 3, sihirbaz: 2 }, duzen: -1, etik: 1, alt: 0,
       },
       {
-        metin: 'Hiç pazarlık etmem; gece sisinde liman zincirinin altından sessizce süzülüp çıkarım.',
-        tepki: 'Sabah lonca boş iskeleye baktı. Teknen çoktan açık denize açılmıştı.',
+        metin: 'Gece sisini bekleyip limandan sessizce ayrılırım.',
+        tepki: 'Sabah yoklamasında kâtibin önünde boş bir iskele ve adı okunmamış bir tekne kalıyor.',
+        iz: 'limandan kimseye görünmeden ayrıldın', yanki: 'Liman yoklamasında seni arayan kâtip baloda karşına çıkıyor.',
         v: { cephe: 0, taktik: 0, gizlilik: 2, etki: -1, destek: 0, dogaclama: 1 },
         sinif: { duzenbaz: 3, korucu: 2 }, duzen: -2, etik: 0, alt: 1,
       },
       {
-        metin: 'Başkanın rakibini devirecek bilgiyi alçak sesle iletir, karşılığında bize özel dokunulmazlık mührü alırım.',
-        tepki: 'Herkes vergi öderken sana özel geçiş sancağı verildi; güç doğru kapıda açılır.',
+        metin: 'Başkanın bir rakibi hakkında bildiklerimi söyler, bize özel bir geçiş mührü isterim.',
+        tepki: 'Mühür elinde. Balmumu henüz sıcakken başkanın rakibi bir sonraki masadan kalkıyor.',
+        iz: 'bildiklerini geçiş mührü karşılığında sattın', yanki: 'Baloya girişte limandan aldığın mühür bütün kapıları açıyor.',
         v: { cephe: -1, taktik: 1, gizlilik: 1, etki: 2, destek: -2, dogaclama: 0 },
         sinif: { buyubagli: 3, duzenbaz: 1 }, duzen: 2, etik: -2, alt: 1,
       },
@@ -454,29 +474,33 @@ export const SORULAR = [
     id: 'bozkir-salgini',
     sahne: 'Sahne 6 · Bozkır Köyü',
     gorsel: '../../img/sahne/bozkir.jpg',
-    baslik: 'Yol üstündeki küçük köyde su kuyusu zehirlenmiş. Sende yalnız iki günlük şifa malzemesi var ama asıl görevin için zaman daralıyor.',
+    baslik: 'Bozkır köyünün tek kuyusunda kara bir büyü var. İki günlük şifa malzemen kaldı. Yarın akşam başka bir köyde seni bekliyorlar.',
     secenekler: [
       {
-        metin: 'Görevi bir gün erteleyip malzemeyi köye harcarım; arkada ölü bırakıp kahraman olunmaz.',
-        tepki: 'Zaman kaybettin ama köyün çocukları sabaha çıktı; ihtiyar heyeti sana gizli bir geçit söyledi.',
+        metin: 'Görevi bir gün erteler, elimdeki şifa malzemesinin tamamını köye bırakırım.',
+        tepki: 'Gün ağarırken boş çantanı geri getiriyorlar. Dibine bir avuç meşe palamudu koymuşlar.',
+        iz: 'yolculuğunu erteleyip köye yardım ettin', yanki: 'Köyden getirdiğin meşe palamutları avucunda çatlıyor.',
         v: { cephe: 0, taktik: 0, gizlilik: -1, etki: 1, destek: 2, dogaclama: 0 },
         sinif: { rahip: 3, paladin: 2 }, duzen: 1, etik: 2, alt: 0,
       },
       {
-        metin: 'Kuyunun kaynağını ve toprağın akışını inceleyip zehri doğadan topladığım bitkilerle keserim.',
-        tepki: 'İksirini harcamadan akıntıyı temizledin; doğa bilgin hem köyü hem erzağı kurtardı.',
+        metin: 'Büyünün kaynağını ararım. Suyu karartan tılsımı bulursam şifa kesem dolu kalır.',
+        tepki: 'Kayaların arasındaki tılsım söndüğünde kuyunun dibinde yıllar önce düşmüş bir yüzük görünüyor.',
+        iz: 'kuyudaki büyünün kaynağını araştırdın', yanki: 'Kuyuda gördüğün yüzüğün eşi bir ağacın dalında asılı.',
         v: { cephe: 0, taktik: 1, gizlilik: 1, etki: -1, destek: 2, dogaclama: 2 },
         sinif: { druid: 3, korucu: 2 }, duzen: 0, etik: 2, alt: 0,
       },
       {
-        metin: 'Köylüye kaynatma ve karantina düzeni kurup eldeki malzemenin yarısını bırakır, yola devam ederim.',
-        tepki: 'Ne görevi yaktın ne köyü terk ettin; soğukkanlı bir orta yol kurdun.',
+        metin: 'Malzemenin yarısını bırakırım. Kuyunun başında sabaha kadar sürecek bir nöbet kurarız.',
+        tepki: 'Çoban, sabah nöbetini üstleniyor. Sen yola çıkarken uzaktan su kovalarının sesini duyuyorsun.',
+        iz: 'şifa malzemesini iki köy arasında paylaştırdın', yanki: 'Kuyunun nöbetini devralan çoban şimdi korunun kıyısında.',
         v: { cephe: 0, taktik: 2, gizlilik: 0, etki: 0, destek: 1, dogaclama: -1 },
         sinif: { buyucu: 2, kesis: 2, savasci: 1 }, duzen: 2, etik: 0, alt: 0,
       },
       {
-        metin: 'Malzememi kendime saklarım; kuyuyu zehirleyenlerin izini sürüp ödülü kim veriyorsa oraya giderim.',
-        tepki: 'Köyü geride bıraktın ama haydutların kampına vaktinde ulaşıp ganimeti topladın.',
+        metin: 'Malzememi saklar, büyüyü yapanın başına konan ödülün peşine düşerim.',
+        tepki: 'Ödülü aldığında kese ağır geliyor. Köye giden su arabalarının izleri ufka kadar uzanıyor.',
+        iz: 'kuyuyu bırakıp ödülün izini sürdün', yanki: 'Ödül paralarının üzerinde bu korunun ağacı var.',
         v: { cephe: 1, taktik: 0, gizlilik: 1, etki: 0, destek: -2, dogaclama: 1 },
         sinif: { barbar: 2, buyubagli: 2, duzenbaz: 1 }, duzen: -2, etik: -2, alt: 1,
       },
@@ -488,29 +512,33 @@ export const SORULAR = [
     gorsel: '../../img/arac/evren.jpg',
     sanatci: 'Kamu Malı / Müze Arşivi',
     sanatciUrl: 'https://commons.wikimedia.org/',
-    baslik: 'Erzak azaldı. Önünde iki rota var: dört günlük güvenli kervan yolu, ya da bir günlük ama kimsenin dönmediği antik vadi.',
+    baslik: 'Erzak tükeniyor. Dört günlük kervan yoluyla bir günlük tekinsiz vadi arasında seçim yapacaksın.',
     secenekler: [
       {
-        metin: 'Güvenli kervan yoluna girip erzağı sıkı karneye bağlarım; partiyi kumara atmam.',
-        tepki: 'Açlık zorladı ama tek çizik almadan hedefe ulaştınız; disiplin kazandı.',
+        metin: 'Kervan yolunu seçer, son lokmaya kadar herkese eşit pay ayırırım.',
+        tepki: 'Dördüncü gün son ekmeği bölüşüyorsunuz. Uzakta ilk hanın bacası tütüyor.',
+        iz: 'uzun yolda erzağı paylara böldün',
         v: { cephe: 1, taktik: 1, gizlilik: -1, etki: 0, destek: 2, dogaclama: -2 },
         sinif: { savasci: 2, rahip: 2, paladin: 1 }, duzen: 2, etik: 1, alt: 0,
       },
       {
-        metin: 'Vadinin rüzgârını, kuş hareketini ve taşlardaki yosunu okuyup güvenli geçidi bularak girerim.',
-        tepki: 'İzleri doğru okudun; iki gün kazandınız ve temiz bir kaynak buldunuz.',
+        metin: 'Vadinin girişinde kuşların uçuşunu ve kayalardaki yosunu incelerim.',
+        tepki: 'Kırlangıçların alçaldığı yerde tatlı su buluyorsunuz. Yolculuk iki gün kısalıyor.',
+        iz: 'vadide kuşların gösterdiği yolu izledin',
         v: { cephe: 0, taktik: 1, gizlilik: 2, etki: -1, destek: 1, dogaclama: 2 },
         sinif: { korucu: 3, druid: 3 }, duzen: 0, etik: 1, alt: 0,
       },
       {
-        metin: 'Antik vadiye dalarım! Orada ne saklı olduğunu görmeden uzun yolda sürünmem.',
-        tepki: 'Vadi tekinsiz hışırtılarla doluydu ama hiç bilinmeyen bir sunak keşfettin.',
+        metin: 'Vadiye girerim. Dönmeyen yolcuların orada ne gördüğünü öğrenmek istiyorum.',
+        tepki: 'Kuru otların arasında bir sunak var. Üzerinde bir önceki yolcunun yarım kalmış mektubu duruyor.',
+        iz: 'bilinmeyen vadiye ilk adımı attın',
         v: { cephe: 1, taktik: -2, gizlilik: 0, etki: 1, destek: -1, dogaclama: 2 },
         sinif: { sihirbaz: 3, barbar: 2, ozan: 1 }, duzen: -2, etik: -1, alt: 1,
       },
       {
-        metin: 'Vadideki antik kalıntıyı yalnız bizim almamız için kısa yolu seçer, riski diğerlerine paylaştırırım.',
-        tepki: 'Sert bir tırmanıştı ama vadinin ortasındaki nadir mühür yalnız senin çantana girdi.',
+        metin: 'Vadideki kalıntıya tek başıma ulaşmak için tehlikeli geçişi önce diğerlerine denetirim.',
+        tepki: 'Antik mührü cebine koyuyorsun. Akşam ateşinde kimse sana yer açmıyor.',
+        iz: 'vadide riski başkalarına bıraktın',
         v: { cephe: 0, taktik: 1, gizlilik: 1, etki: 1, destek: -2, dogaclama: 0 },
         sinif: { buyubagli: 3, duzenbaz: 2 }, duzen: -1, etik: -2, alt: 1,
       },
@@ -522,29 +550,33 @@ export const SORULAR = [
     gorsel: '../../img/arac/tuzak.jpg',
     sanatci: 'Kamu Malı / Müze Arşivi',
     sanatciUrl: 'https://commons.wikimedia.org/',
-    baslik: 'Yeraltı odasında ağır taş kapı kapandı ve hava hızla azalıyor. Duvarda rün kilidi, ortada çatlak bir sütun, kenarda paslı menteşe var.',
+    baslik: 'Taş kapı arkandan kapandı. Kandil sönmek üzere. Duvarda üç rün, çatlak bir sütun ve paslı bir menteşe görüyorsun.',
     secenekler: [
       {
-        metin: 'Nefesimi yavaşlatıp rünlerin dizilim mantığını çözer, kilidi sırasıyla açarım.',
-        tepki: 'Üçüncü ründe mekanizma tıkırdadı; kapı tek tuzak tetiklemeden açıldı.',
+        metin: 'Ekip sessizken rünlerin yanıp sönme sırasını çözerim.',
+        tepki: 'Üçüncü işaret sönünce taş kapı bir nefes kadar aralanıyor. Dışarıdan çam kokusu geliyor.',
+        iz: 'taş kapıdaki işaretlerin sırasını çözdün', yanki: 'Taş kapıdaki üç işaret duvarda yeniden beliriyor.',
         v: { cephe: -1, taktik: 2, gizlilik: 0, etki: -1, destek: 1, dogaclama: -2 },
         sinif: { buyucu: 3, kesis: 2 }, duzen: 2, etik: 1, alt: 0,
       },
       {
-        metin: 'Vakit yok — çatlak sütuna tüm ağırlığımla yüklenip duvarı yararım!',
-        tepki: 'Taşlar gürültüyle dağıldı, serin hava içeri doldu. Ham kuvvet işi bitirdi.',
+        metin: 'Çatlak sütuna omuz veririm. Bir aralık açılması yeter.',
+        tepki: 'Taş tozu her yeri kaplıyor. Önce birinin öksürdüğünü, sonra güldüğünü duyuyorsun.',
+        iz: 'kapı kapanınca gücüne güvendin', yanki: 'Sütundan kalan beyaz toz hâlâ omzunda.',
         v: { cephe: 2, taktik: -2, gizlilik: -1, etki: 0, destek: 0, dogaclama: 2 },
         sinif: { barbar: 3, savasci: 2 }, duzen: -2, etik: 0, alt: 1,
       },
       {
-        metin: 'Rünlere hiç dokunmam; bıçağımla paslı menteşe pimini yerinden sökerim.',
-        tepki: 'Büyülü kilidi tamamen baypas ettin; kapı sessizce yana kaydı.',
+        metin: 'Rünleri kendi hâline bırakır, eski menteşeye odaklanırım.',
+        tepki: 'Kilit hâlâ kapalı. Kapının kendisi ise çoktan duvara yaslanmış duruyor.',
+        iz: 'büyülü kapının sıradan menteşesini fark ettin', yanki: 'Kulağına taş odadaki menteşenin gıcırtısı geliyor.',
         v: { cephe: 0, taktik: 1, gizlilik: 2, etki: 0, destek: 0, dogaclama: 1 },
         sinif: { duzenbaz: 3, korucu: 2 }, duzen: -1, etik: 0, alt: 1,
       },
       {
-        metin: 'Odadaki büyü akışını hissedip tek bir içgüdüsel kıvılcımla rünleri aşırı yüklerim.',
-        tepki: 'Rünler mavi bir patlamayla dağıldı ve kapı ardına kadar savruldu.',
+        metin: 'Büyünün akışına kapılır, rünlere bir kıvılcım gönderirim.',
+        tepki: 'Kapı açılıyor. Birkaç saniye boyunca herkesin gölgesi diğerinden farklı bir yöne düşüyor.',
+        iz: 'rünleri içgüdülerinle harekete geçirdin', yanki: 'Taş odada dağılan gölgeleriniz yine ayrı yönlere düşüyor.',
         v: { cephe: -1, taktik: -1, gizlilik: 0, etki: 2, destek: -1, dogaclama: 2 },
         sinif: { sihirbaz: 3, buyubagli: 2, druid: 1 }, duzen: -1, etik: -1, alt: 1,
       },
@@ -554,29 +586,33 @@ export const SORULAR = [
     id: 'ihanet-rehberi',
     sahne: 'Sahne 9 · Kıyı Kalesi',
     gorsel: '../../img/sahne/kizkalesi.jpg',
-    baslik: 'Günlerdir güvendiğin rehberin rakip gruba rota sattığını yakaladın. Diz çökmüş, borç yüzünden ailesini kurtarmak için yaptığını söylüyor.',
+    baslik: 'Rehberin yolunuzu rakiplerine satmış. Ailesinin borcunu kapatmak için yaptığını söylüyor.',
     secenekler: [
       {
-        metin: 'Onu affeder, ailesini borçtan kurtaracak yeni bir plan kurarım; kin yeni ihanet doğurur.',
-        tepki: 'Rehber gözyaşlarıyla taraf değiştirdi ve rakibin pusu noktasını eksiksiz verdi.',
+        metin: 'Onu affeder, ailesinin borcunu birlikte kapatmanın bir yolunu ararım.',
+        tepki: 'Rehber parayı geri vermeyi kabul ediyor. İlk taksit olarak önünüze gerçek geçit çizimini seriyor.',
+        iz: 'rehbere güveni yeniden kazanma şansı verdin',
         v: { cephe: -1, taktik: 0, gizlilik: -1, etki: 2, destek: 2, dogaclama: 0 },
         sinif: { rahip: 3, ozan: 2, druid: 1 }, duzen: 0, etik: 2, alt: 0,
       },
       {
-        metin: 'Sebebini dinlerim ama güven bitti; zararımızı telafi edip gruptan ayrılacak.',
-        tepki: 'Ne acımasız ne saf davrandın. Net çizgin ekibin geri kalanına güven verdi.',
+        metin: 'Zararı karşılamasını isterim. Bir sonraki menzilde yollarımız ayrılır.',
+        tepki: 'Son ücreti ortak kasaya bırakıyor. Sabah uyandığınızda eyerinin asılı olduğu yer boş.',
+        iz: 'rehberden zararı karşılayıp ayrılmasını istedin',
         v: { cephe: 1, taktik: 1, gizlilik: -1, etki: 1, destek: 1, dogaclama: -2 },
         sinif: { paladin: 3, kesis: 2, savasci: 1 }, duzen: 2, etik: 1, alt: 0,
       },
       {
-        metin: 'Serbest bırakmam — rakibe sahte rota yollaması için onu kendi çift taraflı ajanıma çeviririm.',
-        tepki: 'İhaneti kendi stratejine bağladın; rakip doğrudan hazırladığın tuzağa yürüdü.',
+        metin: 'Rakiplere bir de sahte güzergâh satmasını isterim. Bu kez benim hesabıma çalışacak.',
+        tepki: 'Akşam tepelerde ters yöne giden bir fener dizisi beliriyor. Rehber ücretini soruyor.',
+        iz: 'ihaneti rakiplerine karşı kullandın',
         v: { cephe: -1, taktik: 2, gizlilik: 2, etki: 1, destek: -2, dogaclama: 0 },
         sinif: { buyubagli: 3, duzenbaz: 2, buyucu: 1 }, duzen: 1, etik: -2, alt: 1,
       },
       {
-        metin: 'İhanetin bahanesi olmaz; eşyasına el koyup anında kapı dışarı ederim.',
-        tepki: 'Kısa ve sert. Kimse bir daha arkandan iş çevirmeye cesaret edemeyecek.',
+        metin: 'Eşyasına el koyup onu hemen gruptan çıkarırım.',
+        tepki: 'Rehber azığı olmadan uzaklaşıyor. O gece yolu tarif edecek kimse kalmıyor.',
+        iz: 'rehberi beklemeden uzaklaştırdın',
         v: { cephe: 2, taktik: -1, gizlilik: 0, etki: -1, destek: -2, dogaclama: 1 },
         sinif: { barbar: 3, korucu: 1, savasci: 1 }, duzen: -2, etik: -2, alt: 1,
       },
@@ -586,29 +622,33 @@ export const SORULAR = [
     id: 'ganimet-tilsimi',
     sahne: 'Sahne 10 · Ganimet Masası',
     gorsel: '../../img/hazine-sandik.jpg',
-    baslik: 'Zindan bitti, sandık açıldı. İçinde çok güçlü tek bir tılsım ve herkese yetecek kadar altın var. Tılsımı iki kişi birden istiyor.',
+    baslik: 'Sandıktaki altın herkese yeter. Fakat içinden çıkan tılsım tek bir kişiyi koruyabiliyor. İki arkadaşın birden elini uzatıyor.',
     secenekler: [
       {
-        metin: 'Tılsım partiye en çok hayatta kalma payı katan kişiye gitmeli; gerekirse ben geri çekilirim.',
-        tepki: 'Fedakârlığın masadaki gerginliği bitirdi; grup sonraki kavgada gözü kapalı yanında durdu.',
+        metin: 'Tılsımı en çok tehlikeye giren kişiye öneririm. Kendi payımdan vazgeçmeye hazırım.',
+        tepki: 'Öncünüz tılsımı boynuna geçiriyor. İlk kez sizden önce yürümek için gönüllü oluyor.',
+        iz: 'tılsımı en çok risk alan kişiye bıraktın', yanki: 'Öncünün boynundaki tılsım ince bir sesle ötüyor.',
         v: { cephe: 0, taktik: 0, gizlilik: -1, etki: 1, destek: 2, dogaclama: 0 },
         sinif: { rahip: 3, paladin: 2, druid: 1 }, duzen: 1, etik: 2, alt: 0,
       },
       {
-        metin: 'Başta konuştuğumuz kural neyse o: açık oylama veya adil zar atılır, itiraz edilmez.',
-        tepki: 'Şeffaf kural kimseyi kırmadı; paylaşım beş dakikada temizce kapandı.',
+        metin: 'Yola çıkarken anlaştığımız usulü hatırlatırım. Herkesin önünde oylayalım.',
+        tepki: 'Son oy okunuyor. Kaybeden, tılsımın bağını kazananın boynuna kendi eliyle bağlıyor.',
+        iz: 'tılsımı yol başındaki kuralla paylaştırdın', yanki: 'Bir an, tılsım için oy verdiğiniz masayı görüyorsun. Bu kez kararı tek başına vereceksin.',
         v: { cephe: 1, taktik: 2, gizlilik: -1, etki: 0, destek: 1, dogaclama: -2 },
         sinif: { kesis: 3, savasci: 2, buyucu: 1 }, duzen: 2, etik: 1, alt: 0,
       },
       {
-        metin: 'Tılsımı satıp parasıyla herkese özel donanım ve yeni bir üs kurmayı öneririm.',
-        tepki: 'Tek bir eşya yerine bütün partiyi büyüten teklif herkesin hoşuna gitti.',
+        metin: 'Satıp parasıyla ortak bir üs kurmayı öneririm. Kalanla da herkesin eksiğini tamamlarız.',
+        tepki: 'Bir hafta sonra elinizde altı anahtar var. İlk kez aynı binaya ev diyorsunuz.',
+        iz: 'tılsımı ortak bir eve çevirdin', yanki: 'Ortak evinizin anahtarı cebinde buz kesiyor.',
         v: { cephe: -1, taktik: 1, gizlilik: 1, etki: 2, destek: 1, dogaclama: 1 },
         sinif: { ozan: 3, duzenbaz: 2, korucu: 1 }, duzen: -1, etik: 1, alt: 1,
       },
       {
-        metin: 'Tılsımın gizli etkisini en iyi ben kullanırım; ikna edici argümanla masadan kendim alırım.',
-        tepki: 'Sert ama net konuştun; tılsım sende kaldı, şimdi hakkını verme sırası sende.',
+        metin: 'Tılsımın sırrını çözdüğümü söyler, bende kalması için ikisini de ikna ederim.',
+        tepki: 'Tılsım avucunda ısınıyor. Artık hiçbir nöbette tek başına kalmana izin vermiyorlar.',
+        iz: 'tılsımın sende kalmasını sağladın', yanki: 'Sende kalan tılsım avucunu yakıyor.',
         v: { cephe: 0, taktik: 1, gizlilik: 1, etki: 2, destek: -2, dogaclama: 1 },
         sinif: { buyubagli: 3, sihirbaz: 2, buyucu: 1 }, duzen: -1, etik: -2, alt: 1,
       },
@@ -618,29 +658,33 @@ export const SORULAR = [
     id: 'gece-sarayi',
     sahne: 'Sahne 11 · Gece Balosu',
     gorsel: '../../img/sahne/vampire-beyoglu.jpg',
-    baslik: 'Soylu bir davette ev sahibinin gizli zindanında masum bir tutsak olduğunu öğrendin. Salon kalabalık, muhafızlar her kapıda.',
+    baslik: 'Balonun müziği susunca döşemenin altından bir ses geliyor. Ev sahibinin zindanında haksız yere tutulan bir mahkûm var.',
     secenekler: [
       {
-        metin: 'Balo ortasında müziği kestirip ev sahibini kalabalığın önünde sorgulayarak baskı kurarım.',
-        tepki: 'Salon buz kesti; ev sahibi skandal büyümeden tutsağı çıkarmak zorunda kaldı.',
+        metin: 'Orkestrayı durdururum. Ev sahibine herkesin duyacağı bir sesle aşağıda kimin olduğunu sorarım.',
+        tepki: 'Bir çift dans etmeyi sürdürüyor. Üçüncü adımda aşağıdan aynı ritimle üç vuruş geliyor. Ev sahibi anahtarı çıkarıyor.',
+        iz: 'bütün salonu bir haksızlığa tanık ettin',
         v: { cephe: 1, taktik: 0, gizlilik: -2, etki: 2, destek: 1, dogaclama: 1 },
         sinif: { ozan: 3, paladin: 2, sihirbaz: 1 }, duzen: -2, etik: 2, alt: 0,
       },
       {
-        metin: 'Garson kılığına girip anahtar halkasını yürütür, kimse fark etmeden tutsağı arka bahçeden çıkarırım.',
-        tepki: 'Balonun ritmi bile bozulmadı; tutsak çoktan güvenli eve ulaşmıştı.',
+        metin: 'Hizmetkârların arasına karışıp tutsağa bahçeden çıkış yolu açarım.',
+        tepki: 'Gece bitmeden bahçeden iki kişi geçiyor. Sabah sayımında yalnızca bir hizmet önlüğü eksik.',
+        iz: 'tutsağı kalabalığa karışarak çıkardın',
         v: { cephe: -1, taktik: 1, gizlilik: 2, etki: 1, destek: 1, dogaclama: 1 },
         sinif: { duzenbaz: 3, kesis: 2 }, duzen: -2, etik: 2, alt: 1,
       },
       {
-        metin: 'Önce muhafız vardiya değişimini ve kaçış hatlarını haritalar, tek hamlelik temiz plan kurarım.',
-        tepki: 'Saat başındaki üç dakikalık boşlukta sıfır çatışmayla içeri girip çıktınız.',
+        metin: 'Vardiya saatlerini ve koridorları not ederim. Ekiple tam saatinde harekete geçeriz.',
+        tepki: 'Gece yarısı çanının son vuruşunda koğuş boş. Planın kenarına birisi küçük bir teşekkür yazmış.',
+        iz: 'kurtarma için doğru anı hesapladın',
         v: { cephe: 0, taktik: 2, gizlilik: 1, etki: -1, destek: 1, dogaclama: -2 },
         sinif: { buyucu: 3, savasci: 1, korucu: 1 }, duzen: 2, etik: 0, alt: 0,
       },
       {
-        metin: 'Tutsağı bırakmam; ev sahibinin bu sırrını bildiğimi gösterip karşılığında büyük bir borç yazdırırım.',
-        tepki: 'Tutsak içeride kaldı ama şehrin en zengin ailesi artık senin tek sözüne bakıyor.',
+        metin: 'Ev sahibine sırrını bildiğimi fısıldarım. Sessiz kalırsam bana büyük bir iyilik borçlanacak.',
+        tepki: 'Ev sahibi elini sıkıyor. Müzik yeniden başlıyor. Ayaklarının altında hâlâ birileri kapıyı çalıyor.',
+        iz: 'mahkûmun sırrını bir alacağa çevirdin',
         v: { cephe: -1, taktik: 1, gizlilik: 1, etki: 2, destek: -2, dogaclama: 0 },
         sinif: { buyubagli: 3, duzenbaz: 1 }, duzen: 2, etik: -2, alt: 1,
       },
@@ -652,29 +696,33 @@ export const SORULAR = [
     gorsel: '../../img/arac/sunucu-rp.jpg',
     sanatci: 'Kamu Malı / Müze Arşivi',
     sanatciUrl: 'https://commons.wikimedia.org/',
-    baslik: 'Eski bir tapınakta yaralı bir orman ruhu, köyün avcılarını lanetlemiş. Köylüler ruhu yok etmeni istiyor; ruh ise avcıların kutsal koruyu yaktığını söylüyor.',
+    baslik: 'Orman ruhu köyün avcılarını lanetlemiş. Avcılar ruhu kovmanı istiyor. Ruh, yanmış koruyu işaret ediyor.',
     secenekler: [
       {
-        metin: 'İki tarafı da dinler, koruyu yeniden dikme şartıyla laneti kaldıran bağlayıcı bir barış kurarım.',
-        tepki: 'Ne köy yıkıldı ne koru öldü; iki taraf da sözleşmeye uymak zorunda kaldı.',
+        metin: 'Avcıların koruyu yeniden dikeceği, ruhun da laneti kaldıracağı bir anlaşma yaparım.',
+        tepki: 'İlk fidan toprağa girince en genç avcının sesi geri geliyor. Sana ilk sorduğu şey ikinci fidanın yeri.',
+        iz: 'koruyu onarmak için iki tarafı uzlaştırdın',
         v: { cephe: -1, taktik: 1, gizlilik: 0, etki: 1, destek: 2, dogaclama: 2 },
         sinif: { druid: 3, rahip: 2, ozan: 1 }, duzen: 1, etik: 2, alt: 0,
       },
       {
-        metin: 'Sözünü bozan avcılardır; ruhun yanında durup köylülerin koruya girişini kesin olarak yasaklarım.',
-        tepki: 'Köylüler homurdandı ama koru kurtuldu; orman sana geçitlerini açtı.',
+        metin: 'Ruhun tarafını tutarım. Köyün ihtiyacı olsa bile avcılar bir daha koruya giremeyecek.',
+        tepki: 'Avcılar sınır taşını geride bırakıyor. Gece, küllerin altından cılız bir sürgün doğruluyor.',
+        iz: 'koruya girişleri durdurdun',
         v: { cephe: 1, taktik: 0, gizlilik: 1, etki: -1, destek: 1, dogaclama: 2 },
         sinif: { druid: 3, korucu: 2, barbar: 1 }, duzen: -2, etik: 1, alt: 1,
       },
       {
-        metin: 'Lanetin kurallarını inceleyip ruhu öldürmeden mühürlerim; köy güvende kalır, güç de kaybolmaz.',
-        tepki: 'Ruh sakinleştirildi; tapınağın eski mührü hakkında değerli kayıtlar çıkardın.',
+        metin: 'Lanetin hangi söze bağlı olduğunu bulur, ruhu incitmeden tapınağa mühürlerim.',
+        tepki: 'Son heceyi taşın üstüne yazınca avcılar ayağa kalkıyor. Geceleri tapınakta hâlâ yaprak sesi var.',
+        iz: 'lanetin bağlı olduğu sözü çözdün',
         v: { cephe: 0, taktik: 2, gizlilik: 0, etki: -1, destek: 1, dogaclama: -2 },
         sinif: { buyucu: 3, kesis: 2, paladin: 1 }, duzen: 2, etik: 0, alt: 0,
       },
       {
-        metin: 'Ruhun özünü kendi silahıma veya odağıma çeker, köyden de kurtarma ödülünü peşin alırım.',
-        tepki: 'İki taraftan da kazandın; odağın artık tuhaf bir soğuklukla titreşiyor.',
+        metin: 'Köyden ücretimi peşin alır, ruhun gücünü kendi muskama çekerim.',
+        tepki: 'İki kese gümüş ve soğuk bir muska. Bir daha o korudan kuş sesi gelmiyor.',
+        iz: 'orman ruhunun gücünü kendine aldın',
         v: { cephe: 1, taktik: 0, gizlilik: 0, etki: 1, destek: -2, dogaclama: 1 },
         sinif: { buyubagli: 2, sihirbaz: 2, barbar: 1 }, duzen: -1, etik: -2, alt: 1,
       },
@@ -686,29 +734,33 @@ export const SORULAR = [
     gorsel: '../../img/arac/hosgeldin.jpg',
     sanatci: 'Kamu Malı / Müze Arşivi',
     sanatciUrl: 'https://commons.wikimedia.org/',
-    baslik: 'Savaşın üçüncü turunda partinin büyücüsü yere düştü. Düşman komutanı hem ona hem de çıkış köprüsüne aynı anda bastırıyor.',
+    baslik: 'Köprüde büyücünüz dizlerinin üstüne çöktü. Karşı kıyıdan gelen birlik hem ona hem çıkışa yaklaşıyor.',
     secenekler: [
       {
-        metin: 'Doğrudan düşman komutanının önüne atlayıp tüm saldırıyı üstüme çekerim; arkamdan kimse geçemez.',
-        tepki: 'Ağır darbe aldın ama arkadaşın ayağa kalkacak zamanı kazandı.',
+        metin: 'Öne çıkar, büyücünün toparlanması için zaman kazanırım.',
+        tepki: 'Geriye doğru bir adım kayıyorsun. Tam o sırada büyücünün sesi arkandan geliyor. “Şimdi sıra bende.”',
+        iz: 'köprüde arkadaşına zaman kazandırdın',
         v: { cephe: 2, taktik: 0, gizlilik: -2, etki: 1, destek: 2, dogaclama: 0 },
         sinif: { savasci: 3, paladin: 2 }, duzen: 2, etik: 2, alt: 0,
       },
       {
-        metin: 'Çatışmayı bırakıp arkadaşımı ateş hattından çeker, hemen iyileştirip geri hatta toplarım.',
-        tepki: 'Parti dağılmadı; iki tur sonra tam kadro karşı saldırıya geçtiniz.',
+        metin: 'Büyücüyü güvenli bir yere taşır, onunla birlikte ekibe dönerim.',
+        tepki: 'Başını kaldırıp seni tanıyor. Köprüyü bu kez birbirinize yaslanarak geçiyorsunuz.',
+        iz: 'büyücüyü yalnız bırakmadın',
         v: { cephe: 0, taktik: 1, gizlilik: -1, etki: 0, destek: 2, dogaclama: 0 },
         sinif: { rahip: 3, druid: 2, ozan: 1 }, duzen: 1, etik: 2, alt: 0,
       },
       {
-        metin: 'Komutanın kalkan boşluğunu görüp doğrudan komutanı indirmeye oynarım; başı giderse birlik dağılır.',
-        tepki: 'Yüksek riskli tek hamlede komutan düştü; askerleri panikle geri çekildi.',
+        metin: 'Komutanı düelloya çağırırım. Kabul ederse birliğini bekletmek zorunda kalacak.',
+        tepki: 'Komutan elini kaldırıyor. Saflar duruyor. Arkadaşlarına açılan yolun ortasında tek başına kaldın.',
+        iz: 'komutanın dikkatini kendi üzerine çektin',
         v: { cephe: 2, taktik: -1, gizlilik: 1, etki: 0, destek: -1, dogaclama: 2 },
         sinif: { barbar: 3, kesis: 2, duzenbaz: 1 }, duzen: -2, etik: -1, alt: 1,
       },
       {
-        metin: 'Çıkış köprüsünü tutar, düşeni geride bırakma pahasına kalan ekibin sağ çıkmasını garantiye alırım.',
-        tepki: 'Acı bir karar ama grubun çoğu hayatta kaldı; bazen kayıp vermeden çıkış olmaz.',
+        metin: 'Çıkışı açık tutarım. Büyücüye geri dönemeyecek olsam bile diğerleri geçmeli.',
+        tepki: 'Son kişi kıyıya ulaştığında sayıyorsun. Sonra bir kez daha sayıyorsun. Hep bir eksik.',
+        iz: 'köprüde çoğunluğun geçişine öncelik verdin',
         v: { cephe: 0, taktik: 2, gizlilik: 1, etki: -1, destek: -2, dogaclama: -1 },
         sinif: { korucu: 2, buyucu: 2, buyubagli: 1 }, duzen: 1, etik: -2, alt: 1,
       },
@@ -720,29 +772,33 @@ export const SORULAR = [
     gorsel: '../../img/arac/canta.jpg',
     sanatci: 'Kamu Malı / Müze Arşivi',
     sanatciUrl: 'https://commons.wikimedia.org/',
-    baslik: 'Ustan veya eski bir komutanın, masum bir kasabayı "büyük savaş için gerekli fedakârlık" diyerek yakma emri verdi.',
+    baslik: 'Komutanın sana kendi mührüyle bir emir göndermiş. İçinde insanlar yaşarken kasabanın yakılmasını istiyor. Cevabın ne?',
     secenekler: [
       {
-        metin: 'Emri açıkça reddeder, üst makama şikâyet edip kasabayı kendi birliğimle savunurum.',
-        tepki: 'Rütbeni kaybettin ama kasaba ayakta kaldı; adın onurla anılmaya başladı.',
+        metin: 'Emri açıkça reddeder, mektubu üst makama iletirim. Birliğim kasabayı koruyacak.',
+        tepki: 'Ertesi gün rütbeni söküyorlar. Akşam her evin penceresinde senin için bir lamba yanıyor.',
+        iz: 'rütben pahasına emre karşı çıktın', yanki: 'Bekçi yakandaki sökülmüş rütbenin izine bakıyor.',
         v: { cephe: 2, taktik: 0, gizlilik: -1, etki: 1, destek: 2, dogaclama: -1 },
         sinif: { paladin: 3, savasci: 2, rahip: 1 }, duzen: 1, etik: 2, alt: 0,
       },
       {
-        metin: 'Emre uyuyor gibi görünüp gece kasabalıyı gizlice tahliye eder, boş binaları yakarım.',
-        tepki: 'Hem emir kâğıt üstünde yerine geldi hem tek bir sivilin burnu kanamadı.',
+        metin: 'Emri kabul etmiş gibi yapar, gece bütün kasabayı gizlice tahliye ederim.',
+        tepki: 'Sabah komutanın elinde boş sokakların raporu var. Dağın öte yüzünde bir bebek ilk kez gün ışığını görüyor.',
+        iz: 'kasaba halkını gizlice çıkardın', yanki: 'Bekçi, kurtardığın kasabanın eski adını mırıldanıyor.',
         v: { cephe: -1, taktik: 2, gizlilik: 2, etki: 1, destek: 1, dogaclama: 1 },
         sinif: { duzenbaz: 2, ozan: 2, korucu: 2 }, duzen: -2, etik: 2, alt: 1,
       },
       {
-        metin: 'Emir emirdir; savaşta zincir kırılırsa daha çok insan ölür. Duygumu kapatıp görevi yaparım.',
-        tepki: 'Görev bitti. Komutanın güvenini kazandın ama o gece uyku tutmadı.',
+        metin: 'Emri yerine getiririm. Birliğin dağılmasından doğacak kayıpları göze alamam.',
+        tepki: 'Komutanın ertesi sabah sana bir madalya veriyor. Arkasında artık haritada olmayan bir kasabanın adı var.',
+        iz: 'emir zincirine bağlı kalmayı seçtin', yanki: 'Bekçi madalyandaki kasabanın adını senden önce okuyor.',
         v: { cephe: 1, taktik: 1, gizlilik: -1, etki: -1, destek: -2, dogaclama: -2 },
         sinif: { savasci: 3, kesis: 2, buyucu: 1 }, duzen: 2, etik: -2, alt: 0,
       },
       {
-        metin: 'Kasabayı yakmam ama bu fırsatta komutanın yerini almak için kendi darbe planımı kurarım.',
-        tepki: 'Ertesi hafta yeni komutan sendin; eski düzen tek gecede el değiştirdi.',
+        metin: 'Kasabayı korurum. Mektubu komutanı görevden aldırıp yerine geçmek için kullanırım.',
+        tepki: 'Yeni emirleri yazman için önüne mühür koyuyorlar. Tanıdık bir el yazısıyla bir dilekçe gelmiş bile.',
+        iz: 'emri komutanlığı devralmak için kullandın', yanki: 'Bekçi yeni komuta mührüne selam veriyor.',
         v: { cephe: 1, taktik: 1, gizlilik: 1, etki: 2, destek: -2, dogaclama: 0 },
         sinif: { buyubagli: 3, barbar: 1, sihirbaz: 1 }, duzen: -1, etik: -2, alt: 1,
       },
@@ -754,29 +810,33 @@ export const SORULAR = [
     gorsel: '../../img/arac/ambiyans.jpg',
     sanatci: 'Kamu Malı / Müze Arşivi',
     sanatciUrl: 'https://commons.wikimedia.org/',
-    baslik: 'Terk edilmiş bir malikânede oda düzeni her on dakikada bir yer değiştiriyor. Ekip yorgun ve sinirler gerildi.',
+    baslik: 'Malikânenin odaları her on dakikada bir yer değiştiriyor. Üçüncü kez aynı salona çıktınız. Herkes yorgun.',
     secenekler: [
       {
-        metin: 'Duvarlara tebeşirle işaret koyup değişim periyodunu kronometre gibi çıkarırım; düzeni varsa çözülür.',
-        tepki: 'Üçüncü döngüde kalıbı yakaladın; çıkış koridoruna tek adımda girdiniz.',
+        metin: 'Duvarlara tebeşirle saatleri yazarım. Odaların ne zaman döndüğünü bulmalıyız.',
+        tepki: 'Üst üste binen üç çizgi sana bir kapının hep aynı yerde kaldığını gösteriyor.',
+        iz: 'malikânenin döngüsünü ölçtün',
         v: { cephe: -1, taktik: 2, gizlilik: 1, etki: 0, destek: 1, dogaclama: -2 },
         sinif: { buyucu: 3, korucu: 1, kesis: 1 }, duzen: 2, etik: 1, alt: 0,
       },
       {
-        metin: 'Haritayı boş verip odanın ritmine kulak veririm; hava akımı ve his beni nereye çekiyorsa oraya yürürüm.',
-        tepki: 'Mantıkla açıklanmasa da üçüncü kapı doğrudan bahçeye açıldı.',
+        metin: 'Haritayı katlar, rüzgâr hangi odadan esiyorsa oraya yürürüm.',
+        tepki: 'Bir perdenin ucu kımıldıyor. Arkasında, ilkbahar kokan küçük bir bahçe var.',
+        iz: 'değişen odalarda sezgini izledin',
         v: { cephe: 0, taktik: -2, gizlilik: 0, etki: 1, destek: 0, dogaclama: 2 },
         sinif: { sihirbaz: 3, druid: 3 }, duzen: -2, etik: 0, alt: 1,
       },
       {
-        metin: 'Önce ekibi bir odada toplayıp kısa mola verdirir, moralini toparlamadan tek adım attırmam.',
-        tepki: 'Panik dağıldı; sakinleşen ekip ipuçlarını birlikte beş dakikada fark etti.',
+        metin: 'Herkesi sofraya oturturum. Herkes dinlenene kadar burada bekleriz.',
+        tepki: 'Bir süre konuşmadan oturuyorsunuz. En sessiziniz, duvardaki portrede açık bir geçit fark ediyor.',
+        iz: 'yorgun ekibe mola verdin',
         v: { cephe: 0, taktik: 0, gizlilik: -1, etki: 2, destek: 2, dogaclama: 0 },
         sinif: { ozan: 3, rahip: 2, paladin: 1 }, duzen: 1, etik: 2, alt: 0,
       },
       {
-        metin: 'Duvardaki mekanizmayı zorla kırar ya da büyülü çekirdeğini söküp kendime alırım; ev dursun.',
-        tepki: 'Malikâne sarsılıp kilitlendi ama çekirdek taş artık cebinde parlıyor.',
+        metin: 'Evin büyülü çekirdeğini yerinden alırım. Hem odalar durur hem taş bende kalır.',
+        tepki: 'Odalar duruyor. Sen kapıdan çıkarken cebindeki taş onuncu dakikayı saymaya başlıyor.',
+        iz: 'evin büyüsünü yanında götürdün',
         v: { cephe: 2, taktik: -1, gizlilik: 0, etki: 0, destek: -2, dogaclama: 1 },
         sinif: { barbar: 2, buyubagli: 2, sihirbaz: 1 }, duzen: -2, etik: -2, alt: 1,
       },
@@ -788,29 +848,33 @@ export const SORULAR = [
     gorsel: '../../img/varlik/iskelet.jpg',
     sanatci: 'Kamu Malı / Müze Arşivi',
     sanatciUrl: 'https://commons.wikimedia.org/',
-    baslik: 'Eski bir mezarlıkta konuşan bir iskelet bekçi yolunu kesti. "Geçiş için ya unutulmuş bir gerçeği anlat ya da bir anını bırak" diyor.',
+    baslik: 'Mezarlığın kapısında kemikten bir bekçi duruyor. “Ya unutulmuş bir gerçeği anlat ya da bir anını burada bırak.”',
     secenekler: [
       {
-        metin: 'Kendimden bir şey vermem; bekçinin bağlı olduğu eski yemini sorgulayıp hakla geçerim.',
-        tepki: 'Bekçi kendi yeminindeki boşluğu kabul etti ve eğilerek kapıyı açtı.',
+        metin: 'Bekçiye yeminini kelimesi kelimesine tekrar ettiririm. Geçmek zaten hakkım olabilir.',
+        tepki: 'Yeminin son kelimesinde duraksıyor. Kapının yalnızca ölüler için kilitli olduğunu o da unutmuş.',
+        iz: 'bekçinin yeminini sorguladın',
         v: { cephe: 0, taktik: 2, gizlilik: 0, etki: 1, destek: 0, dogaclama: -2 },
         sinif: { buyucu: 2, paladin: 2, kesis: 2 }, duzen: 2, etik: 1, alt: 0,
       },
       {
-        metin: 'Samimi bir pişmanlığımı ve hikâyemi anlatırım; ölüler bile dinlenmek ister.',
-        tepki: 'Bekçi uzun süre sustu, sonra fenerini yakıp karanlık merdivende yol gösterdi.',
+        metin: 'Hâlâ pişman olduğum bir günü anlatırım. Bu defa kendi payımı da söyleyeceğim.',
+        tepki: 'Bekçi bir taşın üzerinden tozu siliyor. Üzerinde anlattığın güne ait bir tarih var.',
+        iz: 'bekçiye kendi hatanı anlattın',
         v: { cephe: -1, taktik: 0, gizlilik: 0, etki: 2, destek: 2, dogaclama: 1 },
         sinif: { ozan: 3, rahip: 2, druid: 1 }, duzen: 0, etik: 2, alt: 0,
       },
       {
-        metin: 'Bekçiyi lafa tutup arkasındaki karanlık sütundan sessizce geçer, hiç bedel ödemem.',
-        tepki: 'Sen çoktan kapıdan süzülürken bekçi hâlâ gölgeye soru soruyordu.',
+        metin: 'Bekçiye eski günlerini sorar, o anlatırken gölgelerin arasından geçerim.',
+        tepki: 'Sen öteki tarafa varınca bile hikâye sürüyor. Sonunu duymak için bir an duruyorsun.',
+        iz: 'bekçiyi lafa tutup bedeli atladın',
         v: { cephe: 0, taktik: 0, gizlilik: 2, etki: 0, destek: -1, dogaclama: 1 },
         sinif: { duzenbaz: 3, korucu: 2, kesis: 1 }, duzen: -2, etik: -1, alt: 1,
       },
       {
-        metin: 'Ne anı ne hikâye — pazarlık bitti, silahı çekip bekçiyi parçalayarak geçerim.',
-        tepki: 'Kemikler dağıldı. Hızlı geçtin ama mezarlığın sessizliği artık sana düşman.',
+        metin: 'Anılarımı vermem. Bedelini sonra ödemek pahasına geçidi zorlarım.',
+        tepki: 'Kapı açılıyor. Ardında yüzlerce taşın aynı anda senin adını fısıldadığını duyuyorsun.',
+        iz: 'anılarını korumak için geçidi zorladın',
         v: { cephe: 2, taktik: -2, gizlilik: -1, etki: -1, destek: -2, dogaclama: 2 },
         sinif: { barbar: 3, savasci: 2 }, duzen: -2, etik: -2, alt: 1,
       },
@@ -822,29 +886,33 @@ export const SORULAR = [
     gorsel: '../../img/arac/kriz.jpg',
     sanatci: 'Kamu Malı / Müze Arşivi',
     sanatciUrl: 'https://commons.wikimedia.org/',
-    baslik: 'Büyük düşmanı yenmek için son şansınız daraldı. Gölgelerin içinden bir varlık, tek bir iyilik karşılığında sana kesin zafer gücü teklif ediyor.',
+    baslik: 'Kuzey Kalesi düşmek üzere. Gölgelerden bir ses yükseliyor. “Bir gün senden bir iyilik isteyeceğim. Karşılığında bugün zafer senin.”',
     secenekler: [
       {
-        metin: 'Teklifi saniyesinde reddederim; kirli güçle kazanılan zafer, yenilgiden beterdir.',
-        tepki: 'Varlık alayla kayboldu ama partinin gözünde çizgin hiç sarsılmadı.',
+        metin: 'Ne isteyeceğini bilmeden söz vermem. Bedeli yenilgiyse göze alırım.',
+        tepki: 'Ses kesiliyor. Arkanda bir sandalye gıcırdıyor. Sonra bir tane daha. Yol arkadaşların yanına geliyor.',
+        iz: 'bedelini bilmediğin bir sözü vermedin',
         v: { cephe: 1, taktik: 0, gizlilik: -1, etki: 1, destek: 2, dogaclama: -1 },
         sinif: { paladin: 3, rahip: 2, kesis: 1 }, duzen: 2, etik: 2, alt: 0,
       },
       {
-        metin: 'Sözleşmenin her satırını inceler, açık bulup bedeli sınırlandırabilirsem imzalarım.',
-        tepki: 'Varlık şaşkınlıkla gülümsedi; ağır ama kontrollü bir güç artık elinde.',
+        metin: 'İyiliğin sınırlarını yazıya döktürürüm. Ancak o zaman imzalarım.',
+        tepki: 'Gölge son maddeyi üç kez okuyor. “Bir günlük iş,” diye mırıldanıyor. “Öyle olsun.”',
+        iz: 'anlaşmanın bedeline sınır koydun',
         v: { cephe: -1, taktik: 2, gizlilik: 1, etki: 2, destek: -2, dogaclama: 0 },
         sinif: { buyubagli: 3, buyucu: 2 }, duzen: 2, etik: -2, alt: 0,
       },
       {
-        metin: 'Kabul eder gibi yapıp varlığın gerçek adını veya zayıflığını öğrenmeye çalışırım.',
-        tepki: 'İmza atmadan tek bir ipucu kopardın; şimdi masada senin de bir kozun var.',
+        metin: 'Kabul edecekmiş gibi davranıp önce sözleşmeye onun gerçek adını yazmasını isterim.',
+        tepki: 'Mürekkep kuruyunca gölge kendi adından ürküyor. Kâğıt hâlâ senin elinde.',
+        iz: 'karşındakinin gerçek adını öğrendin',
         v: { cephe: 0, taktik: 1, gizlilik: 2, etki: 2, destek: 0, dogaclama: 1 },
         sinif: { duzenbaz: 2, ozan: 2, korucu: 1 }, duzen: -1, etik: 0, alt: 1,
       },
       {
-        metin: 'Düşünmeden gücü alırım; yarın ne olacağını yarın çözerim, bugün hayatta kalmamız lazım.',
-        tepki: 'Damarlarından yakıcı bir akım geçti; düşman ertesi gün karşında duramadı.',
+        metin: 'Teklifi kabul ederim. Önce kaleyi kurtaralım, yarının borcunu yarın düşünürüm.',
+        tepki: 'Surların üstünde şafak söküyor. Avucunun içinde küçücük bir yazı beliriyor. “Yarın.”',
+        iz: 'bugün için yarına borçlandın',
         v: { cephe: 1, taktik: -2, gizlilik: 0, etki: 1, destek: -2, dogaclama: 2 },
         sinif: { sihirbaz: 3, barbar: 2, buyubagli: 2 }, duzen: -2, etik: -2, alt: 1,
       },
@@ -856,29 +924,33 @@ export const SORULAR = [
     gorsel: '../../img/arac/senaryolar.jpg',
     sanatci: 'Kamu Malı / Müze Arşivi',
     sanatciUrl: 'https://commons.wikimedia.org/',
-    baslik: 'Uzun sefer bitti. Şehir seni kahraman ilan edip mecliste kalıcı bir koltuk teklif etti. Yarın sabah nasıl uyanmak istersin?',
+    baslik: 'Sefer bitti. Şehir meclisi sana ömür boyu bir koltuk teklif ediyor. Sabah olduğunda nerede olmak istersin?',
     secenekler: [
       {
-        metin: 'Koltuğu kabul ederim; adil ve kalıcı bir düzen kurmak için masanın içinde kalmak gerekir.',
-        tepki: 'Şehrin yeni omurgası sensin; artık verdiğin kararlar doğrudan yasaya dönüşüyor.',
+        metin: 'Mecliste kalırım. İlk işim, halkın söz alabileceği günleri takvime geçirmek olur.',
+        tepki: 'İlk toplantında kapıyı açık bırakıyorsun. İçeri, elinde dilekçesiyle bir çocuk giriyor.',
+        iz: 'meclisin kapısını halka açtın',
         v: { cephe: 1, taktik: 1, gizlilik: -1, etki: 1, destek: 2, dogaclama: -2 },
         sinif: { paladin: 2, savasci: 2, rahip: 2 }, duzen: 2, etik: 2, alt: 0,
       },
       {
-        metin: 'Teşekkür edip reddederim; sırt çantamı alıp haritanın dışındaki sessiz yollara çıkarım.',
-        tepki: 'Sabah sisinde şehri geride bıraktın; hiçbir koltuk açık ufkun yerini tutmaz.',
+        metin: 'Teşekkür eder, gün doğmadan haritanın bittiği yere doğru yola çıkarım.',
+        tepki: 'Şehrin son taşında dönüp bir kez bakıyorsun. Yolun devamını çizmek için haritada yer var.',
+        iz: 'meclis yerine açık yolu seçtin',
         v: { cephe: 0, taktik: 0, gizlilik: 2, etki: -2, destek: 0, dogaclama: 2 },
         sinif: { korucu: 3, druid: 3, kesis: 2 }, duzen: -2, etik: 2, alt: 0,
       },
       {
-        metin: 'Meclisi kutlamaya çevirir, yeni maceracılar için bağımsız bir lonca ve sahne açarım.',
-        tepki: 'Adın yıllarca han masalarında ve yeni ekiplerin planlarında dolaşacak.',
+        metin: 'Yeni maceracıların birbirini bulacağı bir lonca kurarım. İlk toplantımız bu gece handa.',
+        tepki: 'Gece yarısı boş bir masaya ilk ilanı asıyorsun. Sabah geri geldiğinde altına dört isim yazılmış.',
+        iz: 'yeni maceracılara bir lonca kurdun',
         v: { cephe: 0, taktik: -1, gizlilik: 0, etki: 2, destek: 1, dogaclama: 2 },
         sinif: { ozan: 3, sihirbaz: 3, barbar: 1 }, duzen: -2, etik: 2, alt: 1,
       },
       {
-        metin: 'Koltuğu değil, şehrin kapalı arşivlerine ve yüksek konseyine erişim hakkını isterim.',
-        tepki: 'Alkış başkalarının olsun; asıl bilgi ve kaldıraç artık senin elinde.',
+        metin: 'Koltuk yerine kapalı arşivlerin anahtarını ve gizli oturumlara katılma hakkını isterim.',
+        tepki: 'İlk çekmeceyi açıyorsun. Kuzey Kalesi’ne giden yolun hikâyesi, sen doğmadan önce yazılmış.',
+        iz: 'koltuk yerine arşivin anahtarını istedin',
         v: { cephe: -1, taktik: 2, gizlilik: 1, etki: 1, destek: -2, dogaclama: -1 },
         sinif: { buyucu: 3, buyubagli: 3, duzenbaz: 1 }, duzen: 2, etik: -2, alt: 1,
       },
@@ -1083,6 +1155,7 @@ export function kodCoz(kod) {
   const ham = String(kod || '').trim().toLowerCase();
   const m = ham.match(/^([a-z]+)-([01])-([a-z]{2})(?:-([pm])(\d{1,3})-([pm])(\d{1,3}))?$/);
   if (!m) return null;
+  if (!Object.hasOwn(SINIFLAR, m[1])) return null;
   const sinif = SINIFLAR[m[1]];
   const yonelim = YONELIMLER[m[3]];
   if (!sinif || !yonelim) return null;
@@ -1188,7 +1261,7 @@ export function uyumHesapla(ben, arkadas) {
 export function paylasimMetni(sonuc, url) {
   return [
     `D&D Kişilik Testi sonucum: ${sonuc.alignment.ad} — ${sonuc.sinif.ad} (${sonuc.altSinif.ad})`,
-    `Parti rolü: ${sonuc.partiRolu.ad} · Güven: %${sonuc.guven} · İkinci yatkınlık: ${sonuc.ikinciSinif.ad}`,
+    `Parti rolü: ${sonuc.partiRolu.ad} · Eşleşme: %${sonuc.guven} · İkinci yatkınlık: ${sonuc.ikinciSinif.ad}`,
     `Senin sınıfın ne? Testi çöz, parti uyumumuzu karşılaştıralım: ${url}`,
   ].join('\n');
 }
@@ -1197,7 +1270,7 @@ export function aiPromptUret(sonuc) {
   const eksenSatir = EKSENLER.map((e) => `${e.ad}: %${sonuc.eksenler?.[e.id] ?? 50}`).join(', ');
   return [
     `Bir D&D 5e kişilik analizinde sonucum şu çıktı:`,
-    `- Sınıf: ${sonuc.sinif.ad} (${sonuc.sinif.en}) — Güven: %${sonuc.guven}`,
+    `- Sınıf: ${sonuc.sinif.ad} (${sonuc.sinif.en}) — Eşleşme: %${sonuc.guven}`,
     `- Alt Sınıf: ${sonuc.altSinif.ad} (${sonuc.altSinif.en})`,
     `- Parti Rolü: ${sonuc.partiRolu.ad}`,
     `- Yönelim: ${sonuc.alignment.ad} (${sonuc.alignment.en}) [Düzen: ${sonuc.duzenSkor}, Etik: ${sonuc.etikSkor}]`,
@@ -1209,4 +1282,91 @@ export function aiPromptUret(sonuc) {
     `2) Baskı altında ve belirsizlikte karar verme biçimimi analiz et,`,
     `3) Ardından benden şu an yaşadığım bir durumu yazmamı iste ve bu profile uygun somut bir adım öner.`,
   ].join('\n');
+}
+
+// İlk kararın izi, ikilemin sonucunu dikte etmeden sonraki bir sahnede görünür.
+const BAGLAR = {
+  'antik-vadi': 'gece-nobeti',
+  'ihanet-rehberi': 'yasak-harita',
+  'gece-sarayi': 'lonca-vergisi',
+  'lanetli-kilise': 'bozkir-salgini',
+  'dar-gecit-savasi': 'sisli-kopru',
+  'tuhaf-ev': 'seytan-gecidi',
+  'kemik-bekci': 'eski-zirh',
+  'karanlik-teklif': 'ganimet-tilsimi',
+  'kuzey-kalesi': 'han-kuryesi',
+};
+
+export function sahneSorusu(adim, cevaplar) {
+  const soru = SORULAR[adim];
+  const kaynak = BAGLAR[soru.id];
+  if (!kaynak) return soru.baslik;
+  const i = SORULAR.findIndex(s => s.id === kaynak);
+  const yanki = SORULAR[i]?.secenekler[cevaplar[i]]?.yanki;
+  return yanki ? yanki + ' ' + soru.baslik : soru.baslik;
+}
+
+// Eski tamamlanmış kayıtlar adım içermez. Bekleyen tepki daima güncel metinden okunur.
+export function testKaydiCoz(kayit) {
+  const c = kayit?.cevaplar;
+  if (!Array.isArray(c) || c.length > SORULAR.length) return null;
+  for (const [i, cevap] of c.entries()) {
+    if (!Number.isInteger(cevap) || !SORULAR[i].secenekler[cevap]) return null;
+  }
+  const adim = kayit.adim ?? c.length;
+  if (!Number.isInteger(adim) || adim < 0 || adim > c.length) return null;
+  return {
+    adim, cevaplar: c.slice(), bitti: adim === SORULAR.length,
+    tepki: c.length > adim ? SORULAR[adim].secenekler[c[adim]].tepki : null,
+  };
+}
+
+// Tek bir kararı değiştirip aynı motoru yeniden çalıştır. Sonuçta gerçekten fark
+// yaratan bir örneği göster, hiçbir karar sınıfı değiştirmiyorsa bunu açıkça söyle.
+export function kararIzi(cevaplar) {
+  const kayit = testKaydiCoz({ cevaplar });
+  if (!kayit?.bitti) return null;
+  const asil = sonucHesapla(cevaplar);
+  let secili = null;
+  SORULAR.forEach((soru, i) => {
+    const secim = soru.secenekler[cevaplar[i]];
+    for (const [j, alternatif] of soru.secenekler.entries()) {
+      if (j === cevaplar[i]) continue;
+      const deneme = cevaplar.slice();
+      deneme[i] = j;
+      const aday = sonucHesapla(deneme);
+      const degisti = aday.sinif.id !== asil.sinif.id;
+      const ikinci = aday.sinif.id === asil.ikinciSinif.id;
+      const fark = aday.siraliSiniflar[0].yuzde - aday.siraliSiniflar[1].yuzde;
+      const oncelik = degisti ? (ikinci ? 300 : 200) + fark : (secim.sinif[asil.sinif.id] || 0);
+      if (secili && secili.oncelik >= oncelik) continue;
+      const ifade = secim.iz[0].toLocaleUpperCase('tr') + secim.iz.slice(1) + '.';
+      const metin = degisti
+        ? ifade + ' ' + (i + 1) + '. sahnede “' + SORULAR[i].secenekler[j].metin + '” yanıtını seçseydin ' + aday.sinif.ad + ' öne çıkardı.'
+        : ifade + ' Tek bir yanıtı değiştirmek sınıfını değiştirmiyor.';
+      secili = { i, j, oncelik, metin, degisti, sinif: aday.sinif.id };
+    }
+  });
+  return secili;
+}
+
+// Bağlantıya yalnızca macera adı gider. Test cevapları ve profil cihazda kalır.
+const MACERA_ESLESMESI = {
+  savasci: ['pf2e-kopru', 'Demir Köprü Pususu'],
+  barbar: ['pf2e-kopru', 'Demir Köprü Pususu'],
+  korucu: ['bozkir', 'Bozkırın Kayıp Kervanı'],
+  druid: ['bozkir', 'Bozkırın Kayıp Kervanı'],
+  rahip: ['kis-hani', 'Kış Gecesi Hanı'],
+  paladin: ['kis-hani', 'Kış Gecesi Hanı'],
+  buyucu: ['cthulhu-fener', '1926: Sisli Fener'],
+  buyubagli: ['vampire-beyoglu', 'Beyoğlu’nun Sisi'],
+  duzenbaz: ['kayip-muhur', 'Çarşıdaki Kayıp Mühür'],
+  ozan: ['fate-galata', 'Galata’nın Kayıp Saati'],
+  kesis: ['kizkalesi', 'Kızkalesi’nin Sisi'],
+  sihirbaz: ['kizkalesi', 'Kızkalesi’nin Sisi'],
+};
+
+export function maceraOner(sinif) {
+  const [id, ad] = MACERA_ESLESMESI[sinif.id];
+  return { id, ad, yol: '../ilk-oyun/?senaryo=' + id + '#io-sahne-kutu' };
 }

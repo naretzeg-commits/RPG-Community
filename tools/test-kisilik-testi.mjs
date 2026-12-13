@@ -1,6 +1,8 @@
+import { SENARYOLAR_DEMO } from '../assets/tools/ilk-oyun.js';
 import assert from 'node:assert/strict';
 import {
   EKSENLER, ROLLER, YONELIMLER, ALIGNMENTLAR, SINIFLAR, SORULAR,
+  testKaydiCoz, sahneSorusu, maceraOner, kararIzi,
   sonucHesapla, kodCoz, uyumHesapla, paylasimMetni, aiPromptUret,
 } from '../assets/tools/kisilik-testi.js';
 import { monteCarloCalistir } from './monte-carlo-kisilik.mjs';
@@ -82,5 +84,54 @@ for (const [kod, adet] of Object.entries(mc.yonelimSayac)) {
 
 const alt0Oran = (mc.altSayac[0] / mc.n) * 100;
 assert.ok(alt0Oran >= 35 && alt0Oran <= 65, `Alt sınıf dengesi bozuldu: alt0 = %${alt0Oran.toFixed(1)}`);
+
+
+// Önceki sürümün kayıtları, seçimi değiştirme ve yarım kalan tepkiler.
+assert.equal(testKaydiCoz({ cevaplar: [3, 1] }).adim, 2);
+assert.equal(testKaydiCoz({ cevaplar: [3, 1], adim: 1 }).tepki, SORULAR[1].secenekler[1].tepki);
+for (const bozuk of [null, {}, { cevaplar: [null] }, { cevaplar: [-1] }, { cevaplar: [4] },
+  { cevaplar: ['1'] }, { cevaplar: [0], adim: 2 }, { cevaplar: Array(19).fill(0) }]) {
+  assert.equal(testKaydiCoz(bozuk), null);
+}
+const yankilar = new Set();
+for (const [i, soru] of SORULAR.entries()) {
+  for (const [j, secim] of soru.secenekler.entries()) {
+    assert.ok(secim.iz && secim.tepki);
+    if (!secim.yanki) continue;
+    const c = Array(i + 1).fill(0);
+    c[i] = j;
+    const hedefler = SORULAR.filter((_, n) => n > i && sahneSorusu(n, c).startsWith(secim.yanki));
+    assert.equal(hedefler.length, 1, soru.id);
+    yankilar.add(secim.yanki);
+  }
+}
+assert.equal(yankilar.size, 36);
+for (const sinif of Object.values(SINIFLAR)) {
+  const onerilen = maceraOner(sinif);
+  assert.ok(SENARYOLAR_DEMO[onerilen.id]);
+  assert.equal(onerilen.yol, '../ilk-oyun/?senaryo=' + onerilen.id + '#io-sahne-kutu');
+}
+const etkiler = new Set();
+for (let t = 0; t < 32; t++) {
+  const c = t === 0 ? Array.from('000202002122320013', Number)
+    : SORULAR.map((_, i) => (t + Math.floor(i * t / 6)) % 4);
+  const once = [...c];
+  const iz = kararIzi(c);
+  assert.deepEqual(c, once);
+  assert.ok(testKaydiCoz({ cevaplar: c }).bitti);
+  const asil = sonucHesapla(c).sinif.id;
+  const sonSinif = (i, j) => sonucHesapla(c.map((v, k) => k === i ? j : v)).sinif.id;
+  etkiler.add(iz.degisti);
+  if (iz.degisti) {
+    assert.notEqual(iz.sinif, asil);
+    assert.equal(sonSinif(iz.i, iz.j), iz.sinif);
+    assert.ok(iz.metin.includes(SORULAR[iz.i].secenekler[iz.j].metin));
+  } else {
+    for (const [i, soru] of SORULAR.entries()) {
+      for (const j of soru.secenekler.keys()) assert.equal(sonSinif(i, j), asil);
+    }
+  }
+}
+assert.equal(etkiler.size, 2);
 
 console.log(`kisilik-testi testleri geçti (12 sınıf, 24 alt sınıf, 9 yönelim, ${SORULAR.length} senaryo, 10.000 Monte Carlo dengeli)`);

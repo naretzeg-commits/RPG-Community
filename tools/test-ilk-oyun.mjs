@@ -1,3 +1,4 @@
+import { sahneAnlatimi, kapanisMetni, zarHedefi, zarAciklamasi, sonucAyrintisi } from '../assets/tools/ilk-oyun-anlati.js';
 import assert from 'node:assert/strict';
 import { ROLLER_DEMO, SAHNELER, SENARYOLAR_DEMO, zarCoz } from '../assets/tools/ilk-oyun.js';
 import { SISTEMLER, sistemZarAt, sistemZarCoz } from '../assets/tools/sistem-motoru.js';
@@ -127,5 +128,120 @@ const aiPrompt = sistemTalimatiKur({ sistemId: 'vampire', defter: { karakter: 'A
 assert.ok(aiPrompt.includes('Aylin') && aiPrompt.includes('Açlık'));
 assert.ok(kopyalaPaketiKur({ sistemId: '5e', defter: { karakter: 'Kaya' }, gecmis: [] }).includes('Kaya'));
 assert.ok(hikayeMarkdownKur({ sistemId: 'fate', defter: { karakter: 'Deniz' }, gecmis: [{ rol: 'user', metin: 'Merhaba' }] }).includes('Deniz'));
+
+
+// Kuledeki yeşil cam seçimi eskiden yalnızca sarnıca giden yolda kazanılıyordu.
+{
+  const sen = SENARYOLAR_DEMO.kizkalesi;
+  const ilk = durumBaslat(sen, ROLLER_DEMO[2]);
+  const basari = secenekUygula(sen, ilk, 'sis-harita', 16).durum;
+  assert.equal(basari.sahneId, 'mahzen_iskele');
+  assert.ok(basari.bayraklar.hirsizGordu && basari.bayraklar.hirsizIz);
+  assert.ok(!secenekUygula(sen, ilk, 'sis-harita', 1).durum.bayraklar.hirsizIz);
+  assert.ok(!geriAl(basari).durum.bayraklar.hirsizIz);
+  const kayit = durumYukle(durumSerilestir(basari), sen);
+  const kule = secenekUygula(sen, kayit, 'balkon-tirman', 16).durum;
+  assert.equal(kule.sahneId, 'kule');
+  const emanet = secenekUygula(sen, kule, 'emanet-sor', 16);
+  assert.equal(emanet.engellendi, false);
+  assert.equal(emanet.durum.sahneId, 'batik_mahzen');
+  assert.deepEqual(geriAl(emanet.durum).durum, kule);
+}
+
+const hatiralar = new Set();
+const sorular = new Set();
+for (const sen of Object.values(SENARYOLAR_DEMO)) {
+  const bas = durumBaslat(sen, ROLLER_DEMO[0]);
+  const giris = sen.sahneler.giris;
+  assert.notEqual(sahneAnlatimi(sen, giris), giris.metin);
+  const sonlar = Object.values(sen.sahneler).filter(s => s.bitis);
+  for (const son of sonlar) {
+    const soru = kapanisMetni(sen, { ...bas, sahneId: son.id });
+    assert.ok(soru.endsWith('?'));
+    sorular.add(soru);
+  }
+  for (const o of giris.secenekler) {
+    for (const basarili of [true, false]) {
+      const eski = { sahneId: 'giris', secim: o.etiket.replace(/\s*\([^)]+\)\s*$/, ''), basarili };
+      const durum = { ...bas, sahneId: sonlar[0].id, gunluk: [...bas.gunluk, eski] };
+      const metin = kapanisMetni(sen, durum);
+      hatiralar.add(metin);
+      eski.secimId = o.id;
+      eski.secim = 'Eski seçim etiketi';
+      assert.equal(kapanisMetni(sen, durum), metin);
+    }
+  }
+}
+assert.equal(hatiralar.size, 56);
+assert.equal(sorular.size, 48);
+
+for (const bonus of [-3, 0, 1, 3, 4, 7]) {
+  const o = { yetenek: 'bil', zd: 12 };
+  const rol = { bonus: { bil: bonus } };
+  const esik = sistemZarCoz('d100', rol, o, 1).zd;
+  assert.equal(zarHedefi('d100', o.zd, bonus - 1, 1).hedef, 'd100 ≤ ' + esik);
+  const tam = sistemZarCoz('d100', rol, o, esik);
+  assert.equal(tam.basarili, true);
+  assert.ok(zarAciklamasi(tam).includes('≤ ' + esik));
+  assert.equal(sistemZarCoz('d100', rol, o, esik + 1).basarili, false);
+  for (const sistem of ['5e', 'pf2e']) {
+    const ipucu = zarHedefi(sistem, o.zd, bonus, 0).ipucu;
+    const esik = Number(ipucu.split(' ').at(-1));
+    for (let zar = 1; zar <= 20; zar++) {
+      assert.equal(sistemZarCoz(sistem, rol, o, zar).basarili, zar >= esik);
+    }
+  }
+}
+assert.ok(zarHedefi('vampire', 2, 1, 2).ipucu.startsWith('7 zar'));
+assert.ok(zarHedefi('fate', 2, 2, 1).ipucu.endsWith('-1'));
+
+
+// Yalnız bağlantılara bakmak yetmez. Bir önceki karar koşulun kilidini açabiliyor mu?
+function rotalariDogrula(sen) {
+  const gezilen = new Set();
+  const eksik = new Set(Object.values(sen.sahneler).flatMap(s => s.bitis
+    ? [s.id] : s.secenekler.map(o => s.id + '/' + o.id)));
+  const atislar = {
+    fate: [-1, 0, 1].map(n => ({ zarlar: [n, n, n, n] })),
+    d100: [1, 30, 94, 100],
+    vampire: [
+      { basari: 0, normaller: [3, 5], acliklar: [1, 2], canavarHata: true },
+      { basari: 1, normaller: [6, 2], acliklar: [4, 5] },
+      { basari: 2, normaller: [7, 9], acliklar: [2, 4] },
+      { basari: 4, normaller: [10, 4], acliklar: [10, 5], vahsiKritik: true },
+    ],
+  }[sen.sistem] || [1, 6, 12, 20];
+
+  function gez(d) {
+    if (d.bitti) { eksik.delete(d.sahneId); return; }
+    const kimlik = JSON.stringify([d.sahneId, d.rolId, d.cp, d.itibar, d.bayraklar, d.envanter, d.aktifBonus]);
+    if (gezilen.has(kimlik) || !eksik.size) return;
+    gezilen.add(kimlik);
+    for (const o of sen.sahneler[d.sahneId].secenekler) {
+      const kontrol = secenekDurumu(d, o);
+      if (!kontrol.acik) continue;
+      eksik.delete(d.sahneId + '/' + o.id);
+      for (let atis of o.zarYok ? [null] : atislar) {
+        if (atis?.normaller) {
+          const ek = Math.max(0, (d.rol.bonus[o.yetenek] || 0) + kontrol.otomatikBonus + d.aktifBonus);
+          atis = { ...atis, normaller: [...atis.normaller, ...Array(ek).fill(3)] };
+        }
+        const sonuc = secenekUygula(sen, d, o.id, atis);
+        assert.equal(sonuc.engellendi, false);
+        gez(sonuc.durum);
+      }
+    }
+  }
+  for (const rol of ROLLER_DEMO) gez(durumBaslat(sen, rol));
+  assert.deepEqual([...eksik], [], sen.id + ' erişilemeyen seçim veya son');
+}
+for (const sen of Object.values(SENARYOLAR_DEMO)) rotalariDogrula(sen);
+
+const tamCan = sonucAyrintisi({ sonucMetin: 'Ocak canlandı (+2 CP).', cpDegisim: 2, etkiler: ['Kaynak: +2'] }, 11, 11, 'Can');
+assert.equal(tamCan.sonucMetin, 'Ocak canlandı.');
+assert.deepEqual(tamCan.etkiler, ['Can zaten tam']);
+const kritikHasar = sonucAyrintisi({ sonucMetin: 'Fırtına çıktı (-1 Akıl Sağlığı).', cpDegisim: -3, etkiler: ['Kaynak: -3'] }, 2, 0, 'Akıl Sağlığı');
+assert.equal(kritikHasar.sonucMetin, 'Fırtına çıktı.');
+assert.equal(kritikHasar.cpDegisim, -2);
 
 console.log('test-ilk-oyun: OK (4 rol, 8 dallanan senaryo / 5 sistem, durum makinesi + geri al + kayıt + AI GM)');

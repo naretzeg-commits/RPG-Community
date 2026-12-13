@@ -1,5 +1,6 @@
 import {
   EKSENLER, YONELIMLER, YONELIM_IZGARA, YONELIM_ESIK, SORULAR,
+  testKaydiCoz, kararIzi, sahneSorusu, maceraOner,
   sonucHesapla, kodCoz, uyumHesapla, paylasimMetni, aiPromptUret,
 } from '../../assets/tools/kisilik-testi.js';
 
@@ -15,7 +16,7 @@ function guncelleArkadasBanner() {
   if (!b) return;
   if (arkadas) {
     b.hidden = false;
-    b.innerHTML = `<b>Karşılaştırma modu:</b> Arkadaşının profili <b>${esc(arkadas.yonelim.ad)} — ${esc(arkadas.sinif.ad)} (${esc(arkadas.altSinif.ad)})</b>. Testi bitirdiğinde ikinizin parti uyumu ve 2D yönelim haritası birlikte açılacak.`;
+    b.innerHTML = `<b>Karşılaştırma modu:</b> Arkadaşının profili <b>${esc(arkadas.yonelim.ad)} — ${esc(arkadas.sinif.ad)} (${esc(arkadas.altSinif.ad)})</b>. Sonuç ekranında iki karakterin yönelimlerini ve gruptaki rollerini karşılaştırabilirsin.`;
   } else {
     b.hidden = true;
     b.innerHTML = '';
@@ -28,11 +29,72 @@ let cevaplar = [];
 let sonuc = null;
 let bekleyenTepki = null;
 
+const azHareket = matchMedia('(prefers-reduced-motion: reduce)');
+const hareketAcik = () => !azHareket.matches && !document.documentElement.classList.contains('az-hareket');
+
+function canlandir(el, kareler, sure = 320, gecikme = 0) {
+  if (!el?.animate || !hareketAcik()) return;
+  el.animate(kareler, { duration: sure, delay: gecikme, easing: 'cubic-bezier(.2,.8,.25,1)', fill: 'backwards' });
+}
+
+function sonucHareketi() {
+  // Yazı tipi ve yüzde basamakları değişse de yan etiketler SVG içinde kalsın.
+  const sigdir = () => {
+    for (const el of $('kt-alan').querySelectorAll('text[data-sinir]')) {
+      el.removeAttribute('textLength');
+      if (el.getComputedTextLength() > Number(el.dataset.sinir)) {
+        el.setAttribute('textLength', el.dataset.sinir);
+      }
+    }
+  };
+  sigdir();
+  document.fonts?.ready.then(sigdir);
+  const alan = $('kt-alan');
+  canlandir(alan.querySelector('.kt-sonuc-ust img'), [{ opacity: 0.3 }, { opacity: 1 }], 480);
+  const radar = alan.querySelector('.kt-svg polygon:last-of-type');
+  if (radar && hareketAcik()) {
+    const cevre = radar.getTotalLength();
+    canlandir(radar, [
+      { strokeDasharray: String(cevre), strokeDashoffset: String(cevre), fillOpacity: 0 },
+      { strokeDasharray: String(cevre), strokeDashoffset: '0', fillOpacity: 1 },
+    ], 720);
+  }
+  alan.querySelectorAll('.kt-svg circle').forEach((el, i) => {
+    canlandir(el, [{ opacity: 0 }, { opacity: 1 }], 240, 100 + 65 * i);
+  });
+  alan.querySelectorAll('.kt-bar-dolgu').forEach((el, i) => {
+    canlandir(el, [{ transformOrigin: 'left', transform: 'scaleX(0)' },
+      { transformOrigin: 'left', transform: 'scaleX(1)' }], 490, 65 * i);
+  });
+}
+
+function odakla(el, hedef = el) {
+  if (!el) return;
+  if (el.tagName === 'H2') el.tabIndex = -1;
+  el.focus({ preventScroll: true });
+  const kutu = hedef.getBoundingClientRect();
+  const ust = (document.querySelector('header.nav')?.getBoundingClientRect().bottom || 0) + 12;
+  if (kutu.top < ust || kutu.bottom > innerHeight - 14) {
+    const mesafe = kutu.top < ust || kutu.height > innerHeight - ust - 14
+      ? kutu.top - ust : kutu.bottom - innerHeight + 14;
+    window.scrollBy({ top: mesafe, behavior: hareketAcik() ? 'smooth' : 'instant' });
+  }
+}
+
+function kaydet() {
+  try {
+    localStorage.setItem(DEPO, JSON.stringify({ adim, cevaplar, kod: sonuc?.kod }));
+  } catch {
+    durum('Tarayıcı kayda izin vermedi. Sayfayı kapatana kadar devam edebilirsin.');
+  }
+}
+
 try {
-  const kayit = JSON.parse(localStorage.getItem(DEPO) || 'null');
-  if (!arkadas && kayit && Array.isArray(kayit.cevaplar) && kayit.cevaplar.length === SORULAR.length) {
-    cevaplar = kayit.cevaplar;
-    sonuc = sonucHesapla(cevaplar);
+  const kayit = testKaydiCoz(JSON.parse(localStorage.getItem(DEPO) || 'null'));
+  if (kayit) {
+    ({ adim, cevaplar } = kayit);
+    bekleyenTepki = kayit.tepki;
+    if (kayit.bitti) sonuc = sonucHesapla(cevaplar);
   }
 } catch {}
 
@@ -43,7 +105,7 @@ function durum(m) {
 
 function canliPusula() {
   if (!cevaplar.length) return { dYuzde: 50, eYuzde: 50 };
-  const ara = sonucHesapla(cevaplar);
+  const ara = sonucHesapla(cevaplar.slice(0, adim + 1));
   const dYuzde = Math.max(8, Math.min(92, 50 + ara.duzenSkor * 0.44));
   const eYuzde = Math.max(8, Math.min(92, 50 + ara.etikSkor * 0.44));
   return { dYuzde, eYuzde };
@@ -81,10 +143,10 @@ function radarSvgCiz(eksenler) {
     const val = eksenler[e.id] ?? 50;
     const anchor = x < cx - 12 ? 'end' : x > cx + 12 ? 'start' : 'middle';
     const dy = y < cy - 50 ? -2 : y > cy + 50 ? 10 : 4;
-    return `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}" fill="currentColor" font-size="11.5" font-weight="700">${esc(e.ad)} <tspan fill="#e4002b">%${val}</tspan></text>`;
+    return `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}" data-sinir="${Math.max(1, Math.min(x, 320 - x) - 3)}" lengthAdjust="spacingAndGlyphs" fill="currentColor" font-size="11.5" font-weight="700">${esc(e.ad)} <tspan fill="#e4002b">%${val}</tspan></text>`;
   }).join('');
 
-  return `<svg class="kt-svg" viewBox="0 0 320 280" role="img" aria-label="6 eksenli davranış radarı">
+  return `<svg class="kt-svg" viewBox="0 0 320 280" role="img" aria-label="${esc(EKSENLER.map(e => e.ad + ' %' + eksenler[e.id]).join(', '))}">
     ${halkalar}
     ${kollar}
     <polygon points="${polyStr}" fill="rgba(228,0,43,0.24)" stroke="#e4002b" stroke-width="2.2" stroke-linejoin="round"/>
@@ -129,16 +191,19 @@ function yonelimHaritaSvgCiz(sonuc, arkadasProfil) {
 
   const [bx, by] = koord(sonuc.duzenSkor, sonuc.etikSkor);
   let arkKatman = '';
+  let ortak = false;
   if (arkadasProfil) {
     const [ax, ay] = koord(arkadasProfil.duzenSkor, arkadasProfil.etikSkor);
-    arkKatman = `
+    ortak = Math.hypot(ax - bx, ay - by) < 1;
+    const etiketY = Math.abs(ax - bx) < 36 && Math.abs(ay - by) < 15 ? ay + 18 : ay - 9;
+    if (!ortak) arkKatman = `
       <line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 3"/>
       <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="5.5" fill="#0284c7" stroke="#fff" stroke-width="1.8"/>
-      <text x="${ax.toFixed(1)}" y="${(ay - 9).toFixed(1)}" text-anchor="middle" fill="#0284c7" font-size="9.5" font-weight="700">Arkadaş</text>
+      <text x="${ax.toFixed(1)}" y="${etiketY.toFixed(1)}" text-anchor="middle" fill="#0284c7" font-size="9.5" font-weight="700">Arkadaş</text>
     `;
   }
 
-  return `<svg class="kt-svg" viewBox="0 0 278 278" role="img" aria-label="2D Yönelim Haritası: ${esc(sonuc.yonelim.ad)}">
+  return `<svg class="kt-svg" viewBox="0 0 278 278" role="img" aria-label="Yönelim haritası · ${esc(sonuc.yonelim.ad)}${ortak ? ' · İkiniz aynı noktadasınız' : ''}">
     <text x="${pad + boyut / 2}" y="18" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">İyi / Fedakâr</text>
     <text x="${pad + boyut / 2}" y="${pad + boyut + 22}" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">Kötü / Bencil</text>
     <text x="14" y="${pad + boyut / 2}" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700" transform="rotate(-90 14 ${pad + boyut / 2})">Kuralcı</text>
@@ -146,7 +211,7 @@ function yonelimHaritaSvgCiz(sonuc, arkadasProfil) {
     ${hucreler}
     ${arkKatman}
     <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="6" fill="#e4002b" stroke="#fff" stroke-width="1.8"/>
-    <text x="${bx.toFixed(1)}" y="${(by - 9).toFixed(1)}" text-anchor="middle" fill="#e4002b" font-size="9.5" font-weight="700">Sen</text>
+    <text x="${bx.toFixed(1)}" y="${(by - 9).toFixed(1)}" text-anchor="middle" fill="#e4002b" font-size="9.5" font-weight="700">${ortak ? 'İkiniz' : 'Sen'}</text>
   </svg>`;
 }
 
@@ -166,7 +231,7 @@ function cizSoru() {
         ${q.sanatci ? `<a class="kt-hap" href="${esc(q.sanatciUrl || '#')}" target="_blank" rel="noopener" style="text-decoration:none;">Art: ${esc(q.sanatci)}</a>` : ''}
       </div>
     </div>
-    <div class="kt-ilerleme" aria-hidden="true"><div class="kt-ilerleme__dolgu" style="width:${yuzde}%"></div></div>
+    <div class="kt-ilerleme" role="progressbar" aria-label="Yanıtlanan sorular" aria-valuenow="${yuzde}"><div class="kt-ilerleme__dolgu" style="width:${yuzde}%"></div></div>
     <div class="kt-ic">
       <div class="kt-pusula" aria-label="Canlı yönelim pusulası">
         <div>
@@ -179,9 +244,9 @@ function cizSoru() {
         </div>
       </div>
 
-      <h2 class="kt-soru-h">${esc(q.baslik)}</h2>
+      <h2 class="kt-soru-h">${esc(sahneSorusu(adim, cevaplar))}</h2>
       <div class="kt-secenekler">
-        ${q.secenekler.map((sec, i) => `<button type="button" class="kt-sec${mevcut === i ? ' is-secili' : secildi ? ' is-soluk' : ''}" data-sec="${i}"><span class="kt-sec__no">${i + 1}</span><span>${esc(sec.metin)}</span></button>`).join('')}
+        ${q.secenekler.map((sec, i) => `<button type="button" class="kt-sec${mevcut === i ? ' is-secili' : secildi ? ' is-soluk' : ''}" data-sec="${i}" aria-pressed="${mevcut === i}" aria-keyshortcuts="${i+1}"><span class="kt-sec__no">${i + 1}</span><span>${esc(sec.metin)}</span></button>`).join('')}
       </div>
 
       ${secildi ? `<div class="kt-tepki">
@@ -208,6 +273,8 @@ function kopyala(metin, mesaj) {
 
 function cizSonuc() {
   const s = sonuc;
+  const iz = kararIzi(cevaplar);
+  const macera = maceraOner(s.sinif);
   const paylasUrl = `${location.origin}${location.pathname}?k=${encodeURIComponent(s.kod)}`;
   const uyum = arkadas ? uyumHesapla(s, arkadas) : null;
 
@@ -220,7 +287,7 @@ function cizSonuc() {
         <div class="kt-rozetler">
           <span class="kt-hap kt-hap--ana">${esc(s.yonelim.ad)} (${esc(s.yonelim.en)})</span>
           <span class="kt-hap">${esc(s.partiRolu.ad)}</span>
-          <span class="kt-hap">Güven: %${s.guven}</span>
+          <span class="kt-hap" title="Sınıflar arasındaki puan farkına ve seçimlerinin tutarlılığına dayanan oyun içi gösterge">Netlik: %${s.guven}</span>
           <span class="kt-hap">İkinci: ${esc(s.ikinciSinif.ad)}</span>
         </div>
         <h2 style="margin:0 0 6px;font-size:1.72rem;">${esc(s.sinif.ad)} — ${esc(s.altSinif.ad)}</h2>
@@ -255,8 +322,8 @@ function cizSonuc() {
     <div class="kt-iki-sutun">
       <div class="kt-kutu">
         <h3>Masadaki ve Gruptaki Rolün</h3>
-        <p style="margin:0 0 8px;font-size:.94rem;line-height:1.5;"><b>${esc(s.partiRolu.ad)}:</b> ${esc(s.sinif.masaRol)}</p>
-        <p class="t-small muted" style="margin:0;"><b>İkinci yatkınlık (${esc(s.ikinciSinif.ad)}):</b> Plan bozulduğunda veya farklı bir partide ${esc(s.ikinciSinif.ad)} reflekslerin de devreye girer.</p>
+        <p style="margin:0 0 8px;font-size:.94rem;line-height:1.5;"><b>${esc(s.partiRolu.ad)}:</b> ${esc(s.sinif.masaRol)} <a class="link" href="${esc(macera.yol)}">Önerilen macera · ${esc(macera.ad)}</a></p>
+        <p class="t-small muted" style="margin:0;"><b>Kararının etkisi</b> · ${esc(iz.metin)}</p>
       </div>
       <div class="kt-kutu">
         <h3>En Yakın 4 Sınıf Eşleşmesi</h3>
@@ -303,7 +370,8 @@ function cizSonuc() {
   $('kt-karsilastir-form').addEventListener('submit', (ev) => {
     ev.preventDefault();
     const ham = ($('kt-arkadas-kod').value || '').trim();
-    const kParam = ham.includes('k=') ? new URLSearchParams(ham.slice(ham.indexOf('?'))).get('k') : ham;
+    const sorgu = ham.split('#')[0].split('?').pop();
+    const kParam = sorgu.includes('=') ? new URLSearchParams(sorgu).get('k') : ham;
     const yeni = kodCoz(kParam);
     if (!yeni) {
       durum('Geçerli bir sonuç kodu bulunamadı (örn. buyucu-0-ln veya paylaşım linki).');
@@ -313,19 +381,13 @@ function cizSonuc() {
     guncelleArkadasBanner();
     durum(`Arkadaş profili yüklendi: ${yeni.sinif.ad} (${yeni.yonelim.ad}).`);
     cizSonuc();
+    const kutu = $('kt-alan').querySelector('.kt-uyum');
+    kutu.tabIndex = -1;
+    odakla(kutu);
+    sonucHareketi();
   });
 
-  $('kt-arkadas-link').addEventListener('click', async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: `D&D Sınıfım: ${s.yonelim.ad} ${s.sinif.ad}`,
-          text: paylasimMetni(s, paylasUrl),
-          url: paylasUrl,
-        });
-        return;
-      } catch {}
-    }
+  $('kt-arkadas-link').addEventListener('click', () => {
     kopyala(paylasUrl, 'Karşılaştırma bağlantısı kopyalandı — arkadaşına gönderebilirsin.');
   });
 
@@ -349,45 +411,76 @@ function cizSonuc() {
     try { localStorage.removeItem(DEPO); } catch {}
     durum('');
     cizSoru();
+    odakla($('kt-alan').querySelector('h2'), $('kt-alan').querySelector('.kt-sahne-kapak'));
   });
 }
 
-function ilerle() {
-  bekleyenTepki = null;
-  if (adim + 1 < SORULAR.length) {
-    adim++;
-    cizSoru();
-  } else {
+function adimaGit(yeni) {
+  adim = yeni;
+  bekleyenTepki = SORULAR[adim]?.secenekler[cevaplar[adim]]?.tepki ?? null;
+  if (adim === SORULAR.length) {
     sonuc = sonucHesapla(cevaplar);
-    try { localStorage.setItem(DEPO, JSON.stringify({ cevaplar, kod: sonuc.kod })); } catch {}
     cizSonuc();
+    sonucHareketi();
+    odakla($('kt-alan').querySelector('h2'), $('kt-alan').querySelector('.kt-sonuc-ust'));
+  } else {
+    cizSoru();
+    const alan = $('kt-alan');
+    canlandir(alan.querySelector('.kt-sahne-kapak img'), [{ opacity: .4 }, { opacity: 1 }], 420);
+    alan.querySelectorAll('.kt-sec').forEach((el, i) => {
+      canlandir(el, [{ opacity: .25 }, { opacity: getComputedStyle(el).opacity }], 240, i * 40);
+    });
+    const h = alan.querySelector('h2');
+    odakla(h, alan.querySelector('.kt-sahne-kapak'));
   }
+  kaydet();
 }
 
 function secimYap(idx) {
   const sec = SORULAR[adim]?.secenekler?.[idx];
-  if (!sec) return;
-  cevaplar[adim] = idx;
-  bekleyenTepki = sec.tepki || 'Seçimin kaydedildi.';
+  if (!sec || sonuc) return;
+  if (cevaplar[adim] !== idx) {
+    // Değişen seçim, sonraki sahnelerin bağlamını da değiştirir.
+    cevaplar = cevaplar.slice(0, adim);
+    cevaplar.push(idx);
+  }
+  bekleyenTepki = sec.tepki;
+  kaydet();
+  // Yeniden çizilen göstergeler önceki konumdan hareket etsin.
+  const alan = $('kt-alan');
+  const once = [...alan.querySelectorAll('.kt-eksen__nokta')].map(el => el.style.left);
+  const dolgu = alan.querySelector('.kt-ilerleme__dolgu').style.width;
   cizSoru();
+  alan.querySelectorAll('.kt-eksen__nokta').forEach((el, i) =>
+    canlandir(el, [{ left: once[i] }, { left: el.style.left }], 380));
+  const yeni = alan.querySelector('.kt-ilerleme__dolgu');
+  canlandir(yeni, [{ width: dolgu }, { width: yeni.style.width }], 340);
+  const no = alan.querySelector('.is-secili .kt-sec__no');
+  canlandir(no, [{ transform: 'scale(.85)' }, { transform: 'scale(1.09)' }, { transform: 'scale(1)' }], 260);
+  odakla($('kt-devam'), alan.querySelector('.kt-tepki'));
 }
 
 $('kt-alan').addEventListener('click', (e) => {
   const sec = e.target.closest('button[data-sec]');
   if (sec) { secimYap(Number(sec.dataset.sec)); return; }
-  if (e.target.closest('#kt-devam')) { ilerle(); return; }
-  if (e.target.closest('#kt-geri') && adim > 0) {
-    adim--;
-    bekleyenTepki = null;
-    cizSoru();
-  }
+  if (e.target.closest('#kt-devam') && bekleyenTepki) adimaGit(adim + 1);
+  if (e.target.closest('#kt-geri') && adim > 0) adimaGit(adim - 1);
 });
 
-document.addEventListener('keydown', (e) => {
-  if (sonuc || e.target.closest('input, textarea, select')) return;
-  if (bekleyenTepki && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ilerle(); return; }
-  const n = Number(e.key);
-  if (n >= 1 && n <= 4) secimYap(n - 1);
+document.addEventListener('keydown', e => {
+  if (sonuc || e.defaultPrevented || e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.altKey ||
+      e.target.isContentEditable || e.target.closest('input,textarea,select,dialog,header,footer') ||
+      [...document.querySelectorAll('dialog[open],[role="dialog"]')].some(el => el.getClientRects().length)) return;
+  if (/^[1-4]$/.test(e.key)) {
+    e.preventDefault();
+    secimYap(Number(e.key) - 1);
+    return;
+  }
+  if (bekleyenTepki && (e.key === 'Enter' || e.key === ' ') &&
+      (!e.target.closest('button,a') || e.target === $('kt-devam'))) {
+    e.preventDefault();
+    adimaGit(adim + 1);
+  }
 });
 
 if (sonuc) cizSonuc();
