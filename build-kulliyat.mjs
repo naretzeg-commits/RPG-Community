@@ -445,13 +445,12 @@ for (let i = 0; i < veri.length; i++) {
     .sort((a, b) => b.p - a.p || a.y.ad.localeCompare(b.y.ad, 'tr'))
     .slice(0, 3)
     .map((r) => r.y);
-  const aracListesi = (x.araclar || []).map(([ad, u]) => ({ ad, href: u.replace(/^\.\.\//, '../../') }));
-  const anaCta = x.resmiLink
-    ? `<a class="btn btn--primary" href="${esc(x.resmiLink.url)}" target="_blank" rel="noopener">${esc(x.resmiLink.etiket)}</a>`
-    : (aracListesi[0] ? `<a class="btn btn--primary" href="${esc(aracListesi[0].href)}">${esc(aracListesi[0].ad)}</a>` : '');
-  const ikincilAraclar = x.resmiLink ? aracListesi : aracListesi.slice(1);
-  const ikincilHtml = ikincilAraclar.length
-    ? `<ul class="kul-bag-liste" aria-label="İlgili araçlar">${ikincilAraclar.map((a) => `<li><a href="${esc(a.href)}">${esc(a.ad)}</a></li>`).join('')}</ul>`
+  const aracListesi = [
+    ...(x.resmiLink ? [{ ad: x.resmiLink.etiket, href: x.resmiLink.url, dis: true }] : []),
+    ...(x.araclar || []).map(([ad, u]) => ({ ad, href: u.replace(/^\.\.\//, '../../'), dis: false })),
+  ];
+  const baglarHtml = aracListesi.length
+    ? `<ul class="kul-bag-liste" aria-label="İlgili bağlantılar">${aracListesi.map((a) => `<li><a href="${esc(a.href)}"${a.dis ? ' target="_blank" rel="noopener"' : ''}>${esc(a.ad)}</a></li>`).join('')}</ul>`
     : '';
   const kapakDosya = kapakYolu(x);
   const vitrinHtml = kapakDosya
@@ -507,8 +506,7 @@ for (let i = 0; i < veri.length; i++) {
           <div class="detay-bolum">
             <h2 class="detay-alt-baslik">Nasıl başlarsın?</h2>
             <p style="margin:0;">${esc(not.ipucu)}</p>
-            ${anaCta ? `<div style="margin-top: var(--s-3);">${anaCta}</div>` : ''}
-            ${ikincilHtml}
+            ${baglarHtml}
           </div>
           <nav class="kul-sayfa-gecis" aria-label="Diğer RPG yapımları">
             <a href="../${esc(onceki.id)}/"><small>← Önceki</small><strong>${esc(onceki.ad)}</strong></a>
