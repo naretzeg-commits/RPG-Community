@@ -1,3 +1,5 @@
+import sehirler from './kulup-illeri.js';
+import { say, filtrele, yalın } from './etkinlik.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -326,75 +328,127 @@ fetch('../data/gunun-varliklari.json')
   .catch(() => {});
 
 // Kulüp & Dernek Etkinlikleri (Instagram otomatik + manuel dernek duyuruları)
-let etkinlikler = [];
-let aktifSehir = 'tumu';
-let tumEtkAcik = false;
-
-function etkinlikSehirKur() {
-  const kutu = $('bl-etk-sehir');
-  if (!kutu) return;
-  const sayac = new Map();
-  for (const e of etkinlikler) {
-    const s = (e.sehir || 'Türkiye').split('/')[0].trim();
-    sayac.set(s, (sayac.get(s) || 0) + 1);
-  }
-  const sirali = [...sayac.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr')).slice(0, 7);
-  const btn = (val, ad, aktif) =>
-    `<button type="button" class="gz-tab" data-sehir="${esc(val)}" aria-pressed="${aktif ? 'true' : 'false'}">${esc(ad)}</button>`;
-  kutu.innerHTML = [
-    btn('tumu', `Tümü (${etkinlikler.length})`, aktifSehir === 'tumu'),
-    ...sirali.map(([s, n]) => btn(s, `${s} (${n})`, aktifSehir === s)),
-  ].join('');
-}
-
-function etkinlikCiz() {
+function etkinlikleriBaslat() {
+  const secim = $('bl-etk-sehir');
+  const arama = $('bl-etk-ara');
+  const paylas = $('bl-paylas');
   const alan = $('bl-etk-alan');
-  if (!alan) return;
-  const havuz = aktifSehir === 'tumu'
-    ? etkinlikler
-    : etkinlikler.filter((e) => (e.sehir || '').toLocaleLowerCase('tr').includes(aktifSehir.toLocaleLowerCase('tr')));
-  if (!havuz.length) {
-    alan.innerHTML = '<p class="t-small muted">Bu şehirde güncel kulüp etkinliği bulunamadı.</p>';
-    return;
+  const sayac = $('bl-sayac');
+  let etkinlikler = [];
+  let tumEtkAcik = false;
+
+  function baglanti() {
+    const url = new URL(location.pathname, location.href);
+    if (secim.value) url.searchParams.set('sehir', secim.value);
+    if (arama.value.trim()) url.searchParams.set('ara', arama.value.trim());
+    url.hash = 'etk-h';
+    return url.href;
   }
-  const gosterilen = tumEtkAcik ? havuz : havuz.slice(0, 5);
-  const kalan = Math.max(0, havuz.length - gosterilen.length);
-  alan.innerHTML = `
-    <div class="gz-etk-grid">
-      ${gosterilen.map((e) => `
-        <a class="gz-yazi" href="${esc(e.url || '../kulupler/')}" target="_blank" rel="noopener">
-          ${e.gorsel ? `<div class="gz-etk-cerceve"><img src="../${esc(e.gorsel)}" alt="${esc(e.baslik)}" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></div>` : ''}
-          <div class="gz-kicker">${esc(e.sehir || 'Türkiye')} · ${esc(e.tur || 'Etkinlik')} <span>· ${esc(goreliGun(e.tarih))}</span></div>
-          <h3>${esc(e.baslik)}</h3>
-          <p class="gz-etk-ozet"><b>${esc(e.kurum || '')}</b>${e.ozet ? ` — ${esc(e.ozet)}` : ''}</p>
-        </a>
-      `).join('')}
-    </div>
-    ${kalan > 0 ? `<div style="margin-top:14px;text-align:center;"><button type="button" class="gz-cek-btn" id="bl-etk-daha">Tüm etkinlikleri gör (+${kalan})</button></div>` : ''}`;
-  $('bl-etk-daha')?.addEventListener('click', () => {
-    tumEtkAcik = true;
+
+  function etkinlikCiz() {
+    const il = secim.value;
+    const havuz = filtrele(etkinlikler, il, arama.value);
+    const slug = sehirler.find(([ad]) => ad === il)?.[1];
+    $('bl-harita').href = slug ? '../kulupler/' + slug + '/' : '../kulupler/';
+    $('bl-harita').textContent = slug ? il + ' kulüpleri' : 'Kulüp haritası';
+    paylas.textContent = 'Bağlantıyı kopyala';
+    if (!havuz.length) {
+      sayac.textContent = '0 duyuru';
+      alan.innerHTML = '<p class="t-small">Eşleşen duyuru yok. Başka bir şehir seçebilir veya filtreleri temizleyebilirsin.</p>';
+      return;
+    }
+    const gosterilen = tumEtkAcik ? havuz : havuz.slice(0, 5);
+    const kalan = Math.max(0, havuz.length - gosterilen.length);
+    alan.innerHTML = `
+      <div class="gz-etk-grid">
+        ${gosterilen.map((e) => `
+          <a class="gz-yazi" href="${esc(e.url || '../kulupler/')}" target="_blank" rel="noopener">
+            ${e.gorsel ? `<div class="gz-etk-cerceve"><img src="../${esc(e.gorsel)}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></div>` : ''}
+            <div class="gz-kicker">${esc(e.sehir || 'Türkiye')} · ${esc(e.tur || 'Etkinlik')} <span>· ${esc(e.tarih ? fmtTarih(e.tarih + 'T12:00:00') + ' paylaşımı' : 'Tarih belirtilmedi')}</span></div>
+            <h3>${esc(e.baslik)}</h3>
+            <p class="gz-etk-ozet"><b>${esc(e.kurum || '')}</b>${e.ozet ? ` — ${esc(e.ozet)}` : ''}</p>
+          </a>
+        `).join('')}
+      </div>
+      ${kalan > 0 ? `<div style="margin-top:14px;text-align:center;"><button type="button" class="gz-cek-btn" id="bl-etk-daha">Kalan duyuruları göster (+${kalan})</button></div>` : ''}`;
+    sayac.textContent = kalan ? havuz.length + ' duyurudan ilk 5’i' : havuz.length + ' duyuru';
+    $('bl-etk-daha')?.addEventListener('click', () => {
+      tumEtkAcik = true;
+      etkinlikCiz();
+      alan.querySelectorAll('.gz-yazi')[5]?.focus();
+    });
+  }
+
+  function yenile() {
+    tumEtkAcik = false;
     etkinlikCiz();
-  });
+    const url = new URL(location.href);
+    if (secim.value) url.searchParams.set('sehir', secim.value);
+    else url.searchParams.delete('sehir');
+    url.searchParams.delete('ara');
+    if (location.protocol !== 'file:') history.replaceState(history.state, '', url);
+  }
+
+  const durum = $('bl-kayit');
+  const guncelle = $('bl-guncelle');
+  let hazir = false;
+  let bekliyor = false;
+
+  async function yukle() {
+    if (bekliyor) return;
+    bekliyor = true;
+    guncelle.disabled = true;
+    if (!hazir) alan.textContent = 'Duyurular yükleniyor…';
+    else durum.textContent = 'Duyurular güncelleniyor…';
+    try {
+      const yanit = await fetch('../data/bulten-etkinlikler.json', { cache: 'no-store' });
+      if (!yanit.ok) throw Error();
+      const liste = await yanit.json();
+      if (!Array.isArray(liste)) throw Error();
+      const kayitli = yanit.headers.get('X-RPG-Cache') === 'offline';
+      const iller = say(liste, sehirler);
+      const param = new URLSearchParams(location.search);
+      const il = hazir ? secim.value : param.get('sehir');
+      if (il && hazir && !iller.some(([ad]) => ad === il)) iller.push([il, 0]);
+      secim.replaceChildren(new Option('Tüm şehirler (' + liste.length + ')', ''),
+        ...iller.map(([ad,n]) => new Option(ad + ' (' + n + ')', ad)));
+      secim.value = iller.find(([ad]) => yalın(ad) === yalın(il))?.[0] || '';
+      if (!hazir) arama.value = (param.get('ara') || '').slice(0,100);
+      etkinlikler = liste;
+      etkinlikCiz();
+      durum.hidden = !kayitli && !hazir;
+      durum.textContent = kayitli ? 'Kaydedilmiş duyuruları görüyorsun. Bağlantı gelince tekrar deneyeceğiz.' : 'Duyurular güncellendi.';
+      guncelle.hidden = !kayitli;
+      $('bl-filtre').hidden = paylas.hidden = false;
+      hazir = true;
+    } catch {
+      durum.hidden = guncelle.hidden = false;
+      durum.textContent = hazir ? 'Güncelleme başarısız. Önceki listeyi görüyorsun.' : 'Duyurular yüklenemedi.';
+      if (!hazir) alan.textContent = '';
+    } finally {
+      bekliyor = guncelle.disabled = false;
+    }
+  }
+
+  if (alan && arama) {
+    guncelle.onclick = yukle;
+    window.addEventListener('online', () => { if (!guncelle.hidden) yukle(); });
+    secim.onchange = arama.oninput = yenile;
+    $('bl-sifirla').onclick = () => {
+      secim.value = arama.value = '';
+      yenile();
+      arama.focus();
+    };
+    paylas.onclick = async () => {
+      const link = baglanti();
+      try {
+        await navigator.clipboard.writeText(link);
+        paylas.textContent = 'Kopyalandı';
+      } catch {
+        window.prompt('Bağlantıyı kopyala', link);
+      }
+    };
+    yukle();
+  }
 }
-
-$('bl-etk-sehir')?.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-sehir]');
-  if (!b) return;
-  aktifSehir = b.dataset.sehir;
-  tumEtkAcik = false;
-  for (const btn of $('bl-etk-sehir').querySelectorAll('button[data-sehir]')) {
-    btn.setAttribute('aria-pressed', String(btn === b));
-  }
-  etkinlikCiz();
-});
-
-fetch('../data/bulten-etkinlikler.json?v=15', { cache: 'no-store' })
-  .then((r) => (r.ok ? r.json() : []))
-  .then((liste) => {
-    etkinlikler = Array.isArray(liste) ? liste : [];
-    etkinlikSehirKur();
-    etkinlikCiz();
-  })
-  .catch(() => {
-    if ($('bl-etk-alan')) $('bl-etk-alan').innerHTML = '<p class="t-small muted">Kulüp etkinlikleri şu an yüklenemedi.</p>';
-  });
+etkinlikleriBaslat();

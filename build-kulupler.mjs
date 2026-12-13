@@ -78,6 +78,8 @@ const yollar = harita.iller.map((i) =>
   `<path d="${i.d}" data-plaka="${i.plaka}" data-ad="${esc(i.ad)}" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(i.ad)}"><title>${esc(i.ad)}</title></path>`).join('\n');
 const ilSecenekleri = [...harita.iller].sort((a, b) => a.ad.localeCompare(b.ad, 'tr'))
   .map((i) => `<option value="${i.plaka}">${esc(i.ad)}</option>`).join('');
+const sehirler = [...ilGruplari.keys()].map(p => [ilAd.get(p), ilSlug.get(p)]);
+writeFileSync('assets/tools/kulup-illeri.js', '// build-kulupler.mjs tarafından üretilir.\nexport default ' + JSON.stringify(sehirler) + ';\n');
 const ilBaglantilari = [...ilGruplari.entries()].sort((a, b) => ilAd.get(a[0]).localeCompare(ilAd.get(b[0]), 'tr'))
   .map(([p, l]) => `<li><a class="link" href="${ilSlug.get(p)}/">${esc(ilAd.get(p))}</a> <span class="muted">(${l.length} kulüp)</span></li>`).join('');
 
@@ -419,6 +421,7 @@ for (const [plaka, liste] of ilGruplari) {
           <p><a class="link" href="../#il=${plaka}">Tüm harita</a></p>
           <h1 id="h">${esc(ad)}'de FRP kulüpleri</h1>
           <p class="t-lead">${esc(ad)}'de masaüstü rol yapma ve kutu oyunu oynayabileceğin ${ayrik}, dernek ve mekân.</p>
+          <p><a class="link" href="../../bulten/?sehir=${encodeURIComponent(ad)}#etk-h">${esc(ad)} kulüp duyuruları →</a></p>
           ${ilFoto(plaka, ad)}
           ${efsaneBag(plaka)}
           ${liste.map((k) => kartHtml(k, `../?duzelt=${k.id}#ekle`)).join('\n          ')}

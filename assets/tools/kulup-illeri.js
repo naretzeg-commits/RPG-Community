@@ -1,0 +1,2 @@
+// build-kulupler.mjs tarafından üretilir.
+export default [["İstanbul","istanbul"],["Ankara","ankara"],["İzmir","izmir"],["Van","van"],["Kütahya","kutahya"],["Adana","adana"],["Antalya","antalya"],["Çanakkale","canakkale"],["Eskişehir","eskisehir"],["Isparta","isparta"],["Kayseri","kayseri"],["Kocaeli","kocaeli"],["Muğla","mugla"],["Kırıkkale","kirikkale"],["Balıkesir","balikesir"],["Bursa","bursa"],["Denizli","denizli"],["Edirne","edirne"],["Erzincan","erzincan"],["Kırklareli","kirklareli"],["Mersin","mersin"],["Tekirdağ","tekirdag"]];
