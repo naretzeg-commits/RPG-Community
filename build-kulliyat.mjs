@@ -457,7 +457,7 @@ for (let i = 0; i < veri.length; i++) {
     ? `<figure class="kul-vitrin"><img src="../../${esc(kapakDosya)}" alt="${esc(x.ad)} kapak görseli" width="480" height="320" loading="eager"><figcaption><span>${esc(x.ad)} (${esc(x.yil)})</span><span>${x.acikLisans ? 'Ücretsiz · Açık Lisans' : esc(x.dal)}</span></figcaption></figure>`
     : '';
   const h3 = bas
-    .replace('href="../../page.css"', 'href="../../page.css?v=20261214b"')
+    .replace('href="../../page.css"', 'href="../../page.css?v=20261214c"')
     .replace(/<title>.*?<\/title>/, `<title>${esc(x.ad)} — ${esc(x.dal)} Rehberi | RPG Community</title>`)
     .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${esc(x.ad)} (${esc(x.yil)}): ${esc(x.ozet)}">`)
     .replace(/<meta property="og:title" content=".*?">/, `<meta property="og:title" content="${esc(x.ad)} — RPG Külliyatı">`)
@@ -508,10 +508,6 @@ for (let i = 0; i < veri.length; i++) {
             <p style="margin:0;">${esc(not.ipucu)}</p>
             ${baglarHtml}
           </div>
-          <nav class="kul-sayfa-gecis" aria-label="Diğer RPG yapımları">
-            <a href="../${esc(onceki.id)}/"><small>← Önceki</small><strong>${esc(onceki.ad)}</strong></a>
-            <a href="../${esc(sonraki.id)}/"><small>Sonraki →</small><strong>${esc(sonraki.ad)}</strong></a>
-          </nav>
         </div>
         <div class="span-5 start-8">
           ${vitrinHtml}
@@ -521,6 +517,10 @@ for (let i = 0; i < veri.length; i++) {
           </ul>
         </div>
       </div>
+      <nav class="kul-sayfa-gecis" aria-label="Diğer RPG yapımları">
+        <a href="../${esc(onceki.id)}/"><small>← Önceki</small><strong>${esc(onceki.ad)}</strong></a>
+        <a href="../${esc(sonraki.id)}/"><small>Sonraki →</small><strong>${esc(sonraki.ad)}</strong></a>
+      </nav>
     </div>
   </section>`;
   const detayScript = `<script type="module">

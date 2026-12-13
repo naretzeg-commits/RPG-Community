@@ -55,22 +55,27 @@ for (const a of document.querySelectorAll('a.btn[href*="discord.gg"]')) {
   else navLinks.appendChild(item);
 })();
 
-// 2c. Tüm alt sayfa footer'larında topluluk kanalları yoksa ekle
+// 2c. Tüm alt sayfa footer'larında topluluk kanalları yoksa şık SVG ikonlarıyla ekle
 (() => {
   const logo = document.querySelector('footer .footer-logo');
   if (!logo || document.querySelector('footer .footer-sosyal')) return;
   const kap = logo.parentElement;
   if (!kap) return;
+  const IKON = {
+    Discord: '<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.37-.44.86-.61 1.25a18.3 18.3 0 0 0-5.48 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04A19.7 19.7 0 0 0 3.68 4.37a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13 12.3 12.3 0 0 1-1.87.89.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>',
+    Reddit: '<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm5.8 11.4c.03.2.05.4.05.6 0 2.9-3.38 5.25-7.55 5.25S2.75 16.9 2.75 14c0-.2.02-.4.05-.6a1.55 1.55 0 0 1-.55-1.18 1.57 1.57 0 0 1 2.68-1.1 7.6 7.6 0 0 1 4.13-1.3l.78-3.68a.35.35 0 0 1 .42-.27l2.58.55a1.1 1.1 0 1 1-.14.68l-2.25-.48-.68 3.22a7.55 7.55 0 0 1 4.05 1.3 1.57 1.57 0 0 1 2.68 1.1c0 .47-.22.89-.55 1.18zM9.2 13.5a1.15 1.15 0 1 0 1.15 1.15A1.15 1.15 0 0 0 9.2 13.5zm5.6 0a1.15 1.15 0 1 0 1.15 1.15 1.15 1.15 0 0 0-1.15-1.15zm-.45 3.45a3.7 3.7 0 0 1-4.7 0 .35.35 0 0 0-.47.52 4.4 4.4 0 0 0 5.64 0 .35.35 0 0 0-.47-.52z"/></svg>',
+    Instagram: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    Facebook: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.6V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V10H7.5v3h2.8v8h3.2z"/></svg>',
+  };
   const bar = document.createElement('div');
-  bar.className = 'btn-row footer-sosyal';
+  bar.className = 'footer-sosyal';
   bar.setAttribute('aria-label', 'Sosyal medya ve topluluk kanalları');
-  bar.style.cssText = 'margin-top:var(--s-3,12px);gap:8px;';
   bar.innerHTML = [
     ['https://discord.gg/W9HGQgy', 'Discord'],
     ['https://www.reddit.com/r/RPGCommunityTR/', 'Reddit'],
     ['https://www.instagram.com/rpgcommunity1/', 'Instagram'],
     ['https://www.facebook.com/groups/615994585717544', 'Facebook'],
-  ].map(([u, ad]) => `<a class="btn btn--secondary" href="${u}" rel="noopener">${ad}</a>`).join('');
+  ].map(([u, ad]) => `<a class="footer-sosyal__ikon" href="${u}" target="_blank" rel="noopener" aria-label="${ad}" title="${ad}">${IKON[ad]}</a>`).join('');
   kap.appendChild(bar);
 })();
 

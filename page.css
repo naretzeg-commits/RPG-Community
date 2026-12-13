@@ -56,10 +56,10 @@ html.acik-tema .kul-bag-liste a{color:#1a1a1a;border-bottom-color:rgba(20,20,20,
 .kul-benzer-liste img{width:40px;height:40px;border-radius:7px;object-fit:cover;display:block;background:#141418}
 .kul-benzer-liste b{display:block;font-size:.92rem;font-weight:600;line-height:1.25}
 .kul-benzer-liste span{display:block;font-size:.78rem;color:var(--p-muted);line-height:1.3}
-.kul-sayfa-gecis{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:var(--s-4);margin-top:var(--s-4);border-top:1px solid var(--line,rgba(241,239,236,.12))}
+.kul-sayfa-gecis{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:var(--s-4);margin-top:var(--s-6);border-top:1px solid var(--line,rgba(241,239,236,.12))}
 .kul-sayfa-gecis a{display:grid;gap:2px;text-decoration:none;color:var(--p-ink);padding:6px 0;transition:color .15s}
 .kul-sayfa-gecis a:hover{color:var(--p-accent)}
 .kul-sayfa-gecis a small{font-size:.76rem;color:var(--p-muted);text-transform:uppercase;letter-spacing:.06em}
-.kul-sayfa-gecis a strong{font-size:.95rem;font-weight:600}
+.kul-sayfa-gecis a strong{font-size:.92rem;font-weight:600;line-height:1.25}
 .kul-sayfa-gecis a:last-child{text-align:right}
 @media(max-width:639px){.kul-sayfa-gecis{flex-direction:column;align-items:stretch}.kul-sayfa-gecis a:last-child{text-align:left}}

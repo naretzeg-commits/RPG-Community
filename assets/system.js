@@ -607,8 +607,13 @@ html.acik-tema .btn--secondary,html.acik-tema .icindekiler-bar .btn--secondary{b
 .arac-kart:hover{border-color:rgba(228,0,43,.55)!important}
 @media(min-width:1024px){header.nav .nav__links,header.nav .nav__actions{display:flex!important;gap:8px!important}header.nav .nav__toggle{display:none!important}}
 @media(max-width:899px){.nav__logo img{width:40px!important;height:40px!important;margin-block:0!important}}
-.footer-logo img{width:168px!important;height:168px!important;margin-block:0!important;object-fit:contain}
-@media(max-width:639px){.footer-logo img{width:108px!important;height:108px!important}}
+.footer-logo img{width:204px!important;height:204px!important;margin-block:0!important;object-fit:contain}
+.footer-sosyal{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.footer-sosyal__ikon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid rgba(241,239,236,.16);background:rgba(255,255,255,.04);color:rgba(241,239,236,.82);text-decoration:none;transition:color .16s,border-color .16s,background .16s,transform .16s}
+.footer-sosyal__ikon:hover{color:#fff;border-color:#e4002b;background:rgba(228,0,43,.16);transform:translateY(-2px)}
+html.acik-tema .footer-sosyal__ikon{border-color:rgba(20,20,20,.16);background:rgba(0,0,0,.03);color:#262626}
+html.acik-tema .footer-sosyal__ikon:hover{color:#b91c1c;border-color:#b91c1c;background:rgba(185,28,28,.08)}
+@media(max-width:639px){.footer-logo img{width:136px!important;height:136px!important}}
 .footer-erisim-btn{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;line-height:inherit}
 .footer-erisim-btn:hover,.footer-erisim-btn:focus-visible{text-decoration:underline;color:#fff}
 #rpg-hizli-ara{overflow:hidden!important}
