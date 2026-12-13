@@ -360,6 +360,7 @@ function etkinlikCiz() {
     <div class="gz-sutunlar">
       ${gosterilen.map((e) => `
         <a class="gz-yazi" href="${esc(e.url || '../kulupler/')}" target="_blank" rel="noopener">
+          ${e.gorsel ? `<div class="gz-etk-cerceve"><img src="../${esc(e.gorsel)}" alt="${esc(e.baslik)}" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></div>` : ''}
           <div class="gz-kicker">${esc(e.sehir || 'Türkiye')} · ${esc(e.tur || 'Etkinlik')} <span>· ${esc(goreliGun(e.tarih))}</span></div>
           <h3>${esc(e.baslik)}</h3>
           <p class="t-small" style="margin:6px 0 0;color:var(--gz-muted);line-height:1.45;"><b>${esc(e.kurum || '')}</b>${e.ozet ? ` — ${esc(e.ozet)}` : ''}</p>
@@ -384,7 +385,7 @@ $('bl-etk-sehir')?.addEventListener('click', (e) => {
   etkinlikCiz();
 });
 
-fetch('../data/bulten-etkinlikler.json?v=14', { cache: 'no-store' })
+fetch('../data/bulten-etkinlikler.json?v=15', { cache: 'no-store' })
   .then((r) => (r.ok ? r.json() : []))
   .then((liste) => {
     etkinlikler = Array.isArray(liste) ? liste : [];

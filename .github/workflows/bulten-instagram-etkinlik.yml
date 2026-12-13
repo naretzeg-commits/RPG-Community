@@ -24,11 +24,11 @@ jobs:
         run: node tools/bulten-instagram-etkinlik.mjs --days=14 --per=2
       - name: Değişiklik varsa commit ve push
         run: |
-          if [ -n "$(git status --porcelain data/bulten-etkinlikler.json)" ]; then
+          if [ -n "$(git status --porcelain data/bulten-etkinlikler.json img/etkinlikler)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/bulten-etkinlikler.json
-            git commit -m "chore(bulten): kulup Instagram etkinlikleri guncellendi [skip ci]"
+            git add -A data/bulten-etkinlikler.json img/etkinlikler
+            git commit -m "chore(bulten): kulup Instagram etkinlikleri ve afisleri guncellendi [skip ci]"
             git pull --rebase --autostash
             git push
           else

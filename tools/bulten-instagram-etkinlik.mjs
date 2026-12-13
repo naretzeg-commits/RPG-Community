@@ -3,7 +3,8 @@
 // data/kulupler.json içindeki doğrulanmış kulüp/kafe Instagram hesaplarının son gönderilerini
 // Apify (apify~instagram-post-scraper) ile tarar, FRP/kutu oyunu etkinlik duyurularını ayıklayıp
 // data/bulten-etkinlikler.json dosyasına yazar (manuel kayıtları korur). Sıfır npm bağımlılığı.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const APIFY_TOKEN = (process.env.APIFY_TOKEN || '').trim();
 const args = process.argv.slice(2);
@@ -12,9 +13,52 @@ const argVal = (ad, varsayilan) => {
   return m ? m.slice(ad.length + 3) : varsayilan;
 };
 const DRY_RUN = args.includes('--dry-run');
-const LIMIT = Number(argVal('limit', '60')) || 60;
+const LIMIT = Number(argVal('limit', '80')) || 80;
 const DAYS = Number(argVal('days', '14')) || 14;
 const PER_ACCOUNT = Number(argVal('per', '3')) || 3;
+const GORSEL_DIZIN = 'img/etkinlikler';
+
+function guvenliDosyaAdi(id) {
+  return String(id || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 80) || 'etkinlik';
+}
+
+async function gorselIndir(url, id) {
+  if (!url || !/^https:\/\//i.test(url)) return '';
+  try {
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'Mozilla/5.0' },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) return '';
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    if (!ct.startsWith('image/')) return '';
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length < 4000 || buf.length > 3 * 1024 * 1024) return '';
+    const ext = ct.includes('png') ? 'png' : ct.includes('webp') ? 'webp' : 'jpg';
+    const ad = `${guvenliDosyaAdi(id)}.${ext}`;
+    mkdirSync(GORSEL_DIZIN, { recursive: true });
+    writeFileSync(join(GORSEL_DIZIN, ad), buf);
+    return `${GORSEL_DIZIN}/${ad}`;
+  } catch {
+    return '';
+  }
+}
+
+function eskiGorselleriTemizle(aktifYollar) {
+  if (!existsSync(GORSEL_DIZIN)) return 0;
+  let silinen = 0;
+  for (const dosya of readdirSync(GORSEL_DIZIN)) {
+    if (!/\.(jpg|jpeg|png|webp)$/i.test(dosya)) continue;
+    const yol = `${GORSEL_DIZIN}/${dosya}`;
+    if (!aktifYollar.has(yol)) {
+      try {
+        unlinkSync(join(GORSEL_DIZIN, dosya));
+        silinen++;
+      } catch {}
+    }
+  }
+  return silinen;
+}
 
 const ETKINLIK_RE = /(etkinlik|buluşma|bulusma|frp|d&d|dnd|one[- ]?shot|kutu oyun|oyun gecesi|masaüstü|masaustu|turnuva|atölye|atolye|festival|con\b|kayıt|kayit|başvuru|basvuru|oturum|saat\s*\d|cumartesi|pazar\b|cuma\b|perşembe|persembe|çay\s*saati|tanışma|tanisma)/i;
 const JENERIK_BASLIK_RE = /^[\p{Emoji}\p{Symbol}\p{Punctuation}\s]*(etkinlik\s*duyurusu|duyuru|haber|selam(lar)?|merhaba(lar)?)[\p{Emoji}\p{Symbol}\p{Punctuation}\s]*$/iu;
@@ -67,8 +111,8 @@ function turEtiketi(kulupTur) {
   return 'Topluluk Etkinliği';
 }
 
-async function apifyCek(usernames) {
-  const endpoint = `https://api.apify.com/v2/acts/apify~instagram-post-scraper/run-sync-get-dataset-items?token=${encodeURIComponent(APIFY_TOKEN)}&timeout=240&memory=512`;
+async function apifyTekBatch(usernames) {
+  const endpoint = `https://api.apify.com/v2/acts/apify~instagram-post-scraper/run-sync-get-dataset-items?token=${encodeURIComponent(APIFY_TOKEN)}&timeout=180&memory=512`;
   const body = {
     username: usernames,
     resultsLimit: PER_ACCOUNT,
@@ -78,7 +122,7 @@ async function apifyCek(usernames) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(260000),
+    signal: AbortSignal.timeout(200000),
   });
   if (!res.ok) {
     const txt = await res.text().catch(() => '');
@@ -86,6 +130,23 @@ async function apifyCek(usernames) {
   }
   const data = await res.json();
   return Array.isArray(data) ? data : [];
+}
+
+async function apifyCek(usernames) {
+  const BATCH = 22;
+  const parcalar = [];
+  for (let i = 0; i < usernames.length; i += BATCH) {
+    parcalar.push(usernames.slice(i, i + BATCH));
+  }
+  const sonuclar = await Promise.all(
+    parcalar.map((p, idx) =>
+      apifyTekBatch(p).catch((err) => {
+        console.warn(`Batch ${idx + 1}/${parcalar.length} hatası (${p.length} hesap): ${err.message}`);
+        return [];
+      })
+    )
+  );
+  return sonuclar.flat();
 }
 
 async function main() {
@@ -138,6 +199,7 @@ async function main() {
 
     const tarih = ts.toISOString().slice(0, 10);
     const id = `ig-${handle}-${p.shortCode || tarih}`;
+    const gorselUrl = String(p.displayUrl || (Array.isArray(p.images) ? p.images[0] : '') || '').trim();
 
     yeniOtomatik.push({
       id,
@@ -149,11 +211,27 @@ async function main() {
       ozet: ozetCikar(caption),
       url,
       kaynakTip: 'instagram-auto',
+      _gorselUrl: gorselUrl,
     });
   }
 
   yeniOtomatik.sort((a, b) => b.tarih.localeCompare(a.tarih) || a.kurum.localeCompare(b.kurum, 'tr'));
   const secilenOtomatik = yeniOtomatik.slice(0, 25);
+
+  if (!DRY_RUN) {
+    let inen = 0;
+    for (const e of secilenOtomatik) {
+      const yerel = await gorselIndir(e._gorselUrl, e.id);
+      if (yerel) {
+        e.gorsel = yerel;
+        inen++;
+      }
+      delete e._gorselUrl;
+    }
+    console.log(`İndirilen etkinlik afişi: ${inen}/${secilenOtomatik.length}`);
+  } else {
+    for (const e of secilenOtomatik) delete e._gorselUrl;
+  }
 
   const hedefYol = 'data/bulten-etkinlikler.json';
   const mevcut = existsSync(hedefYol) ? JSON.parse(readFileSync(hedefYol, 'utf8')) : [];
@@ -166,6 +244,9 @@ async function main() {
   }
 
   if (!DRY_RUN) {
+    const aktifGorseller = new Set(birlesik.map((e) => e.gorsel).filter(Boolean));
+    const silinen = eskiGorselleriTemizle(aktifGorseller);
+    if (silinen > 0) console.log(`Temizlenen eski afiş görseli: ${silinen}`);
     writeFileSync(hedefYol, JSON.stringify(birlesik, null, 2) + '\n', 'utf8');
     console.log(`Kaydedildi: ${hedefYol} (toplam ${birlesik.length} kayıt)`);
   }
