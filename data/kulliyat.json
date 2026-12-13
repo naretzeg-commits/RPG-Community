@@ -165,6 +165,37 @@
     "ucretsizBaslangic": "Cairn 1e ve 2e metinleri CC BY-SA 4.0 ile tamamen ücretsiz; sitedeki Cairn aracı ve 4 çeviri kitapçık anında hazır."
   },
   {
+    "id": "dehlizler-ve-devler",
+    "ad": "Dehlizler & Devler",
+    "dal": "Masaüstü FRP",
+    "tema": "Fantezi",
+    "zorluk": "Başlangıç",
+    "acikLisans": true,
+    "yil": "2026",
+    "ozet": "1981 klasik B/X Dungeons & Dragons sisteminin Savaş Masası tarafından hazırlanan tamamen Türkçe ve CC BY 4.0 açık lisanslı retro-klonu.",
+    "resmiLink": {
+      "etiket": "Ücretsiz indir (itch.io)",
+      "url": "https://savasmasasi.itch.io/dehlizler-ve-devler"
+    },
+    "araclar": [
+      [
+        "Açık Sistemler",
+        "../araclar/sistemler/"
+      ],
+      [
+        "5 Odalı Zindan",
+        "../araclar/bes-oda/"
+      ],
+      [
+        "Başlangıç Kiti",
+        "../araclar/baslangic/"
+      ]
+    ],
+    "kimlerIcin": "İngilizce dil engeline takılmadan klasik zindan keşfi (OSR / B/X D&D) oynamak isteyen yeni başlayanlar, okul kulüpleri ve Türkçe açık kaynak arayan hakemler.",
+    "ilkOturum": "Tek kural kitabındaki hazır başlangıç macerası, bölge haritası ve kasabayla sıfır hazırlıkla 2–6 kişilik 3–4 saatlik ilk oturumu doğrudan masaya kur.",
+    "ucretsizBaslangic": "Savaş Masası tarafından CC BY 4.0 açık lisansıyla tamamen ücretsiz yayımlanır (savasmasasi.itch.io/dehlizler-ve-devler); tek kitapta 1–9. seviye, 100+ büyü, 200+ canavar, kale/ordu kuralları ve hakem rehberi yer alır."
+  },
+  {
     "id": "ironsworn",
     "ad": "Ironsworn",
     "dal": "Solo RPG ve LARP",

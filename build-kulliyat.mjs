@@ -494,7 +494,7 @@ for (let i = 0; i < veri.length; i++) {
           <div class="detay-bolum">
             <h2 class="detay-alt-baslik">Nasıl başlarsın?</h2>
             <p style="margin:0;">${esc(not.ipucu)}</p>
-            ${aracBtn ? `<div class="btn-row" style="margin-top: var(--s-3);">${aracBtn}</div>` : ''}
+            ${(x.resmiLink || aracBtn) ? `<div class="btn-row" style="margin-top: var(--s-3);">${x.resmiLink ? `<a class="btn btn--primary" href="${esc(x.resmiLink.url)}" target="_blank" rel="noopener">${esc(x.resmiLink.etiket)}</a>` : ''}${aracBtn}</div>` : ''}
           </div>
           <nav class="btn-row" aria-label="Diğer RPG yapımları" style="margin-top: var(--s-2);">
             <a class="btn btn--secondary" href="../${esc(onceki.id)}/">← ${esc(onceki.ad)}</a>

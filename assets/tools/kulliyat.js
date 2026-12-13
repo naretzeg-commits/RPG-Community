@@ -84,6 +84,7 @@ const OZEL_KAPAK = {
   'blades-in-the-dark': 'img/kulliyat/blades-in-the-dark.jpg',
   'fate-condensed': 'img/kulliyat/fate-condensed.jpg',
   cairn: 'img/kulliyat/cairn.jpg',
+  'dehlizler-ve-devler': 'img/kulliyat/dehlizler-ve-devler.png',
   ironsworn: 'img/kulliyat/ironsworn.jpg',
   'warhammer-frp': 'img/kulliyat/warhammer-frp.jpg',
   'cyberpunk-red': 'img/kulliyat/cyberpunk-red.jpg',
