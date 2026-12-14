@@ -292,6 +292,25 @@ body { margin: 0; background: #09080b; color: #ede3d2; font-family: var(--oyun-s
     color: #f3d9a8; font: 600 11px/1.2 var(--font-mono, monospace); letter-spacing: .04em;
   }
   .gk-cep-mod-btn:hover { border-color: #f3d9a8; background: rgba(42,32,24,.96); }
+
+  /* Giriş: 3 maddelik sade Nöbet Talimatı (ilk kez giren için 5 saniyede mantığı çözer) */
+  .gk-talimat-kart {
+    margin-top: 12px; padding: 12px 14px; border-radius: 3px;
+    border: 1px solid rgba(200,168,114,.36);
+    background: linear-gradient(180deg, rgba(26,21,17,.94), rgba(16,13,11,.94));
+    display: grid; gap: 8px;
+  }
+  .gk-talimat-bas {
+    font: 700 11px/1.2 var(--font-mono, monospace); letter-spacing: .08em;
+    text-transform: uppercase; color: #c8a872;
+  }
+  .gk-talimat-madde {
+    margin: 0; font: 400 14px/1.45 "Newsreader", Georgia, serif; color: #e6dccb;
+  }
+  .gk-talimat-madde b {
+    font-family: var(--font-mono, monospace); font-size: 11px; letter-spacing: .04em;
+    text-transform: uppercase; color: #f3d9a8; margin-right: 4px;
+  }
   .gk-emanet {
     flex: 1 1 0; min-width: 96px; padding: 6px 9px; border-radius: 3px; cursor: pointer;
     border: 1px solid rgba(200,168,114,.28); background: rgba(18,15,13,.9);

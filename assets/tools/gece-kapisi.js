@@ -411,6 +411,11 @@ function delikAc(acik) {
   kap.classList.toggle('gk-aralik-acik', acik);
   kap.classList.toggle('gk-aralik-kapali', !acik);
   btn.classList.toggle('aktif', acik);
+  // Mobilde buton metnini açık/kapalı göster
+  const dokunmatik = matchMedia('(pointer: coarse)').matches;
+  btn.textContent = acik
+    ? (dokunmatik ? 'Deliği Kapat' : 'Delikten Bakılıyor...')
+    : (dokunmatik ? 'Delikten Bak (Dokun)' : 'Delikten Bak (Basılı Tut / Space)');
   if (acik) {
     const vakit = Number(oyun?.story?.variablesState?.['vakit']) || 1;
     const belge = vakitBelgesiAl(vakit);
@@ -905,6 +910,19 @@ function sahneCiz(adim) {
       metaP.textContent = '"Geçen gece de sürgüyü çekmiştin... yine açacaksın."';
       turEl.append(metaP);
     }
+  }
+
+  // Giriş ekranında 3 maddelik sade Nöbet Talimatı (mantığı 5 saniyede anlatır)
+  const girisEkraniMi = !adim.bitti && adim.secimler.some((c) => c.metin.includes('ilk kapıya yaklaş'));
+  if (girisEkraniMi) {
+    const talimat = document.createElement('div');
+    talimat.className = 'gk-talimat-kart';
+    talimat.innerHTML = `
+      <div class="gk-talimat-bas">Nöbet Talimatı · Nasıl Oynanır?</div>
+      <p class="gk-talimat-madde"><b>1. Amaç:</b> Şafağa kadar kapıya gelenlerden <em>gerçek insanları içeri al</em>, insan kılığına girmiş <em>taklitçileri dışarıda kilitle</em>.</p>
+      <p class="gk-talimat-madde"><b>2. İnceleme:</b> Her kapıda <em>2 Kandil (Dikkat)</em> hakkın var. <b>Delikten Bak</b> ile yüzü ve nefesi gör; göz, el, nefes, gölge ya da belgeyi kontrol edip yalanı yakala.</p>
+      <p class="gk-talimat-madde"><b>3. Karar:</b> Alttaki <b>Demir Sürgüyü</b> sola çek (<em>Kilitle</em>) veya sağa çek (<em>İçeri Al</em>). Zorlanırsan gece boyu tek kullanımlık <b>Eşik Emanetleri</b>ni kullan.</p>`;
+    turEl.append(talimat);
   }
 
   defter.append(turEl);
