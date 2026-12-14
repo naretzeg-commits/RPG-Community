@@ -55,7 +55,7 @@ async function loadPdfLib() {
   return pdfLibCache;
 }
 
-export async function resmi5ePdfIndir(k, sablonUrl = '../../assets/pdf/5E_CharacterSheet_Fillable.pdf') {
+export async function resmi5ePdfIndir(k, sablonUrl = '../../assets/pdf/5E_CharacterSheet_Fillable.pdf?v=2') {
   const [{ PDFDocument }, res] = await Promise.all([loadPdfLib(), fetch(sablonUrl)]);
   if (!res.ok) throw new Error('5e PDF şablonu yüklenemedi.');
   const bytes = await res.arrayBuffer();
@@ -65,7 +65,7 @@ export async function resmi5ePdfIndir(k, sablonUrl = '../../assets/pdf/5E_Charac
   const setText = (name, val, fontSize) => {
     try {
       const f = form.getTextField(name);
-      if (fontSize) f.setFontSize(fontSize);
+      if (fontSize) { try { f.setFontSize(fontSize); } catch {} }
       f.setText(winAnsi(val));
     } catch {}
   };
