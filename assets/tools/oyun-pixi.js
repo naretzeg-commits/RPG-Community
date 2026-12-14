@@ -3,8 +3,8 @@
 
 let pixiModPromise = null;
 
-async function pixiAl(kok = '../../') {
-  if (!pixiModPromise) pixiModPromise = import(kok + 'assets/vendor/pixi.min.mjs');
+async function pixiAl() {
+  if (!pixiModPromise) pixiModPromise = import(new URL('../vendor/pixi.min.mjs', import.meta.url).href);
   return pixiModPromise;
 }
 
