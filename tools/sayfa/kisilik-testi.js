@@ -268,6 +268,19 @@ const HAVALAR = {
   'karanlik-teklif':'mesale', 'kuzey-kalesi':'safak',
 };
 
+function tanikNotlari(dYuzde, eYuzde) {
+  const notlar = [];
+  if (fenerler.size > 0) notlar.push(`Karanlıkta ${fenerler.size} sahnede fener açıp iz sürdün; ilk gördüğünle yetinmiyorsun.`);
+  if (muhurler.size > 0) notlar.push(`${muhurler.size} sır mührünü çözdün — konuşmaların satır arasını okuyorsun.`);
+  if (bulgular.size > 0) notlar.push(`${bulgular.size} nesneyi eline alıp inceledin.`);
+  if (dYuzde >= 62) notlar.push('Düzen ve söz verilmiş kurallar senin için her şeyin üstünde.');
+  else if (dYuzde <= 38) notlar.push('Emir dinlemek yerine kendi yolunu açmayı seçiyorsun.');
+  if (eYuzde >= 62) notlar.push('Zor anlarda kendinden çok karşındaki insanı korumaya yöneldin.');
+  else if (eYuzde <= 38) notlar.push('Bedeli ne olursa olsun kendi çıkarını ve hayatta kalmayı önceledin.');
+  if (!notlar.length) notlar.push('Ne tamamen kurala ne tamamen içgüdüye teslim oldun; temkinli ilerliyorsun.');
+  return notlar;
+}
+
 function cizSoru(masada = false) {
   const q = SORULAR[adim];
   const eser = ESERLER[q.id];
@@ -309,6 +322,7 @@ function cizSoru(masada = false) {
       </div>
 
       <h2 class="kt-soru-h">${giris ? `<span data-yanki>${esc(giris)}</span>` : ''}${esc(q.baslik)}</h2>
+      ${adim >= 2 ? `<p class="kt-tanik-not"><b>Tanık notu:</b> ${esc(tanikNotlari(dYuzde, eYuzde)[0])}</p>` : ''}
       <div class="kt-secenekler">
         ${q.secenekler.map((sec, i) => `<button type="button" class="kt-sec${mevcut === i ? ' is-secili' : secildi ? ' is-soluk' : ''}" data-sec="${i}" aria-pressed="${mevcut === i}" aria-keyshortcuts="${i+1}"><span class="kt-sec__no">${i + 1}</span><span>${esc(sec.metin)}</span></button>`).join('')}
       </div>
@@ -395,6 +409,11 @@ function cizSonuc() {
         <p style="margin:0 0 8px;line-height:1.52;">${esc(s.sinif.ozet)}</p>
         <p class="t-small muted" style="margin:0;"><b>${esc(s.altSinif.ad)} (${esc(s.altSinif.en)}):</b> ${esc(s.altSinif.ozet)}</p>
       </div>
+    </div>
+
+    <div class="kt-tanik-defter">
+      <b>Tanığın Not Defteri (18 Sahnelik Gözlem)</b>
+      <ul>${tanikNotlari(Math.round((s.duzenSkor + 100) / 2), Math.round((s.etikSkor + 100) / 2)).slice(0, 3).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
     </div>
 
     <div class="kt-iki-sutun">

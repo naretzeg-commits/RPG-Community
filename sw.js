@@ -1,5 +1,5 @@
-// RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: rpg-community-20261214-v3).
-const CACHE = 'rpg-community-20261214-v3';
+// RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: rpg-community-20261214-v4).
+const CACHE = 'rpg-community-20261214-v4';
 const ONBELLEK = ['./', './page.css', './araclar/', './bestiyer/', './kulupler/', './duyurular/', './data/arama-indeks.json'];
 const BULTEN = [
   "./bulten/",

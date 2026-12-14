@@ -325,7 +325,7 @@ import { KISA_KURAL, sahneAnlatimi, kapanisMetni, zarHedefi, zarAciklamasi } fro
 import { ITIBAR_ETIKET, sistemRolleri, kararVer, esyaEngeli, esyaHazirla, avantajKaynaklari } from '../../assets/tools/ilk-oyun-akis.js';
 import { SISTEMLER, sistemZarAt } from '../../assets/tools/sistem-motoru.js';
 import {
-  durumBaslat, secenekDurumu,
+  durumBaslat, secenekDurumu, secenekUygula,
   geriAl, durumSerilestir, durumYukle,
 } from '../../assets/tools/senaryo-motoru.js';
 import { AI_SAGLAYICILAR, sistemTalimatiKur, kopyalaPaketiKur, aiYanitAl, hikayeMarkdownKur } from '../../assets/tools/ai-rp-motoru.js';
@@ -899,10 +899,14 @@ function zarCozVeGoster(itme = {}) {
   const secim = bekleyenSecim;
   bekleyenSecim = null;
   const sen = aktifSenaryo();
+  const oncekiDurum = durum;
   const sonuc = kararVer(sen, durum, secim);
   if (sonuc.engellendi) { katmanKapat(); return; }
   durum = sonuc.durum;
   const r = sonuc.zarSonuc;
+  sonBedelContext = (!r.zarYok && !r.basarili && !r.felaket && oncekiDurum.cp > 2 && secim.sonrakiBasari && secim.sonrakiBasari !== secim.sonrakiBasarisiz)
+    ? { oncekiDurum, secim }
+    : null;
   durumKaydet({ ...durum, bekleyenSonuc: r });
   if (r.zarYok || azHareketMi()) return sonucGoster(r);
 
@@ -920,6 +924,8 @@ function zarCozVeGoster(itme = {}) {
     sonucGoster(r);
   }, azHareketMi);
 }
+
+let sonBedelContext = null;
 
 function sonucGoster(r, kayittan = false) {
   const sen = aktifSenaryo();
@@ -958,9 +964,34 @@ function sonucGoster(r, kayittan = false) {
     ${etkiHtml}
     <p class="vn-zar-metin">${esc(r.sonucMetin)}</p>
     <div class="btn-row" style="justify-content:center;margin-top:var(--s-3);">
+      ${sonBedelContext && !kayittan ? '<button type="button" class="btn btn--secondary" id="io-bedel-zorla" style="border-color:rgba(200,168,114,.55);color:#f3d9a8;">Bedel Öde ve Zorla Başar (−2 Can)</button>' : ''}
       <button type="button" class="btn btn--primary" id="io-devam">${hedefBitis ? 'Sonucu Gör (Space)' : 'Devam Et (Space)'}</button>
     </div>
   </div>`;
+  $('io-bedel-zorla')?.addEventListener('click', () => {
+    if (!sonBedelContext) return;
+    const { oncekiDurum, secim } = sonBedelContext;
+    sonBedelContext = null;
+    const zor = secenekUygula(sen, oncekiDurum, secim.id, 18);
+    if (!zor || zor.engellendi) return;
+    const yeniCp = Math.max(1, zor.durum.cp - 2);
+    durum = {
+      ...zor.durum,
+      cp: yeniCp,
+      gunluk: [...zor.durum.gunluk, { tur: zor.durum.gunluk.length, sahneId: zor.durum.sahneId, tip: 'bedel', metin: 'Dişini sıkıp −2 Can bedeliyle hamleyi zorla başardın.' }],
+    };
+    const yeniR = {
+      ...r,
+      basarili: true,
+      cpDegisim: -2,
+      etkiler: [...(r.etkiler || []), '−2 Can (Bedel Ödendi)'],
+      sonucMetin: (secim.basari || r.sonucMetin) + ' (Bedel ödendi: −2 Can)',
+    };
+    durumKaydet({ ...durum, bekleyenSonuc: yeniR });
+    foleyCal('darbe', sesAcik);
+    sinemaSars($('vn-sahne-kok'));
+    sonucGoster(yeniR, false);
+  });
   katmanAc(katman, 'io-devam');
   if (!r.zarYok) zarCizici(katman, zarlar(r.sistem, r))();
 }

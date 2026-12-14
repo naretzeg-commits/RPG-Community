@@ -592,6 +592,54 @@ html.sinema-kilit, html.sinema-kilit body { overflow: hidden !important; }
   border-color: var(--oyun-pirinc);
 }
 .sinema-hud__cik { background: #3b1419; border-color: rgba(156, 43, 46, 0.65); color: #fff; }
+
+/* Sessiz Tanık Kenar Notu & Final Defteri (Pentiment tarzı) */
+.kt-tanik-not {
+  margin: -6px 0 14px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--oyun-pirinc);
+  background: rgba(200, 168, 114, 0.05);
+  font-family: var(--oyun-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: #bfb39f;
+}
+.kt-tanik-not b {
+  font-family: var(--font-mono, monospace);
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--oyun-pirinc);
+  margin-right: 4px;
+}
+.kt-tanik-defter {
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--oyun-pirinc-cizgi);
+  border-left: 3px solid var(--oyun-pirinc);
+  border-radius: 5px;
+  background: rgba(200, 168, 114, 0.05);
+}
+.kt-tanik-defter b {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--oyun-pirinc);
+  margin-bottom: 8px;
+}
+.kt-tanik-defter ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-family: var(--oyun-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--oyun-kagit);
+}
 @media (max-width: 639px) {
   .sinema-hud { padding: 8px 12px; }
   .sinema-hud__btn { min-height: 44px; font-size: 12px; }
