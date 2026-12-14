@@ -1,357 +1,301 @@
-/* 22 Masaüstü FRP Karakter Stüdyosu — Her sisteme özel renk paleti, atmosfer ve GPU-dostu animasyonlar */
+/* 22 Masaüstü FRP Karakter Stüdyosu — Sıfır neon, sıfır glow; mat basılı kitap ve gerçek kâğıt estetiği */
 
 .st-studyo {
-  --st-bg: #111214;
-  --st-surf: rgba(255, 255, 255, .04);
-  --st-ink: #f1efec;
-  --st-muted: #a6a29d;
-  --st-accent: #e4002b;
-  --st-accent2: #f59e0b;
-  --st-border: rgba(255, 255, 255, .14);
-  --st-sheet-bg: linear-gradient(160deg, #17181c 0%, #101114 100%);
-  --st-sheet-ink: #f3f1ec;
-  --st-sheet-muted: #a6a29d;
-  --st-sheet-border: rgba(255, 255, 255, .18);
+  --st-bg: #141413;
+  --st-ink: #ece8e1;
+  --st-muted: #9a948c;
+  --st-accent: #8c2d2d;
+  --st-accent2: #b89b6a;
+  --st-border: rgba(255, 255, 255, .12);
+  --st-input-bg: #1b1b19;
+  /* Sağdaki karakter kâğıdı varsayılan: gerçek mat basılı kâğıt */
+  --st-sheet-bg: #efe9dc;
+  --st-sheet-ink: #1e1b18;
+  --st-sheet-muted: #5c5347;
+  --st-sheet-border: #b8ac98;
+  --st-sheet-card: rgba(30, 27, 24, .04);
   position: relative;
-  border-radius: 20px;
+  border-radius: 12px;
   padding: 24px;
   background: var(--st-bg);
   color: var(--st-ink);
   border: 1px solid var(--st-border);
-  overflow: hidden;
-  isolation: isolate;
 }
 
-.st-studyo::before,
-.st-studyo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-}
+/* --- MAT, BASILI KİTAP & GERÇEK KÂĞIT TEMALARI (SIFIR NEON, SIFIR GLOW) --- */
 
-/* --- ÖZEL SİSTEM TEMALARI & ANİMASYONLARI --- */
-
-/* 1. Call of Cthulhu: Zümrüt-yeşil kozmik sis ve mistik parıltı */
+/* 1. Call of Cthulhu: 1920'ler yaşlandırılmış antik dosya kâğıdı + mat orman yeşili mürekkep */
 .st-studyo.tema-cthulhu {
-  --st-bg: #05110e;
-  --st-accent: #22c58b;
-  --st-accent2: #86efac;
-  --st-border: rgba(34, 197, 139, .34);
-  --st-sheet-bg: linear-gradient(165deg, #0b1f19 0%, #06130f 100%);
-  --st-sheet-border: rgba(34, 197, 139, .42);
-}
-.st-studyo.tema-cthulhu::before {
-  background:
-    radial-gradient(60% 50% at 18% 12%, rgba(16, 185, 129, .24), transparent 70%),
-    radial-gradient(50% 45% at 85% 82%, rgba(5, 150, 105, .20), transparent 72%);
-  animation: stSis 9s ease-in-out infinite alternate;
+  --st-bg: #141816;
+  --st-accent: #2c5746;
+  --st-accent2: #8fa99c;
+  --st-border: rgba(143, 169, 156, .22);
+  --st-input-bg: #1a201d;
+  --st-sheet-bg: #eae6d9;
+  --st-sheet-ink: #18211d;
+  --st-sheet-muted: #4b5c53;
+  --st-sheet-border: #8fa396;
+  --st-sheet-card: rgba(24, 33, 29, .05);
 }
 
-/* 2. Vampire V5: Koyu kan kırmızısı & gotik mum titremesi */
+/* 2. Vampire V5: Mat obsidyen + kurumuş şarap kırmızısı + fildişi kâğıt */
 .st-studyo.tema-vampir {
-  --st-bg: #130608;
-  --st-accent: #dc2626;
-  --st-accent2: #fb7185;
-  --st-border: rgba(220, 38, 38, .36);
-  --st-sheet-bg: linear-gradient(165deg, #1d090d 0%, #100507 100%);
-  --st-sheet-border: rgba(220, 38, 38, .44);
-}
-.st-studyo.tema-vampir::before {
-  background:
-    radial-gradient(55% 45% at 80% 15%, rgba(220, 38, 38, .24), transparent 70%),
-    radial-gradient(45% 40% at 15% 88%, rgba(153, 27, 27, .22), transparent 70%);
-  animation: stMum 4.8s ease-in-out infinite;
+  --st-bg: #151213;
+  --st-accent: #8a1f2b;
+  --st-accent2: #c59b9f;
+  --st-border: rgba(197, 155, 159, .2);
+  --st-input-bg: #1c1819;
+  --st-sheet-bg: #1b1618;
+  --st-sheet-ink: #ebe4e0;
+  --st-sheet-muted: #a69598;
+  --st-sheet-border: #59262d;
+  --st-sheet-card: rgba(255, 255, 255, .035);
 }
 
-/* 3. Cyberpunk RED: Neon kızıl + camgöbeği CRT tarama */
+/* 3. Cyberpunk RED: Mat antrasit dergi sayfası + kırmızı başlık bandı (sıfır neon glow) */
 .st-studyo.tema-siber {
-  --st-bg: #070a14;
-  --st-accent: #ff2a6d;
-  --st-accent2: #05d9e8;
-  --st-border: rgba(5, 217, 232, .36);
-  --st-sheet-bg: linear-gradient(160deg, #0c1222 0%, #070a14 100%);
-  --st-sheet-border: rgba(255, 42, 109, .48);
-}
-.st-studyo.tema-siber::before {
-  background:
-    radial-gradient(55% 40% at 85% 10%, rgba(5, 217, 232, .18), transparent 65%),
-    radial-gradient(50% 45% at 10% 90%, rgba(255, 42, 109, .18), transparent 65%);
-}
-.st-studyo.tema-siber::after {
-  background: repeating-linear-gradient(0deg, rgba(5, 217, 232, .04) 0 1px, transparent 1px 4px);
-  animation: stScan 6s linear infinite;
+  --st-bg: #141518;
+  --st-accent: #c42838;
+  --st-accent2: #9ba7b4;
+  --st-border: rgba(255, 255, 255, .14);
+  --st-input-bg: #1b1d22;
+  --st-sheet-bg: #181a1f;
+  --st-sheet-ink: #ebedf0;
+  --st-sheet-muted: #9098a3;
+  --st-sheet-border: #6e262e;
+  --st-sheet-card: rgba(255, 255, 255, .035);
 }
 
-/* 4. Alien RPG: MU/TH/UR fosfor yeşili radar terminali */
+/* 4. Alien RPG: Mat eski monokrom terminal (göz yakmayan soluk yeşil fosfor) */
 .st-studyo.tema-alien {
-  --st-bg: #040d07;
-  --st-accent: #4ade80;
-  --st-accent2: #a3e635;
-  --st-border: rgba(74, 222, 128, .38);
-  --st-sheet-bg: linear-gradient(180deg, #07170c 0%, #040c06 100%);
-  --st-sheet-border: rgba(74, 222, 128, .45);
-  font-family: var(--font-mono, monospace);
-}
-.st-studyo.tema-alien::before {
-  background: radial-gradient(circle at 82% 20%, rgba(74, 222, 128, .16), transparent 55%);
-  animation: stRadar 5s ease-in-out infinite;
-}
-.st-studyo.tema-alien::after {
-  background: repeating-linear-gradient(0deg, rgba(74, 222, 128, .05) 0 1px, transparent 1px 3px);
+  --st-bg: #111512;
+  --st-accent: #5d8f6b;
+  --st-accent2: #8fb399;
+  --st-border: rgba(143, 179, 153, .22);
+  --st-input-bg: #171d18;
+  --st-sheet-bg: #131915;
+  --st-sheet-ink: #d5e3d8;
+  --st-sheet-muted: #7f9986;
+  --st-sheet-border: #3d5c46;
+  --st-sheet-card: rgba(143, 179, 153, .05);
 }
 
-/* 5. Mörk Borg: Asit sarısı + siyah + pembe punk zine */
+/* 5. Mörk Borg: Gerçek basılı punk zine — düz mat sarı ve saf siyah */
 .st-studyo.tema-mork {
-  --st-bg: #121107;
-  --st-accent: #ffe600;
-  --st-accent2: #ff2a85;
-  --st-border: rgba(255, 230, 0, .5);
-  --st-sheet-bg: linear-gradient(155deg, #1b1a09 0%, #0e0d05 100%);
-  --st-sheet-border: rgba(255, 230, 0, .6);
-}
-.st-studyo.tema-mork::before {
-  background:
-    radial-gradient(45% 40% at 15% 15%, rgba(255, 230, 0, .16), transparent 68%),
-    radial-gradient(45% 40% at 88% 85%, rgba(255, 42, 133, .16), transparent 68%);
-  animation: stMum 3.6s steps(4, end) infinite;
+  --st-bg: #121210;
+  --st-accent: #d9c426;
+  --st-accent2: #d9c426;
+  --st-border: rgba(217, 196, 38, .35);
+  --st-input-bg: #1a1a16;
+  --st-sheet-bg: #e6d84c;
+  --st-sheet-ink: #111110;
+  --st-sheet-muted: #38361c;
+  --st-sheet-border: #111110;
+  --st-sheet-card: rgba(17, 17, 16, .07);
 }
 
-/* 6. Blades in the Dark: Puslu Doskvol mavisi & gaz lambası */
+/* 6. Blades in the Dark: Viktorya gazete kâğıdı & arduvaz mürekkep */
 .st-studyo.tema-blades {
-  --st-bg: #0a1019;
-  --st-accent: #38bdf8;
-  --st-accent2: #fbbf24;
-  --st-border: rgba(56, 189, 248, .32);
-  --st-sheet-bg: linear-gradient(165deg, #111b2a 0%, #090f18 100%);
-  --st-sheet-border: rgba(251, 191, 36, .34);
-}
-.st-studyo.tema-blades::before {
-  background:
-    radial-gradient(50% 45% at 20% 20%, rgba(56, 189, 248, .18), transparent 70%),
-    radial-gradient(40% 35% at 80% 78%, rgba(251, 191, 36, .14), transparent 68%);
-  animation: stSis 10s ease-in-out infinite alternate;
+  --st-bg: #14171c;
+  --st-accent: #3d5a73;
+  --st-accent2: #b59a6b;
+  --st-border: rgba(181, 154, 107, .22);
+  --st-input-bg: #1a1e25;
+  --st-sheet-bg: #eae6dc;
+  --st-sheet-ink: #1c2229;
+  --st-sheet-muted: #54606b;
+  --st-sheet-border: #8b959e;
+  --st-sheet-card: rgba(28, 34, 41, .045);
 }
 
-/* 7. Pathfinder 2e: Bronz & kızıl üç-eylem */
+/* 7. Pathfinder 2e: Klasik fantezi kitap sayfası & bronz-kızıl */
 .st-studyo.tema-pf2e {
-  --st-bg: #150e0a;
-  --st-accent: #e11d48;
-  --st-accent2: #d97706;
-  --st-border: rgba(217, 119, 6, .38);
-  --st-sheet-bg: linear-gradient(160deg, #21160f 0%, #140d09 100%);
-  --st-sheet-border: rgba(217, 119, 6, .46);
-}
-.st-studyo.tema-pf2e::before {
-  background: radial-gradient(60% 45% at 80% 15%, rgba(217, 119, 6, .18), transparent 70%);
+  --st-bg: #181412;
+  --st-accent: #8f2d24;
+  --st-accent2: #b38a52;
+  --st-border: rgba(179, 138, 82, .24);
+  --st-input-bg: #201a17;
+  --st-sheet-bg: #f1eadc;
+  --st-sheet-ink: #231b15;
+  --st-sheet-muted: #615040;
+  --st-sheet-border: #b59d7a;
+  --st-sheet-card: rgba(35, 27, 21, .045);
 }
 
-/* 8. Warhammer Fantasy 4e: Eski Dünya parşömeni & mühür kırmızısı */
+/* 8. Warhammer Fantasy 4e: Eski Dünya parşömeni & balmumu kırmızısı */
 .st-studyo.tema-warhammer {
-  --st-bg: #16110c;
-  --st-accent: #b91c1c;
-  --st-accent2: #ca8a04;
-  --st-border: rgba(202, 138, 4, .36);
-  --st-sheet-bg: linear-gradient(160deg, #241b12 0%, #15100b 100%);
-  --st-sheet-border: rgba(185, 28, 28, .44);
-}
-.st-studyo.tema-warhammer::before {
-  background: radial-gradient(55% 45% at 15% 15%, rgba(185, 28, 28, .20), transparent 70%);
-  animation: stMum 5.5s ease-in-out infinite;
+  --st-bg: #181512;
+  --st-accent: #7a2320;
+  --st-accent2: #a88d58;
+  --st-border: rgba(168, 141, 88, .24);
+  --st-input-bg: #201c18;
+  --st-sheet-bg: #ede3cf;
+  --st-sheet-ink: #241b13;
+  --st-sheet-muted: #635342;
+  --st-sheet-border: #9e8a6b;
+  --st-sheet-card: rgba(36, 27, 19, .05);
 }
 
-/* 9. Shadowrun: Matrix yeşili & mor neon */
+/* 9. Shadowrun: Mat koyu grafit & soluk zümrüt/erik mürekkep */
 .st-studyo.tema-shadowrun {
-  --st-bg: #0a0814;
-  --st-accent: #10b981;
-  --st-accent2: #a855f7;
-  --st-border: rgba(168, 85, 247, .38);
-  --st-sheet-bg: linear-gradient(160deg, #130f24 0%, #090712 100%);
-  --st-sheet-border: rgba(16, 185, 129, .42);
-}
-.st-studyo.tema-shadowrun::before {
-  background:
-    radial-gradient(50% 45% at 20% 80%, rgba(16, 185, 129, .18), transparent 68%),
-    radial-gradient(50% 45% at 80% 15%, rgba(168, 85, 247, .20), transparent 68%);
-  animation: stSis 8s ease-in-out infinite alternate;
+  --st-bg: #141318;
+  --st-accent: #3d7a64;
+  --st-accent2: #9d8ab8;
+  --st-border: rgba(157, 138, 184, .22);
+  --st-input-bg: #1b1921;
+  --st-sheet-bg: #191820;
+  --st-sheet-ink: #eae8f0;
+  --st-sheet-muted: #9892a8;
+  --st-sheet-border: #48425e;
+  --st-sheet-card: rgba(255, 255, 255, .035);
 }
 
-/* 10. Traveller: Derin uzay & turuncu HUD */
+/* 10. Traveller: 1977 siyah kitapçık + klasik mat turuncu-kırmızı şerit */
 .st-studyo.tema-traveller {
-  --st-bg: #070b12;
-  --st-accent: #f97316;
-  --st-accent2: #38bdf8;
-  --st-border: rgba(249, 115, 22, .38);
-  --st-sheet-bg: linear-gradient(165deg, #0d1524 0%, #070b12 100%);
-  --st-sheet-border: rgba(249, 115, 22, .45);
-}
-.st-studyo.tema-traveller::before {
-  background:
-    radial-gradient(2px 2px at 15% 22%, rgba(255,255,255,.5), transparent),
-    radial-gradient(2px 2px at 78% 35%, rgba(255,255,255,.45), transparent),
-    radial-gradient(2px 2px at 42% 74%, rgba(255,255,255,.4), transparent),
-    radial-gradient(55% 45% at 85% 15%, rgba(249, 115, 22, .16), transparent 70%);
-  animation: stYildiz 7s ease-in-out infinite alternate;
+  --st-bg: #121316;
+  --st-accent: #c24e24;
+  --st-accent2: #d4a373;
+  --st-border: rgba(255, 255, 255, .14);
+  --st-input-bg: #191b20;
+  --st-sheet-bg: #f2efe9;
+  --st-sheet-ink: #16181c;
+  --st-sheet-muted: #585d66;
+  --st-sheet-border: #2c2f36;
+  --st-sheet-card: rgba(22, 24, 28, .045);
 }
 
-/* 11. Savage Worlds: Pulp amber & ateş */
+/* 11. Savage Worlds: Pulp dergi kâğıdı & yanık amber */
 .st-studyo.tema-savage {
-  --st-bg: #160f08;
-  --st-accent: #f59e0b;
-  --st-accent2: #ef4444;
-  --st-border: rgba(245, 158, 11, .4);
-  --st-sheet-bg: linear-gradient(160deg, #22170c 0%, #150e07 100%);
-  --st-sheet-border: rgba(245, 158, 11, .48);
-}
-.st-studyo.tema-savage::before {
-  background: radial-gradient(60% 45% at 85% 18%, rgba(245, 158, 11, .20), transparent 70%);
+  --st-bg: #181511;
+  --st-accent: #a64b17;
+  --st-accent2: #c99449;
+  --st-border: rgba(201, 148, 73, .24);
+  --st-input-bg: #211c16;
+  --st-sheet-bg: #f3ead8;
+  --st-sheet-ink: #221a12;
+  --st-sheet-muted: #665441;
+  --st-sheet-border: #b8986b;
+  --st-sheet-card: rgba(34, 26, 18, .045);
 }
 
-/* 12. Symbaroum: Davokar yosun yeşili & altın sis */
+/* 12. Symbaroum: Davokar mat yosun kâğıdı & antik pirinç */
 .st-studyo.tema-symbaroum {
-  --st-bg: #0b120d;
-  --st-accent: #84cc16;
-  --st-accent2: #eab308;
-  --st-border: rgba(132, 204, 22, .32);
-  --st-sheet-bg: linear-gradient(165deg, #131f16 0%, #0a110c 100%);
-  --st-sheet-border: rgba(234, 179, 8, .38);
-}
-.st-studyo.tema-symbaroum::before {
-  background: radial-gradient(55% 45% at 22% 18%, rgba(132, 204, 22, .17), transparent 70%);
-  animation: stSis 9s ease-in-out infinite alternate;
+  --st-bg: #141713;
+  --st-accent: #4c6632;
+  --st-accent2: #a89968;
+  --st-border: rgba(168, 153, 104, .22);
+  --st-input-bg: #1b1f19;
+  --st-sheet-bg: #eae6d7;
+  --st-sheet-ink: #1f241c;
+  --st-sheet-muted: #565e50;
+  --st-sheet-border: #8d947b;
+  --st-sheet-card: rgba(31, 36, 28, .045);
 }
 
-/* 13. Shadowdark: Zifiri zindan + titreyen meşale alevi */
+/* 13. Shadowdark: Eski okul siyah-beyaz OSR kitap sayfası + mat meşale pası */
 .st-studyo.tema-shadowdark {
-  --st-bg: #0b0907;
-  --st-accent: #fb923c;
-  --st-accent2: #facc15;
-  --st-border: rgba(251, 146, 60, .38);
-  --st-sheet-bg: linear-gradient(165deg, #18130e 0%, #0a0806 100%);
-  --st-sheet-border: rgba(251, 146, 60, .46);
-}
-.st-studyo.tema-shadowdark::before {
-  background: radial-gradient(45% 42% at 50% 10%, rgba(251, 146, 60, .24), transparent 72%);
-  animation: stMum 3.4s ease-in-out infinite;
+  --st-bg: #131211;
+  --st-accent: #b35a24;
+  --st-accent2: #c9a775;
+  --st-border: rgba(255, 255, 255, .14);
+  --st-input-bg: #1a1816;
+  --st-sheet-bg: #f0ece4;
+  --st-sheet-ink: #141312;
+  --st-sheet-muted: #524d47;
+  --st-sheet-border: #262320;
+  --st-sheet-card: rgba(20, 19, 18, .05);
 }
 
-/* 14. Dungeon World: Klasik lacivert & altın varak */
+/* 14. Dungeon World: Klasik kitap kremi & lacivert mürekkep */
 .st-studyo.tema-dw {
-  --st-bg: #0b101d;
-  --st-accent: #eab308;
-  --st-accent2: #60a5fa;
-  --st-border: rgba(234, 179, 8, .36);
-  --st-sheet-bg: linear-gradient(160deg, #121b30 0%, #0a0f1b 100%);
-  --st-sheet-border: rgba(234, 179, 8, .44);
-}
-.st-studyo.tema-dw::before {
-  background: radial-gradient(55% 45% at 80% 15%, rgba(96, 165, 250, .18), transparent 70%);
+  --st-bg: #13161d;
+  --st-accent: #2c4a7c;
+  --st-accent2: #b59a5b;
+  --st-border: rgba(181, 154, 91, .22);
+  --st-input-bg: #191d26;
+  --st-sheet-bg: #f0ece2;
+  --st-sheet-ink: #1a202c;
+  --st-sheet-muted: #525d70;
+  --st-sheet-border: #8d99ad;
+  --st-sheet-card: rgba(26, 32, 44, .045);
 }
 
-/* 15. GURPS: Teknik mavi mühendislik ızgarası */
+/* 15. GURPS: Teknik şartname kağıdı (açık gri-mavi + koyu lacivert) */
 .st-studyo.tema-gurps {
-  --st-bg: #08101c;
-  --st-accent: #3b82f6;
-  --st-accent2: #93c5fd;
-  --st-border: rgba(59, 130, 246, .38);
-  --st-sheet-bg: linear-gradient(165deg, #0e1a2e 0%, #08101c 100%);
-  --st-sheet-border: rgba(59, 130, 246, .46);
-}
-.st-studyo.tema-gurps::after {
-  background-image:
-    linear-gradient(rgba(59, 130, 246, .06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, .06) 1px, transparent 1px);
-  background-size: 26px 26px;
+  --st-bg: #13171e;
+  --st-accent: #2a528a;
+  --st-accent2: #8aa4c9;
+  --st-border: rgba(138, 164, 201, .22);
+  --st-input-bg: #191f29;
+  --st-sheet-bg: #eef1f5;
+  --st-sheet-ink: #162030;
+  --st-sheet-muted: #4d5d75;
+  --st-sheet-border: #8da0bd;
+  --st-sheet-card: rgba(22, 32, 48, .045);
 }
 
-/* 16. Starfinder: Kozmik mor/cyan holo */
+/* 16. Starfinder: Mat uzay kılavuzu (koyu arduvaz + mat camgöbeği) */
 .st-studyo.tema-starfinder {
-  --st-bg: #0b0818;
-  --st-accent: #06b6d4;
-  --st-accent2: #c084fc;
-  --st-border: rgba(6, 182, 212, .38);
-  --st-sheet-bg: linear-gradient(160deg, #140f2b 0%, #0a0716 100%);
-  --st-sheet-border: rgba(192, 132, 252, .45);
-}
-.st-studyo.tema-starfinder::before {
-  background:
-    radial-gradient(55% 45% at 15% 20%, rgba(192, 132, 252, .20), transparent 70%),
-    radial-gradient(50% 45% at 85% 80%, rgba(6, 182, 212, .18), transparent 70%);
-  animation: stYildiz 8s ease-in-out infinite alternate;
+  --st-bg: #13141c;
+  --st-accent: #2f7d8f;
+  --st-accent2: #9ba5c4;
+  --st-border: rgba(155, 165, 196, .22);
+  --st-input-bg: #1a1c27;
+  --st-sheet-bg: #181a24;
+  --st-sheet-ink: #e8ecf2;
+  --st-sheet-muted: #8f98ad;
+  --st-sheet-border: #3c4a63;
+  --st-sheet-card: rgba(255, 255, 255, .035);
 }
 
-/* 17. Werewolf: Dolunay gümüşü & öfke kızılı */
+/* 17. Werewolf: Mat taş grisi + koyu öfke kızılı */
 .st-studyo.tema-werewolf {
-  --st-bg: #0e0c12;
-  --st-accent: #ef4444;
-  --st-accent2: #e2e8f0;
-  --st-border: rgba(239, 68, 68, .36);
-  --st-sheet-bg: linear-gradient(165deg, #1a1520 0%, #0d0b10 100%);
-  --st-sheet-border: rgba(226, 232, 240, .34);
-}
-.st-studyo.tema-werewolf::before {
-  background:
-    radial-gradient(36% 36% at 82% 16%, rgba(226, 232, 240, .18), transparent 65%),
-    radial-gradient(50% 45% at 18% 85%, rgba(239, 68, 68, .18), transparent 70%);
-  animation: stSis 8s ease-in-out infinite alternate;
+  --st-bg: #151416;
+  --st-accent: #942b2b;
+  --st-accent2: #b8b3ad;
+  --st-border: rgba(184, 179, 173, .2);
+  --st-input-bg: #1d1b1e;
+  --st-sheet-bg: #1b191c;
+  --st-sheet-ink: #ebe8e4;
+  --st-sheet-muted: #9e9790;
+  --st-sheet-border: #5c3333;
+  --st-sheet-card: rgba(255, 255, 255, .035);
 }
 
-/* 18. Mage: Mistik mor & altın büyü çemberi */
+/* 18. Mage: Antik grimoire parşömeni & koyu mürdüm mürekkep */
 .st-studyo.tema-mage {
-  --st-bg: #10081a;
-  --st-accent: #a855f7;
-  --st-accent2: #fbbf24;
-  --st-border: rgba(168, 85, 247, .40);
-  --st-sheet-bg: linear-gradient(165deg, #1b0f2d 0%, #0e0717 100%);
-  --st-sheet-border: rgba(251, 191, 36, .42);
-}
-.st-studyo.tema-mage::before {
-  background:
-    radial-gradient(50% 45% at 22% 18%, rgba(168, 85, 247, .24), transparent 70%),
-    radial-gradient(45% 40% at 80% 82%, rgba(251, 191, 36, .16), transparent 70%);
-  animation: stSis 7.5s ease-in-out infinite alternate;
-}
-
-@keyframes stSis {
-  0% { opacity: .65; transform: scale(1) translate3d(0, 0, 0); }
-  100% { opacity: 1; transform: scale(1.04) translate3d(8px, -6px, 0); }
-}
-@keyframes stMum {
-  0%, 100% { opacity: .78; }
-  45% { opacity: 1; }
-  70% { opacity: .68; }
-}
-@keyframes stScan {
-  0% { background-position: 0 0; }
-  100% { background-position: 0 24px; }
-}
-@keyframes stRadar {
-  0%, 100% { opacity: .55; transform: scale(.96); }
-  50% { opacity: 1; transform: scale(1.06); }
-}
-@keyframes stYildiz {
-  0% { opacity: .65; }
-  100% { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .st-studyo::before, .st-studyo::after { animation: none !important; }
+  --st-bg: #16131a;
+  --st-accent: #633b82;
+  --st-accent2: #b89b63;
+  --st-border: rgba(184, 155, 99, .24);
+  --st-input-bg: #1e1a24;
+  --st-sheet-bg: #efe9df;
+  --st-sheet-ink: #221a29;
+  --st-sheet-muted: #5d5069;
+  --st-sheet-border: #9a8aa8;
+  --st-sheet-card: rgba(34, 26, 41, .045);
 }
 
 /* --- STÜDYO İÇ DÜZEN --- */
 .st-ust {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 16px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid var(--st-border);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--st-border);
 }
-.st-ust h1 { margin: 4px 0 2px; font-size: clamp(24px, 3vw, 34px); line-height: 1.12; color: var(--st-ink); }
-.st-ust__alt { margin: 0; font-size: .92rem; color: var(--st-accent2); letter-spacing: .01em; }
+.st-ust-kimlik { display: flex; align-items: center; gap: 14px; }
+.st-arma-kutu {
+  flex: none; width: 52px; height: 52px; display: grid; place-items: center;
+  border-radius: 10px; border: 1.5px solid var(--st-border);
+  background: var(--st-input-bg); color: var(--st-accent2);
+}
+.st-arma-svg { width: 34px; height: 34px; display: block; }
+.st-damga {
+  display: inline-block; padding: 2px 8px; margin-bottom: 5px;
+  font: 600 10.5px/1.3 var(--font-mono, monospace); letter-spacing: .07em; text-transform: uppercase;
+  color: var(--st-accent2); border: 1px solid var(--st-border); background: var(--st-input-bg);
+}
+.st-ust h1 { margin: 2px 0 2px; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; color: var(--st-ink); }
+.st-ust__alt { margin: 0; font-size: .9rem; color: var(--st-muted); }
+
 .st-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px; align-items: start; }
 @media (max-width: 920px) { .st-grid { grid-template-columns: 1fr; } }
 
@@ -360,271 +304,189 @@
 @media (max-width: 520px) { .st-satir2 { grid-template-columns: 1fr; } }
 .st-oz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
 .st-oz-alan { display: grid; gap: 4px; }
-.st-oz-alan label { font-size: 11.5px; font-weight: 700; color: var(--st-muted); }
+.st-oz-alan label { font-size: 11.5px; font-weight: 600; color: var(--st-muted); }
 .st-oz-alan input, .st-oz-alan select {
-  width: 100%; height: 36px; text-align: center; border-radius: 8px;
-  border: 1px solid var(--st-border); background: rgba(0, 0, 0, .34); color: var(--st-ink);
-  font: 700 14px/1 var(--font-mono, monospace);
+  width: 100%; height: 36px; text-align: center; border-radius: 6px;
+  border: 1px solid var(--st-border); background: var(--st-input-bg); color: var(--st-ink);
+  font: 600 14px/1 var(--font-mono, monospace);
 }
 .st-sayac-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .st-form-kutu input[type="text"], .st-form-kutu input[type="number"], .st-form-kutu select, .st-form-kutu textarea {
-  width: 100%; border-radius: 8px; border: 1px solid var(--st-border);
-  background: rgba(0, 0, 0, .34); color: var(--st-ink); padding: 8px 10px; font-size: 13.5px;
+  width: 100%; border-radius: 6px; border: 1px solid var(--st-border);
+  background: var(--st-input-bg); color: var(--st-ink); padding: 8px 10px; font-size: 13.5px;
 }
 .st-form-kutu label { display: block; font-size: 12px; font-weight: 600; color: var(--st-muted); margin-bottom: 4px; }
 
+/* Sağdaki Karakter Kâğıdı */
 .st-kagit {
+  position: relative; overflow: hidden; isolation: isolate;
   background: var(--st-sheet-bg);
   color: var(--st-sheet-ink);
   border: 1.5px solid var(--st-sheet-border);
-  border-radius: 16px;
-  padding: 20px 22px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, .42);
+  border-radius: 10px;
+  padding: 22px 24px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
 }
+.st-filigran {
+  position: absolute; right: -22px; bottom: -22px; width: 210px; height: 210px;
+  color: var(--st-accent); opacity: .065; pointer-events: none; z-index: 0; transform: rotate(-6deg);
+}
+.st-kagit > *:not(.st-filigran):not(.st-kose) { position: relative; z-index: 1; }
+.st-kose { position: absolute; width: 14px; height: 14px; pointer-events: none; z-index: 2; border-color: var(--st-accent); opacity: .55; }
+.st-kose--tl { top: 8px; left: 8px; border-top: 1.5px solid; border-left: 1.5px solid; }
+.st-kose--tr { top: 8px; right: 8px; border-top: 1.5px solid; border-right: 1.5px solid; }
+.st-kose--bl { bottom: 8px; left: 8px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+.st-kose--br { bottom: 8px; right: 8px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
 .st-kagit__baslik {
   display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   padding-bottom: 10px; margin-bottom: 14px; border-bottom: 2px solid var(--st-accent);
 }
-.st-kagit__ad { margin: 0; font-size: 1.55rem; color: var(--st-ink); }
-.st-kagit__rol { font: 600 .88rem/1.2 var(--font-mono, monospace); color: var(--st-accent2); }
+.st-kagit__ad { margin: 0; font-size: 1.55rem; color: var(--st-sheet-ink); }
+.st-kagit__rol { font: 600 .86rem/1.2 var(--font-mono, monospace); color: var(--st-sheet-muted); }
+
+.st-ozet-serit {
+  margin: 0 0 12px; padding: 7px 11px; border-radius: 5px;
+  background: var(--st-sheet-card); border-left: 3px solid var(--st-accent);
+  font: 600 12px/1.4 var(--font-mono, monospace); color: var(--st-sheet-ink);
+}
+
 .st-sayac-kartlar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
 @media (max-width: 560px) { .st-sayac-kartlar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .st-sayac-kart {
-  padding: 9px 10px; border-radius: 10px; border: 1px solid var(--st-border);
-  background: rgba(255, 255, 255, .04); text-align: center;
+  padding: 9px 8px; border-radius: 6px; border: 1px solid var(--st-sheet-border);
+  background: var(--st-sheet-card); text-align: center;
 }
-.st-sayac-kart span { display: block; font-size: 11px; color: var(--st-muted); }
-.st-sayac-kart b { font: 700 1.2rem/1.2 var(--font-mono, monospace); color: var(--st-accent2); }
+.st-sayac-kart span { display: block; font-size: 11px; color: var(--st-sheet-muted); }
+.st-sayac-kart b { font: 700 1.2rem/1.25 var(--font-mono, monospace); color: var(--st-accent); }
+.st-studyo.tema-mork .st-sayac-kart b { color: #111110; }
+.st-sayac-ctrl { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
+.st-sayac-ctrl button {
+  width: 24px; height: 22px; padding: 0; border-radius: 4px;
+  border: 1px solid var(--st-sheet-border); background: transparent;
+  color: var(--st-sheet-ink); font: 700 13px/1 var(--font-mono, monospace); cursor: pointer;
+}
+.st-sayac-ctrl button:hover { border-color: var(--st-accent); color: var(--st-accent); }
 
 .st-stat-kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-bottom: 16px; }
 .st-stat-btn {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 8px 6px; border-radius: 10px; border: 1px solid var(--st-border);
-  background: rgba(0, 0, 0, .26); color: var(--st-ink); cursor: pointer;
-  transition: border-color .15s, transform .14s, background .15s;
+  padding: 8px 6px; border-radius: 6px; border: 1px solid var(--st-sheet-border);
+  background: var(--st-sheet-card); color: var(--st-sheet-ink); cursor: pointer;
+  transition: border-color .14s, background .14s;
 }
-.st-stat-btn:hover { border-color: var(--st-accent); background: rgba(255, 255, 255, .07); transform: translateY(-2px); }
-.st-stat-btn small { font-size: 10.5px; color: var(--st-muted); text-transform: uppercase; letter-spacing: .04em; }
-.st-stat-btn b { font: 700 1.2rem/1.1 var(--font-mono, monospace); color: var(--st-ink); }
-.st-stat-btn i { font-style: normal; font-size: 10.5px; color: var(--st-muted); font-family: var(--font-mono, monospace); }
+.st-stat-btn:hover { border-color: var(--st-accent); background: color-mix(in srgb, var(--st-accent) 9%, transparent); }
+.st-stat-btn small { font-size: 10.5px; color: var(--st-sheet-muted); text-transform: uppercase; letter-spacing: .04em; }
+.st-stat-btn b { font: 700 1.2rem/1.1 var(--font-mono, monospace); color: var(--st-sheet-ink); }
+.st-stat-btn i { font-style: normal; font-size: 10.5px; color: var(--st-sheet-muted); font-family: var(--font-mono, monospace); }
 .st-stat-btn i.st-noktalar { color: var(--st-accent); letter-spacing: 1px; font-size: 11px; }
-.st-stat-btn em { font-style: normal; font-size: 10px; color: var(--st-accent); }
+.st-stat-btn em { font-style: normal; font-size: 10px; color: var(--st-sheet-muted); }
 
-.st-ozet-serit {
-  margin: 0 0 12px; padding: 7px 12px; border-radius: 8px;
-  background: rgba(255, 255, 255, .04); border-left: 3px solid var(--st-accent);
-  font: 600 12.5px/1.35 var(--font-mono, monospace); color: var(--st-accent2);
+.st-zar-sonuc {
+  min-height: 36px; padding: 8px 12px; border-radius: 6px; margin-bottom: 14px;
+  border: 1px solid var(--st-sheet-border); border-left: 3px solid var(--st-accent);
+  background: var(--st-sheet-card); font: 600 12.5px/1.4 var(--font-mono, monospace); color: var(--st-sheet-ink);
 }
-.st-sayac-ctrl { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
-.st-sayac-ctrl button {
-  width: 24px; height: 22px; padding: 0; border-radius: 6px;
-  border: 1px solid var(--st-border); background: rgba(0, 0, 0, .28);
-  color: var(--st-ink); font: 700 13px/1 var(--font-mono, monospace); cursor: pointer;
+.st-zar-gecmis {
+  display: flex; flex-direction: column; gap: 3px; margin: -8px 0 14px;
+  padding: 6px 10px; border-radius: 5px; background: var(--st-sheet-card);
+  font: 500 11.5px/1.35 var(--font-mono, monospace); color: var(--st-sheet-muted);
 }
-.st-sayac-ctrl button:hover { border-color: var(--st-accent); color: var(--st-accent); }
 
-.st-stres-bar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
-  margin: 0 0 12px; padding: 8px 10px; border-radius: 10px;
-  background: rgba(0, 0, 0, .26); border: 1px solid var(--st-border);
-  font: 700 11.5px/1 var(--font-mono, monospace); color: var(--st-muted);
+.st-stres-bar, .st-mesale-bar, .st-hud-satir {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+  margin: 0 0 12px; padding: 8px 10px; border-radius: 6px;
+  background: var(--st-sheet-card); border: 1px solid var(--st-sheet-border);
+  font: 700 12px/1.2 var(--font-mono, monospace); color: var(--st-sheet-ink);
 }
 .st-stres-kutu {
-  width: 24px; height: 24px; padding: 0; border-radius: 5px;
-  border: 1.5px solid var(--st-accent); background: transparent; color: var(--st-muted);
+  width: 24px; height: 24px; padding: 0; border-radius: 3px;
+  border: 1.5px solid var(--st-accent); background: transparent; color: var(--st-sheet-muted);
   font: 700 11px/1 var(--font-mono, monospace); cursor: pointer;
 }
-.st-stres-kutu.dolu { background: var(--st-accent); color: #090f18; }
+.st-stres-kutu.dolu { background: var(--st-accent); color: #fff; }
 
-.st-mesale-bar, .st-hud-satir {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-  margin: 0 0 12px; padding: 8px 12px; border-radius: 10px;
-  background: rgba(0, 0, 0, .32); border: 1px solid var(--st-accent);
-  font: 700 12.5px/1.2 var(--font-mono, monospace); color: var(--st-accent2);
-}
+.st-blok { margin: 0 0 12px; }
+.st-blok h3 { margin: 0 0 5px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--st-accent); }
+.st-studyo.tema-mork .st-blok h3 { color: #111110; }
+.st-blok ul { margin: 0; padding-left: 1.15em; display: grid; gap: 3px; font-size: .92rem; color: var(--st-sheet-ink); }
+.st-kural-not { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--st-sheet-border); font-size: 12px; color: var(--st-sheet-muted); }
 
-.st-zar-gecmis {
-  display: flex; flex-direction: column; gap: 4px; margin: -8px 0 14px;
-  padding: 6px 10px; border-radius: 8px; background: rgba(0, 0, 0, .18);
-  font: 500 11.5px/1.35 var(--font-mono, monospace); color: var(--st-muted);
+.st-eylem-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.st-btn-ana {
+  height: 38px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--st-accent);
+  background: var(--st-accent); color: #fff; font: 600 13px/1 var(--f-sans, sans-serif);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
 }
+.st-studyo.tema-mork .st-btn-ana { color: #111; }
+.st-btn-ikinci {
+  height: 38px; padding: 0 14px; border-radius: 8px;
+  border: 1px solid var(--st-border); background: var(--st-input-bg);
+  color: var(--st-ink); font: 600 12.5px/1 var(--f-sans, sans-serif);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+}
+.st-btn-ikinci:hover { border-color: var(--st-accent2); }
 
-.st-slot-panel {
-  margin-top: 4px; padding: 12px; border-radius: 12px;
-  border: 1px solid var(--st-border); background: rgba(0, 0, 0, .22);
-}
-.st-slot-ust {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-  margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--st-muted);
-}
+.st-slot-panel { margin-top: 4px; padding: 12px; border-radius: 8px; border: 1px solid var(--st-border); background: var(--st-input-bg); }
+.st-slot-ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--st-muted); }
 .st-mini-btn {
   display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px;
-  border-radius: 7px; border: 1px solid var(--st-border); background: rgba(255, 255, 255, .06);
-  color: var(--st-ink); font: 600 11.5px/1 var(--f-sans, sans-serif); cursor: pointer;
+  border-radius: 6px; border: 1px solid var(--st-border); background: transparent;
+  color: inherit; font: 600 11.5px/1 var(--f-sans, sans-serif); cursor: pointer;
 }
-.st-mini-btn:hover { border-color: var(--st-accent); background: rgba(255, 255, 255, .12); }
+.st-mini-btn:hover { border-color: var(--st-accent); }
 .st-slot-liste { display: flex; flex-wrap: wrap; gap: 6px; }
 .st-slot-bos { font-size: 12px; color: var(--st-muted); }
-.st-slot-oge {
-  display: inline-flex; align-items: center; border-radius: 8px;
-  border: 1px solid var(--st-border); background: rgba(255, 255, 255, .04); overflow: hidden;
-}
-.st-slot-ac {
-  border: 0; background: transparent; color: var(--st-ink); padding: 5px 9px;
-  font-size: 12px; font-weight: 600; cursor: pointer;
-}
+.st-slot-oge { display: inline-flex; align-items: center; border-radius: 6px; border: 1px solid var(--st-border); overflow: hidden; }
+.st-slot-ac { border: 0; background: transparent; color: var(--st-ink); padding: 5px 9px; font-size: 12px; font-weight: 600; cursor: pointer; }
 .st-slot-ac small { color: var(--st-muted); font-weight: 400; }
-.st-slot-ac:hover { background: rgba(255, 255, 255, .08); }
-.st-slot-sil {
-  border: 0; border-left: 1px solid var(--st-border); background: transparent;
-  color: var(--st-muted); padding: 5px 7px; cursor: pointer; font-size: 13px;
-}
-.st-slot-sil:hover { color: #ef4444; background: rgba(239, 68, 68, .12); }
+.st-slot-sil { border: 0; border-left: 1px solid var(--st-border); background: transparent; color: var(--st-muted); padding: 5px 7px; cursor: pointer; font-size: 13px; }
+.st-slot-sil:hover { color: #e4002b; }
 
-/* Özel tema dokunuşları, özgün SVG amblemler, filigranlar ve 8 farklı çerçeve geometrisi */
-.st-ust-kimlik { display: flex; align-items: center; gap: 14px; }
-.st-arma-kutu {
-  flex: none; width: 54px; height: 54px; display: grid; place-items: center;
-  border-radius: 12px; border: 1.5px solid var(--st-accent);
-  background: rgba(0, 0, 0, .35); color: var(--st-accent);
-  box-shadow: 0 0 22px color-mix(in srgb, var(--st-accent) 28%, transparent);
-}
-.st-arma-svg { width: 38px; height: 38px; display: block; }
-.st-damga {
-  display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; margin-bottom: 6px;
-  font: 700 10.5px/1.2 var(--font-mono, monospace); letter-spacing: .09em; text-transform: uppercase;
-  color: var(--st-accent2); border: 1px solid var(--st-border); background: rgba(0, 0, 0, .32);
-}
-
-.st-kagit { position: relative; overflow: hidden; isolation: isolate; }
-.st-filigran {
-  position: absolute; right: -26px; bottom: -26px; width: 230px; height: 230px;
-  color: var(--st-accent); opacity: .075; pointer-events: none; z-index: 0;
-  transform: rotate(-8deg);
-}
-.st-kagit > *:not(.st-filigran):not(.st-kose) { position: relative; z-index: 1; }
-.st-kose {
-  position: absolute; width: 18px; height: 18px; pointer-events: none; z-index: 2;
-  border-color: var(--st-accent); opacity: .75;
-}
-.st-kose--tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; }
-.st-kose--tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; }
-.st-kose--bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
-.st-kose--br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; }
-
-/* 1. Antik Dosya (Call of Cthulhu, Warhammer): çift kenarlık, daktilo + serif */
+/* --- 8 FARKLI ÇERÇEVE GEOMETRİSİ & TİPOGRAFİ --- */
 .st-studyo.cerceve-dosya .st-ust h1,
-.st-studyo.cerceve-dosya .st-kagit__ad { font-family: Georgia, "Times New Roman", serif; letter-spacing: .01em; }
-.st-studyo.cerceve-dosya .st-kagit {
-  border-radius: 4px; border: 2px double var(--st-accent);
-  box-shadow: inset 0 0 0 5px rgba(0, 0, 0, .25), 0 18px 40px rgba(0, 0, 0, .45);
-}
+.st-studyo.cerceve-dosya .st-kagit__ad { font-family: Georgia, "Times New Roman", serif; }
+.st-studyo.cerceve-dosya .st-kagit { border-radius: 3px; border: 3px double var(--st-sheet-border); }
 .st-studyo.cerceve-dosya .st-stat-btn,
-.st-studyo.cerceve-dosya .st-sayac-kart { border-radius: 3px; border-style: dashed; }
-.st-studyo.cerceve-dosya .st-damga { border-style: dashed; transform: rotate(-1deg); }
+.st-studyo.cerceve-dosya .st-sayac-kart { border-radius: 2px; border-style: dashed; }
 
-/* 2. Gotik (Vampire V5, Werewolf, Shadowdark): keskin elmas köşe, dramatik serif */
 .st-studyo.cerceve-gotik .st-ust h1,
 .st-studyo.cerceve-gotik .st-kagit__ad { font-family: Georgia, serif; font-variant: small-caps; letter-spacing: .03em; }
-.st-studyo.cerceve-gotik .st-kagit {
-  border-radius: 2px; border: 1.5px solid var(--st-accent);
-  outline: 1px solid color-mix(in srgb, var(--st-accent) 45%, transparent); outline-offset: -7px;
-}
+.st-studyo.cerceve-gotik .st-kagit { border-radius: 2px; outline: 1px solid var(--st-sheet-border); outline-offset: -7px; }
 .st-studyo.cerceve-gotik .st-arma-kutu { border-radius: 50%; }
-.st-studyo.cerceve-gotik .st-stat-btn { border-radius: 2px; }
 
-/* 3. Siber HUD (Cyberpunk RED, Shadowrun, Starfinder): kesik köşeli kartlar */
 .st-studyo.cerceve-hud .st-ust h1,
-.st-studyo.cerceve-hud .st-kagit__ad { font-family: var(--font-mono, monospace); text-transform: uppercase; letter-spacing: .04em; }
+.st-studyo.cerceve-hud .st-kagit__ad { font-family: var(--font-mono, monospace); text-transform: uppercase; letter-spacing: .03em; }
 .st-studyo.cerceve-hud .st-kagit,
-.st-studyo.cerceve-hud .st-arma-kutu {
-  border-radius: 0;
-  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
-}
+.st-studyo.cerceve-hud .st-arma-kutu { border-radius: 0; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
 .st-studyo.cerceve-hud .st-stat-btn,
-.st-studyo.cerceve-hud .st-sayac-kart {
-  border-radius: 0;
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
-}
+.st-studyo.cerceve-hud .st-sayac-kart { border-radius: 0; }
 
-/* 4. CRT Terminal (Alien RPG, GURPS): 0px köşe, nişangâh tırnakları, monospace */
 .st-studyo.cerceve-crt { font-family: var(--font-mono, monospace); }
 .st-studyo.cerceve-crt .st-kagit,
 .st-studyo.cerceve-crt .st-stat-btn,
 .st-studyo.cerceve-crt .st-sayac-kart,
 .st-studyo.cerceve-crt .st-arma-kutu { border-radius: 0; }
-.st-studyo.cerceve-crt .st-kagit { box-shadow: inset 0 0 32px color-mix(in srgb, var(--st-accent) 12%, transparent); }
 
-/* 5. Punk Zine (Mörk Borg): 0px köşe, 2px kalın asit çerçeve, eğik başlık */
 .st-studyo.cerceve-punk .st-ust h1,
-.st-studyo.cerceve-punk .st-kagit__ad { text-transform: uppercase; letter-spacing: .05em; transform: skewX(-5deg); display: inline-block; }
+.st-studyo.cerceve-punk .st-kagit__ad { text-transform: uppercase; letter-spacing: .04em; transform: skewX(-4deg); display: inline-block; }
 .st-studyo.cerceve-punk .st-kagit,
 .st-studyo.cerceve-punk .st-stat-btn,
 .st-studyo.cerceve-punk .st-sayac-kart,
 .st-studyo.cerceve-punk .st-arma-kutu { border-radius: 0; border-width: 2px; }
-.st-studyo.cerceve-punk .st-kagit { box-shadow: 7px 7px 0 var(--st-accent); }
 
-/* 6. Viktorya / Okült (Blades in the Dark, Mage): iç çerçeveli zarif gravür */
 .st-studyo.cerceve-viktorya .st-ust h1,
 .st-studyo.cerceve-viktorya .st-kagit__ad { font-family: Georgia, serif; }
-.st-studyo.cerceve-viktorya .st-kagit {
-  border-radius: 10px; border: 1.5px solid var(--st-accent2);
-  outline: 1px dashed var(--st-accent); outline-offset: -8px;
-}
+.st-studyo.cerceve-viktorya .st-kagit { border-radius: 6px; outline: 1px dashed var(--st-sheet-border); outline-offset: -7px; }
 .st-studyo.cerceve-viktorya .st-arma-kutu { border-radius: 50%; border-style: double; border-width: 3px; }
 
-/* 7. Klasik Gravür (Pathfinder 2e, Symbaroum, Dungeon World) */
 .st-studyo.cerceve-gravur .st-ust h1,
 .st-studyo.cerceve-gravur .st-kagit__ad { font-family: Georgia, serif; }
-.st-studyo.cerceve-gravur .st-kagit { border-radius: 12px; border: 2px solid var(--st-accent2); }
+.st-studyo.cerceve-gravur .st-kagit { border-radius: 8px; border-width: 2px; }
 
-/* 8. Uzay / Pulp (Traveller, Savage Worlds) */
-.st-studyo.cerceve-uzay .st-kagit {
-  border-radius: 6px; border-top: 6px solid var(--st-accent);
-  border-bottom: 4px solid var(--st-accent2);
-}
-.st-studyo.cerceve-pulp .st-kagit {
-  border-radius: 6px; border: 2px solid var(--st-accent);
-  box-shadow: 6px 6px 0 color-mix(in srgb, var(--st-accent) 45%, transparent);
-}
+.st-studyo.cerceve-uzay .st-kagit { border-radius: 4px; border-top: 6px solid var(--st-accent); border-bottom: 3px solid var(--st-sheet-border); }
+.st-studyo.cerceve-pulp .st-kagit { border-radius: 4px; border: 2px solid var(--st-sheet-border); }
 .st-studyo.cerceve-pulp .st-ust h1 { text-transform: uppercase; font-style: italic; }
-
-@media (max-width: 600px) {
-  .st-studyo { padding: 16px; border-radius: 14px; }
-  .st-kagit { padding: 14px 16px; }
-  .st-arma-kutu { width: 44px; height: 44px; }
-  .st-arma-svg { width: 30px; height: 30px; }
-}
-
-.st-zar-sonuc {
-  min-height: 36px; padding: 8px 12px; border-radius: 10px; margin-bottom: 14px;
-  border: 1px dashed var(--st-accent); background: rgba(0, 0, 0, .28);
-  font: 600 13px/1.4 var(--font-mono, monospace); color: var(--st-accent2);
-}
-.st-blok { margin: 0 0 12px; }
-.st-blok h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--st-accent); }
-.st-blok ul { margin: 0; padding-left: 1.15em; display: grid; gap: 3px; font-size: .92rem; }
-.st-kural-not { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--st-border); font-size: 12px; color: var(--st-muted); }
-
-.st-eylem-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.st-btn-ana {
-  height: 38px; padding: 0 16px; border-radius: 999px; border: 0;
-  background: var(--st-accent); color: #101010; font: 700 13px/1 var(--f-sans, sans-serif);
-  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-}
-.st-studyo.tema-vampir .st-btn-ana,
-.st-studyo.tema-pf2e .st-btn-ana,
-.st-studyo.tema-warhammer .st-btn-ana,
-.st-studyo.tema-werewolf .st-btn-ana,
-.st-studyo.tema-mage .st-btn-ana,
-.st-studyo.tema-gurps .st-btn-ana { color: #fff; }
-.st-btn-ikinci {
-  height: 38px; padding: 0 14px; border-radius: 8px;
-  border: 1px solid var(--st-border); background: rgba(255, 255, 255, .05);
-  color: var(--st-ink); font: 600 12.5px/1 var(--f-sans, sans-serif);
-  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
-}
-.st-btn-ikinci:hover { border-color: var(--st-accent); background: rgba(255, 255, 255, .1); }
 
 /* 22 Sistem Hub Filtre & Grid */
 .kk-hub-filtre { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 18px; }
@@ -639,11 +501,17 @@
 .kk-hub-hap[aria-pressed="true"] { background: var(--p-accent, #e4002b); border-color: var(--p-accent, #e4002b); color: #fff; }
 .kk-sec-grid--22 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 980px) { .kk-sec-grid--22 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .kk-sec-grid--22 { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .kk-sec-grid--22 { grid-template-columns: 1fr; }
+  .st-studyo { padding: 16px; }
+  .st-kagit { padding: 14px 16px; }
+  .st-arma-kutu { width: 44px; height: 44px; }
+  .st-arma-svg { width: 28px; height: 28px; }
+}
 
 @media print {
   .st-studyo { background: #fff !important; color: #111 !important; border: 0 !important; padding: 0 !important; }
-  .st-studyo::before, .st-studyo::after, .st-ust, .st-form-kutu, .st-eylem-bar, .st-zar-sonuc, #st-durum { display: none !important; }
+  .st-ust, .st-form-kutu, .st-eylem-bar, .st-zar-sonuc, .st-zar-gecmis, #st-durum { display: none !important; }
   .st-grid { display: block !important; }
   .st-kagit { background: #fff !important; color: #111 !important; border: 1.5px solid #222 !important; box-shadow: none !important; }
   .st-kagit * { color: #111 !important; border-color: #444 !important; }
