@@ -117,6 +117,9 @@ for (const [id, sen] of Object.entries(SENARYOLAR_DEMO)) {
 assert.deepEqual(Object.keys(BULGULAR).sort(), Object.keys(MUHURLER).sort());
 assert.deepEqual(Object.keys(ARKA_YUZ).sort(), Object.keys(BULGULAR).sort());
 for (const [id, m] of Object.entries(MUHURLER)) {
+  assert.equal(m.anilar.length, m.iz.length, id);
+  assert.equal(new Set(m.anilar).size, 3, id);
+  assert.ok(m.anilar.every(c => c.trim() && c.length <= 110), id);
   const [nesne, on, ...yollar] = BULGULAR[id];
   const [simge, arka] = ARKA_YUZ[id];
   assert.ok(pullar.includes('id="' + simge + '"') && simge !== m.simge, id);

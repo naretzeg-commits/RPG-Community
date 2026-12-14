@@ -356,3 +356,12 @@
   margin-right:3px;
   opacity:.82;
 }
+
+.iz-oyuklar {align-items:center;flex-wrap:wrap}
+.oyun-sohbet .iz-hatirla {border:1px solid #82c5bc99;border-radius:20px;color:#b5eee4;padding:5px 12px;font-size:14px}
+.oyun-sohbet .iz-hatirla[aria-pressed="true"] {background:#16413e;border-color:#96ebd7}
+.iz-metin .iz-ani {color:#b5eee4;font-style:italic}
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.az-hareket) .iz-ani {animation:iz-hafiza .32s ease-out}
+}
+@keyframes iz-hafiza {from {opacity:.25;transform:translateY(4px)}}
