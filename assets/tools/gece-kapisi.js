@@ -1078,15 +1078,16 @@ function havuzdanSec(anahtar, liste) {
   return secilen;
 }
 
+// Giriş replikleri insan ve taklitçi arasında ORTAKTIR — oyuncu giriş cümlesinden kimliği çözemez!
 const SONSUZ_GIRISLER = {
-  selim:   { insan: ['"Kervan dağıldı, defter ıslanmadan içeri girmem gerek!"', '"Ellerim tutmuyor, lonca kesem buz kesti — aç şu sürgüyü!"'], taklit: ['"İçerisi ne kadar sıcak kokuyor... Sürgüyü çek, defterimi getirdim."', '"Beni tanımadın mı? Kâtip Selim... Kapıyı aç, ayaz dinmiyor."'] },
-  zubeyde: { insan: ['"Evladım, üst yaylada doğumdan döndüm, dizlerim tutmuyor..."', '"Bir tas sıcak su yeter, karın içinde iki saat yürüdüm..."'], taklit: ['"Evladım... Sürgüyü çek, ocak başında oturacak yerim hâlâ sıcak."', '"Kapının arkasında nefesini duyuyorum. Aç da biraz soluklanayım."'] },
-  dervis:  { insan: ['"Gözüm görmez bekçi, tipi yolu sildi — bir köşede ısınayım."', '"Asam buza saplandı, elimi hissetmiyorum. Allah rızası için aç."'], taklit: ['"Kandilinin rengini buradan görüyorum bekçi... Sürgüyü sağa çek."', '"Gözüm kapalı ama içeride kaç kişi olduğunu biliyorum. Aç kapıyı."'] },
-  bekir:   { insan: ['"Aç! İki ayaklı şeyler peşimde, tüfeğimde tek fişek kaldı!"', '"Kolum parçalandı, kanım donmadan içeri girmem gerek!"'], taklit: ['"Silahım omzumda, korkma. Sadece sürgüyü aç, birlikte bekleyelim."', '"Dışarıda kimse yok dediler ama ben geldim. Aç şu tahtayı."'] },
-  kenan:   { insan: ['"Beylik postası! Atım uçuruma kaydı, donuyorum!"', '"Mektup elimden düşmeden içeri almazsan ikimiz de biteriz!"'], taklit: ['"Sana bir mektup getirdim... Üstünde kendi adın yazıyor, aç."', '"Atım hiç yorulmadı, ben de üşümedim. Sürgüyü çekmen yeter."'] },
-  yusuf:   { insan: ['"Usta! Tuz çuvalıyla köprüde mahsur kaldım, parmaklarım morardı!"', '"Dışarıda biri benim sesimle ıslık çalıyor, ne olur içeri al!"'], taklit: ['"Usta... Odunlukta kaldım. ~~Kapıyı~~ Sürgüyü açar mısın?"', '"Üç notalı ıslığımı duydun, değil mi? İçeri girip ocağı yakayım."'] },
-  leyla:   { insan: ['"Düğün arabamız devrildi, duvağım buz tuttu — donuyorum!"', '"Kimseyi bulamadım, ayaklarımı hissetmiyorum, ne olur aç!"'], taklit: ['"Beni kırk yıl önce burada unuttular... İçerisi hâlâ sıcak mı?"', '"Ninnimi duydun mu? Sürgüyü aç, düğün yarım kalmasın."'] },
-  hanci:   { insan: ['"Evlat, odunluk kirişi çöktü! Zor çıktım, aç da ocağa varayım!"', '"Kendi hanımın kapısında donacağım, sürgüyü çek evlat!"'], taklit: ['"Kendi hanımı bana mı kilitleyeceksin? Sürgüyü sağa çek."', '"Odunluktan döndüm... Ama içerideki ses benimkiyle aynı değil."'] },
+  selim:   ['"Kervan geçitte dağıldı, defter donmadan içeri girmem gerek!"', '"Ellerim tutmuyor, lonca kesem buz kesti — aç şu sürgüyü!"', '"Beni tanımadın mı? Kâtip Selim... Ayaz dinmiyor, içeri al!"', '"Kapının önünde dondum, bir köşede soluklanayım yeter."'],
+  zubeyde: ['"Evladım, üst yaylada doğumdan döndüm, dizlerim tutmuyor..."', '"Bir tas sıcak su yeter, karın içinde iki saat yürüdüm..."', '"Evladım, fırtınada yolumu şaşırdım, sürgüyü açar mısın?"', '"Kapının arkasında ışık gördüm, ne olur bu ayazda bırakma."'],
+  dervis:  ['"Gözüm görmez bekçi, tipi yolu sildi — bir köşede ısınayım."', '"Asam buza saplandı, elimi hissetmiyorum. Allah rızası için aç."', '"Ocağın kokusunu duydum bekçi, sabaha kadar eşikte bile otururum."', '"Fırtına dağı kapattı, tek sığınak bu han kaldı..."'],
+  bekir:   ['"Aç! İki ayaklı şeyler peşimde, tüfeğimde tek fişek kaldı!"', '"Kolum parçalandı, kanım donmadan içeri girmem gerek!"', '"Dışarıda ne olduğunu görmedin — sürgüyü çek, birlikte bekleyelim!"', '"Geçitte kurt değil bunlar! Aç şu tahtayı yoksa ikimiz de biteriz!"'],
+  kenan:   ['"Beylik postası! Atım uçuruma kaydı, donuyorum!"', '"Mektup elimden düşmeden içeri almazsan işimiz biter!"', '"Yaralıyım, kolumu hissetmiyorum — sürgüyü aç!"', '"İki saattir tipide koşuyorum, sadece bir ateş başı yeter."'],
+  yusuf:   ['"Usta! Tuz çuvalıyla köprüde mahsur kaldım, parmaklarım morardı!"', '"Usta, üşüdüm... Sürgüyü açar mısın?"', '"Dışarıda tuhaf sesler var, ne olur içeri al!"', '"Üç notalı ıslığımı duydun, değil mi? İçeri girip ısınayım..."'],
+  leyla:   ['"Düğün arabamız devrildi, duvağım buz tuttu — donuyorum!"', '"Kimseyi bulamadım, ayaklarımı hissetmiyorum, ne olur aç!"', '"Fırtınada herkes dağıldı, tek başıma kaldım — sürgüyü aç..."', '"İçerisi sıcak mı? Ayazda daha fazla duramayacağım..."'],
+  hanci:   ['"Evlat, odunluk kirişi çöktü! Zor çıktım, aç da ocağa varayım!"', '"Kendi hanımın kapısında donacağım, sürgüyü çek evlat!"', '"Odunluğun kapısı üstüme kapandı, saatlerdir dışarıdayım!"', '"Beni tanıyamadın mı? Aç kapıyı, fırtına dinmiyor."'],
 };
 
 const SONSUZ_IPUCLARI = {
@@ -1262,8 +1263,8 @@ function sonsuzTurAc() {
   tur.className = 'gk-tur';
   const p = document.createElement('p');
   p.className = `tip-${kar}`;
-  const girisHavuz = SONSUZ_GIRISLER[kar]?.[s.taklit ? 'taklit' : 'insan'] || ['"Sürgüyü aç..."'];
-  const giris = havuzdanSec(`giris_${kar}_${s.taklit ? 't' : 'i'}`, girisHavuz);
+  const girisHavuz = SONSUZ_GIRISLER[kar] || ['"Sürgüyü aç..."'];
+  const giris = havuzdanSec(`giris_${kar}`, girisHavuz);
   tur.append(p);
   defter.append(tur);
   ritimliYaz(p, giris, kar, s.taklit);
