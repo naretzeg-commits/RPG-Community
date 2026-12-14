@@ -46,13 +46,14 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
           <h1 id="h">RPG Külliyatı: ${veri.length} kült rol yapma oyunu</h1>
           <p class="t-lead">Masaüstü FRP'den bilgisayar CRPG'lerine, Text RP'den solo oyunlara: doğrudan istediğin bölüme atla veya 4 soruda sana uygun oyunu bul.</p>
           <nav class="icindekiler-bar" aria-label="Külliyat içindekiler ve doğrudan git">
-            <a class="btn btn--secondary" href="#oner">Bana RPG Öner</a>
-            <a class="btn btn--secondary" href="#liste-bolum">${veri.length} Yapım Kartları</a>
-            <a class="btn btn--secondary" href="tarihce/">RPG Tarihi (1974–2025)</a>
+            <a class="btn btn--secondary" href="#oner">${dalArma('Öner')}Bana RPG Öner</a>
+            <a class="btn btn--secondary" href="#liste-bolum">${dalArma('Kartlar')}${veri.length} Yapım Kartları</a>
+            <a class="btn btn--secondary" href="tarihce/">${dalArma('Tarihçe')}RPG Tarihi (1974–2025)</a>
             <a class="btn btn--secondary" href="masaustu/">${dalArma('Masaüstü FRP')}Masaüstü FRP</a>
             <a class="btn btn--secondary" href="dijital/">${dalArma('Bilgisayar ve Konsol RPG')}Dijital RPG</a>
             <a class="btn btn--secondary" href="yazili-rp/">${dalArma('Yazılı RP')}Text RP</a>
             <a class="btn btn--secondary" href="solo-larp/">${dalArma('Solo RPG ve LARP')}Solo &amp; LARP</a>
+            <a class="btn btn--secondary" href="../araclar/sistemler/">${dalArma('Açık Sistemler')}Açık Sistemler</a>
           </nav>
         </div>
         <div class="span-5 start-8">

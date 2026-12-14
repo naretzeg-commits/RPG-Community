@@ -21,6 +21,10 @@ export const DAL_SVG = {
   'Bilgisayar ve Konsol RPG': sar('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
   'Yazılı RP': sar('<path d="M20 4c-6 1-11 5-13 11l-3 5 5-3c6-2 10-7 11-13Z"/><path d="M9 15l6-6"/>'),
   'Solo RPG ve LARP': sar('<circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10"/>'),
+  'Öner': sar('<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z"/>'),
+  'Kartlar': sar('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+  'Tarihçe': sar('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'),
+  'Açık Sistemler': sar('<path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14.5a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 1 2 15.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14.5a1.5 1.5 0 0 1 1.5-1.5h6a2.5 2.5 0 0 0 2.5-2.5Z"/>'),
 };
 
 export const mitolojiArma = (ad) => MITOLOJI_SVG[ad] || MITOLOJI_SVG['Türk ve Anadolu'];
