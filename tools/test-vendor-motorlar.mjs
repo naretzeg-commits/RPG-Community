@@ -61,9 +61,15 @@ assert.ok(devam.some((s) => s.includes('soğuk anahtarı')));
 assert.ok(devam.some((s) => s.includes('Güven: 1')));
 
 // 4. Gece Kapısı (inkjs) 6 rastgele gece, 2. Gece (Kayıp Hancı), Ocak Odası, 5 son ve 10 belge varyantı doğrulanır
-const { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KOMBINASYONLARI, YANILTICI_ISARETLER, rastgeleGeceSec } = await import('../assets/tools/gece-kapisi-ink.js');
+const { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, GECE_KOMBINASYONLARI, YANILTICI_ISARETLER, rastgeleGeceSec } = await import('../assets/tools/gece-kapisi-ink.js');
 assert.equal(GECE_KOMBINASYONLARI.length, 6);
 assert.equal(YANILTICI_ISARETLER.length, 3);
+for (const v of [2, 3, 4, 5]) {
+  assert.ok(GECE_KAPISI_CAPRAZ[v]?.soru && GECE_KAPISI_CAPRAZ[v]?.insan && GECE_KAPISI_CAPRAZ[v]?.taklit, `Eksik çapraz sorgu: vakit ${v}`);
+}
+for (const v of [1, 2, 3, 4, 5]) {
+  assert.ok(GECE_KAPISI_BEKLEME[v]?.insan && GECE_KAPISI_BEKLEME[v]?.taklit, `Eksik bekleme tepkisi: vakit ${v}`);
+}
 for (const v of [1, 2, 3, 4, 5]) {
   const b = GECE_KAPISI_BELGELER[v];
   for (const mod of ['insan', 'taklit']) {

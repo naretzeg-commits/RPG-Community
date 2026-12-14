@@ -836,3 +836,55 @@ export const GECE_KAPISI_BELGELER = {
     },
   },
 };
+
+// Return of the Obra Dinn × Her Story: 2. kapıdan itibaren önceki ziyaretçiyi çapraz sorma
+export const GECE_KAPISI_CAPRAZ = {
+  2: {
+    soru: 'Sor: "Az önce Kâtip Selim geldi — onu geçitte gördün mü?"',
+    insan: '"Kâtip Selim mi? Köprü başında sırtında kırmızı keseyle koşuyordu, ayağı kayıp kara düştü. Peşinde birileri var sandım."',
+    taklit: '"Selim mi... O zaten iyi. Birazdan avcı Bekir de boş tüfeğiyle gelir, hepimiz ısınırız."',
+    taklitIpucu: 'Bekir henüz kapıya gelmedi — onun tüfeğinin boş olduğunu nereden biliyor?',
+  },
+  3: {
+    soru: 'Sor: "Bir saat önce Ebe Zübeyde kapıya geldi — onu yolda gördün mü?"',
+    insan: '"Yaşlı bir kadın üst yayla patikasından bastonla iniyordu. Ama aşağı köy iki yıldır boş, oradan gelen kimse olmaz."',
+    taklit: '"Ebe Zübeyde sıcak ocağının başında, şalını kurutuyor. Kapıyı aç da ben de geçeyim."',
+    taklitIpucu: 'Zübeyde’nin içeride olup olmadığını dışarıdan görmesi imkânsız.',
+  },
+  4: {
+    soru: 'Sor: "Az önce Avcı Bekir buradaydı — onu dışarıda gördün mü?"',
+    insan: '"Koca tüfekli adam mı? Köprüde havaya bir el sıktı, sonra karanlıkta bir şeye bağırdı... Çok korktum usta."',
+    taklit: '"Bekir... Hancı da odunlukta zaten. Hepiniz aynı masada bekliyorsunuz, aç sürgüyü."',
+    taklitIpucu: 'Hancının odunlukta kaybolduğunu dışarıdan bilmesi mümkün değil.',
+  },
+  5: {
+    soru: 'Sor: "Az önce çırak Yusuf kapıya geldi — odunlukta mıydı?"',
+    insan: '"Yusuf mu?! Onu iki gün önce kasabaya tuz almaya yolladım! Odunlukta değildi, kapına gelen o olamaz!"',
+    taklit: '"Yusuf hep burada, odunluğun arkasında seni bekliyor. Kâtip Selim de onun yanında."',
+    taklitIpucu: 'Gerçek hancı Yusuf’u iki gün önce kasabaya yollamıştı.',
+  },
+};
+
+// Gerçek zamanlı ayaz/sabır tepkisi (18 saniye karar verilmezse)
+export const GECE_KAPISI_BEKLEME = {
+  1: {
+    insan: 'Selim soğuktan kesik kesik öksürdü, avucuyla tahtayı tekrar dövdü: "Donuyorum, parmaklarım koptu! Aç artık!"',
+    taklit: 'On sekiz saniyedir tek kelime etmedi. Bu ayazda ne titredi, ne öksürdü — sadece aralığa sabitçe bakıyor.',
+  },
+  2: {
+    insan: 'Zübeyde şalına daha sıkı sarınıp titreyerek öksürdü: "Evladım, dizlerim tutmuyor artık..."',
+    taklit: 'Fırtına yüzüne vuruyor ama şalının ucu bile kıpırdamadı. Sabırsızlanmıyor — sanki soğuğu hiç hissetmiyor.',
+  },
+  3: {
+    insan: 'Bekir arkasındaki karanlığa dönüp küfretti, çizmesini eşiğe vurdu: "Geldiler diyorum, aç şu lanet sürgüyü!"',
+    taklit: 'Peşinde canavar olduğunu söyledi ama saniyelerdir arkasına tek bir kez bile dönmedi. Taş gibi sessiz.',
+  },
+  4: {
+    insan: 'Yusuf burnunu çekip hıçkırdı, küçük yumruklarıyla kapıya vurdu: "Usta çok üşüyorum, lütfen..."',
+    taklit: 'Hiç ağlamadı, hiç üşümedi. Sadece soğuk bir fısıltı duyuldu: "Vaktin bol..."',
+  },
+  5: {
+    insan: 'Hancı acıyla inleyip omzunu kapıya yasladı: "Evlat... kan kaybediyorum, aç artık..."',
+    taklit: 'Yaralı olduğunu söyledi ama tek bir kez bile inlemedi. Nefes sesi dahi gelmiyor.',
+  },
+};
