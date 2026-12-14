@@ -239,6 +239,38 @@
   .gk-celiski-btn:hover { background: rgba(156,43,46,.52); border-color: #e68a8a; }
   .gk-celiski-not { margin-top: 6px; font: 400 11.5px/1.35 var(--font-mono, monospace); color: #9d907e; }
 
+  /* Ocak başındakiler (diegetic içeridekiler izi) & şafak kimlik açılışı */
+  .gk-ocak-iz {
+    position: absolute; top: 12px; right: 12px; z-index: 6;
+    display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; max-width: 60%;
+  }
+  .gk-ocak-iz[hidden] { display: none; }
+  .gk-ocak-tag {
+    padding: 3px 8px; border-radius: 2px;
+    background: rgba(11,9,12,.84); border: 1px solid rgba(200,168,114,.3);
+    font: 600 10.5px/1.2 var(--font-mono, monospace); color: #e4cfa6; letter-spacing: .04em;
+  }
+  .gk-ocak-tag.kayip { text-decoration: line-through; border-color: rgba(194,85,85,.5); color: #c77b7b; opacity: .78; }
+  .gk-kimlik-kart {
+    margin-top: 12px; padding: 12px 14px; border-radius: 3px;
+    border: 1px solid rgba(200,168,114,.32); background: rgba(20,17,14,.92);
+  }
+  .gk-kimlik-bas {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    margin-bottom: 8px; font: 700 11px/1.2 var(--font-mono, monospace);
+    color: #c8a872; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .gk-kimlik-liste { display: grid; gap: 5px; }
+  .gk-kimlik-satir {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 5px 8px; border-radius: 2px; background: rgba(0,0,0,.22);
+    font: 400 13.5px/1.35 "Newsreader", Georgia, serif; color: #ede3d2;
+  }
+  .gk-kimlik-etiket { font: 600 10.5px/1.2 var(--font-mono, monospace); letter-spacing: .04em; text-transform: uppercase; }
+  .gk-kimlik-etiket.taklit { color: #d47070; }
+  .gk-kimlik-etiket.insan { color: #9ab896; }
+  .gk-son-aksiyonlar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
   @media (max-width: 860px) {
     .gk-sahne-grid { grid-template-columns: 1fr; height: auto; min-height: calc(100dvh - 52px); }
     .gk-sol { min-height: 270px; border-right: 0; border-bottom: 1px solid rgba(200,168,114,.2); }
@@ -276,6 +308,7 @@
     <div class="gk-sol" id="gk-sol">
       <img class="gk-arka" id="gk-arka" src="../../../img/sahne/masa/ocak.webp" alt="Kış gecesi dağ hanı">
       <span class="gk-odak-etiket" id="gk-odak-etiket" hidden></span>
+      <div class="gk-ocak-iz" id="gk-ocak-iz" hidden aria-label="Hanın içindekiler"></div>
       <div class="gk-portre-kap" id="gk-portre-kap" hidden>
         <img id="gk-portre" src="../../../img/sahne/konusma/85.webp" alt="Kapıdaki yabancı">
       </div>
@@ -293,7 +326,7 @@
   </section>
 </main>
 <script type="module">
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER } from '../../../assets/tools/gece-kapisi-ink.js';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, rastgeleGeceSec } from '../../../assets/tools/gece-kapisi-ink.js';
 import { inkOykusuBaslat } from '../../../assets/tools/oyun-ink.js';
 import { pixiSahneKur } from '../../../assets/tools/oyun-pixi.js';
 import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, konusmaSesCal, gerilimAyarla, foleyCal, sinemaSars } from '../../../assets/tools/oyun-sinema.js';
@@ -301,6 +334,13 @@ import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, konusmaSesCal
 const $ = (id) => document.getElementById(id);
 const SES_RENK = { 'ŞÜPHE': '#8aa4b8', 'İÇGÜDÜ': '#c26b5c', 'VİCDAN': '#8fa88b', 'ESKİ BİLGİ': '#c8a872' };
 const SES_PAN = { 'ŞÜPHE': -0.55, 'İÇGÜDÜ': 0.55, 'VİCDAN': -0.35, 'ESKİ BİLGİ': 0.35 };
+const SONLAR_DEPO = 'rpgcommunity-gece-kapisi-sonlar-v1';
+const ZIYARETCILER = [
+  { vakit: 1, key: 'selim', ad: 'Kâtip Selim' },
+  { vakit: 2, key: 'zubeyde', ad: 'Ebe Zübeyde' },
+  { vakit: 3, key: 'bekir', ad: 'Avcı Bekir' },
+  { vakit: 4, key: 'yusuf', ad: 'Çırak Yusuf' },
+];
 const azHareket = () => document.documentElement.classList.contains('az-hareket') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let oyun = null;
@@ -310,7 +350,118 @@ let sonAtmosfer = 'mesale';
 let aktifYazici = null;
 let aktifKarakter = 'anlatici';
 let sonGerilim = 0.15;
+let sonGeceIdx = -1;
+let geceDagilim = null;
+let sonBaslik = '';
 const cozulmusBelgeler = new Set();
+
+function vakitBelgesiAl(vakit) {
+  const kok = GECE_KAPISI_BELGELER[vakit];
+  if (!kok || !geceDagilim) return null;
+  const taklitMi = Boolean(geceDagilim[kok.karakter]);
+  const varyant = taklitMi ? kok.taklit : kok.insan;
+  return {
+    karakter: kok.karakter,
+    ad: kok.ad,
+    taklitMi,
+    gerilim: taklitMi ? kok.gerilim.taklit : kok.gerilim.insan,
+    ...varyant,
+  };
+}
+
+function ocakIziCiz() {
+  const alan = $('gk-ocak-iz');
+  const vars = oyun?.story?.variablesState;
+  if (!alan || !vars) return;
+  const vakit = Number(vars['vakit']) || 1;
+  const iceridekiler = ZIYARETCILER.filter((z) => Boolean(vars[`${z.key}_iceride`]));
+  if (!iceridekiler.length) { alan.hidden = true; return; }
+  const taklitVar = iceridekiler.some((z) => Boolean(vars[`${z.key}_taklit`]));
+  alan.hidden = false;
+  alan.innerHTML = iceridekiler.map((z) => {
+    const kayip = vakit >= 3 && taklitVar && !vars[`${z.key}_taklit`] && z.vakit <= 2;
+    return `<span class="gk-ocak-tag${kayip ? ' kayip' : ''}">${z.ad}</span>`;
+  }).join('');
+}
+
+function sonKaydet(sonAd) {
+  let kume = [];
+  try { kume = JSON.parse(localStorage.getItem(SONLAR_DEPO) || '[]'); } catch {}
+  if (!Array.isArray(kume)) kume = [];
+  if (sonAd && !kume.includes(sonAd)) kume.push(sonAd);
+  try { localStorage.setItem(SONLAR_DEPO, JSON.stringify(kume)); } catch {}
+  return kume.length;
+}
+
+function sonMuhruIndir(sonAd) {
+  const vars = oyun?.story?.variablesState;
+  const c = document.createElement('canvas');
+  c.width = 960; c.height = 540;
+  const ctx = c.getContext('2d');
+  if (!ctx) return;
+
+  // Koyu parşömen zemin + ince pirinç çerçeve
+  const gr = ctx.createLinearGradient(0, 0, 0, 540);
+  gr.addColorStop(0, '#161210');
+  gr.addColorStop(1, '#0b090b');
+  ctx.fillStyle = gr;
+  ctx.fillRect(0, 0, 960, 540);
+
+  ctx.strokeStyle = 'rgba(200,168,114,0.45)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(24, 24, 912, 492);
+  ctx.strokeStyle = 'rgba(200,168,114,0.18)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(32, 32, 896, 476);
+
+  ctx.fillStyle = '#c8a872';
+  ctx.font = '600 14px monospace';
+  ctx.fillText('RPG COMMUNITY · GECE KAPISI · ŞAFAK KAYDI', 56, 72);
+
+  ctx.fillStyle = '#ede3d2';
+  ctx.font = '600 42px Georgia, serif';
+  ctx.fillText(sonAd || 'Şafak', 56, 128);
+
+  ctx.strokeStyle = 'rgba(200,168,114,0.28)';
+  ctx.beginPath(); ctx.moveTo(56, 152); ctx.lineTo(904, 152); ctx.stroke();
+
+  let y = 200;
+  for (const z of ZIYARETCILER) {
+    const iceride = Boolean(vars?.[`${z.key}_iceride`]);
+    const taklit = Boolean(vars?.[`${z.key}_taklit`]);
+    ctx.fillStyle = '#ede3d2';
+    ctx.font = '600 22px Georgia, serif';
+    ctx.fillText(`${z.vakit}. Vakit · ${z.ad}`, 56, y);
+
+    ctx.fillStyle = taklit ? '#d47070' : '#9ab896';
+    ctx.font = '600 15px monospace';
+    ctx.fillText(taklit ? 'GERÇEK: TAKLİTÇİ' : 'GERÇEK: İNSAN', 470, y);
+
+    ctx.fillStyle = '#c8a872';
+    ctx.fillText(iceride ? 'KARAR: İÇERİ ALDIN' : 'KARAR: KİLİTLEDİN', 690, y);
+    y += 58;
+  }
+
+  // Balmumu mühür
+  ctx.fillStyle = '#7a2226';
+  ctx.beginPath(); ctx.arc(846, 94, 34, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#c8a872'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(846, 94, 28, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#f3d9a8';
+  ctx.font = '700 11px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('ŞAFAK', 846, 98);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#9d907e';
+  ctx.font = '400 13px monospace';
+  ctx.fillText('rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/', 56, 488);
+
+  const a = document.createElement('a');
+  a.download = `gece-kapisi-${(sonAd || 'safak').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
 
 function odakSifirla() {
   $('gk-sol').classList.remove('gk-odak');
@@ -408,7 +559,7 @@ function icSesKutusu(govde) {
 function belgeAlaniCiz(vakit, goster) {
   const alan = $('gk-belge-alan');
   alan.replaceChildren();
-  const belge = goster ? GECE_KAPISI_BELGELER[vakit] : null;
+  const belge = goster ? vakitBelgesiAl(vakit) : null;
   if (!belge || cozulmusBelgeler.has(vakit)) {
     alan.hidden = true;
     return;
@@ -590,9 +741,10 @@ function sahneCiz(adim) {
       foleyCal(f, sesAcik, '../../../');
       if (f === 'darbe' || f === 'kapiKapat') sinemaSars($('gk-sol'));
     } else if (tag.startsWith('SON:')) {
+      sonBaslik = tag.slice(4).trim();
       const rozet = document.createElement('span');
       rozet.className = 'gk-son-rozet';
-      rozet.textContent = 'SON · ' + tag.slice(4).trim();
+      rozet.textContent = 'SON · ' + sonBaslik;
       turEl.append(rozet);
     }
   }
@@ -602,7 +754,7 @@ function sahneCiz(adim) {
   }
 
   const vakit = Number(oyun?.story?.variablesState?.['vakit']) || 1;
-  const belgeVeri = GECE_KAPISI_BELGELER[vakit];
+  const belgeVeri = vakitBelgesiAl(vakit);
   if (yeniKapi && belgeVeri && !adim.bitti) {
     aktifKarakter = belgeVeri.karakter;
     sonGerilim = belgeVeri.gerilim;
@@ -641,15 +793,43 @@ function sahneCiz(adim) {
   defter.append(turEl);
   defter.scrollTop = defter.scrollHeight;
   diegeticHudCiz();
+  ocakIziCiz();
 
   if (adim.bitti) {
     belgeAlaniCiz(vakit, false);
+    const toplamSon = sonKaydet(sonBaslik);
+    const vars = oyun?.story?.variablesState;
+    const kart = document.createElement('div');
+    kart.className = 'gk-kimlik-kart';
+    kart.innerHTML = `<div class="gk-kimlik-bas"><span>Bu Gecenin Gerçek Kimlikleri</span><span>Keşfedilen Sonlar: ${toplamSon} / 4</span></div>`;
+    const liste = document.createElement('div');
+    liste.className = 'gk-kimlik-liste';
+    for (const z of ZIYARETCILER) {
+      const taklit = Boolean(vars?.[`${z.key}_taklit`]);
+      const iceride = Boolean(vars?.[`${z.key}_iceride`]);
+      const satir = document.createElement('div');
+      satir.className = 'gk-kimlik-satir';
+      satir.innerHTML = `<span>${z.ad} <span style="opacity:.62;">(${iceride ? 'İçeri aldın' : 'Kilitledin'})</span></span><span class="gk-kimlik-etiket ${taklit ? 'taklit' : 'insan'}">${taklit ? 'Taklitçi' : 'İnsan'}</span>`;
+      liste.append(satir);
+    }
+    kart.append(liste);
+    turEl.append(kart);
+    defter.scrollTop = defter.scrollHeight;
+
+    const aksiyon = document.createElement('div');
+    aksiyon.className = 'gk-son-aksiyonlar';
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'gk-sec';
-    b.innerHTML = '<span>↺</span><span>Geceyi Baştan Oyna (Farklı Kapıları Dene)</span>';
+    b.innerHTML = '<span>↺</span><span>Yeni Gece Başlat (Taklitçiler Yeniden Dağılır)</span>';
     b.onclick = baslat;
-    secEl.append(b);
+    const pngBtn = document.createElement('button');
+    pngBtn.type = 'button';
+    pngBtn.className = 'gk-sec';
+    pngBtn.innerHTML = '<span>⤓</span><span>Şafak Mührünü İndir (PNG)</span>';
+    pngBtn.onclick = () => sonMuhruIndir(sonBaslik);
+    aksiyon.append(b, pngBtn);
+    secEl.append(aksiyon);
   } else {
     const alSecim = adim.secimler.find((c) => c.metin.includes('içeri al'));
     const kilitleSecim = adim.secimler.find((c) => c.metin.includes('kilitle') || c.metin.includes('Kilitle'));
@@ -684,7 +864,18 @@ async function baslat() {
   cozulmusBelgeler.clear();
   aktifKarakter = 'anlatici';
   sonGerilim = 0.15;
+  sonBaslik = '';
+  let aday = rastgeleGeceSec();
+  if (aday.indeks === sonGeceIdx) aday = rastgeleGeceSec(sonGeceIdx + 1);
+  geceDagilim = aday;
+  sonGeceIdx = aday.indeks;
+
   oyun = await inkOykusuBaslat(GECE_KAPISI_INK, '../../../');
+  oyun.story.variablesState['selim_taklit'] = geceDagilim.selim;
+  oyun.story.variablesState['zubeyde_taklit'] = geceDagilim.zubeyde;
+  oyun.story.variablesState['bekir_taklit'] = geceDagilim.bekir;
+  oyun.story.variablesState['yusuf_taklit'] = geceDagilim.yusuf;
+
   $('gk-defter').replaceChildren();
   sahneCiz(oyun.ilerle());
   await atmosferYenile('mesale');
