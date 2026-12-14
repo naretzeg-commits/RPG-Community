@@ -273,23 +273,33 @@ export async function resmiCairnPdfIndir(c, sablonUrl = '../../assets/pdf/Cairn_
 }
 
 const FATE_SKILL_MAP = {
+  // Yazgı: Kısa Metraj (CC BY 3.0, Burak Yaman / Yoru Creative Studio) 19 beceri + eski eş anlamlılar
+  'Akademik Bilgi': 'Skill Academics',
   'Bilgi': 'Skill Academics',
   'Atletizm': 'Skill Athletics',
   'Hırsızlık': 'Skill Burglary',
+  'Bağlantılar': 'Skill Contacts',
   'Temaslar': 'Skill Contacts',
   'Zanaat': 'Skill Crafts',
   'Aldatma': 'Skill Deceive',
   'Sürüş': 'Skill Drive',
   'Empati': 'Skill Empathy',
+  'Dövüş': 'Skill Fight',
   'Çatışma': 'Skill Fight',
   'Araştırma': 'Skill Investigate',
+  'Ezoterik Bilgi': 'Skill Lore',
   'Mühendislik': 'Skill Lore',
+  'Fark Etme': 'Skill Notice',
   'Dikkat': 'Skill Notice',
+  'Beden': 'Skill Physique',
   'Vücut': 'Skill Physique',
   'Kışkırtma': 'Skill Provoke',
+  'Yakınlık': 'Skill Rapport',
   'İletişim': 'Skill Rapport',
   'Kaynaklar': 'Skill Resources',
+  'Atış': 'Skill Shoot',
   'Nişancılık': 'Skill Shoot',
+  'Gizlenme': 'Skill Stealth',
   'Gizlilik': 'Skill Stealth',
   'İrade': 'Skill Will',
 };
@@ -301,6 +311,8 @@ export async function resmiFatePdfIndir(k, sablonUrl = '../../assets/pdf/Fate_Co
   setText('Aspect High Concept', k.anaKavram || '');
   setText('Aspect Trouble', k.sorun || '');
   setText('Aspect Relationship', k.bag || '');
+  if (k.serbest1) setText('Aspect Other 1', k.serbest1);
+  if (k.serbest2) setText('Aspect Other 2', k.serbest2);
   setText('Stunts', k.numara || '');
   setText('Refresh', String(k.yenileme ?? 3));
 

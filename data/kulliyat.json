@@ -137,9 +137,13 @@
         "../araclar/sistemler/"
       ]
     ],
-    "kimlerIcin": "Kendi kurduğu evrende (bilimkurgu, Osmanlı, dedektiflik vb.) hızlı, sinematik ve Yön (Aspect) odaklı hikâye anlatmak isteyenler.",
-    "ilkOturum": "Herkes yalnızca 1 Yüksek Kavram ve 1 Sorun Yönü yazsın; ilk sahnede Fate Puanı harcatarak mekaniği 5 dakikada öğret.",
-    "ucretsizBaslangic": "Fate Condensed metni CC BY 3.0 ile tamamen ücretsiz; sitedeki Fate yardımcısıyla doğrudan masada kullanılabilir."
+    "resmiLink": {
+      "etiket": "Türkçe Tam Kurallar: Yazgı: Kısa Metraj",
+      "url": "https://yazgisrd.com/"
+    },
+    "kimlerIcin": "Kendi kurduğu evrende (bilimkurgu, Osmanlı, dedektiflik vb.) hızlı, sinematik ve Nitelik (Aspect) odaklı hikâye anlatmak isteyenler.",
+    "ilkOturum": "Herkes yalnızca 1 Baş Nitelik ve 1 Dert yazsın; ilk sahnede Yazgı Puanı harcatarak mekaniği 5 dakikada öğret.",
+    "ucretsizBaslangic": "Fate Condensed (Evil Hat, CC BY 3.0) tamamen ücretsizdir; Burak Yaman / Yoru Creative Studio tarafından Türkçeleştirilen Yazgı: Kısa Metraj (yazgisrd.com, CC BY 3.0) ile kuralların tamamı Türkçe okunabilir."
   },
   {
     "id": "cairn",

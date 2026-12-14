@@ -76,7 +76,13 @@
     .pr-parsomen .statblock,.pr-parsomen .rapor{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:#241911!important}
     .pr-parsomen h2,.pr-parsomen .statblock__name{font-family:Georgia,serif;font-variant:small-caps;color:#8b1e24!important;padding-bottom:6px;background:linear-gradient(90deg,#8b1e24 0%,#9a7438 55%,transparent 100%) bottom/100% 2px no-repeat}
     .pr-parsomen .muted,.pr-parsomen .statblock__type{color:#614c37!important}
-    .ft-stres{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1.5px solid #8b1e24;border-radius:4px;font:700 11px/1 var(--font-mono,monospace);margin:0 2px;background:rgba(255,252,244,.7);color:#241911}
+    .ft-stres{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border:1.5px solid #8b1e24;border-radius:4px;font:700 11px/1 var(--font-mono,monospace);margin:0 2px;background:rgba(255,252,244,.75);color:#241911;cursor:pointer}
+    .ft-stres[aria-pressed="true"]{background:#8b1e24;color:#fff}
+    .ft-yazgi-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;margin:0 0 var(--s-4);border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;background:var(--p-surface,#1a1a1a)}
+    .ft-yazgi-band p{margin:4px 0 0;font-size:.9rem;color:var(--p-muted,#a6a29d)}
+    .ft-zar-kutu{margin-top:var(--s-4);padding:14px 16px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;background:var(--p-surface,#1a1a1a);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+    .ft-zar-kutu select{height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.18));background:var(--p-bg,#101010);color:var(--p-ink,#f1efec);font-size:13px}
+    .ft-zar-cikti{font:700 14px/1.3 var(--font-mono,monospace);color:var(--p-ink,#f1efec)}
     .ft-piramit-grid{display:grid;gap:8px;margin-top:6px}
     .ft-piramit-satir{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center}
     .ft-piramit-etiket{font:700 12px/1 var(--font-mono,monospace);color:var(--p-accent,#e4002b)}
@@ -93,31 +99,42 @@
   </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/arac/fate.jpg" alt="Fate Condensed yön ve karakter hazırlayıcı | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Calsidyrose from Spring, TX, USA (CC BY 2.0) · <a class="link" href="https://commons.wikimedia.org/wiki/File:Compass_Study_(4925267732).jpg" target="_blank" rel="noopener">Kaynak</a></figcaption></figure>
+      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/arac/fate.jpg" alt="Fate Condensed — Yazgı: Kısa Metraj karakter hazırlayıcı | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Calsidyrose from Spring, TX, USA (CC BY 2.0) · <a class="link" href="https://commons.wikimedia.org/wiki/File:Compass_Study_(4925267732).jpg" target="_blank" rel="noopener">Kaynak</a></figcaption></figure>
+      <div class="ft-yazgi-band rapor-araclar">
+        <div>
+          <strong>Yazgı: Kısa Metraj · Fate Condensed Tam Türkçe Kural Kitabı (CC BY 3.0)</strong>
+          <p>Çeviri: Burak Yaman · Yayın: Yoru Creative Studio · Çizer: Azra Nur Çelik — 19 Türkçe beceri, Sıfat Merdiveni ve tüm kurallar tek sayfada ücretsiz.</p>
+        </div>
+        <a class="btn btn--primary" href="https://yazgisrd.com/" target="_blank" rel="noopener">Türkçe Kuralları Oku (yazgisrd.com) →</a>
+      </div>
       <div class="grid grid--top">
         <div class="span-5 prose">
           <nav class="btn-row sis-gecis" aria-label="Açık lisanslı FRP sistemleri" style="margin-bottom: var(--s-3);">
             <a class="btn btn--secondary" href="../baslangic/">D&amp;D 5e</a>
-            <a class="btn btn--secondary" href="../pf2e/">Pathfinder 2e</a>
+            <a class="btn btn--secondary" href="../dehlizler/">Dehlizler (TR)</a>
             <a class="btn btn--secondary" href="../cairn/">Cairn (OSR)</a>
-            <a class="btn btn--primary" href="./" aria-current="page">Fate Condensed</a>
+            <a class="btn btn--primary" href="./" aria-current="page">Fate / Yazgı</a>
             <a class="btn btn--secondary" href="../solo/">Solo (Ironsworn)</a>
           </nav>
-          <h1 id="h">Fate Condensed yön ve karakter hazırlayıcı</h1>
-          <p class="t-lead">Hikâye odaklı Fate Condensed (CC BY 3.0) için Ana Kavram, Sorun, İlişki yönlerini ve beceri piramidini hızlıca hazırla; A4 yazdır veya kopyala.</p>
+          <h1 id="h">Fate Condensed / Yazgı karakter hazırlayıcı</h1>
+          <p class="t-lead">Yazgı: Kısa Metraj (Fate Condensed, CC BY 3.0) Türkçe terimleriyle 5 Niteliğini, 19 becerili piramidini ve Hünerlerini kur; 4dF zar at ve resmî PDF indir.</p>
           <form id="fate-form" class="form" novalidate>
             <div class="field"><label for="ft-ad">Karakter adı</label>
               <input id="ft-ad" type="text" maxlength="60" value="Selim Kaya"></div>
-            <div class="field"><label for="ft-yenileme">Yenileme (Refresh)</label>
+            <div class="field"><label for="ft-yenileme">Yenilenme (Refresh)</label>
               <input id="ft-yenileme" type="number" min="1" max="10" value="3"></div>
-            <div class="field field--full"><label for="ft-ana">Ana Kavram (High Concept)</label>
+            <div class="field field--full"><label for="ft-ana">Baş Nitelik (High Concept)</label>
               <input id="ft-ana" type="text" maxlength="100"></div>
-            <div class="field field--full"><label for="ft-sorun">Sorun (Trouble)</label>
+            <div class="field field--full"><label for="ft-sorun">Dert (Trouble)</label>
               <input id="ft-sorun" type="text" maxlength="100"></div>
-            <div class="field field--full"><label for="ft-bag">İlişki / Bağ yönü</label>
+            <div class="field field--full"><label for="ft-bag">İlişki (Relationship)</label>
               <input id="ft-bag" type="text" maxlength="100"></div>
-            <div class="field field--full"><label for="ft-numara">Numara (Stunt)</label>
-              <textarea id="ft-numara" rows="2" maxlength="200"></textarea></div>
+            <div class="field"><label for="ft-s1">Serbest Nitelik 1</label>
+              <input id="ft-s1" type="text" maxlength="90" placeholder="İsteğe bağlı"></div>
+            <div class="field"><label for="ft-s2">Serbest Nitelik 2</label>
+              <input id="ft-s2" type="text" maxlength="90" placeholder="İsteğe bağlı"></div>
+            <div class="field field--full"><label for="ft-numara">Hünerler (Stunts · 3 ücretsiz)</label>
+              <textarea id="ft-numara" rows="3" maxlength="320"></textarea></div>
             <details class="ft-detay field--full" open>
               <summary>Beceri Piramidi (+4 / +3 / +2 / +1)</summary>
               <div class="ft-piramit-grid">
@@ -140,7 +157,54 @@
             <button class="pr-arac-btn" type="button" id="ft-kopyala">Karakteri kopyala</button>
             <a class="pr-arac-btn" href="../../assets/pdf/Fate_Condensed_Character_Sheet_Fillable.pdf" download>Boş PDF</a>
           </div>
+          <div class="ft-zar-kutu rapor-araclar">
+            <label for="ft-zar-bonus" class="sr-only">Beceri bonusu</label>
+            <select id="ft-zar-bonus">
+              <option value="0">+0 Vasat</option>
+              <option value="1">+1 Ortalama</option>
+              <option value="2">+2 Yeterli</option>
+              <option value="3">+3 İyi</option>
+              <option value="4" selected>+4 Harika</option>
+              <option value="5">+5 Üstün</option>
+            </select>
+            <button class="btn btn--secondary" type="button" id="ft-zar-at">4dF Yazgı Zarı At</button>
+            <span class="ft-zar-cikti" id="ft-zar-sonuc" aria-live="polite"></span>
+          </div>
           <p class="form__status" role="status" id="ft-durum"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rapor-araclar" aria-labelledby="ft-kurallar-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ft-kurallar-h">Yazgı: Kısa Metraj hızlı başvuru. <span class="muted">Masada 1 dakikada bak.</span></h2>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-4">
+          <div class="ui ui-panel statblock">
+            <p class="statblock__name">4 Temel Eylem</p>
+            <p class="statblock__type">Aşmak · Avantaj · Saldırı · Savunma</p>
+            <p><b>Aşmak:</b> Engelleri aş, kilidi aç, gerçeği bul. <b>Avantaj Yaratmak:</b> Sahneye yeni bir Durum Niteliği ve ücretsiz kullanım ekle.</p>
+            <p><b>Saldırmak &amp; Savunmak:</b> Rakibe stres/sonuç ver ya da gelen saldırı ve avantajları engelle.</p>
+          </div>
+        </div>
+        <div class="span-4">
+          <div class="ui ui-panel statblock">
+            <p class="statblock__name">4 Zar Sonucu &amp; Merdiven</p>
+            <p class="statblock__type">4dF (−4 .. +4) + Beceri</p>
+            <p><b>Başarısızlık</b> (altında), <b>Berabere</b> (eşit — küçük bedelle başarı veya İvme), <b>Başarı</b> (üstünde), <b>Parlak Başarı</b> (+3 veya daha fazla üstünde).</p>
+            <p><b>Sıfat Merdiveni:</b> +4 Harika · +3 İyi · +2 Yeterli · +1 Ortalama · 0 Vasat · −1 Zayıf.</p>
+          </div>
+        </div>
+        <div class="span-4">
+          <div class="ui ui-panel statblock">
+            <p class="statblock__name">Nitelikler &amp; Yazgı Puanı</p>
+            <p class="statblock__type">CC BY 3.0 · Yoru Creative Studio</p>
+            <p><b>Kullanım:</b> 1 Yazgı Puanı harcayarak ilgili bir Niteliği kullan (+2 bonus veya 4dF tekrar at). <b>Zorlama:</b> Derdin başına iş açtığında +1 Yazgı Puanı kazan.</p>
+            <p>Tam Türkçe kural metni: <a class="link" href="https://yazgisrd.com/" target="_blank" rel="noopener">yazgisrd.com — Yazgı: Kısa Metraj</a>.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -157,14 +221,14 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 RPG Community · Son güncelleme: 14 Aralık 2026</span>
-        <span class="t-small muted">Fate Condensed ve resmî karakter kağıdı Evil Hat Productions tarafından CC BY 3.0 lisansıyla yayımlanmıştır.</span>
+        <span class="t-small muted">Fate Condensed (Evil Hat Productions, CC BY 3.0) · Türkçe yerelleştirme ve terimler: Burak Yaman / Yoru Creative Studio — <a class="link" href="https://yazgisrd.com/" target="_blank" rel="noopener">Yazgı: Kısa Metraj</a> (V 1.0, CC BY 3.0).</span>
       </div>
     </div>
   </div>
 </footer>
 <script type="module">
-import { FATE_BECERILER, fateTaslakUret, fateHtml, fateMetin } from '../../assets/tools/fate.js';
-import { resmiFatePdfIndir } from '../../assets/tools/karakter-pdf.js?v=3';
+import { FATE_BECERILER, fateTaslakUret, fateHtml, fateMetin, fateZarAt } from '../../assets/tools/fate.js?v=2';
+import { resmiFatePdfIndir } from '../../assets/tools/karakter-pdf.js?v=4';
 
 const $ = (id) => document.getElementById(id);
 const PIRAMIT_IDS = {
@@ -188,6 +252,8 @@ function formaYaz() {
   $('ft-ana').value = taslak.anaKavram;
   $('ft-sorun').value = taslak.sorun;
   $('ft-bag').value = taslak.bag;
+  $('ft-s1').value = taslak.serbest1 || '';
+  $('ft-s2').value = taslak.serbest2 || '';
   $('ft-numara').value = taslak.numara;
   $('ft-yenileme').value = taslak.yenileme ?? 3;
   for (const [k, ids] of Object.entries(PIRAMIT_IDS)) {
@@ -205,6 +271,8 @@ function guncelle() {
     anaKavram: $('ft-ana').value.trim() || 'Belirtilmedi',
     sorun: $('ft-sorun').value.trim() || 'Belirtilmedi',
     bag: $('ft-bag').value.trim() || 'Belirtilmedi',
+    serbest1: $('ft-s1').value.trim(),
+    serbest2: $('ft-s2').value.trim(),
     numara: $('ft-numara').value.trim() || 'Belirtilmedi',
     yenileme: Math.max(1, Math.min(10, Number($('ft-yenileme').value) || 3)),
     piramit: {
@@ -216,6 +284,18 @@ function guncelle() {
   };
   $('ft-kart').innerHTML = fateHtml(taslak);
 }
+
+$('ft-kart').addEventListener('click', (e) => {
+  const b = e.target.closest('.ft-stres');
+  if (!b) return;
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+});
+
+$('ft-zar-at').addEventListener('click', () => {
+  const bonus = Number($('ft-zar-bonus').value) || 0;
+  const r = fateZarAt(bonus);
+  $('ft-zar-sonuc').textContent = `${r.semboller.join(' ')} (${r.zarToplam >= 0 ? '+' : ''}${r.zarToplam}) + ${bonus} = ${r.toplam >= 0 ? '+' : ''}${r.toplam} ${r.sifat}`;
+});
 
 $('ft-uret').addEventListener('click', () => {
   const ad = $('ft-ad').value;
