@@ -625,8 +625,8 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
         ? '../solo/nasil-oynanir/'
         : `../../kulliyat/${s.id}/`;
     const rehberEtiket = s.id === 'pathfinder-2e' || s.id === 'ironsworn'
-      ? 'Nasıl Oynanır? →'
-      : 'Nasıl Oynanır? (Sistem Rehberi) →';
+      ? 'Nasıl Oynanır?'
+      : 'Nasıl Oynanır? (Sistem Rehberi)';
 
     $('st-kagit').innerHTML = `
       <span class="st-kose st-kose--tl" aria-hidden="true"></span>

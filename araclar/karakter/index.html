@@ -447,7 +447,7 @@
       </div>
       <div class="rapor-araclar" style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--p-surface,#1a1a1a);font-size:13.5px;">
         <span class="muted"><b>D&amp;D 5e</b> kurallarını ilk kez mi açıyorsun?</span>
-        <a class="link" href="../baslangic/" style="font-weight:600;">Nasıl Oynanır? (Başlangıç Kiti) →</a>
+        <a class="link" href="../baslangic/" style="font-weight:600;">Nasıl Oynanır? (Başlangıç Kiti)</a>
       </div>
     </div>
     </div>
@@ -873,7 +873,7 @@ $('kk-oturum-gonder')?.addEventListener('click', () => {
   if (!son) return;
   const ozet = `${son.ad || son.sinif.ad} (${son.irk.ad} ${son.sinif.ad} Sv.${son.seviye}) · ZS ${son.zs} · CP ${canli.cp ?? son.cp}/${son.cp} · İnisiyatif ${son.inisiyatif >= 0 ? '+' : ''}${son.inisiyatif}`;
   oturumaAktar({ alan: 'notlar', metin: ozet });
-  $('kk-durum').innerHTML = 'Oturum Kâğıdına eklendi · <a class="link" href="../oturum/">Oturum Kâğıdını aç →</a>';
+  $('kk-durum').innerHTML = 'Oturum Kâğıdına eklendi · <a class="link" href="../oturum/">Oturum Kâğıdını aç</a>';
 });
 const linkVeri = linkCoz();
 if (linkVeri && linkVeri.sinif) {
