@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=3';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js';
 import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, konusmaSesCal, gerilimAyarla, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars } from './oyun-sinema.js';
@@ -1307,6 +1307,7 @@ document.addEventListener('visibilitychange', () => {
 
 const delikBtn = $('gk-delik-btn');
 const portreKap = $('gk-portre-kap');
+$('gk-sol').addEventListener('contextmenu', (e) => e.preventDefault());
 portreKap.addEventListener('pointermove', (e) => {
   const r = portreKap.getBoundingClientRect();
   if (!r.width || !r.height) return;
@@ -1315,8 +1316,18 @@ portreKap.addEventListener('pointermove', (e) => {
   portreKap.style.setProperty('--lx', x.toFixed(1) + '%');
   portreKap.style.setProperty('--ly', y.toFixed(1) + '%');
 }, { passive: true });
-delikBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); delikAc(true); });
-['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => delikBtn.addEventListener(ev, () => delikAc(false)));
+delikBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+delikBtn.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  if (e.pointerType === 'touch') {
+    delikAc(!delikBtn.classList.contains('aktif'));
+  } else {
+    delikAc(true);
+  }
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => delikBtn.addEventListener(ev, (e) => {
+  if (e.pointerType !== 'touch') delikAc(false);
+}));
 document.addEventListener('keydown', (e) => {
   if (e.code === 'Space' && !$('gk-kibrit-katman').hidden) {
     e.preventDefault();
