@@ -367,7 +367,7 @@
   font: 700 14px/1 var(--font-mono, monospace);
 }
 .st-sayac-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.st-form-kutu input[type="text"], .st-form-kutu select, .st-form-kutu textarea {
+.st-form-kutu input[type="text"], .st-form-kutu input[type="number"], .st-form-kutu select, .st-form-kutu textarea {
   width: 100%; border-radius: 8px; border: 1px solid var(--st-border);
   background: rgba(0, 0, 0, .34); color: var(--st-ink); padding: 8px 10px; font-size: 13.5px;
 }

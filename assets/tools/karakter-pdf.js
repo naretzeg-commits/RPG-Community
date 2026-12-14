@@ -479,7 +479,7 @@ export async function resmiStudyoPdfIndir(s, veri, ozetSatir = '') {
 
   // Üst sistem başlık bandı
   page.drawRectangle({ x: 0, y: H - 86, width: W, height: 86, color: vurgu });
-  page.drawText(t(s.ad.toUpperCase()), { x: M, y: H - 34, size: 11, font, color: rgb(1, 1, 1) });
+  page.drawText(t(s.ad.toLocaleUpperCase('tr-TR')), { x: M, y: H - 34, size: 11, font, color: rgb(1, 1, 1) });
   page.drawText(t(veri.ad || 'İsimsiz Karakter'), { x: M, y: H - 62, size: 22, font, color: rgb(1, 1, 1) });
   const sagMeta = `${veri.rol || ''} · ${veri.ikincil || ''}`;
   const sagW = font.widthOfTextAtSize(t(sagMeta), 10.5);
@@ -539,7 +539,7 @@ export async function resmiStudyoPdfIndir(s, veri, ozetSatir = '') {
   const colW = (W - M * 2 - 16) / 2;
   const colTop = y;
 
-  page.drawText(t(s.beceriEtiket.toUpperCase()), { x: M, y: colTop, size: 9.5, font, color: vurgu });
+  page.drawText(t(s.beceriEtiket.toLocaleUpperCase('tr-TR')), { x: M, y: colTop, size: 9.5, font, color: vurgu });
   page.drawLine({ start: { x: M, y: colTop - 4 }, end: { x: M + colW, y: colTop - 4 }, thickness: 0.8, color: vurgu });
   let ly = colTop - 18;
   for (const b of (veri.beceriler || []).slice(0, 14)) {
