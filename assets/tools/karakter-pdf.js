@@ -62,8 +62,12 @@ export async function resmi5ePdfIndir(k, sablonUrl = '../../assets/pdf/5E_Charac
   const pdfDoc = await PDFDocument.load(bytes);
   const form = pdfDoc.getForm();
 
-  const setText = (name, val) => {
-    try { form.getTextField(name).setText(winAnsi(val)); } catch {}
+  const setText = (name, val, fontSize) => {
+    try {
+      const f = form.getTextField(name);
+      if (fontSize) f.setFontSize(fontSize);
+      f.setText(winAnsi(val));
+    } catch {}
   };
   const setCheck = (name, checked) => {
     if (!checked) return;
@@ -76,7 +80,7 @@ export async function resmi5ePdfIndir(k, sablonUrl = '../../assets/pdf/5E_Charac
   setText('CharacterName 2', ad);
   setText('ClassLevel', `${k.sinif.ad} ${seviye}`);
   setText('Race ', k.irk.ad);
-  setText('Background', k.gecmis?.ad || '');
+  setText('Background', typeof k.gecmis === 'string' ? k.gecmis : (k.gecmis?.ad || ''));
   setText('XP', '0');
   setText('ProfBonus', fmt(k.uzmanlik ?? 2));
   setText('AC', String(k.zs));
@@ -122,21 +126,32 @@ export async function resmi5ePdfIndir(k, sablonUrl = '../../assets/pdf/5E_Charac
     ['Wpn Name 3', 'Wpn3 AtkBonus  ', 'Wpn3 Damage '],
   ];
   saldirilar.slice(0, 3).forEach((w, i) => {
-    setText(wpnFields[i][0], (w.ad || '').slice(0, 14));
-    setText(wpnFields[i][1], w.isabet || w.saldiri || '');
-    setText(wpnFields[i][2], (w.hasar || '').slice(0, 14));
+    const adKisa = String(w.ad || '').replace(/\s*\([^)]*\)/g, '').trim().slice(0, 14);
+    const atk = w.isabet != null ? String(w.isabet) : (w.saldiri != null ? fmt(w.saldiri) : '');
+    const hasar = w.hasar || (w.hasarZar ? `${w.hasarZar}${w.hasarMod ? fmt(w.hasarMod) : ''} ${String(w.hasarTur || '').slice(0, 6)}`.trim() : '');
+    setText(wpnFields[i][0], adKisa, 8.5);
+    setText(wpnFields[i][1], atk, 9);
+    setText(wpnFields[i][2], hasar.slice(0, 16), 8);
   });
 
   // Ekipman, Özellikler, Diller
-  const ekipman = Array.isArray(k.ekipman?.liste) ? k.ekipman.liste.join('\n') : '';
-  setText('Equipment', ekipman);
-  const ozellikler = [
+  const ekipman = Array.isArray(k.ekipman?.liste) ? k.ekipman.liste.map((x) => `- ${x}`).join('\n') : '';
+  setText('Equipment', ekipman, 8.5);
+  const ozListe = [
+    ...(Array.isArray(k.sinif?.ozellikler) ? k.sinif.ozellikler : []),
+    ...(Array.isArray(k.irk?.ozellikler) ? k.irk.ozellikler : []),
     ...(Array.isArray(k.ozellikler) ? k.ozellikler : []),
-    ...(Array.isArray(k.irk?.ozellik) ? k.irk.ozellik : []),
+    ...(Array.isArray(k.altSinif?.ozellikler)
+      ? k.altSinif.ozellikler.filter(([sv]) => sv <= seviye).map(([sv, m]) => `${sv}. sv: ${m}`)
+      : []),
   ].map((o) => `- ${typeof o === 'string' ? o : (o.ad ? `${o.ad}: ${o.metin || ''}` : '')}`).filter(Boolean).join('\n');
-  setText('Features and Traits', ozellikler);
-  const diller = Array.isArray(k.diller) ? `Diller: ${k.diller.join(', ')}` : '';
-  setText('ProficienciesLang', diller);
+  setText('Features and Traits', ozListe, 8);
+  const diller = [
+    Array.isArray(k.diller) && k.diller.length ? `Diller: ${k.diller.join(', ')}` : '',
+    k.zirhEgitimi ? `Zirh: ${k.zirhEgitimi}` : '',
+    k.karanlik ? `Karanlik gorus: ${k.karanlik} m` : '',
+  ].filter(Boolean).join('\n');
+  setText('ProficienciesLang', diller, 8.5);
 
   // 3. Sayfa: Büyüler
   if (k.buyu) {
