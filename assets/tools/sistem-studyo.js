@@ -619,6 +619,15 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
       `;
     }
 
+    const rehberUrl = s.id === 'pathfinder-2e'
+      ? '../pf2e/nasil-oynanir/'
+      : s.id === 'ironsworn'
+        ? '../solo/nasil-oynanir/'
+        : `../../kulliyat/${s.id}/`;
+    const rehberEtiket = s.id === 'pathfinder-2e' || s.id === 'ironsworn'
+      ? 'Nasıl Oynanır? →'
+      : 'Nasıl Oynanır? (Sistem Rehberi) →';
+
     $('st-kagit').innerHTML = `
       <span class="st-kose st-kose--tl" aria-hidden="true"></span>
       <span class="st-kose st-kose--tr" aria-hidden="true"></span>
@@ -626,7 +635,7 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
       <span class="st-kose st-kose--br" aria-hidden="true"></span>
       ${filigranHtml}
       ${govde}
-      <p class="st-kural-not"><b>${esc(s.ad)}:</b> ${esc(s.kuralNotu)}</p>
+      <p class="st-kural-not" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;"><span><b>${esc(s.ad)}:</b> ${esc(s.kuralNotu)}</span><a class="link" href="${rehberUrl}" style="font-weight:600;white-space:nowrap;">${rehberEtiket}</a></p>
     `;
   };
 
