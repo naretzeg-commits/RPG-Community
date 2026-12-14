@@ -9,6 +9,26 @@ import {
 } from '../assets/tools/kisilik-testi.js';
 import { monteCarloCalistir } from './monte-carlo-kisilik.mjs';
 
+import { readFileSync } from 'node:fs';
+import { SORU_HAMLELERI } from '../assets/tools/kisilik-hamleleri.js';
+import { hamleler } from '../assets/tools/oyun-masasi.js';
+
+const pullar = readFileSync(new URL('../img/sahne/emanetler.svg', import.meta.url), 'utf8');
+assert.equal(new Set(SORULAR.map(s => s.gorsel)).size, SORULAR.length);
+for (const q of SORULAR) {
+  const nesneler = SORU_HAMLELERI[q.id];
+  assert.equal(nesneler.length, q.secenekler.length, q.id);
+  assert.ok(q.sanatci && q.sanatciUrl.startsWith('https://'), q.id);
+  for (const [i, [pul, fiil]] of nesneler.entries()) {
+    assert.ok(pullar.includes('<symbol id="' + pul + '"'), q.id + ' ' + pul);
+    assert.ok(fiil && fiil.length <= 10, q.id + ' ' + fiil);
+    const html = hamleler(nesneler, q.secenekler, i);
+    assert.equal((html.match(/data-hamle=/g) || []).length, 4);
+    assert.equal((html.match(/aria-pressed="true"/g) || []).length, 1);
+    assert.match(html, new RegExp('data-hamle="' + i + '"[^>]+aria-pressed="true"'));
+  }
+}
+
 // 1. Yapısal doğrulamalar
 assert.equal(Object.keys(SINIFLAR).length, 12, '12 D&D 5e sınıfı olmalı');
 assert.equal(Object.keys(YONELIMLER).length, 9, '9 yönelim olmalı');

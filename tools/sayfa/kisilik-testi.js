@@ -4,6 +4,11 @@ import {
   sonucHesapla, kodCoz, uyumHesapla, paylasimMetni, aiPromptUret,
 } from '../../assets/tools/kisilik-testi.js';
 
+import { atmosfer, atmosferiDurdur } from '../../assets/tools/oyun-hareket.js';
+import { ESERLER } from '../../assets/tools/sahne-sanati.js';
+import { masaBagla, hamleler, pul, sanatTusu } from '../../assets/tools/oyun-masasi.js';
+import { SORU_HAMLELERI } from '../../assets/tools/kisilik-hamleleri.js';
+
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const DEPO = 'rpgc-kisilik-testi-v2';
@@ -236,8 +241,18 @@ function yonelimHaritaSvgCiz(sonuc, arkadasProfil) {
   </svg>`;
 }
 
-function cizSoru() {
+const HAVALAR = {
+  'han-kuryesi':'mesale', 'sisli-kopru':'sis', 'yasak-harita':'mesale', 'gece-nobeti':'kar',
+  'lonca-vergisi':'safak', 'bozkir-salgini':'sis', 'antik-vadi':'sis', 'seytan-gecidi':'kar',
+  'ihanet-rehberi':'yagmur', 'ganimet-tilsimi':'sehir', 'gece-sarayi':'sehir', 'lanetli-kilise':'sis',
+  'dar-gecit-savasi':'yagmur', 'eski-zirh':'safak', 'tuhaf-ev':'sis', 'kemik-bekci':'sis',
+  'karanlik-teklif':'mesale', 'kuzey-kalesi':'safak',
+};
+
+function cizSoru(masada = false) {
   const q = SORULAR[adim];
+  const eser = ESERLER[q.id];
+  const hamle = SORU_HAMLELERI[q.id];
   const giris = sahneSorusu(adim, cevaplar).slice(0, -q.baslik.length);
   const yuzde = Math.round(((adim + (bekleyenTepki ? 1 : 0)) / SORULAR.length) * 100);
   const mevcut = cevaplar[adim];
@@ -245,13 +260,21 @@ function cizSoru() {
   const secildi = bekleyenTepki !== null;
 
   $('kt-alan').innerHTML = `
-    <div class="kt-sahne-kapak">
-      <img src="${esc(q.gorsel)}" alt="${esc(q.sahne)}" width="860" height="190">
+    <div class="kt-sahne-kapak" data-sahne="${q.id}" style="--kadraj:${eser.kadraj}">
+      <img src="${esc(eser.gorsel)}" alt="${esc(eser.ad)}" width="860" height="190">
+      ${masada && secildi ? `<div class="kt-masa-sonuc">
+        ${pul(hamle[mevcut][0])}
+        <div>
+          <p id="kt-masa-tepki">${esc(bekleyenTepki)}</p>
+          <button type="button" class="btn btn--primary" aria-describedby="kt-masa-tepki" id="kt-masa-devam">${adim + 1 < SORULAR.length ? 'Devam →' : 'Profili gör'}</button>
+          <button type="button" class="btn btn--secondary" id="kt-masa-geri">Değiştir</button>
+        </div>
+      </div>` : `${hamleler(hamle, q.secenekler, mevcut)}
       <div class="kt-sahne-etiket">
         <span class="kt-hap kt-hap--ana">${esc(q.sahne)}</span>
         <span class="kt-hap">${adim + 1} / ${SORULAR.length}</span>
-        ${q.sanatci ? `<a class="kt-hap" href="${esc(q.sanatciUrl || '#')}" target="_blank" rel="noopener" style="text-decoration:none;">Art: ${esc(q.sanatci)}</a>` : ''}
-      </div>
+        ${sanatTusu(q.id)}
+      </div>`}
     </div>
     <div class="kt-ilerleme" role="progressbar" aria-label="Yanıtlanan sorular" aria-valuenow="${yuzde}"><div class="kt-ilerleme__dolgu" style="width:${yuzde}%"></div></div>
     <div class="kt-ic">
@@ -281,6 +304,8 @@ function cizSoru() {
         <span class="t-small muted">${secildi ? 'Devam için Enter' : '1–4 tuşlarıyla da seçebilirsin'}</span>
       </div>
     </div>`;
+  if (secildi) atmosferiDurdur();
+  else atmosfer($('kt-alan').querySelector('.kt-sahne-kapak'), HAVALAR[q.id]);
 }
 
 function kopyala(metin, mesaj) {
@@ -294,6 +319,7 @@ function kopyala(metin, mesaj) {
 }
 
 function cizSonuc() {
+  atmosferiDurdur();
   const s = sonuc;
   const iz = kararIzi(cevaplar);
   const macera = maceraOner(s.sinif, s.altIdx);
@@ -444,7 +470,7 @@ function cizSonuc() {
   });
 }
 
-function adimaGit(yeni) {
+function adimaGit(yeni, masada = false) {
   adim = yeni;
   bekleyenTepki = SORULAR[adim]?.secenekler[cevaplar[adim]]?.tepki ?? null;
   if (adim === SORULAR.length) {
@@ -462,12 +488,17 @@ function adimaGit(yeni) {
       canlandir(el, [{ opacity: .25 }, { opacity: getComputedStyle(el).opacity }], 240, i * 40);
     });
     const h = alan.querySelector('h2');
-    odakla(h, alan.querySelector('.kt-sahne-kapak'));
+    const odak = masada ? alan.querySelector('[data-hamle]') : h;
+    if (masada) {
+      h.id = 'kt-aktif-soru';
+      odak.setAttribute('aria-describedby', h.id);
+    }
+    odakla(odak, alan.querySelector('.kt-sahne-kapak'));
   }
   kaydet();
 }
 
-function secimYap(idx) {
+function secimYap(idx, masada = false) {
   const sec = SORULAR[adim]?.secenekler?.[idx];
   if (!sec || sonuc) return;
   if (cevaplar[adim] !== idx) {
@@ -481,20 +512,30 @@ function secimYap(idx) {
   const alan = $('kt-alan');
   const once = [...alan.querySelectorAll('.kt-eksen__nokta')].map(el => el.style.left);
   const dolgu = alan.querySelector('.kt-ilerleme__dolgu').style.width;
-  cizSoru();
+  cizSoru(masada);
   alan.querySelectorAll('.kt-eksen__nokta').forEach((el, i) =>
     canlandir(el, [{ left: once[i] }, { left: el.style.left }], 380));
   const yeni = alan.querySelector('.kt-ilerleme__dolgu');
   canlandir(yeni, [{ width: dolgu }, { width: yeni.style.width }], 340);
   const no = alan.querySelector('.is-secili .kt-sec__no');
   canlandir(no, [{ transform: 'scale(.85)' }, { transform: 'scale(1.09)' }, { transform: 'scale(1)' }], 260);
-  odakla($('kt-devam'), alan.querySelector('.kt-tepki'));
+  if (masada) odakla($('kt-masa-devam'), alan.querySelector('.kt-sahne-kapak'));
+  else odakla($('kt-devam'), alan.querySelector('.kt-tepki'));
 }
 
+masaBagla($('kt-alan'), '.kt-sec');
 $('kt-alan').addEventListener('click', (e) => {
+  const hamle = e.target.closest('button[data-hamle]');
+  if (hamle) { secimYap(Number(hamle.dataset.hamle), true); return; }
+  if (e.target.closest('#kt-masa-geri')) {
+    cizSoru();
+    const hedef = $('kt-alan').querySelector('[data-hamle][aria-pressed=true]');
+    odakla(hedef, $('kt-alan').querySelector('.kt-sahne-kapak'));
+    return;
+  }
   const sec = e.target.closest('button[data-sec]');
   if (sec) { secimYap(Number(sec.dataset.sec)); return; }
-  if (e.target.closest('#kt-devam') && bekleyenTepki) adimaGit(adim + 1);
+  if (e.target.closest('#kt-devam, #kt-masa-devam') && bekleyenTepki) adimaGit(adim + 1, Boolean(e.target.closest('#kt-masa-devam')));
   if (e.target.closest('#kt-geri') && adim > 0) adimaGit(adim - 1);
 });
 
@@ -504,7 +545,7 @@ document.addEventListener('keydown', e => {
       [...document.querySelectorAll('dialog[open],[role="dialog"]')].some(el => el.getClientRects().length)) return;
   if (/^[1-4]$/.test(e.key)) {
     e.preventDefault();
-    secimYap(Number(e.key) - 1);
+    secimYap(Number(e.key) - 1, Boolean(e.target.closest('.kt-sahne-kapak')));
     return;
   }
   if (bekleyenTepki && (e.key === 'Enter' || e.key === ' ') &&

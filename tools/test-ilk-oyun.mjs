@@ -9,6 +9,54 @@ import {
 } from '../assets/tools/senaryo-motoru.js';
 import { sistemTalimatiKur, kopyalaPaketiKur, hikayeMarkdownKur } from '../assets/tools/ai-rp-motoru.js';
 
+import { existsSync, readFileSync } from 'node:fs';
+import { ESERLER } from '../assets/tools/sahne-sanati.js';
+import { SAHNE_HAMLELERI } from '../assets/tools/ilk-oyun-hamleleri.js';
+import { hamleler } from '../assets/tools/oyun-masasi.js';
+import { zarlar } from '../assets/tools/oyun-zari.js';
+
+// Sahne, görsel ve seçeneklerin anahtarları birbiriyle uyumlu kalmalı.
+const pullar = readFileSync(new URL('../img/sahne/emanetler.svg', import.meta.url), 'utf8');
+const eserler = Object.values(ESERLER);
+assert.equal(new Set(eserler.map(e => e.gorsel)).size, eserler.length, 'Her karar sahnesinin ayrı bir resmi olmalı');
+assert.equal(new Set(eserler.map(e => e.kaynak)).size, eserler.length, 'Aynı eser ikinci adla kaydedilmemeli');
+for (const e of eserler) {
+  assert.ok(e.ad && e.sanatci && /^https:\/\//.test(e.kaynak) && e.lisans, e.ad);
+  assert.ok(!e.lisans.startsWith('CC') || e.lisansUrl?.startsWith('https://creativecommons.org/'), e.ad);
+  assert.ok(existsSync(new URL(e.gorsel, new URL('../araclar/ilk-oyun/',import.meta.url))), e.gorsel);
+}
+for (const [id, sen] of Object.entries(SENARYOLAR_DEMO)) {
+  for (const [anahtar, s] of Object.entries(sen.sahneler)) {
+    if (!s.secenekler?.length) continue;
+    const yer = id + '/' + anahtar;
+    assert.ok(ESERLER[anahtar === 'giris' ? id : yer], yer);
+    const { durum, nesneler } = SAHNE_HAMLELERI[id][anahtar];
+    assert.ok(durum.trim().length && durum.length <= 145, yer);
+    assert.equal(nesneler.length, s.secenekler.length, yer);
+    for (const [simge, fiil] of nesneler) {
+      assert.ok(pullar.includes('<symbol id="' + simge + '"') && fiil, yer + ' ' + simge);
+    }
+    const secimler = s.secenekler.map((o, i) => ({ etiket:o.etiket, gizli:i===0, kilit:i===1 }));
+    const html = hamleler(nesneler, secimler);
+    assert.ok(!html.includes('data-hamle="0"') && html.includes('data-hamle="2"'), yer);
+    assert.match(html, /data-hamle="1"[^>]+disabled/, yer);
+  }
+}
+
+// Çizim sonuçları yeniden atmaz. Özellikle 00 ve 0 bir arada 100 eder.
+for (let d20 = 1; d20 <= 100; d20++) {
+  const [on, bir] = zarlar('d100', { d20 });
+  assert.equal((Number(on.deger) + bir.deger) || 100, d20);
+  assert.equal(on.deger.length, 2);
+  if (d20 <= 20) for (const sistem of ['5e', 'pf2e']) {
+    assert.equal(zarlar(sistem, { d20 })[0].deger, d20);
+  }
+}
+assert.deepEqual(zarlar('fate', { zarlar:[1, 0, -1, 1] }).map(z => z.deger), ['+', '0', '−', '+']);
+const vampir = zarlar('vampire', { normaller:[10, 4], acliklar:[1, 9] });
+assert.deepEqual(vampir.map(z => z.deger), [10,4,1,9]);
+assert.deepEqual(vampir.filter(z => z.renk === 'aclik').map(z => z.deger), [1,9]);
+
 assert.equal(ROLLER_DEMO.length, 4, '4 başlangıç rolü olmalı');
 assert.ok(SAHNELER.giris && SAHNELER.kiler && SAHNELER.kopru && SAHNELER.mahzen_muhur && SAHNELER.son_zafer, 'tüm ana sahneler mevcut olmalı');
 assert.equal(Object.keys(SENARYOLAR_DEMO).length, 8, '8 interaktif senaryo (5 sistem) mevcut olmalı');

@@ -9,7 +9,6 @@
     .vn-sen-kart__ic{position:relative;z-index:2;display:grid;gap:3px}
     .vn-sen-kart__sis{font:600 10px/1 var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:#e7e2d8;opacity:.85}
     .vn-sen-kart__ad{font:700 13px/1.2 var(--font-sans,sans-serif)}
-    .vn-parcacik{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
     .vn-canta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
     .vn-esya{padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(14,14,18,.78);color:#fff;font:600 12px/1 var(--font-sans,sans-serif);cursor:pointer;backdrop-filter:blur(6px);transition:border-color .15s,transform .15s,background .15s}
     .vn-esya:hover{border-color:#facc15;transform:translateY(-1px);background:rgba(30,30,38,.9)}
@@ -25,12 +24,6 @@
     .vn-npc-portre.konusuyor img{outline:2px solid rgba(228,0,43,.65);outline-offset:2px}
     .vn-sars{animation:vnSars .42s cubic-bezier(.36,.07,.19,.97) both}
     @keyframes vnSars{10%,90%{transform:translate3d(-3px,0,0)}20%,80%{transform:translate3d(4px,0,0)}30%,50%,70%{transform:translate3d(-5px,0,0)}40%,60%{transform:translate3d(5px,0,0)}}
-    .vn-zar-don{animation:vnZarYuvarlan .52s cubic-bezier(.22,.61,.36,1) infinite}
-    @keyframes vnZarYuvarlan{0%{transform:rotate(0deg) scale(.92)}25%{transform:rotate(95deg) scale(1.08)}50%{transform:rotate(190deg) scale(.95)}75%{transform:rotate(285deg) scale(1.06)}100%{transform:rotate(360deg) scale(.92)}}
-    .vn-d20-at{animation:vnZarInis .36s cubic-bezier(.18,.89,.32,1.28) both}
-    @keyframes vnZarInis{0%{transform:scale(1.28) rotate(-18deg);opacity:.5}100%{transform:scale(1) rotate(0deg);opacity:1}}
-    .vn-d20--kritik{filter:drop-shadow(0 0 14px rgba(250,204,21,.85))}
-    .vn-d20--felaket{filter:drop-shadow(0 0 12px rgba(239,68,68,.75))}
     .vn-esya--anahtar{border-color:rgba(250,204,21,.45);background:rgba(42,32,12,.78);color:#fef08a;cursor:default}
     .vn-esya--anahtar:hover{transform:none;border-color:rgba(250,204,21,.65)}
     .vn-itibar-hap{padding:3px 9px;border-radius:999px;background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.35);color:#e2e8f0;font:600 11px/1.2 var(--font-mono,monospace)}
@@ -60,13 +53,14 @@
     .vn-diyalog--sade{display:block!important;padding:16px 18px!important}
     .io-ust-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:var(--s-4)}
     .io-ust-bar h1{font-size:clamp(24px,2.8vw,32px);margin:0;line-height:1.15}
-    html.az-hareket .vn-npc-portre.konusuyor img,html.az-hareket .vn-sars,html.az-hareket .vn-zar-don,html.az-hareket .vn-d20-at{animation:none}
+    html.az-hareket .vn-npc-portre.konusuyor img,html.az-hareket .vn-sars{animation:none}
     #io-sahne-kutu{scroll-margin-top:calc(var(--nav,72px) + 1rem)}
     html.az-hareket #io-sahne-kutu *{animation:none!important;transition:none!important}
     @media (prefers-reduced-motion:reduce){#io-sahne-kutu *{animation:none!important;transition:none!important}}
     @media (max-width:900px){.vn-sen-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (max-width:639px){.ai-preset-grid{grid-template-columns:1fr}.vn-sen-kart{min-height:76px;padding:8px 10px}}
   </style>
+  <link rel="stylesheet" href="../../assets/tools/oyun-masasi.css">
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="io-ust-bar">
@@ -86,14 +80,14 @@
       <div id="io-panel-hazir">
         <p class="t-small muted" id="io-ilerleme" style="margin:0 0 10px;" aria-live="polite"></p>
         <div class="vn-sen-grid" id="io-senaryo-bar" role="group" aria-label="Senaryo seçimi">
-          <button type="button" class="vn-sen-kart secili" data-senaryo="kis-hani"><img src="../../img/sahne/kis-hani.jpg" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Korku</span><span class="vn-sen-kart__ad">Kış Gecesi Hanı</span></span></button>
-          <button type="button" class="vn-sen-kart" data-senaryo="kayip-muhur"><img src="../../img/sahne/kayip-muhur.jpg" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Gizem</span><span class="vn-sen-kart__ad">Kayıp Mühür</span></span></button>
+          <button type="button" class="vn-sen-kart secili" data-senaryo="kis-hani"><img src="../../img/sahne/masa/ocak.webp" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Korku</span><span class="vn-sen-kart__ad">Kış Gecesi Hanı</span></span></button>
+          <button type="button" class="vn-sen-kart" data-senaryo="kayip-muhur"><img src="../../img/sahne/masa/lonca.webp" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Gizem</span><span class="vn-sen-kart__ad">Kayıp Mühür</span></span></button>
           <button type="button" class="vn-sen-kart" data-senaryo="kizkalesi"><img src="../../img/sahne/kizkalesi.jpg" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Efsane</span><span class="vn-sen-kart__ad">Kızkalesi'nin Sisi</span></span></button>
-          <button type="button" class="vn-sen-kart" data-senaryo="bozkir"><img src="../../img/sahne/bozkir.jpg" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Destan</span><span class="vn-sen-kart__ad">Bozkır Kervanı</span></span></button>
+          <button type="button" class="vn-sen-kart" data-senaryo="bozkir"><img src="../../img/sahne/masa/kervan.webp" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Destan</span><span class="vn-sen-kart__ad">Bozkır Kervanı</span></span></button>
           <button type="button" class="vn-sen-kart" data-senaryo="pf2e-kopru"><img src="../../img/sahne/pf2e-kopru.jpg" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">Pathfinder 2e · Taktik</span><span class="vn-sen-kart__ad">Demir Köprü</span></span></button>
-          <button type="button" class="vn-sen-kart" data-senaryo="fate-galata"><img src="../../img/sahne/fate-galata.jpg" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">Fate · Aksiyon</span><span class="vn-sen-kart__ad">Galata'nın Saati</span></span></button>
+          <button type="button" class="vn-sen-kart" data-senaryo="fate-galata"><img src="../../img/sahne/masa/galata.webp" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">Fate · Aksiyon</span><span class="vn-sen-kart__ad">Galata'nın Saati</span></span></button>
           <button type="button" class="vn-sen-kart" data-senaryo="cthulhu-fener"><img src="../../img/sahne/cthulhu-fener.jpg" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">Korku d100 · 1926</span><span class="vn-sen-kart__ad">1926 Sisli Fener</span></span></button>
-          <button type="button" class="vn-sen-kart" data-senaryo="vampire-beyoglu"><img src="../../img/sahne/vampire-beyoglu.jpg" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">Vampire d10 · Noir</span><span class="vn-sen-kart__ad">Beyoğlu'nun Sisi</span></span></button>
+          <button type="button" class="vn-sen-kart" data-senaryo="vampire-beyoglu"><img src="../../img/sahne/masa/bulvar.webp" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">Vampire d10 · Noir</span><span class="vn-sen-kart__ad">Beyoğlu'nun Sisi</span></span></button>
         </div>
 
         <ol class="io-adimlar" id="io-adimlar" aria-label="Macera ilerleyişi" style="display:none;"></ol>

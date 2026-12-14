@@ -1,3 +1,4 @@
+import { ESERLER } from './sahne-sanati.js';
 // D&D 5e Sınıf, Alt Sınıf, Parti Rolü ve Yönelim Kişilik Testi
 // 18 somut masaüstü ikilemi, 6 eksenli vektör kosinüs benzerliği + ağırlıklı sınıf puanı,
 // 2D Düzen–Kaos & İyilik–Bencillik yönelim modeli ve arkadaş uyumu.
@@ -293,7 +294,6 @@ export const SORULAR = [
   {
     id: 'han-kuryesi',
     sahne: 'Sahne 1 · Kış Hanı',
-    gorsel: '../../img/sahne/kis-hani.jpg',
     baslik: 'Fırtınalı gecede handasın. Şehir muhafızı, yorgun bir kuryenin mühürlü çantasını arama emri göstermeden zorla almaya çalışıyor.',
     secenekler: [
       {
@@ -329,7 +329,6 @@ export const SORULAR = [
   {
     id: 'sisli-kopru',
     sahne: 'Sahne 2 · Sisli Köprü',
-    gorsel: '../../img/sahne/pf2e-kopru.jpg',
     baslik: 'İki yük arabası köprünün ortasında burun buruna. Su ilk kemeri yuttu. Arabacılar hâlâ kimin geri gideceğini tartışıyor.',
     secenekler: [
       {
@@ -365,7 +364,6 @@ export const SORULAR = [
   {
     id: 'yasak-harita',
     sahne: 'Sahne 3 · Kayıp Mühür',
-    gorsel: '../../img/sahne/kayip-muhur.jpg',
     baslik: 'Yanmış arşivde tek bir harita sağlam kalmış. Ön yüzünde gömünün yeri, arkasında başkanın rüşvet defteri var.',
     secenekler: [
       {
@@ -401,7 +399,6 @@ export const SORULAR = [
   {
     id: 'gece-nobeti',
     sahne: 'Sahne 4 · Gece Nöbeti',
-    gorsel: '../../img/sahne/cthulhu-fener.jpg',
     baslik: 'Nöbetinde çadırların dışında yaralı bir izci beliriyor. Avucunda bir bıçak var. Soğuktan adını söyleyemiyor.',
     secenekler: [
       {
@@ -437,7 +434,6 @@ export const SORULAR = [
   {
     id: 'lonca-vergisi',
     sahne: 'Sahne 5 · Lonca Pazarlığı',
-    gorsel: '../../img/sahne/fate-galata.jpg',
     baslik: 'Liman loncası teknenin çıkış ücretini üçe katladı. Gelgit dönmeden yola çıkamazsanız bir gün kaybedeceksiniz.',
     secenekler: [
       {
@@ -473,7 +469,6 @@ export const SORULAR = [
   {
     id: 'bozkir-salgini',
     sahne: 'Sahne 6 · Bozkır Köyü',
-    gorsel: '../../img/sahne/bozkir.jpg',
     baslik: 'Bozkır köyünün tek kuyusunda kara bir büyü var. İki günlük şifa malzemen kaldı. Yarın akşam başka bir köyde seni bekliyorlar.',
     secenekler: [
       {
@@ -508,10 +503,7 @@ export const SORULAR = [
   },
   {
     id: 'antik-vadi',
-    sahne: 'Sahne 7 · Antik Sütunlar',
-    gorsel: '../../img/arac/evren.jpg',
-    sanatci: 'Kamu Malı / Müze Arşivi',
-    sanatciUrl: 'https://commons.wikimedia.org/',
+    sahne: 'Sahne 7 · Tekinsiz Vadi',
     baslik: 'Erzak tükeniyor. Dört günlük kervan yoluyla bir günlük tekinsiz vadi arasında seçim yapacaksın.',
     secenekler: [
       {
@@ -547,9 +539,6 @@ export const SORULAR = [
   {
     id: 'seytan-gecidi',
     sahne: 'Sahne 8 · Şeytan Geçidi',
-    gorsel: '../../img/arac/tuzak.jpg',
-    sanatci: 'Kamu Malı / Müze Arşivi',
-    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Taş kapı arkandan kapandı. Kandil sönmek üzere. Duvarda üç rün, çatlak bir sütun ve paslı bir menteşe görüyorsun.',
     secenekler: [
       {
@@ -585,7 +574,6 @@ export const SORULAR = [
   {
     id: 'ihanet-rehberi',
     sahne: 'Sahne 9 · Kıyı Kalesi',
-    gorsel: '../../img/sahne/kizkalesi.jpg',
     baslik: 'Rehberin yolunuzu rakiplerine satmış. Ailesinin borcunu kapatmak için yaptığını söylüyor.',
     secenekler: [
       {
@@ -621,7 +609,6 @@ export const SORULAR = [
   {
     id: 'ganimet-tilsimi',
     sahne: 'Sahne 10 · Ganimet Masası',
-    gorsel: '../../img/hazine-sandik.jpg',
     baslik: 'Sandıktaki altın herkese yeter. Fakat içinden çıkan tılsım tek bir kişiyi koruyabiliyor. İki arkadaşın birden elini uzatıyor.',
     secenekler: [
       {
@@ -657,7 +644,6 @@ export const SORULAR = [
   {
     id: 'gece-sarayi',
     sahne: 'Sahne 11 · Gece Balosu',
-    gorsel: '../../img/sahne/vampire-beyoglu.jpg',
     baslik: 'Balonun müziği susunca döşemenin altından bir ses geliyor. Ev sahibinin zindanında haksız yere tutulan bir mahkûm var.',
     secenekler: [
       {
@@ -692,10 +678,7 @@ export const SORULAR = [
   },
   {
     id: 'lanetli-kilise',
-    sahne: 'Sahne 12 · Çökük Sütunlar',
-    gorsel: '../../img/arac/sunucu-rp.jpg',
-    sanatci: 'Kamu Malı / Müze Arşivi',
-    sanatciUrl: 'https://commons.wikimedia.org/',
+    sahne: 'Sahne 12 · Orman Ruhu',
     baslik: 'Orman ruhu köyün avcılarını lanetlemiş. Avcılar ruhu kovmanı istiyor. Ruh, yanmış koruyu işaret ediyor.',
     secenekler: [
       {
@@ -730,10 +713,7 @@ export const SORULAR = [
   },
   {
     id: 'dar-gecit-savasi',
-    sahne: 'Sahne 13 · Demir Şövalye',
-    gorsel: '../../img/arac/hosgeldin.jpg',
-    sanatci: 'Kamu Malı / Müze Arşivi',
-    sanatciUrl: 'https://commons.wikimedia.org/',
+    sahne: 'Sahne 13 · Dar Geçit',
     baslik: 'Köprüde büyücünüz dizlerinin üstüne çöktü. Karşı kıyıdan gelen birlik hem ona hem çıkışa yaklaşıyor.',
     secenekler: [
       {
@@ -768,10 +748,7 @@ export const SORULAR = [
   },
   {
     id: 'eski-zirh',
-    sahne: 'Sahne 14 · Boş Zırh',
-    gorsel: '../../img/arac/canta.jpg',
-    sanatci: 'Kamu Malı / Müze Arşivi',
-    sanatciUrl: 'https://commons.wikimedia.org/',
+    sahne: 'Sahne 14 · Mühürlü Emir',
     baslik: 'Komutanın sana kendi mührüyle bir emir göndermiş. İçinde insanlar yaşarken kasabanın yakılmasını istiyor. Cevabın ne?',
     secenekler: [
       {
@@ -807,9 +784,6 @@ export const SORULAR = [
   {
     id: 'tuhaf-ev',
     sahne: 'Sahne 15 · Garip Malikâne',
-    gorsel: '../../img/arac/ambiyans.jpg',
-    sanatci: 'Kamu Malı / Müze Arşivi',
-    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Malikânenin odaları her on dakikada bir yer değiştiriyor. Üçüncü kez aynı salona çıktınız. Herkes yorgun.',
     secenekler: [
       {
@@ -845,9 +819,6 @@ export const SORULAR = [
   {
     id: 'kemik-bekci',
     sahne: 'Sahne 16 · Kemik Bekçisi',
-    gorsel: '../../img/varlik/iskelet.jpg',
-    sanatci: 'Kamu Malı / Müze Arşivi',
-    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Mezarlığın kapısında kemikten bir bekçi duruyor. “Ya unutulmuş bir gerçeği anlat ya da bir anını burada bırak.”',
     secenekler: [
       {
@@ -883,9 +854,6 @@ export const SORULAR = [
   {
     id: 'karanlik-teklif',
     sahne: 'Sahne 17 · Karanlık Anlaşma',
-    gorsel: '../../img/arac/kriz.jpg',
-    sanatci: 'Kamu Malı / Müze Arşivi',
-    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Kuzey Kalesi düşmek üzere. Gölgelerden bir ses yükseliyor. “Bir gün senden bir iyilik isteyeceğim. Karşılığında bugün zafer senin.”',
     secenekler: [
       {
@@ -921,9 +889,6 @@ export const SORULAR = [
   {
     id: 'kuzey-kalesi',
     sahne: 'Sahne 18 · Kuzey Kalesi',
-    gorsel: '../../img/arac/senaryolar.jpg',
-    sanatci: 'Kamu Malı / Müze Arşivi',
-    sanatciUrl: 'https://commons.wikimedia.org/',
     baslik: 'Sefer bitti. Şehir meclisi sana ömür boyu bir koltuk teklif ediyor. Sabah olduğunda nerede olmak istersin?',
     secenekler: [
       {
@@ -956,7 +921,10 @@ export const SORULAR = [
       },
     ],
   },
-];
+].map(q => {
+  const { gorsel, sanatci, kaynak: sanatciUrl } = ESERLER[q.id];
+  return { ...q, gorsel, sanatci, sanatciUrl };
+});
 
 const EKSEN_IDLER = EKSENLER.map((e) => e.id);
 const SINIF_IDLER = Object.keys(SINIFLAR);

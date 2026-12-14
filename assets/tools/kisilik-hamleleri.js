@@ -1,0 +1,21 @@
+// Sıralama soru verisindeki kararlarla aynıdır. Atıf ve oyun ayrı belgelerde tutulur.
+export const SORU_HAMLELERI = {
+  'han-kuryesi': [['ferman', 'Emir iste'], ['tabure', 'Devir'], ['maske', 'Blöf yap'], ['mercek', 'İncele']],
+  'sisli-kopru': [['terazi', 'Sırala'], ['pusula', 'Yol ara'], ['kalp', 'Yatıştır'], ['sikke', 'Pazarlık']],
+  'yasak-harita': [['tuy', 'Kopyala'], ['ferman', 'İfşa et'], ['sikke', 'Anlaş'], ['harita', 'Yola çık']],
+  'gece-nobeti': [['iksir', 'İyileştir'], ['iz', 'İz sür'], ['can', 'Uyandır'], ['canta', 'Çantayı al']],
+  'lonca-vergisi': [['kitap', 'İtiraz et'], ['terazi', 'Ortak ol'], ['ay', 'Sıvış'], ['maske', 'Kozu oyna']],
+  'bozkir-salgini': [['iksir', 'Tedavi'], ['mercek', 'Araştır'], ['canta', 'Paylaş'], ['iz', 'İz sür']],
+  'antik-vadi': [['ekmek', 'Bölüş'], ['mercek', 'Gözle'], ['pusula', 'Keşfet'], ['harita', 'Öne geç']],
+  'seytan-gecidi': [['mercek', 'Çöz'], ['kalkan', 'Sütun'], ['cark', 'Menteşe'], ['tilsim', 'Büyü']],
+  'ihanet-rehberi': [['kalp', 'Affet'], ['terazi', 'Ödet'], ['harita', 'Yanılt'], ['canta', 'Kov']],
+  'ganimet-tilsimi': [['kalkan', 'Koru'], ['ferman', 'Sözünü tut'], ['sikke', 'Sat'], ['tilsim', 'Sahiplen']],
+  'gece-sarayi': [['can', 'Durdur'], ['maske', 'Gizlen'], ['saat', 'Planla'], ['ay', 'Fısılda']],
+  'lanetli-kilise': [['terazi', 'Uzlaştır'], ['tuy', 'Savun'], ['kitap', 'Laneti çöz'], ['sikke', 'Bedel al']],
+  'dar-gecit-savasi': [['kalkan', 'Öne çık'], ['kalp', 'Kurtar'], ['tac', 'Düello'], ['pusula', 'Yol aç']],
+  'eski-zirh': [['ferman', 'Reddet'], ['ay', 'Tahliye'], ['ates', 'İtaat et'], ['tac', 'Devral']],
+  'tuhaf-ev': [['saat', 'Ölç'], ['pusula', 'Akışa uy'], ['ekmek', 'Topla'], ['tilsim', 'Sök']],
+  'kemik-bekci': [['kitap', 'Yemin'], ['kalp', 'İtiraf'], ['maske', 'Oyala'], ['kapi', 'Zorla']],
+  'karanlik-teklif': [['kalkan', 'Reddet'], ['ferman', 'Şart koş'], ['tuy', 'Adını al'], ['tilsim', 'Kabul et']],
+  'kuzey-kalesi': [['tac', 'Meclis'], ['harita', 'Sefer'], ['can', 'Lonca'], ['anahtar', 'Arşiv']],
+};
