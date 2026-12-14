@@ -2,6 +2,7 @@
 // canlı zarlı, çoklu kayıtlı, paylaşım linkli ve tam Türkçe PDF destekli karakter oluşturucu motoru.
 import { HUB_SISTEMLER, STUDYO_SISTEMLER } from './sistem-studyo-veri.js';
 import { resmiStudyoPdfIndir } from './karakter-pdf.js?v=3';
+import { sistemArmaSvg, SISTEM_DAMGA } from './sistem-studyo-armalar.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -346,17 +347,24 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
   const zarGecmisi = [];
   let mesaleSaniye = Math.max(0, Math.min(3600, (Number(veri.sayac?.torch) || 60) * 60));
   let mesaleCalisiyor = false;
+  const meta = SISTEM_DAMGA[sistemId] || { damga: s.ad, zarIkon: '🎲', cerceve: 'cerceve-gravur' };
+  const armaHtml = sistemArmaSvg(sistemId, 'st-arma-svg');
+  const filigranHtml = sistemArmaSvg(sistemId, 'st-filigran');
 
   kapsayici.innerHTML = `
-    <div class="st-studyo ${esc(s.atmosfer)}">
+    <div class="st-studyo ${esc(s.atmosfer)} ${esc(meta.cerceve)}">
       <div class="st-ust">
-        <div>
-          <nav class="kk-crumb" aria-label="Stüdyo gezintisi"><a href="./" id="st-geri">← Tüm 22 Sistem</a><span>·</span><a href="../../kulliyat/${esc(s.id)}/">Külliyat: ${esc(s.ad)}</a></nav>
-          <h1>${esc(s.ad)}</h1>
-          <p class="st-ust__alt">${esc(s.altBaslik)}</p>
+        <div class="st-ust-kimlik">
+          <div class="st-arma-kutu" aria-hidden="true">${armaHtml}</div>
+          <div>
+            <nav class="kk-crumb" aria-label="Stüdyo gezintisi"><a href="./" id="st-geri">← Tüm 22 Sistem</a><span>·</span><a href="../../kulliyat/${esc(s.id)}/">Külliyat: ${esc(s.ad)}</a></nav>
+            <span class="st-damga">${esc(meta.damga)}</span>
+            <h1>${esc(s.ad)}</h1>
+            <p class="st-ust__alt">${esc(s.altBaslik)}</p>
+          </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="st-btn-ana" id="st-rastgele">🎲 Rastgele üret</button>
+          <button type="button" class="st-btn-ana" id="st-rastgele">${esc(meta.zarIkon)} Rastgele üret</button>
           <button type="button" class="st-btn-ikinci" id="st-pdf">📄 PDF İndir</button>
         </div>
       </div>
@@ -458,6 +466,11 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
           : '';
 
     $('st-kagit').innerHTML = `
+      <span class="st-kose st-kose--tl" aria-hidden="true"></span>
+      <span class="st-kose st-kose--tr" aria-hidden="true"></span>
+      <span class="st-kose st-kose--bl" aria-hidden="true"></span>
+      <span class="st-kose st-kose--br" aria-hidden="true"></span>
+      ${filigranHtml}
       <div class="st-kagit__baslik">
         <h2 class="st-kagit__ad">${esc(veri.ad || 'İsimsiz Karakter')}</h2>
         <span class="st-kagit__rol">${esc(veri.rol)} · ${esc(veri.ikincil)}</span>
@@ -483,7 +496,7 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
             : o.mod === '1to5'
               ? `<i class="st-noktalar">${'●'.repeat(Math.max(0, Math.min(5, Number(val) || 0)))}${'○'.repeat(Math.max(0, 5 - (Number(val) || 0)))}</i>`
               : '';
-          return `<button type="button" class="st-stat-btn" data-zar-oz="${esc(o.id)}" title="Tıkla ve zar at"><small>${esc(o.ad)}</small><b>${esc(goster)}</b>${altBilgi}<em>🎲 Zar at</em></button>`;
+          return `<button type="button" class="st-stat-btn" data-zar-oz="${esc(o.id)}" title="Tıkla ve zar at"><small>${esc(o.ad)}</small><b>${esc(goster)}</b>${altBilgi}<em>${esc(meta.zarIkon)} Zar at</em></button>`;
         }).join('')}
       </div>
       <div class="st-zar-sonuc" id="st-zar-sonuc" aria-live="polite">${esc(sonZar)}</div>
