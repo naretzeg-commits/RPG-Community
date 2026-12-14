@@ -17,14 +17,14 @@ export const YANILTICI_ISARETLER = [
 ];
 
 export const KARAKTER_META = {
-  selim:   { vakit: 1, key: 'selim',   ad: 'Kâtip Selim',   portre: '68'  },
-  zubeyde: { vakit: 2, key: 'zubeyde', ad: 'Ebe Zübeyde',   portre: '15'  },
-  dervis:  { vakit: 2, key: 'zubeyde', ad: 'Kör Derviş',    portre: '116' },
-  bekir:   { vakit: 3, key: 'bekir',   ad: 'Avcı Bekir',    portre: '130' },
-  kenan:   { vakit: 3, key: 'bekir',   ad: 'Ulak Kenan',    portre: '134' },
-  yusuf:   { vakit: 4, key: 'yusuf',   ad: 'Çırak Yusuf',   portre: '99'  },
-  leyla:   { vakit: 4, key: 'yusuf',   ad: 'Gelin Leyla',   portre: '41'  },
-  hanci:   { vakit: 5, key: 'hanci',   ad: 'Kayıp Hancı',   portre: '85'  },
+  selim:   { vakit: 1, key: 'selim',   ad: 'Kâtip Selim',   portre: 'selim'   },
+  zubeyde: { vakit: 2, key: 'zubeyde', ad: 'Ebe Zübeyde',   portre: 'zubeyde' },
+  dervis:  { vakit: 2, key: 'zubeyde', ad: 'Kör Derviş',    portre: 'dervis'  },
+  bekir:   { vakit: 3, key: 'bekir',   ad: 'Avcı Bekir',    portre: 'bekir'   },
+  kenan:   { vakit: 3, key: 'bekir',   ad: 'Ulak Kenan',    portre: 'kenan'   },
+  yusuf:   { vakit: 4, key: 'yusuf',   ad: 'Çırak Yusuf',   portre: 'yusuf'   },
+  leyla:   { vakit: 4, key: 'yusuf',   ad: 'Gelin Leyla',   portre: 'leyla'   },
+  hanci:   { vakit: 5, key: 'hanci',   ad: 'Kayıp Hancı',   portre: 'hanci'   },
 };
 
 export function rastgeleGeceSec(indeks, ikinciGece = false, yanilticiIdx = null, kadro = null) {
@@ -87,7 +87,7 @@ VAR b_golge = false
 
 === baslangic ===
 #SAHNE:ocak
-#PORTRE:85
+#PORTRE:hanci
 #ATMOSFER:mesale
 #FOLEY:gicirti
 {ikinci_gece:
@@ -116,7 +116,7 @@ VAR b_golge = false
 ~ b_nefes = false
 ~ b_golge = false
 #SAHNE:ocak
-#PORTRE:68
+#PORTRE:selim
 #ATMOSFER:kar
 #FOLEY:kapiKapat
 #BASLIK:1. Vakit · Geceyarısı — Kervan Kâtibi Selim
@@ -223,7 +223,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
 #ATMOSFER:kar
 #FOLEY:gicirti
 {kapi2_kim == "dervis":
-  #PORTRE:116
+  #PORTRE:dervis
   #BASLIK:2. Vakit · Ayaz — Kör Keşiş Derviş
   Tahta asanın ucu kapıya üç kez ağır ağır vurdu. Aralıktaki yaşlı keşişin gözleri çocukluktan beri ak basmış; yüzünü sese doğru çevirdi.
   {zubeyde_taklit:
@@ -234,7 +234,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
     #SES:VİCDAN [Başarılı]: Kör bir yolcuyu tipide bırakmak ağır. Ama göz belirtisi kör birinde seni yanıltabilir.
   }
 - else:
-  #PORTRE:15
+  #PORTRE:zubeyde
   #BASLIK:2. Vakit · Ayaz — Ebe Zübeyde
   Bir saat sonra kapı vurulmadı — yavaşça tırmalandı. Aralıktan şalına sarınmış yaşlıca bir kadın yüzü belirdi.
   {zubeyde_taklit:
@@ -355,7 +355,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
 
 === ocak_arasi ===
 #SAHNE:ocak
-#PORTRE:85
+#PORTRE:hanci
 #ATMOSFER:mesale
 #FOLEY:gicirti
 #BASLIK:Ocak Odası · İçerideki Sessizlik
@@ -423,7 +423,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
 {zubeyde_iceride and zubeyde_taklit and selim_iceride and not selim_taklit: Ocağın kenarına döndüğünde Selim'in taburesi boş. Yerde yalnızca kırmızı mühürlü kesesi kalmış.}
 {selim_iceride and selim_taklit and zubeyde_iceride and not zubeyde_taklit: Ocağın başında 2. kapıdan aldığın misafir yok; yerinde sadece kararmış bir iz kalmış. Köşedeki Selim sana bakıyor.}
 {kapi3_kim == "kenan":
-  #PORTRE:134
+  #PORTRE:kenan
   #BASLIK:3. Vakit · Karanlık Orta — Yaralı Ulak Kenan
   Kapıya omuz darbesi indi. Aralıktaki genç ulağın sırtında deri posta çantası, sol kolunda koyu kırmızı bir leke var.
   {bekir_taklit:
@@ -434,7 +434,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
     #SES:İÇGÜDÜ [Başarısız]: Panik halinde ve silahlı. İçeri alırsan başın derde girer.
   }
 - else:
-  #PORTRE:130
+  #PORTRE:bekir
   #BASLIK:3. Vakit · Karanlık Orta — Avcı Bekir
   Kapı neredeyse menteşesinden sökülecek gibi vuruldu. Aralıktaki iri yarı adamın kolunda yırtık, eldiveninde koyu bir leke var.
   {bekir_taklit:
@@ -537,7 +537,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
 #ATMOSFER:sis
 #FOLEY:gicirti
 {kapi4_kim == "leyla":
-  #PORTRE:41
+  #PORTRE:leyla
   #BASLIK:4. Vakit · Seher — Donmuş Gelin Leyla
   Şafağa dakikalar kala kapıdan ince, kırık bir ninni mırıltısı yükseldi. Aralıktaki genç kadının beyaz duvağı kırağı tutmuş.
   {yusuf_taklit:
@@ -548,7 +548,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
     #SES:VİCDAN [Başarılı]: Seher ayazında ince duvakla donuyor olabilir — ama şafaktan önceki son kapı hep en tehlikelisidir.
   }
 - else:
-  #PORTRE:99
+  #PORTRE:yusuf
   #BASLIK:4. Vakit · Seher — Kayıp Çırak Yusuf
   Şafağa dakikalar kala kapıdan tanıdık bir ıslık yükseldi — hancının çırağı Yusuf'un üç notalı ıslığı.
   {yusuf_taklit:
@@ -657,7 +657,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
 ~ b_nefes = false
 ~ b_golge = false
 #SAHNE:ocak
-#PORTRE:85
+#PORTRE:hanci
 #ATMOSFER:sis
 #FOLEY:darbe
 #BASLIK:5. Vakit · Son Eşik — Kayıp Hancı

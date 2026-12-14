@@ -74,7 +74,7 @@ for (const k of tumKarakterler) {
     assert.ok(d.satirlar.some((s) => s.celiski === true), `Çelişki/kanıt satırı yok: ${k} (${mod})`);
   }
   assert.ok(GECE_KAPISI_BEKLEME[k]?.insan && GECE_KAPISI_BEKLEME[k]?.taklit, `Eksik bekleme tepkisi: ${k}`);
-  assert.ok(fs.existsSync(`img/sahne/konusma/${KARAKTER_META[k].portre}.webp`), `Eksik portre: ${k}`);
+  assert.ok(fs.existsSync(`img/sahne/gece-kapisi/${KARAKTER_META[k].portre}.webp`), `Eksik portre: ${k}`);
   if (k !== 'selim') {
     assert.ok(GECE_KAPISI_CAPRAZ[k]?.soru && GECE_KAPISI_CAPRAZ[k]?.insan && GECE_KAPISI_CAPRAZ[k]?.taklit, `Eksik çapraz sorgu: ${k}`);
   }
@@ -145,9 +145,10 @@ assert.equal(oynaGece([true, true, true, false], { geceIndeks: 4, kadro: yeniKad
 assert.equal(oynaGece([false, true, true, false], { geceIndeks: 4, kadro: yeniKadro }), 'Kanlı Eşik');
 assert.equal(oynaGece([true, false, true, false, false], { geceIndeks: 4, ikinciGece: true, kadro: yeniKadro }), 'Geçidin Yeni Hancısı');
 
-// 5. Kenney CC0 foley ses dosyaları mevcut
-for (const ses of ['book_flip_2.ogg', 'book_close.ogg', 'creak_1.ogg', 'door_open_1.ogg', 'door_close_1.ogg']) {
+// 5. Kenney & Ambient CC0 ses dosyaları mevcut
+for (const ses of ['book_flip_2.ogg', 'book_close.ogg', 'creak_1.ogg', 'door_open_1.ogg', 'door_close_1.ogg', 'ambient_wind.ogg', 'ambient_fire.ogg']) {
   assert.ok(fs.existsSync('assets/audio/' + ses), `Eksik CC0 ses dosyası: ${ses}`);
 }
+assert.ok(fs.existsSync('img/sahne/gece-kapisi/esik-kapi.webp'), 'Eksik eşik arka plan görseli');
 
 console.log('test-vendor-motorlar: OK (PixiJS v8, inkjs + Gece Kapisi 4 son, Rive v2.24, 13 game-icons, 5 Kenney CC0 foley)');

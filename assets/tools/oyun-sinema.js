@@ -1,6 +1,7 @@
 // Sinematik Oyun Modu (100dvh tam kadraj) + WebAudio sürekli ortam sesi & mikro foley.
 let ortamCtx = null;
 let ortamDugum = null;
+let ortamKayit = null;
 let gerilimDugum = null;
 let citirtiZaman = 0;
 let ortamTur = null;
@@ -46,6 +47,10 @@ function kahveGurultuTamponu(ctx, saniye = 4) {
 export function ortamDurdur() {
   clearTimeout(citirtiZaman);
   citirtiZaman = 0;
+  if (ortamKayit) {
+    try { ortamKayit.pause(); ortamKayit.currentTime = 0; } catch {}
+    ortamKayit = null;
+  }
   if (gerilimDugum) {
     const { gain, o1, o2, o3, lfo } = gerilimDugum;
     try {
@@ -74,6 +79,13 @@ export function ortamDurdur() {
 
 // Korku / yalan anında ortam sesini kısa süre tamamen keser (diegetic silence)
 export function ortamSessizlik(ms = 1200) {
+  if (ortamKayit) {
+    const eskiVol = ortamKayit.volume || 0.22;
+    try {
+      ortamKayit.volume = 0.001;
+      setTimeout(() => { if (ortamKayit) ortamKayit.volume = eskiVol; }, ms);
+    } catch {}
+  }
   if (!ortamDugum || !ortamCtx) return;
   try {
     const t = ortamCtx.currentTime;
@@ -351,6 +363,18 @@ export function ortamAyarla(acik, tur = 'mesale') {
     return;
   }
   ortamDurdur();
+  // Gerçek CC0 saha kaydı katmanı (ocak veya tipi rüzgârı)
+  if (typeof Audio !== 'undefined') {
+    try {
+      const dosya = (ortamTur === 'mesale' || ortamTur === 'safak') ? '../audio/ambient_fire.ogg' : '../audio/ambient_wind.ogg';
+      const a = new Audio(new URL(dosya, import.meta.url).href);
+      a.loop = true;
+      a.volume = (ortamTur === 'mesale' || ortamTur === 'safak') ? 0.22 : 0.18;
+      const p = a.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+      ortamKayit = a;
+    } catch {}
+  }
   const ctx = sesAc();
   if (!ctx) return;
   try {
