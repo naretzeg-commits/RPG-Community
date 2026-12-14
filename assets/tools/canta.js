@@ -201,7 +201,7 @@ function baslat() {
   function dugmeGuncelle(b) {
     let o; try { o = JSON.parse(b.dataset.canta); } catch { return; }
     const icinde = varMi(o.tur, o.id);
-    b.textContent = icinde ? 'Çantada ✓' : 'Çantaya ekle';
+    b.textContent = icinde ? '🛒 Çantada ✓' : '🛒 Çantaya ekle';
     b.setAttribute('aria-pressed', icinde ? 'true' : 'false');
     b.classList.toggle('btn--primary', icinde);
     b.classList.toggle('btn--secondary', !icinde);
