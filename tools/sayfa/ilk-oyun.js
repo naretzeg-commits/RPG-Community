@@ -1,3 +1,5 @@
+import { muhurKazan } from '../../assets/tools/oyun-muhru.js';
+import { konustur } from '../../assets/tools/oyun-sohbet.js';
 import { SENARYOLAR_DEMO, YETENEK_AD } from '../../assets/tools/ilk-oyun.js';
 import { atmosfer, atmosferiDurdur } from '../../assets/tools/oyun-hareket.js';
 import { ESERLER } from '../../assets/tools/sahne-sanati.js';
@@ -145,11 +147,11 @@ function kayitSil(id) {
   try { localStorage.removeItem(KAYIT_ONEK + id); } catch {}
 }
 
-function kesifSesi() {
+function kesifSesi(notalar = [520, 740]) {
   const ctx = sesBaglami();
   if (!ctx) return;
   try {
-    [520, 740].forEach((f, i) => {
+    notalar.forEach((f, i) => {
       const o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'sine';
       o.frequency.setValueAtTime(f, ctx.currentTime + i * 0.08);
@@ -436,6 +438,26 @@ function cizSahne() {
   </div>`;
 
   const arka = $('vn-sahne-kok');
+  if (masa) konustur(arka.querySelector('.vn-oyun-resmi'), resimId, {
+    kazanildi: Boolean(durum.bayraklar.sirMuhru),
+    ses: adim => kesifSesi([adim === 1 ? 330 : 415]),
+    hazirla() {
+      const esya = $('vn-canta').querySelector('[data-esya="sir-muhru"]');
+      if (!esya) return false;
+      esya.click();
+      return !esya.isConnected;
+    },
+    kazan() {
+      const yeni = muhurKazan(durum);
+      if (!yeni) return 'Bu mührü daha önce açtın.';
+      durum = yeni;
+      durumKaydet(durum);
+      $('vn-canta').outerHTML = cantaHtml();
+      $('io-gunluk-btn').textContent = 'Günlük (' + durum.gunluk.length + ')';
+      kesifSesi([494, 659, 831]);
+      return 'Çantana eklendi. +1 zar desteğini şimdi hazırla veya sonraya sakla.';
+    },
+  });
   atmosfer(arka.querySelector('.vn-oyun-resmi') || arka, eserId === 'kis-hani' ? 'mesale' : s.atmosfer);
   sahneGirisi();
   if (ilerledi) yeniKazanimlar();

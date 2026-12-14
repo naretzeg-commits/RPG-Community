@@ -1,5 +1,5 @@
 export const MACERA_GIRISLERI = {
-  'kis-hani': 'Çırak Yusuf odunluktan dönmedi. Rolünü seç, ipuçlarına dokun veya onları ortaya sürükle. 20’lik zarın ve yetenek bonusunla hedefi tuttur.',
+  'kis-hani': 'Çırak Yusuf odunluktan dönmedi. Rolünü seç. Hancıyla konuşup sırrını çöz veya bir nesneyi ortaya sürükleyip 20’lik zarını at.',
   'kayip-muhur': 'Lonca mührü çalındı. Kapılar kapanmadan sahte belgeyi bul. Bir role bürün, çarşıdaki ipuçlarına dokun, 20’lik zarını at.',
   'kizkalesi': 'Kıyıdaki fener söndü. Kayalıklarda bir gemi var. Rolünü seç, sise doğru açıl ve bir nesneye dokunarak 20’lik zarı at.',
   'bozkir': 'Bir kervan iz bırakmadan kayboldu. Gümüş nallar kime ait? Rolünü seç, izlere dokun ve 20’lik zarını at.',

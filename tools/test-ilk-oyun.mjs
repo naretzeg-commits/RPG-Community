@@ -1,3 +1,5 @@
+import { MUHURLER, muhurKazan, pulSirasi } from '../assets/tools/oyun-muhru.js';
+import { REPLIKLER } from '../assets/tools/oyun-replikleri.js';
 import { kararVer, esyaHazirla, belirleyiciBonus, sistemRolleri, avantajKaynaklari } from '../assets/tools/ilk-oyun-akis.js';
 import { sahneAnlatimi, kapanisMetni, zarHedefi, zarAciklamasi, sonucAyrintisi } from '../assets/tools/ilk-oyun-anlati.js';
 import assert from 'node:assert/strict';
@@ -18,6 +20,12 @@ import { zarlar } from '../assets/tools/oyun-zari.js';
 // Sahne, görsel ve seçeneklerin anahtarları birbiriyle uyumlu kalmalı.
 const pullar = readFileSync(new URL('../img/sahne/emanetler.svg', import.meta.url), 'utf8');
 const eserler = Object.values(ESERLER);
+for (const [id, replik] of Object.entries(REPLIKLER)) {
+  const [portre, ...satirlar] = replik;
+  assert.ok(Number.isInteger(portre) && existsSync(new URL('../img/sahne/konusma/' + portre + '.webp', import.meta.url)), id);
+  assert.ok([7, 9].includes(replik.length) && satirlar.every(s => s.trim()), id);
+  assert.equal(new Set(satirlar).size, satirlar.length, id);
+}
 assert.equal(new Set(eserler.map(e => e.gorsel)).size, eserler.length, 'Her karar sahnesinin ayrı bir resmi olmalı');
 assert.equal(new Set(eserler.map(e => e.kaynak)).size, eserler.length, 'Aynı eser ikinci adla kaydedilmemeli');
 for (const e of eserler) {
@@ -30,6 +38,8 @@ for (const [id, sen] of Object.entries(SENARYOLAR_DEMO)) {
     if (!s.secenekler?.length) continue;
     const yer = id + '/' + anahtar;
     assert.ok(ESERLER[anahtar === 'giris' ? id : yer], yer);
+    assert.ok(REPLIKLER[yer], yer);
+    if (anahtar === 'giris') assert.equal(REPLIKLER[yer].length, 9, yer);
     const { durum, nesneler } = SAHNE_HAMLELERI[id][anahtar];
     assert.ok(durum.trim().length && durum.length <= 145, yer);
     assert.equal(nesneler.length, s.secenekler.length, yer);
@@ -89,6 +99,32 @@ for (const [id, sen] of Object.entries(SENARYOLAR_DEMO)) {
   assert.ok(zarDal >= 10, `${id} en az 10 zar-sonucu dallanması içermeli (bulunan: ${zarDal})`);
   assert.ok(kritikDal >= 2, `${id} en az 2 sonrakiKritik içermeli (bulunan: ${kritikDal})`);
   assert.ok(felaketDal >= 2, `${id} en az 2 sonrakiFelaket içermeli (bulunan: ${felaketDal})`);
+}
+
+// Mühür yalnızca kendi sahnesinde doğar, saklanır ve ilk zarla birlikte bir kez harcanır.
+for (const [id, m] of Object.entries(MUHURLER)) {
+  assert.equal(REPLIKLER[id].length, 9);
+  assert.equal(new Set(pulSirasi(m)).size, 6);
+  assert.deepEqual(new Set(pulSirasi(m)), new Set(m.dizi));
+  assert.equal(m.iz.length, 3);
+  for (const simge of [...m.dizi, m.simge]) assert.ok(pullar.includes('<symbol id="' + simge + '"'), simge);
+}
+for (const sen of Object.values(SENARYOLAR_DEMO)) {
+  const bas = durumBaslat(sen, sistemRolleri(sen.sistem)[0]);
+  const kazanc = muhurKazan(bas);
+  assert.equal(kazanc.envanter.length, bas.envanter.length + 1);
+  assert.equal(muhurKazan(kazanc), null);
+  assert.equal(muhurKazan({ ...bas, sahneId:'bitis' }), null);
+  const hazir = esyaHazirla(durumYukle(durumSerilestir(kazanc), sen), 'sir-muhru').durum;
+  assert.equal(hazir.aktifBonus, 1);
+  assert.equal(muhurKazan(hazir), null);
+  const secim = sen.sahneler.giris.secenekler.find(o => !o.zarYok && secenekDurumu(hazir, o).acik);
+  const sonuc = kararVer(sen, hazir, secim);
+  assert.equal(sonuc.durum.aktifBonus, 0);
+  assert.equal(sonuc.zarSonuc.ekBonus, secenekDurumu(hazir, secim).otomatikBonus + 1);
+  const geri = geriAl(sonuc.durum).durum;
+  assert.equal(geri.aktifBonus, 1);
+  assert.equal(muhurKazan(geri), null);
 }
 
 // Durum makinesi uçtan uca akış: Kış Gecesi Hanı -> Ocakbaşı -> Çavdar Ekmeği -> Kiler -> Köprü -> Adak Sonu + Geri Al + Kayıt

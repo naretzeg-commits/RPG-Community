@@ -1,3 +1,5 @@
+import { MUHURLER, hatiraBul } from '../assets/tools/oyun-muhru.js';
+import { REPLIKLER, KARSILIK, ilkSoz } from '../assets/tools/oyun-replikleri.js';
 import { durumBaslat, secenekDurumu } from '../assets/tools/senaryo-motoru.js';
 import { sistemRolleri } from '../assets/tools/ilk-oyun-akis.js';
 import { SENARYOLAR_DEMO } from '../assets/tools/ilk-oyun.js';
@@ -16,6 +18,10 @@ import { hamleler } from '../assets/tools/oyun-masasi.js';
 const pullar = readFileSync(new URL('../img/sahne/emanetler.svg', import.meta.url), 'utf8');
 assert.equal(new Set(SORULAR.map(s => s.gorsel)).size, SORULAR.length);
 for (const q of SORULAR) {
+  assert.ok(REPLIKLER[q.id], q.id);
+  assert.equal(new Set(KARSILIK[q.id]).size, q.secenekler.length, q.id);
+  assert.ok(KARSILIK[q.id].every(s => s.trim()), q.id);
+  assert.equal(ilkSoz(q.id, () => undefined), REPLIKLER[q.id][2]);
   const nesneler = SORU_HAMLELERI[q.id];
   assert.equal(nesneler.length, q.secenekler.length, q.id);
   assert.ok(q.sanatci && q.sanatciUrl.startsWith('https://'), q.id);
@@ -198,6 +204,25 @@ for (let n = 0; n < 200; n++) {
     assert.equal(a[k], b[k], x.kod + ' / ' + y.kod + ' · ' + k);
   }
   assert.equal(uyumHesapla(x, kodCoz(x.kod)).etikUyumu, 100);
+}
+
+const emanetler = Object.values(MUHURLER).filter(m => m.donus);
+assert.equal(emanetler.length, 4);
+for (const [i, q] of SORULAR.entries()) {
+  const m = MUHURLER[q.id];
+  if (!m) continue;
+  assert.ok(SORULAR.findIndex(x => x.id === m.donus) > i);
+  assert.equal(hatiraBul(m.donus, []), undefined);
+  assert.equal(hatiraBul(m.donus, emanetler), m);
+}
+
+for (const id of ['gece-sarayi', 'dar-gecit-savasi', 'tuhaf-ev', 'kemik-bekci']) {
+  const sozler = [0, 1, 2, 3].map(yanit => ilkSoz(id, eski => {
+    const sira = SORULAR.findIndex(q => q.id === eski);
+    assert.ok(sira >= 0 && sira < SORULAR.findIndex(q => q.id === id));
+    return yanit;
+  }));
+  assert.equal(new Set(sozler).size, 4, id);
 }
 
 console.log(`kisilik-testi testleri geçti (12 sınıf, 24 alt sınıf, 9 yönelim, ${SORULAR.length} senaryo, 10.000 Monte Carlo dengeli)`);
