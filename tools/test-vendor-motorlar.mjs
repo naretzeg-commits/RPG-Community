@@ -60,8 +60,16 @@ while (story.canContinue) devam.push(story.Continue().trim());
 assert.ok(devam.some((s) => s.includes('soğuk anahtarı')));
 assert.ok(devam.some((s) => s.includes('Güven: 1')));
 
-// 4. Gece Kapısı (inkjs) 4 kapı ve 4 son uçtan uca oynanabilir
-const { GECE_KAPISI_INK } = await import('../assets/tools/gece-kapisi-ink.js');
+// 4. Gece Kapısı (inkjs) 4 kapı, 4 son ve 4 belge/çelişki uçtan uca doğrulanır
+const { GECE_KAPISI_INK, GECE_KAPISI_BELGELER } = await import('../assets/tools/gece-kapisi-ink.js');
+for (const v of [1, 2, 3, 4]) {
+  const b = GECE_KAPISI_BELGELER[v];
+  assert.ok(b && b.baslik && b.celiskiButon && b.celiskiSonuc, `Eksik belge: vakit ${v}`);
+  assert.ok(b.satirlar.some((s) => s.celiski === true), `Çelişki/kanıt satırı yok: vakit ${v}`);
+}
+const sinemaMod = await import('../assets/tools/oyun-sinema.js');
+assert.equal(typeof sinemaMod.konusmaSesCal, 'function');
+assert.equal(typeof sinemaMod.gerilimAyarla, 'function');
 function oynaGece(kararlar) {
   const st = new inkjs.Compiler(GECE_KAPISI_INK).Compile();
   const etiketler = [];

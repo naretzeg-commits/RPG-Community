@@ -281,3 +281,68 @@ Kapı neredeyse menteşesinden sökülecek gibi vuruldu. Aralıktaki iri yarı a
 }
 -> END
 `;
+
+// Papers, Please × Case of the Golden Idol: kapı aralığından uzatılan fiziksel belgeler,
+// tıklanabilir ipucu satırları, çelişki eşleştirme ve Pentiment karakter ses/yazı profilleri.
+export const GECE_KAPISI_BELGELER = {
+  1: {
+    karakter: 'selim',
+    gerilim: 0.32,
+    baslik: 'Mühürlü Lonca Tezkeresi',
+    alt: 'Kervan Kâtibi Selim · Kapı aralığından uzatıldı',
+    satirlar: [
+      { id: 's1', metin: 'Taşıyıcı: Kervan Kâtibi Selim — Kuzey Geçidi Kolu.', celiski: false },
+      { id: 's2', metin: 'Teslim mührü: KIRIK · Üstüne taze kırmızı balmumu damlatılmış.', celiski: true },
+      { id: 's3', metin: 'Güzergâh: Kış bastırmadan önce defterin loncaya iadesi zorunludur.', celiski: false },
+    ],
+    celiskiButon: 'Çelişkiyi Yüzüne Vur: "Mühür kırık, kaçıyorsun!"',
+    celiskiSonuc: 'Selim kekeledi, omuzları düştü: "Tamam! Defterde benim adım vardı, borcumu sildim... Ama yemin ederim insanım, ellerim donuyor!"',
+    icSes: 'ŞÜPHE [Başarılı]: Hırsız olduğu kesinleşti. Ama korkusu ve teri sahici — insan işi bir yalan.',
+    korku: false,
+  },
+  2: {
+    karakter: 'zubeyde',
+    gerilim: 0.72,
+    baslik: 'Aşağı Köy Doğum Defteri',
+    alt: 'Ebe Zübeyde · Şalının kıvrımından çıktı, kâğıt kupkuru',
+    satirlar: [
+      { id: 'z1', metin: 'Kayıt: Aşağı Köy Ebelik Defteri — Kış Dönemi.', celiski: false },
+      { id: 'z2', metin: 'Son mühürlü doğum tarihi: 3 yıl önce. Köy iki kış önce boşaltıldı.', celiski: true },
+      { id: 'z3', metin: 'Sayfa kenarları hiç ıslanmamış; dışarıdaki tipiden tek damla yok.', celiski: false },
+    ],
+    celiskiButon: 'Çelişkiyi Yüzüne Vur: "Aşağı köyde iki yıldır kimse yaşamıyor!"',
+    celiskiSonuc: 'Zübeyde’nin gülümsemesi bir an bile titremese de göz bebekleri büyüdü. Sesi bir oktav kaydı: "Öyle mi... Demek kâğıdı yanlış yıldan ödünç almışım."',
+    icSes: 'ESKİ BİLGİ [Başarılı]: Çelişkiyi yakaladın. Karşındaki şey insan değil — bir kopya.',
+    korku: true,
+  },
+  3: {
+    karakter: 'bekir',
+    gerilim: 0.58,
+    baslik: 'Yırtık Karakol Nöbet Pusulası',
+    alt: 'Avcı Bekir · Kan lekeli, kenarı barut isli',
+    satirlar: [
+      { id: 'b1', metin: 'Nöbetçi: Avcı Bekir — Geçit Karakolu, 14. Kış Gecesi.', celiski: false },
+      { id: 'b2', metin: 'Uyarı: Geçitteki izler kurt değil, iki ayaklı. Ateş etmeden yaklaştırmayın.', celiski: true },
+      { id: 'b3', metin: 'Kâğıdın köşesindeki kan lekesi hâlâ ılık ve koyu kırmızı.', celiski: false },
+    ],
+    celiskiButon: 'Kanıtı Deftere İşle: "Pusula sözünü doğruluyor"',
+    celiskiSonuc: 'Bekir başını salladı, nefesi buhar oldu: "Ben sana yalan söylemiyorum! Arkamdakiler az sonra bu kapıya da gelecek!"',
+    icSes: 'İÇGÜDÜ [Başarılı]: Belgeyle sözü birebir tutuyor. Silahlı ama gerçekten insan.',
+    korku: false,
+  },
+  4: {
+    karakter: 'yusuf',
+    gerilim: 0.92,
+    baslik: 'Hancının Kiler Anahtarı & Kömür Notu',
+    alt: 'Kapı altından itildi · Hancının el yazısı',
+    satirlar: [
+      { id: 'y1', metin: 'Anahtar halkası buz gibi — ama üzerinde hiç parmak izi buğusu yok.', celiski: false },
+      { id: 'y2', metin: 'Hancının notu: "Yusuf’u iki gün önce kasabaya tuz almaya yolladım. Odunluğa kendim iniyorum."', celiski: true },
+      { id: 'y3', metin: 'Kâğıdın altında uzun, tırnak benzeri üç paralel çizik var.', celiski: false },
+    ],
+    celiskiButon: 'Çelişkiyi Yüzüne Vur: "Yusuf iki gün önce kasabaya gitti!"',
+    celiskiSonuc: 'Kapının dışındaki ıslık bıçak gibi kesildi. Çocuk sesi bir saniye içinde hancının kalın sesiyle üst üste bindi: "Kapıyı... açar mısın... usta..."',
+    icSes: 'ŞÜPHE [Başarılı]: Kesin kanıt. Eşikten içeri alırsan şafağı göremezsin.',
+    korku: true,
+  },
+};

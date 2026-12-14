@@ -1,5 +1,5 @@
-// PixiJS v8 (MIT) WebGL2 2.5D Sahne & Parçacık / Dinamik Işık Motoru.
-// assets/vendor/pixi.min.mjs üzerinden gerçek GPU hızlandırmalı katman kurar.
+// PixiJS v8 (MIT) WebGL2 2.5D Sahne, Sobel Normal-Map 2D Kandil Işığı,
+// Sis Dalgalanması, Korku RGB Bozulma Shader'ı ve Parçacık Motoru.
 
 let pixiModPromise = null;
 
@@ -8,7 +8,113 @@ async function pixiAl(kok = '../../') {
   return pixiModPromise;
 }
 
-export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../' } = {}) {
+const VERTEX_GLSL = `
+in vec2 aPosition;
+out vec2 vTextureCoord;
+
+uniform vec4 uInputSize;
+uniform vec4 uOutputFrame;
+uniform vec4 uOutputTexture;
+
+vec4 filterVertexPosition(void) {
+  vec2 position = aPosition * uOutputFrame.zw + uOutputFrame.xy;
+  position.x = position.x * (2.0 / uOutputTexture.x) - 1.0;
+  position.y = position.y * (2.0 * uOutputTexture.z / uOutputTexture.y) - uOutputTexture.z;
+  return vec4(position, 0.0, 1.0);
+}
+
+vec2 filterTextureCoord(void) {
+  return aPosition * (uOutputFrame.zw * uInputSize.zw);
+}
+
+void main(void) {
+  gl_Position = filterVertexPosition();
+  vTextureCoord = filterTextureCoord();
+}
+`;
+
+// 3x3 Sobel prosedürel normal-map + 2D dinamik kandil ışığı + hafif ısı/sis dalgalanması + korku RGB kırılması
+const KANDIL_FRAG_GLSL = `
+precision highp float;
+
+in vec2 vTextureCoord;
+out vec4 finalColor;
+
+uniform sampler2D uTexture;
+uniform vec2 uLightPos;
+uniform vec3 uLightColor;
+uniform vec2 uResolution;
+uniform float uTime;
+uniform float uFlicker;
+uniform float uChromatic;
+uniform float uFogWave;
+
+float luma(vec2 uv) {
+  vec3 c = texture(uTexture, uv).rgb;
+  return dot(c, vec3(0.299, 0.587, 0.114));
+}
+
+void main(void) {
+  // 1. Yavaş ısı / sis dalgalanması
+  vec2 wave = vec2(
+    sin(vTextureCoord.y * 14.0 + uTime * 1.1) * uFogWave,
+    cos(vTextureCoord.x * 11.0 + uTime * 0.85) * uFogWave * 0.7
+  );
+  vec2 uv = clamp(vTextureCoord + wave, 0.002, 0.998);
+
+  // 2. 3x3 Sobel filtresiyle anlık normal-map (ek dosya gerektirmez)
+  vec2 px = 1.5 / max(uResolution, vec2(320.0, 200.0));
+  float tl = luma(uv + vec2(-px.x, -px.y));
+  float t  = luma(uv + vec2( 0.0,  -px.y));
+  float tr = luma(uv + vec2( px.x, -px.y));
+  float l  = luma(uv + vec2(-px.x,  0.0));
+  float r  = luma(uv + vec2( px.x,  0.0));
+  float bl = luma(uv + vec2(-px.x,  px.y));
+  float b  = luma(uv + vec2( 0.0,   px.y));
+  float br = luma(uv + vec2( px.x,  px.y));
+
+  float dX = (tr + 2.0 * r + br) - (tl + 2.0 * l + bl);
+  float dY = (bl + 2.0 * b + br) - (tl + 2.0 * t + tr);
+  vec3 normal = normalize(vec3(-dX * 2.8, -dY * 2.8, 1.0));
+
+  // 3. Yalan / korku anında mikro RGB chromatic aberration
+  vec2 ca = vec2(uChromatic, uChromatic * 0.35);
+  float cr = texture(uTexture, clamp(uv + ca, 0.001, 0.999)).r;
+  float cg = texture(uTexture, uv).g;
+  float cb = texture(uTexture, clamp(uv - ca, 0.001, 0.999)).b;
+  vec4 base = vec4(cr, cg, cb, texture(uTexture, uv).a);
+
+  // 4. 2D Lambertian kandil ışığı + mesafe sönümü
+  vec2 aspect = vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
+  vec3 lightVec = vec3((uLightPos - uv) * aspect, 0.28);
+  float dist = length(lightVec);
+  vec3 L = normalize(lightVec);
+  float diff = max(dot(normal, L), 0.0);
+  float atten = 1.0 / (1.0 + 1.55 * dist + 2.4 * dist * dist);
+
+  vec3 ambient = base.rgb * vec3(0.32, 0.30, 0.34);
+  vec3 diffuse = base.rgb * uLightColor * (0.45 + 1.35 * diff) * atten * uFlicker;
+  vec3 col = ambient + diffuse;
+
+  // Kenar vinyeti (korku anında hafifçe daralır)
+  float edge = length((uv - 0.5) * vec2(1.25, 1.15));
+  float vig = smoothstep(0.95 - uChromatic * 14.0, 0.32, edge);
+  col *= (0.42 + 0.58 * vig);
+
+  finalColor = vec4(col, base.a);
+}
+`;
+
+function coverYerlestir(sprite, w, h) {
+  const tw = sprite.texture?.width || 1;
+  const th = sprite.texture?.height || 1;
+  const olcek = Math.max(w / tw, h / th) * 1.04;
+  sprite.scale.set(olcek);
+  sprite.x = w * 0.5;
+  sprite.y = h * 0.5;
+}
+
+export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../', shaderBg = false } = {}) {
   if (!alan?.clientWidth) return null;
   if (document.documentElement.classList.contains('az-hareket') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return null;
@@ -42,19 +148,72 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../' } = {}) {
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;';
   alan.append(canvas);
 
+  const sicak = tur === 'mesale' || tur === 'kar' || tur === 'safak';
+
+  // 0. İsteğe bağlı: Arka plan tablosuna Sobel normal-map + 2D kandil + korku RGB GLSL shader
+  let bgSprite = null;
+  let kandilFiltre = null;
+  let shaderAktif = false;
+  if (shaderBg && PIXI.Filter && PIXI.GlProgram) {
+    const bgImg = alan.querySelector('img');
+    if (bgImg) {
+      try {
+        if (!bgImg.complete) {
+          await new Promise((res) => {
+            bgImg.addEventListener('load', res, { once: true });
+            bgImg.addEventListener('error', res, { once: true });
+            setTimeout(res, 1500);
+          });
+        }
+        if (bgImg.naturalWidth > 0) {
+          const bgTex = PIXI.Texture.from(bgImg);
+          bgSprite = new PIXI.Sprite(bgTex);
+          bgSprite.anchor.set(0.5);
+          coverYerlestir(bgSprite, app.screen.width, app.screen.height);
+
+          kandilFiltre = new PIXI.Filter({
+            glProgram: new PIXI.GlProgram({
+              vertex: VERTEX_GLSL,
+              fragment: KANDIL_FRAG_GLSL,
+            }),
+            resources: {
+              kandilUniforms: {
+                uLightPos: { value: new Float32Array([0.5, 0.48]), type: 'vec2<f32>' },
+                uLightColor: {
+                  value: new Float32Array(sicak ? [1.28, 0.86, 0.52] : [0.76, 0.92, 1.06]),
+                  type: 'vec3<f32>',
+                },
+                uResolution: { value: new Float32Array([app.screen.width, app.screen.height]), type: 'vec2<f32>' },
+                uTime: { value: 0, type: 'f32' },
+                uFlicker: { value: 1.0, type: 'f32' },
+                uChromatic: { value: 0.0, type: 'f32' },
+                uFogWave: { value: tur === 'sis' ? 0.0038 : 0.0014, type: 'f32' },
+              },
+            },
+          });
+          bgSprite.filters = [kandilFiltre];
+          app.stage.addChild(bgSprite);
+          shaderAktif = true;
+        }
+      } catch {
+        bgSprite = null;
+        kandilFiltre = null;
+      }
+    }
+  }
+
   // 1. Dinamik GPU radyal ışık dokusu (titreyen ocak / fener ışığı)
   const isikCanvas = document.createElement('canvas');
   isikCanvas.width = 256; isikCanvas.height = 256;
   const ic = isikCanvas.getContext('2d');
-  const sicak = tur === 'mesale' || tur === 'kar' || tur === 'safak';
   const g = ic.createRadialGradient(128, 128, 4, 128, 128, 128);
   if (sicak) {
-    g.addColorStop(0, 'rgba(255, 178, 92, 0.42)');
-    g.addColorStop(0.42, 'rgba(196, 98, 42, 0.14)');
+    g.addColorStop(0, 'rgba(255, 178, 92, 0.36)');
+    g.addColorStop(0.42, 'rgba(196, 98, 42, 0.12)');
     g.addColorStop(1, 'rgba(0, 0, 0, 0)');
   } else {
-    g.addColorStop(0, 'rgba(176, 212, 232, 0.28)');
-    g.addColorStop(0.45, 'rgba(92, 134, 162, 0.10)');
+    g.addColorStop(0, 'rgba(176, 212, 232, 0.24)');
+    g.addColorStop(0.45, 'rgba(92, 134, 162, 0.08)');
     g.addColorStop(1, 'rgba(0, 0, 0, 0)');
   }
   ic.fillStyle = g;
@@ -116,8 +275,9 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../' } = {}) {
     return { sp, d, faz: Math.random() * Math.PI * 2 };
   });
 
-  // 3. Yumuşak 2.5D fare paralaksı
+  // 3. Yumuşak 2.5D fare paralaksı + kandil takibi
   let hx = 0, hy = 0, cx = 0, cy = 0;
+  let hedefKorku = 0, anlikKorku = 0;
   const onMove = (e) => {
     if (e.pointerType && e.pointerType !== 'mouse') return;
     const r = alan.getBoundingClientRect();
@@ -137,16 +297,28 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../' } = {}) {
     t += dt;
     cx += (hx - cx) * Math.min(1, dt * 4.5);
     cy += (hy - cy) * Math.min(1, dt * 4.5);
+    anlikKorku += (hedefKorku - anlikKorku) * Math.min(1, dt * 10);
     alan.style.setProperty('--px', (cx * -11).toFixed(2) + 'px');
     alan.style.setProperty('--py', (cy * -7).toFixed(2) + 'px');
 
     const w = app.screen.width, h = app.screen.height;
     const tit = 0.86 + 0.08 * Math.sin(t * 7.1) + 0.06 * Math.sin(t * 16.3 + 1.1);
-    isik.x = w * (kor ? 0.52 : 0.46) + Math.sin(t * 0.8) * 14 - cx * 20;
-    isik.y = h * (kor ? 0.62 : 0.38) + Math.cos(t * 0.9) * 9 - cy * 12;
+    isik.x = w * (kor ? 0.52 : 0.46) + Math.sin(t * 0.8) * 14 + cx * w * 0.18;
+    isik.y = h * (kor ? 0.62 : 0.38) + Math.cos(t * 0.9) * 9 + cy * h * 0.15;
     const isikScale = (Math.max(w, h) / 220) * (0.94 + 0.08 * tit);
     isik.scale.set(isikScale);
-    isik.alpha = 0.72 * tit;
+    isik.alpha = (shaderAktif ? 0.45 : 0.72) * tit;
+
+    if (kandilFiltre && bgSprite) {
+      const u = kandilFiltre.resources.kandilUniforms.uniforms;
+      u.uTime = t;
+      u.uFlicker = 0.88 + 0.22 * tit;
+      u.uLightPos[0] = Math.max(0.05, Math.min(0.95, 0.5 + cx * 0.32 + Math.sin(t * 0.9) * 0.03));
+      u.uLightPos[1] = Math.max(0.05, Math.min(0.95, 0.48 + cy * 0.28 + Math.cos(t * 0.8) * 0.025));
+      u.uChromatic = anlikKorku * 0.011;
+      bgSprite.x = w * 0.5 - cx * 10;
+      bgSprite.y = h * 0.5 - cy * 6;
+    }
 
     for (const p of parcalar) {
       const sal = Math.sin(t * (kor ? 2.5 : 1.6) + p.faz);
@@ -162,19 +334,32 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../' } = {}) {
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => {
     if (!alan.clientWidth || !alan.clientHeight) return;
     app.renderer.resize(alan.clientWidth, alan.clientHeight);
+    if (bgSprite && kandilFiltre) {
+      coverYerlestir(bgSprite, app.screen.width, app.screen.height);
+      const u = kandilFiltre.resources.kandilUniforms.uniforms;
+      u.uResolution[0] = app.screen.width;
+      u.uResolution[1] = app.screen.height;
+    }
   }) : null;
   ro?.observe(alan);
 
+  let korkuTimer = 0;
   return {
-    durum: 'webgl',
+    durum: shaderAktif ? 'webgl-shader' : 'webgl',
+    korkuDarbesi(siddet = 1, ms = 240) {
+      hedefKorku = Math.max(0, Math.min(1.5, siddet));
+      clearTimeout(korkuTimer);
+      korkuTimer = setTimeout(() => { hedefKorku = 0; }, ms);
+    },
     temizle() {
+      clearTimeout(korkuTimer);
       ro?.disconnect();
       alan.removeEventListener('pointermove', onMove);
       alan.removeEventListener('pointerleave', onLeave);
       alan.classList.remove('atmosfer-canli');
       alan.style.removeProperty('--px');
       alan.style.removeProperty('--py');
-      try { app.destroy(true, { children: true, texture: true }); } catch {}
+      try { app.destroy(true, { children: true, texture: false }); } catch {}
     },
   };
 }

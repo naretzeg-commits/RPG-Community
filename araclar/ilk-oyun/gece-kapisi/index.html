@@ -194,6 +194,51 @@
   }
   .gk-surgu-kol.surukleniyor { transition: none; border-color: #ffe3a8; }
 
+  /* Pentiment: karaktere göre yazı karakteri ve ritmi */
+  .gk-tur p.tip-selim { font-style: italic; letter-spacing: .01em; color: #f2e8d6; }
+  .gk-tur p.tip-zubeyde { letter-spacing: .035em; color: #dcd5cc; }
+  .gk-tur p.tip-bekir { font-weight: 600; color: #f0dfc8; }
+  .gk-tur p.tip-yusuf { font-style: italic; color: #d8cfc4; text-shadow: 0.6px 0 rgba(196,62,62,.32); }
+
+  /* Papers Please × Golden Idol: fiziksel belge inceleme & çelişki yakalama */
+  .gk-belge-wrap { margin-bottom: 10px; }
+  .gk-belge-btn {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 11px; border-radius: 3px; cursor: pointer;
+    border: 1px solid rgba(200,168,114,.32); background: rgba(24,20,16,.92);
+    color: #e4cfa6; font: 600 11.5px/1.2 var(--font-mono, monospace); letter-spacing: .04em;
+    transition: border-color .15s, background .15s;
+  }
+  .gk-belge-btn:hover { border-color: #c8a872; background: rgba(34,27,20,.96); }
+  .gk-belge-kutu {
+    margin-top: 6px; padding: 11px 13px; border-radius: 3px;
+    border: 1px solid rgba(200,168,114,.34);
+    background: linear-gradient(180deg, #1b1713, #14110e);
+    box-shadow: inset 0 0 24px rgba(0,0,0,.45);
+  }
+  .gk-belge-kutu[hidden] { display: none; }
+  .gk-belge-baslik { font: 700 12px/1.2 var(--font-mono, monospace); color: #c8a872; letter-spacing: .05em; text-transform: uppercase; }
+  .gk-belge-alt { font: 400 11.5px/1.3 "Newsreader", Georgia, serif; font-style: italic; color: #9d907e; margin: 2px 0 8px; }
+  .gk-belge-satir {
+    display: block; width: 100%; text-align: left; padding: 6px 8px; margin: 3px 0;
+    border: 1px dashed rgba(200,168,114,.16); border-radius: 2px; background: rgba(0,0,0,.18);
+    color: #e6dccb; font: 400 13.5px/1.45 "Newsreader", Georgia, serif; cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .gk-belge-satir:hover { border-color: rgba(200,168,114,.5); background: rgba(200,168,114,.07); }
+  .gk-belge-satir.yakalandi {
+    border-style: solid; border-color: #c25555; background: rgba(156,43,46,.16); color: #f6e7dc;
+  }
+  .gk-belge-satir.temiz { opacity: .65; border-style: solid; border-color: rgba(200,168,114,.22); }
+  .gk-celiski-btn {
+    margin-top: 8px; width: 100%; padding: 8px 11px; border-radius: 3px; cursor: pointer;
+    border: 1px solid #c25555; background: rgba(122,34,38,.36); color: #f7dfd4;
+    font: 600 12px/1.3 var(--font-mono, monospace); text-align: left;
+    transition: background .15s, border-color .15s;
+  }
+  .gk-celiski-btn:hover { background: rgba(156,43,46,.52); border-color: #e68a8a; }
+  .gk-celiski-not { margin-top: 6px; font: 400 11.5px/1.35 var(--font-mono, monospace); color: #9d907e; }
+
   @media (max-width: 860px) {
     .gk-sahne-grid { grid-template-columns: 1fr; height: auto; min-height: calc(100dvh - 52px); }
     .gk-sol { min-height: 270px; border-right: 0; border-bottom: 1px solid rgba(200,168,114,.2); }
@@ -240,6 +285,7 @@
       <h1 class="gk-baslik" id="gk-baslik">Gece Kapısı · Giriş</h1>
       <div class="gk-defter" id="gk-defter" aria-live="polite"></div>
       <div class="gk-alt-kontroller">
+        <div class="gk-belge-wrap" id="gk-belge-alan" hidden></div>
         <div class="gk-secimler" id="gk-secimler" role="group" aria-label="İnceleme ve kararlar"></div>
         <div id="gk-surgu-alan"></div>
       </div>
@@ -247,10 +293,10 @@
   </section>
 </main>
 <script type="module">
-import { GECE_KAPISI_INK } from '../../../assets/tools/gece-kapisi-ink.js';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER } from '../../../assets/tools/gece-kapisi-ink.js';
 import { inkOykusuBaslat } from '../../../assets/tools/oyun-ink.js';
 import { pixiSahneKur } from '../../../assets/tools/oyun-pixi.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, foleyCal, sinemaSars } from '../../../assets/tools/oyun-sinema.js';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, konusmaSesCal, gerilimAyarla, foleyCal, sinemaSars } from '../../../assets/tools/oyun-sinema.js';
 
 const $ = (id) => document.getElementById(id);
 const SES_RENK = { 'ŞÜPHE': '#8aa4b8', 'İÇGÜDÜ': '#c26b5c', 'VİCDAN': '#8fa88b', 'ESKİ BİLGİ': '#c8a872' };
@@ -262,6 +308,9 @@ let pixiOrnek = null;
 let sesAcik = true;
 let sonAtmosfer = 'mesale';
 let aktifYazici = null;
+let aktifKarakter = 'anlatici';
+let sonGerilim = 0.15;
+const cozulmusBelgeler = new Set();
 
 function odakSifirla() {
   $('gk-sol').classList.remove('gk-odak');
@@ -314,9 +363,11 @@ function metinNode(satir) {
   return p;
 }
 
-function ritimliYaz(p, tamMetin) {
+function ritimliYaz(p, tamMetin, karakter = 'anlatici', bozuk = false) {
   if (azHareket() || tamMetin.includes('~~')) {
-    p.replaceWith(metinNode(tamMetin));
+    const node = metinNode(tamMetin);
+    if (p.className) node.className = p.className;
+    p.replaceWith(node);
     return;
   }
   let i = 0;
@@ -333,18 +384,124 @@ function ritimliYaz(p, tamMetin) {
     if (i >= tamMetin.length) { tamamla(); return; }
     p.textContent = tamMetin.slice(0, i);
     const sonKarakter = tamMetin[i - 1];
-    const gecikme = (sonKarakter === '.' || sonKarakter === '—' || sonKarakter === '…') ? 160 : 18;
+    konusmaSesCal(karakter, sonKarakter, sesAcik, bozuk);
+    const gecikme = (sonKarakter === '.' || sonKarakter === '—' || sonKarakter === '…') ? 160 : 20;
     setTimeout(adim, gecikme);
   };
   adim();
 }
 
+function icSesKutusu(govde) {
+  const m = govde.match(/^([^:]+):(.*)$/);
+  const div = document.createElement('div');
+  div.className = 'gk-ses';
+  const ad = m ? m[1].trim() : 'İÇ SES';
+  const anahtar = Object.keys(SES_RENK).find((k) => ad.startsWith(k));
+  div.style.setProperty('--ses-r', SES_RENK[anahtar] || '#c8a872');
+  const b = document.createElement('b');
+  b.textContent = ad;
+  div.append(b, document.createTextNode(m ? ' — ' + m[2].trim() : govde));
+  icSesStereoTon(SES_PAN[anahtar] ?? 0, sesAcik);
+  return div;
+}
+
+function belgeAlaniCiz(vakit, goster) {
+  const alan = $('gk-belge-alan');
+  alan.replaceChildren();
+  const belge = goster ? GECE_KAPISI_BELGELER[vakit] : null;
+  if (!belge || cozulmusBelgeler.has(vakit)) {
+    alan.hidden = true;
+    return;
+  }
+  alan.hidden = false;
+  const acBtn = document.createElement('button');
+  acBtn.type = 'button';
+  acBtn.className = 'gk-belge-btn';
+  acBtn.innerHTML = `<span>Belge: ${belge.baslik}</span><span>İncele ▾</span>`;
+
+  const kutu = document.createElement('div');
+  kutu.className = 'gk-belge-kutu';
+  kutu.hidden = true;
+
+  const bas = document.createElement('div');
+  bas.className = 'gk-belge-baslik';
+  bas.textContent = belge.baslik;
+  const alt = document.createElement('div');
+  alt.className = 'gk-belge-alt';
+  alt.textContent = belge.alt;
+  const not = document.createElement('div');
+  not.className = 'gk-celiski-not';
+  not.textContent = 'Şüpheli gördüğün satıra dokun.';
+  kutu.append(bas, alt);
+
+  let celiskiBtn = null;
+  for (const s of belge.satirlar) {
+    const sb = document.createElement('button');
+    sb.type = 'button';
+    sb.className = 'gk-belge-satir';
+    sb.textContent = s.metin;
+    sb.onclick = () => {
+      foleyCal('secim', sesAcik, '../../../');
+      if (s.celiski) {
+        sb.classList.add('yakalandi');
+        not.textContent = 'Kanıt işaretlendi.';
+        if (!celiskiBtn) {
+          celiskiBtn = document.createElement('button');
+          celiskiBtn.type = 'button';
+          celiskiBtn.className = 'gk-celiski-btn';
+          celiskiBtn.textContent = belge.celiskiButon;
+          celiskiBtn.onclick = () => {
+            cozulmusBelgeler.add(vakit);
+            alan.hidden = true;
+            foleyCal(belge.korku ? 'darbe' : 'secim', sesAcik, '../../../');
+            if (belge.korku) {
+              if (sesAcik) ortamSessizlik(1300);
+              pixiOrnek?.korkuDarbesi(1.25, 290);
+              sinemaSars($('gk-sol'));
+              sonGerilim = 0.96;
+              gerilimAyarla(sonGerilim, sesAcik);
+            }
+            const defter = $('gk-defter');
+            const tur = document.createElement('div');
+            tur.className = 'gk-tur';
+            const p = document.createElement('p');
+            p.className = `tip-${belge.karakter}`;
+            tur.append(p);
+            tur.append(icSesKutusu(belge.icSes));
+            defter.append(tur);
+            ritimliYaz(p, belge.celiskiSonuc, belge.karakter, belge.korku);
+            defter.scrollTop = defter.scrollHeight;
+          };
+          kutu.append(celiskiBtn);
+        }
+      } else {
+        sb.classList.add('temiz');
+        not.textContent = 'Bu satırda doğrudan bir çelişki yok — diğer satırlara bak.';
+      }
+    };
+    kutu.append(sb);
+  }
+  kutu.append(not);
+
+  acBtn.onclick = () => {
+    kutu.hidden = !kutu.hidden;
+    acBtn.lastElementChild.textContent = kutu.hidden ? 'İncele ▾' : 'Kapat ▴';
+    foleyCal('secim', sesAcik, '../../../');
+  };
+  alan.append(acBtn, kutu);
+}
+
 async function atmosferYenile(tur) {
   sonAtmosfer = tur || 'kar';
   pixiOrnek?.temizle();
-  pixiOrnek = await pixiSahneKur($('gk-sol'), { tur: sonAtmosfer, kok: '../../../' });
-  $('gk-motor').textContent = pixiOrnek ? 'inkjs · PixiJS WebGL · Kenney CC0' : 'inkjs · Canvas 2D';
-  if (sesAcik) ortamAyarla(true, sonAtmosfer);
+  pixiOrnek = await pixiSahneKur($('gk-sol'), { tur: sonAtmosfer, kok: '../../../', shaderBg: true });
+  $('gk-motor').textContent = pixiOrnek?.durum === 'webgl-shader'
+    ? 'inkjs · PixiJS GLSL Kandil · Kenney CC0'
+    : pixiOrnek ? 'inkjs · PixiJS WebGL · Kenney CC0' : 'inkjs · Canvas 2D';
+  if (sesAcik) {
+    ortamAyarla(true, sonAtmosfer);
+    gerilimAyarla(sonGerilim, true);
+  }
 }
 
 function surguKur(alSecim, kilitleSecim) {
@@ -444,30 +601,41 @@ function sahneCiz(adim) {
     while (defter.children.length > 1) defter.firstElementChild.remove();
   }
 
+  const vakit = Number(oyun?.story?.variablesState?.['vakit']) || 1;
+  const belgeVeri = GECE_KAPISI_BELGELER[vakit];
+  if (yeniKapi && belgeVeri && !adim.bitti) {
+    aktifKarakter = belgeVeri.karakter;
+    sonGerilim = belgeVeri.gerilim;
+    gerilimAyarla(sonGerilim, sesAcik);
+  } else if (adim.bitti) {
+    aktifKarakter = 'anlatici';
+    sonGerilim = 0.08;
+    gerilimAyarla(sonGerilim, sesAcik);
+  }
+
   let yalanVar = false;
   adim.satirlar.forEach((s, idx) => {
     if (s.includes('~~')) yalanVar = true;
+    const diyalog = s.trim().startsWith('"') || s.includes('~~');
     const p = document.createElement('p');
+    if (diyalog && aktifKarakter !== 'anlatici') p.className = `tip-${aktifKarakter}`;
     turEl.append(p);
-    if (idx === adim.satirlar.length - 1) ritimliYaz(p, s);
-    else p.replaceWith(metinNode(s));
+    if (idx === adim.satirlar.length - 1) {
+      ritimliYaz(p, s, diyalog ? aktifKarakter : 'anlatici', Boolean(belgeVeri?.korku && diyalog));
+    } else {
+      const node = metinNode(s);
+      if (p.className) node.className = p.className;
+      p.replaceWith(node);
+    }
   });
-  if (yalanVar && sesAcik) ortamSessizlik(1200);
+  if (yalanVar) {
+    if (sesAcik) ortamSessizlik(1200);
+    pixiOrnek?.korkuDarbesi(0.9, 240);
+  }
 
   for (const tag of adim.etiketler) {
     if (!tag.startsWith('SES:')) continue;
-    const govde = tag.slice(4).trim();
-    const m = govde.match(/^([^:]+):(.*)$/);
-    const div = document.createElement('div');
-    div.className = 'gk-ses';
-    const ad = m ? m[1].trim() : 'İÇ SES';
-    const anahtar = Object.keys(SES_RENK).find((k) => ad.startsWith(k));
-    div.style.setProperty('--ses-r', SES_RENK[anahtar] || '#c8a872');
-    const b = document.createElement('b');
-    b.textContent = ad;
-    div.append(b, document.createTextNode(m ? ' — ' + m[2].trim() : govde));
-    turEl.append(div);
-    icSesStereoTon(SES_PAN[anahtar] ?? 0, sesAcik);
+    turEl.append(icSesKutusu(tag.slice(4).trim()));
   }
 
   defter.append(turEl);
@@ -475,6 +643,7 @@ function sahneCiz(adim) {
   diegeticHudCiz();
 
   if (adim.bitti) {
+    belgeAlaniCiz(vakit, false);
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'gk-sec';
@@ -484,6 +653,7 @@ function sahneCiz(adim) {
   } else {
     const alSecim = adim.secimler.find((c) => c.metin.includes('içeri al'));
     const kilitleSecim = adim.secimler.find((c) => c.metin.includes('kilitle') || c.metin.includes('Kilitle'));
+    belgeAlaniCiz(vakit, Boolean(alSecim && kilitleSecim));
     const normalSecimler = (alSecim && kilitleSecim)
       ? adim.secimler.filter((c) => c !== alSecim && c !== kilitleSecim)
       : adim.secimler;
@@ -511,6 +681,9 @@ function sahneCiz(adim) {
 async function baslat() {
   $('gk-defter').innerHTML = '<div class="gk-tur"><p style="opacity:.7;">Ink anlatı motoru hazırlanıyor...</p></div>';
   odakSifirla();
+  cozulmusBelgeler.clear();
+  aktifKarakter = 'anlatici';
+  sonGerilim = 0.15;
   oyun = await inkOykusuBaslat(GECE_KAPISI_INK, '../../../');
   $('gk-defter').replaceChildren();
   sahneCiz(oyun.ilerle());
@@ -522,8 +695,12 @@ $('gk-ses').addEventListener('click', () => {
   sesAcik = !sesAcik;
   $('gk-ses').setAttribute('aria-pressed', sesAcik ? 'true' : 'false');
   $('gk-ses').textContent = sesAcik ? 'Ses: Açık' : 'Ses: Kapalı';
-  if (sesAcik) ortamAyarla(true, sonAtmosfer);
-  else ortamDurdur();
+  if (sesAcik) {
+    ortamAyarla(true, sonAtmosfer);
+    gerilimAyarla(sonGerilim, true);
+  } else {
+    ortamDurdur();
+  }
 });
 $('gk-bastan').addEventListener('click', baslat);
 document.addEventListener('keydown', (e) => {

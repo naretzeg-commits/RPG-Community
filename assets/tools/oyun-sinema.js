@@ -1,9 +1,19 @@
 // Sinematik Oyun Modu (100dvh tam kadraj) + WebAudio sürekli ortam sesi & mikro foley.
 let ortamCtx = null;
 let ortamDugum = null;
+let gerilimDugum = null;
 let citirtiZaman = 0;
 let ortamTur = null;
 let ortamIstenen = false;
+let sonMıriltiMs = 0;
+
+const SES_PROFILLERI = {
+  selim:    { f: 245, q: 4.2, type: 'triangle', vol: 0.024, span: 46 },
+  zubeyde:  { f: 162, q: 5.5, type: 'sine',     vol: 0.026, span: 5  },
+  bekir:    { f: 112, q: 2.8, type: 'sawtooth', vol: 0.018, span: 22 },
+  yusuf:    { f: 305, q: 4.5, type: 'triangle', vol: 0.022, span: 32 },
+  anlatici: { f: 188, q: 2.2, type: 'sine',     vol: 0.012, span: 16 },
+};
 
 const azHareket = () => document.documentElement.classList.contains('az-hareket')
   || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32,6 +42,18 @@ function kahveGurultuTamponu(ctx, saniye = 4) {
 export function ortamDurdur() {
   clearTimeout(citirtiZaman);
   citirtiZaman = 0;
+  if (gerilimDugum) {
+    const { gain, o1, o2, o3, lfo } = gerilimDugum;
+    try {
+      const t = ortamCtx?.currentTime || 0;
+      gain.gain.cancelScheduledValues(t);
+      gain.gain.setTargetAtTime(0.0001, t, 0.14);
+      setTimeout(() => {
+        try { o1.stop(); o2.stop(); o3.stop(); lfo.stop(); } catch {}
+      }, 450);
+    } catch {}
+    gerilimDugum = null;
+  }
   if (ortamDugum) {
     const { gain, src, lfo } = ortamDugum;
     try {
@@ -83,6 +105,104 @@ export function icSesStereoTon(pan = 0, acik = true) {
     }
     o.start(t);
     o.stop(t + 0.38);
+  } catch {}
+}
+
+// Pentiment / Undertale / babble usulü prosedürel karakter ses mırıltısı (sıfır bağımlılık)
+export function konusmaSesCal(karakter = 'anlatici', ch = '', acik = true, bozuk = false) {
+  if (!acik || document.hidden) return;
+  if (!ch || /[\s"'(),;:\-]/.test(ch)) return;
+  const simdi = performance.now ? performance.now() : Date.now();
+  if (simdi - sonMıriltiMs < 62) return;
+  sonMıriltiMs = simdi;
+
+  const ctx = sesAc();
+  if (!ctx) return;
+  const pr = SES_PROFILLERI[karakter] || SES_PROFILLERI.anlatici;
+  try {
+    const t = ctx.currentTime;
+    const o = ctx.createOscillator();
+    const flt = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    const kod = ch.charCodeAt(0);
+    let temel = pr.f + (((kod * 17) % 11) - 5) * (pr.span / 10);
+    if (bozuk) temel *= (kod % 2 === 0 ? 0.62 : 1.19);
+    const soru = ch === '?';
+    const durak = ch === '.' || ch === '…';
+
+    o.type = bozuk ? 'sawtooth' : pr.type;
+    o.frequency.setValueAtTime(temel, t);
+    o.frequency.exponentialRampToValueAtTime(
+      Math.max(55, temel * (soru ? 1.18 : durak ? 0.86 : 0.96)),
+      t + 0.052
+    );
+
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(temel * 2.4, t);
+    flt.Q.setValueAtTime(pr.q, t);
+
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(pr.vol, t + 0.009);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.058);
+
+    o.connect(flt).connect(g).connect(ctx.destination);
+    o.start(t);
+    o.stop(t + 0.062);
+  } catch {}
+}
+
+// 3 Katmanlı Etkileşimli Korku Gerilim Drone'u (Vertical Remixing: 0.0 -> 1.0)
+export function gerilimAyarla(seviye = 0, acik = true) {
+  const s = acik && !document.hidden ? Math.max(0, Math.min(1, Number(seviye) || 0)) : 0;
+  if (s <= 0.05) {
+    if (gerilimDugum && ortamCtx) {
+      const t = ortamCtx.currentTime;
+      try {
+        gerilimDugum.subGain.gain.setTargetAtTime(0.0001, t, 0.35);
+        gerilimDugum.droneGain.gain.setTargetAtTime(0.0001, t, 0.35);
+      } catch {}
+    }
+    return;
+  }
+  const ctx = sesAc();
+  if (!ctx) return;
+  try {
+    const t = ctx.currentTime;
+    if (!gerilimDugum) {
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(1, t);
+      gain.connect(ctx.destination);
+
+      // Katman 2: Çift detune sub-bass nabız (46Hz + 47.6Hz)
+      const subGain = ctx.createGain();
+      subGain.gain.setValueAtTime(0.0001, t);
+      const o1 = ctx.createOscillator();
+      const o2 = ctx.createOscillator();
+      o1.type = 'sine'; o1.frequency.value = 46;
+      o2.type = 'sine'; o2.frequency.value = 47.6;
+      o1.connect(subGain); o2.connect(subGain);
+      subGain.connect(gain);
+
+      // Katman 3: Yavaş LFO'lu karanlık yaylı/metalik drone
+      const droneGain = ctx.createGain();
+      droneGain.gain.setValueAtTime(0.0001, t);
+      const flt = ctx.createBiquadFilter();
+      flt.type = 'lowpass'; flt.frequency.value = 260; flt.Q.value = 3.2;
+      const o3 = ctx.createOscillator();
+      o3.type = 'sawtooth'; o3.frequency.value = 138.6;
+      const lfo = ctx.createOscillator();
+      const lfoG = ctx.createGain();
+      lfo.frequency.value = 0.14; lfoG.gain.value = 75;
+      lfo.connect(lfoG).connect(flt.frequency);
+      o3.connect(flt).connect(droneGain).connect(gain);
+
+      o1.start(t); o2.start(t); o3.start(t); lfo.start(t);
+      gerilimDugum = { gain, subGain, droneGain, o1, o2, o3, lfo };
+    }
+    const subHedef = s >= 0.3 ? Math.min(0.048, (s - 0.2) * 0.06) : 0.0001;
+    const droneHedef = s >= 0.65 ? Math.min(0.022, (s - 0.6) * 0.055) : 0.0001;
+    gerilimDugum.subGain.gain.setTargetAtTime(subHedef, t, 0.45);
+    gerilimDugum.droneGain.gain.setTargetAtTime(droneHedef, t, 0.6);
   } catch {}
 }
 
