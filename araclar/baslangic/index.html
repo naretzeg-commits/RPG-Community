@@ -71,175 +71,188 @@
   </div>
 </header>
 <main id="top">
+  <style>
+    .bk-sekmeler{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s-5);border-bottom:1px solid var(--line,rgba(241,239,236,.14));padding-bottom:10px}
+    .bk-sekme{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--p-muted);font:600 .92rem/1.2 var(--font-text);cursor:pointer;transition:color .15s,background .15s,border-color .15s}
+    .bk-sekme:hover{color:var(--p-ink);background:rgba(255,255,255,.04)}
+    .bk-sekme[aria-selected="true"]{color:var(--p-ink);background:var(--p-surface);border-color:rgba(228,0,43,.45)}
+    .bk-sekme__no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;font-size:.76rem;background:rgba(255,255,255,.08);color:var(--p-muted)}
+    .bk-sekme[aria-selected="true"] .bk-sekme__no{background:var(--p-accent);color:#fff}
+    .bk-panel[hidden]{display:none!important}
+    .bk-kural-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:var(--s-5)}
+    .bk-kural{padding:18px 20px;border-radius:12px;border:1px solid var(--line,rgba(241,239,236,.12));background:var(--p-surface)}
+    .bk-kural__ust{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+    .bk-kural__ust b{font-size:1rem;color:var(--p-ink)}
+    .bk-kural__ust span{font-family:var(--font-mono);font-size:.78rem;color:var(--p-muted)}
+    .bk-kural p{margin:0;font-size:.92rem;line-height:1.5;color:var(--p-muted)}
+    .bk-alt-bag{list-style:none;margin:var(--s-4) 0 0;padding:var(--s-3) 0 0;border-top:1px solid var(--line,rgba(241,239,236,.1));display:flex;flex-wrap:wrap;gap:6px 18px}
+    .bk-alt-bag a{color:var(--p-ink);font-size:.88rem;font-weight:500;text-decoration:none;border-bottom:1px solid rgba(241,239,236,.22);padding:3px 0}
+    .bk-alt-bag a:hover{color:var(--p-accent);border-bottom-color:var(--p-accent)}
+    .bk-alt-bag a::before{content:"→ ";color:var(--p-muted)}
+    @media(max-width:720px){.bk-kural-grid{grid-template-columns:1fr}}
+    html.acik-tema .bk-sekme:hover{background:rgba(0,0,0,.04)}
+    html.acik-tema .bk-sekme__no{background:rgba(0,0,0,.08)}
+    html.acik-tema .bk-alt-bag a{color:#141414;border-bottom-color:rgba(20,20,20,.25)}
+  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <div class="detay-hero" style="margin-bottom: var(--s-5);">
         <img class="detay-hero__img" src="../../img/foto/baslangic-kit.jpg" alt="Masaüstü FRP çokgen zarlar" width="640" height="360" loading="eager">
         <div class="detay-hero__ic">
-          <nav class="btn-row sis-gecis rapor-araclar" aria-label="Açık lisanslı FRP sistemleri" style="margin-bottom: var(--s-2);">
-            <a class="btn btn--primary" href="./" aria-current="page">D&amp;D 5e</a>
-            <a class="btn btn--secondary" href="../pf2e/">Pathfinder 2e</a>
-            <a class="btn btn--secondary" href="../cairn/">Cairn (OSR)</a>
-            <a class="btn btn--secondary" href="../fate/">Fate Condensed</a>
-            <a class="btn btn--secondary" href="../solo/">Solo (Ironsworn)</a>
-          </nav>
+          <p class="t-small"><a class="link" href="../">Araçlar</a> · D&amp;D 5e SRD</p>
           <h1 id="h">İlk oyun başlangıç kiti</h1>
-          <p class="t-lead">Güvenlik sözleşmesi, 4 hazır 1. seviye karakter, 5 tek oturumluk macera ve 4 temel SRD kuralı — hepsi tek sayfada.</p>
+          <p class="t-lead">Bu akşam ilk kez masaüstü FRP oynayacaksan ihtiyacın olan her şey 3 adımda hazır: 4 karakterden birini seç, 1 kısa macera aç, masada 4 temel kurala bak.</p>
         </div>
       </div>
-      <div class="grid grid--top">
-        <div class="span-5 prose">
-          <form id="guvenlik-form" class="form" novalidate>
-            <div class="field field--full"><label for="g-masa">Masa veya kulüp adı (isteğe bağlı)</label>
-              <input id="g-masa" name="masa" type="text" autocomplete="off" maxlength="90" placeholder="Örn. Cumartesi One-Shot Masası"></div>
-            <div class="field field--full"><label for="g-xkart"><input type="checkbox" id="g-xkart" name="xKart" checked> X-Kartı aktif (açıklama yapmadan sahne durdurulabilir)</label></div>
-            <div class="field field--full"><label for="g-acikkapi"><input type="checkbox" id="g-acikkapi" name="acikKapi" checked> Açık Kapı aktif (isteyen istediği an mola verebilir)</label></div>
-            <div id="g-konular" class="field--full form"></div>
-            <div class="field field--full"><label for="g-notlar">Ek notlar veya özel sınırlar</label>
-              <textarea id="g-notlar" name="notlar" rows="3" maxlength="500" placeholder="Örn. Ses efektleri kısık olsun, saat 22:00'de bitirelim."></textarea></div>
-            <div class="btn-row">
-              <button class="btn btn--secondary" type="button" id="g-sifirla">Varsayılana dön</button>
+
+      <div class="bk-sekmeler rapor-araclar" role="tablist" aria-label="Başlangıç kiti adımları">
+        <button type="button" class="bk-sekme" role="tab" id="tab-karakter" data-bk-tab="karakter" aria-controls="hazir-karakterler" aria-selected="true"><span class="bk-sekme__no">1</span>4 Hazır Karakter</button>
+        <button type="button" class="bk-sekme" role="tab" id="tab-macera" data-bk-tab="macera" aria-controls="ornek-macera" aria-selected="false"><span class="bk-sekme__no">2</span>5 Hazır Macera</button>
+        <button type="button" class="bk-sekme" role="tab" id="tab-kural" data-bk-tab="kural" aria-controls="guvenlik-rehber" aria-selected="false"><span class="bk-sekme__no">3</span>4 Temel Kural &amp; 0. Oturum</button>
+      </div>
+
+      <div class="bk-panel" id="hazir-karakterler" role="tabpanel" aria-labelledby="tab-karakter">
+        <div class="section-head" style="margin-bottom: var(--s-4);">
+          <h2 id="karakterler-h">Karakterini seç ve masaya otur. <span class="muted">1. seviye 4 klasik SRD sınıfı.</span></h2>
+          <p>İlk oyunda karakter kâğıdı doldurmakla vakit kaybetme: standart dizi (15, 14, 13, 12, 10, 8) ile hazır dört karakterden birini kopyala, adını koy ve başla.</p>
+        </div>
+        <div class="grid" id="karakter-izgara"></div>
+        <p class="form__status" role="status" id="k-durum"></p>
+      </div>
+
+      <div class="bk-panel" id="ornek-macera" role="tabpanel" aria-labelledby="tab-macera" hidden>
+        <div class="section-head" style="margin-bottom: var(--s-4);">
+          <h2 id="macera-h">Tek oturumluk bir macera seç. <span class="muted">2–3 saatlik 5 hazır senaryo.</span></h2>
+          <p>İlk kez Oyun Yöneticisi (GM) olacaksan <b>1. Kış Gecesi Hanı</b> ile başla; her sahnede süre, zorluk derecesi ve Bestiyer yaratık kartı hazır.</p>
+        </div>
+        <div class="rehber-akordeon">
+          <details class="rehber-detay" open>
+            <summary>1. Kış Gecesi Hanı <span class="muted">(1. seviye · 2–3 saat)</span></summary>
+            <div class="rehber-detay__ic">
+              <ul class="rows">
+                <li><span class="rows__name">1. Kar Altındaki Han</span><p>Tipide hana sığınan oyuncular, odunluktan dönmeyen çırağın izini sürer (ZD 11 Araştırma/Hayatta Kalma ile izler kilere çıkar).</p><span class="rows__value">30 dk</span></li>
+                <li><span class="rows__name">2. Karanlık Kiler</span><p>Kilerde bir <a class="link" href="../../bestiyer/umaci/">Umacı</a> (Zorluk 1) çırağı köşeye sıkıştırmıştır. Savaşla ya da ışık, ateş ve ZD 12 İkna/Gözdağı ile uzaklaştırılabilir.</p><span class="rows__value">45 dk</span></li>
+                <li><span class="rows__name">3. Köprü Başındaki Ses</span><p>Eski değirmende bir <a class="link" href="../../bestiyer/karakoncolos/">Karakoncolos</a> (Zorluk 2) pusudadır; savaşarak ya da ZD 12 Aldatma/Bilmece ile gün ışığına kadar oyalanır.</p><span class="rows__value">60 dk</span></li>
+              </ul>
+              <div class="btn-row"><button class="btn btn--secondary" type="button" id="m-kopyala">Kış Gecesi Hanı'nı kopyala</button><a class="btn btn--secondary" href="../ilk-oyun/">İnteraktif oyna</a></div>
+              <p class="form__status" role="status" id="m-durum"></p>
             </div>
-            <p class="t-small muted">Seçimlerin yalnızca bu tarayıcıda tutulur, hiçbir sunucuya gönderilmez.</p>
-          </form>
-        </div>
-        <div class="span-7">
-          <div id="ozet-kart" aria-live="polite"></div>
-          <div class="btn-row rapor-araclar">
-            <button class="btn btn--primary" type="button" id="g-kopyala">Özeti kopyala</button>
-            <button class="btn btn--secondary" type="button" id="g-yazdir">Sözleşmeyi yazdır</button>
-          </div>
-          <p class="form__status" role="status" id="g-durum"></p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="guvenlik-rehber" aria-labelledby="guvenlik-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="guvenlik-h">Rehber ve temel kurallar. <span class="muted">İhtiyacın olan başlığı aç.</span></h2>
-      </div>
-      <div class="rehber-akordeon">
-        <details class="rehber-detay">
-          <summary>Güvenlik araçları (X-Kartı, Çizgiler ve Perdeler, Açık Kapı)</summary>
-          <div class="rehber-detay__ic">
-            <ul class="rows">
-              <li><span class="rows__name">X-Kartı</span><p>Masaya üzerinde X yazan bir kart konur. Herhangi bir sahne rahatsız ederse biri dokunur; açıklama istenmez, sahne hemen kesilir.</p><span class="rows__value">Anlık</span></li>
-              <li><span class="rows__name">Çizgiler ve Perdeler</span><p>Çizgi çekilen konu oyunda hiç yer almaz. Perde çekilen konu ayrıntıya girilmeden perde arkasında geçilir.</p><span class="rows__value">Oturum önü</span></li>
-              <li><span class="rows__name">Açık Kapı ve Mola</span><p>Herhangi bir oyuncu neden bildirmek zorunda kalmadan kısa mola isteyebilir veya masadan ayrılabilir.</p><span class="rows__value">Her zaman</span></li>
-            </ul>
-            <p class="t-small muted">Kaynaklar: X-Kartı, John Stavropoulos (CC BY-SA 3.0); Çizgiler ve Perdeler, Ron Edwards.</p>
-          </div>
-        </details>
-        <details class="rehber-detay">
-          <summary>0. Oturum kontrol listesi (5 kısa madde)</summary>
-          <div class="rehber-detay__ic prose">
-            <ul>
-              <li><b>1. Süre ve mola:</b> Başlangıç, bitiş ve ara saatlerini en başta netleştir.</li>
-              <li><b>2. Güvenlik araçları:</b> X-Kartı ile Çizgiler ve Perdeler özetini tüm masaya oku.</li>
-              <li><b>3. Ton ve beklenti:</b> Ciddi mi, hafif mi? Savaş ağırlıklı mı, rol yapma ağırlıklı mı?</li>
-              <li><b>4. Masa uyumu:</b> Karakterlerin birlikte hareket etmek için ortak bir nedeni olsun.</li>
-              <li><b>5. Kurallar:</b> Yeni oyunculara ilk turda yalnızca ne yapmak istediklerini söylemelerinin yeterli olduğunu hatırlat.</li>
-            </ul>
-          </div>
-        </details>
-        <details class="rehber-detay" id="srd-ozet">
-          <summary>D&amp;D 5e temel kurallar — Masada ilk oturum için 4 kural (SRD)</summary>
-          <div class="rehber-detay__ic">
-            <ul class="rows">
-              <li><span class="rows__name">d20 testi</span><p>Belirsiz bir eylemde 1d20 + yetenek + uzmanlık at; sonuç Zorluk Derecesine (ZD) eşit veya yüksekse başarılısın.</p><span class="rows__value">1d20 + bonus</span></li>
-              <li><span class="rows__name">Avantaj ve Dezavantaj</span><p>Avantajda iki d20 atıp büyüğünü, dezavantajda küçüğünü alırsın.</p><span class="rows__value">2d20</span></li>
-              <li><span class="rows__name">Savaş turu</span><p>Kendi turunda hızın kadar hareket, 1 eylem ve özelliğin varsa 1 ek eylem kullanabilirsin.</p><span class="rows__value">6 saniye</span></li>
-              <li><span class="rows__name">Dinlenme</span><p>Kısa dinlenme (1 saat) can zarı harcatır; uzun dinlenme (8 saat) can puanlarını yeniler.</p><span class="rows__value">1 / 8 saat</span></li>
-            </ul>
-            <div class="btn-row" style="margin-top: var(--s-2);">
-              <a class="btn btn--secondary" href="../npc/">NPC üretici</a>
-              <a class="btn btn--secondary" href="../harita/">Harita üretici</a>
-              <a class="btn btn--secondary" href="../hazine/">Hazine üretici</a>
-              <a class="btn btn--secondary" href="../sozluk/">Terimler sözlüğü</a>
-              <a class="btn btn--secondary" href="../sistemler/">Açık kaynak sistemler</a>
+          </details>
+          <details class="rehber-detay">
+            <summary>2. Kuru Çeşme'nin Sırrı <span class="muted">(Şehir ve gizem · 1. seviye)</span></summary>
+            <div class="rehber-detay__ic">
+              <ul class="rows">
+                <li><span class="rows__name">1. Kuruyan Meydan Çeşmesi</span><p>Kasabanın tatlı su çeşmesi bir gecede kurur (ZD 11 Araştırma/Sezgi ile eski sarnıca çıkılır).</p><span class="rows__value">30 dk</span></li>
+                <li><span class="rows__name">2. Yeraltı Sarnıcı</span><p>Bir tüccarın bent kurduğu anlaşılır; su başında bir <a class="link" href="../../bestiyer/su-iyesi/">Su İyesi</a> (Zorluk 5) bekler — ZD 12 İkna veya Doğa ile dinlenebilir.</p><span class="rows__value">45 dk</span></li>
+                <li><span class="rows__name">3. Pazarlık ve Çözüm</span><p>Tüccarın bekçilerini atlatıp bendi açmak ya da meclise kanıt sunmak (ZD 12 İkna) suyu geri getirir.</p><span class="rows__value">60 dk</span></li>
+              </ul>
+              <div class="btn-row"><button class="btn btn--secondary" type="button" id="m2-kopyala">Kuru Çeşme'nin Sırrı'nı kopyala</button></div>
+              <p class="form__status" role="status" id="m2-durum"></p>
             </div>
-          </div>
-        </details>
+          </details>
+          <details class="rehber-detay">
+            <summary>3. Bozkırın Altındaki Kurgan <span class="muted">(Zindan ve keşif · 3. seviye)</span></summary>
+            <div class="rehber-detay__ic">
+              <ul class="rows">
+                <li><span class="rows__name">1. Çöken Höyük</span><p>Kervan yolundaki kurgan yağmurla çöker (ZD 13 Tarih/Doğa ile mühürlü bey mezarı anlaşılır).</p><span class="rows__value">40 dk</span></li>
+                <li><span class="rows__name">2. Bekçi Odası</span><p>Kırık mührün ardında iki <a class="link" href="../../bestiyer/itbarak/">İtbarak</a> (Zorluk 2) nöbettedir; yan geçitten sızılabilir (ZD 13 Gizlilik).</p><span class="rows__value">60 dk</span></li>
+                <li><span class="rows__name">3. Mühürlü Lahit</span><p>Uyanan bir <a class="link" href="../../bestiyer/kormos/">Körmös</a> (Zorluk 4) demir kemeri arar; kemeri koyup yatıştırmak (ZD 14 Din/İkna) ya da savaşmak gruba kalır.</p><span class="rows__value">75 dk</span></li>
+              </ul>
+              <div class="btn-row"><button class="btn btn--secondary" type="button" id="m3-kopyala">Bozkırın Altındaki Kurgan'ı kopyala</button><a class="btn btn--secondary" href="../karsilasma/">Karşılaşma hesaplayıcı</a></div>
+              <p class="form__status" role="status" id="m3-durum"></p>
+            </div>
+          </details>
+          <details class="rehber-detay">
+            <summary>4. Sisli Kıyının Feneri <span class="muted">(Kıyı ve keşif · 2. seviye)</span></summary>
+            <div class="rehber-detay__ic">
+              <ul class="rows">
+                <li><span class="rows__name">1. Sönen Deniz Feneri</span><p>Liman feneri üç gecedir sönüktür; bekçinin defterinde gizemli bir "fok postu" notu bulunur.</p><span class="rows__value">30 dk</span></li>
+                <li><span class="rows__name">2. Gelgit Mağarası</span><p>Koyda bir <a class="link" href="../../bestiyer/selkie/">Selkie</a> (Zorluk 2) postunu ararken sığlıklarda bir <a class="link" href="../../bestiyer/kelpie/">Kelpie</a> (Zorluk 4) pusudadır.</p><span class="rows__value">50 dk</span></li>
+                <li><span class="rows__name">3. Fenerin Yeniden Yakılması</span><p>Postu iade edip fırtınayı dindirmek ya da sular yükselmeden Kelpie'yi püskürtmek gruba kalır.</p><span class="rows__value">60 dk</span></li>
+              </ul>
+              <div class="btn-row"><button class="btn btn--secondary" type="button" id="m4-kopyala">Sisli Kıyının Feneri'ni kopyala</button><a class="btn btn--secondary" href="../harita/?tema=coast">Sahil haritası</a></div>
+              <p class="form__status" role="status" id="m4-durum"></p>
+            </div>
+          </details>
+          <details class="rehber-detay">
+            <summary>5. Taş Köprünün Altındaki Yemin <span class="muted">(Dağ geçidi · 4. seviye)</span></summary>
+            <div class="rehber-detay__ic">
+              <ul class="rows">
+                <li><span class="rows__name">1. Kervanların Durduğu Geçit</span><p>Yüksek dağ köprüsünde bir <a class="link" href="../../bestiyer/manticore/">Mantikor</a> (Zorluk 3) kervanları durdurur ve tuhaf bir haraç ister.</p><span class="rows__value">40 dk</span></li>
+                <li><span class="rows__name">2. Köprü Altındaki Tapınak</span><p>Kanyon tabanında bir <a class="link" href="../../bestiyer/gopatshah/">Gopatşah</a> (Zorluk 5), suyu kirleten kaçakçılar yüzünden geçidi mühürlemiştir.</p><span class="rows__value">60 dk</span></li>
+                <li><span class="rows__name">3. İki Ateş Arasında Çözüm</span><p>Kaçakçıları uzaklaştırıp Gopatşah ile ittifak kurarak Mantikor'u geçitten çıkarmak grubu zafere taşır.</p><span class="rows__value">70 dk</span></li>
+              </ul>
+              <div class="btn-row"><button class="btn btn--secondary" type="button" id="m5-kopyala">Taş Köprü'yü kopyala</button><a class="btn btn--secondary" href="../harita/?tema=mountain">Dağ geçidi haritası</a></div>
+              <p class="form__status" role="status" id="m5-durum"></p>
+            </div>
+          </details>
+        </div>
       </div>
-    </div>
-  </section>
-  <section class="section" id="hazir-karakterler" aria-labelledby="karakterler-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="karakterler-h">Hazır 1. seviye karakterler. <span class="muted">Dört klasik SRD sınıfı, doğrudan masaya otur.</span></h2>
-        <p>İlk oyunda karakter yaratmakla vakit kaybetmemek için standart dizi (15, 14, 13, 12, 10, 8) ve D&amp;D 5e SRD kurallarıyla hazırlanmış dört karakter. Kopyalayıp adını ve geçmişini ekle.</p>
-      </div>
-      <div class="grid" id="karakter-izgara"></div>
-      <p class="form__status" role="status" id="k-durum"></p>
-    </div>
-  </section>
-  <section class="section" id="ornek-macera" aria-labelledby="macera-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="macera-h">5 hazır tek oturumluk macera. <span class="muted">Birini aç ve hemen oynat.</span></h2>
-      </div>
-      <div class="rehber-akordeon">
-        <details class="rehber-detay" open>
-          <summary>1. Kış Gecesi Hanı <span class="muted">(1. seviye · 2–3 saat)</span></summary>
-          <div class="rehber-detay__ic">
-            <ul class="rows">
-              <li><span class="rows__name">1. Kar Altındaki Han</span><p>Tipide hana sığınan oyuncular, odunluktan dönmeyen çırağın izini sürer (ZD 11 Araştırma/Hayatta Kalma ile izler kilere çıkar).</p><span class="rows__value">30 dk</span></li>
-              <li><span class="rows__name">2. Karanlık Kiler</span><p>Kilerde bir <a class="link" href="../../bestiyer/umaci/">Umacı</a> (Zorluk 1) çırağı köşeye sıkıştırmıştır. Savaşla ya da ışık, ateş ve ZD 12 İkna/Gözdağı ile uzaklaştırılabilir.</p><span class="rows__value">45 dk</span></li>
-              <li><span class="rows__name">3. Köprü Başındaki Ses</span><p>Eski değirmende bir <a class="link" href="../../bestiyer/karakoncolos/">Karakoncolos</a> (Zorluk 2) pusudadır; savaşarak ya da ZD 12 Aldatma/Bilmece ile gün ışığına kadar oyalanır.</p><span class="rows__value">60 dk</span></li>
-            </ul>
-            <div class="btn-row"><button class="btn btn--secondary" type="button" id="m-kopyala">Kış Gecesi Hanı'nı kopyala</button><a class="btn btn--secondary" href="../ilk-oyun/">İnteraktif oyna</a></div>
-            <p class="form__status" role="status" id="m-durum"></p>
-          </div>
-        </details>
-        <details class="rehber-detay">
-          <summary>2. Kuru Çeşme'nin Sırrı <span class="muted">(Şehir ve gizem · 1. seviye)</span></summary>
-          <div class="rehber-detay__ic">
-            <ul class="rows">
-              <li><span class="rows__name">1. Kuruyan Meydan Çeşmesi</span><p>Kasabanın tatlı su çeşmesi bir gecede kurur (ZD 11 Araştırma/Sezgi ile eski sarnıca çıkılır).</p><span class="rows__value">30 dk</span></li>
-              <li><span class="rows__name">2. Yeraltı Sarnıcı</span><p>Bir tüccarın bent kurduğu anlaşılır; su başında bir <a class="link" href="../../bestiyer/su-iyesi/">Su İyesi</a> (Zorluk 5) bekler — ZD 12 İkna veya Doğa ile dinlenebilir.</p><span class="rows__value">45 dk</span></li>
-              <li><span class="rows__name">3. Pazarlık ve Çözüm</span><p>Tüccarın bekçilerini atlatıp bendi açmak ya da meclise kanıt sunmak (ZD 12 İkna) suyu geri getirir.</p><span class="rows__value">60 dk</span></li>
-            </ul>
-            <div class="btn-row"><button class="btn btn--secondary" type="button" id="m2-kopyala">Kuru Çeşme'nin Sırrı'nı kopyala</button></div>
-            <p class="form__status" role="status" id="m2-durum"></p>
-          </div>
-        </details>
-        <details class="rehber-detay">
-          <summary>3. Bozkırın Altındaki Kurgan <span class="muted">(Zindan ve keşif · 3. seviye)</span></summary>
-          <div class="rehber-detay__ic">
-            <ul class="rows">
-              <li><span class="rows__name">1. Çöken Höyük</span><p>Kervan yolundaki kurgan yağmurla çöker (ZD 13 Tarih/Doğa ile mühürlü bey mezarı anlaşılır).</p><span class="rows__value">40 dk</span></li>
-              <li><span class="rows__name">2. Bekçi Odası</span><p>Kırık mührün ardında iki <a class="link" href="../../bestiyer/itbarak/">İtbarak</a> (Zorluk 2) nöbettedir; yan geçitten sızılabilir (ZD 13 Gizlilik).</p><span class="rows__value">60 dk</span></li>
-              <li><span class="rows__name">3. Mühürlü Lahit</span><p>Uyanan bir <a class="link" href="../../bestiyer/kormos/">Körmös</a> (Zorluk 4) demir kemeri arar; kemeri koyup yatıştırmak (ZD 14 Din/İkna) ya da savaşmak gruba kalır.</p><span class="rows__value">75 dk</span></li>
-            </ul>
-            <div class="btn-row"><button class="btn btn--secondary" type="button" id="m3-kopyala">Bozkırın Altındaki Kurgan'ı kopyala</button><a class="btn btn--secondary" href="../karsilasma/">Karşılaşma hesaplayıcı</a></div>
-            <p class="form__status" role="status" id="m3-durum"></p>
-          </div>
-        </details>
-        <details class="rehber-detay">
-          <summary>4. Sisli Kıyının Feneri <span class="muted">(Kıyı ve keşif · 2. seviye)</span></summary>
-          <div class="rehber-detay__ic">
-            <ul class="rows">
-              <li><span class="rows__name">1. Sönen Deniz Feneri</span><p>Liman feneri üç gecedir sönüktür; bekçinin defterinde gizemli bir "fok postu" notu bulunur.</p><span class="rows__value">30 dk</span></li>
-              <li><span class="rows__name">2. Gelgit Mağarası</span><p>Koyda bir <a class="link" href="../../bestiyer/selkie/">Selkie</a> (Zorluk 2) postunu ararken sığlıklarda bir <a class="link" href="../../bestiyer/kelpie/">Kelpie</a> (Zorluk 4) pusudadır.</p><span class="rows__value">50 dk</span></li>
-              <li><span class="rows__name">3. Fenerin Yeniden Yakılması</span><p>Postu iade edip fırtınayı dindirmek ya da sular yükselmeden Kelpie'yi püskürtmek gruba kalır.</p><span class="rows__value">60 dk</span></li>
-            </ul>
-            <div class="btn-row"><button class="btn btn--secondary" type="button" id="m4-kopyala">Sisli Kıyının Feneri'ni kopyala</button><a class="btn btn--secondary" href="../harita/?tema=coast">Sahil haritası</a></div>
-            <p class="form__status" role="status" id="m4-durum"></p>
-          </div>
-        </details>
-        <details class="rehber-detay">
-          <summary>5. Taş Köprünün Altındaki Yemin <span class="muted">(Dağ geçidi · 4. seviye)</span></summary>
-          <div class="rehber-detay__ic">
-            <ul class="rows">
-              <li><span class="rows__name">1. Kervanların Durduğu Geçit</span><p>Yüksek dağ köprüsünde bir <a class="link" href="../../bestiyer/manticore/">Mantikor</a> (Zorluk 3) kervanları durdurur ve tuhaf bir haraç ister.</p><span class="rows__value">40 dk</span></li>
-              <li><span class="rows__name">2. Köprü Altındaki Tapınak</span><p>Kanyon tabanında bir <a class="link" href="../../bestiyer/gopatshah/">Gopatşah</a> (Zorluk 5), suyu kirleten kaçakçılar yüzünden geçidi mühürlemiştir.</p><span class="rows__value">60 dk</span></li>
-              <li><span class="rows__name">3. İki Ateş Arasında Çözüm</span><p>Kaçakçıları uzaklaştırıp Gopatşah ile ittifak kurarak Mantikor'u geçitten çıkarmak grubu zafere taşır.</p><span class="rows__value">70 dk</span></li>
-            </ul>
-            <div class="btn-row"><button class="btn btn--secondary" type="button" id="m5-kopyala">Taş Köprü'yü kopyala</button><a class="btn btn--secondary" href="../harita/?tema=mountain">Dağ geçidi haritası</a></div>
-            <p class="form__status" role="status" id="m5-durum"></p>
-          </div>
-        </details>
+
+      <div class="bk-panel" id="guvenlik-rehber" role="tabpanel" aria-labelledby="tab-kural" hidden>
+        <div class="section-head" id="srd-ozet" style="margin-bottom: var(--s-4);">
+          <h2 id="guvenlik-h">Masada ilk oturum için 4 temel kural. <span class="muted">D&amp;D 5e SRD özeti.</span></h2>
+        </div>
+        <div class="bk-kural-grid">
+          <div class="bk-kural"><div class="bk-kural__ust"><b>d20 Testi</b><span>1d20 + bonus</span></div><p>Belirsiz bir eylemde 1d20 + yetenek + uzmanlık at; sonuç Zorluk Derecesine (ZD) eşit veya yüksekse başarılısın.</p></div>
+          <div class="bk-kural"><div class="bk-kural__ust"><b>Avantaj &amp; Dezavantaj</b><span>2d20</span></div><p>Avantajda iki d20 atıp büyüğünü, dezavantajda küçüğünü alırsın.</p></div>
+          <div class="bk-kural"><div class="bk-kural__ust"><b>Savaş Turu</b><span>6 saniye</span></div><p>Kendi turunda hızın kadar hareket, 1 eylem ve özelliğin varsa 1 ek eylem kullanabilirsin.</p></div>
+          <div class="bk-kural"><div class="bk-kural__ust"><b>Dinlenme</b><span>1 / 8 saat</span></div><p>Kısa dinlenme (1 saat) can zarı harcatır; uzun dinlenme (8 saat) can puanlarını ve büyü yuvalarını yeniler.</p></div>
+        </div>
+
+        <div class="rehber-akordeon">
+          <details class="rehber-detay">
+            <summary>0. Oturum kontrol listesi (5 kısa madde)</summary>
+            <div class="rehber-detay__ic prose">
+              <ul>
+                <li><b>1. Süre ve mola:</b> Başlangıç, bitiş ve ara saatlerini en başta netleştir.</li>
+                <li><b>2. Güvenlik araçları:</b> X-Kartı ile Çizgiler ve Perdeler özetini tüm masaya oku.</li>
+                <li><b>3. Ton ve beklenti:</b> Ciddi mi, hafif mi? Savaş ağırlıklı mı, rol yapma ağırlıklı mı?</li>
+                <li><b>4. Masa uyumu:</b> Karakterlerin birlikte hareket etmek için ortak bir nedeni olsun.</li>
+                <li><b>5. Kurallar:</b> Yeni oyunculara ilk turda yalnızca ne yapmak istediklerini söylemelerinin yeterli olduğunu hatırlat.</li>
+              </ul>
+            </div>
+          </details>
+          <details class="rehber-detay" id="guvenlik-sozlesme-kutu">
+            <summary>Masa güvenlik sözleşmesi hazırla <span class="muted">(İsteğe bağlı · X-Kartı &amp; Çizgiler/Perdeler)</span></summary>
+            <div class="rehber-detay__ic">
+              <div class="grid grid--top">
+                <div class="span-5 prose">
+                  <form id="guvenlik-form" class="form" novalidate>
+                    <div class="field field--full"><label for="g-masa">Masa veya kulüp adı (isteğe bağlı)</label>
+                      <input id="g-masa" name="masa" type="text" autocomplete="off" maxlength="90" placeholder="Örn. Cumartesi One-Shot Masası"></div>
+                    <div class="field field--full"><label for="g-xkart"><input type="checkbox" id="g-xkart" name="xKart" checked> X-Kartı aktif (açıklama yapmadan sahne durdurulabilir)</label></div>
+                    <div class="field field--full"><label for="g-acikkapi"><input type="checkbox" id="g-acikkapi" name="acikKapi" checked> Açık Kapı aktif (isteyen istediği an mola verebilir)</label></div>
+                    <div id="g-konular" class="field--full form"></div>
+                    <div class="field field--full"><label for="g-notlar">Ek notlar veya özel sınırlar</label>
+                      <textarea id="g-notlar" name="notlar" rows="3" maxlength="500" placeholder="Örn. Ses efektleri kısık olsun, saat 22:00'de bitirelim."></textarea></div>
+                    <div class="btn-row">
+                      <button class="btn btn--secondary" type="button" id="g-sifirla">Varsayılana dön</button>
+                    </div>
+                    <p class="t-small muted">Seçimlerin yalnızca bu tarayıcıda tutulur, hiçbir sunucuya gönderilmez.</p>
+                  </form>
+                </div>
+                <div class="span-7">
+                  <div id="ozet-kart" aria-live="polite"></div>
+                  <div class="btn-row rapor-araclar">
+                    <button class="btn btn--primary" type="button" id="g-kopyala">Özeti kopyala</button>
+                    <button class="btn btn--secondary" type="button" id="g-yazdir">Sözleşmeyi yazdır</button>
+                  </div>
+                  <p class="form__status" role="status" id="g-durum"></p>
+                </div>
+              </div>
+              <p class="t-small muted" style="margin-top: var(--s-4);">Kaynaklar: X-Kartı, John Stavropoulos (CC BY-SA 3.0); Çizgiler ve Perdeler, Ron Edwards.</p>
+            </div>
+          </details>
+        </div>
+
+        <ul class="bk-alt-bag" aria-label="İlgili araçlar">
+          <li><a href="../sozluk/">Terimler sözlüğü</a></li>
+          <li><a href="../siniflar/">12 SRD Sınıfı</a></li>
+          <li><a href="../buyuler/">144 SRD Büyü</a></li>
+          <li><a href="../sistemler/">Açık kaynak sistemler</a></li>
+          <li><a href="../dehlizler/">Dehlizler &amp; Devler (Türkçe OSR)</a></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -254,7 +267,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 13 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 14 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -265,6 +278,32 @@ import { KONULAR, DURUMLAR, VARSAYILAN_SECIMLER, HAZIR_KARAKTERLER, ORNEK_MACERA
 
 const $ = (id) => document.getElementById(id);
 const DEPO = 'rpgcommunity-baslangic-v1';
+
+// 3 adımlı sekme geçişi ve hash desteği
+const TAB_MAP = { karakter: 'hazir-karakterler', macera: 'ornek-macera', kural: 'guvenlik-rehber' };
+function sekmeAc(ad) {
+  const hedef = TAB_MAP[ad] ? ad : 'karakter';
+  for (const b of document.querySelectorAll('[data-bk-tab]')) {
+    b.setAttribute('aria-selected', b.dataset.bkTab === hedef ? 'true' : 'false');
+  }
+  for (const [k, pid] of Object.entries(TAB_MAP)) {
+    const p = $(pid);
+    if (p) p.hidden = k !== hedef;
+  }
+}
+for (const b of document.querySelectorAll('[data-bk-tab]')) {
+  b.addEventListener('click', () => sekmeAc(b.dataset.bkTab));
+}
+function hashKontrol() {
+  const h = location.hash;
+  if (h === '#ornek-macera') sekmeAc('macera');
+  else if (h === '#guvenlik-rehber' || h === '#srd-ozet') {
+    sekmeAc('kural');
+    if (h === '#guvenlik-rehber' && $('guvenlik-sozlesme-kutu')) $('guvenlik-sozlesme-kutu').open = true;
+  }
+}
+hashKontrol();
+window.addEventListener('hashchange', hashKontrol);
 
 const konularEl = $('g-konular');
 konularEl.innerHTML = KONULAR.map((k) => `<div class="field"><label for="gk-${k.id}">${k.ad}</label>
