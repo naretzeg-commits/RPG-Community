@@ -16,3 +16,5 @@ Bu klasördeki (`assets/vendor/`) ve `img/sahne/game-icons.svg` dosyasındaki a�
    - Türkçe bulanık (fuzzy) tam metin arama yedek motoru (`assets/tools/arama.js`).
 7. **rot.js v2.2.1** (`rot.min.mjs`) — **BSD-3-Clause License** · https://github.com/ondras/rot.js
    - Prosedürel oda-koridor zindan harita üreticisi (`araclar/harita/zindan/index.html`).
+8. **Kenney RPG Audio** (`assets/audio/*.ogg`) — **CC0 1.0 Universal (Public Domain)** · https://kenney.nl/assets/rpg-audio
+   - Gerçek kaydedilmiş kapı, gıcırtı ve parşömen/kitap foley sesleri (`assets/tools/oyun-sinema.js`).

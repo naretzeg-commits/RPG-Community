@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="tr" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gece Kapısı — İnteraktif Korku &amp; Şüphe Oyunu | RPG Community</title>
+<meta name="description" content="No, I'm Not a Human ve Disco Elysium çizgisinde inkjs + PixiJS WebGL + CC0 foley ile oynanan 4 kapılık Türkçe interaktif gerilim oyunu.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gece Kapısı — İnteraktif Korku &amp; Şüphe Oyunu">
+<meta property="og:description" content="Şafağa 4 vakit, kapıda 4 yabancı, her biri için yalnız 2 Dikkat hakkı. Kimi içeri alacaksın?">
+<meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../img/favicon.png" type="image/png">
+<meta name="theme-color" content="#0a090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Martian+Mono:wght@400..500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/system.css">
+<link rel="stylesheet" href="../../../assets/tools/oyun-sinema.css?v=2">
+<style>
+  body { margin: 0; background: #09080b; color: #ede3d2; font-family: var(--oyun-serif, Georgia, serif); }
+  .gk-kapsam { min-height: 100dvh; display: flex; flex-direction: column; }
+  .gk-ust {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 18px; background: #100e13; border-bottom: 1px solid rgba(200,168,114,.22);
+    font-family: var(--font-mono, monospace); font-size: 11.5px; letter-spacing: .04em;
+  }
+  .gk-ust__sol { display: flex; align-items: center; gap: 12px; }
+  .gk-ust a { color: #c8a872; text-decoration: none; }
+  .gk-ust a:hover { text-decoration: underline; }
+  .gk-hud { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #bfb39f; }
+  .gk-hud b { color: #ede3d2; }
+  .gk-btn {
+    padding: 5px 10px; min-height: 32px; border-radius: 4px;
+    border: 1px solid rgba(200,168,114,.3); background: #151218; color: #ede3d2;
+    font: 600 11px/1.2 var(--font-mono, monospace); cursor: pointer;
+  }
+  .gk-btn[aria-pressed="true"] { background: #c8a872; color: #120e0a; border-color: #c8a872; }
+  .gk-sahne-grid {
+    flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    min-height: calc(100dvh - 54px);
+  }
+  .gk-sol {
+    position: relative; overflow: hidden; background: #070609; min-height: 320px;
+    border-right: 1px solid rgba(200,168,114,.2); display: flex; align-items: flex-end; justify-content: center;
+  }
+  .gk-arka {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.62) contrast(1.08);
+  }
+  .gk-portre-kap {
+    position: relative; z-index: 3; width: min(320px, 68%); aspect-ratio: 1;
+    margin-bottom: 24px; border: 1px solid rgba(200,168,114,.32); border-radius: 6px;
+    overflow: hidden; background: #0c0a0e; box-shadow: 0 22px 60px rgba(0,0,0,.85);
+    transition: opacity .35s ease, transform .4s ease;
+  }
+  .gk-portre-kap[hidden] { display: none; }
+  .gk-portre-kap img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%;
+    animation: gk-nefes 4.8s ease-in-out infinite;
+  }
+  @keyframes gk-nefes { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-3px) scale(1.02)} }
+  .gk-motor-etiket {
+    position: absolute; left: 12px; bottom: 10px; z-index: 4;
+    font: 600 10px/1.2 var(--font-mono, monospace); color: rgba(200,168,114,.72);
+    letter-spacing: .05em; text-transform: uppercase;
+  }
+  .gk-sag {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 26px 30px; background: #0e0c10; overflow-y: auto;
+  }
+  .gk-baslik {
+    margin: 0 0 14px; font-family: var(--font-mono, monospace); font-size: 11.5px;
+    letter-spacing: .06em; text-transform: uppercase; color: #c8a872;
+    padding-bottom: 8px; border-bottom: 1px solid rgba(200,168,114,.18);
+  }
+  .gk-metin { display: grid; gap: 12px; margin-bottom: 20px; }
+  .gk-metin p { margin: 0; font-size: 1.14rem; line-height: 1.62; color: #ede3d2; }
+  .gk-ses {
+    padding: 9px 12px; border-left: 2px solid var(--ses-r, #c8a872);
+    background: rgba(255,248,236,.03); font-style: italic; font-size: 1rem; line-height: 1.5; color: #d8cebe;
+  }
+  .gk-ses b {
+    font-family: var(--font-mono, monospace); font-style: normal; font-size: 10.5px;
+    letter-spacing: .05em; color: var(--ses-r, #c8a872); margin-right: 4px;
+  }
+  .gk-surcme { color: #b55b56; text-decoration: line-through; text-decoration-thickness: 1.5px; opacity: .82; }
+  .gk-son-rozet {
+    display: inline-block; padding: 5px 10px; margin-bottom: 10px; border-radius: 3px;
+    border: 1px solid #c8a872; background: rgba(200,168,114,.12);
+    font: 700 11px/1.2 var(--font-mono, monospace); color: #f3d9a8; text-transform: uppercase; letter-spacing: .06em;
+  }
+  .gk-secimler { display: flex; flex-direction: column; border-top: 1px solid rgba(200,168,114,.18); }
+  .gk-sec {
+    display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: baseline;
+    padding: 13px 6px 13px 10px; background: transparent; border: 0;
+    border-bottom: 1px solid rgba(200,168,114,.12); border-left: 2px solid transparent;
+    text-align: left; font-family: var(--oyun-serif, Georgia, serif); font-size: 1.08rem;
+    color: #ede3d2; cursor: pointer; transition: background .15s, border-left-color .15s, padding-left .15s;
+  }
+  .gk-sec:hover, .gk-sec:focus-visible {
+    background: rgba(200,168,114,.08); border-left-color: #c8a872; padding-left: 14px; outline: none;
+  }
+  .gk-sec span:first-child { font-family: var(--font-mono, monospace); font-size: 12px; color: #c8a872; }
+  @media (max-width: 860px) {
+    .gk-sahne-grid { grid-template-columns: 1fr; }
+    .gk-sol { min-height: 280px; border-right: 0; border-bottom: 1px solid rgba(200,168,114,.2); }
+    .gk-portre-kap { width: 170px; margin-bottom: 14px; }
+    .gk-sag { padding: 18px 16px 28px; }
+  }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta property="og:url" content="https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/">
+<meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Gece Kapısı — İnteraktif Korku ve Şüphe Oyunu","description":"No, I'm Not a Human ve Disco Elysium çizgisinde inkjs + PixiJS WebGL + CC0 foley ile oynanan Türkçe interaktif gerilim oyunu.","url":"https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true}]}</script>
+<script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../../sw.js').catch(()=>{});</script>
+<script type="module" src="../../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../../"></script>
+<!-- seo:end -->
+</head>
+<body>
+<main id="top" class="gk-kapsam">
+  <header class="gk-ust">
+    <div class="gk-ust__sol">
+      <a href="../">← FRP Dene</a>
+      <span style="color:#ede3d2;font-weight:700;">GECE KAPISI</span>
+    </div>
+    <div class="gk-hud">
+      <span>Vakit: <b id="gk-vakit">1/4</b></span>
+      <span>Dikkat: <b id="gk-dikkat">2/2</b></span>
+      <button type="button" class="gk-btn" id="gk-ses" aria-pressed="true">Ses: Açık</button>
+      <button type="button" class="gk-btn" id="gk-bastan">Baştan</button>
+    </div>
+  </header>
+
+  <section class="gk-sahne-grid" aria-label="Gece Kapısı oyun sahnesi">
+    <div class="gk-sol" id="gk-sol">
+      <img class="gk-arka" id="gk-arka" src="../../../img/sahne/masa/ocak.webp" alt="Kış gecesi dağ hanı">
+      <div class="gk-portre-kap" id="gk-portre-kap" hidden>
+        <img id="gk-portre" src="../../../img/sahne/konusma/85.webp" alt="Kapıdaki yabancı">
+      </div>
+      <span class="gk-motor-etiket" id="gk-motor">inkjs · PixiJS WebGL</span>
+    </div>
+    <div class="gk-sag">
+      <div>
+        <h1 class="gk-baslik" id="gk-baslik">Gece Kapısı · Giriş</h1>
+        <div class="gk-metin" id="gk-metin" aria-live="polite"></div>
+      </div>
+      <div class="gk-secimler" id="gk-secimler" role="group" aria-label="Kararlar"></div>
+    </div>
+  </section>
+</main>
+<script type="module">
+import { GECE_KAPISI_INK } from '../../../assets/tools/gece-kapisi-ink.js';
+import { inkOykusuBaslat } from '../../../assets/tools/oyun-ink.js';
+import { pixiSahneKur } from '../../../assets/tools/oyun-pixi.js';
+import { ortamAyarla, ortamDurdur, foleyCal, sinemaSars } from '../../../assets/tools/oyun-sinema.js';
+
+const $ = (id) => document.getElementById(id);
+const SES_RENK = { 'ŞÜPHE': '#8aa4b8', 'İÇGÜDÜ': '#c26b5c', 'VİCDAN': '#8fa88b', 'ESKİ BİLGİ': '#c8a872' };
+
+let oyun = null;
+let pixiOrnek = null;
+let sesAcik = true;
+let sonAtmosfer = 'mesale';
+
+function metinNode(satir) {
+  const p = document.createElement('p');
+  const parcalar = satir.split(/(~~[^~]+~~)/g);
+  for (const parca of parcalar) {
+    if (parca.startsWith('~~') && parca.endsWith('~~')) {
+      const del = document.createElement('del');
+      del.className = 'gk-surcme';
+      del.textContent = parca.slice(2, -2);
+      p.append(del);
+    } else if (parca) {
+      p.append(document.createTextNode(parca));
+    }
+  }
+  return p;
+}
+
+async function atmosferYenile(tur) {
+  sonAtmosfer = tur || 'kar';
+  pixiOrnek?.temizle();
+  pixiOrnek = await pixiSahneKur($('gk-sol'), { tur: sonAtmosfer, kok: '../../../' });
+  $('gk-motor').textContent = pixiOrnek ? 'inkjs · PixiJS WebGL · Kenney CC0' : 'inkjs · Canvas 2D';
+  if (sesAcik) ortamAyarla(true, sonAtmosfer);
+}
+
+function sahneCiz(adim) {
+  const metinEl = $('gk-metin');
+  const secEl = $('gk-secimler');
+  metinEl.replaceChildren();
+  secEl.replaceChildren();
+
+  let yeniAtmosfer = null;
+  for (const tag of adim.etiketler) {
+    if (tag.startsWith('BASLIK:')) $('gk-baslik').textContent = tag.slice(7).trim();
+    else if (tag.startsWith('PORTRE:')) {
+      const id = tag.slice(7).trim();
+      $('gk-portre').src = `../../../img/sahne/konusma/${id}.webp`;
+      $('gk-portre-kap').hidden = false;
+    } else if (tag.startsWith('ATMOSFER:')) yeniAtmosfer = tag.slice(9).trim();
+    else if (tag.startsWith('FOLEY:')) {
+      const f = tag.slice(6).trim();
+      foleyCal(f, sesAcik, '../../../');
+      if (f === 'darbe' || f === 'kapiKapat') sinemaSars($('gk-sol'));
+    } else if (tag.startsWith('SON:')) {
+      const rozet = document.createElement('span');
+      rozet.className = 'gk-son-rozet';
+      rozet.textContent = 'SON · ' + tag.slice(4).trim();
+      metinEl.append(rozet);
+    }
+  }
+
+  for (const s of adim.satirlar) metinEl.append(metinNode(s));
+
+  for (const tag of adim.etiketler) {
+    if (!tag.startsWith('SES:')) continue;
+    const govde = tag.slice(4).trim();
+    const m = govde.match(/^([^:]+):(.*)$/);
+    const div = document.createElement('div');
+    div.className = 'gk-ses';
+    const ad = m ? m[1].trim() : 'İÇ SES';
+    const anahtar = Object.keys(SES_RENK).find((k) => ad.startsWith(k));
+    div.style.setProperty('--ses-r', SES_RENK[anahtar] || '#c8a872');
+    const b = document.createElement('b');
+    b.textContent = ad;
+    div.append(b, document.createTextNode(m ? ' — ' + m[2].trim() : govde));
+    metinEl.append(div);
+  }
+
+  $('gk-vakit').textContent = `${oyun.story.variablesState['vakit'] || 1}/4`;
+  $('gk-dikkat').textContent = `${oyun.story.variablesState['dikkat'] ?? 2}/2`;
+
+  if (adim.bitti) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gk-sec';
+    b.innerHTML = '<span>↺</span><span>Geceyi Baştan Oyna (Farklı Kapıları Dene)</span>';
+    b.onclick = baslat;
+    secEl.append(b);
+  } else {
+    adim.secimler.forEach((c, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'gk-sec';
+      b.innerHTML = `<span>${i + 1}.</span><span></span>`;
+      b.lastChild.textContent = c.metin;
+      b.onclick = () => {
+        foleyCal('secim', sesAcik, '../../../');
+        sahneCiz(oyun.sec(c.index));
+      };
+      secEl.append(b);
+    });
+  }
+
+  if (yeniAtmosfer && yeniAtmosfer !== sonAtmosfer) atmosferYenile(yeniAtmosfer);
+}
+
+async function baslat() {
+  $('gk-metin').innerHTML = '<p style="opacity:.7;">Ink anlatı motoru hazırlanıyor...</p>';
+  oyun = await inkOykusuBaslat(GECE_KAPISI_INK, '../../../');
+  const ilk = oyun.ilerle();
+  sahneCiz(ilk);
+  await atmosferYenile('mesale');
+}
+
+$('gk-ses').addEventListener('click', () => {
+  sesAcik = !sesAcik;
+  $('gk-ses').setAttribute('aria-pressed', sesAcik ? 'true' : 'false');
+  $('gk-ses').textContent = sesAcik ? 'Ses: Açık' : 'Ses: Kapalı';
+  if (sesAcik) ortamAyarla(true, sonAtmosfer);
+  else ortamDurdur();
+});
+$('gk-bastan').addEventListener('click', baslat);
+document.addEventListener('keydown', (e) => {
+  if (/^[1-6]$/.test(e.key)) $('gk-secimler').children[Number(e.key) - 1]?.click();
+});
+window.addEventListener('pagehide', () => { ortamDurdur(); pixiOrnek?.temizle(); });
+
+baslat();
+</script>
+</body>
+</html>

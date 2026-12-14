@@ -110,43 +110,40 @@ export function ortamAyarla(acik, tur = 'mesale') {
   } catch {}
 }
 
-export function foleyCal(tip, acik = true) {
+const KENNEY_FOLEY = {
+  secim: 'assets/audio/book_flip_2.ogg',
+  darbe: 'assets/audio/book_close.ogg',
+  kapiAc: 'assets/audio/door_open_1.ogg',
+  kapiKapat: 'assets/audio/door_close_1.ogg',
+  gicirti: 'assets/audio/creak_1.ogg',
+};
+
+export function foleyCal(tip, acik = true, kok = '../../') {
   if (!acik || document.hidden) return;
+  const ogg = KENNEY_FOLEY[tip];
+  if (ogg && typeof Audio !== 'undefined') {
+    try {
+      const a = new Audio(kok + ogg);
+      a.volume = tip === 'secim' ? 0.36 : 0.48;
+      const p = a.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+      return;
+    } catch {}
+  }
   const ctx = sesAc();
   if (!ctx) return;
   try {
     const t = ctx.currentTime;
-    if (tip === 'secim') {
-      // Organik kâğıt hışırtısı / parşömen teması (filtreli kısa gürültü)
-      const len = Math.floor(ctx.sampleRate * 0.065);
-      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-      const d = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      const bp = ctx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.setValueAtTime(1600, t);
-      bp.Q.value = 1.4;
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.05, t + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.062);
-      src.connect(bp).connect(g).connect(ctx.destination);
-      src.start(t);
-    } else if (tip === 'darbe') {
-      // Tok ahşap / taş darbesi + hafif rezonans
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(108, t);
-      o.frequency.exponentialRampToValueAtTime(38, t + 0.18);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.08, t + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
-      o.connect(g).connect(ctx.destination);
-      o.start(t); o.stop(t + 0.21);
-    }
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(108, t);
+    o.frequency.exponentialRampToValueAtTime(38, t + 0.16);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.06, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + 0.19);
   } catch {}
 }
 

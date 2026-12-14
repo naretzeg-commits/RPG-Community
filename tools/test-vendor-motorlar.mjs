@@ -60,4 +60,40 @@ while (story.canContinue) devam.push(story.Continue().trim());
 assert.ok(devam.some((s) => s.includes('soğuk anahtarı')));
 assert.ok(devam.some((s) => s.includes('Güven: 1')));
 
-console.log('test-vendor-motorlar: OK (PixiJS v8, inkjs v2.3, Rive v2.24, 13 game-icons SVG)');
+// 4. Gece Kapısı (inkjs) 4 kapı ve 4 son uçtan uca oynanabilir
+const { GECE_KAPISI_INK } = await import('../assets/tools/gece-kapisi-ink.js');
+function oynaGece(kararlar) {
+  const st = new inkjs.Compiler(GECE_KAPISI_INK).Compile();
+  const etiketler = [];
+  const ilerle = () => {
+    while (st.canContinue) {
+      st.Continue();
+      if (st.currentTags?.length) etiketler.push(...st.currentTags);
+    }
+  };
+  ilerle();
+  st.ChooseChoiceIndex(0); // ilk kapıya yaklaş
+  ilerle();
+  for (const al of kararlar) {
+    // kararlar: true = içeri al, false = kilitle
+    const idx = st.currentChoices.findIndex((c) => (al ? c.text.includes('içeri al') : c.text.includes('kilitle') || c.text.includes('Kilitle')));
+    assert.ok(idx >= 0, 'Kapı kararı bulunamadı: ' + st.currentChoices.map((c) => c.text).join(' | '));
+    st.ChooseChoiceIndex(idx);
+    ilerle();
+  }
+  const son = etiketler.find((t) => t.startsWith('SON:'));
+  assert.ok(son, 'Son etiketi üretilmeli');
+  return son.slice(4);
+}
+
+assert.equal(oynaGece([true, false, true, false]), 'Şafak Tanığı');
+assert.equal(oynaGece([false, false, false, false]), 'Boş Ocak');
+assert.equal(oynaGece([false, true, true, false]), 'Kanlı Eşik');
+assert.equal(oynaGece([false, true, false, false]), 'İçerideki Ses');
+
+// 5. Kenney CC0 foley ses dosyaları mevcut
+for (const ses of ['book_flip_2.ogg', 'book_close.ogg', 'creak_1.ogg', 'door_open_1.ogg', 'door_close_1.ogg']) {
+  assert.ok(fs.existsSync('assets/audio/' + ses), `Eksik CC0 ses dosyası: ${ses}`);
+}
+
+console.log('test-vendor-motorlar: OK (PixiJS v8, inkjs + Gece Kapisi 4 son, Rive v2.24, 13 game-icons, 5 Kenney CC0 foley)');
