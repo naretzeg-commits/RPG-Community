@@ -129,8 +129,12 @@
     "ozet": "Her tür evrene uyarlanabilen, karakter yönleri (Aspects) ve hikâye kontrolü odaklı, CC BY 3.0 açık lisanslı hafif sistem.",
     "araclar": [
       [
-        "Fate Hazırlayıcı",
+        "Fate / Yazgı Karakter Hazırlayıcı & Nasıl Oynanır?",
         "../araclar/fate/"
+      ],
+      [
+        "Yazgı: Kısa Metraj Kuralları (#nasil-oynanir)",
+        "../araclar/fate/#nasil-oynanir"
       ],
       [
         "Açık Sistemler",
