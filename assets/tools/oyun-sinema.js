@@ -46,6 +46,46 @@ export function ortamDurdur() {
   }
 }
 
+// Korku / yalan anında ortam sesini kısa süre tamamen keser (diegetic silence)
+export function ortamSessizlik(ms = 1200) {
+  if (!ortamDugum || !ortamCtx) return;
+  try {
+    const t = ortamCtx.currentTime;
+    const g = ortamDugum.gain.gain;
+    const eski = Math.max(0.03, g.value || 0.044);
+    g.cancelScheduledValues(t);
+    g.setTargetAtTime(0.0001, t, 0.04);
+    g.setTargetAtTime(eski, t + ms / 1000, 0.35);
+  } catch {}
+}
+
+// Slay the Princess / Disco Elysium: sol (-0.55) veya sağ (+0.55) kulaktan iç ses tınısı
+export function icSesStereoTon(pan = 0, acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  try {
+    const t = ctx.currentTime;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(pan < 0 ? 196 : pan > 0 ? 164 : 220, t);
+    o.frequency.exponentialRampToValueAtTime(pan < 0 ? 146 : 123, t + 0.34);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.036, t + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.36);
+    if (typeof ctx.createStereoPanner === 'function') {
+      const p = ctx.createStereoPanner();
+      p.pan.value = Math.max(-1, Math.min(1, pan));
+      o.connect(g).connect(p).connect(ctx.destination);
+    } else {
+      o.connect(g).connect(ctx.destination);
+    }
+    o.start(t);
+    o.stop(t + 0.38);
+  } catch {}
+}
+
 export function ortamAyarla(acik, tur = 'mesale') {
   ortamIstenen = Boolean(acik);
   ortamTur = tur || 'mesale';
