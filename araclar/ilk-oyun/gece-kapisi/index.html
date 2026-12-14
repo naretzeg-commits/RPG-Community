@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Martian+Mono:wght@400..500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/system.css">
 <link rel="stylesheet" href="../../../assets/tools/oyun-sinema.css?v=2">
-<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=5">
+<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=6">
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/">
 <link rel="manifest" href="../../../manifest.webmanifest">
@@ -37,7 +37,7 @@
     </div>
     <div class="gk-hud">
       <span class="gk-diegetic" title="Şafağa kalan vakit">Vakit <span class="gk-mumlar" id="gk-mumlar"></span></span>
-      <span class="gk-diegetic" title="Kalan inceleme dikkati">Kandil <span class="gk-alevler" id="gk-alevler"></span></span>
+      <span class="gk-diegetic" title="Kalan dikkat" aria-live="polite"><span id="gk-kalan">Kalan dikkat 2</span> <span class="gk-alevler" id="gk-alevler" aria-hidden="true"></span></span>
       <button type="button" class="gk-btn" id="gk-cep-btn" aria-expanded="false">Defter (D)</button>
       <button type="button" class="gk-btn" id="gk-ses" aria-pressed="true">Ses: Açık</button>
       <button type="button" class="gk-btn" id="gk-bastan">Baştan</button>
@@ -54,29 +54,31 @@
         <span class="gk-bugu" id="gk-bugu" aria-hidden="true"></span>
         <span class="gk-fener-maske" id="gk-fener-maske" aria-hidden="true"></span>
         <div class="gk-hotspots" id="gk-hotspots" aria-label="Doğrudan portre inceleme bölgeleri">
-          <button type="button" class="gk-hotspot hs-goz" data-incele="gözlerine" title="Gözlerine bak">Gözler</button>
-          <button type="button" class="gk-hotspot hs-nefes" data-incele="nefesini" title="Nefesini dinle">Nefes</button>
-          <button type="button" class="gk-hotspot hs-el" data-incele="ellerine" title="Ellerine bak">Eller</button>
-          <button type="button" class="gk-hotspot hs-golge" data-incele="gölgesine" title="Eşikteki gölgesine bak">Gölge</button>
+          <button type="button" class="gk-hotspot hs-goz" data-incele="gözlerine" title="Gözlerine bak · 1 dikkat harcar" aria-label="Gözlerine bak · 1 dikkat harcar">Gözler</button>
+          <button type="button" class="gk-hotspot hs-nefes" data-incele="nefesini" title="Nefesini dinle · 1 dikkat harcar" aria-label="Nefesini dinle · 1 dikkat harcar">Nefes</button>
+          <button type="button" class="gk-hotspot hs-el" data-incele="ellerine" title="Ellerine bak · 1 dikkat harcar" aria-label="Ellerine bak · 1 dikkat harcar">Eller</button>
+          <button type="button" class="gk-hotspot hs-golge" data-incele="gölgesine" title="Eşikteki gölgesine bak · 1 dikkat harcar" aria-label="Eşikteki gölgesine bak · 1 dikkat harcar">Gölge</button>
         </div>
       </div>
       <button type="button" class="gk-delik-btn" id="gk-delik-btn" hidden>Delikten Bak</button>
       <span class="gk-motor-etiket" id="gk-motor">inkjs · PixiJS WebGL</span>
     </div>
     <div class="gk-sag">
-      <h1 class="gk-baslik" id="gk-baslik">Gece Kapısı · Giriş</h1>
-      <p class="gk-uyari-serit" id="gk-uyari-serit" hidden></p>
-      <div class="gk-defter" id="gk-defter" aria-live="polite"></div>
-      <div class="gk-alt-kontroller">
-        <div class="gk-emanet-kap" id="gk-emanet-kap" hidden>
-          <button type="button" class="gk-emanet-ac" id="gk-emanet-ac" aria-expanded="false"><span>Eşik Emanetleri</span><span id="gk-emanet-sayi">3 / 3 ▾</span></button>
-          <div class="gk-emanet-bar" id="gk-emanet-bar" hidden aria-label="Tek kullanımlık eşik emanetleri"></div>
+      <div class="gk-panel">
+        <h1 class="gk-baslik" id="gk-baslik">Gece Kapısı · Giriş</h1>
+        <p class="gk-uyari-serit" id="gk-uyari-serit" hidden></p>
+        <div class="gk-defter" id="gk-defter" aria-live="polite"></div>
+        <div class="gk-alt-kontroller">
+          <div class="gk-emanet-kap" id="gk-emanet-kap" hidden>
+            <button type="button" class="gk-emanet-ac" id="gk-emanet-ac" aria-expanded="false"><span>Eşik Emanetleri</span><span id="gk-emanet-sayi">3 / 3 ▾</span></button>
+            <div class="gk-emanet-bar" id="gk-emanet-bar" hidden aria-label="Tek kullanımlık eşik emanetleri"></div>
+          </div>
+          <button type="button" class="gk-capraz-btn" id="gk-capraz-btn" hidden>Çapraz sorgula</button>
+          <div class="gk-belge-wrap" id="gk-belge-alan" hidden></div>
+          <div class="gk-secimler" id="gk-secimler" role="group" aria-label="İnceleme ve kararlar"></div>
         </div>
-        <button type="button" class="gk-capraz-btn" id="gk-capraz-btn" hidden></button>
-        <div class="gk-belge-wrap" id="gk-belge-alan" hidden></div>
-        <div class="gk-secimler" id="gk-secimler" role="group" aria-label="İnceleme ve kararlar"></div>
-        <div id="gk-surgu-alan"></div>
       </div>
+      <div id="gk-surgu-alan"></div>
     </div>
   </section>
   <div class="gk-karartma" id="gk-karartma" hidden aria-hidden="true">
@@ -97,6 +99,6 @@
     <div class="gk-cep-notlar" id="gk-cep-notlar"></div>
   </aside>
 </main>
-<script type="module" src="../../../assets/tools/gece-kapisi.js?v=8"></script>
+<script type="module" src="../../../assets/tools/gece-kapisi.js?v=8&amp;mobil=1"></script>
 </body>
 </html>

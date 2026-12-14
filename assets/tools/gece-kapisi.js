@@ -285,7 +285,7 @@ function secimleriYenile(vakit) {
       b.type = 'button';
       b.className = 'gk-sec';
       b.innerHTML = `<span>${i + 1}.</span><span></span>`;
-      b.lastChild.textContent = c.metin;
+      incelemeEtiketi(b, c.metin);
       b.onclick = () => {
         foleyCal('secim', sesAcik, '../../../');
         odakUygula(c.metin);
@@ -537,7 +537,40 @@ function odakUygula(metin) {
   }
 }
 
+// Seçimler yerleşince yeni turun başını göster. Eski satırlar yukarı kaydırılabilir.
+function turuGoster(defter) {
+  if (!matchMedia('(max-width:860px), (max-height:600px) and (max-width:1024px)').matches) {
+    defter.scrollTop = defter.scrollHeight;
+    return;
+  }
+  requestAnimationFrame(() => {
+    const tur = defter.lastElementChild;
+    if (!tur) return;
+    defter.parentElement.scrollTop = 0;
+    defter.scrollTop += tur.getBoundingClientRect().top - defter.getBoundingClientRect().top;
+  });
+}
+
+function incelemeEtiketi(b, metin) {
+  // Ink parantez içinde kalan hakkı verir. Her incelemenin bedeli sabit.
+  const ad = metin.replace(/\s*\(\d+ Dikkat\)$/, '');
+  b.lastChild.textContent = ad;
+  if (ad === metin) return;
+  const kisa = document.createElement('span');
+  kisa.className = 'gk-kisa';
+  kisa.textContent = ad.startsWith('Göz') ? 'Gözler' : ad.startsWith('El') ? 'Eller'
+    : ad.startsWith('Nefes') ? 'Nefes' : 'Gölge';
+  b.append(kisa);
+  const bedel = document.createElement('span');
+  bedel.className = 'gk-bedel';
+  bedel.textContent = '−1 dikkat';
+  b.append(bedel);
+  b.setAttribute('aria-label', ad + ', 1 dikkat harcar');
+}
+
 function diegeticHudCiz() {
+  const hak = sonsuzDurum?.dikkat ?? oyun?.story?.variablesState?.['dikkat'] ?? 2;
+  $('gk-kalan').textContent = 'Kalan dikkat ' + hak;
   if (sonsuzDurum) {
     const d = sonsuzDurum.dikkat;
     $('gk-mumlar').innerHTML = `<span style="color:#e4cfa6;font-weight:700;">${sonsuzDurum.vakit}. Vakit</span>`;
@@ -638,7 +671,7 @@ function belgeAlaniCiz(vakit, goster) {
   const acBtn = document.createElement('button');
   acBtn.type = 'button';
   acBtn.className = 'gk-belge-btn';
-  acBtn.innerHTML = `<span>Belge: ${belge.baslik}</span><span>${acildiMi ? 'Aç ▾' : bedavaSelim ? 'İncele (Selim · 0 Dikkat) ▾' : 'İncele (1 Dikkat) ▾'}</span>`;
+  acBtn.innerHTML = `<span>Belge: ${belge.baslik}</span><span>${acildiMi ? 'Tekrar aç · ücretsiz ▾' : bedavaSelim ? 'Selim · ücretsiz ▾' : 'İncele · −1 dikkat ▾'}</span>`;
 
   const kutu = document.createElement('div');
   kutu.className = 'gk-belge-kutu';
@@ -710,9 +743,7 @@ function belgeAlaniCiz(vakit, goster) {
       if (!gercekSelimIceride()) {
         const kalan = sonsuzDurum ? sonsuzDurum.dikkat : Number(oyun?.story?.variablesState?.['dikkat'] ?? 0);
         if (kalan <= 0) {
-          not.textContent = 'Kandil söndü — belgeyi okuyamıyorsun (Kandil Yağı kullanabilirsin).';
-          kutu.hidden = false;
-          kutu.querySelectorAll('.gk-belge-satir').forEach((el) => { el.disabled = true; el.style.opacity = '.4'; });
+          acBtn.lastElementChild.textContent = '1 dikkat gerekli';
           return;
         }
         if (sonsuzDurum) sonsuzDurum.dikkat = kalan - 1;
@@ -724,7 +755,11 @@ function belgeAlaniCiz(vakit, goster) {
       else secimleriYenile(vakit);
     }
     kutu.hidden = !kutu.hidden;
-    acBtn.lastElementChild.textContent = kutu.hidden ? 'Aç ▾' : 'Kapat ▴';
+    if (!kutu.hidden) {
+      const panel = alan.closest('.gk-panel');
+      if (panel.clientHeight) panel.scrollTop += alan.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+    }
+    acBtn.lastElementChild.textContent = kutu.hidden ? 'Tekrar aç · ücretsiz ▾' : 'Kapat ▴';
     foleyCal('secim', sesAcik, '../../../');
   };
   alan.append(acBtn, kutu);
@@ -927,13 +962,13 @@ function sahneCiz(adim) {
     talimat.innerHTML = `
       <div class="gk-talimat-bas">Nöbet Talimatı · Nasıl Oynanır?</div>
       <p class="gk-talimat-madde"><b>1. Amaç:</b> Şafağa kadar kapıya gelenlerden <em>gerçek insanları içeri al</em>, insan kılığına girmiş <em>taklitçileri dışarıda kilitle</em>.</p>
-      <p class="gk-talimat-madde"><b>2. İnceleme:</b> Her kapıda <em>2 Kandil (Dikkat)</em> hakkın var. <b>Delikten Bak</b> ile yüzü ve nefesi gör; göz, el, nefes, gölge ya da belgeyi kontrol edip yalanı yakala.</p>
+      <p class="gk-talimat-madde"><b>2. İnceleme:</b> Her kapıda <em>2 dikkat</em> hakkın var. <b>Delikten bakmak ücretsiz.</b> Göz, el, nefes veya gölgeyi incelemek 1 dikkat harcar. Belgeyi ilk kez açmak da 1 dikkat harcar.</p>
       <p class="gk-talimat-madde"><b>3. Karar:</b> Alttaki <b>Demir Sürgüyü</b> sola çek (<em>Kilitle</em>) veya sağa çek (<em>İçeri Al</em>). Zorlanırsan gece boyu tek kullanımlık <b>Eşik Emanetleri</b>ni kullan.</p>`;
     turEl.append(talimat);
   }
 
   defter.append(turEl);
-  defter.scrollTop = defter.scrollHeight;
+  turuGoster(defter);
   diegeticHudCiz();
   ocakIziCiz();
 
@@ -1005,7 +1040,7 @@ function sahneCiz(adim) {
       b.type = 'button';
       b.className = 'gk-sec';
       b.innerHTML = `<span>${i + 1}.</span><span></span>`;
-      b.lastChild.textContent = c.metin;
+      incelemeEtiketi(b, c.metin);
       b.onclick = () => {
         foleyCal('secim', sesAcik, '../../../');
         odakUygula(c.metin);
@@ -1169,7 +1204,7 @@ function sonsuzSecimleriCiz() {
     b.type = 'button';
     b.className = 'gk-sec';
     b.innerHTML = `<span>${aktifSecimler.length}.</span><span></span>`;
-    b.lastChild.textContent = metin;
+    incelemeEtiketi(b, metin);
     b.onclick = () => sonsuzIncele(m.id, metin);
     secEl.append(b);
   });
@@ -1201,7 +1236,7 @@ function sonsuzIncele(id, metin) {
   tur.append(p);
   defter.append(tur);
   ritimliYaz(p, sonuc, 'anlatici', false);
-  defter.scrollTop = defter.scrollHeight;
+  turuGoster(defter);
   diegeticHudCiz();
   sonsuzSecimleriCiz();
 }
@@ -1268,7 +1303,7 @@ function sonsuzTurAc() {
   tur.append(p);
   defter.append(tur);
   ritimliYaz(p, giris, kar, s.taklit);
-  defter.scrollTop = defter.scrollHeight;
+  turuGoster(defter);
 
   diegeticHudCiz();
   emanetBarCiz(s.vakit, true);
