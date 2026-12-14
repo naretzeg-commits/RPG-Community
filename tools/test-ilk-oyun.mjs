@@ -1,3 +1,4 @@
+import { BULGULAR, ARKA_YUZ } from '../assets/tools/oyun-bulgulari.js';
 import { MUHURLER, muhurKazan, pulSirasi } from '../assets/tools/oyun-muhru.js';
 import { REPLIKLER } from '../assets/tools/oyun-replikleri.js';
 import { kararVer, esyaHazirla, belirleyiciBonus, sistemRolleri, avantajKaynaklari } from '../assets/tools/ilk-oyun-akis.js';
@@ -102,7 +103,16 @@ for (const [id, sen] of Object.entries(SENARYOLAR_DEMO)) {
 }
 
 // Mühür yalnızca kendi sahnesinde doğar, saklanır ve ilk zarla birlikte bir kez harcanır.
+assert.deepEqual(Object.keys(BULGULAR).sort(), Object.keys(MUHURLER).sort());
+assert.deepEqual(Object.keys(ARKA_YUZ).sort(), Object.keys(BULGULAR).sort());
 for (const [id, m] of Object.entries(MUHURLER)) {
+  const [nesne, on, ...yollar] = BULGULAR[id];
+  const [simge, arka] = ARKA_YUZ[id];
+  assert.ok(pullar.includes('id="' + simge + '"') && simge !== m.simge, id);
+  assert.equal(yollar.length, 2, id);
+  assert.ok(yollar.every(yol => yol.length === 3 && yol.every(s => s.trim())), id);
+  assert.equal(new Set([nesne, on, arka, ...yollar.flat()]).size, 9, id);
+  if (m.donus) assert.equal(REPLIKLER[m.donus][1], REPLIKLER[id][1], id);
   assert.equal(REPLIKLER[id].length, 9);
   assert.equal(new Set(pulSirasi(m)).size, 6);
   assert.deepEqual(new Set(pulSirasi(m)), new Set(m.dizi));

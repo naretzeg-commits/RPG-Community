@@ -439,6 +439,14 @@ function cizSahne() {
 
   const arka = $('vn-sahne-kok');
   if (masa) konustur(arka.querySelector('.vn-oyun-resmi'), resimId, {
+    izKaynak: durum.gecmis.length === 1 ? senaryoId + '/giris' : null,
+    izSecimi: durum.bayraklar.nesneSecimi,
+    izKaydet(i, metin) {
+      durum = { ...durum, bayraklar:{ ...durum.bayraklar, nesneSecimi:i },
+        gunluk:[...durum.gunluk, { tur:durum.gunluk.length, sahneId:durum.sahneId, tip:'esya', metin }] };
+      durumKaydet(durum);
+      $('io-gunluk-btn').textContent = 'Günlük (' + durum.gunluk.length + ')';
+    },
     kazanildi: Boolean(durum.bayraklar.sirMuhru),
     ses: adim => kesifSesi([adim === 1 ? 330 : 415]),
     hazirla() {

@@ -1,4 +1,5 @@
 import { MUHURLER, izSur } from './oyun-muhru.js';
+import { BULGULAR, ARKA_YUZ } from './oyun-bulgulari.js';
 import { pul } from './oyun-masasi.js';
 import { REPLIKLER, ilkSoz } from './oyun-replikleri.js';
 
@@ -40,11 +41,11 @@ export function konustur(sahne, id, oyun = {}) {
   }
   davet.addEventListener('click', () => {
     const secimler = [...sahne.querySelectorAll('button[data-hamle]')];
-    sohbetAc(davet, replik, soz, sorulan, sahne.querySelector('img'), secimler, muhur, oyun);
+    sohbetAc(id, davet, replik, soz, sorulan, sahne.querySelector('img'), secimler, muhur, oyun);
   });
 }
 
-function sohbetAc(davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
+function sohbetAc(id, davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
   const [resim, ad] = replik;
   const kutu = document.createElement('dialog');
   kutu.className = 'oyun-sohbet';
@@ -129,11 +130,11 @@ function sohbetAc(davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
     ses.setAttribute('aria-pressed', String(acik));
     if (acik) {
       ses.textContent = 'Sustur';
-      if (!seslendiren && SesBaglami) {
+      if (SesBaglami) {
         try {
           tiklama ??= new SesBaglami();
           if (tiklama.state === 'suspended') tiklama.resume().catch(() => {});
-        } catch { ses.hidden = true; return; }
+        } catch { if (!seslendiren) { ses.hidden = true; return; } }
       }
       konus(simdi);
     } else {
@@ -151,7 +152,7 @@ function sohbetAc(davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
     cancelAnimationFrame(yazi);
     sonHece = 0;
     simdi = cumle;
-    metin.setAttribute('aria-label', ad + '. ' + simdi);
+    metin.setAttribute('aria-label', bul('#sohbet-ad').textContent + '. ' + simdi);
     seslendir();
     if (sakin()) { bitir(); return; }
     kutu.classList.add('sohbet-anlatiyor');
@@ -184,7 +185,7 @@ function sohbetAc(davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
   const ic = bul('.sohbet-ic');
   function izGuncelle() {
     const m = muhur || oyun.hatira;
-    iz.hidden = !m || karar;
+    iz.hidden = !m || karar || inceliyor;
     if (iz.hidden) return;
     iz.disabled = Boolean(muhur && (!sorulan.has(7) || oyun.kazanildi));
     iz.classList.toggle('iz-alindi', Boolean(oyun.kazanildi));
@@ -196,7 +197,7 @@ function sohbetAc(davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
   iz.onclick = () => {
     sustur();
     bitir();
-    if (oyun.hatira) { konus(oyun.hatira.yanki); return; }
+    if (oyun.hatira) { tepki('yakin'); konus(oyun.hatira.yanki); return; }
     ic.hidden = true;
     izSur(kutu, muhur, oyun, bitti => {
       ic.hidden = false;
@@ -204,7 +205,68 @@ function sohbetAc(davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
       ciz();
     });
   };
+  const ipucu = BULGULAR[id] ? id : oyun.izKaynak;
+  const veri = BULGULAR[ipucu];
+  const devam = id !== ipucu;
+  let inceliyor = false, ters = false;
+  const nesne = document.createElement('button');
+  nesne.type = 'button';
+  nesne.className = 'sohbet-nesne';
+  const secildi = () => oyun.izSecimi === 0 || oyun.izSecimi === 1;
+  function tepki(his, anlatan = ad) {
+    kutu.dataset.his = his;
+    bul('#sohbet-ad').textContent = anlatan;
+    if (!sakin()) {
+      const mesafe = his === 'gergin' ? -9 : 5;
+      bul('.sohbet-yuz img').animate([
+        { translate:'0 0' }, { translate:mesafe + 'px 2px', offset:.28 }, { translate:'0 0' },
+      ], {duration:his === 'gergin' ? 380 : 720, easing:'ease-out'});
+    }
+    if (!tiklama || ses.getAttribute('aria-pressed') !== 'true') return;
+    const temel = 196 + resim % 5 * 18;
+    const aralik = his === 'gergin' ? [1,.94,.66] : his === 'yakin' ? [1,1.25,1.5] : [1,2];
+    aralik.forEach((oran, i) => {
+      const t = tiklama.currentTime + i * .092;
+      const ton = tiklama.createOscillator(), gain = tiklama.createGain();
+      ton.frequency.value = temel * oran;
+      gain.gain.setValueAtTime(0,t);
+      gain.gain.linearRampToValueAtTime(.043,t+.017);
+      gain.gain.exponentialRampToValueAtTime(.0001,t+.32);
+      ton.connect(gain).connect(tiklama.destination);
+      ton.start(t);
+      ton.stop(t+.33);
+    });
+  }
+  function izle() {
+    if (secildi()) {
+      tepki(oyun.izSecimi ? 'gergin' : 'yakin', devam && !MUHURLER[ipucu].donus ? 'İzin devamı' : ad);
+      konus(veri[2 + oyun.izSecimi][devam ? 2 : 1]);
+    } else {
+      if (inceliyor) {
+        ters = !ters;
+        const [simge, ipucuMetni] = ARKA_YUZ[ipucu];
+        nesne.innerHTML = pul(ters ? simge : MUHURLER[ipucu].simge) + '<span>Çevir</span>';
+        if (!sakin()) nesne.animate([{transform:'rotateY(-90deg)'},{transform:'rotateY(0deg)'}], {duration:280});
+        tepki('incele', veri[0]);
+        konus(ters ? ipucuMetni : veri[1]);
+        return;
+      }
+      inceliyor = true;
+      ters = false;
+      tepki('incele', veri[0]);
+      konus(veri[1]);
+    }
+    ciz();
+  }
+  if (veri && (devam ? secildi() : oyun.izKaydet)) {
+    nesne.innerHTML = pul(MUHURLER[ipucu].simge) + '<span></span>';
+    nesne.onclick = izle;
+    bul('.sohbet-yuz').append(nesne);
+    nesne.title = veri[0] + ' (I)';
+    nesne.setAttribute('aria-keyshortcuts', 'i');
+  }
   function sor(i) {
+    tepki(i === 7 ? 'gergin' : sorulan.size ? 'yakin' : 'incele');
     sorulan.add(i);
     konus(replik[i + 1]);
     ciz();
@@ -212,6 +274,28 @@ function sohbetAc(davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
   function ciz() {
     sorular.replaceChildren();
     izGuncelle();
+    nesne.hidden = karar;
+    nesne.classList.toggle('inceleniyor', inceliyor);
+    if (!inceliyor && ters) {
+      ters = false;
+      nesne.innerHTML = pul(MUHURLER[ipucu].simge) + '<span></span>';
+    }
+    if (nesne.lastChild) nesne.lastChild.textContent = inceliyor ? 'Çevir' : devam ? 'İzi takip et' : secildi() ? 'Hatırla' : 'İncele';
+    if (inceliyor) {
+      hamle.textContent = '← Konuşmaya dön';
+      for (const i of [0,1]) {
+        const [eylem, cevap] = veri[2+i];
+        dugme(eylem, () => {
+          inceliyor = false;
+          oyun.izSecimi = i;
+          oyun.izKaydet(i, veri[0] + ' · ' + eylem + ' — ' + cevap);
+          izle();
+        });
+      }
+      sorular.firstChild.focus({preventScroll:true});
+      kutu.scrollTop = 0;
+      return;
+    }
     hamle.textContent = karar ? '← Konuşmaya dön' : 'Hamleni seç →';
     if (karar) {
       for (const sec of secimler) {
@@ -234,7 +318,14 @@ function sohbetAc(davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
     yeni.focus({ preventScroll:true });
     if (kutu.scrollHeight > kutu.clientHeight) kutu.scrollTop = 0;
   }
-  hamle.onclick = () => { bitir(); karar = !karar; ciz(); };
+  hamle.onclick = () => {
+    bitir();
+    if (inceliyor) { inceliyor = false; konus(soz); }
+    else karar = !karar;
+    delete kutu.dataset.his;
+    bul('#sohbet-ad').textContent = ad;
+    ciz();
+  };
   bul('.sohbet-kapat').onclick = () => kutu.close();
   kutu.addEventListener('click', e => {
     if (e.target === kutu) kutu.close();
@@ -245,7 +336,8 @@ function sohbetAc(davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
     if (ic.hidden) return;
     if (e.repeat) { if ([' ', 'Enter'].includes(e.key)) e.preventDefault(); return; }
     if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
-    if (e.key === ' ' && yazi) { e.preventDefault(); bitir(); }
+    if (e.key.toLowerCase() === 'i' && nesne.isConnected && !nesne.hidden) { e.preventDefault(); nesne.click(); }
+    else if (e.key === ' ' && yazi) { e.preventDefault(); bitir(); }
     else if (/^[1-4]$/.test(e.key)) {
       e.preventDefault();
       sorular.children[Number(e.key) - 1]?.click();

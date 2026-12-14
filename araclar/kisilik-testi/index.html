@@ -213,6 +213,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const DEPO = 'rpgc-kisilik-testi-v2';
 const muhurler = new Set();
+const bulgular = new Map();
 const hatiralar = () => [...muhurler].map(id => MUHURLER[id]);
 
 const urlParam = new URLSearchParams(location.search);
@@ -311,7 +312,7 @@ function odakla(el, hedef = el) {
 
 function kaydet() {
   try {
-    localStorage.setItem(DEPO, JSON.stringify({ adim, cevaplar, kod: sonuc?.kod, muhurler:[...muhurler] }));
+    localStorage.setItem(DEPO, JSON.stringify({ adim, cevaplar, kod: sonuc?.kod, muhurler:[...muhurler], bulgular:Object.fromEntries(bulgular) }));
   } catch {
     durum('Tarayıcı kayda izin vermedi. Sayfayı kapatana kadar devam edebilirsin.');
   }
@@ -322,6 +323,10 @@ try {
   const kayit = testKaydiCoz(ham);
   if (kayit) {
     ({ adim, cevaplar } = kayit);
+    for (const q of SORULAR.slice(0, cevaplar.length + 1)) {
+      const i = ham.bulgular?.[q.id];
+      if (MUHURLER[q.id]?.donus && (i === 0 || i === 1)) bulgular.set(q.id, i);
+    }
     if (Array.isArray(ham.muhurler)) {
       for (const q of SORULAR.slice(0, cevaplar.length + 1)) {
         if (MUHURLER[q.id]?.donus && ham.muhurler.includes(q.id)) muhurler.add(q.id);
@@ -512,8 +517,12 @@ function cizSoru(masada = false) {
         <span class="t-small muted">${secildi ? 'Devam için Enter' : '1–4 tuşlarıyla da seçebilirsin'}</span>
       </div>
     </div>`;
+  const izKaynak = [...bulgular.keys()].find(id => MUHURLER[id].donus === q.id);
   if (!masada || !secildi) konustur($('kt-alan').querySelector('.kt-sahne-kapak'), q.id, {
     onceki: id => cevaplar[SORULAR.findIndex(s => s.id === id)],
+    izKaynak,
+    izSecimi: bulgular.get(izKaynak || q.id),
+    izKaydet(i) { bulgular.set(q.id, i); kaydet(); },
     kazanildi: muhurler.has(q.id),
     hatira: hatiraBul(q.id, hatiralar()),
     kazan(m) {
@@ -698,6 +707,7 @@ function cizSonuc() {
     sonuc = null;
     cevaplar = [];
     muhurler.clear();
+    bulgular.clear();
     adim = 0;
     bekleyenTepki = null;
     try { localStorage.removeItem(DEPO); } catch {}
@@ -740,7 +750,7 @@ function secimYap(idx, masada = false) {
   if (!sec || sonuc) return;
   if (cevaplar[adim] !== idx) {
     // Değişen seçim, sonraki sahnelerin bağlamını da değiştirir.
-    for (const q of SORULAR.slice(adim + 1)) muhurler.delete(q.id);
+    for (const q of SORULAR.slice(adim + 1)) { muhurler.delete(q.id); bulgular.delete(q.id); }
     cevaplar = cevaplar.slice(0, adim);
     cevaplar.push(idx);
   }
