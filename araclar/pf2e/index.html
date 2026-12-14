@@ -105,10 +105,16 @@
           <a class="btn btn--primary" href="./" aria-current="page">Pathfinder 2e</a>
           <a class="btn btn--secondary" href="../cairn/">Cairn (OSR)</a>
           <a class="btn btn--secondary" href="../fate/">Fate Condensed</a>
+          <a class="btn btn--secondary" href="../dehlizler/">Dehlizler &amp; Devler</a>
           <a class="btn btn--secondary" href="../solo/">Solo (Ironsworn)</a>
         </nav>
-        <h1 id="h">Pathfinder 2e İnteraktif Öğrenme Simülasyonu</h1>
-        <p class="t-lead">Okuyarak değil, oynayarak öğren: 4 interaktif adımda üç eylem ekonomisi, Çoklu Saldırı Cezası, ±10 kritik kuralı ve kuşatma taktiğini bizzat dene.</p>
+        <h1 id="h">Pathfinder 2e İnteraktif Öğrenme Simülasyonu &amp; Rehberi</h1>
+        <p class="t-lead">Okuyarak değil, oynayarak öğren: 4 interaktif adımda üç eylem ekonomisi, Çoklu Saldırı Cezası, ±10 kritik kuralı ve kuşatma taktiğini bizzat dene; ardından tam kural özetine ve 30 terimlik sözlüğe göz at.</p>
+        <div class="btn-row" style="margin-top: var(--s-3);">
+          <a class="btn btn--secondary" href="#nasil-oynanir">Nasıl Oynanır? (6 Adımda PF2e)</a>
+          <a class="btn btn--secondary" href="../karakter/?sistem=pathfinder-2e">PF2e Karakter Stüdyosu</a>
+          <a class="btn btn--secondary" href="https://2e.aonprd.com/" target="_blank" rel="noopener">Archives of Nethys (ORC Resmî Arşiv) ↗</a>
+        </div>
       </div>
 
       <div class="pf-sim" id="pf-sim" aria-label="Pathfinder 2e adım adım öğrenme simülasyonu">
@@ -135,6 +141,61 @@
       <ul class="rows" id="pf-liste" style="margin-top: var(--s-3);"></ul>
     </div>
   </section>
+  <section class="section" id="nasil-oynanir" aria-labelledby="pf-rehber-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Pathfinder 2e Remaster · ORC Lisansı</p>
+        <h2 id="pf-rehber-h">Pathfinder 2e Nasıl Oynanır?</h2>
+        <p class="t-lead">D&amp;D 5e'den geçiyorsan ya da ilk kez başlıyorsan, Pathfinder 2e Remaster'ın masa başı temel akışı 6 adımda burada. Tüm sınıflar, büyüler ve canavarlar ORC lisansı kapsamında <a class="link" href="https://2e.aonprd.com/" target="_blank" rel="noopener">Archives of Nethys</a> üzerinden ücretsiz erişime açıktır.</p>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6 prose">
+          <h3>1. Karakter Kurulumu: A-B-C-D</h3>
+          <ul>
+            <li><b>Soy (Ancestry):</b> İnsandan cüceye, leshy'den gobline kadar başlangıç Can Puanı, boyut, hız ve soy yetenekleri verir.</li>
+            <li><b>Geçmiş (Background):</b> Karakterin maceradan önceki mesleğidir; 2 nitelik artışı, 1 beceri uzmanlığı ve 1 beceri hüneri kazandırır.</li>
+            <li><b>Sınıf (Class):</b> Ana niteliğini, saldırı/savunma uzmanlığını ve 1. seviye sınıf yeteneklerini belirler.</li>
+            <li><b>Nitelik Artışları (Attribute Modifiers):</b> Remaster'da 3–18 puan tablosu yerine doğrudan <code>+0</code>'dan başlayan net modifikatörler kullanılır; başlangıçta en yüksek nitelik genelde <code>+4</code> olur.</li>
+          </ul>
+          <h3>2. Uzmanlık Basamakları (TEML)</h3>
+          <p>Her beceri, silah, zırh ve kurtarma atışının 5 uzmanlık derecesinden biri vardır:</p>
+          <ul>
+            <li><b>Eğitimsiz (Untrained):</b> <code>+0</code> (seviye eklenmez).</li>
+            <li><b>Eğitimli (Trained):</b> <code>+2 + Seviye</code>.</li>
+            <li><b>Uzman (Expert):</b> <code>+4 + Seviye</code>.</li>
+            <li><b>Usta (Master):</b> <code>+6 + Seviye</code>.</li>
+            <li><b>Efsanevi (Legendary):</b> <code>+8 + Seviye</code>.</li>
+          </ul>
+          <h3>3. Üç Eylem Ekonomisi &amp; Çoklu Saldırı Cezası</h3>
+          <ul>
+            <li>Her turda <b>3 Eylem (◆◆◆)</b> ve tur dışı <b>1 Tepki (↺)</b> hakkın vardır. Yürüme (◆), Saldırı (◆), Kalkan Kaldırma (◆), Gözdağı Verme (◆) veya çoğu büyü (◆◆) aynı havuzdan harcanır.</li>
+            <li>Aynı turda ikinci kez saldırırsan <b>−5</b> (Çevik silahla <b>−4</b>), üçüncü kez saldırırsan <b>−10</b> (Çevik silahla <b>−8</b>) ceza alırsın. Bu yüzden 3. eylemi kalkan kaldırmak, hareket etmek veya düşmanı <em>Savunmasız (Off-Guard)</em> bırakmak için kullanmak çok daha verimlidir.</li>
+          </ul>
+        </div>
+        <div class="span-6 start-7 prose">
+          <h3>4. Dört Başarı Derecesi (±10 Kuralı)</h3>
+          <p>Her zar <code>1d20 + Nitelik + Uzmanlık + Bonuslar</code> şeklinde Zorluk Derecesi'ne (DC) karşı atılır:</p>
+          <ul>
+            <li><b>Kritik Başarı:</b> DC'yi <b>10 veya daha fazla</b> aşmak (veya doğal 20 ile başarıyı bir kademe yükseltmek). Saldırılarda hasar 2× olur.</li>
+            <li><b>Başarı:</b> DC'ye eşit veya üstü.</li>
+            <li><b>Başarısızlık:</b> DC'nin altı.</li>
+            <li><b>Kritik Başarısızlık:</b> DC'nin <b>10 veya daha fazla</b> altında kalmak (veya doğal 1 ile dereceyi bir kademe düşürmek).</li>
+          </ul>
+          <h3>5. Takım Oyunu, Durumlar &amp; Kahramanlık Puanı</h3>
+          <ul>
+            <li><b>Her +1 Önemlidir:</b> ±10 kuralı yüzünden +1 bonus hem isabet hem kritik ihtimalini aynı anda artırır. Kuşatma (<em>Off-Guard</em>, −2 ZS), Korkutma (<em>Frightened</em>) ve Yardım (<em>Aid</em>) oyunun kalbidir.</li>
+            <li><b>Kahramanlık Puanı (Hero Point):</b> Her oturuma 1 puanla başlarsın; başarısız bir zarı yeniden atmak ya da 0 CP'de ölümden dönmek için harcanır.</li>
+            <li><b>Ölüm ve Yaralanma:</b> 0 CP'ye düşünce <em>Ölmekte (Dying 1)</em> olursun (kritik vuruşta <em>Dying 2</em>). İyileşince <em>Yaralı (Wounded 1)</em> kalırsın; <em>Dying 4</em> ölüm demektir.</li>
+          </ul>
+          <h3>6. Savaş Arası &amp; Keşif Modu</h3>
+          <ul>
+            <li><b>10 Dakikalık Mola:</b> PF2e, her savaşa tam veya tama yakın Can Puanıyla girildiğini varsayar. <em>Tıp (Treat Wounds)</em> ile 10 dakikada iyileşme ve <em>Yeniden Odaklanma (Refocus)</em> ile Odak Puanı yenileme oyunun doğal ritmidir.</li>
+            <li><b>Resmî Ücretsiz Kaynak:</b> Tüm kural kitapları, sınıflar ve Remaster güncellemeleri Paizo'nun ORC lisansı altında <a class="link" href="https://2e.aonprd.com/" target="_blank" rel="noopener">2e.aonprd.com</a> üzerinde ücretsizdir.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 <footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
   <div class="wrap">
@@ -146,8 +207,8 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 13 Aralık 2026</span>
-        <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 14 Aralık 2026</span>
+        <span class="t-small muted">Pathfinder 2e Remaster kuralları Paizo Inc. tarafından ORC Lisansı kapsamında yayımlanır; resmî ücretsiz kural arşivi: <a class="link" href="https://2e.aonprd.com/" target="_blank" rel="noopener">Archives of Nethys</a>.</span>
       </div>
     </div>
   </div>
