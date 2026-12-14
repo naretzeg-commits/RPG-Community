@@ -290,3 +290,69 @@
   background:radial-gradient(ellipse at 50% 35%,#284459,#100f17 82%);border-color:#9dd8ea;color:#ceefff;
 }
 .sohbet-nesne.inceleniyor .masa-pul{width:clamp(54px,9vw,92px);height:auto;aspect-ratio:1}
+
+/* Faz 2: Disco Elysium İç Sesler + No, I'm Not a Human Fiziksel Gözlem + Pentiment Dil Sürçmesi */
+.sohbet-ic-ses {
+  margin:-8px 0 12px;
+  padding:9px 12px;
+  border-left:2px solid var(--ses-renk, #c8a872);
+  background:rgba(255,248,236,.035);
+  font-family:"Newsreader",Georgia,serif;
+  font-style:italic;
+  font-size:.96rem;
+  line-height:1.48;
+  color:#dfd5c5;
+}
+.sohbet-ic-ses b {
+  font-family:var(--font-mono,monospace);
+  font-style:normal;
+  font-size:11px;
+  letter-spacing:.05em;
+  color:var(--ses-renk, #c8a872);
+}
+.sohbet-gozlem {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin:0 0 12px;
+  padding:7px 10px;
+  border:1px solid rgba(200,168,114,.18);
+  border-radius:4px;
+  background:rgba(14,12,15,.65);
+}
+.sohbet-gozlem[hidden], .sohbet-ic-ses[hidden] { display:none !important; }
+.sohbet-dikkat {
+  font-family:var(--font-mono,monospace);
+  font-size:10.5px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:#9d907e;
+  margin-right:auto;
+}
+.oyun-sohbet .sohbet-goz-btn {
+  min-height:30px;
+  padding:3px 9px;
+  border:1px solid rgba(200,168,114,.28);
+  border-radius:3px;
+  font-family:var(--font-mono,monospace);
+  font-size:11px;
+  color:#ede3d2;
+  background:transparent;
+}
+.oyun-sohbet .sohbet-goz-btn.bakildi {
+  border-color:#c8a872;
+  color:#c8a872;
+  background:rgba(200,168,114,.1);
+}
+.oyun-sohbet .sohbet-goz-btn:disabled {
+  opacity:.35;
+  text-decoration:line-through;
+}
+.sohbet-surcme {
+  color:#b55b56;
+  text-decoration:line-through;
+  text-decoration-thickness:1.5px;
+  margin-right:3px;
+  opacity:.82;
+}

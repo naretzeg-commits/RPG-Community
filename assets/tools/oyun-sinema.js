@@ -117,29 +117,35 @@ export function foleyCal(tip, acik = true) {
   try {
     const t = ctx.currentTime;
     if (tip === 'secim') {
-      // Kâğıt / ahşap tıklaması
+      // Organik kâğıt hışırtısı / parşömen teması (filtreli kısa gürültü)
+      const len = Math.floor(ctx.sampleRate * 0.065);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1600, t);
+      bp.Q.value = 1.4;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.05, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.062);
+      src.connect(bp).connect(g).connect(ctx.destination);
+      src.start(t);
+    } else if (tip === 'darbe') {
+      // Tok ahşap / taş darbesi + hafif rezonans
       const o = ctx.createOscillator();
       const g = ctx.createGain();
       o.type = 'sine';
-      o.frequency.setValueAtTime(190, t);
-      o.frequency.exponentialRampToValueAtTime(72, t + 0.055);
+      o.frequency.setValueAtTime(108, t);
+      o.frequency.exponentialRampToValueAtTime(38, t + 0.18);
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.045, t + 0.006);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+      g.gain.linearRampToValueAtTime(0.08, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
       o.connect(g).connect(ctx.destination);
-      o.start(t); o.stop(t + 0.065);
-    } else if (tip === 'darbe') {
-      // Ağır karar / düşük bas vuruşu
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(115, t);
-      o.frequency.exponentialRampToValueAtTime(42, t + 0.22);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.075, t + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
-      o.connect(g).connect(ctx.destination);
-      o.start(t); o.stop(t + 0.25);
+      o.start(t); o.stop(t + 0.21);
     }
   } catch {}
 }

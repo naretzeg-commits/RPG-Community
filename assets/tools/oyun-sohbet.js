@@ -3,6 +3,7 @@ import { MUHURLER, izSur } from './oyun-muhru.js';
 import { BULGULAR, ARKA_YUZ } from './oyun-bulgulari.js';
 import { pul } from './oyun-masasi.js';
 import { REPLIKLER, ilkSoz } from './oyun-replikleri.js';
+import { PSIKOLOJI, SES_RENK } from './oyun-psikoloji.js';
 
 // Hyptosis, 200 Free Lorestrome Portraits (2017), CC0.
 // Kaynak 6 × 36 atlas. Satır sırasındaki 300 px kareler ayrı WebP dosyalarıdır.
@@ -69,6 +70,8 @@ function sohbetAc(id, davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
           <button type="button" class="sohbet-kapat" aria-label="Konuşmayı kapat">×</button>
         </div>
         <p class="sohbet-soz" role="status" aria-atomic="true"></p>
+        <div class="sohbet-ic-ses" aria-live="polite" hidden></div>
+        <div class="sohbet-gozlem" hidden></div>
         <div class="sohbet-sorular"></div>
         <div class="sohbet-son">
           <button type="button" class="iz-ac" hidden></button>
@@ -80,7 +83,52 @@ function sohbetAc(id, davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
   bul('#sohbet-ad').textContent = ad;
   bul('.sohbet-ic').style.setProperty('--yer', 'url("' + fon.src + '")');
   const metin = bul('.sohbet-soz');
+  const icSesEl = bul('.sohbet-ic-ses');
+  const gozlemEl = bul('.sohbet-gozlem');
   const sorular = bul('.sohbet-sorular');
+  const psi = PSIKOLOJI[id] || null;
+  let dikkat = 2;
+  const bakilan = new Set();
+
+  function icSesGoster(etiket, durumYazi, cumle, renk) {
+    icSesEl.replaceChildren();
+    icSesEl.style.setProperty('--ses-renk', renk || '#c8a872');
+    const bas = document.createElement('b');
+    bas.textContent = durumYazi ? `${etiket} [${durumYazi}]` : etiket;
+    const p = document.createElement('span');
+    p.textContent = ' — ' + cumle;
+    icSesEl.append(bas, p);
+    icSesEl.hidden = false;
+  }
+
+  function gozlemCiz() {
+    if (!psi?.belirti) { gozlemEl.hidden = true; return; }
+    gozlemEl.hidden = karar || inceliyor;
+    gozlemEl.replaceChildren();
+    const sayac = document.createElement('span');
+    sayac.className = 'sohbet-dikkat';
+    sayac.textContent = `Dikkat: ${dikkat}/2`;
+    gozlemEl.append(sayac);
+    const etiketler = [['gozler', 'Gözler'], ['eller', 'Eller'], ['nefes', 'Nefes']];
+    for (const [k, label] of etiketler) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sohbet-goz-btn' + (bakilan.has(k) ? ' bakildi' : '');
+      b.textContent = label;
+      b.disabled = !bakilan.has(k) && dikkat <= 0;
+      b.onclick = () => {
+        if (!bakilan.has(k)) {
+          if (dikkat <= 0) return;
+          bakilan.add(k);
+          dikkat--;
+        }
+        tepki('incele', ad);
+        icSesGoster('GÖZLEM · ' + label.toUpperCase(), '', psi.belirti[k], '#d4b483');
+        gozlemCiz();
+      };
+      gozlemEl.append(b);
+    }
+  }
   const hamle = bul('.sohbet-hamle');
   const ses = bul('.sohbet-ses');
   const sentez = window.speechSynthesis;
@@ -151,7 +199,17 @@ function sohbetAc(id, davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
   function bitir() {
     cancelAnimationFrame(yazi);
     yazi = 0;
-    metin.textContent = simdi;
+    const surcme = psi?.surcme;
+    if (surcme && simdi.includes(surcme[0]) && simdi.includes(surcme[2])) {
+      const idx = simdi.indexOf(surcme[2]);
+      metin.replaceChildren(
+        document.createTextNode(simdi.slice(0, idx)),
+        Object.assign(document.createElement('del'), { className: 'sohbet-surcme', textContent: surcme[1] }),
+        document.createTextNode(' ' + simdi.slice(idx)),
+      );
+    } else {
+      metin.textContent = simdi;
+    }
     kutu.classList.remove('sohbet-anlatiyor');
   }
   function konus(cumle) {
@@ -276,11 +334,19 @@ function sohbetAc(id, davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
     tepki(i === 7 ? 'gergin' : sorulan.size ? 'yakin' : 'incele');
     sorulan.add(i);
     konus(replik[i + 1]);
+    const sesVeri = psi?.sesler?.[i];
+    if (sesVeri) {
+      const [sesAd, tuttu, sesMetin] = sesVeri;
+      icSesGoster(sesAd, tuttu ? 'Başarılı' : 'Başarısız', sesMetin, SES_RENK[sesAd]);
+    } else {
+      icSesEl.hidden = true;
+    }
     ciz();
   }
   function ciz() {
     sorular.replaceChildren();
     izGuncelle();
+    gozlemCiz();
     nesne.hidden = karar;
     nesne.classList.toggle('inceleniyor', inceliyor);
     if (!inceliyor && ters) {
