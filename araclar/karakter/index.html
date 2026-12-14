@@ -432,7 +432,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 13 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 14 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -1186,9 +1186,40 @@ $('kk-dosya').addEventListener('change', async (e) => {
   } catch { $('kk-durum').textContent = 'Dosya okunamadı. Bu araçtan indirilmiş bir JSON dosyası seç.'; }
 });
 
+const HAZIR_BASLANGIC = {
+  savasci: {
+    ad: 'Boran (Hazır Savaşçı)', seviye: 1, irk: 'insan', sinif: 'savasci', gecmis: 'asker',
+    temel: { GÜÇ: 15, ÇEV: 13, DAY: 14, ZEK: 8, BİL: 12, KAR: 10 },
+    sinifBecerileri: ['Perception', 'Survival'], ekipmanSecim: [0, 0, 0, 0],
+  },
+  rahip: {
+    ad: 'Torin (Hazır Rahip)', seviye: 1, irk: 'cuce', sinif: 'rahip', gecmis: 'acolyte',
+    temel: { GÜÇ: 14, ÇEV: 10, DAY: 13, ZEK: 8, BİL: 15, KAR: 12 },
+    sinifBecerileri: ['Medicine', 'Persuasion'], ekipmanSecim: [0, 0, 0, 0],
+    buyuler: { hile: ['Sacred Flame', 'Light', 'Guidance'], seviye1: ['Cure Wounds', 'Bless', 'Guiding Bolt'] },
+  },
+  buyucu: {
+    ad: 'Elara (Hazır Büyücü)', seviye: 1, irk: 'elf', sinif: 'buyucu', gecmis: 'bilgin',
+    temel: { GÜÇ: 8, ÇEV: 14, DAY: 13, ZEK: 15, BİL: 12, KAR: 10 },
+    sinifBecerileri: ['Investigation', 'Insight'], ekipmanSecim: [0, 0, 0],
+    buyuler: { hile: ['Fire Bolt', 'Mage Hand', 'Light'], seviye1: ['Magic Missile', 'Mage Armor', 'Shield', 'Sleep'] },
+  },
+  duzenbaz: {
+    ad: 'Mira (Hazır Düzenbaz)', seviye: 1, irk: 'halfling', sinif: 'duzenbaz', gecmis: 'sokak',
+    temel: { GÜÇ: 8, ÇEV: 15, DAY: 14, ZEK: 12, BİL: 10, KAR: 13 },
+    sinifBecerileri: ['Acrobatics', 'Deception', 'Investigation', 'Perception'], ekipmanSecim: [1, 0, 0],
+  },
+};
+
 secenekleriKur();
-puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value)));
-ciz();
+const hazirId = new URLSearchParams(location.search).get('hazir');
+if (hazirId && HAZIR_BASLANGIC[hazirId]) {
+  formuDoldur(HAZIR_BASLANGIC[hazirId]);
+  $('kk-durum').textContent = 'Hazır 1. seviye karakter kâğıdı yüklendi — doğrudan A4 PDF yazdırabilir veya düzenleyebilirsin.';
+} else {
+  puanlariYaz(standartDagit(bul(SINIFLAR, $('kk-sinif').value)));
+  ciz();
+}
 listeCiz();
 
 // PNG kart: 1080x1350, Discord'da paylaşmak için

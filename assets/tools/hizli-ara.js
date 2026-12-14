@@ -429,44 +429,4 @@ try {
   }
 } catch {}
 
-// 10. "Sıradaki adım" akıllı akış çubuğu (çıkmaz sokak bırakmayan içerik döngüsü)
-(() => {
-  const main = document.querySelector('main');
-  if (!main || document.getElementById('siradaki-adim')) return;
-  const p = location.pathname;
-  const altArac = /\/araclar\/[a-z0-9-]+\//i.test(p);
-  const altBestiyer = /\/bestiyer\/(?!mitoloji\/)[a-z0-9-]+\//i.test(p);
-  const efsaneSayfa = /\/efsaneler\/$/i.test(p);
-  if (!altArac && !altBestiyer && !efsaneSayfa) return;
-
-  let oneriler;
-  if (p.includes('/araclar/karakter/')) {
-    oneriler = [['araclar/buyuler/', '144 SRD Büyü'], ['araclar/gecmis/', 'Karakter Geçmişi Kur'], ['araclar/zar/', 'Zar At']];
-  } else if (p.includes('/araclar/ilk-oyun/')) {
-    oneriler = [['araclar/karakter/', 'Kendi Karakterini Kur'], ['araclar/siniflar/', '12 SRD Sınıfı'], ['duyurular/', 'Açık Discord Masaları']];
-  } else if (p.includes('/araclar/zar/')) {
-    oneriler = [['araclar/ilk-oyun/', '10 Dk İlk FRP Oyunu'], ['araclar/karakter/', 'Karakter Oluştur'], ['araclar/calisma-masasi/', 'GM Çalışma Masası']];
-  } else if (p.includes('/araclar/siniflar/')) {
-    oneriler = [['araclar/karakter/', 'Karakter Oluştur'], ['araclar/buyuler/', '144 SRD Büyü'], ['araclar/seviye/', '1–20. Seviye Tablosu']];
-  } else if (altBestiyer) {
-    oneriler = [['araclar/karsilasma/', 'Karşılaşma Hesapla'], ['araclar/bes-oda/', '5 Odalı Zindan Kur'], ['araclar/canta/', 'Masa Çantam']];
-  } else if (efsaneSayfa) {
-    oneriler = [['efsaneler/yol/', 'Anadolu Yolu Rotası'], ['araclar/yolculuk/', 'Yolculuk Olayları'], ['bestiyer/', '135 Varlıklı Bestiyer']];
-  } else {
-    oneriler = [['araclar/ilk-oyun/', '10 Dk İlk FRP Oyunu'], ['araclar/calisma-masasi/', 'GM Çalışma Masası'], ['araclar/zar/', 'Zar At']];
-  }
-
-  const sec = document.createElement('section');
-  sec.id = 'siradaki-adim';
-  sec.className = 'section siradaki-adim rapor-araclar';
-  sec.setAttribute('aria-label', 'Sıradaki adım önerileri');
-  sec.innerHTML = `<div class="wrap"><div class="siradaki-adim__ic">
-    <span class="devam-serit__etiket">Sıradaki adım</span>
-    <nav class="btn-row sis-gecis" aria-label="İlgili araçlar">
-      ${oneriler.map(([u, ad], i) => `<a class="btn ${i === 0 ? 'btn--primary' : 'btn--secondary'}" href="${esc(kok + u)}">${esc(ad)}</a>`).join('')}
-    </nav>
-  </div></div>`;
-  main.appendChild(sec);
-})();
-
 bulutHesapBaslat();

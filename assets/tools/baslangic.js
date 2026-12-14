@@ -127,7 +127,7 @@ export function karakterHtml(k) {
 <p><b>Kurtarma atışları.</b> ${esc(k.kurtarma)}.</p>
 <p><b>Saldırı.</b> ${esc(k.saldiri)}.</p>
 <p><b>Özellikler.</b> ${esc(k.ozellik)}</p>
-<div class="btn-row"><button class="btn btn--secondary" type="button" data-karakter="${esc(k.id)}">Karakteri kopyala</button></div>
+<div class="btn-row"><a class="btn btn--primary" href="../karakter/?hazir=${esc(k.id)}">5e Karakter Kâğıdını Aç (A4 PDF)</a><button class="btn btn--secondary" type="button" data-karakter="${esc(k.id)}">Kopyala</button></div>
 </div>`;
 }
 
