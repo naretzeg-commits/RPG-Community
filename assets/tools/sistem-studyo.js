@@ -452,18 +452,172 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
       </div>`).join('');
   };
 
-  let sonZar = 'Herhangi bir nitelik kutusuna tıklayarak bu sistemin kendi zarıyla test at.';
+  let sonZar = '';
   const formatSure = (sn) => `${String(Math.floor(sn / 60)).padStart(2, '0')}:${String(sn % 60).padStart(2, '0')}`;
+
+  const sayacSatiri = () => `
+    <div class="st-sayac-tablo">
+      ${s.sayaclar.map((sc) => `<div class="st-sayac-hucre">
+        <span class="st-sayac-ad">${esc(sc.ad)}</span>
+        <div class="st-sayac-val">
+          <button type="button" class="st-pm" data-sc-deg="${esc(sc.id)}" data-delta="-1" aria-label="${esc(sc.ad)} azalt">−</button>
+          <b>${esc(veri.sayac[sc.id])}</b>
+          <button type="button" class="st-pm" data-sc-deg="${esc(sc.id)}" data-delta="1" aria-label="${esc(sc.ad)} artır">+</button>
+        </div>
+      </div>`).join('')}
+    </div>`;
+
+  const altIkiSutun = () => `
+    <div class="st-iki-sutun">
+      <div class="st-blok"><h3>${esc(s.beceriEtiket)}</h3><ul>${(veri.beceriler || []).map((b) => `<li>${esc(b)}</li>`).join('') || '<li>-</li>'}</ul></div>
+      <div class="st-blok"><h3>Ekipman</h3><ul>${(veri.ekipman || []).map((e) => `<li>${esc(e)}</li>`).join('') || '<li>-</li>'}</ul></div>
+    </div>
+    ${veri.not ? `<div class="st-blok"><h3>Notlar</h3><p class="st-not-p">${esc(veri.not)}</p></div>` : ''}`;
+
+  const zarBand = () => sonZar
+    ? `<div class="st-zar-sonuc" id="st-zar-sonuc" aria-live="polite"><span>${esc(sonZar)}</span></div>${zarGecmisi.length > 1 ? `<div class="st-zar-gecmis">${zarGecmisi.slice(1, 4).map((g) => `<span>${esc(g)}</span>`).join('')}</div>` : ''}`
+    : `<div id="st-zar-sonuc" aria-live="polite"></div>`;
 
   const kagitCiz = () => {
     const tur = sistemTuretilmis(s, veri);
-    const ozelWidget = s.id === 'blades-in-the-dark'
-      ? `<div class="st-stres-bar"><span>STRES:</span>${Array.from({ length: 9 }, (_, i) => `<button type="button" class="st-stres-kutu${i < (Number(veri.sayac.stress) || 0) ? ' dolu' : ''}" data-stres-set="${i + 1}" aria-label="Stres ${i + 1}">${i + 1}</button>`).join('')}</div>`
-      : s.id === 'shadowdark'
+    let govde = '';
+
+    if (s.id === 'call-of-cthulhu') {
+      // Gerçek Chaosium 1920'ler Investigator Sheet: çizgili kimlik + 3 bölmeli Ana | 1/2 | 1/5 kutuları
+      govde = `
+        <div class="st-coc-ust">
+          <div class="st-coc-baslik">
+            <span class="st-coc-donem">1920’LER ARAŞTIRMACI DOSYASI</span>
+            <h2 class="st-kagit__ad">${esc(veri.ad || 'İsimsiz Araştırmacı')}</h2>
+          </div>
+          <div class="st-coc-kimlik">
+            <div><span>Meslek</span><b>${esc(veri.rol)}</b></div>
+            <div><span>Şehir / Dönem</span><b>${esc(veri.ikincil)}</b></div>
+          </div>
+        </div>
+        ${tur.ozet ? `<div class="st-ozet-serit">${esc(tur.ozet)}</div>` : ''}
+        <div class="st-coc-grid">
+          ${s.ozellikler.map((o) => {
+            const n = Number(veri.oz[o.id]) || 0;
+            return `<button type="button" class="st-coc-kutu" data-zar-oz="${esc(o.id)}" title="d100 testi için tıkla">
+              <span class="st-coc-et">${esc(o.ad)}</span>
+              <span class="st-coc-ana">${n}</span>
+              <span class="st-coc-alt"><i>${Math.floor(n / 2)}</i><i>${Math.floor(n / 5)}</i></span>
+            </button>`;
+          }).join('')}
+        </div>
+        ${sayacSatiri()}
+        ${zarBand()}
+        ${altIkiSutun()}
+      `;
+    } else if (s.id === 'vampire-v5' || s.id === 'werewolf-wta' || s.id === 'mage-mta') {
+      // Gerçek World of Darkness 3 sütunlu (Fiziksel / Sosyal / Zihinsel) yatay nokta düzeni
+      const gruplar = [
+        ['Fiziksel', s.ozellikler.slice(0, 3)],
+        ['Sosyal', s.ozellikler.slice(3, 6)],
+        ['Zihinsel', s.ozellikler.slice(6, 9)],
+      ];
+      govde = `
+        <div class="st-wod-ust">
+          <div><span>Ad</span><h2 class="st-kagit__ad">${esc(veri.ad || 'İsimsiz')}</h2></div>
+          <div><span>${esc(s.rolEtiket)}</span><b>${esc(veri.rol)}</b></div>
+          <div><span>${esc(s.ikincilEtiket)}</span><b>${esc(veri.ikincil)}</b></div>
+        </div>
+        <div class="st-wod-bolum-h">NİTELİKLER</div>
+        <div class="st-wod-3sutun">
+          ${gruplar.map(([ad, liste]) => `<div class="st-wod-kol">
+            <h4>${ad}</h4>
+            ${liste.map((o) => {
+              const n = Math.max(0, Math.min(5, Number(veri.oz[o.id]) || 0));
+              return `<button type="button" class="st-wod-satir" data-zar-oz="${esc(o.id)}" title="d10 havuzu at">
+                <span>${esc(o.ad)}</span>
+                <i class="st-noktalar">${'●'.repeat(n)}${'○'.repeat(5 - n)}</i>
+              </button>`;
+            }).join('')}
+          </div>`).join('')}
+        </div>
+        ${sayacSatiri()}
+        ${tur.ozet ? `<div class="st-ozet-serit">${esc(tur.ozet)}</div>` : ''}
+        ${zarBand()}
+        ${altIkiSutun()}
+      `;
+    } else if (s.id === 'cyberpunk-red' || s.id === 'shadowrun' || s.id === 'starfinder' || s.id === 'traveller') {
+      // Gerçek R. Talsorian Cyberpunk RED / Endüstriyel Sci-Fi Tablo Düzeni
+      govde = `
+        <div class="st-cyb-ust">
+          <div class="st-cyb-handle"><span>HANDLE / AD</span><h2 class="st-kagit__ad">${esc(veri.ad || 'EDGERUNNER')}</h2></div>
+          <div class="st-cyb-meta">
+            <div><span>${esc(s.rolEtiket)}</span><b>${esc(veri.rol)}</b></div>
+            <div><span>${esc(s.ikincilEtiket)}</span><b>${esc(veri.ikincil)}</b></div>
+          </div>
+        </div>
+        ${tur.ozet ? `<div class="st-cyb-band">${esc(tur.ozet)}</div>` : ''}
+        <div class="st-cyb-stats">
+          ${s.ozellikler.map((o) => `<button type="button" class="st-cyb-cell" data-zar-oz="${esc(o.id)}" title="Test zarı at">
+            <small>${esc(o.ad)}</small><b>${esc(veri.oz[o.id])}</b>
+          </button>`).join('')}
+        </div>
+        ${sayacSatiri()}
+        ${zarBand()}
+        ${altIkiSutun()}
+      `;
+    } else if (s.id === 'blades-in-the-dark') {
+      // Gerçek Blades in the Dark Playbook: Stres sırası + 3 sütunlu Eylem Puanları
+      const gruplar = [
+        ['İçgüdü (Insight)', s.ozellikler.slice(0, 4)],
+        ['Hüner (Prowess)', s.ozellikler.slice(4, 8)],
+        ['Kararlılık (Resolve)', s.ozellikler.slice(8, 12)],
+      ];
+      govde = `
+        <div class="st-kagit__baslik">
+          <h2 class="st-kagit__ad">${esc(veri.ad || 'Haydut')}</h2>
+          <span class="st-kagit__rol">${esc(veri.rol)} · ${esc(veri.ikincil)}</span>
+        </div>
+        <div class="st-stres-bar"><span>STRES</span><div>${Array.from({ length: 9 }, (_, i) => `<button type="button" class="st-stres-kutu${i < (Number(veri.sayac.stress) || 0) ? ' dolu' : ''}" data-stres-set="${i + 1}" aria-label="Stres ${i + 1}">${i + 1}</button>`).join('')}</div></div>
+        <div class="st-wod-3sutun">
+          ${gruplar.map(([ad, liste]) => `<div class="st-wod-kol">
+            <h4>${ad}</h4>
+            ${liste.map((o) => {
+              const n = Math.max(0, Math.min(4, Number(veri.oz[o.id]) || 0));
+              return `<button type="button" class="st-wod-satir" data-zar-oz="${esc(o.id)}" title="d6 havuzu at">
+                <span>${esc(o.ad)}</span>
+                <i class="st-noktalar">${'●'.repeat(n)}${'○'.repeat(4 - n)}</i>
+              </button>`;
+            }).join('')}
+          </div>`).join('')}
+        </div>
+        ${sayacSatiri()}
+        ${zarBand()}
+        ${altIkiSutun()}
+      `;
+    } else {
+      // Basılı Kitap Tablosu (Mörk Borg Zine, Alien MU/TH/UR, Warhammer 10'lu profil, Shadowdark meşale, PF2e, DW, Symbaroum, Savage, GURPS)
+      const ozelBar = s.id === 'shadowdark'
         ? `<div class="st-mesale-bar"><span>🔥 Meşale: <b id="st-mesale-saat">${formatSure(mesaleSaniye)}</b></span><div style="display:flex;gap:6px;"><button type="button" class="st-mini-btn" id="st-mesale-toggle">${mesaleCalisiyor ? '⏸ Duraklat' : '▶ Yak'}</button><button type="button" class="st-mini-btn" id="st-mesale-sifirla">↺ 60:00</button></div></div>`
         : s.id === 'alien-rpg'
-          ? `<div class="st-hud-satir"><span>MU/TH/UR 6000 · BİYOMETRİK DURUM: ${Number(veri.sayac.stress) > 3 ? 'YÜKSEK STRES ⚠️' : 'STABİL'}</span></div>`
+          ? `<div class="st-hud-satir"><span>MU/TH/UR 6000 // STRES: ${veri.sayac.stress || 0}/10 · ${Number(veri.sayac.stress) > 3 ? 'PANİK RİSKİ' : 'STABİL'}</span></div>`
           : '';
+      govde = `
+        <div class="st-kagit__baslik">
+          <h2 class="st-kagit__ad">${esc(veri.ad || 'İsimsiz Karakter')}</h2>
+          <span class="st-kagit__rol">${esc(veri.rol)} · ${esc(veri.ikincil)}</span>
+        </div>
+        ${tur.ozet ? `<div class="st-ozet-serit">${esc(tur.ozet)}</div>` : ''}
+        ${ozelBar}
+        <div class="st-tablo-stats">
+          ${s.ozellikler.map((o) => {
+            const val = veri.oz[o.id];
+            const goster = o.mod === 'die' ? `d${val}` : (o.mod === 'mork' || o.mod === 'pfmod') && Number(val) > 0 ? `+${val}` : val;
+            return `<button type="button" class="st-tablo-cell" data-zar-oz="${esc(o.id)}" title="Test zarı at">
+              <small>${esc(o.ad)}</small><b>${esc(goster)}</b>
+            </button>`;
+          }).join('')}
+        </div>
+        ${sayacSatiri()}
+        ${zarBand()}
+        ${altIkiSutun()}
+      `;
+    }
 
     $('st-kagit').innerHTML = `
       <span class="st-kose st-kose--tl" aria-hidden="true"></span>
@@ -471,39 +625,7 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
       <span class="st-kose st-kose--bl" aria-hidden="true"></span>
       <span class="st-kose st-kose--br" aria-hidden="true"></span>
       ${filigranHtml}
-      <div class="st-kagit__baslik">
-        <h2 class="st-kagit__ad">${esc(veri.ad || 'İsimsiz Karakter')}</h2>
-        <span class="st-kagit__rol">${esc(veri.rol)} · ${esc(veri.ikincil)}</span>
-      </div>
-      ${tur.ozet ? `<div class="st-ozet-serit">${esc(tur.ozet)}</div>` : ''}
-      ${ozelWidget}
-      <div class="st-sayac-kartlar">
-        ${s.sayaclar.map((sc) => `<div class="st-sayac-kart">
-          <span>${esc(sc.ad)}</span>
-          <b>${esc(veri.sayac[sc.id])}</b>
-          <div class="st-sayac-ctrl">
-            <button type="button" data-sc-deg="${esc(sc.id)}" data-delta="-1" aria-label="${esc(sc.ad)} azalt">−</button>
-            <button type="button" data-sc-deg="${esc(sc.id)}" data-delta="1" aria-label="${esc(sc.ad)} artır">+</button>
-          </div>
-        </div>`).join('')}
-      </div>
-      <div class="st-stat-kartlar">
-        ${s.ozellikler.map((o) => {
-          const val = veri.oz[o.id];
-          const goster = o.mod === 'die' ? `d${val}` : (o.mod === 'mork' || o.mod === 'pfmod') && Number(val) > 0 ? `+${val}` : val;
-          const altBilgi = s.zarTipi === 'd100'
-            ? `<i>${Math.floor(Number(val) / 2)} / ${Math.floor(Number(val) / 5)}</i>`
-            : o.mod === '1to5'
-              ? `<i class="st-noktalar">${'●'.repeat(Math.max(0, Math.min(5, Number(val) || 0)))}${'○'.repeat(Math.max(0, 5 - (Number(val) || 0)))}</i>`
-              : '';
-          return `<button type="button" class="st-stat-btn" data-zar-oz="${esc(o.id)}" title="Tıkla ve zar at"><small>${esc(o.ad)}</small><b>${esc(goster)}</b>${altBilgi}<em>${esc(meta.zarIkon)} Zar at</em></button>`;
-        }).join('')}
-      </div>
-      <div class="st-zar-sonuc" id="st-zar-sonuc" aria-live="polite">${esc(sonZar)}</div>
-      ${zarGecmisi.length > 1 ? `<div class="st-zar-gecmis">${zarGecmisi.slice(1, 5).map((g) => `<span>${esc(g)}</span>`).join('')}</div>` : ''}
-      <div class="st-blok"><h3>${esc(s.beceriEtiket)}</h3><ul>${(veri.beceriler || []).map((b) => `<li>${esc(b)}</li>`).join('') || '<li>-</li>'}</ul></div>
-      <div class="st-blok"><h3>Ekipman</h3><ul>${(veri.ekipman || []).map((e) => `<li>${esc(e)}</li>`).join('') || '<li>-</li>'}</ul></div>
-      ${veri.not ? `<div class="st-blok"><h3>Notlar</h3><p style="margin:0;font-size:.92rem;">${esc(veri.not)}</p></div>` : ''}
+      ${govde}
       <p class="st-kural-not"><b>${esc(s.ad)}:</b> ${esc(s.kuralNotu)}</p>
     `;
   };

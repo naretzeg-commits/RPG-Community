@@ -38,32 +38,32 @@
   --st-sheet-card: rgba(24, 33, 29, .05);
 }
 
-/* 2. Vampire V5: Mat obsidyen + kurumuş şarap kırmızısı + fildişi kâğıt */
+/* 2. Vampire V5: Gerçek V5 kitabı — fildişi sayfa, koyu bordo şeritler, 3 sütun nokta */
 .st-studyo.tema-vampir {
   --st-bg: #151213;
-  --st-accent: #8a1f2b;
+  --st-accent: #7a1420;
   --st-accent2: #c59b9f;
   --st-border: rgba(197, 155, 159, .2);
   --st-input-bg: #1c1819;
-  --st-sheet-bg: #1b1618;
-  --st-sheet-ink: #ebe4e0;
-  --st-sheet-muted: #a69598;
-  --st-sheet-border: #59262d;
-  --st-sheet-card: rgba(255, 255, 255, .035);
+  --st-sheet-bg: #f4f1ec;
+  --st-sheet-ink: #1a1416;
+  --st-sheet-muted: #5c4b4e;
+  --st-sheet-border: #8c6b70;
+  --st-sheet-card: rgba(122, 20, 32, .04);
 }
 
-/* 3. Cyberpunk RED: Mat antrasit dergi sayfası + kırmızı başlık bandı (sıfır neon glow) */
+/* 3. Cyberpunk RED: Gerçek R. Talsorian RED kitabı — beyaz teknik sayfa, saf siyah ve kırmızı bloklar */
 .st-studyo.tema-siber {
-  --st-bg: #141518;
-  --st-accent: #c42838;
-  --st-accent2: #9ba7b4;
+  --st-bg: #141416;
+  --st-accent: #cf1b2b;
+  --st-accent2: #d4d6da;
   --st-border: rgba(255, 255, 255, .14);
-  --st-input-bg: #1b1d22;
-  --st-sheet-bg: #181a1f;
-  --st-sheet-ink: #ebedf0;
-  --st-sheet-muted: #9098a3;
-  --st-sheet-border: #6e262e;
-  --st-sheet-card: rgba(255, 255, 255, .035);
+  --st-input-bg: #1c1d21;
+  --st-sheet-bg: #f4f4f2;
+  --st-sheet-ink: #111111;
+  --st-sheet-muted: #4b4e54;
+  --st-sheet-border: #18181b;
+  --st-sheet-card: #eaeae6;
 }
 
 /* 4. Alien RPG: Mat eski monokrom terminal (göz yakmayan soluk yeşil fosfor) */
@@ -442,6 +442,140 @@
 .st-slot-ac small { color: var(--st-muted); font-weight: 400; }
 .st-slot-sil { border: 0; border-left: 1px solid var(--st-border); background: transparent; color: var(--st-muted); padding: 5px 7px; cursor: pointer; font-size: 13px; }
 .st-slot-sil:hover { color: #e4002b; }
+
+/* --- GERÇEK KİTAP / SHEET YERLEŞİMLERİ (SIFIR SAAS KARTI) --- */
+
+/* Birleşik Basılı Sayaç Tablosu */
+.st-sayac-tablo {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1.5px solid var(--st-sheet-border); margin: 12px 0 14px;
+}
+@media (max-width: 560px) { .st-sayac-tablo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.st-sayac-hucre {
+  padding: 7px 8px; text-align: center; border-right: 1px solid var(--st-sheet-border);
+  border-bottom: 1px solid var(--st-sheet-border); margin-right: -1px; margin-bottom: -1px;
+}
+.st-sayac-ad { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--st-sheet-muted); margin-bottom: 2px; }
+.st-sayac-val { display: inline-flex; align-items: center; gap: 6px; }
+.st-sayac-val b { font: 700 1.2rem/1 var(--font-mono, monospace); color: var(--st-sheet-ink); }
+.st-pm {
+  width: 18px; height: 18px; padding: 0; border: 1px solid transparent; background: transparent;
+  color: var(--st-sheet-muted); font: 700 13px/1 var(--font-mono, monospace); cursor: pointer; opacity: .45;
+}
+.st-sayac-hucre:hover .st-pm, .st-pm:focus-visible { opacity: 1; border-color: var(--st-sheet-border); color: var(--st-accent); }
+
+.st-iki-sutun { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 12px; }
+@media (max-width: 560px) { .st-iki-sutun { grid-template-columns: 1fr; gap: 12px; } }
+.st-not-p { margin: 0; font-size: .9rem; color: var(--st-sheet-ink); }
+
+/* 1. CALL OF CTHULHU 7E — Art Deco Kimlik + Gerçek 3 Bölmeli Ana | 1/2 | 1/5 Kutuları */
+.st-coc-ust {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: end;
+  padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid var(--st-accent);
+}
+@media (max-width: 560px) { .st-coc-ust { grid-template-columns: 1fr; } }
+.st-coc-donem { display: block; font: 700 10px/1.2 var(--font-mono, monospace); letter-spacing: .12em; color: var(--st-accent); margin-bottom: 3px; }
+.st-coc-kimlik { display: grid; gap: 5px; font-size: 12.5px; }
+.st-coc-kimlik > div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted var(--st-sheet-border); padding-bottom: 2px; }
+.st-coc-kimlik span { color: var(--st-sheet-muted); font-size: 11px; text-transform: uppercase; }
+.st-coc-kimlik b { color: var(--st-sheet-ink); font-family: Georgia, serif; }
+
+.st-coc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+@media (max-width: 560px) { .st-coc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.st-coc-kutu {
+  display: grid; grid-template-columns: 1fr 28px; grid-template-rows: auto 1fr;
+  padding: 0; border: 1.5px solid var(--st-sheet-border); background: transparent;
+  color: var(--st-sheet-ink); cursor: pointer; text-align: center;
+}
+.st-coc-kutu:hover { border-color: var(--st-accent); background: rgba(44, 87, 70, .06); }
+.st-coc-et {
+  grid-column: 1 / -1; padding: 3px 4px; border-bottom: 1px solid var(--st-sheet-border);
+  background: var(--st-accent); color: #f5f2ea; font: 700 10px/1.1 var(--font-mono, monospace); letter-spacing: .04em;
+}
+.st-coc-ana {
+  display: grid; place-items: center; padding: 6px 2px;
+  font: 700 1.25rem/1 Georgia, serif; border-right: 1px solid var(--st-sheet-border);
+}
+.st-coc-alt { display: grid; grid-template-rows: 1fr 1fr; }
+.st-coc-alt i {
+  display: grid; place-items: center; font-style: normal;
+  font: 600 10px/1 var(--font-mono, monospace); color: var(--st-sheet-muted);
+}
+.st-coc-alt i:first-child { border-bottom: 1px solid var(--st-sheet-border); }
+
+/* 2. WORLD OF DARKNESS (Vampire V5 / Werewolf / Mage) & BLADES — 3 Sütunlu Nokta Listesi */
+.st-wod-ust {
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; align-items: end;
+  padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid var(--st-accent);
+}
+@media (max-width: 560px) { .st-wod-ust { grid-template-columns: 1fr; } }
+.st-wod-ust span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--st-sheet-muted); }
+.st-wod-ust b { font-family: Georgia, serif; font-size: .98rem; color: var(--st-sheet-ink); }
+.st-wod-bolum-h {
+  text-align: center; font: 700 11px/1.2 Georgia, serif; letter-spacing: .16em;
+  color: #fff; background: var(--st-accent); padding: 4px 8px; margin-bottom: 10px;
+}
+.st-wod-3sutun { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 12px; }
+@media (max-width: 640px) { .st-wod-3sutun { grid-template-columns: 1fr; gap: 10px; } }
+.st-wod-kol h4 {
+  margin: 0 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--st-sheet-border);
+  font: 700 11px/1.2 Georgia, serif; text-transform: uppercase; letter-spacing: .06em; color: var(--st-accent);
+}
+.st-wod-satir {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 4px 3px; border: 0; border-bottom: 1px dotted var(--st-sheet-border);
+  background: transparent; color: var(--st-sheet-ink); font-size: 12.5px; cursor: pointer; text-align: left;
+}
+.st-wod-satir:hover { background: var(--st-sheet-card); }
+.st-wod-satir .st-noktalar { font-style: normal; color: var(--st-accent); letter-spacing: 1.5px; font-size: 11px; white-space: nowrap; }
+
+/* 3. CYBERPUNK RED / TRAVELLER / SCI-FI — Kırmızı-Siyah-Beyaz Endüstriyel Tablo */
+.st-cyb-ust {
+  display: grid; grid-template-columns: 1.2fr 1fr; background: #111112; color: #fff;
+  margin: -22px -24px 14px; padding: 14px 20px; border-bottom: 4px solid var(--st-accent); gap: 12px;
+}
+@media (max-width: 560px) { .st-cyb-ust { grid-template-columns: 1fr; margin: -14px -16px 12px; padding: 12px 14px; } }
+.st-cyb-ust span { display: block; font: 700 9.5px/1.1 var(--font-mono, monospace); letter-spacing: .1em; color: var(--st-accent); }
+.st-cyb-ust .st-kagit__ad { color: #fff; margin: 2px 0 0; font-size: 1.45rem; }
+.st-cyb-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
+.st-cyb-meta b { font: 700 .92rem/1.2 var(--font-mono, monospace); color: #f4f4f2; }
+.st-cyb-band {
+  background: var(--st-accent); color: #fff; padding: 5px 10px; margin-bottom: 12px;
+  font: 700 11.5px/1.3 var(--font-mono, monospace); letter-spacing: .04em;
+}
+.st-cyb-stats {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 2px solid var(--st-sheet-border); margin-bottom: 12px;
+}
+@media (max-width: 560px) { .st-cyb-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.st-cyb-cell {
+  display: flex; flex-direction: column; align-items: center; padding: 7px 4px;
+  border: 0; border-right: 1px solid var(--st-sheet-border); border-bottom: 1px solid var(--st-sheet-border);
+  background: transparent; color: var(--st-sheet-ink); cursor: pointer;
+}
+.st-cyb-cell:hover { background: var(--st-accent); color: #fff; }
+.st-cyb-cell:hover small { color: #fff; }
+.st-cyb-cell small { font: 700 10px/1 var(--font-mono, monospace); color: var(--st-sheet-muted); margin-bottom: 3px; }
+.st-cyb-cell b { font: 700 1.25rem/1 var(--font-mono, monospace); }
+
+/* 4. BASILI KİTAP TABLOSU (Warhammer 10'lu profil, Mörk Borg, Shadowdark, PF2e, DW, Symbaroum, GURPS, Alien) */
+.st-tablo-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  border: 1.5px solid var(--st-sheet-border); margin-bottom: 12px;
+}
+.st-tablo-cell {
+  display: flex; flex-direction: column; align-items: center; padding: 7px 4px;
+  border: 0; border-right: 1px solid var(--st-sheet-border); border-bottom: 1px solid var(--st-sheet-border);
+  background: transparent; color: var(--st-sheet-ink); cursor: pointer;
+}
+.st-tablo-cell:hover { background: var(--st-sheet-card); }
+.st-tablo-cell small { font: 700 10px/1.1 var(--font-mono, monospace); color: var(--st-sheet-muted); margin-bottom: 3px; text-transform: uppercase; }
+.st-tablo-cell b { font: 700 1.2rem/1 var(--font-mono, monospace); }
+
+/* Mörk Borg özel: saf siyah ters başlık bloğu */
+.st-studyo.tema-mork .st-kagit__baslik { background: #111110; color: #e6d84c; margin: -22px -24px 14px; padding: 14px 20px; border-bottom: 0; }
+.st-studyo.tema-mork .st-kagit__ad { color: #e6d84c; }
+.st-studyo.tema-mork .st-kagit__rol { color: #fff; }
 
 /* --- 8 FARKLI ÇERÇEVE GEOMETRİSİ & TİPOGRAFİ --- */
 .st-studyo.cerceve-dosya .st-ust h1,
