@@ -2,9 +2,10 @@
 // (D&D 5e, Cairn, Fate Condensed, Dehlizler & Devler) pdf-lib ile canlı doldurur ve indirir.
 
 const PDF_LIB_CDN = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm';
+const FONTKIT_CDN = 'https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/+esm';
+const TR_FONT_URL = '../../assets/pdf/tr-font.ttf';
 
-// PDF gömülü Helvetica (WinAnsi) fontu ğ/ş/ı/İ karakterlerini desteklemez;
-// okunabilirliğini kaybetmeden WinAnsi-güvenli ASCII karşılıklarına çevirir.
+// Font yüklenemezse WinAnsi fallback; font yüklendiyse tam Türkçe Unicode korunur.
 function winAnsi(s) {
   return String(s ?? '')
     .replace(/ğ/g, 'g').replace(/Ğ/g, 'G')
@@ -15,6 +16,11 @@ function winAnsi(s) {
     .replace(/[“”]/g, '"')
     .replace(/·/g, '|')
     .replace(/[^\x09\x0A\x0D\x20-\xFF]/g, '');
+}
+
+function temizMetin(s, unicode) {
+  const str = String(s ?? '').replace(/–|—/g, '-').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/·/g, '|');
+  return unicode ? str : winAnsi(str);
 }
 
 const fmt = (n) => (Number(n) >= 0 ? `+${Number(n)}` : `${Number(n)}`);
@@ -50,35 +56,35 @@ const SKILL_MAP = {
 };
 
 let pdfLibCache = null;
+let trFontAssetsCache = null;
+
 async function loadPdfLib() {
   if (!pdfLibCache) pdfLibCache = await import(PDF_LIB_CDN);
   return pdfLibCache;
 }
 
+async function loadTrFontAssets() {
+  if (!trFontAssetsCache) {
+    trFontAssetsCache = Promise.all([
+      import(FONTKIT_CDN).then((m) => m.default || m),
+      fetch(TR_FONT_URL).then((r) => (r.ok ? r.arrayBuffer() : null)),
+    ]).catch(() => [null, null]);
+  }
+  return trFontAssetsCache;
+}
+
 export async function resmi5ePdfIndir(k, sablonUrl = '../../assets/pdf/5E_CharacterSheet_Fillable.pdf?v=2') {
-  const [{ PDFDocument }, res] = await Promise.all([loadPdfLib(), fetch(sablonUrl)]);
-  if (!res.ok) throw new Error('5e PDF şablonu yüklenemedi.');
-  const bytes = await res.arrayBuffer();
-  const pdfDoc = await PDFDocument.load(bytes);
-  const form = pdfDoc.getForm();
+  const { setText, setCheck, kaydetVeIndir } = await pdfSablonYukle(sablonUrl);
 
-  const setText = (name, val, fontSize) => {
-    try {
-      const f = form.getTextField(name);
-      if (fontSize) { try { f.setFontSize(fontSize); } catch {} }
-      f.setText(winAnsi(val));
-    } catch {}
-  };
-  const setCheck = (name, checked) => {
-    if (!checked) return;
-    try { form.getCheckBox(name).check(); } catch {}
-  };
-
-  const ad = k.ad || 'Adsiz Karakter';
+  const ad = k.ad || 'Adsız Karakter';
   const seviye = k.seviye || 1;
+  const ekSev = k.ekSinif && k.ekSeviye > 0 ? k.ekSeviye : 0;
+  const sinifEtiket = ekSev > 0
+    ? `${k.sinif.ad} ${seviye} / ${k.ekSinif.ad} ${ekSev}`
+    : `${k.sinif.ad} ${seviye}`;
   setText('CharacterName', ad);
   setText('CharacterName 2', ad);
-  setText('ClassLevel', `${k.sinif.ad} ${seviye}`);
+  setText('ClassLevel', sinifEtiket);
   setText('Race ', k.irk.ad);
   setText('Background', typeof k.gecmis === 'string' ? k.gecmis : (k.gecmis?.ad || ''));
   setText('XP', '0');
@@ -88,8 +94,8 @@ export async function resmi5ePdfIndir(k, sablonUrl = '../../assets/pdf/5E_Charac
   setText('Speed', `${String(k.hiz).replace('.', ',')} m`);
   setText('HPMax', String(k.cp));
   setText('HPCurrent', String(k.cp));
-  setText('HDTotal', String(seviye));
-  setText('HD', `${seviye}d${k.sinif.zar || 8}`);
+  setText('HDTotal', String(seviye + ekSev));
+  setText('HD', ekSev > 0 ? `${seviye}d${k.sinif.zar || 8}+${ekSev}d${k.ekSinif.zar || 8}` : `${seviye}d${k.sinif.zar || 8}`);
 
   // 6 Temel Yetenek
   setText('STR', String(k.puan.GÜÇ)); setText('STRmod', fmt(k.modlar.GÜÇ));
@@ -144,22 +150,32 @@ export async function resmi5ePdfIndir(k, sablonUrl = '../../assets/pdf/5E_Charac
     ...(Array.isArray(k.altSinif?.ozellikler)
       ? k.altSinif.ozellikler.filter(([sv]) => sv <= seviye).map(([sv, m]) => `${sv}. sv: ${m}`)
       : []),
+    ...(ekSev > 0 && Array.isArray(k.ekSinif?.ozellikler)
+      ? k.ekSinif.ozellikler.map((m) => `[${k.ekSinif.ad}] ${m}`)
+      : []),
   ].map((o) => `- ${typeof o === 'string' ? o : (o.ad ? `${o.ad}: ${o.metin || ''}` : '')}`).filter(Boolean).join('\n');
   setText('Features and Traits', ozListe, 8);
   const diller = [
     Array.isArray(k.diller) && k.diller.length ? `Diller: ${k.diller.join(', ')}` : '',
-    k.zirhEgitimi ? `Zirh: ${k.zirhEgitimi}` : '',
-    k.karanlik ? `Karanlik gorus: ${k.karanlik} m` : '',
+    k.zirhEgitimi ? `Zırh: ${k.zirhEgitimi}` : '',
+    k.karanlik ? `Karanlık görüş: ${k.karanlik} m` : '',
   ].filter(Boolean).join('\n');
   setText('ProficienciesLang', diller, 8.5);
 
-  // 3. Sayfa: Büyüler
+  // 3. Sayfa: Büyüler (1–9. seviye tüm yuvalar)
   if (k.buyu) {
     setText('Spellcasting Class 2', k.sinif.ad);
     setText('SpellcastingAbility 2', k.buyu.yetenek || '');
     setText('SpellSaveDC  2', String(k.buyu.zd || ''));
     setText('SpellAtkBonus 2', fmt(k.buyu.saldiri ?? 0));
-    if (k.buyu.yuva) {
+    if (Array.isArray(k.buyu.yuvalar) && k.buyu.yuvalar.length) {
+      k.buyu.yuvalar.slice(0, 9).forEach((adet, idx) => {
+        if (adet > 0) {
+          setText(`SlotsTotal ${19 + idx}`, String(adet));
+          setText(`SlotsRemaining ${19 + idx}`, '0');
+        }
+      });
+    } else if (k.buyu.yuva) {
       setText('SlotsTotal 19', String(k.buyu.yuva));
       setText('SlotsRemaining 19', '0');
     }
@@ -173,8 +189,7 @@ export async function resmi5ePdfIndir(k, sablonUrl = '../../assets/pdf/5E_Charac
     });
   }
 
-  const outBytes = await pdfDoc.save();
-  return pdfIndirTetikle(outBytes, `5e-${slugla(ad)}.pdf`);
+  return kaydetVeIndir(`5e-${slugla(ad)}.pdf`);
 }
 
 function slugla(ad) {
@@ -192,23 +207,46 @@ function pdfIndirTetikle(outBytes, dosya) {
 }
 
 async function pdfSablonYukle(sablonUrl) {
-  const [{ PDFDocument }, res] = await Promise.all([loadPdfLib(), fetch(sablonUrl)]);
+  const [{ PDFDocument }, res, [fontkit, fontBytes]] = await Promise.all([
+    loadPdfLib(),
+    fetch(sablonUrl),
+    loadTrFontAssets(),
+  ]);
   if (!res.ok) throw new Error('Resmî PDF şablonu yüklenemedi.');
   const pdfDoc = await PDFDocument.load(await res.arrayBuffer());
+  let trFont = null;
+  if (fontkit && fontBytes) {
+    try {
+      pdfDoc.registerFontkit(fontkit);
+      trFont = await pdfDoc.embedFont(fontBytes, { subset: true });
+    } catch {
+      trFont = null;
+    }
+  }
   const form = pdfDoc.getForm();
-  const setText = (name, val) => {
-    try { form.getTextField(name).setText(winAnsi(val)); } catch {}
+  const setText = (name, val, fontSize) => {
+    try {
+      const f = form.getTextField(name);
+      if (fontSize) { try { f.setFontSize(fontSize); } catch {} }
+      f.setText(temizMetin(val, Boolean(trFont)));
+    } catch {}
   };
   const setCheck = (name, checked) => {
     if (!checked) return;
     try { form.getCheckBox(name).check(); } catch {}
   };
-  return { pdfDoc, form, setText, setCheck };
+  const kaydetVeIndir = async (dosya) => {
+    if (trFont) {
+      try { form.updateFieldAppearances(trFont); } catch {}
+    }
+    return pdfIndirTetikle(await pdfDoc.save(), dosya);
+  };
+  return { pdfDoc, form, setText, setCheck, kaydetVeIndir };
 }
 
 export async function resmiCairnPdfIndir(c, sablonUrl = '../../assets/pdf/Cairn_Character_Sheet_Fillable.pdf') {
-  const { pdfDoc, setText } = await pdfSablonYukle(sablonUrl);
-  const ad = c.ad || 'Adsiz';
+  const { setText, kaydetVeIndir } = await pdfSablonYukle(sablonUrl);
+  const ad = c.ad || 'Adsız';
   setText('Name', c.gecmis ? `${ad} (${c.gecmis})` : ad);
   setText('STR Current', String(c.guc));
   setText('STR Max', String(c.guc));
@@ -227,11 +265,11 @@ export async function resmiCairnPdfIndir(c, sablonUrl = '../../assets/pdf/Cairn_
     setText(`Slot${idx + 1}`, item);
   });
   setText('Notes', [
-    c.gecmis ? `Gecmis: ${c.gecmis}` : '',
-    c.ozellik ? `Ozellik: ${c.ozellik}` : '',
+    c.gecmis ? `Geçmiş: ${c.gecmis}` : '',
+    c.ozellik ? `Özellik: ${c.ozellik}` : '',
   ].filter(Boolean).join('\n'));
 
-  return pdfIndirTetikle(await pdfDoc.save(), `cairn-${slugla(ad)}.pdf`);
+  return kaydetVeIndir(`cairn-${slugla(ad)}.pdf`);
 }
 
 const FATE_SKILL_MAP = {
@@ -257,7 +295,7 @@ const FATE_SKILL_MAP = {
 };
 
 export async function resmiFatePdfIndir(k, sablonUrl = '../../assets/pdf/Fate_Condensed_Character_Sheet_Fillable.pdf') {
-  const { pdfDoc, setText } = await pdfSablonYukle(sablonUrl);
+  const { setText, kaydetVeIndir } = await pdfSablonYukle(sablonUrl);
   const ad = k.ad || 'Yeni Karakter';
   setText('Character Name', ad);
   setText('Aspect High Concept', k.anaKavram || '');
@@ -279,7 +317,7 @@ export async function resmiFatePdfIndir(k, sablonUrl = '../../assets/pdf/Fate_Co
     }
   }
 
-  return pdfIndirTetikle(await pdfDoc.save(), `fate-${slugla(ad)}.pdf`);
+  return kaydetVeIndir(`fate-${slugla(ad)}.pdf`);
 }
 
 function bxModHesap(p) {
@@ -298,8 +336,8 @@ const DEHLIZLER_HEDEF_DP = {
 };
 
 export async function resmiDehlizlerPdfIndir(k, sablonUrl = '../../assets/pdf/Dehlizler_ve_Devler_Karakter_Kagidi_Fillable.pdf') {
-  const { pdfDoc, setText, setCheck } = await pdfSablonYukle(sablonUrl);
-  const ad = k.ad || 'Maceraci';
+  const { setText, setCheck, kaydetVeIndir } = await pdfSablonYukle(sablonUrl);
+  const ad = k.ad || 'Maceracı';
   const o = k.ozellikler || {};
   const mKuv = bxModHesap(o.KUV ?? 10);
   const mZek = bxModHesap(o.ZEK ?? 10);
@@ -309,7 +347,7 @@ export async function resmiDehlizlerPdfIndir(k, sablonUrl = '../../assets/pdf/De
   const mKar = bxModHesap(o.KAR ?? 10);
 
   setText('Ad', ad);
-  setText('Taraf', k.taraf || 'Tarafsizlik');
+  setText('Taraf', k.taraf || 'Tarafsızlık');
   setText('Sinif', k.sinif?.ad || '');
   setText('Seviye', '1');
   setText('Tecrube', '0');
@@ -353,9 +391,9 @@ export async function resmiDehlizlerPdfIndir(k, sablonUrl = '../../assets/pdf/De
   else setCheck('Zirh_Zirhsiz', true);
 
   setText('BuyuluEsyalar', k.sinif?.ozellik || '');
-  setText('BuyuDefteri', (k.sinif?.id === 'buyucu' || k.sinif?.id === 'elf') ? '1. Seviye: 1 Kadim Buyu (Hakem ile belirlenir)' : '-');
+  setText('BuyuDefteri', (k.sinif?.id === 'buyucu' || k.sinif?.id === 'elf') ? '1. Seviye: 1 Kadim Büyü (Hakem ile belirlenir)' : '-');
   setText('Techizat', [zirhStr, ...(Array.isArray(k.esya) ? k.esya : [])].filter(Boolean).join('\n'));
-  setText('Ganimet', `${k.servet ?? 0} as\n(Altin Sikke)`);
+  setText('Ganimet', `${k.servet ?? 0} as\n(Altın Sikke)`);
 
   const kurt = String(k.sinif?.kurtulma || '').match(/\d+/g) || [];
   if (kurt.length >= 5) {
@@ -366,5 +404,5 @@ export async function resmiDehlizlerPdfIndir(k, sablonUrl = '../../assets/pdf/De
     setText('Kurtulma_Buyu', kurt[4]);
   }
 
-  return pdfIndirTetikle(await pdfDoc.save(), `dehlizler-${slugla(ad)}.pdf`);
+  return kaydetVeIndir(`dehlizler-${slugla(ad)}.pdf`);
 }
