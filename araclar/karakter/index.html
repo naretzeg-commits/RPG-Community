@@ -195,6 +195,23 @@
     .kk-tur-adim{padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line,rgba(255,255,255,.14));margin-bottom:12px}
     .kk-tur-sonuc{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:rgba(228,0,43,.12);border:1px solid rgba(228,0,43,.4);font-size:14px}
     .kk-kalem-kutu{display:none}
+    /* 4 sistemli Karakter Oluşturucu seçim ekranı */
+    .kk-sec-ust{max-width:68ch;margin:0 0 24px}
+    .kk-sec-ust h1{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:8px 0 10px}
+    .kk-sec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    @media (max-width:720px){.kk-sec-grid{grid-template-columns:1fr}}
+    .kk-sec-kart{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:16px;overflow:hidden;border:1px solid var(--line,rgba(255,255,255,.14));background:var(--p-surface,#181818);color:var(--p-ink,#f1efec);text-decoration:none;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+    .kk-sec-kart:hover,.kk-sec-kart:focus-visible{transform:translateY(-3px);border-color:var(--p-accent,#e4002b);box-shadow:0 16px 36px rgba(0,0,0,.38);outline:none}
+    .kk-sec-kapak{position:relative;aspect-ratio:16/9;overflow:hidden;background:#111}
+    .kk-sec-kapak img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+    .kk-sec-kart:hover .kk-sec-kapak img{transform:scale(1.03)}
+    .kk-sec-govde{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+    .kk-sec-etiket{font:600 11.5px/1.2 var(--font-mono,monospace);color:var(--p-accent,#e4002b);letter-spacing:.03em;text-transform:uppercase}
+    .kk-sec-govde h2{margin:2px 0 0;font-size:1.22rem;line-height:1.2}
+    .kk-sec-govde p{margin:0;color:var(--p-muted,#a6a29d);font-size:.93rem;line-height:1.48}
+    .kk-sec-ok{margin-top:auto;padding-top:8px;font:600 .88rem/1 var(--f-sans,sans-serif);color:var(--p-ink,#f1efec);opacity:.85}
+    .kk-sec-kart:hover .kk-sec-ok{color:var(--p-accent,#e4002b);opacity:1}
+    html.acik-tema .kk-sec-kart{background:#fff;border-color:rgba(0,0,0,.12)}
     @media print{
       .span-5.prose,#kk-kayitli-b,#kk-kayitli,.kk-portre-kutu,.kk-modal,.kk-sheet-bar,.rapor-araclar,#kk-durum,.kk-canli__btn,.kk-durum-ac:not([open]),.kk-uyari{display:none!important}
       .grid.grid--top{display:block!important}
@@ -217,9 +234,56 @@
   </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
+      <div id="kk-sistem-sec">
+        <div class="kk-sec-ust">
+          <nav class="kk-crumb" aria-label="Araç gezintisi"><a href="../">← Tüm araçlar</a><span>·</span><a href="../baslangic/">Başlangıç Kiti</a><span>·</span><a href="../yazdir/">Yazdırılabilir PDF'ler</a></nav>
+          <h1>Hangi sistemde karakter oluşturacaksın?</h1>
+          <p class="t-lead">Sistemini seç; tarayıcıda karakterini hazırla ve tam Türkçe, resmî doldurulabilir PDF karakter kağıdını tek tıkla indir.</p>
+        </div>
+        <div class="kk-sec-grid">
+          <a class="kk-sec-kart" href="?sistem=5e" id="kk-sec-5e">
+            <div class="kk-sec-kapak"><img src="../../img/kulliyat/dnd-5e.jpg" alt="Dungeons &amp; Dragons 5e" width="640" height="360" loading="eager"></div>
+            <div class="kk-sec-govde">
+              <span class="kk-sec-etiket">1–20. Seviye · Çoklu Sınıf · Resmî 5e PDF</span>
+              <h2>Dungeons &amp; Dragons 5e</h2>
+              <p>12 temel sınıf, 9 ırk, 10 geçmiş, 6 özgün Anadolu alt sınıfı, 1–9. seviye büyü yuvaları ve canlı oyun parşömeni.</p>
+              <span class="kk-sec-ok">5e karakter oluştur →</span>
+            </div>
+          </a>
+          <a class="kk-sec-kart" href="../dehlizler/">
+            <div class="kk-sec-kapak"><img src="../../img/kulliyat/dehlizler-ve-devler.png" alt="Dehlizler &amp; Devler" width="640" height="360" loading="eager"></div>
+            <div class="kk-sec-govde">
+              <span class="kk-sec-etiket">Tamamen Türkçe · Klasik B/X · Resmî PDF</span>
+              <h2>Dehlizler &amp; Devler</h2>
+              <p>Savaş Masası'nın 1981 B/X retro-klonu: 3z6 özellikler, 7 klasik sınıf, servet (as), kurtulma zarları ve Türkçe karakter kağıdı.</p>
+              <span class="kk-sec-ok">Dehlizler karakteri üret →</span>
+            </div>
+          </a>
+          <a class="kk-sec-kart" href="../cairn/">
+            <div class="kk-sec-kapak"><img src="../../img/kulliyat/cairn.jpg" alt="Cairn (OSR)" width="640" height="360" loading="eager"></div>
+            <div class="kk-sec-govde">
+              <span class="kk-sec-etiket">10 Saniyede Hazır · Sınıfsız OSR · Resmî PDF</span>
+              <h2>Cairn (OSR)</h2>
+              <p>Sınıfsız, hızlı ve ücretsiz OSR sistemi: 3 nitelik (GÜÇ, ÇEV, İRA), 1d6 Koruma Puanı ve 10 yuvalık çizimli sırt çantası.</p>
+              <span class="kk-sec-ok">Cairn karakteri üret →</span>
+            </div>
+          </a>
+          <a class="kk-sec-kart" href="../fate/">
+            <div class="kk-sec-kapak"><img src="../../img/kulliyat/fate-condensed.jpg" alt="Fate Condensed" width="640" height="360" loading="eager"></div>
+            <div class="kk-sec-govde">
+              <span class="kk-sec-etiket">Hikâye Odaklı · Yönler &amp; Piramit · Resmî PDF</span>
+              <h2>Fate Condensed</h2>
+              <p>Ana Kavram, Sorun, İlişki yönleri (Aspects), Numara (Stunt) ve +4/+3/+2/+1 beceri piramidini anında doldur.</p>
+              <span class="kk-sec-ok">Fate karakteri hazırla →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div id="kk-5e-alan" hidden>
       <div class="grid grid--top">
         <div class="span-5 prose">
-          <nav class="kk-crumb" aria-label="Araç gezintisi"><a href="../">← Tüm araçlar</a><span>·</span><a href="../siniflar/">12 Temel Sınıf</a><span>·</span><a href="../buyuler/">144 Büyü</a><span>·</span><a href="../seviye/">Seviye atlama</a></nav>
+          <nav class="kk-crumb" aria-label="Araç gezintisi"><a href="./" id="kk-sistem-degistir">← Sistem değiştir</a><span>·</span><a href="../siniflar/">12 Temel Sınıf</a><span>·</span><a href="../buyuler/">144 Büyü</a><span>·</span><a href="../seviye/">Seviye atlama</a></nav>
           <nav class="kk-crumb" aria-label="Diğer sistem karakter oluşturucuları" style="margin:-4px 0 12px;"><span>Sistemler:</span><b style="color:var(--p-ink);">D&amp;D 5e</b><span>·</span><a href="../dehlizler/">Dehlizler &amp; Devler (TR)</a><span>·</span><a href="../cairn/">Cairn (OSR)</a><span>·</span><a href="../fate/">Fate Condensed</a></nav>
           <h1 id="h" style="font-size:clamp(26px,3vw,36px);line-height:1.12;margin:0 0 8px;">D&amp;D 5e karakter oluşturucu</h1>
           <p class="t-lead" style="margin:0 0 10px;">Irk, sınıf, geçmiş ve puanlarını seç; parşömen karakter kâğıdın anında hesaplansın.</p>
@@ -423,6 +487,7 @@
           <ul class="rows" id="kk-kayitli" aria-labelledby="kk-kayitli-b"></ul>
         </div>
       </div>
+    </div>
     </div>
   </section>
 </main>
@@ -1305,6 +1370,36 @@ document.getElementById('kk-ai-oyna')?.addEventListener('click', () => {
   const tam = [ad, [irk, sinif].filter(Boolean).join(' ')].filter(Boolean).join(' — ');
   location.href = '../ilk-oyun/?karakter=' + encodeURIComponent(tam);
 });
+
+// 4 sistemli giriş ekranı <-> D&D 5e oluşturucu geçişi
+(function sistemSeciciBagla() {
+  const secim = document.getElementById('kk-sistem-sec');
+  const alan5e = document.getElementById('kk-5e-alan');
+  if (!secim || !alan5e) return;
+  const goster5e = () => {
+    const q = new URLSearchParams(location.search);
+    return q.get('sistem') === '5e' || q.has('hazir') || q.has('k') || location.hash === '#5e';
+  };
+  const uygula = () => {
+    const acik5e = goster5e();
+    secim.hidden = acik5e;
+    alan5e.hidden = !acik5e;
+  };
+  document.getElementById('kk-sec-5e')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    history.pushState({ sistem: '5e' }, '', '?sistem=5e');
+    uygula();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.getElementById('kk-sistem-degistir')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    history.pushState({}, '', location.pathname);
+    uygula();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  window.addEventListener('popstate', uygula);
+  uygula();
+})();
 </script>
 <script type="module" src="../../assets/system.js"></script>
 <script type="module" src="../../assets/motion/motion.js"></script>
