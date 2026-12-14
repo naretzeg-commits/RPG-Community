@@ -84,6 +84,7 @@ assert.equal(typeof sinemaMod.konusmaSesCal, 'function');
 assert.equal(typeof sinemaMod.gerilimAyarla, 'function');
 assert.equal(typeof sinemaMod.kapiRitmiCal, 'function');
 assert.equal(typeof sinemaMod.surguSesiCal, 'function');
+assert.equal(typeof sinemaMod.kibritSesiCal, 'function');
 
 function oynaGece(kararlar, { geceIndeks = 4, ikinciGece = false, ocaktaKov = null, kadro = null } = {}) {
   const st = new inkjs.Compiler(GECE_KAPISI_INK).Compile();

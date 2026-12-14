@@ -319,6 +319,30 @@ export function surguSesiCal(oran = 0, acik = true) {
   } catch {}
 }
 
+// Darkwood ani karartma sonrası kibrit çakma sesi (saf WebAudio)
+export function kibritSesiCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  try {
+    const t = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = kahveGurultuTamponu(ctx, 0.35);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(1800, t);
+    flt.frequency.exponentialRampToValueAtTime(420, t + 0.28);
+    flt.Q.value = 2.2;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.11, t + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    src.connect(flt).connect(g).connect(ctx.destination);
+    src.start(t);
+    src.stop(t + 0.32);
+  } catch {}
+}
+
 export function ortamAyarla(acik, tur = 'mesale') {
   ortamIstenen = Boolean(acik);
   ortamTur = tur || 'mesale';

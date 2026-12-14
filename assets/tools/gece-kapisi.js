@@ -2,7 +2,7 @@
 import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, konusmaSesCal, gerilimAyarla, kapiRitmiCal, surguSesiCal, foleyCal, sinemaSars } from './oyun-sinema.js';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, konusmaSesCal, gerilimAyarla, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars } from './oyun-sinema.js';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -10,6 +10,7 @@ const SES_RENK = { 'ŞÜPHE': '#8aa4b8', 'İÇGÜDÜ': '#c26b5c', 'VİCDAN': '#8
 const SES_PAN = { 'ŞÜPHE': -0.55, 'İÇGÜDÜ': 0.55, 'VİCDAN': -0.35, 'ESKİ BİLGİ': 0.35 };
 const SONLAR_DEPO = 'rpgcommunity-gece-kapisi-sonlar-v1';
 const SON_GECE_DEPO = 'rpgcommunity-gece-kapisi-son-gece-v1';
+const REKOR_DEPO = 'rpgcommunity-gece-kapisi-rekor-v1';
 const ORIJINAL_BASLIK = document.title;
 const azHareket = () => document.documentElement.classList.contains('az-hareket') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -25,14 +26,70 @@ let geceDagilim = null;
 let sonBaslik = '';
 let delikZamanlayici = 0;
 let beklemeZamanlayici = 0;
+let karartmaZamanlayici = 0;
+let kandilOlayZamanlayici = 0;
+let kandilOlayiOldu = false;
 let oncekiYenilgiHatirlandi = false;
 let kapidaTaklitVar = false;
+let sonsuzDurum = null;
 const cozulmusBelgeler = new Set();
 const acilmisBelgeler = new Set();
 const sorulmusCapraz = new Set();
 const cepNotlari = [];
 const oyuncuEtiketleri = {};
 const emanetler = { tuz: true, ayna: true, yag: true };
+
+function rekorAl() {
+  try { return Number(localStorage.getItem(REKOR_DEPO)) || 0; } catch { return 0; }
+}
+function rekorKaydet(v) {
+  const eski = rekorAl();
+  const yeni = Math.max(eski, v);
+  try { localStorage.setItem(REKOR_DEPO, String(yeni)); } catch {}
+  return yeni;
+}
+function gercekSelimIceride() {
+  return Boolean(!sonsuzDurum && oyun?.story?.variablesState?.['selim_iceride'] && !oyun?.story?.variablesState?.['selim_taklit']);
+}
+function gercekSezgiIceride() {
+  return Boolean(!sonsuzDurum && oyun?.story?.variablesState?.['zubeyde_iceride'] && !oyun?.story?.variablesState?.['zubeyde_taklit']);
+}
+function gercekKorumaIceride() {
+  return Boolean(!sonsuzDurum && oyun?.story?.variablesState?.['bekir_iceride'] && !oyun?.story?.variablesState?.['bekir_taklit']);
+}
+
+function vakitKarartmaGoster(baslikMetin) {
+  if (azHareket()) return;
+  const k = $('gk-karartma');
+  if (!k) return;
+  clearTimeout(karartmaZamanlayici);
+  const kisa = (baslikMetin || '').split('—')[0].trim() || baslikMetin;
+  $('gk-karartma-ust').textContent = sonsuzDurum ? 'BİTMİYOR · BİTMİYOR · BİTMİYOR' : 'GECE KAPISI';
+  $('gk-karartma-bas').textContent = kisa;
+  k.hidden = false;
+  karartmaZamanlayici = setTimeout(() => { k.hidden = true; }, 1150);
+}
+
+function kandilSondurPlanla(vakit) {
+  clearTimeout(kandilOlayZamanlayici);
+  if (kandilOlayiOldu || azHareket() || (vakit !== 3 && vakit !== 4)) return;
+  kandilOlayZamanlayici = setTimeout(() => {
+    if (kandilOlayiOldu || document.hidden || $('gk-delik-btn').hidden) return;
+    kandilOlayiOldu = true;
+    $('gk-kibrit-katman').hidden = false;
+    if (sesAcik) ortamSessizlik(1800);
+    kapiRitmiCal('zubeyde', true, sesAcik);
+    haptik([30, 50, 30]);
+  }, 6200);
+}
+
+function kibritCak() {
+  const k = $('gk-kibrit-katman');
+  if (!k || k.hidden) return;
+  k.hidden = true;
+  kibritSesiCal(sesAcik);
+  pixiOrnek?.korkuDarbesi(0.5, 160);
+}
 
 function cepNotEkle(metin) {
   if (!metin || cepNotlari.includes(metin)) return;
@@ -93,7 +150,12 @@ function cepDefterCiz() {
     tumSonlar.map((s) => {
       const varMi = acilanlar.includes(s.ad);
       return `<div class="gk-cep-son${varMi ? ' acik' : ''}">${varMi ? '✓ ' + s.ad : '· ??? — ' + s.ipucu}</div>`;
-    }).join('');
+    }).join('') +
+    `<button type="button" class="gk-cep-mod-btn" id="gk-sonsuz-baslat">❄ Bitmeyen Tipi (Sonsuz Mod · Rekor: ${rekorAl()} Vakit)</button>`;
+  sonKutu.querySelector('#gk-sonsuz-baslat').onclick = () => {
+    cepAcKapa(false);
+    sonsuzModBaslat();
+  };
 }
 
 function beklemeDurdur() {
@@ -247,7 +309,8 @@ function ocakIziCiz() {
   alan.hidden = false;
   alan.innerHTML = iceridekiler.map((z) => {
     const kayip = vakit >= 3 && taklitVar && !vars[`${z.key}_taklit`] && z.vakit <= 2;
-    return `<span class="gk-ocak-tag${kayip ? ' kayip' : ''}">${z.ad}</span>`;
+    const koruma = z.key === 'bekir' && !vars['bekir_taklit'];
+    return `<span class="gk-ocak-tag${kayip ? ' kayip' : ''}${koruma ? ' koruma' : ''}">${z.ad}${koruma ? ' · Tek Kurşun' : ''}</span>`;
   }).join('');
 }
 
@@ -374,11 +437,14 @@ function delikAc(acik) {
 }
 
 function emanetBarCiz(vakit, goster) {
+  const kap = $('gk-emanet-kap');
   const bar = $('gk-emanet-bar');
   bar.replaceChildren();
   const belge = goster ? vakitBelgesiAl(vakit) : null;
-  if (!belge) { bar.hidden = true; return; }
-  bar.hidden = false;
+  if (!belge) { kap.hidden = true; bar.hidden = true; return; }
+  kap.hidden = false;
+  const kalanAdet = Object.values(emanetler).filter(Boolean).length;
+  $('gk-emanet-sayi').textContent = `${kalanAdet} / 3 ${bar.hidden ? '▾' : '▴'}`;
 
   const tanimlar = [
     { id: 'tuz', ad: 'Kaya Tuzu', alt: 'Eşiğe serp (1 hak)' },
@@ -399,14 +465,19 @@ function emanetBarCiz(vakit, goster) {
       tur.className = 'gk-tur';
 
       if (e.id === 'yag') {
-        const mevcut = Number(oyun.story.variablesState['dikkat'] ?? 0);
-        oyun.story.variablesState['dikkat'] = mevcut + 1;
+        if (sonsuzDurum) {
+          sonsuzDurum.dikkat += 1;
+        } else {
+          const mevcut = Number(oyun.story.variablesState['dikkat'] ?? 0);
+          oyun.story.variablesState['dikkat'] = mevcut + 1;
+        }
         foleyCal('secim', sesAcik, '../../../');
         tur.append(icSesKutusu('ESKİ BİLGİ [Kandil Yağı]: Fitile taze yağ döktün — alev yeniden canlandı (+1 Dikkat).'));
         defter.append(tur);
         diegeticHudCiz();
         belgeAlaniCiz(vakit, true);
-        secimleriYenile(vakit);
+        if (sonsuzDurum) sonsuzSecimleriCiz();
+        else secimleriYenile(vakit);
       } else if (e.id === 'tuz') {
         foleyCal(belge.taklitMi ? 'darbe' : 'secim', sesAcik, '../../../');
         if (belge.taklitMi) {
@@ -462,6 +533,14 @@ function odakUygula(metin) {
 }
 
 function diegeticHudCiz() {
+  if (sonsuzDurum) {
+    const d = sonsuzDurum.dikkat;
+    $('gk-mumlar').innerHTML = `<span style="color:#e4cfa6;font-weight:700;">${sonsuzDurum.vakit}. Vakit</span>`;
+    $('gk-alevler').innerHTML = Array.from({ length: Math.max(2, d) }, (_, i) => i + 1).map((x) =>
+      `<span class="gk-kandil${x > d ? ' sondu' : ''}"></span>`
+    ).join('');
+    return;
+  }
   const vakit = Number(oyun?.story?.variablesState?.['vakit']) || 1;
   const dikkat = Number(oyun?.story?.variablesState?.['dikkat'] ?? 2);
   const mumlar = geceDagilim?.ikinciGece ? [1, 2, 3, 4, 5] : [1, 2, 3, 4];
@@ -543,10 +622,11 @@ function belgeAlaniCiz(vakit, goster) {
   }
   alan.hidden = false;
   const acildiMi = acilmisBelgeler.has(vakit);
+  const bedavaSelim = gercekSelimIceride();
   const acBtn = document.createElement('button');
   acBtn.type = 'button';
   acBtn.className = 'gk-belge-btn';
-  acBtn.innerHTML = `<span>Belge: ${belge.baslik}</span><span>${acildiMi ? 'Aç ▾' : 'İncele (1 Dikkat) ▾'}</span>`;
+  acBtn.innerHTML = `<span>Belge: ${belge.baslik}</span><span>${acildiMi ? 'Aç ▾' : bedavaSelim ? 'İncele (Selim · 0 Dikkat) ▾' : 'İncele (1 Dikkat) ▾'}</span>`;
 
   const kutu = document.createElement('div');
   kutu.className = 'gk-belge-kutu';
@@ -615,17 +695,21 @@ function belgeAlaniCiz(vakit, goster) {
 
   acBtn.onclick = () => {
     if (!acilmisBelgeler.has(vakit)) {
-      const kalan = Number(oyun?.story?.variablesState?.['dikkat'] ?? 0);
-      if (kalan <= 0) {
-        not.textContent = 'Kandil söndü — belgeyi okuyamıyorsun (Kandil Yağı kullanabilirsin).';
-        kutu.hidden = false;
-        kutu.querySelectorAll('.gk-belge-satir').forEach((el) => { el.disabled = true; el.style.opacity = '.4'; });
-        return;
+      if (!gercekSelimIceride()) {
+        const kalan = sonsuzDurum ? sonsuzDurum.dikkat : Number(oyun?.story?.variablesState?.['dikkat'] ?? 0);
+        if (kalan <= 0) {
+          not.textContent = 'Kandil söndü — belgeyi okuyamıyorsun (Kandil Yağı kullanabilirsin).';
+          kutu.hidden = false;
+          kutu.querySelectorAll('.gk-belge-satir').forEach((el) => { el.disabled = true; el.style.opacity = '.4'; });
+          return;
+        }
+        if (sonsuzDurum) sonsuzDurum.dikkat = kalan - 1;
+        else oyun.story.variablesState['dikkat'] = kalan - 1;
       }
-      oyun.story.variablesState['dikkat'] = kalan - 1;
       acilmisBelgeler.add(vakit);
       diegeticHudCiz();
-      secimleriYenile(vakit);
+      if (sonsuzDurum) sonsuzSecimleriCiz();
+      else secimleriYenile(vakit);
     }
     kutu.hidden = !kutu.hidden;
     acBtn.lastElementChild.textContent = kutu.hidden ? 'Aç ▾' : 'Kapat ▴';
@@ -754,6 +838,11 @@ function sahneCiz(adim) {
   const kapiSahnesiMi = Boolean(adim.secimler.find((c) => c.metin.includes('Sürgüyü çek')));
   kapidaTaklitVar = Boolean(kapiSahnesiMi && belgeVeri?.taklitMi && !adim.bitti);
   if (yeniKapi && belgeVeri && !adim.bitti && kapiSahnesiMi) {
+    vakitKarartmaGoster($('gk-baslik').textContent);
+    if (vakit >= 3 && gercekSezgiIceride()) {
+      oyun.story.variablesState['dikkat'] = Number(oyun.story.variablesState['dikkat'] ?? 2) + 1;
+      turEl.append(icSesKutusu('VİCDAN [Ocak Desteği]: İçerideki yolcu kandilin fitilini tazeledi (+1 Dikkat).'));
+    }
     aktifKarakter = belgeVeri.karakter;
     sonGerilim = belgeVeri.gerilim;
     gerilimAyarla(sonGerilim, sesAcik);
@@ -766,6 +855,7 @@ function sahneCiz(adim) {
     $('gk-bugu').classList.toggle('aktif', buguVar);
     $('gk-delik-btn').hidden = false;
     beklemeKur(vakit, belgeVeri);
+    kandilSondurPlanla(vakit);
   } else if (adim.bitti || !kapiSahnesiMi) {
     beklemeDurdur();
     $('gk-delik-btn').hidden = true;
@@ -861,6 +951,12 @@ function sahneCiz(adim) {
       b2.onclick = () => baslat(true);
       aksiyon.append(b2);
     }
+    const bSonsuz = document.createElement('button');
+    bSonsuz.type = 'button';
+    bSonsuz.className = 'gk-sec';
+    bSonsuz.innerHTML = `<span>❄</span><span>Bitmeyen Tipi (Rekor: ${rekorAl()} Vakit)</span>`;
+    bSonsuz.onclick = sonsuzModBaslat;
+    aksiyon.append(bSonsuz);
     const pngBtn = document.createElement('button');
     pngBtn.type = 'button';
     pngBtn.className = 'gk-sec';
@@ -901,6 +997,10 @@ function sahneCiz(adim) {
 }
 
 async function baslat(ikinciGece = false) {
+  sonsuzDurum = null;
+  kandilOlayiOldu = false;
+  clearTimeout(kandilOlayZamanlayici);
+  $('gk-kibrit-katman').hidden = true;
   $('gk-defter').innerHTML = '<div class="gk-tur"><p style="opacity:.7;">Ink anlatı motoru hazırlanıyor...</p></div>';
   odakSifirla();
   beklemeDurdur();
@@ -942,6 +1042,251 @@ async function baslat(ikinciGece = false) {
   await atmosferYenile('mesale');
 }
 
+// 3. Mod: Bitmeyen Tipi (Endless Survival — 8 karakter havuzu, her 3 vakitte +1 emanet, kişisel rekor)
+const SONSUZ_IPUCLARI = {
+  goz:   { insan: 'Göz bebekleri kandil alevinde hızla küçüldü; göz akları rüzgârdan kıpkırmızı ve yaşlı.', taklit: 'Göz bebekleri ışığa hiç tepki vermedi — iki kara kuyu gibi sabit bakıyor, bir kez bile kırpmadı.' },
+  el:    { insan: 'Parmakları soğuktan morarmış, titriyor; tırnak dipleri çatlak.', taklit: 'Eldivensiz ama parmakları mermer gibi soluk, tek bir morarma ya da titreme yok.' },
+  nefes: { insan: 'Her nefesinde ağzından yoğun beyaz buhar çıkıyor, dişleri birbirine vuruyor.', taklit: 'Kusursuz konuşuyor ama ayazda dudaklarından tek bir damla buğu çıkmıyor.' },
+  golge: { insan: 'Kandil aleviyle birebir oynayan tek bir insan gölgesi; çizmelerinde eriyen kar var.', taklit: 'Gölgesi kandile geç tepki verdi ve omuz hizası kendisinden bir karış uzun düştü.' },
+};
+
+function sonsuzSecimleriCiz() {
+  if (!sonsuzDurum) return;
+  const s = sonsuzDurum;
+  const secEl = $('gk-secimler');
+  secEl.replaceChildren();
+  const maddeler = [
+    { id: 'goz', etiket: 'Gözlerine bak', anahtar: 'gözlerine' },
+    { id: 'el', etiket: 'Ellerine bak', anahtar: 'ellerine' },
+    { id: 'nefes', etiket: 'Nefesini dinle', anahtar: 'nefesini' },
+    { id: 'golge', etiket: 'Eşikteki gölgesine bak', anahtar: 'gölgesine' },
+  ];
+  const aktifSecimler = [];
+  maddeler.forEach((m) => {
+    if (s.dikkat <= 0 || s.bakilan.has(m.id)) return;
+    const metin = `${m.etiket} (${s.dikkat} Dikkat)`;
+    aktifSecimler.push({ metin, id: m.id });
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gk-sec';
+    b.innerHTML = `<span>${aktifSecimler.length}.</span><span></span>`;
+    b.lastChild.textContent = metin;
+    b.onclick = () => sonsuzIncele(m.id, metin);
+    secEl.append(b);
+  });
+  const kutu = $('gk-hotspots');
+  if (kutu) {
+    for (const btn of kutu.querySelectorAll('.gk-hotspot')) {
+      const m = maddeler.find((x) => x.anahtar === btn.dataset.incele);
+      const uygun = m && s.dikkat > 0 && !s.bakilan.has(m.id);
+      btn.disabled = !uygun;
+      btn.onclick = uygun ? () => sonsuzIncele(m.id, `${m.etiket} (${s.dikkat} Dikkat)`) : null;
+    }
+  }
+}
+
+function sonsuzIncele(id, metin) {
+  if (!sonsuzDurum || sonsuzDurum.dikkat <= 0 || sonsuzDurum.bakilan.has(id)) return;
+  sonsuzDurum.dikkat -= 1;
+  sonsuzDurum.bakilan.add(id);
+  foleyCal('secim', sesAcik, '../../../');
+  odakUygula(metin);
+  const defter = $('gk-defter');
+  const tur = document.createElement('div');
+  tur.className = 'gk-tur';
+  const p = document.createElement('p');
+  const sonuc = sonsuzDurum.taklit ? SONSUZ_IPUCLARI[id].taklit : SONSUZ_IPUCLARI[id].insan;
+  tur.append(p);
+  defter.append(tur);
+  ritimliYaz(p, sonuc, 'anlatici', false);
+  defter.scrollTop = defter.scrollHeight;
+  diegeticHudCiz();
+  sonsuzSecimleriCiz();
+}
+
+function sonsuzTurAc() {
+  const s = sonsuzDurum;
+  odakSifirla();
+  beklemeDurdur();
+  cozulmusBelgeler.clear();
+  acilmisBelgeler.clear();
+  sorulmusCapraz.clear();
+  s.dikkat = 2;
+  s.bakilan = new Set();
+
+  // Her 3 vakitte bir tükenen emanet yenilenir
+  if (s.vakit > 1 && (s.vakit - 1) % 3 === 0) {
+    const tukenen = Object.keys(emanetler).find((k) => !emanetler[k]);
+    if (tukenen) emanetler[tukenen] = true;
+  }
+
+  const havuz = Object.keys(KARAKTER_META);
+  let kar = havuz[Math.floor(Math.random() * havuz.length)];
+  if (kar === s.sonKar) kar = havuz[(havuz.indexOf(kar) + 1) % havuz.length];
+  s.sonKar = kar;
+  s.taklit = Math.random() < 0.5;
+  const meta = KARAKTER_META[kar];
+  const belge = GECE_KAPISI_BELGELER[kar];
+
+  geceDagilim = {
+    indeks: 0,
+    ikinciGece: false,
+    vakitKarakter: { [s.vakit]: kar },
+    [meta.key]: s.taklit,
+    yaniltici: { id: 'yok', ad: 'Yok', not: `Bitmeyen Tipi · Rekorun: ${rekorAl()} Vakit · Arka arkaya 2 masumu çevirme, tek taklitçiyi içeri alma.` },
+  };
+  $('gk-uyari-serit').textContent = geceDagilim.yaniltici.not;
+  $('gk-uyari-serit').hidden = false;
+
+  const baslik = `${s.vakit}. Vakit · Bitmeyen Tipi — ${meta.ad}`;
+  $('gk-baslik').textContent = baslik;
+  vakitKarartmaGoster(baslik);
+  $('gk-portre').src = `../../../img/sahne/konusma/${meta.portre}.webp`;
+  $('gk-portre-kap').hidden = false;
+  $('gk-portre-kap').classList.add('gk-aralik-kapali');
+  $('gk-portre-kap').classList.remove('gk-aralik-acik', 'gk-goz-dayadi');
+  $('gk-portre-kap').classList.toggle('gk-usume', !s.taklit);
+  $('gk-bugu').classList.toggle('aktif', !s.taklit);
+  $('gk-delik-btn').hidden = false;
+  kapidaTaklitVar = s.taklit;
+
+  kapiRitmiCal(kar, s.taklit, sesAcik);
+  sonGerilim = Math.min(0.95, 0.35 + s.vakit * 0.06);
+  gerilimAyarla(sonGerilim, sesAcik);
+
+  const defter = $('gk-defter');
+  for (const el of defter.querySelectorAll('.gk-tur')) el.classList.add('eski');
+  while (defter.children.length > 1) defter.firstElementChild.remove();
+  const tur = document.createElement('div');
+  tur.className = 'gk-tur';
+  const p = document.createElement('p');
+  p.className = `tip-${kar}`;
+  const giris = s.taklit
+    ? `"Dışarıda tipi hiç dinmiyor... Sürgüyü çek, sadece biraz ısınacağım."`
+    : `"Donuyorum! Geçitte hiçbir yer kalmadı, ne olur sürgüyü aç!"`;
+  tur.append(p);
+  defter.append(tur);
+  ritimliYaz(p, giris, kar, s.taklit);
+  defter.scrollTop = defter.scrollHeight;
+
+  diegeticHudCiz();
+  emanetBarCiz(s.vakit, true);
+  belgeAlaniCiz(s.vakit, true);
+  caprazAlaniCiz(s.vakit, false);
+  sonsuzSecimleriCiz();
+  beklemeKur(s.vakit, vakitBelgesiAl(s.vakit));
+
+  // Demir sürgü sonsuz mod kararı
+  const kararVer = (al) => {
+    beklemeDurdur();
+    odakSifirla();
+    foleyCal(al ? 'kapiAc' : 'kapiKapat', sesAcik, '../../../');
+    if (al && s.taklit) {
+      sonsuzBitir(`Yanlış kapıyı açtın — ${meta.ad} bir taklitçiydi.`);
+      return;
+    }
+    if (!al && !s.taklit) {
+      s.ardisikMasum += 1;
+      if (s.ardisikMasum >= 2) {
+        sonsuzBitir(`İki masum insanı art arda ayazda bıraktın. Vicdan ve soğuk hanı yuttu.`);
+        return;
+      }
+    } else {
+      s.ardisikMasum = 0;
+    }
+    s.vakit += 1;
+    rekorKaydet(s.vakit - 1);
+    sonsuzTurAc();
+  };
+
+  const alan = $('gk-surgu-alan');
+  alan.replaceChildren();
+  const kutu = document.createElement('div');
+  kutu.className = 'gk-surgu-kutu';
+  kutu.innerHTML = `
+    <div class="gk-surgu-ust">
+      <button type="button" class="gk-surgu-sol">← Kapıyı Kilitle</button>
+      <span style="color:#9d907e;">Demir Sürgüyü Kaydır</span>
+      <button type="button" class="gk-surgu-sag">İçeri Al →</button>
+    </div>
+    <div class="gk-surgu-ray" role="slider" tabindex="0" aria-label="Demir sürgü">
+      <span class="gk-surgu-kol">⊞ SÜRGÜ</span>
+    </div>`;
+  alan.append(kutu);
+  kutu.querySelector('.gk-surgu-sol').onclick = () => kararVer(false);
+  kutu.querySelector('.gk-surgu-sag').onclick = () => kararVer(true);
+  const ray = kutu.querySelector('.gk-surgu-ray');
+  const kol = kutu.querySelector('.gk-surgu-kol');
+  let tutuldu = false, basX = 0, oran = 0;
+  const guncelle = (o) => {
+    const eski = oran;
+    oran = Math.max(-1, Math.min(1, o));
+    kol.style.left = `${50 + oran * 32}%`;
+    kol.textContent = oran < -0.55 ? '← KİLİTLE' : oran > 0.55 ? 'İÇERİ AL →' : '⊞ SÜRGÜ';
+    kol.classList.toggle('esik-kilit', oran <= -0.65);
+    kol.classList.toggle('esik-ac', oran >= 0.65);
+    if (Math.abs(oran - eski) > 0.04) surguSesiCal(oran, sesAcik);
+  };
+  ray.addEventListener('pointerdown', (e) => { tutuldu = true; basX = e.clientX; kol.classList.add('surukleniyor'); ray.setPointerCapture(e.pointerId); });
+  ray.addEventListener('pointermove', (e) => { if (tutuldu) guncelle((e.clientX - basX) / Math.max(120, ray.clientWidth * 0.42)); });
+  const birak = () => { if (!tutuldu) return; tutuldu = false; kol.classList.remove('surukleniyor'); if (oran <= -0.68) kararVer(false); else if (oran >= 0.68) kararVer(true); else guncelle(0); };
+  ray.addEventListener('pointerup', birak);
+  ray.addEventListener('pointercancel', birak);
+}
+
+function sonsuzBitir(sebep) {
+  const skor = Math.max(0, (sonsuzDurum?.vakit || 1) - 1);
+  const rekor = rekorKaydet(skor);
+  sonsuzDurum = null;
+  kapidaTaklitVar = false;
+  $('gk-delik-btn').hidden = true;
+  $('gk-emanet-kap').hidden = true;
+  $('gk-belge-alan').hidden = true;
+  $('gk-surgu-alan').replaceChildren();
+  pixiOrnek?.korkuDarbesi(1.2, 300);
+  sinemaSars($('gk-sol'));
+  haptik([40, 50, 40]);
+
+  const defter = $('gk-defter');
+  const tur = document.createElement('div');
+  tur.className = 'gk-tur';
+  tur.innerHTML = `<span class="gk-son-rozet">BİTMEYEN TİPİ · ${skor} VAKİT (REKOR: ${rekor})</span><p>${sebep}</p>`;
+  defter.append(tur);
+  defter.scrollTop = defter.scrollHeight;
+
+  const secEl = $('gk-secimler');
+  secEl.replaceChildren();
+  const b1 = document.createElement('button');
+  b1.type = 'button'; b1.className = 'gk-sec';
+  b1.innerHTML = '<span>❄</span><span>Bitmeyen Tipi Tekrar Dene</span>';
+  b1.onclick = sonsuzModBaslat;
+  const b2 = document.createElement('button');
+  b2.type = 'button'; b2.className = 'gk-sec';
+  b2.innerHTML = '<span>↺</span><span>Hikâye Moduna Dön</span>';
+  b2.onclick = () => baslat(false);
+  secEl.append(b1, b2);
+}
+
+async function sonsuzModBaslat() {
+  kandilOlayiOldu = false;
+  emanetler.tuz = true; emanetler.ayna = true; emanetler.yag = true;
+  cepNotlari.length = 0;
+  sonsuzDurum = { vakit: 1, dikkat: 2, ardisikMasum: 0, sonKar: '', taklit: false, bakilan: new Set() };
+  $('gk-defter').replaceChildren();
+  $('gk-ocak-iz').hidden = true;
+  sonsuzTurAc();
+  await atmosferYenile('kar');
+}
+
+$('gk-emanet-ac').addEventListener('click', () => {
+  const bar = $('gk-emanet-bar');
+  bar.hidden = !bar.hidden;
+  $('gk-emanet-ac').setAttribute('aria-expanded', bar.hidden ? 'false' : 'true');
+  const kalan = Object.values(emanetler).filter(Boolean).length;
+  $('gk-emanet-sayi').textContent = `${kalan} / 3 ${bar.hidden ? '▾' : '▴'}`;
+});
+$('gk-kibrit-btn').addEventListener('click', kibritCak);
+
 const cepAcKapa = (ac) => {
   const p = $('gk-cep-panel');
   const durum = typeof ac === 'boolean' ? ac : p.hidden;
@@ -973,7 +1318,10 @@ portreKap.addEventListener('pointermove', (e) => {
 delikBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); delikAc(true); });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => delikBtn.addEventListener(ev, () => delikAc(false)));
 document.addEventListener('keydown', (e) => {
-  if (e.code === 'Space' && !e.repeat && !delikBtn.hidden && document.activeElement?.tagName !== 'BUTTON') {
+  if (e.code === 'Space' && !$('gk-kibrit-katman').hidden) {
+    e.preventDefault();
+    kibritCak();
+  } else if (e.code === 'Space' && !e.repeat && !delikBtn.hidden && document.activeElement?.tagName !== 'BUTTON') {
     e.preventDefault();
     delikAc(true);
   } else if (e.code === 'KeyD' && !e.ctrlKey && !e.metaKey && !e.altKey) {

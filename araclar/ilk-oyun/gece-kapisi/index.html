@@ -68,7 +68,10 @@
       <p class="gk-uyari-serit" id="gk-uyari-serit" hidden></p>
       <div class="gk-defter" id="gk-defter" aria-live="polite"></div>
       <div class="gk-alt-kontroller">
-        <div class="gk-emanet-bar" id="gk-emanet-bar" hidden aria-label="Tek kullanımlık eşik emanetleri"></div>
+        <div class="gk-emanet-kap" id="gk-emanet-kap" hidden>
+          <button type="button" class="gk-emanet-ac" id="gk-emanet-ac" aria-expanded="false"><span>Eşik Emanetleri</span><span id="gk-emanet-sayi">3 / 3 ▾</span></button>
+          <div class="gk-emanet-bar" id="gk-emanet-bar" hidden aria-label="Tek kullanımlık eşik emanetleri"></div>
+        </div>
         <button type="button" class="gk-capraz-btn" id="gk-capraz-btn" hidden></button>
         <div class="gk-belge-wrap" id="gk-belge-alan" hidden></div>
         <div class="gk-secimler" id="gk-secimler" role="group" aria-label="İnceleme ve kararlar"></div>
@@ -76,6 +79,14 @@
       </div>
     </div>
   </section>
+  <div class="gk-karartma" id="gk-karartma" hidden aria-hidden="true">
+    <span class="gk-karartma__ust" id="gk-karartma-ust"></span>
+    <strong class="gk-karartma__bas" id="gk-karartma-bas"></strong>
+  </div>
+  <div class="gk-kibrit-katman" id="gk-kibrit-katman" hidden role="dialog" aria-label="Kandil söndü">
+    <p class="gk-kibrit-metin">Bacadan sert bir rüzgâr girdi — kandil aniden söndü.</p>
+    <button type="button" class="gk-kibrit-btn" id="gk-kibrit-btn">Kibrit Çak (Space)</button>
+  </div>
   <aside class="gk-cep-panel" id="gk-cep-panel" hidden aria-label="Hancı Cep Defteri">
     <div class="gk-cep-ust">
       <b>Hancı Cep Defteri</b>
