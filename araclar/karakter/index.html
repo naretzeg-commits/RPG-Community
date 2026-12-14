@@ -37,6 +37,7 @@
 }
 </style>
 <link rel="stylesheet" href="../../page.css">
+<link rel="stylesheet" href="../../assets/tools/sistem-studyo.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="../../assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -234,51 +235,8 @@
   </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
-      <div id="kk-sistem-sec">
-        <div class="kk-sec-ust">
-          <nav class="kk-crumb" aria-label="Araç gezintisi"><a href="../">← Tüm araçlar</a><span>·</span><a href="../baslangic/">Başlangıç Kiti</a><span>·</span><a href="../yazdir/">Yazdırılabilir PDF'ler</a></nav>
-          <h1>Hangi sistemde karakter oluşturacaksın?</h1>
-          <p class="t-lead">Sistemini seç; tarayıcıda karakterini hazırla ve tam Türkçe, resmî doldurulabilir PDF karakter kağıdını tek tıkla indir.</p>
-        </div>
-        <div class="kk-sec-grid">
-          <a class="kk-sec-kart" href="?sistem=5e" id="kk-sec-5e">
-            <div class="kk-sec-kapak"><img src="../../img/kulliyat/dnd-5e.jpg" alt="Dungeons &amp; Dragons 5e" width="640" height="360" loading="eager"></div>
-            <div class="kk-sec-govde">
-              <span class="kk-sec-etiket">1–20. Seviye · Çoklu Sınıf · Resmî 5e PDF</span>
-              <h2>Dungeons &amp; Dragons 5e</h2>
-              <p>12 temel sınıf, 9 ırk, 10 geçmiş, 6 özgün Anadolu alt sınıfı, 1–9. seviye büyü yuvaları ve canlı oyun parşömeni.</p>
-              <span class="kk-sec-ok">5e karakter oluştur →</span>
-            </div>
-          </a>
-          <a class="kk-sec-kart" href="../dehlizler/">
-            <div class="kk-sec-kapak"><img src="../../img/kulliyat/dehlizler-ve-devler.png" alt="Dehlizler &amp; Devler" width="640" height="360" loading="eager"></div>
-            <div class="kk-sec-govde">
-              <span class="kk-sec-etiket">Tamamen Türkçe · Klasik B/X · Resmî PDF</span>
-              <h2>Dehlizler &amp; Devler</h2>
-              <p>Savaş Masası'nın 1981 B/X retro-klonu: 3z6 özellikler, 7 klasik sınıf, servet (as), kurtulma zarları ve Türkçe karakter kağıdı.</p>
-              <span class="kk-sec-ok">Dehlizler karakteri üret →</span>
-            </div>
-          </a>
-          <a class="kk-sec-kart" href="../cairn/">
-            <div class="kk-sec-kapak"><img src="../../img/kulliyat/cairn.jpg" alt="Cairn (OSR)" width="640" height="360" loading="eager"></div>
-            <div class="kk-sec-govde">
-              <span class="kk-sec-etiket">10 Saniyede Hazır · Sınıfsız OSR · Resmî PDF</span>
-              <h2>Cairn (OSR)</h2>
-              <p>Sınıfsız, hızlı ve ücretsiz OSR sistemi: 3 nitelik (GÜÇ, ÇEV, İRA), 1d6 Koruma Puanı ve 10 yuvalık çizimli sırt çantası.</p>
-              <span class="kk-sec-ok">Cairn karakteri üret →</span>
-            </div>
-          </a>
-          <a class="kk-sec-kart" href="../fate/">
-            <div class="kk-sec-kapak"><img src="../../img/kulliyat/fate-condensed.jpg" alt="Fate Condensed" width="640" height="360" loading="eager"></div>
-            <div class="kk-sec-govde">
-              <span class="kk-sec-etiket">Hikâye Odaklı · Yönler &amp; Piramit · Resmî PDF</span>
-              <h2>Fate Condensed</h2>
-              <p>Ana Kavram, Sorun, İlişki yönleri (Aspects), Numara (Stunt) ve +4/+3/+2/+1 beceri piramidini anında doldur.</p>
-              <span class="kk-sec-ok">Fate karakteri hazırla →</span>
-            </div>
-          </a>
-        </div>
-      </div>
+      <div id="kk-sistem-sec"></div>
+      <div id="kk-studyo-alan" hidden></div>
 
       <div id="kk-5e-alan" hidden>
       <div class="grid grid--top">
@@ -515,6 +473,7 @@ import { RENK, satirlaraBol, zeminCiz, kilimCiz, pngIndir, dosyaAdi } from '../.
 import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
 import { oturumaAktar, linkKodla, linkCoz } from '../../assets/tools/disa-aktar.js';
 import { resmi5ePdfIndir } from '../../assets/tools/karakter-pdf.js?v=3';
+import { hubCiz, studyoAc, STUDYO_SISTEMLER } from '../../assets/tools/sistem-studyo.js';
 
 const $ = (id) => document.getElementById(id);
 hizliZarBagla($('kk-kagit-wrap'));
@@ -1371,31 +1330,41 @@ document.getElementById('kk-ai-oyna')?.addEventListener('click', () => {
   location.href = '../ilk-oyun/?karakter=' + encodeURIComponent(tam);
 });
 
-// 4 sistemli giriş ekranı <-> D&D 5e oluşturucu geçişi
+// 22 sistemli giriş ekranı <-> D&D 5e <-> 18 özel temalı stüdyo geçişi
 (function sistemSeciciBagla() {
   const secim = document.getElementById('kk-sistem-sec');
   const alan5e = document.getElementById('kk-5e-alan');
-  if (!secim || !alan5e) return;
-  const goster5e = () => {
-    const q = new URLSearchParams(location.search);
-    return q.get('sistem') === '5e' || q.has('hazir') || q.has('k') || location.hash === '#5e';
-  };
-  const uygula = () => {
-    const acik5e = goster5e();
-    secim.hidden = acik5e;
-    alan5e.hidden = !acik5e;
-  };
-  document.getElementById('kk-sec-5e')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    history.pushState({ sistem: '5e' }, '', '?sistem=5e');
-    uygula();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-  document.getElementById('kk-sistem-degistir')?.addEventListener('click', (e) => {
-    e.preventDefault();
+  const alanStudyo = document.getElementById('kk-studyo-alan');
+  if (!secim || !alan5e || !alanStudyo) return;
+
+  const geriDon = () => {
     history.pushState({}, '', location.pathname);
     uygula();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const sistemAc = (id) => {
+    history.pushState({ sistem: id }, '', `?sistem=${encodeURIComponent(id)}`);
+    uygula();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  hubCiz(secim, sistemAc);
+
+  function uygula() {
+    const q = new URLSearchParams(location.search);
+    const sis = q.get('sistem');
+    const acik5e = sis === '5e' || sis === 'dnd-5e' || q.has('hazir') || q.has('k') || location.hash === '#5e';
+    const acikStudyo = Boolean(sis && STUDYO_SISTEMLER[sis]);
+    secim.hidden = acik5e || acikStudyo;
+    alan5e.hidden = !acik5e;
+    alanStudyo.hidden = !acikStudyo;
+    if (acikStudyo) studyoAc(alanStudyo, sis, geriDon);
+  }
+
+  document.getElementById('kk-sistem-degistir')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    geriDon();
   });
   window.addEventListener('popstate', uygula);
   uygula();
