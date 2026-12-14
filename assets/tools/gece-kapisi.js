@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=3';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=4';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js';
 import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, konusmaSesCal, gerilimAyarla, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars } from './oyun-sinema.js';
@@ -812,7 +812,7 @@ function sahneCiz(adim) {
     if (tag.startsWith('BASLIK:')) { $('gk-baslik').textContent = tag.slice(7).trim(); yeniKapi = true; }
     else if (tag.startsWith('PORTRE:')) {
       const id = tag.slice(7).trim();
-      $('gk-portre').src = `../../../img/sahne/gece-kapisi/${id}.webp`;
+      $('gk-portre').src = `../../../img/sahne/konusma/${id}.webp`;
       $('gk-portre-kap').hidden = false;
       odakSifirla();
     } else if (tag.startsWith('ATMOSFER:')) yeniAtmosfer = tag.slice(9).trim();
@@ -1141,7 +1141,7 @@ function sonsuzTurAc() {
   const baslik = `${s.vakit}. Vakit · Bitmeyen Tipi — ${meta.ad}`;
   $('gk-baslik').textContent = baslik;
   vakitKarartmaGoster(baslik);
-  $('gk-portre').src = `../../../img/sahne/gece-kapisi/${meta.portre}.webp`;
+  $('gk-portre').src = `../../../img/sahne/konusma/${meta.portre}.webp`;
   $('gk-portre-kap').hidden = false;
   $('gk-portre-kap').classList.add('gk-aralik-kapali');
   $('gk-portre-kap').classList.remove('gk-aralik-acik', 'gk-goz-dayadi');
