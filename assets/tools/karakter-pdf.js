@@ -406,3 +406,182 @@ export async function resmiDehlizlerPdfIndir(k, sablonUrl = '../../assets/pdf/De
 
   return kaydetVeIndir(`dehlizler-${slugla(ad)}.pdf`);
 }
+
+const STUDYO_PDF_RENK = {
+  'tema-cthulhu': [0.06, 0.42, 0.30],
+  'tema-vampir': [0.60, 0.10, 0.14],
+  'tema-siber': [0.75, 0.08, 0.32],
+  'tema-alien': [0.08, 0.45, 0.22],
+  'tema-mork': [0.12, 0.11, 0.05],
+  'tema-blades': [0.07, 0.34, 0.54],
+  'tema-pf2e': [0.64, 0.16, 0.16],
+  'tema-warhammer': [0.55, 0.14, 0.12],
+  'tema-shadowrun': [0.36, 0.14, 0.54],
+  'tema-traveller': [0.76, 0.30, 0.06],
+  'tema-savage': [0.72, 0.42, 0.04],
+  'tema-symbaroum': [0.24, 0.44, 0.12],
+  'tema-shadowdark': [0.68, 0.28, 0.08],
+  'tema-dw': [0.12, 0.24, 0.52],
+  'tema-gurps': [0.10, 0.32, 0.64],
+  'tema-starfinder': [0.06, 0.44, 0.58],
+  'tema-werewolf': [0.62, 0.12, 0.14],
+  'tema-mage': [0.44, 0.16, 0.62],
+};
+
+function metinSar(metin, maxKarakter) {
+  const kelimeler = String(metin || '').split(/\s+/);
+  const satirlar = [];
+  let guncel = '';
+  for (const k of kelimeler) {
+    if (!k) continue;
+    if ((guncel + ' ' + k).trim().length > maxKarakter && guncel) {
+      satirlar.push(guncel.trim());
+      guncel = k;
+    } else {
+      guncel = (guncel + ' ' + k).trim();
+    }
+  }
+  if (guncel) satirlar.push(guncel.trim());
+  return satirlar.length ? satirlar : [''];
+}
+
+export async function resmiStudyoPdfIndir(s, veri, ozetSatir = '') {
+  const [{ PDFDocument, StandardFonts, rgb }, [fontkit, fontBytes]] = await Promise.all([
+    loadPdfLib(),
+    loadTrFontAssets(),
+  ]);
+  const pdfDoc = await PDFDocument.create();
+  let font;
+  let unicode = false;
+  if (fontkit && fontBytes) {
+    try {
+      pdfDoc.registerFontkit(fontkit);
+      font = await pdfDoc.embedFont(fontBytes, { subset: true });
+      unicode = true;
+    } catch {
+      font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+    }
+  } else {
+    font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+  }
+  const t = (str) => temizMetin(str, unicode);
+  const [ar, ag, ab] = STUDYO_PDF_RENK[s.atmosfer] || [0.75, 0.05, 0.15];
+  const vurgu = rgb(ar, ag, ab);
+  const koyu = rgb(0.11, 0.11, 0.13);
+  const soluk = rgb(0.38, 0.38, 0.42);
+  const cizgi = rgb(0.82, 0.82, 0.85);
+  const acikZemin = rgb(0.96, 0.96, 0.97);
+
+  const page = pdfDoc.addPage([595.28, 841.89]); // A4
+  const W = 595.28;
+  const H = 841.89;
+  const M = 40;
+
+  // Üst sistem başlık bandı
+  page.drawRectangle({ x: 0, y: H - 86, width: W, height: 86, color: vurgu });
+  page.drawText(t(s.ad.toUpperCase()), { x: M, y: H - 34, size: 11, font, color: rgb(1, 1, 1) });
+  page.drawText(t(veri.ad || 'İsimsiz Karakter'), { x: M, y: H - 62, size: 22, font, color: rgb(1, 1, 1) });
+  const sagMeta = `${veri.rol || ''} · ${veri.ikincil || ''}`;
+  const sagW = font.widthOfTextAtSize(t(sagMeta), 10.5);
+  page.drawText(t(sagMeta), { x: Math.max(M + 220, W - M - sagW), y: H - 58, size: 10.5, font, color: rgb(0.95, 0.95, 0.96) });
+  if (ozetSatir) {
+    const ozW = font.widthOfTextAtSize(t(ozetSatir), 8.5);
+    page.drawText(t(ozetSatir), { x: Math.max(M + 220, W - M - ozW), y: H - 74, size: 8.5, font, color: rgb(0.9, 0.9, 0.92) });
+  }
+
+  let y = H - 108;
+
+  // 4 Sayaç Kutusu
+  const scW = (W - M * 2 - 24) / 4;
+  s.sayaclar.slice(0, 4).forEach((sc, i) => {
+    const x = M + i * (scW + 8);
+    page.drawRectangle({ x, y: y - 44, width: scW, height: 44, color: acikZemin, borderColor: vurgu, borderWidth: 1 });
+    page.drawText(t(sc.ad), { x: x + 8, y: y - 14, size: 8, font, color: soluk });
+    page.drawText(t(String(veri.sayac?.[sc.id] ?? sc.deger)), { x: x + 8, y: y - 35, size: 17, font, color: vurgu });
+  });
+  y -= 62;
+
+  // Nitelikler Bölümü
+  page.drawText(t('NİTELİKLER'), { x: M, y, size: 10, font, color: vurgu });
+  page.drawLine({ start: { x: M, y: y - 4 }, end: { x: W - M, y: y - 4 }, thickness: 1, color: vurgu });
+  y -= 14;
+
+  const cols = s.ozellikler.length <= 4 ? 4 : s.ozellikler.length <= 6 ? 6 : s.ozellikler.length <= 8 ? 4 : 5;
+  const gap = 8;
+  const boxW = (W - M * 2 - gap * (cols - 1)) / cols;
+  const boxH = s.zarTipi === 'd100' ? 50 : 44;
+  s.ozellikler.forEach((o, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const x = M + col * (boxW + gap);
+    const by = y - (row + 1) * boxH - row * gap;
+    page.drawRectangle({ x, y: by, width: boxW, height: boxH, color: rgb(1, 1, 1), borderColor: cizgi, borderWidth: 1 });
+    page.drawText(t(o.ad), { x: x + 7, y: by + boxH - 13, size: 7.5, font, color: soluk });
+    const val = veri.oz?.[o.id] ?? o.min;
+    const goster = o.mod === 'die'
+      ? `d${val}`
+      : (o.mod === 'mork' || o.mod === 'pfmod') && Number(val) > 0
+        ? `+${val}`
+        : String(val);
+    page.drawText(t(goster), { x: x + 7, y: by + (s.zarTipi === 'd100' ? 16 : 11), size: 15, font, color: koyu });
+    if (s.zarTipi === 'd100') {
+      const n = Number(val) || 0;
+      page.drawText(t(`1/2: ${Math.floor(n / 2)} · 1/5: ${Math.floor(n / 5)}`), { x: x + 7, y: by + 5, size: 7, font, color: soluk });
+    } else if (o.mod === '1to5') {
+      const n = Math.max(0, Math.min(5, Number(val) || 0));
+      page.drawText(t('●'.repeat(n) + '○'.repeat(5 - n)), { x: x + 36, y: by + 13, size: 9, font, color: vurgu });
+    }
+  });
+  const totalRows = Math.ceil(s.ozellikler.length / cols);
+  y -= totalRows * (boxH + gap) + 14;
+
+  // 2 Sütunlu Beceriler & Ekipman
+  const colW = (W - M * 2 - 16) / 2;
+  const colTop = y;
+
+  page.drawText(t(s.beceriEtiket.toUpperCase()), { x: M, y: colTop, size: 9.5, font, color: vurgu });
+  page.drawLine({ start: { x: M, y: colTop - 4 }, end: { x: M + colW, y: colTop - 4 }, thickness: 0.8, color: vurgu });
+  let ly = colTop - 18;
+  for (const b of (veri.beceriler || []).slice(0, 14)) {
+    for (const ln of metinSar(`• ${b}`, 42)) {
+      if (ly < 155) break;
+      page.drawText(t(ln), { x: M + 2, y: ly, size: 9, font, color: koyu });
+      ly -= 13;
+    }
+  }
+
+  const rx = M + colW + 16;
+  page.drawText(t('EKİPMAN'), { x: rx, y: colTop, size: 9.5, font, color: vurgu });
+  page.drawLine({ start: { x: rx, y: colTop - 4 }, end: { x: rx + colW, y: colTop - 4 }, thickness: 0.8, color: vurgu });
+  let ry = colTop - 18;
+  for (const e of (veri.ekipman || []).slice(0, 14)) {
+    for (const ln of metinSar(`• ${e}`, 42)) {
+      if (ry < 155) break;
+      page.drawText(t(ln), { x: rx + 2, y: ry, size: 9, font, color: koyu });
+      ry -= 13;
+    }
+  }
+
+  // Notlar & Masa İçi Doldurulabilir AcroForm Alanı
+  const notTop = Math.min(ly, ry, 230) - 10;
+  const kutuY = Math.max(92, notTop - 74);
+  page.drawText(t('KARAKTER NOTLARI & OTURUM KAYDI'), { x: M, y: kutuY + 80, size: 9.5, font, color: vurgu });
+  const form = pdfDoc.getForm();
+  const notField = form.createTextField('OturumNotlari');
+  notField.enableMultiline();
+  notField.setText(t(veri.not || ''));
+  notField.addToPage(page, { x: M, y: kutuY, width: W - M * 2, height: 74, borderColor: cizgi, borderWidth: 1, backgroundColor: acikZemin });
+  try { notField.setFontSize(9); } catch {}
+  if (unicode) { try { form.updateFieldAppearances(font); } catch {} }
+
+  // Alt Kural Özeti & Marka
+  page.drawLine({ start: { x: M, y: 68 }, end: { x: W - M, y: 68 }, thickness: 0.7, color: cizgi });
+  let ky = 55;
+  for (const ln of metinSar(`Temel Kural: ${s.kuralNotu}`, 98).slice(0, 2)) {
+    page.drawText(t(ln), { x: M, y: ky, size: 8, font, color: soluk });
+    ky -= 11;
+  }
+  page.drawText(t('RPG Community · rpgcommunity.live/araclar/karakter/ · Türkçe Masaüstü FRP Stüdyosu'), { x: M, y: 24, size: 7.5, font, color: soluk });
+
+  return pdfIndirTetikle(await pdfDoc.save(), `${s.id}-${slugla(veri.ad || 'karakter')}.pdf`);
+}

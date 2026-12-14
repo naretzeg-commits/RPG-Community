@@ -474,9 +474,19 @@ for (let i = 0; i < veri.length; i++) {
     .sort((a, b) => b.p - a.p || a.y.ad.localeCompare(b.y.ad, 'tr'))
     .slice(0, 3)
     .map((r) => r.y);
+  const studyoHref = x.dal === 'Masaüstü FRP'
+    ? (x.id === 'dnd-5e' ? '../../araclar/karakter/?sistem=5e'
+      : x.id === 'dehlizler-ve-devler' ? '../../araclar/dehlizler/'
+      : x.id === 'cairn' ? '../../araclar/cairn/'
+      : x.id === 'fate-condensed' ? '../../araclar/fate/'
+      : `../../araclar/karakter/?sistem=${x.id}`)
+    : '';
+  const mevcutAraclar = (x.araclar || []).map(([ad, u]) => ({ ad, href: u.replace(/^\.\.\//, '../../'), dis: false }));
+  const studyoVar = studyoHref && mevcutAraclar.some((a) => a.href.includes(studyoHref) || /karakter/i.test(a.ad));
   const aracListesi = [
+    ...(studyoHref && !studyoVar ? [{ ad: `${x.ad} Karakter Oluştur`, href: studyoHref, dis: false }] : []),
     ...(x.resmiLink ? [{ ad: x.resmiLink.etiket, href: x.resmiLink.url, dis: true }] : []),
-    ...(x.araclar || []).map(([ad, u]) => ({ ad, href: u.replace(/^\.\.\//, '../../'), dis: false })),
+    ...mevcutAraclar,
   ];
   const baglarHtml = aracListesi.length
     ? `<ul class="kul-bag-liste" aria-label="İlgili bağlantılar">${aracListesi.map((a) => `<li><a href="${esc(a.href)}"${a.dis ? ' target="_blank" rel="noopener"' : ''}>${esc(a.ad)}</a></li>`).join('')}</ul>`

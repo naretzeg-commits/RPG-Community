@@ -1,5 +1,7 @@
-// 22 Masaüstü FRP Karakter Stüdyosu — 22'li Hub + 18 özel temalı, canlı zarlı karakter oluşturucu motoru.
+// 22 Masaüstü FRP Karakter Stüdyosu — 22'li Hub + 18 özel temalı, gerçek mekanikli,
+// canlı zarlı, çoklu kayıtlı, paylaşım linkli ve tam Türkçe PDF destekli karakter oluşturucu motoru.
 import { HUB_SISTEMLER, STUDYO_SISTEMLER } from './sistem-studyo-veri.js';
+import { resmiStudyoPdfIndir } from './karakter-pdf.js?v=3';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -10,108 +12,262 @@ const ADLAR = [
   'Hakan', 'Irmak', 'Kaan', 'Lale', 'Mert', 'Nehir', 'Orhan', 'Selin', 'Tuna', 'Zeynep',
 ];
 
-const rInt = (n) => Math.floor(Math.random() * n) + 1;
-const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const rInt = (n, rng = Math.random) => Math.floor(rng() * n) + 1;
+const pick = (arr, rng = Math.random) => arr[Math.floor(rng() * arr.length)];
 
-function ozellikZarAt(mod) {
+export function ozellikZarAt(mod, rng = Math.random) {
   switch (mod) {
-    case '3d6x5': return (rInt(6) + rInt(6) + rInt(6)) * 5;
-    case '2d6+6x5': return (rInt(6) + rInt(6) + 6) * 5;
-    case '1to5': return pick([1, 2, 2, 3, 3, 4]);
-    case '2to8': return rInt(7) + 1;
-    case 'pfmod': return pick([-1, 0, 1, 1, 2, 3, 4]);
-    case '0to3': return pick([0, 0, 1, 1, 2]);
-    case 'mork': return pick([-3, -2, -1, 0, 0, 1, 2, 3]);
-    case '2to5': return rInt(4) + 1;
-    case '20+2d10': return 20 + rInt(10) + rInt(10);
-    case '1to6': return rInt(5) + 1;
-    case '2d6': return rInt(6) + rInt(6);
-    case 'die': return pick([4, 6, 6, 8, 10]);
-    case '5to15': return pick([5, 7, 9, 10, 11, 13, 15]);
-    case 'dw': return pick([8, 9, 12, 13, 15, 16]);
+    case '3d6x5': return (rInt(6, rng) + rInt(6, rng) + rInt(6, rng)) * 5;
+    case '2d6+6x5': return (rInt(6, rng) + rInt(6, rng) + 6) * 5;
+    case '1to5': return pick([1, 2, 2, 3, 3, 4], rng);
+    case '2to8': return rInt(7, rng) + 1;
+    case 'pfmod': return pick([-1, 0, 1, 1, 2, 3, 4], rng);
+    case '0to3': return pick([0, 0, 1, 1, 2], rng);
+    case 'mork': return pick([-3, -2, -1, 0, 0, 1, 2, 3], rng);
+    case '2to5': return rInt(4, rng) + 1;
+    case '20+2d10': return 20 + rInt(10, rng) + rInt(10, rng);
+    case '1to6': return rInt(5, rng) + 1;
+    case '2d6': return rInt(6, rng) + rInt(6, rng);
+    case 'die': return pick([4, 6, 6, 8, 10], rng);
+    case '5to15': return pick([5, 7, 9, 10, 11, 13, 15], rng);
+    case 'dw': return pick([8, 9, 12, 13, 15, 16], rng);
     case '3d6':
-    default: return rInt(6) + rInt(6) + rInt(6);
+    default: return rInt(6, rng) + rInt(6, rng) + rInt(6, rng);
   }
 }
 
-function sistemZarTesti(s, oz, val) {
+// Her sistemin gerçek türetilmiş formülleri (otomatik özet + başlangıç sayaç hesabı)
+export function sistemTuretilmis(s, veri) {
+  const oz = veri.oz || {};
+  const n = (k, def = 0) => Number(oz[k] ?? def);
+  if (s.id === 'call-of-cthulhu') {
+    const hp = Math.max(1, Math.floor((n('CON', 50) + n('SIZ', 50)) / 10));
+    const mp = Math.max(1, Math.floor(n('POW', 50) / 5));
+    const san = n('POW', 50);
+    const toplam = n('STR', 50) + n('SIZ', 50);
+    const db = toplam <= 64 ? '-2' : toplam <= 84 ? '-1' : toplam <= 124 ? '0' : toplam <= 164 ? '+1d4' : '+1d6';
+    const build = toplam <= 64 ? -2 : toplam <= 84 ? -1 : toplam <= 124 ? 0 : toplam <= 164 ? 1 : 2;
+    return {
+      ozet: `Önerilen HP: ${hp} · MP: ${mp} · Hasar Bonusu: ${db} · Yapı: ${build}`,
+      otomatikSayac: { hp, mp, san },
+    };
+  }
+  if (s.id === 'vampire-v5' || s.id === 'werewolf-wta') {
+    const hp = n('STA', 2) + 3;
+    const wp = n('COM', 2) + n('RES', 2);
+    return {
+      ozet: `Önerilen Sağlık: ${hp} · İrade: ${wp}`,
+      otomatikSayac: { hp, wp },
+    };
+  }
+  if (s.id === 'cyberpunk-red') {
+    const hp = 10 + 5 * Math.ceil((n('BODY', 5) + n('WILL', 5)) / 2);
+    const agirYara = Math.ceil(hp / 2);
+    const hum = n('EMP', 5) * 10;
+    return {
+      ozet: `Önerilen HP: ${hp} (Ağır Yara ≤ ${agirYara}) · İnsanlık: ${hum}`,
+      otomatikSayac: { hp, hum },
+    };
+  }
+  if (s.id === 'traveller') {
+    const hex = (v) => Math.max(0, Math.min(15, Number(v) || 0)).toString(16).toUpperCase();
+    const upp = ['STR', 'DEX', 'END', 'INT', 'EDU', 'SOC'].map((k) => hex(n(k, 7))).join('');
+    return { ozet: `UPP Profili: ${upp}`, otomatikSayac: {} };
+  }
+  if (s.id === 'symbaroum') {
+    const tough = Math.max(10, n('STR', 10));
+    const pain = Math.ceil(n('STR', 10) / 2);
+    const corr = Math.ceil(n('RES', 10) / 2);
+    return {
+      ozet: `Dayanıklılık: ${tough} · Acı Eşiği: ${pain} · Yolsuzluk Eşiği: ${corr}`,
+      otomatikSayac: { tough, pain },
+    };
+  }
+  if (s.id === 'gurps') {
+    const hiz = ((n('DX', 10) + n('HT', 10)) / 4).toFixed(2);
+    return {
+      ozet: `Temel Hız: ${hiz} · Hareket: ${Math.floor(Number(hiz))} m`,
+      otomatikSayac: { hp: n('ST', 10), fp: n('HT', 10), will: n('IQ', 10) },
+    };
+  }
+  if (s.id === 'warhammer-frp') {
+    const sb = Math.floor(n('S', 30) / 10);
+    const tb = Math.floor(n('T', 30) / 10);
+    const wpb = Math.floor(n('WP', 30) / 10);
+    const wounds = sb + 2 * tb + wpb;
+    return { ozet: `Önerilen Yara (Wounds): ${wounds}`, otomatikSayac: { wounds } };
+  }
+  if (s.id === 'pathfinder-2e') {
+    return { ozet: 'Tur Başına 3 Eylem ◆◆◆ · ±10 Kritik Kuralı', otomatikSayac: {} };
+  }
+  if (s.id === 'shadowdark') {
+    return { ozet: 'Gerçek Zamanlı 1 Saatlik Meşale Sayacı Aktif', otomatikSayac: {} };
+  }
+  if (s.id === 'blades-in-the-dark') {
+    return { ozet: 'Stres 9’a ulaşınca 1 Travma alınır ve sahneden çıkılır.', otomatikSayac: {} };
+  }
+  if (s.id === 'alien-rpg') {
+    return { ozet: 'Stres zarında 1 gelirse Panik Tablosu tetiklenir!', otomatikSayac: {} };
+  }
+  return { ozet: '', otomatikSayac: {} };
+}
+
+function patlayanZar(yuz, rng) {
+  let toplam = 0;
+  let atis = 0;
+  let guvenlik = 0;
+  do {
+    atis = rInt(yuz, rng);
+    toplam += atis;
+    guvenlik += 1;
+  } while (atis === yuz && guvenlik < 6);
+  return toplam;
+}
+
+export function sistemZarTesti(s, oz, val, sayac = {}, rng = Math.random) {
   const n = Number(val) || 0;
+  if (s.id === 'warhammer-frp') {
+    const z = rInt(100, rng);
+    const sl = Math.floor(n / 10) - Math.floor(z / 10);
+    const durum = z <= n ? 'Başarılı' : 'Başarısız';
+    return `${oz.ad} (d100 ≤ ${n}) → Zar: ${z} · SL ${sl >= 0 ? '+' : ''}${sl} · ${durum}`;
+  }
   if (s.zarTipi === 'd100') {
-    const z = rInt(100);
-    const durum = z <= Math.floor(n / 5) ? 'Olağanüstü Başarı!' : z <= Math.floor(n / 2) ? 'Zor Başarı!' : z <= n ? 'Başarılı' : 'Başarısız';
+    const z = rInt(100, rng);
+    const durum = z === 1 ? 'KRİTİK BAŞARI!' : z >= 96 ? 'Fiyasko!' : z <= Math.floor(n / 5) ? 'Olağanüstü Başarı!' : z <= Math.floor(n / 2) ? 'Zor Başarı!' : z <= n ? 'Başarılı' : 'Başarısız';
     return `${oz.ad} (d100 ≤ ${n}) → Zar: ${z} · ${durum}`;
   }
   if (s.zarTipi === 'wod') {
     const adet = Math.max(1, n + 2);
-    const zarlar = Array.from({ length: adet }, () => rInt(10));
+    const zarlar = Array.from({ length: adet }, () => rInt(10, rng));
     const basari = zarlar.filter((x) => x >= 6).length;
-    return `${oz.ad} (${adet}d10) → [${zarlar.join(', ')}] · ${basari} Başarı`;
+    const onluk = zarlar.filter((x) => x === 10).length;
+    const ekKritik = Math.floor(onluk / 2) * 2;
+    const ekstra = s.id === 'vampire-v5' ? ` · Açlık: ${sayac.hunger ?? 1}` : s.id === 'werewolf-wta' ? ` · Öfke: ${sayac.rage ?? 2}` : '';
+    return `${oz.ad} (${adet}d10) → [${zarlar.join(', ')}] · ${basari + ekKritik} Başarı${ekKritik ? ' (Kritik!)' : ''}${ekstra}`;
   }
   if (s.zarTipi === 'd10') {
-    const z = rInt(10);
-    return `${oz.ad} (1d10 + ${n}) → Zar: ${z} · Toplam: ${z + n}${z === 10 ? ' (KRİTİK! +1d10)' : z === 1 ? ' (AKSİLİK! -1d10)' : ''}`;
+    const z = rInt(10, rng);
+    if (z === 10) {
+      const ek = rInt(10, rng);
+      return `${oz.ad} (1d10+${n}) → 10+${ek} (KRİTİK!) · Toplam: ${10 + ek + n}`;
+    }
+    if (z === 1) {
+      const ek = rInt(10, rng);
+      return `${oz.ad} (1d10+${n}) → 1-${ek} (AKSİLİK!) · Toplam: ${1 - ek + n}`;
+    }
+    return `${oz.ad} (1d10 + ${n}) → Zar: ${z} · Toplam: ${z + n}`;
+  }
+  if (s.id === 'alien-rpg') {
+    const temelAdet = Math.max(1, n);
+    const stresAdet = Math.max(0, Math.min(10, Number(sayac.stress) || 0));
+    const temel = Array.from({ length: temelAdet }, () => rInt(6, rng));
+    const stres = Array.from({ length: stresAdet }, () => rInt(6, rng));
+    const basari = [...temel, ...stres].filter((x) => x === 6).length;
+    const panik = stres.includes(1);
+    return `${oz.ad} (${temelAdet}d6${stresAdet ? ` + ${stresAdet} Stres` : ''}) → [${temel.join(',')}]${stresAdet ? ` | Stres:[${stres.join(',')}]` : ''} · ${basari} Başarı${panik ? ' · ⚠️ PANİK TESTİ!' : ''}`;
+  }
+  if (s.id === 'shadowrun') {
+    const adet = Math.max(1, n + 2);
+    const zarlar = Array.from({ length: adet }, () => rInt(6, rng));
+    const hit = zarlar.filter((x) => x >= 5).length;
+    const birler = zarlar.filter((x) => x === 1).length;
+    const glitch = birler > adet / 2 ? (hit === 0 ? ' · ⚠️ KRİTİK GLITCH!' : ' · ⚠️ GLITCH!') : '';
+    return `${oz.ad} (${adet}d6) → [${zarlar.join(', ')}] · ${hit} İsabet${glitch}`;
   }
   if (s.zarTipi === 'd6pool') {
     const adet = Math.max(1, n);
-    const zarlar = Array.from({ length: adet }, () => rInt(6));
+    const zarlar = Array.from({ length: adet }, () => rInt(6, rng));
     const enYuksek = Math.max(...zarlar);
     const altilar = zarlar.filter((x) => x === 6).length;
-    return `${oz.ad} (${adet}d6) → [${zarlar.join(', ')}] · En yüksek: ${enYuksek} (${altilar} adet 6)`;
+    const durum = altilar >= 2 ? 'KRİTİK!' : enYuksek === 6 ? 'Tam Başarı' : enYuksek >= 4 ? 'Bedelli Başarı' : 'İşler Sarpa Sarar';
+    return `${oz.ad} (${adet}d6) → [${zarlar.join(', ')}] · En yüksek: ${enYuksek} · ${durum}`;
   }
   if (s.zarTipi === 'die') {
-    const d1 = rInt(Math.max(4, n));
-    const vahsi = rInt(6);
+    const d1 = patlayanZar(Math.max(4, n), rng);
+    const vahsi = patlayanZar(6, rng);
     const sonuc = Math.max(d1, vahsi);
-    return `${oz.ad} (d${n} + Vahşi d6) → [${d1}, ${vahsi}] · Sonuç: ${sonuc} (${sonuc >= 4 ? 'Başarılı' : 'Başarısız'})`;
+    const durum = sonuc >= 8 ? 'Artışlı Başarı (Raise)!' : sonuc >= 4 ? 'Başarılı' : 'Başarısız';
+    return `${oz.ad} (d${n} / Vahşi d6) → [${d1}, ${vahsi}] · Sonuç: ${sonuc} · ${durum}`;
   }
   if (s.zarTipi === 'd20under') {
-    const z = rInt(20);
-    return `${oz.ad} (1d20 ≤ ${n}) → Zar: ${z} · ${z <= n ? 'Başarılı' : 'Başarısız'}`;
+    const z = rInt(20, rng);
+    return `${oz.ad} (1d20 ≤ ${n}) → Zar: ${z} · ${z === 1 ? 'Kritik Başarı!' : z <= n ? 'Başarılı' : 'Başarısız'}`;
   }
   if (s.zarTipi === '3d6under') {
-    const z = rInt(6) + rInt(6) + rInt(6);
-    return `${oz.ad} (3d6 ≤ ${n}) → Toplam: ${z} · ${z <= n ? 'Başarılı' : 'Başarısız'}`;
+    const z = rInt(6, rng) + rInt(6, rng) + rInt(6, rng);
+    return `${oz.ad} (3d6 ≤ ${n}) → Toplam: ${z} · ${z <= 4 ? 'Kritik Başarı!' : z >= 17 ? 'Kritik Hata!' : z <= n ? 'Başarılı' : 'Başarısız'}`;
   }
   if (s.zarTipi === '2d6') {
-    const z = rInt(6) + rInt(6);
-    const mod = n >= 16 ? 2 : n >= 13 ? 1 : n <= 8 ? -1 : 0;
+    const z = rInt(6, rng) + rInt(6, rng);
+    const mod = s.id === 'traveller'
+      ? (n <= 2 ? -2 : n <= 5 ? -1 : n <= 8 ? 0 : n <= 11 ? 1 : 2)
+      : (n >= 16 ? 2 : n >= 13 ? 1 : n <= 8 ? -1 : 0);
     const top = z + mod;
-    return `${oz.ad} (2d6 ${mod >= 0 ? '+' : ''}${mod}) → ${z} ${mod >= 0 ? '+' : ''}${mod} = ${top} (${top >= 10 ? 'Tam Başarı' : top >= 7 ? 'Kısmi Başarı' : 'Zorluk'})`;
+    const durum = s.id === 'traveller'
+      ? (top >= 8 ? `Başarılı (Etki +${top - 8})` : `Başarısız (Etki ${top - 8})`)
+      : (top >= 10 ? 'Tam Başarı!' : top >= 7 ? 'Kısmi Başarı / Bedel' : '6- · XP İşaretle!');
+    return `${oz.ad} (2d6 ${mod >= 0 ? '+' : ''}${mod}) → ${z} ${mod >= 0 ? '+' : ''}${mod} = ${top} · ${durum}`;
   }
-  // d20 / mork
-  const z = rInt(20);
+  const z = rInt(20, rng);
   const mod = s.zarTipi === 'mork' || oz.mod === 'pfmod' ? n : Math.floor((n - 10) / 2);
-  return `${oz.ad} (1d20 ${mod >= 0 ? '+' : ''}${mod}) → Zar: ${z} · Toplam: ${z + mod}`;
+  const top = z + mod;
+  const ek = s.id === 'pathfinder-2e' ? (z === 20 ? ' (Nat 20!)' : z === 1 ? ' (Nat 1!)' : ' · ZD’ye göre ±10 kritik') : '';
+  return `${oz.ad} (1d20 ${mod >= 0 ? '+' : ''}${mod}) → Zar: ${z} · Toplam: ${top}${ek}`;
 }
 
-function rastgeleVeri(s) {
+export function rastgeleVeri(s, rng = Math.random) {
   const oz = {};
-  for (const o of s.ozellikler) oz[o.id] = ozellikZarAt(o.mod);
+  for (const o of s.ozellikler) oz[o.id] = ozellikZarAt(o.mod, rng);
   const sayac = {};
   for (const sc of s.sayaclar) sayac[sc.id] = sc.deger;
-  return {
-    ad: pick(ADLAR),
-    rol: pick(s.roller),
-    ikincil: pick(s.ikinciller),
+  const veri = {
+    ad: pick(ADLAR, rng),
+    rol: pick(s.roller, rng),
+    ikincil: pick(s.ikinciller, rng),
     oz,
     sayac,
     beceriler: [...s.beceriler],
     ekipman: [...s.ekipman],
     not: '',
   };
+  const tur = sistemTuretilmis(s, veri);
+  Object.assign(veri.sayac, tur.otomatikSayac);
+  return veri;
 }
 
-function depoKey(id) { return `rpgc.studyo.v1.${id}`; }
+// URL-güvenli UTF-8 Base64 paylaşım kodlayıcı / çözücü
+export function veriKodla(veri) {
+  const bytes = new TextEncoder().encode(JSON.stringify(veri));
+  let bin = '';
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
 
-function kayitOku(id) {
+export function veriCoz(kod) {
   try {
-    const ham = localStorage.getItem(depoKey(id));
-    return ham ? JSON.parse(ham) : null;
+    const pad = kod.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((kod.length + 3) % 4);
+    const bin = atob(pad);
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    const obj = JSON.parse(new TextDecoder().decode(bytes));
+    return obj && typeof obj === 'object' ? obj : null;
   } catch { return null; }
 }
 
+const depoKey = (id) => `rpgc.studyo.v1.${id}`;
+const slotKey = (id) => `rpgc.studyo.slot.v1.${id}`;
+
+function kayitOku(id) {
+  try { const h = localStorage.getItem(depoKey(id)); return h ? JSON.parse(h) : null; } catch { return null; }
+}
 function kayitYaz(id, v) {
   try { localStorage.setItem(depoKey(id), JSON.stringify(v)); } catch {}
+}
+function slotlariOku(id) {
+  try { const h = localStorage.getItem(slotKey(id)); const l = h ? JSON.parse(h) : []; return Array.isArray(l) ? l : []; } catch { return []; }
+}
+function slotlariYaz(id, l) {
+  try { localStorage.setItem(slotKey(id), JSON.stringify(l.slice(0, 12))); } catch {}
 }
 
 export function hubCiz(kapsayici, onSistemSec) {
@@ -123,7 +279,7 @@ export function hubCiz(kapsayici, onSistemSec) {
     <div class="kk-sec-ust">
       <nav class="kk-crumb" aria-label="Araç gezintisi"><a href="../">← Tüm araçlar</a><span>·</span><a href="../baslangic/">Başlangıç Kiti</a><span>·</span><a href="../yazdir/">Yazdırılabilir PDF'ler</a></nav>
       <h1>22 Masaüstü FRP Karakter Stüdyosu</h1>
-      <p class="t-lead">Sistemini seç; her oyunun kendi atmosferinde, gerçek zar kurallarıyla karakterini oluştur, kaydet ve yazdır.</p>
+      <p class="t-lead">Sistemini seç; her oyunun kendi atmosferinde, gerçek zar kurallarıyla karakterini oluştur, kaydet ve tam Türkçe PDF indir.</p>
     </div>
     <div class="kk-hub-filtre">
       <input type="search" id="kk-hub-ara" placeholder="Sistem ara (örn. Cthulhu, Vampire, Cyberpunk, Pathfinder)..." autocomplete="off">
@@ -170,17 +326,26 @@ export function hubCiz(kapsayici, onSistemSec) {
     const id = a.dataset.hubId;
     const item = HUB_SISTEMLER.find((x) => x.id === id);
     if (!item) return;
-    if (item.ozelSayfa && item.ozelSayfa.startsWith('..')) return; // Cairn / Fate / Dehlizler ayrı sayfaya gitsin
+    if (item.ozelSayfa && item.ozelSayfa.startsWith('..')) return;
     e.preventDefault();
     onSistemSec(id === 'dnd-5e' ? '5e' : id);
   });
   ciz();
 }
 
+let aktifMesaleTimer = null;
+
 export function studyoAc(kapsayici, sistemId, onGeri) {
+  if (aktifMesaleTimer) { clearInterval(aktifMesaleTimer); aktifMesaleTimer = null; }
   const s = STUDYO_SISTEMLER[sistemId];
   if (!s) return false;
-  let veri = kayitOku(sistemId) || rastgeleVeri(s);
+
+  const q = new URLSearchParams(location.search);
+  const paylasilan = q.get('veri') ? veriCoz(q.get('veri')) : null;
+  let veri = paylasilan || kayitOku(sistemId) || rastgeleVeri(s);
+  const zarGecmisi = [];
+  let mesaleSaniye = Math.max(0, Math.min(3600, (Number(veri.sayac?.torch) || 60) * 60));
+  let mesaleCalisiyor = false;
 
   kapsayici.innerHTML = `
     <div class="st-studyo ${esc(s.atmosfer)}">
@@ -192,7 +357,7 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="st-btn-ana" id="st-rastgele">🎲 Rastgele üret</button>
-          <button type="button" class="st-btn-ikinci" id="st-yazdir">A4 / PDF Yazdır</button>
+          <button type="button" class="st-btn-ikinci" id="st-pdf">📄 PDF İndir</button>
         </div>
       </div>
       <div class="st-grid">
@@ -223,13 +388,26 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
           </div>
           <div><label for="st-beceri">${esc(s.beceriEtiket)} (her satır 1 madde)</label><textarea id="st-beceri" rows="4"></textarea></div>
           <div><label for="st-ekipman">Ekipman (her satır 1 madde)</label><textarea id="st-ekipman" rows="3"></textarea></div>
-          <div><label for="st-not">Karakter notu / Geçmiş</label><input id="st-not" type="text" maxlength="160" placeholder="Kısa hikâye, yara izi veya hedef..."></div>
+          <div><label for="st-not">Karakter notu / Geçmiş</label><input id="st-not" type="text" maxlength="200" placeholder="Kısa hikâye, yara izi veya hedef..."></div>
+          <div class="st-slot-panel">
+            <div class="st-slot-ust">
+              <span>Kayıtlı Slotlar</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="st-mini-btn" id="st-slot-kaydet">💾 Slota Kaydet</button>
+                <button type="button" class="st-mini-btn" id="st-json-indir">JSON İndir</button>
+                <label class="st-mini-btn" style="cursor:pointer;">JSON Yükle<input type="file" id="st-json-yukle" accept=".json,application/json" hidden></label>
+              </div>
+            </div>
+            <div id="st-slot-liste" class="st-slot-liste"></div>
+          </div>
         </form>
         <div>
           <article class="st-kagit" id="st-kagit"></article>
           <div class="st-eylem-bar">
-            <button type="button" class="st-btn-ana" id="st-yazdir2">A4 / PDF Yazdır</button>
-            <button type="button" class="st-btn-ikinci" id="st-kopyala">Metni kopyala</button>
+            <button type="button" class="st-btn-ana" id="st-pdf2">📄 Türkçe PDF İndir</button>
+            <button type="button" class="st-btn-ikinci" id="st-paylas">🔗 Paylaş</button>
+            <button type="button" class="st-btn-ikinci" id="st-kopyala">Kopyala</button>
+            <button type="button" class="st-btn-ikinci" id="st-yazdir">A4 Yazdır</button>
           </div>
           <p class="form__status" role="status" id="st-durum"></p>
         </div>
@@ -238,6 +416,8 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
   `;
 
   const $ = (id) => kapsayici.querySelector('#' + id);
+  const durum = (msg) => { const el = $('st-durum'); if (el) el.textContent = msg; };
+
   const formaYaz = () => {
     $('st-ad').value = veri.ad || '';
     $('st-rol').value = veri.rol || s.roller[0];
@@ -249,24 +429,65 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
     $('st-not').value = veri.not || '';
   };
 
+  const slotlariCiz = () => {
+    const liste = slotlariOku(sistemId);
+    const el = $('st-slot-liste');
+    if (!el) return;
+    if (!liste.length) {
+      el.innerHTML = '<span class="st-slot-bos">Henüz kayıtlı karakter yok.</span>';
+      return;
+    }
+    el.innerHTML = liste.map((item, idx) => `
+      <div class="st-slot-oge">
+        <button type="button" class="st-slot-ac" data-slot-yukle="${idx}">${esc(item.ad || 'İsimsiz')} <small>(${esc(item.rol || '')})</small></button>
+        <button type="button" class="st-slot-sil" data-slot-sil="${idx}" aria-label="Sil">×</button>
+      </div>`).join('');
+  };
+
   let sonZar = 'Herhangi bir nitelik kutusuna tıklayarak bu sistemin kendi zarıyla test at.';
+  const formatSure = (sn) => `${String(Math.floor(sn / 60)).padStart(2, '0')}:${String(sn % 60).padStart(2, '0')}`;
+
   const kagitCiz = () => {
+    const tur = sistemTuretilmis(s, veri);
+    const ozelWidget = s.id === 'blades-in-the-dark'
+      ? `<div class="st-stres-bar"><span>STRES:</span>${Array.from({ length: 9 }, (_, i) => `<button type="button" class="st-stres-kutu${i < (Number(veri.sayac.stress) || 0) ? ' dolu' : ''}" data-stres-set="${i + 1}" aria-label="Stres ${i + 1}">${i + 1}</button>`).join('')}</div>`
+      : s.id === 'shadowdark'
+        ? `<div class="st-mesale-bar"><span>🔥 Meşale: <b id="st-mesale-saat">${formatSure(mesaleSaniye)}</b></span><div style="display:flex;gap:6px;"><button type="button" class="st-mini-btn" id="st-mesale-toggle">${mesaleCalisiyor ? '⏸ Duraklat' : '▶ Yak'}</button><button type="button" class="st-mini-btn" id="st-mesale-sifirla">↺ 60:00</button></div></div>`
+        : s.id === 'alien-rpg'
+          ? `<div class="st-hud-satir"><span>MU/TH/UR 6000 · BİYOMETRİK DURUM: ${Number(veri.sayac.stress) > 3 ? 'YÜKSEK STRES ⚠️' : 'STABİL'}</span></div>`
+          : '';
+
     $('st-kagit').innerHTML = `
       <div class="st-kagit__baslik">
         <h2 class="st-kagit__ad">${esc(veri.ad || 'İsimsiz Karakter')}</h2>
         <span class="st-kagit__rol">${esc(veri.rol)} · ${esc(veri.ikincil)}</span>
       </div>
+      ${tur.ozet ? `<div class="st-ozet-serit">${esc(tur.ozet)}</div>` : ''}
+      ${ozelWidget}
       <div class="st-sayac-kartlar">
-        ${s.sayaclar.map((sc) => `<div class="st-sayac-kart"><span>${esc(sc.ad)}</span><b>${esc(veri.sayac[sc.id])}</b></div>`).join('')}
+        ${s.sayaclar.map((sc) => `<div class="st-sayac-kart">
+          <span>${esc(sc.ad)}</span>
+          <b>${esc(veri.sayac[sc.id])}</b>
+          <div class="st-sayac-ctrl">
+            <button type="button" data-sc-deg="${esc(sc.id)}" data-delta="-1" aria-label="${esc(sc.ad)} azalt">−</button>
+            <button type="button" data-sc-deg="${esc(sc.id)}" data-delta="1" aria-label="${esc(sc.ad)} artır">+</button>
+          </div>
+        </div>`).join('')}
       </div>
       <div class="st-stat-kartlar">
         ${s.ozellikler.map((o) => {
           const val = veri.oz[o.id];
           const goster = o.mod === 'die' ? `d${val}` : (o.mod === 'mork' || o.mod === 'pfmod') && Number(val) > 0 ? `+${val}` : val;
-          return `<button type="button" class="st-stat-btn" data-zar-oz="${esc(o.id)}" title="Tıkla ve zar at"><small>${esc(o.ad)}</small><b>${esc(goster)}</b><em>🎲 Zar at</em></button>`;
+          const altBilgi = s.zarTipi === 'd100'
+            ? `<i>${Math.floor(Number(val) / 2)} / ${Math.floor(Number(val) / 5)}</i>`
+            : o.mod === '1to5'
+              ? `<i class="st-noktalar">${'●'.repeat(Math.max(0, Math.min(5, Number(val) || 0)))}${'○'.repeat(Math.max(0, 5 - (Number(val) || 0)))}</i>`
+              : '';
+          return `<button type="button" class="st-stat-btn" data-zar-oz="${esc(o.id)}" title="Tıkla ve zar at"><small>${esc(o.ad)}</small><b>${esc(goster)}</b>${altBilgi}<em>🎲 Zar at</em></button>`;
         }).join('')}
       </div>
       <div class="st-zar-sonuc" id="st-zar-sonuc" aria-live="polite">${esc(sonZar)}</div>
+      ${zarGecmisi.length > 1 ? `<div class="st-zar-gecmis">${zarGecmisi.slice(1, 5).map((g) => `<span>${esc(g)}</span>`).join('')}</div>` : ''}
       <div class="st-blok"><h3>${esc(s.beceriEtiket)}</h3><ul>${(veri.beceriler || []).map((b) => `<li>${esc(b)}</li>`).join('') || '<li>-</li>'}</ul></div>
       <div class="st-blok"><h3>Ekipman</h3><ul>${(veri.ekipman || []).map((e) => `<li>${esc(e)}</li>`).join('') || '<li>-</li>'}</ul></div>
       ${veri.not ? `<div class="st-blok"><h3>Notlar</h3><p style="margin:0;font-size:.92rem;">${esc(veri.not)}</p></div>` : ''}
@@ -296,19 +517,143 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
   $('st-form').addEventListener('input', formdanOku);
   $('st-form').addEventListener('change', formdanOku);
   $('st-form').addEventListener('submit', (e) => { e.preventDefault(); });
-  $('st-rastgele').addEventListener('click', () => { veri = rastgeleVeri(s); kayitYaz(sistemId, veri); formaYaz(); kagitCiz(); });
+  $('st-rastgele').addEventListener('click', () => {
+    veri = rastgeleVeri(s);
+    kayitYaz(sistemId, veri);
+    formaYaz();
+    kagitCiz();
+    durum('Yeni rastgele karakter oluşturuldu.');
+  });
+
+  // Sağ kâğıt etkileşimleri: Zar at, +/- canlı sayaç, Blades stres kutuları, Shadowdark meşale
   $('st-kagit').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-zar-oz]');
-    if (!btn) return;
-    const oz = s.ozellikler.find((x) => x.id === btn.dataset.zarOz);
-    if (!oz) return;
-    sonZar = sistemZarTesti(s, oz, veri.oz[oz.id]);
-    const el = $('st-zar-sonuc');
-    if (el) el.textContent = sonZar;
+    if (btn) {
+      const oz = s.ozellikler.find((x) => x.id === btn.dataset.zarOz);
+      if (!oz) return;
+      sonZar = sistemZarTesti(s, oz, veri.oz[oz.id], veri.sayac);
+      zarGecmisi.unshift(sonZar);
+      if (zarGecmisi.length > 6) zarGecmisi.pop();
+      kagitCiz();
+      return;
+    }
+    const scBtn = e.target.closest('[data-sc-deg]');
+    if (scBtn) {
+      const id = scBtn.dataset.scDeg;
+      const delta = Number(scBtn.dataset.delta);
+      const scDef = s.sayaclar.find((x) => x.id === id);
+      const yeni = Math.max(0, Math.min(scDef?.max ?? 9999, (Number(veri.sayac[id]) || 0) + delta));
+      veri.sayac[id] = yeni;
+      const inp = $('st-sc-' + id);
+      if (inp) inp.value = yeni;
+      kayitYaz(sistemId, veri);
+      kagitCiz();
+      return;
+    }
+    const stresBtn = e.target.closest('[data-stres-set]');
+    if (stresBtn) {
+      const hedef = Number(stresBtn.dataset.stresSet);
+      veri.sayac.stress = Number(veri.sayac.stress) === hedef ? hedef - 1 : hedef;
+      if ($('st-sc-stress')) $('st-sc-stress').value = veri.sayac.stress;
+      kayitYaz(sistemId, veri);
+      kagitCiz();
+      return;
+    }
+    if (e.target.closest('#st-mesale-toggle')) {
+      mesaleCalisiyor = !mesaleCalisiyor;
+      if (mesaleCalisiyor) {
+        aktifMesaleTimer = setInterval(() => {
+          if (mesaleSaniye > 0) mesaleSaniye -= 1;
+          else { mesaleCalisiyor = false; clearInterval(aktifMesaleTimer); aktifMesaleTimer = null; }
+          const el = $('st-mesale-saat');
+          if (el) el.textContent = formatSure(mesaleSaniye);
+        }, 1000);
+      } else if (aktifMesaleTimer) {
+        clearInterval(aktifMesaleTimer);
+        aktifMesaleTimer = null;
+      }
+      kagitCiz();
+      return;
+    }
+    if (e.target.closest('#st-mesale-sifirla')) {
+      mesaleSaniye = 3600;
+      mesaleCalisiyor = false;
+      if (aktifMesaleTimer) { clearInterval(aktifMesaleTimer); aktifMesaleTimer = null; }
+      kagitCiz();
+    }
   });
-  const yazdir = () => window.print();
-  $('st-yazdir').addEventListener('click', yazdir);
-  $('st-yazdir2').addEventListener('click', yazdir);
+
+  // Slot kayıt / yükle / sil + JSON
+  $('st-slot-kaydet').addEventListener('click', () => {
+    const liste = slotlariOku(sistemId);
+    liste.unshift(structuredClone(veri));
+    slotlariYaz(sistemId, liste);
+    slotlariCiz();
+    durum(`"${veri.ad}" kayıtlı slotlara eklendi.`);
+  });
+  $('st-slot-liste').addEventListener('click', (e) => {
+    const yukle = e.target.closest('[data-slot-yukle]');
+    if (yukle) {
+      const liste = slotlariOku(sistemId);
+      const secilen = liste[Number(yukle.dataset.slotYukle)];
+      if (secilen) { veri = structuredClone(secilen); kayitYaz(sistemId, veri); formaYaz(); kagitCiz(); durum(`"${veri.ad}" yüklendi.`); }
+      return;
+    }
+    const silBtn = e.target.closest('[data-slot-sil]');
+    if (silBtn) {
+      const liste = slotlariOku(sistemId);
+      liste.splice(Number(silBtn.dataset.slotSil), 1);
+      slotlariYaz(sistemId, liste);
+      slotlariCiz();
+    }
+  });
+  $('st-json-indir').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ sistem: s.id, ...veri }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${s.id}-${(veri.ad || 'karakter').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  $('st-json-yukle').addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      const obj = JSON.parse(await f.text());
+      if (obj && obj.oz && obj.sayac) {
+        veri = { ...rastgeleVeri(s), ...obj };
+        kayitYaz(sistemId, veri);
+        formaYaz();
+        kagitCiz();
+        durum('JSON karakter yüklendi.');
+      }
+    } catch { durum('Geçersiz JSON dosyası.'); }
+    e.target.value = '';
+  });
+
+  // Gerçek Türkçe PDF İndir
+  const pdfIndir = async () => {
+    durum(`${s.ad} Türkçe PDF hazırlanıyor…`);
+    try {
+      const tur = sistemTuretilmis(s, veri);
+      const dosya = await resmiStudyoPdfIndir(s, veri, tur.ozet);
+      durum(`Türkçe doldurulabilir PDF indirildi: ${dosya}`);
+    } catch {
+      durum('PDF oluşturulamadı, A4 yazdırma açılıyor.');
+      window.print();
+    }
+  };
+  $('st-pdf').addEventListener('click', pdfIndir);
+  $('st-pdf2').addEventListener('click', pdfIndir);
+  $('st-yazdir').addEventListener('click', () => window.print());
+
+  // Paylaşım Linki
+  $('st-paylas').addEventListener('click', async () => {
+    const url = `${location.origin}${location.pathname}?sistem=${encodeURIComponent(s.id)}&veri=${veriKodla(veri)}`;
+    try { await navigator.clipboard.writeText(url); durum('Paylaşım bağlantısı panoya kopyalandı!'); }
+    catch { durum(url); }
+  });
+
   $('st-kopyala').addEventListener('click', async () => {
     const metin = [
       `${veri.ad} — ${s.ad} (${veri.rol} · ${veri.ikincil})`,
@@ -318,12 +663,18 @@ export function studyoAc(kapsayici, sistemId, onGeri) {
       `Ekipman: ${veri.ekipman.join(', ')}`,
       veri.not ? `Not: ${veri.not}` : '',
     ].filter(Boolean).join('\n');
-    try { await navigator.clipboard.writeText(metin); $('st-durum').textContent = `${s.ad} karakteri panoya kopyalandı.`; }
-    catch { $('st-durum').textContent = 'Pano izni yok.'; }
+    try { await navigator.clipboard.writeText(metin); durum(`${s.ad} karakteri panoya kopyalandı.`); }
+    catch { durum('Pano izni yok.'); }
   });
-  $('st-geri').addEventListener('click', (e) => { e.preventDefault(); onGeri(); });
+
+  $('st-geri').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (aktifMesaleTimer) { clearInterval(aktifMesaleTimer); aktifMesaleTimer = null; }
+    onGeri();
+  });
 
   formaYaz();
+  slotlariCiz();
   kagitCiz();
   return true;
 }
