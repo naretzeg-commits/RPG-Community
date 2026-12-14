@@ -105,8 +105,9 @@
         <div class="span-7">
           <div class="pr-parsomen"><div id="cr-kart" aria-live="polite"></div></div>
           <div class="pr-eylem-bar rapor-araclar">
-            <button class="btn btn--primary" type="button" id="cr-kopyala">Karakteri kopyala</button>
-            <button class="pr-arac-btn" type="button" id="cr-yazdir">A4 yazdır</button>
+            <button class="btn btn--primary" type="button" id="cr-yazdir">Resmî Cairn PDF İndir</button>
+            <button class="pr-arac-btn" type="button" id="cr-kopyala">Karakteri kopyala</button>
+            <a class="pr-arac-btn" href="../../assets/pdf/Cairn_Character_Sheet_Fillable.pdf" download>Boş PDF</a>
           </div>
           <p class="form__status" role="status" id="cr-durum"></p>
         </div>
@@ -124,14 +125,15 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 13 Aralık 2026</span>
-        <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 14 Aralık 2026</span>
+        <span class="t-small muted">Cairn kuralları ve resmî karakter kağıdı Yochai Gal tarafından CC BY-SA 4.0 lisansıyla yayımlanmıştır.</span>
       </div>
     </div>
   </div>
 </footer>
 <script type="module">
 import { cairnUret, cairnHtml, cairnMetin } from '../../assets/tools/cairn.js';
+import { resmiCairnPdfIndir } from '../../assets/tools/karakter-pdf.js';
 
 const $ = (id) => document.getElementById(id);
 let son = null;
@@ -142,7 +144,21 @@ function uret() {
 }
 
 $('cr-uret').addEventListener('click', uret);
-$('cr-yazdir').addEventListener('click', () => window.print());
+$('cr-yazdir').addEventListener('click', async () => {
+  if (!son) return;
+  const btn = $('cr-yazdir');
+  btn.disabled = true;
+  $('cr-durum').textContent = 'Resmî Cairn karakter kağıdı PDF hazırlanıyor…';
+  try {
+    const dosya = await resmiCairnPdfIndir(son);
+    $('cr-durum').textContent = `Resmî doldurulabilir Cairn PDF indirildi: ${dosya}`;
+  } catch (err) {
+    $('cr-durum').textContent = 'PDF oluşturulamadı, yazdırma penceresi açılıyor.';
+    window.print();
+  } finally {
+    btn.disabled = false;
+  }
+});
 $('cr-kopyala').addEventListener('click', async () => {
   if (!son) return;
   try { await navigator.clipboard.writeText(cairnMetin(son)); $('cr-durum').textContent = 'Cairn karakteri panoya kopyalandı.'; }

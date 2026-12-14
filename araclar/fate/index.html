@@ -117,8 +117,9 @@
         <div class="span-7">
           <div class="pr-parsomen"><div id="ft-kart" aria-live="polite"></div></div>
           <div class="pr-eylem-bar rapor-araclar">
-            <button class="btn btn--primary" type="button" id="ft-kopyala">Karakteri kopyala</button>
-            <button class="pr-arac-btn" type="button" id="ft-yazdir">A4 yazdır</button>
+            <button class="btn btn--primary" type="button" id="ft-yazdir">Resmî Fate PDF İndir</button>
+            <button class="pr-arac-btn" type="button" id="ft-kopyala">Karakteri kopyala</button>
+            <a class="pr-arac-btn" href="../../assets/pdf/Fate_Condensed_Character_Sheet_Fillable.pdf" download>Boş PDF</a>
           </div>
           <p class="form__status" role="status" id="ft-durum"></p>
         </div>
@@ -136,14 +137,15 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 13 Aralık 2026</span>
-        <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 14 Aralık 2026</span>
+        <span class="t-small muted">Fate Condensed ve resmî karakter kağıdı Evil Hat Productions tarafından CC BY 3.0 lisansıyla yayımlanmıştır.</span>
       </div>
     </div>
   </div>
 </footer>
 <script type="module">
 import { fateTaslakUret, fateHtml, fateMetin } from '../../assets/tools/fate.js';
+import { resmiFatePdfIndir } from '../../assets/tools/karakter-pdf.js';
 
 const $ = (id) => document.getElementById(id);
 let taslak = fateTaslakUret();
@@ -176,7 +178,20 @@ $('ft-uret').addEventListener('click', () => {
 });
 $('fate-form').addEventListener('input', guncelle);
 $('fate-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
-$('ft-yazdir').addEventListener('click', () => window.print());
+$('ft-yazdir').addEventListener('click', async () => {
+  const btn = $('ft-yazdir');
+  btn.disabled = true;
+  $('ft-durum').textContent = 'Resmî Fate Condensed karakter kağıdı PDF hazırlanıyor…';
+  try {
+    const dosya = await resmiFatePdfIndir(taslak);
+    $('ft-durum').textContent = `Resmî doldurulabilir Fate PDF indirildi: ${dosya}`;
+  } catch (err) {
+    $('ft-durum').textContent = 'PDF oluşturulamadı, yazdırma penceresi açılıyor.';
+    window.print();
+  } finally {
+    btn.disabled = false;
+  }
+});
 $('ft-kopyala').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(fateMetin(taslak)); $('ft-durum').textContent = 'Fate karakteri panoya kopyalandı.'; }
   catch { $('ft-durum').textContent = 'Pano izni yok.'; }

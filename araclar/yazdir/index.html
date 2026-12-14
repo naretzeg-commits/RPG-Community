@@ -119,7 +119,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../index.html#topluluk">Topluluk</a></li><li><a href="../../bestiyer/">Bestiyer</a></li><li><a href="../../kulliyat/">Külliyat</a></li><li><a href="../../kulupler/">Kulüpler</a></li><li><a href="../../duyurular/">Duyurular</a></li><li><a href="../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../araclar/ara/">Sitede Ara</a></li><li><a href="../../site-haritasi/">Site Haritası</a></li><li><a href="../../hakkinda/">Hakkında</a></li><li><a href="../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 13 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 14 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -161,7 +161,18 @@ function sablon(tur) {
   }
   if (tur === 'karakter') {
     return `<article class="rapor" id="baski-alani">
-<h1>Hazır 1. Seviye SRD Karakterler (Kes &amp; Dağıt)</h1>
+<h1>Resmî Doldurulabilir Karakter Kağıtları (PDF)</h1>
+<p>Aşağıdaki 4 hazır 1. seviye karakter doğrudan resmî doldurulabilir D&amp;D 5e PDF karakter kağıdına işlenmiştir:</p>
+<div class="btn-row" style="margin:12px 0 16px;">
+  ${HAZIR_KARAKTERLER.map((k) => `<a class="btn btn--primary" href="../../assets/pdf/hazir-${esc(k.id)}.pdf" download>${esc(k.ad)} (5e PDF)</a>`).join('')}
+</div>
+<h2>Boş Resmî Karakter Kağıtları</h2>
+<div class="btn-row" style="margin:8px 0 18px;">
+  <a class="btn btn--secondary" href="../../assets/pdf/5E_CharacterSheet_Fillable.pdf" download>D&amp;D 5e (Boş PDF)</a>
+  <a class="btn btn--secondary" href="../../assets/pdf/Dehlizler_ve_Devler_Karakter_Kagidi_Fillable.pdf" download>Dehlizler &amp; Devler (TR PDF)</a>
+  <a class="btn btn--secondary" href="../../assets/pdf/Cairn_Character_Sheet_Fillable.pdf" download>Cairn OSR (PDF)</a>
+  <a class="btn btn--secondary" href="../../assets/pdf/Fate_Condensed_Character_Sheet_Fillable.pdf" download>Fate Condensed (PDF)</a>
+</div>
 ${HAZIR_KARAKTERLER.map((k) => `<div style="border-top:1px solid #b9b5aa; padding-top:12px; margin-top:12px;">
 <h2>${esc(k.ad)} — ${esc(k.alt)}</h2>
 <p><b>ZS:</b> ${esc(k.zs)} · <b>CP:</b> ${esc(k.cp)} · <b>Hız:</b> ${esc(k.hiz)} · <b>Uzmanlık:</b> +2</p>

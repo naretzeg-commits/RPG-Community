@@ -138,8 +138,9 @@
         <div class="span-7">
           <div class="pr-parsomen"><div id="dd-kart" aria-live="polite"></div></div>
           <div class="pr-eylem-bar rapor-araclar">
-            <button class="btn btn--primary" type="button" id="dd-kopyala">Karakteri kopyala</button>
-            <button class="pr-arac-btn" type="button" id="dd-yazdir">A4 yazdır</button>
+            <button class="btn btn--primary" type="button" id="dd-yazdir">Resmî Dehlizler PDF İndir</button>
+            <button class="pr-arac-btn" type="button" id="dd-kopyala">Karakteri kopyala</button>
+            <a class="pr-arac-btn" href="../../assets/pdf/Dehlizler_ve_Devler_Karakter_Kagidi_Fillable.pdf" download>Boş PDF</a>
           </div>
           <p class="form__status" role="status" id="dd-durum"></p>
         </div>
@@ -235,6 +236,7 @@
 </footer>
 <script type="module">
 import { dehlizlerUret, dehlizlerHtml, dehlizlerMetin } from '../../assets/tools/dehlizler.js';
+import { resmiDehlizlerPdfIndir } from '../../assets/tools/karakter-pdf.js';
 
 const $ = (id) => document.getElementById(id);
 let son = null;
@@ -246,7 +248,21 @@ function uret() {
 
 $('dd-uret').addEventListener('click', uret);
 $('dd-sinif').addEventListener('change', uret);
-$('dd-yazdir').addEventListener('click', () => window.print());
+$('dd-yazdir').addEventListener('click', async () => {
+  if (!son) return;
+  const btn = $('dd-yazdir');
+  btn.disabled = true;
+  $('dd-durum').textContent = 'Resmî Dehlizler & Devler karakter kağıdı PDF hazırlanıyor…';
+  try {
+    const dosya = await resmiDehlizlerPdfIndir(son);
+    $('dd-durum').textContent = `Resmî doldurulabilir Dehlizler PDF indirildi: ${dosya}`;
+  } catch (err) {
+    $('dd-durum').textContent = 'PDF oluşturulamadı, yazdırma penceresi açılıyor.';
+    window.print();
+  } finally {
+    btn.disabled = false;
+  }
+});
 $('dd-kopyala').addEventListener('click', async () => {
   if (!son) return;
   try { await navigator.clipboard.writeText(dehlizlerMetin(son)); $('dd-durum').textContent = 'Dehlizler & Devler karakteri panoya kopyalandı.'; }
