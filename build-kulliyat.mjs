@@ -141,7 +141,9 @@ const govde = `  <section class="section page-top" aria-labelledby="h">
       <div class="ui ui-panel" id="profil-bar">
         <p id="profil-ozet" style="margin:0;font-weight:600;">Oynadıkların: 0/${veri.length} · İstek listen: 0</p>
         <div class="btn-row" style="gap:8px;">
-          <button type="button" class="btn btn--secondary" id="profil-sifirla">İşaretleri temizle</button>
+          <button type="button" class="btn btn--secondary" id="profil-filtre-oynadim" aria-pressed="false">Oynadıklarım</button>
+          <button type="button" class="btn btn--secondary" id="profil-filtre-listem" aria-pressed="false">İstek Listem</button>
+          <button type="button" class="btn btn--secondary" id="profil-sifirla">Temizle</button>
         </div>
       </div>
       <p class="form__status" role="status" id="profil-durum"></p>
@@ -168,16 +170,40 @@ const veri = JSON.parse($('kulliyat-veri').textContent);
 const PROFIL_DEPO = 'rpgcommunity-kulliyat-profil-v1';
 let profil = {};
 try { const k = JSON.parse(localStorage.getItem(PROFIL_DEPO) || '{}'); if (k && typeof k === 'object') profil = k; } catch {}
+let profilFiltre = new URLSearchParams(location.search).get('profil') || '';
+if (profilFiltre !== 'oynadim' && profilFiltre !== 'listem') profilFiltre = '';
 function kaydetProfil() { try { localStorage.setItem(PROFIL_DEPO, JSON.stringify(profil)); } catch {} }
 
 function guncelleProfilBar() {
   const oynanan = veri.filter((x) => profil[x.id] === 'oynadim');
   const liste = veri.filter((x) => profil[x.id] === 'listem');
   $('profil-ozet').textContent = 'Oynadıkların: ' + oynanan.length + '/' + veri.length + ' · İstek listen: ' + liste.length;
+  const bO = $('profil-filtre-oynadim');
+  const bL = $('profil-filtre-listem');
+  if (bO) {
+    bO.textContent = 'Oynadıklarım (' + oynanan.length + ')';
+    bO.className = 'btn ' + (profilFiltre === 'oynadim' ? 'btn--primary' : 'btn--secondary');
+    bO.setAttribute('aria-pressed', profilFiltre === 'oynadim' ? 'true' : 'false');
+  }
+  if (bL) {
+    bL.textContent = 'İstek Listem (' + liste.length + ')';
+    bL.className = 'btn ' + (profilFiltre === 'listem' ? 'btn--primary' : 'btn--secondary');
+    bL.setAttribute('aria-pressed', profilFiltre === 'listem' ? 'true' : 'false');
+  }
 }
 
 $('kl-dal').innerHTML = DALLAR.map((x) => '<option value="' + x + '">' + x + '</option>').join('');
-$('kl-dal').value = 'Masaüstü FRP';
+$('kl-dal').value = profilFiltre ? 'Tümü' : 'Masaüstü FRP';
+$('profil-filtre-oynadim')?.addEventListener('click', () => {
+  profilFiltre = profilFiltre === 'oynadim' ? '' : 'oynadim';
+  if (profilFiltre) $('kl-dal').value = 'Tümü';
+  cizListe();
+});
+$('profil-filtre-listem')?.addEventListener('click', () => {
+  profilFiltre = profilFiltre === 'listem' ? '' : 'listem';
+  if (profilFiltre) $('kl-dal').value = 'Tümü';
+  cizListe();
+});
 if ($('kl-dal-hap')) {
   const say = (d) => d === 'Tümü' ? veri.length : veri.filter((x) => x.dal === d).length;
   $('kl-dal-hap').innerHTML = DALLAR.map((x) => '<button type="button" class="btn ' + (x === 'Masaüstü FRP' ? 'btn--primary' : 'btn--secondary') + '" data-kl-dal="' + x + '" aria-pressed="' + (x === 'Masaüstü FRP' ? 'true' : 'false') + '">' + x + ' (' + say(x) + ')</button>').join('');
@@ -231,17 +257,19 @@ function klDalHapGuncelle() {
 
 function cizListe() {
   klDalHapGuncelle();
-  const sonuc = kulliyatSuz(veri, {
+  let sonuc = kulliyatSuz(veri, {
     ara: $('kl-ara').value,
     dal: $('kl-dal').value,
     tema: $('kl-tema').value,
     zorluk: $('kl-zorluk').value,
     sadeceAcik: $('kl-acik').checked,
   });
-  $('kl-sayac').textContent = sonuc.length + ' yapım gösteriliyor.';
+  if (profilFiltre) sonuc = sonuc.filter((x) => profil[x.id] === profilFiltre);
+  const etiket = profilFiltre === 'oynadim' ? ' (Oynadıkların)' : (profilFiltre === 'listem' ? ' (İstek Listen)' : '');
+  $('kl-sayac').textContent = sonuc.length + ' yapım gösteriliyor' + etiket + '.';
   $('kl-liste').innerHTML = sonuc.length
     ? sonuc.map((x) => kulliyatKartHtml(x, profil[x.id] || '')).join('')
-    : '<li><span class="rows__name">Eşleşme yok</span><p>Filtreleri gevşetip tekrar dene.</p><span class="rows__value">0</span></li>';
+    : '<li><span class="rows__name">Eşleşme yok</span><p>' + (profilFiltre ? 'Bu listeye henüz bir oyun eklemedin.' : 'Filtreleri gevşetip tekrar dene.') + '</p><span class="rows__value">0</span></li>';
   guncelleProfilBar();
 }
 
@@ -455,10 +483,10 @@ for (let i = 0; i < veri.length; i++) {
     : '';
   const kapakDosya = kapakYolu(x);
   const vitrinHtml = kapakDosya
-    ? `<figure class="kul-vitrin"><img src="../../${esc(kapakDosya)}" alt="${esc(x.ad)} kapak görseli" width="480" height="320" loading="eager"><figcaption><span>${esc(x.ad)} (${esc(x.yil)})</span><span>${x.acikLisans ? 'Ücretsiz · Açık Lisans' : esc(x.dal)}</span></figcaption></figure>`
+    ? `<figure class="kul-vitrin"><img src="../../${esc(kapakDosya)}" alt="${esc(x.ad)} kapak görseli" width="480" height="320" loading="eager"><figcaption><span>${esc(x.ad)} (${esc(x.yil)})</span><span>${x.acikLisans ? 'Ücretsiz · Açık Lisans' : esc(x.dal)}</span></figcaption><div class="kul-vitrin__eylem"><button type="button" class="kul-ikon-btn" id="kl-oynadim" aria-pressed="false" title="Oynadım olarak işaretle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.8-5.2"/></svg><span>Oynadım</span></button><button type="button" class="kul-ikon-btn" id="kl-listem" aria-pressed="false" title="İstek listeme ekle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1Z"/></svg><span>Listeme ekle</span></button></div><p class="kul-vitrin__durum" role="status" id="kl-durum"></p></figure>`
     : '';
   const h3 = bas
-    .replace('href="../../page.css"', 'href="../../page.css?v=20261214c"')
+    .replace('href="../../page.css"', 'href="../../page.css?v=20261214d"')
     .replace(/<title>.*?<\/title>/, `<title>${esc(x.ad)} — ${esc(x.dal)} Rehberi | RPG Community</title>`)
     .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${esc(x.ad)} (${esc(x.yil)}): ${esc(x.ozet)}">`)
     .replace(/<meta property="og:title" content=".*?">/, `<meta property="og:title" content="${esc(x.ad)} — RPG Külliyatı">`)
@@ -490,15 +518,8 @@ for (let i = 0; i < veri.length; i++) {
           </div>
         </div>
       </div>
-      <div class="detay-bar">
-        <div class="btn-row">
-          <button type="button" class="kul-eylem-sakin" id="kl-oynadim">Oynadım</button>
-          <button type="button" class="kul-eylem-sakin" id="kl-listem">Listeme ekle</button>
-        </div>
-        ${temaAtif ? `<span class="t-small muted">Görsel: ${esc(temaAtif.yazar)}, <a class="link" href="${esc(temaAtif.kaynak)}" target="_blank" rel="noopener">${esc(temaAtif.lisans)}</a></span>` : ''}
-      </div>
-      <p class="form__status" role="status" id="kl-durum"></p>
-      <div class="grid grid--top" style="margin-top: var(--s-5);">
+      ${temaAtif ? `<div class="detay-bar" style="justify-content:flex-end;"><span class="t-small muted">Görsel: ${esc(temaAtif.yazar)}, <a class="link" href="${esc(temaAtif.kaynak)}" target="_blank" rel="noopener">${esc(temaAtif.lisans)}</a></span></div>` : ''}
+      <div class="grid grid--top" style="margin-top: var(--s-4);">
         <div class="span-7 stack-4">
           <div class="detay-bolum">
             <h2 class="detay-alt-baslik">Nasıl bir deneyim?</h2>
@@ -537,15 +558,33 @@ const btnL = document.getElementById('kl-listem');
 const durum = document.getElementById('kl-durum');
 let p = {};
 try { const k = JSON.parse(localStorage.getItem(DEPO) || '{}'); if (k && typeof k === 'object') p = k; } catch {}
-function ciz() {
-  const o = p[ID] === 'oynadim', l = p[ID] === 'listem';
-  btnO.className = 'kul-eylem-sakin' + (o ? ' is-secili' : '');
-  btnO.textContent = o ? 'Oynadım ✓' : 'Oynadım';
-  btnL.className = 'kul-eylem-sakin' + (l ? ' is-secili' : '');
-  btnL.textContent = l ? 'Listemde ✓' : 'Listeme ekle';
+const TOPLAM = ${veri.length};
+function sayilar() {
+  const degerler = Object.values(p);
+  return {
+    o: degerler.filter((v) => v === 'oynadim').length,
+    l: degerler.filter((v) => v === 'listem').length,
+  };
 }
-btnO?.addEventListener('click', () => { p[ID] = p[ID] === 'oynadim' ? '' : 'oynadim'; try { localStorage.setItem(DEPO, JSON.stringify(p)); } catch {} ciz(); durum.textContent = p[ID] ? AD + ' oynadıklarına eklendi.' : 'İşaret kaldırıldı.'; });
-btnL?.addEventListener('click', () => { p[ID] = p[ID] === 'listem' ? '' : 'listem'; try { localStorage.setItem(DEPO, JSON.stringify(p)); } catch {} ciz(); durum.textContent = p[ID] ? AD + ' listene eklendi.' : 'İşaret kaldırıldı.'; });
+function ciz(animBtn) {
+  const o = p[ID] === 'oynadim', l = p[ID] === 'listem';
+  const s = sayilar();
+  btnO.className = 'kul-ikon-btn' + (o ? ' is-oynadim' : '');
+  btnO.setAttribute('aria-pressed', o ? 'true' : 'false');
+  btnO.querySelector('span').textContent = o ? 'Oynadım (' + s.o + '/' + TOPLAM + ')' : 'Oynadım';
+  btnL.className = 'kul-ikon-btn' + (l ? ' is-listem' : '');
+  btnL.setAttribute('aria-pressed', l ? 'true' : 'false');
+  btnL.querySelector('span').textContent = l ? 'Listemde (' + s.l + ')' : 'Listeme ekle';
+  if (animBtn) {
+    animBtn.classList.add('is-pop');
+    setTimeout(() => animBtn.classList.remove('is-pop'), 240);
+  }
+  if (o) durum.innerHTML = '<span>Oynadıklarına eklendi.</span><a href="../?profil=oynadim#liste-bolum">Oynadıklarımı gör →</a>';
+  else if (l) durum.innerHTML = '<span>İstek listene eklendi.</span><a href="../?profil=listem#liste-bolum">Listemi gör →</a>';
+  else durum.textContent = '';
+}
+btnO?.addEventListener('click', () => { p[ID] = p[ID] === 'oynadim' ? '' : 'oynadim'; try { localStorage.setItem(DEPO, JSON.stringify(p)); } catch {} ciz(btnO); });
+btnL?.addEventListener('click', () => { p[ID] = p[ID] === 'listem' ? '' : 'listem'; try { localStorage.setItem(DEPO, JSON.stringify(p)); } catch {} ciz(btnL); });
 document.getElementById('kl-png')?.addEventListener('click', () => {
   kartPngIndir({ baslik: AD, alt: ALT, satirlar: [OZET, 'İlk kez başlayana: ' + IPC], dosyaAdi: ID + '-onerisi.png' });
   durum.textContent = ID + '-onerisi.png indirildi.';

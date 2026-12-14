@@ -173,7 +173,9 @@
       <div class="ui ui-panel" id="profil-bar">
         <p id="profil-ozet" style="margin:0;font-weight:600;">Oynadıkların: 0/62 · İstek listen: 0</p>
         <div class="btn-row" style="gap:8px;">
-          <button type="button" class="btn btn--secondary" id="profil-sifirla">İşaretleri temizle</button>
+          <button type="button" class="btn btn--secondary" id="profil-filtre-oynadim" aria-pressed="false">Oynadıklarım</button>
+          <button type="button" class="btn btn--secondary" id="profil-filtre-listem" aria-pressed="false">İstek Listem</button>
+          <button type="button" class="btn btn--secondary" id="profil-sifirla">Temizle</button>
         </div>
       </div>
       <p class="form__status" role="status" id="profil-durum"></p>
@@ -216,16 +218,40 @@ const veri = JSON.parse($('kulliyat-veri').textContent);
 const PROFIL_DEPO = 'rpgcommunity-kulliyat-profil-v1';
 let profil = {};
 try { const k = JSON.parse(localStorage.getItem(PROFIL_DEPO) || '{}'); if (k && typeof k === 'object') profil = k; } catch {}
+let profilFiltre = new URLSearchParams(location.search).get('profil') || '';
+if (profilFiltre !== 'oynadim' && profilFiltre !== 'listem') profilFiltre = '';
 function kaydetProfil() { try { localStorage.setItem(PROFIL_DEPO, JSON.stringify(profil)); } catch {} }
 
 function guncelleProfilBar() {
   const oynanan = veri.filter((x) => profil[x.id] === 'oynadim');
   const liste = veri.filter((x) => profil[x.id] === 'listem');
   $('profil-ozet').textContent = 'Oynadıkların: ' + oynanan.length + '/' + veri.length + ' · İstek listen: ' + liste.length;
+  const bO = $('profil-filtre-oynadim');
+  const bL = $('profil-filtre-listem');
+  if (bO) {
+    bO.textContent = 'Oynadıklarım (' + oynanan.length + ')';
+    bO.className = 'btn ' + (profilFiltre === 'oynadim' ? 'btn--primary' : 'btn--secondary');
+    bO.setAttribute('aria-pressed', profilFiltre === 'oynadim' ? 'true' : 'false');
+  }
+  if (bL) {
+    bL.textContent = 'İstek Listem (' + liste.length + ')';
+    bL.className = 'btn ' + (profilFiltre === 'listem' ? 'btn--primary' : 'btn--secondary');
+    bL.setAttribute('aria-pressed', profilFiltre === 'listem' ? 'true' : 'false');
+  }
 }
 
 $('kl-dal').innerHTML = DALLAR.map((x) => '<option value="' + x + '">' + x + '</option>').join('');
-$('kl-dal').value = 'Masaüstü FRP';
+$('kl-dal').value = profilFiltre ? 'Tümü' : 'Masaüstü FRP';
+$('profil-filtre-oynadim')?.addEventListener('click', () => {
+  profilFiltre = profilFiltre === 'oynadim' ? '' : 'oynadim';
+  if (profilFiltre) $('kl-dal').value = 'Tümü';
+  cizListe();
+});
+$('profil-filtre-listem')?.addEventListener('click', () => {
+  profilFiltre = profilFiltre === 'listem' ? '' : 'listem';
+  if (profilFiltre) $('kl-dal').value = 'Tümü';
+  cizListe();
+});
 if ($('kl-dal-hap')) {
   const say = (d) => d === 'Tümü' ? veri.length : veri.filter((x) => x.dal === d).length;
   $('kl-dal-hap').innerHTML = DALLAR.map((x) => '<button type="button" class="btn ' + (x === 'Masaüstü FRP' ? 'btn--primary' : 'btn--secondary') + '" data-kl-dal="' + x + '" aria-pressed="' + (x === 'Masaüstü FRP' ? 'true' : 'false') + '">' + x + ' (' + say(x) + ')</button>').join('');
@@ -279,17 +305,19 @@ function klDalHapGuncelle() {
 
 function cizListe() {
   klDalHapGuncelle();
-  const sonuc = kulliyatSuz(veri, {
+  let sonuc = kulliyatSuz(veri, {
     ara: $('kl-ara').value,
     dal: $('kl-dal').value,
     tema: $('kl-tema').value,
     zorluk: $('kl-zorluk').value,
     sadeceAcik: $('kl-acik').checked,
   });
-  $('kl-sayac').textContent = sonuc.length + ' yapım gösteriliyor.';
+  if (profilFiltre) sonuc = sonuc.filter((x) => profil[x.id] === profilFiltre);
+  const etiket = profilFiltre === 'oynadim' ? ' (Oynadıkların)' : (profilFiltre === 'listem' ? ' (İstek Listen)' : '');
+  $('kl-sayac').textContent = sonuc.length + ' yapım gösteriliyor' + etiket + '.';
   $('kl-liste').innerHTML = sonuc.length
     ? sonuc.map((x) => kulliyatKartHtml(x, profil[x.id] || '')).join('')
-    : '<li><span class="rows__name">Eşleşme yok</span><p>Filtreleri gevşetip tekrar dene.</p><span class="rows__value">0</span></li>';
+    : '<li><span class="rows__name">Eşleşme yok</span><p>' + (profilFiltre ? 'Bu listeye henüz bir oyun eklemedin.' : 'Filtreleri gevşetip tekrar dene.') + '</p><span class="rows__value">0</span></li>';
   guncelleProfilBar();
 }
 

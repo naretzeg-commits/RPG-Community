@@ -36,7 +36,7 @@
   --display-weight: 500; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --display-stretch: 110%; --ly-scale: 0.9;
 }
 </style>
-<link rel="stylesheet" href="../../page.css?v=20261214c">
+<link rel="stylesheet" href="../../page.css?v=20261214d">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="../../assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -87,15 +87,8 @@
           </div>
         </div>
       </div>
-      <div class="detay-bar">
-        <div class="btn-row">
-          <button type="button" class="kul-eylem-sakin" id="kl-oynadim">Oynadım</button>
-          <button type="button" class="kul-eylem-sakin" id="kl-listem">Listeme ekle</button>
-        </div>
-        <span class="t-small muted">Görsel: photographer&#39;s name: MSgt. Richard M. Diaz, USAF, <a class="link" href="https://commons.wikimedia.org/wiki/File:F-15_F-104_over_Neuschwanstein_1982.jpeg" target="_blank" rel="noopener">Public domain</a></span>
-      </div>
-      <p class="form__status" role="status" id="kl-durum"></p>
-      <div class="grid grid--top" style="margin-top: var(--s-5);">
+      <div class="detay-bar" style="justify-content:flex-end;"><span class="t-small muted">Görsel: photographer&#39;s name: MSgt. Richard M. Diaz, USAF, <a class="link" href="https://commons.wikimedia.org/wiki/File:F-15_F-104_over_Neuschwanstein_1982.jpeg" target="_blank" rel="noopener">Public domain</a></span></div>
+      <div class="grid grid--top" style="margin-top: var(--s-4);">
         <div class="span-7 stack-4">
           <div class="detay-bolum">
             <h2 class="detay-alt-baslik">Nasıl bir deneyim?</h2>
@@ -108,7 +101,7 @@
           </div>
         </div>
         <div class="span-5 start-8">
-          <figure class="kul-vitrin"><img src="../../img/kulliyat/morrowind.jpg" alt="The Elder Scrolls III: Morrowind kapak görseli" width="480" height="320" loading="eager"><figcaption><span>The Elder Scrolls III: Morrowind (2002)</span><span>Bilgisayar ve Konsol RPG</span></figcaption></figure>
+          <figure class="kul-vitrin"><img src="../../img/kulliyat/morrowind.jpg" alt="The Elder Scrolls III: Morrowind kapak görseli" width="480" height="320" loading="eager"><figcaption><span>The Elder Scrolls III: Morrowind (2002)</span><span>Bilgisayar ve Konsol RPG</span></figcaption><div class="kul-vitrin__eylem"><button type="button" class="kul-ikon-btn" id="kl-oynadim" aria-pressed="false" title="Oynadım olarak işaretle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.8-5.2"/></svg><span>Oynadım</span></button><button type="button" class="kul-ikon-btn" id="kl-listem" aria-pressed="false" title="İstek listeme ekle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1Z"/></svg><span>Listeme ekle</span></button></div><p class="kul-vitrin__durum" role="status" id="kl-durum"></p></figure>
           <h2 class="detay-alt-baslik">Benzer RPG'ler</h2>
           <ul class="kul-benzer-liste">
             <li><a href="../baldurs-gate-1-2/"><img src="../../img/kulliyat/baldurs-gate-1-2.jpg" alt="" width="40" height="40" loading="lazy"><div><b>Baldur&#39;s Gate I &amp; II</b><span>Fantezi · 1998 / 2000 · Derin</span></div></a></li>
@@ -153,15 +146,33 @@ const btnL = document.getElementById('kl-listem');
 const durum = document.getElementById('kl-durum');
 let p = {};
 try { const k = JSON.parse(localStorage.getItem(DEPO) || '{}'); if (k && typeof k === 'object') p = k; } catch {}
-function ciz() {
-  const o = p[ID] === 'oynadim', l = p[ID] === 'listem';
-  btnO.className = 'kul-eylem-sakin' + (o ? ' is-secili' : '');
-  btnO.textContent = o ? 'Oynadım ✓' : 'Oynadım';
-  btnL.className = 'kul-eylem-sakin' + (l ? ' is-secili' : '');
-  btnL.textContent = l ? 'Listemde ✓' : 'Listeme ekle';
+const TOPLAM = 62;
+function sayilar() {
+  const degerler = Object.values(p);
+  return {
+    o: degerler.filter((v) => v === 'oynadim').length,
+    l: degerler.filter((v) => v === 'listem').length,
+  };
 }
-btnO?.addEventListener('click', () => { p[ID] = p[ID] === 'oynadim' ? '' : 'oynadim'; try { localStorage.setItem(DEPO, JSON.stringify(p)); } catch {} ciz(); durum.textContent = p[ID] ? AD + ' oynadıklarına eklendi.' : 'İşaret kaldırıldı.'; });
-btnL?.addEventListener('click', () => { p[ID] = p[ID] === 'listem' ? '' : 'listem'; try { localStorage.setItem(DEPO, JSON.stringify(p)); } catch {} ciz(); durum.textContent = p[ID] ? AD + ' listene eklendi.' : 'İşaret kaldırıldı.'; });
+function ciz(animBtn) {
+  const o = p[ID] === 'oynadim', l = p[ID] === 'listem';
+  const s = sayilar();
+  btnO.className = 'kul-ikon-btn' + (o ? ' is-oynadim' : '');
+  btnO.setAttribute('aria-pressed', o ? 'true' : 'false');
+  btnO.querySelector('span').textContent = o ? 'Oynadım (' + s.o + '/' + TOPLAM + ')' : 'Oynadım';
+  btnL.className = 'kul-ikon-btn' + (l ? ' is-listem' : '');
+  btnL.setAttribute('aria-pressed', l ? 'true' : 'false');
+  btnL.querySelector('span').textContent = l ? 'Listemde (' + s.l + ')' : 'Listeme ekle';
+  if (animBtn) {
+    animBtn.classList.add('is-pop');
+    setTimeout(() => animBtn.classList.remove('is-pop'), 240);
+  }
+  if (o) durum.innerHTML = '<span>Oynadıklarına eklendi.</span><a href="../?profil=oynadim#liste-bolum">Oynadıklarımı gör →</a>';
+  else if (l) durum.innerHTML = '<span>İstek listene eklendi.</span><a href="../?profil=listem#liste-bolum">Listemi gör →</a>';
+  else durum.textContent = '';
+}
+btnO?.addEventListener('click', () => { p[ID] = p[ID] === 'oynadim' ? '' : 'oynadim'; try { localStorage.setItem(DEPO, JSON.stringify(p)); } catch {} ciz(btnO); });
+btnL?.addEventListener('click', () => { p[ID] = p[ID] === 'listem' ? '' : 'listem'; try { localStorage.setItem(DEPO, JSON.stringify(p)); } catch {} ciz(btnL); });
 document.getElementById('kl-png')?.addEventListener('click', () => {
   kartPngIndir({ baslik: AD, alt: ALT, satirlar: [OZET, 'İlk kez başlayana: ' + IPC], dosyaAdi: ID + '-onerisi.png' });
   durum.textContent = ID + '-onerisi.png indirildi.';

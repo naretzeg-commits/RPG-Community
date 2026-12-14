@@ -38,6 +38,21 @@ body:has(.kul-sayfa-gecis) .devam-serit,body:has(.kul-sayfa-gecis) #siradaki-adi
 .kul-vitrin{margin:0 0 var(--s-5);width:100%;padding:12px;border-radius:12px;border:1px solid var(--line,rgba(241,239,236,.1));background:var(--p-surface)}
 .kul-vitrin img{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:8px;box-shadow:0 8px 22px -10px rgba(0,0,0,.55)}
 .kul-vitrin figcaption{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.8rem;color:var(--p-muted)}
+.kul-vitrin__eylem{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line,rgba(241,239,236,.1))}
+.kul-ikon-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;border-radius:9px;border:1px solid rgba(241,239,236,.14);background:rgba(255,255,255,.025);color:var(--p-muted);font:500 .84rem/1.2 var(--font-text);cursor:pointer;transition:color .16s,border-color .16s,background .16s,transform .16s}
+.kul-ikon-btn svg{flex:none;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.kul-ikon-btn:hover{color:var(--p-ink);border-color:rgba(241,239,236,.34);background:rgba(255,255,255,.06)}
+.kul-ikon-btn.is-oynadim{color:#6ee7b7;border-color:rgba(52,211,153,.45);background:rgba(16,185,129,.14)}
+.kul-ikon-btn.is-listem{color:#fcd34d;border-color:rgba(251,191,36,.45);background:rgba(245,158,11,.14)}
+.kul-ikon-btn.is-pop svg{transform:scale(1.22)}
+.kul-vitrin__durum{margin:8px 0 0;font-size:.8rem;color:var(--p-muted);min-height:1.2em;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.kul-vitrin__durum:empty{display:none}
+.kul-vitrin__durum a{color:var(--p-ink);text-decoration:none;border-bottom:1px solid rgba(241,239,236,.3);font-weight:500}
+.kul-vitrin__durum a:hover{color:var(--p-accent);border-bottom-color:var(--p-accent)}
+html.acik-tema .kul-ikon-btn{border-color:rgba(20,20,20,.16);background:rgba(0,0,0,.02);color:#4a4a4a}
+html.acik-tema .kul-ikon-btn.is-oynadim{color:#047857;border-color:rgba(4,120,87,.4);background:rgba(16,185,129,.12)}
+html.acik-tema .kul-ikon-btn.is-listem{color:#b45309;border-color:rgba(180,83,9,.4);background:rgba(245,158,11,.12)}
+html.acik-tema .kul-vitrin__durum a{color:#141414;border-bottom-color:rgba(20,20,20,.3)}
 .kul-eylem-sakin{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid rgba(241,239,236,.2);background:rgba(255,255,255,.03);color:var(--p-ink);font:500 .85rem/1.2 var(--font-text);cursor:pointer;transition:border-color .15s,background .15s}
 .kul-eylem-sakin:hover{border-color:rgba(241,239,236,.45);background:rgba(255,255,255,.08)}
 .kul-eylem-sakin.is-secili{border-color:var(--p-accent);background:rgba(228,0,43,.18);color:#fff}
