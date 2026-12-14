@@ -4,6 +4,7 @@ import { BULGULAR, ARKA_YUZ } from './oyun-bulgulari.js';
 import { pul } from './oyun-masasi.js';
 import { REPLIKLER, ilkSoz } from './oyun-replikleri.js';
 import { PSIKOLOJI, SES_RENK } from './oyun-psikoloji.js';
+import { rivePortreBagla } from './oyun-rive.js';
 
 // Hyptosis, 200 Free Lorestrome Portraits (2017), CC0.
 // Kaynak 6 × 36 atlas. Satır sırasındaki 300 px kareler ayrı WebP dosyalarıdır.
@@ -109,12 +110,12 @@ function sohbetAc(id, davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
     sayac.className = 'sohbet-dikkat';
     sayac.textContent = `Dikkat: ${dikkat}/2`;
     gozlemEl.append(sayac);
-    const etiketler = [['gozler', 'Gözler'], ['eller', 'Eller'], ['nefes', 'Nefes']];
-    for (const [k, label] of etiketler) {
+    const etiketler = [['gozler', 'Gözler', 'eye-plain'], ['eller', 'Eller', 'hand'], ['nefes', 'Nefes', 'breath']];
+    for (const [k, label, ikon] of etiketler) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'sohbet-goz-btn' + (bakilan.has(k) ? ' bakildi' : '');
-      b.textContent = label;
+      b.innerHTML = `<svg viewBox="0 0 512 512" width="13" height="13" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;"><use href="../../img/sahne/game-icons.svg#${ikon}"/></svg>${label}`;
       b.disabled = !bakilan.has(k) && dikkat <= 0;
       b.onclick = () => {
         if (!bakilan.has(k)) {
@@ -416,7 +417,12 @@ function sohbetAc(id, davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
       sorular.children[Number(e.key) - 1]?.click();
     }
   });
+  let riveOrnek = null;
+  if (oyun.rive) {
+    rivePortreBagla(bul('.sohbet-yuz'), { src: oyun.rive }).then((r) => { riveOrnek = r; }).catch(() => {});
+  }
   function kapat() {
+    riveOrnek?.temizle();
     if (oyun.kazanildi) davet.classList.remove('iz-var');
     cancelAnimationFrame(yazi);
     sustur();

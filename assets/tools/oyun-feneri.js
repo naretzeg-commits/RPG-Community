@@ -8,7 +8,13 @@ export function fenerBagla(dugme, veri) {
   dugme.setAttribute('aria-label', 'Fenerle iz sür. ' + dugme.getAttribute('aria-label'));
   dugme.querySelector('span').textContent = 'Fenerle ara';
   dugme.classList.add('fener-var');
-  dugme.querySelector('svg').innerHTML = '<path stroke-linejoin="round" d="M9 6V4a3 3 0 0 1 6 0v2M5 9l4-3h6l4 3H5Zm2 1 1 9h8l1-9M6 22h12M12 12v4"/>';
+  const svg = dugme.querySelector('svg');
+  if (svg) {
+    svg.setAttribute('viewBox', '0 0 512 512');
+    svg.setAttribute('fill', 'currentColor');
+    svg.removeAttribute('stroke');
+    svg.innerHTML = '<use href="../../img/sahne/game-icons.svg#lantern"/>';
+  }
 }
 
 // Bir sonraki iz öncekinden uzakta, kapatma düğmesinden ve kenarlardan içeride.

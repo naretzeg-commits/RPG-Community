@@ -226,3 +226,10 @@ document.addEventListener('visibilitychange', () => {
     raf = 0;
   }
 });
+
+// İsteğe bağlı PixiJS v8 (MIT) WebGL2 sahne motoru tembel yükleyicisi
+let pixiMod = null;
+export async function pixiYukle() {
+  if (!pixiMod) pixiMod = await import('../vendor/pixi.min.mjs');
+  return pixiMod;
+}
