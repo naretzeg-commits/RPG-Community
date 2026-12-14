@@ -12,6 +12,7 @@ const SES_PROFILLERI = {
   zubeyde:  { f: 162, q: 5.5, type: 'sine',     vol: 0.026, span: 5  },
   bekir:    { f: 112, q: 2.8, type: 'sawtooth', vol: 0.018, span: 22 },
   yusuf:    { f: 305, q: 4.5, type: 'triangle', vol: 0.022, span: 32 },
+  hanci:    { f: 126, q: 3.4, type: 'triangle', vol: 0.022, span: 18 },
   anlatici: { f: 188, q: 2.2, type: 'sine',     vol: 0.012, span: 16 },
 };
 
@@ -204,6 +205,83 @@ export function gerilimAyarla(seviye = 0, acik = true) {
     gerilimDugum.subGain.gain.setTargetAtTime(subHedef, t, 0.45);
     gerilimDugum.droneGain.gain.setTargetAtTime(droneHedef, t, 0.6);
   } catch {}
+}
+
+// Darkwood esinli: metinden önce kulaktan tanınan karaktere özel kapı vurma / ıslık ritimleri
+export function kapiRitmiCal(karakter = 'selim', taklitMi = false, acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.03;
+
+  const vur = (dt, freq = 105, vol = 0.09, dur = 0.11) => {
+    try {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(freq, t0 + dt);
+      o.frequency.exponentialRampToValueAtTime(36, t0 + dt + dur);
+      g.gain.setValueAtTime(0.0001, t0 + dt);
+      g.gain.linearRampToValueAtTime(vol, t0 + dt + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + dur + 0.02);
+      o.connect(g).connect(ctx.destination);
+      o.start(t0 + dt);
+      o.stop(t0 + dt + dur + 0.03);
+    } catch {}
+  };
+
+  if (karakter === 'selim') {
+    // 3 hızlı telaşlı yumruk (taklitçide aralık fazla mekanik/eşit)
+    const aralik = taklitMi ? [0, 0.24, 0.48] : [0, 0.16, 0.34];
+    aralik.forEach((d, i) => vur(d, 128 - i * 8, 0.08, 0.09));
+  } else if (karakter === 'zubeyde') {
+    // Tahtayı yavaşça tırmalayan 2 uzun çizik
+    [0, 0.42].forEach((d) => {
+      try {
+        const src = ctx.createBufferSource();
+        src.buffer = kahveGurultuTamponu(ctx, 0.35);
+        const flt = ctx.createBiquadFilter();
+        flt.type = 'bandpass';
+        flt.frequency.setValueAtTime(920, t0 + d);
+        flt.frequency.linearRampToValueAtTime(1480, t0 + d + 0.26);
+        flt.Q.value = 5.5;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t0 + d);
+        g.gain.linearRampToValueAtTime(0.055, t0 + d + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.3);
+        src.connect(flt).connect(g).connect(ctx.destination);
+        src.start(t0 + d);
+        src.stop(t0 + d + 0.32);
+      } catch {}
+    });
+  } else if (karakter === 'bekir') {
+    // Menteşeyi sarsan 2 ağır darbe
+    vur(0, 82, 0.13, 0.18);
+    vur(0.36, 74, 0.14, 0.2);
+  } else if (karakter === 'yusuf') {
+    // 3 notalı ince ıslık (taklitçiyse 3. nota mekanik detune kayar!)
+    const notalar = taklitMi ? [784, 659, 642] : [784, 659, 880];
+    notalar.forEach((f, i) => {
+      try {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f, t0 + i * 0.24);
+        if (taklitMi && i === 2) o.frequency.linearRampToValueAtTime(590, t0 + i * 0.24 + 0.22);
+        g.gain.setValueAtTime(0.0001, t0 + i * 0.24);
+        g.gain.linearRampToValueAtTime(0.032, t0 + i * 0.24 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.24 + 0.21);
+        o.connect(g).connect(ctx.destination);
+        o.start(t0 + i * 0.24);
+        o.stop(t0 + i * 0.24 + 0.23);
+      } catch {}
+    });
+  } else {
+    // 2. Gece — Kayıp Hancı: ağır yavaş 2 vuruş + taklitçiyse soğuk yankı
+    vur(0, 92, 0.11, 0.15);
+    vur(0.45, 86, 0.11, 0.16);
+    if (taklitMi) vur(0.58, 172, 0.04, 0.14);
+  }
 }
 
 export function ortamAyarla(acik, tur = 'mesale') {

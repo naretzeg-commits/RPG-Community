@@ -60,10 +60,11 @@ while (story.canContinue) devam.push(story.Continue().trim());
 assert.ok(devam.some((s) => s.includes('soğuk anahtarı')));
 assert.ok(devam.some((s) => s.includes('Güven: 1')));
 
-// 4. Gece Kapısı (inkjs) 6 rastgele gece kombinasyonu, 4 son ve 8 belge varyantı uçtan uca doğrulanır
-const { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KOMBINASYONLARI, rastgeleGeceSec } = await import('../assets/tools/gece-kapisi-ink.js');
+// 4. Gece Kapısı (inkjs) 6 rastgele gece, 2. Gece (Kayıp Hancı), Ocak Odası, 5 son ve 10 belge varyantı doğrulanır
+const { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KOMBINASYONLARI, YANILTICI_ISARETLER, rastgeleGeceSec } = await import('../assets/tools/gece-kapisi-ink.js');
 assert.equal(GECE_KOMBINASYONLARI.length, 6);
-for (const v of [1, 2, 3, 4]) {
+assert.equal(YANILTICI_ISARETLER.length, 3);
+for (const v of [1, 2, 3, 4, 5]) {
   const b = GECE_KAPISI_BELGELER[v];
   for (const mod of ['insan', 'taklit']) {
     const d = b?.[mod];
@@ -74,14 +75,18 @@ for (const v of [1, 2, 3, 4]) {
 const sinemaMod = await import('../assets/tools/oyun-sinema.js');
 assert.equal(typeof sinemaMod.konusmaSesCal, 'function');
 assert.equal(typeof sinemaMod.gerilimAyarla, 'function');
+assert.equal(typeof sinemaMod.kapiRitmiCal, 'function');
 
-function oynaGece(kararlar, geceIndeks = 4) {
+function oynaGece(kararlar, { geceIndeks = 4, ikinciGece = false, ocaktaKov = null } = {}) {
   const st = new inkjs.Compiler(GECE_KAPISI_INK).Compile();
-  const dag = rastgeleGeceSec(geceIndeks);
+  const dag = rastgeleGeceSec(geceIndeks, ikinciGece, 0);
+  st.variablesState['ikinci_gece'] = dag.ikinciGece;
+  st.variablesState['yaniltici'] = dag.yaniltici.id;
   st.variablesState['selim_taklit'] = dag.selim;
   st.variablesState['zubeyde_taklit'] = dag.zubeyde;
   st.variablesState['bekir_taklit'] = dag.bekir;
   st.variablesState['yusuf_taklit'] = dag.yusuf;
+  st.variablesState['hanci_taklit'] = dag.hanci;
   const etiketler = [];
   const ilerle = () => {
     while (st.canContinue) {
@@ -93,6 +98,13 @@ function oynaGece(kararlar, geceIndeks = 4) {
   st.ChooseChoiceIndex(0); // ilk kapıya yaklaş
   ilerle();
   for (const al of kararlar) {
+    // Ocak Odası arası geldiyse kov veya nöbete dön
+    const ocakDon = st.currentChoices.findIndex((c) => c.text.includes('nöbetine dön'));
+    if (ocakDon >= 0) {
+      const kovIdx = ocaktaKov ? st.currentChoices.findIndex((c) => c.text.includes(ocaktaKov)) : -1;
+      st.ChooseChoiceIndex(kovIdx >= 0 ? kovIdx : ocakDon);
+      ilerle();
+    }
     const idx = st.currentChoices.findIndex((c) => (al ? c.text.includes('içeri al') : c.text.includes('kilitle') || c.text.includes('Kilitle')));
     assert.ok(idx >= 0, 'Kapı kararı bulunamadı: ' + st.currentChoices.map((c) => c.text).join(' | '));
     st.ChooseChoiceIndex(idx);
@@ -106,13 +118,17 @@ function oynaGece(kararlar, geceIndeks = 4) {
 // Tüm 6 rastgele gece kombinasyonunda yalnızca insanları almak Şafak Tanığı vermeli
 for (let i = 0; i < GECE_KOMBINASYONLARI.length; i++) {
   const kararlar = GECE_KOMBINASYONLARI[i].map((taklit) => !taklit);
-  assert.equal(oynaGece(kararlar, i), 'Şafak Tanığı', `Kombinasyon ${i} Şafak Tanığı vermeli`);
+  assert.equal(oynaGece(kararlar, { geceIndeks: i }), 'Şafak Tanığı', `Kombinasyon ${i} Şafak Tanığı vermeli`);
 }
 // Varsayılan dağılımda (Zübeyde + Yusuf taklitçi, indeks 4) tüm 4 son doğrulanır
-assert.equal(oynaGece([true, false, true, false], 4), 'Şafak Tanığı');
-assert.equal(oynaGece([false, false, false, false], 4), 'Boş Ocak');
-assert.equal(oynaGece([false, true, true, false], 4), 'Kanlı Eşik');
-assert.equal(oynaGece([false, true, false, false], 4), 'İçerideki Ses');
+assert.equal(oynaGece([true, false, true, false], { geceIndeks: 4 }), 'Şafak Tanığı');
+assert.equal(oynaGece([false, false, false, false], { geceIndeks: 4 }), 'Boş Ocak');
+assert.equal(oynaGece([false, true, true, false], { geceIndeks: 4 }), 'Kanlı Eşik');
+assert.equal(oynaGece([false, true, false, false], { geceIndeks: 4 }), 'İçerideki Ses');
+// Ocak Odası: yanlışlıkla içeri alınan taklitçi Zübeyde'yi kovarak Şafak Tanığı kurtarılabilir!
+assert.equal(oynaGece([true, true, true, false], { geceIndeks: 4, ocaktaKov: 'Zübeyde' }), 'Şafak Tanığı');
+// 2. Gece: Kayıp Hancı (5 kapı) -> Geçidin Yeni Hancısı sonu
+assert.equal(oynaGece([true, false, true, false, false], { geceIndeks: 4, ikinciGece: true }), 'Geçidin Yeni Hancısı');
 
 // 5. Kenney CC0 foley ses dosyaları mevcut
 for (const ses of ['book_flip_2.ogg', 'book_close.ogg', 'creak_1.ogg', 'door_open_1.ogg', 'door_close_1.ogg']) {

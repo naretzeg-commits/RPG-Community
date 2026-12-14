@@ -199,6 +199,43 @@
   .gk-tur p.tip-zubeyde { letter-spacing: .035em; color: #dcd5cc; }
   .gk-tur p.tip-bekir { font-weight: 600; color: #f0dfc8; }
   .gk-tur p.tip-yusuf { font-style: italic; color: #d8cfc4; text-shadow: 0.6px 0 rgba(196,62,62,.32); }
+  .gk-tur p.tip-hanci { font-weight: 600; letter-spacing: .02em; color: #e2cfb2; }
+
+  /* Gözetleme deliği (basılı tut) */
+  .gk-portre-kap.gk-aralik-kapali img { filter: brightness(.2) contrast(1.2) blur(1.8px); transition: filter .22s ease, transform .35s ease; }
+  .gk-portre-kap.gk-aralik-acik img { filter: brightness(1) contrast(1.04) blur(0); }
+  .gk-portre-kap.gk-goz-dayadi img { transform: scale(1.88) translateY(8%) !important; filter: contrast(1.25) brightness(.95) !important; }
+  .gk-delik-btn {
+    position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%); z-index: 6;
+    padding: 7px 14px; border-radius: 3px; cursor: pointer; user-select: none; -webkit-user-select: none;
+    background: rgba(11,9,12,.88); border: 1px solid rgba(200,168,114,.42);
+    color: #e4cfa6; font: 600 11px/1.2 var(--font-mono, monospace); letter-spacing: .05em;
+    text-transform: uppercase; transition: background .15s, border-color .15s;
+  }
+  .gk-delik-btn:hover, .gk-delik-btn.aktif { background: rgba(34,26,20,.96); border-color: #f0d39a; color: #fff; }
+  .gk-delik-btn[hidden] { display: none; }
+
+  /* 3 Tek kullanımlık Eşik Emaneti (Buckshot Roulette / Inscryption) */
+  .gk-emanet-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
+  }
+  .gk-emanet-bar[hidden] { display: none; }
+  .gk-emanet {
+    flex: 1 1 0; min-width: 96px; padding: 6px 9px; border-radius: 3px; cursor: pointer;
+    border: 1px solid rgba(200,168,114,.28); background: rgba(18,15,13,.9);
+    color: #e4cfa6; font: 600 11px/1.25 var(--font-mono, monospace); text-align: center;
+    transition: border-color .15s, background .15s, opacity .15s;
+  }
+  .gk-emanet:hover:not(:disabled) { border-color: #c8a872; background: rgba(34,27,20,.96); }
+  .gk-emanet:disabled { opacity: .34; cursor: not-allowed; text-decoration: line-through; }
+  .gk-emanet small { display: block; font-weight: 400; font-size: 9.5px; color: #9d907e; margin-top: 2px; }
+
+  .gk-uyari-serit {
+    margin: 0 0 8px; padding: 6px 10px; border-radius: 2px;
+    border-left: 2px solid #c8a872; background: rgba(200,168,114,.07);
+    font: 400 12px/1.35 "Newsreader", Georgia, serif; font-style: italic; color: #c8b698;
+  }
+  .gk-uyari-serit[hidden] { display: none; }
 
   /* Papers Please × Golden Idol: fiziksel belge inceleme & çelişki yakalama */
   .gk-belge-wrap { margin-bottom: 10px; }
@@ -312,12 +349,15 @@
       <div class="gk-portre-kap" id="gk-portre-kap" hidden>
         <img id="gk-portre" src="../../../img/sahne/konusma/85.webp" alt="Kapıdaki yabancı">
       </div>
+      <button type="button" class="gk-delik-btn" id="gk-delik-btn" hidden>Gözetleme Deliği · Basılı Tut (Space)</button>
       <span class="gk-motor-etiket" id="gk-motor">inkjs · PixiJS WebGL</span>
     </div>
     <div class="gk-sag">
       <h1 class="gk-baslik" id="gk-baslik">Gece Kapısı · Giriş</h1>
+      <p class="gk-uyari-serit" id="gk-uyari-serit" hidden></p>
       <div class="gk-defter" id="gk-defter" aria-live="polite"></div>
       <div class="gk-alt-kontroller">
+        <div class="gk-emanet-bar" id="gk-emanet-bar" hidden aria-label="Tek kullanımlık eşik emanetleri"></div>
         <div class="gk-belge-wrap" id="gk-belge-alan" hidden></div>
         <div class="gk-secimler" id="gk-secimler" role="group" aria-label="İnceleme ve kararlar"></div>
         <div id="gk-surgu-alan"></div>
@@ -329,17 +369,18 @@
 import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, rastgeleGeceSec } from '../../../assets/tools/gece-kapisi-ink.js';
 import { inkOykusuBaslat } from '../../../assets/tools/oyun-ink.js';
 import { pixiSahneKur } from '../../../assets/tools/oyun-pixi.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, konusmaSesCal, gerilimAyarla, foleyCal, sinemaSars } from '../../../assets/tools/oyun-sinema.js';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, konusmaSesCal, gerilimAyarla, kapiRitmiCal, foleyCal, sinemaSars } from '../../../assets/tools/oyun-sinema.js';
 
 const $ = (id) => document.getElementById(id);
 const SES_RENK = { 'ŞÜPHE': '#8aa4b8', 'İÇGÜDÜ': '#c26b5c', 'VİCDAN': '#8fa88b', 'ESKİ BİLGİ': '#c8a872' };
 const SES_PAN = { 'ŞÜPHE': -0.55, 'İÇGÜDÜ': 0.55, 'VİCDAN': -0.35, 'ESKİ BİLGİ': 0.35 };
 const SONLAR_DEPO = 'rpgcommunity-gece-kapisi-sonlar-v1';
-const ZIYARETCILER = [
+const TUM_ZIYARETCILER = [
   { vakit: 1, key: 'selim', ad: 'Kâtip Selim' },
   { vakit: 2, key: 'zubeyde', ad: 'Ebe Zübeyde' },
   { vakit: 3, key: 'bekir', ad: 'Avcı Bekir' },
   { vakit: 4, key: 'yusuf', ad: 'Çırak Yusuf' },
+  { vakit: 5, key: 'hanci', ad: 'Kayıp Hancı' },
 ];
 const azHareket = () => document.documentElement.classList.contains('az-hareket') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -353,7 +394,22 @@ let sonGerilim = 0.15;
 let sonGeceIdx = -1;
 let geceDagilim = null;
 let sonBaslik = '';
+let delikZamanlayici = 0;
+let sonAdim = null;
 const cozulmusBelgeler = new Set();
+const acilmisBelgeler = new Set();
+const emanetler = { tuz: true, ayna: true, yag: true };
+
+function aktifZiyaretciler() {
+  return geceDagilim?.ikinciGece ? TUM_ZIYARETCILER : TUM_ZIYARETCILER.slice(0, 4);
+}
+
+function ikinciGeceAcikMi() {
+  try {
+    const k = JSON.parse(localStorage.getItem(SONLAR_DEPO) || '[]');
+    return Array.isArray(k) && (k.includes('Şafak Tanığı') || k.includes('Geçidin Yeni Hancısı'));
+  } catch { return false; }
+}
 
 function vakitBelgesiAl(vakit) {
   const kok = GECE_KAPISI_BELGELER[vakit];
@@ -374,7 +430,7 @@ function ocakIziCiz() {
   const vars = oyun?.story?.variablesState;
   if (!alan || !vars) return;
   const vakit = Number(vars['vakit']) || 1;
-  const iceridekiler = ZIYARETCILER.filter((z) => Boolean(vars[`${z.key}_iceride`]));
+  const iceridekiler = aktifZiyaretciler().filter((z) => Boolean(vars[`${z.key}_iceride`]));
   if (!iceridekiler.length) { alan.hidden = true; return; }
   const taklitVar = iceridekiler.some((z) => Boolean(vars[`${z.key}_taklit`]));
   alan.hidden = false;
@@ -425,12 +481,14 @@ function sonMuhruIndir(sonAd) {
   ctx.strokeStyle = 'rgba(200,168,114,0.28)';
   ctx.beginPath(); ctx.moveTo(56, 152); ctx.lineTo(904, 152); ctx.stroke();
 
-  let y = 200;
-  for (const z of ZIYARETCILER) {
+  let y = 195;
+  const liste = aktifZiyaretciler();
+  const adimY = liste.length > 4 ? 50 : 58;
+  for (const z of liste) {
     const iceride = Boolean(vars?.[`${z.key}_iceride`]);
     const taklit = Boolean(vars?.[`${z.key}_taklit`]);
     ctx.fillStyle = '#ede3d2';
-    ctx.font = '600 22px Georgia, serif';
+    ctx.font = '600 20px Georgia, serif';
     ctx.fillText(`${z.vakit}. Vakit · ${z.ad}`, 56, y);
 
     ctx.fillStyle = taklit ? '#d47070' : '#9ab896';
@@ -439,7 +497,7 @@ function sonMuhruIndir(sonAd) {
 
     ctx.fillStyle = '#c8a872';
     ctx.fillText(iceride ? 'KARAR: İÇERİ ALDIN' : 'KARAR: KİLİTLEDİN', 690, y);
-    y += 58;
+    y += adimY;
   }
 
   // Balmumu mühür
@@ -464,9 +522,108 @@ function sonMuhruIndir(sonAd) {
 }
 
 function odakSifirla() {
+  clearTimeout(delikZamanlayici);
   $('gk-sol').classList.remove('gk-odak');
-  $('gk-portre-kap').classList.remove('zoom-goz', 'zoom-nefes', 'zoom-el', 'zoom-golge');
+  $('gk-portre-kap').classList.remove('zoom-goz', 'zoom-nefes', 'zoom-el', 'zoom-golge', 'gk-goz-dayadi');
   $('gk-odak-etiket').hidden = true;
+}
+
+function delikAc(acik) {
+  const kap = $('gk-portre-kap');
+  const btn = $('gk-delik-btn');
+  if (btn.hidden) return;
+  clearTimeout(delikZamanlayici);
+  kap.classList.toggle('gk-aralik-acik', acik);
+  kap.classList.toggle('gk-aralik-kapali', !acik);
+  btn.classList.toggle('aktif', acik);
+  if (acik) {
+    const vakit = Number(oyun?.story?.variablesState?.['vakit']) || 1;
+    const belge = vakitBelgesiAl(vakit);
+    if (belge?.taklitMi) {
+      delikZamanlayici = setTimeout(() => {
+        if (!btn.classList.contains('aktif')) return;
+        kap.classList.add('gk-goz-dayadi');
+        foleyCal('darbe', sesAcik, '../../../');
+        if (sesAcik) ortamSessizlik(1200);
+        pixiOrnek?.korkuDarbesi(1.3, 320);
+        sinemaSars($('gk-sol'));
+        const defter = $('gk-defter');
+        const tur = document.createElement('div');
+        tur.className = 'gk-tur';
+        tur.append(icSesKutusu('İÇGÜDÜ [Uyarı]: Deliğe çok uzun baktın — karşıdaki gözünü doğrudan aralığa dayadı.'));
+        defter.append(tur);
+        defter.scrollTop = defter.scrollHeight;
+      }, 2400);
+    }
+  } else {
+    kap.classList.remove('gk-goz-dayadi');
+  }
+}
+
+function emanetBarCiz(vakit, goster) {
+  const bar = $('gk-emanet-bar');
+  bar.replaceChildren();
+  const belge = goster ? vakitBelgesiAl(vakit) : null;
+  if (!belge) { bar.hidden = true; return; }
+  bar.hidden = false;
+
+  const tanimlar = [
+    { id: 'tuz', ad: 'Kaya Tuzu', alt: 'Eşiğe serp (1 hak)' },
+    { id: 'ayna', ad: 'Kırık Ayna', alt: 'Yansımaya bak (1 hak)' },
+    { id: 'yag', ad: 'Kandil Yağı', alt: '+1 Dikkat (1 hak)' },
+  ];
+  for (const e of tanimlar) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gk-emanet';
+    b.disabled = !emanetler[e.id];
+    b.innerHTML = `${e.ad}<small>${emanetler[e.id] ? e.alt : 'Tükendi'}</small>`;
+    b.onclick = () => {
+      if (!emanetler[e.id]) return;
+      emanetler[e.id] = false;
+      const defter = $('gk-defter');
+      const tur = document.createElement('div');
+      tur.className = 'gk-tur';
+
+      if (e.id === 'yag') {
+        const mevcut = Number(oyun.story.variablesState['dikkat'] ?? 0);
+        oyun.story.variablesState['dikkat'] = mevcut + 1;
+        foleyCal('secim', sesAcik, '../../../');
+        tur.append(icSesKutusu('ESKİ BİLGİ [Kandil Yağı]: Fitile taze yağ döktün — alev yeniden canlandı (+1 Dikkat).'));
+        defter.append(tur);
+        diegeticHudCiz();
+        belgeAlaniCiz(vakit, true);
+      } else if (e.id === 'tuz') {
+        foleyCal(belge.taklitMi ? 'darbe' : 'secim', sesAcik, '../../../');
+        if (belge.taklitMi) {
+          if (sesAcik) ortamSessizlik(1200);
+          pixiOrnek?.korkuDarbesi(1.15, 260);
+          sinemaSars($('gk-sol'));
+          tur.append(metinNode('Eşiğin altına bir avuç kaya tuzu serptin. Karşındaki tek bir adım geri sıçradı — sanki kor ateşten sakınıyor.'));
+          tur.append(icSesKutusu('ESKİ BİLGİ [Kaya Tuzu]: Kesin sonuç. Tuzdan irkilen şey insan değildir.'));
+        } else {
+          tur.append(metinNode('Eşiğin altına kaya tuzu serptin. "Tuz mu serptin? Bu soğukta aklını mı kaçırdın!" diye bağırdı ama ayağını geri çekmedi.'));
+          tur.append(icSesKutusu('VİCDAN [Kaya Tuzu]: Tuzdan hiç etkilenmedi — karşındaki gerçek bir insan.'));
+        }
+        defter.append(tur);
+      } else if (e.id === 'ayna') {
+        foleyCal(belge.taklitMi ? 'darbe' : 'secim', sesAcik, '../../../');
+        if (belge.taklitMi) {
+          if (sesAcik) ortamSessizlik(1100);
+          pixiOrnek?.korkuDarbesi(1.1, 240);
+          tur.append(metinNode('Kırık aynayı kapı aralığından uzattın. Yüzü aynada bir saniye geç belirdi — ardından cam kendi kendine ince bir sesle çatladı.'));
+          tur.append(icSesKutusu('ŞÜPHE [Kırık Ayna]: Geciken yansıma... Karşındaki bir taklitçi.'));
+        } else {
+          tur.append(metinNode('Kırık aynayı aralığa tuttun. Donmuş yüzü ve ağzından çıkan buğu aynada anında, eksiksiz yansıdı.'));
+          tur.append(icSesKutusu('ESKİ BİLGİ [Kırık Ayna]: Yansıması temiz ve gecikmesiz.'));
+        }
+        defter.append(tur);
+      }
+      defter.scrollTop = defter.scrollHeight;
+      emanetBarCiz(vakit, true);
+    };
+    bar.append(b);
+  }
 }
 
 function odakUygula(metin) {
@@ -489,11 +646,13 @@ function odakUygula(metin) {
 function diegeticHudCiz() {
   const vakit = Number(oyun?.story?.variablesState?.['vakit']) || 1;
   const dikkat = Number(oyun?.story?.variablesState?.['dikkat'] ?? 2);
-  const mumBoy = [18, 15, 12, 9];
-  $('gk-mumlar').innerHTML = [1, 2, 3, 4].map((v, i) =>
+  const mumlar = geceDagilim?.ikinciGece ? [1, 2, 3, 4, 5] : [1, 2, 3, 4];
+  const mumBoy = [18, 16, 13, 11, 9];
+  $('gk-mumlar').innerHTML = mumlar.map((v, i) =>
     `<span class="gk-mum${v < vakit ? ' sondu' : ''}" style="height:${mumBoy[i]}px"></span>`
   ).join('');
-  $('gk-alevler').innerHTML = [1, 2].map((d) =>
+  const maxDikkat = Math.max(2, dikkat);
+  $('gk-alevler').innerHTML = Array.from({ length: maxDikkat }, (_, i) => i + 1).map((d) =>
     `<span class="gk-kandil${d > dikkat ? ' sondu' : ''}"></span>`
   ).join('');
 }
@@ -565,10 +724,11 @@ function belgeAlaniCiz(vakit, goster) {
     return;
   }
   alan.hidden = false;
+  const acildiMi = acilmisBelgeler.has(vakit);
   const acBtn = document.createElement('button');
   acBtn.type = 'button';
   acBtn.className = 'gk-belge-btn';
-  acBtn.innerHTML = `<span>Belge: ${belge.baslik}</span><span>İncele ▾</span>`;
+  acBtn.innerHTML = `<span>Belge: ${belge.baslik}</span><span>${acildiMi ? 'Aç ▾' : 'İncele (1 Dikkat) ▾'}</span>`;
 
   const kutu = document.createElement('div');
   kutu.className = 'gk-belge-kutu';
@@ -635,8 +795,20 @@ function belgeAlaniCiz(vakit, goster) {
   kutu.append(not);
 
   acBtn.onclick = () => {
+    if (!acilmisBelgeler.has(vakit)) {
+      const kalan = Number(oyun?.story?.variablesState?.['dikkat'] ?? 0);
+      if (kalan <= 0) {
+        not.textContent = 'Kandil söndü — belgeyi okuyamıyorsun (Kandil Yağı kullanabilirsin).';
+        kutu.hidden = false;
+        kutu.querySelectorAll('.gk-belge-satir').forEach((el) => { el.disabled = true; el.style.opacity = '.4'; });
+        return;
+      }
+      oyun.story.variablesState['dikkat'] = kalan - 1;
+      acilmisBelgeler.add(vakit);
+      diegeticHudCiz();
+    }
     kutu.hidden = !kutu.hidden;
-    acBtn.lastElementChild.textContent = kutu.hidden ? 'İncele ▾' : 'Kapat ▴';
+    acBtn.lastElementChild.textContent = kutu.hidden ? 'Aç ▾' : 'Kapat ▴';
     foleyCal('secim', sesAcik, '../../../');
   };
   alan.append(acBtn, kutu);
@@ -755,14 +927,23 @@ function sahneCiz(adim) {
 
   const vakit = Number(oyun?.story?.variablesState?.['vakit']) || 1;
   const belgeVeri = vakitBelgesiAl(vakit);
-  if (yeniKapi && belgeVeri && !adim.bitti) {
+  const kapiSahnesiMi = Boolean(adim.secimler.find((c) => c.metin.includes('içeri al')));
+  if (yeniKapi && belgeVeri && !adim.bitti && kapiSahnesiMi) {
     aktifKarakter = belgeVeri.karakter;
     sonGerilim = belgeVeri.gerilim;
     gerilimAyarla(sonGerilim, sesAcik);
-  } else if (adim.bitti) {
-    aktifKarakter = 'anlatici';
-    sonGerilim = 0.08;
-    gerilimAyarla(sonGerilim, sesAcik);
+    kapiRitmiCal(belgeVeri.karakter, belgeVeri.taklitMi, sesAcik);
+    $('gk-portre-kap').classList.add('gk-aralik-kapali');
+    $('gk-portre-kap').classList.remove('gk-aralik-acik', 'gk-goz-dayadi');
+    $('gk-delik-btn').hidden = false;
+  } else if (adim.bitti || !kapiSahnesiMi) {
+    $('gk-delik-btn').hidden = true;
+    $('gk-portre-kap').classList.remove('gk-aralik-kapali', 'gk-aralik-acik', 'gk-goz-dayadi');
+    if (adim.bitti) {
+      aktifKarakter = 'anlatici';
+      sonGerilim = 0.08;
+      gerilimAyarla(sonGerilim, sesAcik);
+    }
   }
 
   let yalanVar = false;
@@ -797,14 +978,15 @@ function sahneCiz(adim) {
 
   if (adim.bitti) {
     belgeAlaniCiz(vakit, false);
+    emanetBarCiz(vakit, false);
     const toplamSon = sonKaydet(sonBaslik);
     const vars = oyun?.story?.variablesState;
     const kart = document.createElement('div');
     kart.className = 'gk-kimlik-kart';
-    kart.innerHTML = `<div class="gk-kimlik-bas"><span>Bu Gecenin Gerçek Kimlikleri</span><span>Keşfedilen Sonlar: ${toplamSon} / 4</span></div>`;
+    kart.innerHTML = `<div class="gk-kimlik-bas"><span>Bu Gecenin Gerçek Kimlikleri</span><span>Keşfedilen Sonlar: ${toplamSon} / 5</span></div>`;
     const liste = document.createElement('div');
     liste.className = 'gk-kimlik-liste';
-    for (const z of ZIYARETCILER) {
+    for (const z of aktifZiyaretciler()) {
       const taklit = Boolean(vars?.[`${z.key}_taklit`]);
       const iceride = Boolean(vars?.[`${z.key}_iceride`]);
       const satir = document.createElement('div');
@@ -822,19 +1004,30 @@ function sahneCiz(adim) {
     b.type = 'button';
     b.className = 'gk-sec';
     b.innerHTML = '<span>↺</span><span>Yeni Gece Başlat (Taklitçiler Yeniden Dağılır)</span>';
-    b.onclick = baslat;
+    b.onclick = () => baslat(false);
+    aksiyon.append(b);
+    if (ikinciGeceAcikMi()) {
+      const b2 = document.createElement('button');
+      b2.type = 'button';
+      b2.className = 'gk-sec';
+      b2.innerHTML = '<span>☽</span><span>2. Gece: Kayıp Hancı (5 Kapı)</span>';
+      b2.onclick = () => baslat(true);
+      aksiyon.append(b2);
+    }
     const pngBtn = document.createElement('button');
     pngBtn.type = 'button';
     pngBtn.className = 'gk-sec';
     pngBtn.innerHTML = '<span>⤓</span><span>Şafak Mührünü İndir (PNG)</span>';
     pngBtn.onclick = () => sonMuhruIndir(sonBaslik);
-    aksiyon.append(b, pngBtn);
+    aksiyon.append(pngBtn);
     secEl.append(aksiyon);
   } else {
     const alSecim = adim.secimler.find((c) => c.metin.includes('içeri al'));
     const kilitleSecim = adim.secimler.find((c) => c.metin.includes('kilitle') || c.metin.includes('Kilitle'));
-    belgeAlaniCiz(vakit, Boolean(alSecim && kilitleSecim));
-    const normalSecimler = (alSecim && kilitleSecim)
+    const kapiMod = Boolean(alSecim && kilitleSecim);
+    belgeAlaniCiz(vakit, kapiMod);
+    emanetBarCiz(vakit, kapiMod);
+    const normalSecimler = kapiMod
       ? adim.secimler.filter((c) => c !== alSecim && c !== kilitleSecim)
       : adim.secimler;
 
@@ -858,28 +1051,48 @@ function sahneCiz(adim) {
   if (yeniAtmosfer && yeniAtmosfer !== sonAtmosfer) atmosferYenile(yeniAtmosfer);
 }
 
-async function baslat() {
+async function baslat(ikinciGece = false) {
   $('gk-defter').innerHTML = '<div class="gk-tur"><p style="opacity:.7;">Ink anlatı motoru hazırlanıyor...</p></div>';
   odakSifirla();
   cozulmusBelgeler.clear();
+  acilmisBelgeler.clear();
+  emanetler.tuz = true; emanetler.ayna = true; emanetler.yag = true;
   aktifKarakter = 'anlatici';
   sonGerilim = 0.15;
   sonBaslik = '';
-  let aday = rastgeleGeceSec();
-  if (aday.indeks === sonGeceIdx) aday = rastgeleGeceSec(sonGeceIdx + 1);
+  let aday = rastgeleGeceSec(undefined, Boolean(ikinciGece));
+  if (aday.indeks === sonGeceIdx) aday = rastgeleGeceSec(sonGeceIdx + 1, Boolean(ikinciGece));
   geceDagilim = aday;
   sonGeceIdx = aday.indeks;
 
+  const uyari = $('gk-uyari-serit');
+  uyari.textContent = geceDagilim.yaniltici.not;
+  uyari.hidden = false;
+
   oyun = await inkOykusuBaslat(GECE_KAPISI_INK, '../../../');
+  oyun.story.variablesState['ikinci_gece'] = geceDagilim.ikinciGece;
+  oyun.story.variablesState['yaniltici'] = geceDagilim.yaniltici.id;
   oyun.story.variablesState['selim_taklit'] = geceDagilim.selim;
   oyun.story.variablesState['zubeyde_taklit'] = geceDagilim.zubeyde;
   oyun.story.variablesState['bekir_taklit'] = geceDagilim.bekir;
   oyun.story.variablesState['yusuf_taklit'] = geceDagilim.yusuf;
+  oyun.story.variablesState['hanci_taklit'] = geceDagilim.hanci;
 
   $('gk-defter').replaceChildren();
   sahneCiz(oyun.ilerle());
   await atmosferYenile('mesale');
 }
+
+const delikBtn = $('gk-delik-btn');
+delikBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); delikAc(true); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => delikBtn.addEventListener(ev, () => delikAc(false)));
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && !e.repeat && !delikBtn.hidden && document.activeElement?.tagName !== 'BUTTON') {
+    e.preventDefault();
+    delikAc(true);
+  }
+});
+document.addEventListener('keyup', (e) => { if (e.code === 'Space') delikAc(false); });
 
 $('gk-defter').addEventListener('click', () => { if (aktifYazici) { aktifYazici(); aktifYazici = null; } });
 $('gk-ses').addEventListener('click', () => {
@@ -893,7 +1106,7 @@ $('gk-ses').addEventListener('click', () => {
     ortamDurdur();
   }
 });
-$('gk-bastan').addEventListener('click', baslat);
+$('gk-bastan').addEventListener('click', () => baslat(false));
 document.addEventListener('keydown', (e) => {
   if (/^[1-6]$/.test(e.key)) $('gk-secimler').children[Number(e.key) - 1]?.click();
 });

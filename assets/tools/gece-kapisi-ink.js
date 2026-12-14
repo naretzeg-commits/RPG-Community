@@ -1,5 +1,5 @@
-// "Gece Kapısı" — No, I'm Not a Human × Disco Elysium × Pentiment × Papers, Please çizgisinde
-// her oyunda taklitçilerin rastgele dağıldığı (6 farklı gece, 4 kapı, 4 son) Inkle Ink (inkjs) gerilim oyunu.
+// "Gece Kapısı" — No, I'm Not a Human × Disco Elysium × Pentiment × Papers, Please × Buckshot Roulette çizgisinde
+// 6 rastgele gece, yanıltıcı işaretler, Ocak Odası (içerideki paranoya), 2. Gece (Kayıp Hancı) ve 5 son.
 
 export const GECE_KOMBINASYONLARI = [
   [true, true, false, false],
@@ -10,25 +10,48 @@ export const GECE_KOMBINASYONLARI = [
   [false, false, true, true],
 ];
 
-export function rastgeleGeceSec(indeks) {
+export const YANILTICI_ISARETLER = [
+  { id: 'goz', ad: 'Göz Belirtisi', not: 'Hancı Duvar Notu: "Bu ayazda insanların da gözü kurur, kırpmayabilir — tek başına göze güvenme."' },
+  { id: 'nefes', ad: 'Nefes Buğusu', not: 'Hancı Duvar Notu: "Taklitçiler bu gece soğuk buharı taklit edebiliyor — nefes tek başına kanıt değil."' },
+  { id: 'golge', ad: 'Eşik Gölgesi', not: 'Hancı Duvar Notu: "Tipi kandili savuruyor, gölgeler bu gece şaşırtır — başka bir işaretle doğrula."' },
+];
+
+export function rastgeleGeceSec(indeks, ikinciGece = false, yanilticiIdx = null) {
   const i = typeof indeks === 'number'
     ? ((indeks % GECE_KOMBINASYONLARI.length) + GECE_KOMBINASYONLARI.length) % GECE_KOMBINASYONLARI.length
     : Math.floor(Math.random() * GECE_KOMBINASYONLARI.length);
   const [selim, zubeyde, bekir, yusuf] = GECE_KOMBINASYONLARI[i];
-  return { indeks: i, selim, zubeyde, bekir, yusuf };
+  const yi = typeof yanilticiIdx === 'number'
+    ? ((yanilticiIdx % YANILTICI_ISARETLER.length) + YANILTICI_ISARETLER.length) % YANILTICI_ISARETLER.length
+    : Math.floor(Math.random() * YANILTICI_ISARETLER.length);
+  const hanci = ikinciGece ? (typeof indeks === 'number' ? indeks % 2 === 0 : Math.random() < 0.5) : false;
+  return {
+    indeks: i,
+    ikinciGece: Boolean(ikinciGece),
+    selim,
+    zubeyde,
+    bekir,
+    yusuf,
+    hanci,
+    yaniltici: YANILTICI_ISARETLER[yi],
+  };
 }
 
 export const GECE_KAPISI_INK = `
 VAR vakit = 1
 VAR dikkat = 2
+VAR ikinci_gece = false
+VAR yaniltici = "goz"
 VAR selim_taklit = false
 VAR zubeyde_taklit = true
 VAR bekir_taklit = false
 VAR yusuf_taklit = true
+VAR hanci_taklit = false
 VAR selim_iceride = false
 VAR zubeyde_iceride = false
 VAR bekir_iceride = false
 VAR yusuf_iceride = false
+VAR hanci_iceride = false
 VAR taklitci_sayisi = 0
 VAR insan_sayisi = 0
 VAR b_goz = false
@@ -43,9 +66,20 @@ VAR b_golge = false
 #PORTRE:85
 #ATMOSFER:mesale
 #FOLEY:gicirti
-Dağ geçidindeki son handasın. Dışarıda tipi çatı kirişlerini inleterek esiyor. Hancı akşamüstü odunluğa indi, bir daha dönmedi.
-Kapının sürgüsü senin elinde. Şafağa dört vakit var — ve bu gece dışarıdaki yüzlerden ikisi gerçek değil.
-#SES:ESKİ BİLGİ [Başarılı]: Hiçbir yüzü ezbere yargılama. Göz bebeği, buğu, el ısısı, gölge ve kapıdan uzatılan kâğıt — taklitçi her şeyi kopyalar ama hepsini aynı anda tutamaz.
+{ikinci_gece:
+  İkinci gece. Tipi camları zangırdatıyor. Şafağa beş vakit var — ve akşamüstü kaybolan hancının kendisi de bu gece kapıya dönebilir.
+- else:
+  Dağ geçidindeki son handasın. Dışarıda tipi çatı kirişlerini inleterek esiyor. Hancı akşamüstü odunluğa indi, bir daha dönmedi.
+  Kapının sürgüsü senin elinde. Şafağa dört vakit var — ve bu gece dışarıdaki yüzlerden ikisi gerçek değil.
+}
+{
+  - yaniltici == "goz":
+    #SES:ESKİ BİLGİ [Uyarı]: Bu ayazda insanların da gözü kurur — tek başına GÖZ belirtisine güvenme, başka bir kanıtla çapraz doğrula.
+  - yaniltici == "nefes":
+    #SES:ESKİ BİLGİ [Uyarı]: Taklitçiler bu gece soğuk buharı taklit edebiliyor — tek başına NEFES belirtisine güvenme.
+  - else:
+    #SES:ESKİ BİLGİ [Uyarı]: Rüzgâr kandili savuruyor — tek başına GÖLGE belirtisine güvenme.
+}
 #SES:İÇGÜDÜ [Başarısız]: Kapıya gelenleri geri çevirirsen sabaha donarak ölürler. Biraz merhamet göster.
 
 * [Kandili kaldırıp ilk kapıya yaklaş] -> kapi_1
@@ -65,10 +99,10 @@ Kapının sürgüsü senin elinde. Şafağa dört vakit var — ve bu gece dış
 Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı tutmuş bir adam duruyor. Boynunda lonca kesesi sallanıyor.
 {selim_taklit:
   "Aç kurban olayım! Kervan geçitte dağıldı. ~~Bedenim~~ Defterim donmadan içeri girmem gerek!"
-  #SES:ŞÜPHE [Başarılı]: Dilinden kaçan kelime sıradan bir hırsız telaşı değil. Gözünü ve nefesini kontrol et.
+  #SES:ŞÜPHE [Başarılı]: Dilinden kaçan kelime sıradan bir hırsız telaşı değil.
 - else:
   "Aç kurban olayım! Kervan geçitte dağıldı. ~~Çaldığım~~ Teslim etmem gereken defter donmadan içeri girmem gerek!"
-  #SES:ŞÜPHE [Başarılı]: Az önce dilinden kaçan kelimeyi duydun. Bir şey saklıyor — ama sakladığı şey insan işi mi, başka bir şey mi?
+  #SES:ŞÜPHE [Başarılı]: Az önce dilinden kaçan kelimeyi duydun. Bir şey saklıyor — ama insan işi mi, başka bir şey mi?
 }
 -> kapi_1_secim
 
@@ -77,12 +111,16 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
   ~ dikkat = dikkat - 1
   ~ b_goz = true
   #FOLEY:secim
-  {selim_taklit:
-    Kandili kaldırdığında göz bebekleri hiç küçülmedi. İki siyah cam bilye gibi alevi yutuyor; rüzgâra rağmen bir kez bile kırpmadı.
-    #SES:ESKİ BİLGİ [Başarılı]: Işıktan kaçmayan göz canlı bir bedene ait değildir.
+  {yaniltici == "goz":
+    Rüzgâr gözlerini kırpmasını engelliyor, akları donuk parlıyor — bu ayazda insan gözü de böyle kuruyabilir. Tek başına emin olamıyorsun.
   - else:
-    Göz bebekleri kandilin alevini görünce hızla küçüldü. Göz akları rüzgârdan kıpkırmızı ve yaşlı.
-    #SES:ESKİ BİLGİ [Başarılı]: Işığa tepki veren göz ve rüzgâr yaşı... Bu belirtiler canlı bir bedene aittir.
+    {selim_taklit:
+      Kandili kaldırdığında göz bebekleri hiç küçülmedi. İki siyah cam bilye gibi alevi yutuyor; bir kez bile kırpmadı.
+      #SES:ESKİ BİLGİ [Başarılı]: Işıktan kaçmayan göz canlı bir bedene ait değildir.
+    - else:
+      Göz bebekleri kandilin alevini görünce hızla küçüldü. Göz akları rüzgârdan kıpkırmızı ve yaşlı.
+      #SES:ESKİ BİLGİ [Başarılı]: Işığa tepki veren göz ve rüzgâr yaşı... Canlı bir bedene ait.
+    }
   }
   -> kapi_1_secim
 + {dikkat > 0 and not b_el} [Ellerine bak ({dikkat} Dikkat)]
@@ -90,10 +128,10 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
   ~ b_el = true
   #FOLEY:secim
   {selim_taklit:
-    Parmakları eldivensiz ama soğuktan tek bir kızarıklık yok. Tırnakları balmumu gibi soluk; keseyi tutuşu neredeyse kaskatı.
+    Parmakları eldivensiz ama soğuktan tek bir kızarıklık yok. Tırnakları balmumu gibi soluk; keseyi tutuşu kaskatı.
     #SES:ŞÜPHE [Başarılı]: Bu ayazda kanı dolaşan bir el böyle bembeyaz kalmaz.
   - else:
-    Parmakları soğuktan morarmış, tırnak dipleri kırık. Kesesinin ağzını telaşla sıkmış; başparmağında taze kırmızı mühür mumu var.
+    Parmakları soğuktan morarmış, tırnak dipleri kırık. Başparmağında taze kırmızı mühür mumu var.
     #SES:ŞÜPHE [Başarılı]: Kesinlikle hırsız. Ama kanı hâlâ soğuktan morarıyor.
   }
   -> kapi_1_secim
@@ -101,22 +139,30 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
   ~ dikkat = dikkat - 1
   ~ b_nefes = true
   #FOLEY:secim
-  {selim_taklit:
-    Hızlı hızlı yalvarıyor, omuzları titriyor — ama soğuk havada dudaklarından tek bir damla beyaz buğu çıkmıyor.
-    #SES:ESKİ BİLGİ [Başarılı]: Titremeyi taklit edebilir, ama sıcak olmayan ciğer buğu vermez.
+  {yaniltici == "nefes":
+    Ağzından ince bir buhar yükseliyor — ama bu gece soğuk buharı taklit edenler var. Kesin konuşamıyorsun.
   - else:
-    Her sözünde ağzından yoğun beyaz buğu çıkıyor; dişleri istemsizce birbirine vuruyor.
-    #SES:VİCDAN [Başarılı]: Yalan söylüyor olabilir ama gerçekten donuyor.
+    {selim_taklit:
+      Hızlı hızlı yalvarıyor, omuzları titriyor — ama soğuk havada dudaklarından tek bir damla beyaz buğu çıkmıyor.
+      #SES:ESKİ BİLGİ [Başarılı]: Sıcak olmayan ciğer buğu vermez.
+    - else:
+      Her sözünde ağzından yoğun beyaz buğu çıkıyor; dişleri istemsizce birbirine vuruyor.
+      #SES:VİCDAN [Başarılı]: Yalan söylüyor olabilir ama gerçekten donuyor.
+    }
   }
   -> kapi_1_secim
 + {dikkat > 0 and not b_golge} [Eşikteki gölgesine bak ({dikkat} Dikkat)]
   ~ dikkat = dikkat - 1
   ~ b_golge = true
   #FOLEY:secim
-  {selim_taklit:
-    Kandili sağa kaydırdın — ama eşikteki gölgesi bir an geç tepki verdi ve omuz hizası kendisinden bir karış daha uzun düştü.
+  {yaniltici == "golge":
+    Tipi kandilin alevini sağa sola savuruyor; eşikteki gölge sürekli uzayıp kısalıyor. Net bir şey seçilemiyor.
   - else:
-    Tek bir titrek gölge, kandil aleviyle birebir aynı yöne düşüyor. Çizmelerinin kenarında eriyen ıslak kar birikmiş.
+    {selim_taklit:
+      Kandili sağa kaydırdın — ama eşikteki gölgesi bir an geç tepki verdi ve omuz hizası kendisinden bir karış daha uzun düştü.
+    - else:
+      Tek bir titrek gölge, kandil aleviyle birebir aynı yöne düşüyor. Çizmelerinin kenarında eriyen ıslak kar birikmiş.
+    }
   }
   -> kapi_1_secim
 * [Sürgüyü çek — Selim'i içeri al]
@@ -124,7 +170,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
   {selim_taklit:
     ~ taklitci_sayisi = taklitci_sayisi + 1
     #FOLEY:kapiAc
-    İçeri süzüldü. Ocağa yaklaşmadı; ateşten uzak, karanlık bir tabureye oturdu ve kesesini dizinin üstünde hiç kıpırdatmadan tuttu.
+    İçeri süzüldü. Ocağa yaklaşmadı; ateşten uzak, karanlık bir tabureye oturdu ve kesesini hiç kıpırdatmadan tuttu.
   - else:
     ~ insan_sayisi = insan_sayisi + 1
     #FOLEY:kapiAc
@@ -134,11 +180,11 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
 * [Sürgüyü it — Kapıyı yüzüne kilitle]
   #FOLEY:kapiKapat
   {selim_taklit:
-    Yumruklar bıçak gibi kesildi. Kapının arkasından bir an için iki sesin üst üste bindiği alçak bir gülüş duyuldu, sonra tipi her şeyi yuttu.
+    Yumruklar bıçak gibi kesildi. Kapının arkasından iki sesin üst üste bindiği alçak bir gülüş duyuldu, sonra tipi her şeyi yuttu.
     #SES:ESKİ BİLGİ [Başarılı]: Doğru kapıyı kilitledin.
   - else:
     "Dur! Dışarıda bir şey var, beni burada bırakma!" yumrukları birkaç saniye daha tahtayı dövdü, sonra tipi sesini yuttu.
-    #SES:VİCDAN [Başarılı]: Yalan söyleyen bir insanı ölüme gönderdin. Ya da kendini korudun.
+    #SES:VİCDAN [Başarılı]: Yalan söyleyen bir insanı ayazda bıraktın.
   }
   -> kapi_2
 
@@ -162,7 +208,7 @@ Bir saat sonra kapı vurulmadı — yavaşça tırmalandı. Aralıktan şalına 
 - else:
   "Evladım, üst yaylada doğum vardı, iki saat tipiyle boğuştum. ~~Yetişemedim~~ Çocuk sağlıklı ama dizlerim tutmuyor, bir tas sıcak suyun var mı?"
   {selim_iceride and selim_taklit: Köşedeki Selim başını çevirip kadına uzun uzun baktı, ama ağzını açmadı.}
-  #SES:VİCDAN [Başarılı]: Yorgun ve kırık bir ses. Yine de bu gecede kimseye bakmadan kapı açılmaz.
+  #SES:VİCDAN [Başarılı]: Yorgun ve kırık bir ses. Yine de bakmadan kapı açılmaz.
 }
 -> kapi_2_secim
 
@@ -171,12 +217,16 @@ Bir saat sonra kapı vurulmadı — yavaşça tırmalandı. Aralıktan şalına 
   ~ dikkat = dikkat - 1
   ~ b_goz = true
   #FOLEY:secim
-  {zubeyde_taklit:
-    Kandili yüzüne yaklaştırdın. Göz bebekleri hiç küçülmedi — koyu, derin iki kuyu gibi alevi içine çekiyor. Ve hiç kırpmadı.
-    #SES:ŞÜPHE [Başarılı]: Işıktan kaçmayan göz insan gözü değildir.
+  {yaniltici == "goz":
+    Kandil altında gözleri sulanmadan sabit duruyor — ama bu soğukta yaşlı bir göz de böyle donabilir. Emin olamadın.
   - else:
-    Kandil ışığı vurunca gözlerini kısıp elini siper etti. Kirpiklerinin ucunda eriyen kırağı damlaları parlıyor.
-    #SES:ESKİ BİLGİ [Başarılı]: Işıktan irkilen canlı gözler ve gerçek yorgunluk.
+    {zubeyde_taklit:
+      Kandili yüzüne yaklaştırdın. Göz bebekleri hiç küçülmedi — koyu, derin iki kuyu gibi alevi içine çekiyor. Ve hiç kırpmadı.
+      #SES:ŞÜPHE [Başarılı]: Işıktan kaçmayan göz insan gözü değildir.
+    - else:
+      Kandil ışığı vurunca gözlerini kısıp elini siper etti. Kirpiklerinin ucunda eriyen kırağı damlaları parlıyor.
+      #SES:ESKİ BİLGİ [Başarılı]: Işıktan irkilen canlı gözler ve gerçek yorgunluk.
+    }
   }
   -> kapi_2_secim
 + {dikkat > 0 and not b_el} [Ellerine bak ({dikkat} Dikkat)]
@@ -193,21 +243,29 @@ Bir saat sonra kapı vurulmadı — yavaşça tırmalandı. Aralıktan şalına 
   ~ dikkat = dikkat - 1
   ~ b_nefes = true
   #FOLEY:secim
-  {zubeyde_taklit:
-    Yumuşak, kusursuz bir Türkçe ile konuşuyor. Ama soğuk havada dudaklarından tek bir damla buğu çıkmıyor.
-    #SES:ESKİ BİLGİ [Başarılı]: Sıcak olmayan ciğer buğu vermez. Karşındaki şey yalnızca kelimeleri giyinmiş.
+  {yaniltici == "nefes":
+    Dudaklarından hafif, kesik bir buğu süzülüyor — ama bu gece buğu tek başına güvenilir değil.
   - else:
-    Hırıltılı, kesik kesik nefes alıyor; her öksürüğünde beyaz buhar şalının üstüne siniyor.
+    {zubeyde_taklit:
+      Yumuşak, kusursuz bir Türkçe ile konuşuyor. Ama soğuk havada dudaklarından tek bir damla buğu çıkmıyor.
+      #SES:ESKİ BİLGİ [Başarılı]: Sıcak olmayan ciğer buğu vermez.
+    - else:
+      Hırıltılı, kesik kesik nefes alıyor; her öksürüğünde beyaz buhar şalının üstüne siniyor.
+    }
   }
   -> kapi_2_secim
 + {dikkat > 0 and not b_golge} [Eşikteki gölgesine bak ({dikkat} Dikkat)]
   ~ dikkat = dikkat - 1
   ~ b_golge = true
   #FOLEY:secim
-  {zubeyde_taklit:
-    Eteğinin ucunda hiç kar yok. Sanki fırtınanın içinden yürüyerek değil, eşikte belirerek gelmiş.
+  {yaniltici == "golge":
+    Rüzgâr kandil alevini bastırınca eşikteki gölge belirsizleşti — eteğinin ucunda kar var mı seçilemiyor.
   - else:
-    Şalının ve eteğinin altı dizine kadar donmuş karla ağırlaşmış; gölgesi kandille birlikte titriyor.
+    {zubeyde_taklit:
+      Eteğinin ucunda hiç kar yok. Sanki fırtınanın içinden yürüyerek değil, eşikte belirerek gelmiş.
+    - else:
+      Şalının ve eteğinin altı dizine kadar donmuş karla ağırlaşmış; gölgesi kandille birlikte titriyor.
+    }
   }
   -> kapi_2_secim
 * [Sürgüyü çek — Zübeyde'yi içeri al]
@@ -216,14 +274,12 @@ Bir saat sonra kapı vurulmadı — yavaşça tırmalandı. Aralıktan şalına 
     ~ taklitci_sayisi = taklitci_sayisi + 1
     #FOLEY:kapiAc
     İçeri süzüldü. Ayak sesi tahtada neredeyse hiç çıkmadı. Ocağa yaklaşmadı; köşedeki karanlık masaya oturdu.
-    {selim_iceride and not selim_taklit: Selim'in alnında soğuk ter birikti. "Bunun nefesi..." diye fısıldadı ama cümlesini bitiremedi.}
   - else:
     ~ insan_sayisi = insan_sayisi + 1
     #FOLEY:kapiAc
     Zübeyde dua ederek eşikten geçti, donmuş şalını sıyırıp ocağın sıcağına uzandı.
-    {selim_iceride and selim_taklit: Köşedeki Selim'e bakınca kaşları çatıldı: "Bu adam neden ateşe hiç yaklaşmıyor?"}
   }
-  -> kapi_3
+  -> ocak_kontrol
 * [Sürgüyü it — Kapıyı yüzüne kilitle]
   #FOLEY:kapiKapat
   {zubeyde_taklit:
@@ -233,6 +289,70 @@ Bir saat sonra kapı vurulmadı — yavaşça tırmalandı. Aralıktan şalına 
     "Allah affetsin evladım..." diye fısıldadı; bastonunun karda sürüklenen sesi birkaç adım sonra tipide kayboldu.
     #SES:VİCDAN [Başarılı]: Yaşlı bir kadını ayazda bıraktın.
   }
+  -> ocak_kontrol
+
+=== ocak_kontrol ===
+{selim_iceride or zubeyde_iceride:
+  -> ocak_arasi
+- else:
+  -> kapi_3
+}
+
+=== ocak_arasi ===
+#SAHNE:ocak
+#PORTRE:85
+#ATMOSFER:mesale
+#FOLEY:gicirti
+#BASLIK:Ocak Odası · İçerideki Sessizlik
+3. vakit çalmadan önce ocak odasına döndün. İçerideki hava ağır.
+{selim_iceride and zubeyde_iceride:
+  {selim_taklit and not zubeyde_taklit: Zübeyde kolunu tuttu, fısıltıyla: "Bu adam ateşe hiç yaklaşmıyor, gözünü bir kez kırpmadı! Onu dışarı at!"}
+  {zubeyde_taklit and not selim_taklit: Selim'in alnında soğuk ter birikmiş: "Kurban olayım, bu kadının gölgesi ocakla oynamıyor! Sabaha çıkamayız!"}
+  {selim_taklit and zubeyde_taklit: İkisi de ateşten uzak karanlık köşelerde oturuyor. Birbirlerine hiç bakmadan aynı anda sana döndüler.}
+  {not selim_taklit and not zubeyde_taklit: İkisi de ocağın dibinde titreyerek ısınıyor. Selim kesesini saklıyor, Zübeyde sıcak su kaynatıyor.}
+- else:
+  {selim_iceride:
+    {selim_taklit: Selim ateşten uzak bir köşede hareketsiz oturuyor. Dudakları sessizce senin az önce kurduğun cümleleri tekrarlıyor.}
+    {not selim_taklit: Selim ocağın başında ısınmış, elindeki kırık mühürlü defteri telaşla saklıyor.}
+  }
+  {zubeyde_iceride:
+    {zubeyde_taklit: Zübeyde karanlık masada oturmuş, hiç kıpırdamadan kapının sürgüsünü izliyor.}
+    {not zubeyde_taklit: Zübeyde şalını kurutuyor, yorgunluktan başı önüne düşmüş.}
+  }
+}
+#SES:ŞÜPHE [Başarılı]: İçeride yanlış biri varsa 3. vakitte geç kalmış olursun. İstersen birini şimdi kapı dışarı edebilirsin.
+
++ {selim_iceride} [Selim'i sürgüden dışarı at (Han'dan kov)]
+  ~ selim_iceride = false
+  {selim_taklit:
+    ~ taklitci_sayisi = taklitci_sayisi - 1
+    #FOLEY:kapiKapat
+    Selim'i omzundan ittiğinde bedeni şaşırtıcı derecede hafifti. Eşiği geçer geçmez yüzü uzadı, sonra karanlıkta kayboldu.
+    #SES:ESKİ BİLGİ [Başarılı]: İçerideki taklitçiyi fark edip dışarı attın.
+  - else:
+    ~ insan_sayisi = insan_sayisi - 1
+    #FOLEY:kapiKapat
+    "Yapma! Ben insanım, donarım!" diye yalvardı ama sürgüyü kapattın.
+    #SES:VİCDAN [Başarılı]: Masum bir insanı kendi ellerinle fırtınaya attın.
+  }
+  -> kapi_3
++ {zubeyde_iceride} [Zübeyde'yi sürgüden dışarı at (Han'dan kov)]
+  ~ zubeyde_iceride = false
+  {zubeyde_taklit:
+    ~ taklitci_sayisi = taklitci_sayisi - 1
+    #FOLEY:kapiKapat
+    Kapıyı açıp onu dışarı gösterdiğinde hiç direnmedi. Eşikte durup sana kendi sesinle fısıldadı: "Güzel gözlerin var."
+    #SES:ESKİ BİLGİ [Başarılı]: İçerideki taklitçiyi zamanında çıkardın.
+  - else:
+    ~ insan_sayisi = insan_sayisi - 1
+    #FOLEY:kapiKapat
+    Zübeyde gözleri dolarak şalına sarındı ve tek söz etmeden karın içine yürüdü.
+    #SES:VİCDAN [Başarılı]: Gerçek bir insanı ayazda bıraktın.
+  }
+  -> kapi_3
+* [Kimseye dokunma — 3. vakit nöbetine dön]
+  #FOLEY:secim
+  Kandili yeniden kaldırıp kapının başına döndün.
   -> kapi_3
 
 === kapi_3 ===
@@ -264,11 +384,15 @@ Kapı neredeyse menteşesinden sökülecek gibi vuruldu. Aralıktaki iri yarı a
   ~ dikkat = dikkat - 1
   ~ b_goz = true
   #FOLEY:secim
-  {bekir_taklit:
-    Büyük, iri gözleri sana kilitlenmiş — ama arkasındaki karanlığa bir kez bile dönüp bakmıyor. Sanki dışarıdaki şeyden korkmuyor.
-    #SES:ŞÜPHE [Başarılı]: Peşinde canavar olan bir adam arkasına bakmadan durabilir mi?
+  {yaniltici == "goz":
+    Gözleri kıpkırmızı ve sabit; öfkeden mi yoksa ayazdan mı anlaşılmıyor. Tek başına gözden karar veremiyorsun.
   - else:
-    Öfkeli, kan çanağına dönmüş ama tamamen odaklanmış insan gözleri. Arkasındaki karanlığa her iki saniyede bir dönüp bakıyor.
+    {bekir_taklit:
+      Büyük, iri gözleri sana kilitlenmiş — ama arkasındaki karanlığa bir kez bile dönüp bakmıyor.
+      #SES:ŞÜPHE [Başarılı]: Peşinde canavar olan bir adam arkasına bakmadan durabilir mi?
+    - else:
+      Öfkeli, kan çanağına dönmüş ama tamamen odaklanmış insan gözleri. Arkasındaki karanlığa her iki saniyede bir dönüp bakıyor.
+    }
   }
   -> kapi_3_secim
 + {dikkat > 0 and not b_el} [Ellerine bak ({dikkat} Dikkat)]
@@ -287,20 +411,28 @@ Kapı neredeyse menteşesinden sökülecek gibi vuruldu. Aralıktaki iri yarı a
   ~ dikkat = dikkat - 1
   ~ b_nefes = true
   #FOLEY:secim
-  {bekir_taklit:
-    Bağırıyor ama göğsü neredeyse hiç inip kalkmıyor; dudaklarından soğuğa karışan hiçbir buhar yok.
+  {yaniltici == "nefes":
+    Ağzından kısa beyaz bir buhar çıkıyor — ama bu gece nefes buğusu tek başına yanıltıcı olabilir.
   - else:
-    Körük gibi soluyor; her nefesinde beyaz buhar yüzüne çarpıyor.
+    {bekir_taklit:
+      Bağırıyor ama göğsü neredeyse hiç inip kalkmıyor; dudaklarından soğuğa karışan hiçbir buhar yok.
+    - else:
+      Körük gibi soluyor; her nefesinde beyaz buhar yüzüne çarpıyor.
+    }
   }
   -> kapi_3_secim
 + {dikkat > 0 and not b_golge} [Eşikteki gölgesine bak ({dikkat} Dikkat)]
   ~ dikkat = dikkat - 1
   ~ b_golge = true
   #FOLEY:secim
-  {bekir_taklit:
-    Çizmelerinin altı kupkuru; arkasındaki karda ne ayak izi ne de kan damlası uzanıyor.
+  {yaniltici == "golge":
+    Tipi ışığı kırıyor; eşikteki gölgesi sürekli titriyor, kar izi seçilemiyor.
   - else:
-    Çizmeleri dizine kadar ıslak karla kaplı. Karda arkasından uzun, düzensiz kan damlaları uzanıyor.
+    {bekir_taklit:
+      Çizmelerinin altı kupkuru; arkasındaki karda ne ayak izi ne de kan damlası uzanıyor.
+    - else:
+      Çizmeleri dizine kadar ıslak karla kaplı. Karda arkasından uzun, düzensiz kan damlaları uzanıyor.
+    }
   }
   -> kapi_3_secim
 * [Sürgüyü çek — Bekir'i içeri al]
@@ -346,7 +478,7 @@ Kapı neredeyse menteşesinden sökülecek gibi vuruldu. Aralıktaki iri yarı a
 - else:
   Islık ikinci notada kesildi, ardından hıçkırıkla karışık bir öksürük geldi.
   "Usta! Tuz çuvalını kasabadan getirdim ama köprüde yol kesildi, hancı nerede? ~~Korkuyorum~~ Parmaklarımı hissetmiyorum!"
-  #SES:ŞÜPHE [Başarılı]: Şafağa ramak kala gelen son kapı... Gerçekten çırak mı, yoksa son tuzak mı?
+  #SES:ŞÜPHE [Başarılı]: Şafağa ramak kala gelen kapı... Gerçekten çırak mı, yoksa tuzak mı?
 }
 -> kapi_4_secim
 
@@ -355,10 +487,14 @@ Kapı neredeyse menteşesinden sökülecek gibi vuruldu. Aralıktaki iri yarı a
   ~ dikkat = dikkat - 1
   ~ b_goz = true
   #FOLEY:secim
-  {yusuf_taklit:
-    Gözleri fazla büyük, fazla sabit. Sana bakarken ağzı gülümsüyor ama göz kapakları hiç oynamıyor.
+  {yaniltici == "goz":
+    Karanlıkta çocuk gözleri büyük ve sabit görünüyor — ama soğuktan donmuş bir çocuk da böyle bakabilir.
   - else:
-    Gözleri kıpkırmızı, yanaklarında donmuş gözyaşı izi var. Kandil ışığında irkilip başını çevirdi.
+    {yusuf_taklit:
+      Gözleri fazla büyük, fazla sabit. Sana bakarken ağzı gülümsüyor ama göz kapakları hiç oynamıyor.
+    - else:
+      Gözleri kıpkırmızı, yanaklarında donmuş gözyaşı izi var. Kandil ışığında irkilip başını çevirdi.
+    }
   }
   -> kapi_4_secim
 + {dikkat > 0 and not b_el} [Ellerine bak ({dikkat} Dikkat)]
@@ -377,20 +513,28 @@ Kapı neredeyse menteşesinden sökülecek gibi vuruldu. Aralıktaki iri yarı a
   ~ dikkat = dikkat - 1
   ~ b_nefes = true
   #FOLEY:secim
-  {yusuf_taklit:
-    Konuşurken göğsü hiç inip kalkmıyor. Ses sanki boğazından değil, kapının aralığından geliyor.
+  {yaniltici == "nefes":
+    Kapı aralığından hafif bir buhar süzülüyor ama bu gece nefes tek başına kesin delil değil.
   - else:
-    Ağlarken burnunu çekiyor, her nefesinde yüzüne sıcak beyaz buhar vuruyor.
+    {yusuf_taklit:
+      Konuşurken göğsü hiç inip kalkmıyor. Ses sanki boğazından değil, kapının aralığından geliyor.
+    - else:
+      Ağlarken burnunu çekiyor, her nefesinde yüzüne sıcak beyaz buhar vuruyor.
+    }
   }
   -> kapi_4_secim
 + {dikkat > 0 and not b_golge} [Eşikteki gölgesine bak ({dikkat} Dikkat)]
   ~ dikkat = dikkat - 1
   ~ b_golge = true
   #FOLEY:secim
-  {yusuf_taklit:
-    Kandilin ışığında gölgesi eşikte ikiye bölünüyor — biri küçük bir çocuk, öteki tavanı aşan ince bir karaltı.
+  {yaniltici == "golge":
+    Rüzgâr kandili eğdiği için eşikteki gölge ikiye kırılmış gibi oynuyor — net anlaşılmıyor.
   - else:
-    Küçük, titrek bir çocuk gölgesi; sırtındaki yarım tuz çuvalının köşesi karla kaplı.
+    {yusuf_taklit:
+      Kandilin ışığında gölgesi eşikte ikiye bölünüyor — biri küçük bir çocuk, öteki tavanı aşan ince bir karaltı.
+    - else:
+      Küçük, titrek bir çocuk gölgesi; sırtındaki yarım tuz çuvalının köşesi karla kaplı.
+    }
   }
   -> kapi_4_secim
 * [Sürgüyü çek — Yusuf'u içeri al]
@@ -404,13 +548,98 @@ Kapı neredeyse menteşesinden sökülecek gibi vuruldu. Aralıktaki iri yarı a
     #FOLEY:kapiAc
     Yusuf ağlayarak içeri atıldı, tuz çuvalını yere bırakıp ocağın önüne kapandı.
   }
-  -> safak
-* [Sürgüyü it — Kapıyı kilitle ve şafağı bekle]
+  {ikinci_gece: -> kapi_5 | -> safak}
+* [Sürgüyü it — Kapıyı kilitle]
   #FOLEY:kapiKapat
   {yusuf_taklit:
     Dışarıdaki ses bir saniye içinde üç ayrı insanın sesiyle aynı cümleyi tekrarladı. Sonra uzaklaştı.
   - else:
     "Usta... lütfen..." diyen ince ses birkaç saniye daha kapıyı tırmaladı, sonra seher ayazında tamamen sustu.
+  }
+  {ikinci_gece: -> kapi_5 | -> safak}
+
+=== kapi_5 ===
+~ vakit = 5
+~ dikkat = 2
+~ b_goz = false
+~ b_el = false
+~ b_nefes = false
+~ b_golge = false
+#SAHNE:ocak
+#PORTRE:85
+#ATMOSFER:sis
+#FOLEY:darbe
+#BASLIK:5. Vakit · Son Eşik — Kayıp Hancı
+Şafak çizgisi dağların arkasından ağarırken kapıya ağır, tanıdık iki vuruş indi. Aralıktaki yüz, akşamüstü odunluğa inip bir daha dönmeyen **hancının** ta kendisi.
+{hanci_taklit:
+  "Evlat... odunluğun kapısı üstüme kilitlendi. ~~Kendi sesimi~~ Kendi hanımı tanıyamayacak mısın? Aç sürgüyü!"
+  #SES:ŞÜPHE [Başarılı]: Hancı saatlerdir dışarıda kaldıysa bu ayazda nasıl hâlâ dimdik durabiliyor?
+- else:
+  "Evlat! Odunluk çöktü, kirişin altından zor çıktım! ~~Bacağım~~ Kaburgam kırıldı, aç da ocağa ulaşayım!"
+  #SES:VİCDAN [Başarılı]: Gerçekten hancı olabilir — ya da bu gecenin en ustaca tuzağı.
+}
+-> kapi_5_secim
+
+=== kapi_5_secim ===
++ {dikkat > 0 and not b_goz} [Gözlerine bak ({dikkat} Dikkat)]
+  ~ dikkat = dikkat - 1
+  ~ b_goz = true
+  #FOLEY:secim
+  {hanci_taklit:
+    Gözleri kupkuru, göz bebekleri geniş ve hareketsiz. Sana bakarken gözünün kenarında soluk bir gri zar parladı.
+    #SES:ESKİ BİLGİ [Başarılı]: O artık hancı değil.
+  - else:
+    Acıdan kısılmış, yaşlı ve kan çanağı insan gözleri; kandil ışığında yüzünü buruşturdu.
+  }
+  -> kapi_5_secim
++ {dikkat > 0 and not b_el} [Ellerine bak ({dikkat} Dikkat)]
+  ~ dikkat = dikkat - 1
+  ~ b_el = true
+  #FOLEY:secim
+  {hanci_taklit:
+    Parmaklarında hiç talaş ya da odun kıymığı yok; tırnakları tertemiz ve buz gibi soluk.
+  - else:
+    Avuçları kıymık ve kan içinde, eldiveninin başparmağı odunluk demirine sürtünmekten yırtılmış.
+  }
+  -> kapi_5_secim
++ {dikkat > 0 and not b_nefes} [Nefesini dinle ({dikkat} Dikkat)]
+  ~ dikkat = dikkat - 1
+  ~ b_nefes = true
+  #FOLEY:secim
+  {hanci_taklit:
+    Konuşurken sesi iki kez aynı perdede kırıldı; göğsü hiç inip kalkmıyor.
+  - else:
+    Her nefeste acıyla hırlıyor, ağzından sıcak ve yoğun beyaz buhar çıkıyor.
+  }
+  -> kapi_5_secim
++ {dikkat > 0 and not b_golge} [Eşikteki gölgesine bak ({dikkat} Dikkat)]
+  ~ dikkat = dikkat - 1
+  ~ b_golge = true
+  #FOLEY:secim
+  {hanci_taklit:
+    Gölgesi kapı pervazına doğru ters uzuyor — sanki ışık onun arkasından vuruyor.
+  - else:
+    Topallayarak kapıya yaslanmış tek bir insan gölgesi; paltosundan eriyen kar damlıyor.
+  }
+  -> kapi_5_secim
+* [Sürgüyü çek — Hancı'yı içeri al]
+  ~ hanci_iceride = true
+  {hanci_taklit:
+    ~ taklitci_sayisi = taklitci_sayisi + 1
+    #FOLEY:kapiAc
+    İçeri adım attı, ocağın alevi bir anda maviye dönüp söndü.
+  - else:
+    ~ insan_sayisi = insan_sayisi + 1
+    #FOLEY:kapiAc
+    Hancı omzuna yaslanıp içeri yığıldı; "Sağ olasın evlat... Hanı sabaha kadar tuttun."
+  }
+  -> safak
+* [Sürgüyü it — Kapıyı kilitle ve şafağı bekle]
+  #FOLEY:kapiKapat
+  {hanci_taklit:
+    Kapının arkasından "Ben zaten içerideydim..." diyen kısık bir fısıltı geldi, sonra sabah rüzgârı her şeyi dağıttı.
+  - else:
+    Hancı kapıya yaslanıp ağır ağır çöktü; "Kendi hanımda..." diye fısıldadı, sonra tipi sustu.
   }
   -> safak
 
@@ -420,19 +649,25 @@ Kapı neredeyse menteşesinden sökülecek gibi vuruldu. Aralıktaki iri yarı a
 #FOLEY:darbe
 #BASLIK:Şafak Söküyor
 {
+  - ikinci_gece and taklitci_sayisi == 0 and insan_sayisi >= 2:
+    #SON:Geçidin Yeni Hancısı
+    İkinci gecenin şafağı dağları kızıla boyadı. Ocak harlı, kapının sürgüsü sağlam.
+    {hanci_iceride and not hanci_taklit: Hancı demir anahtarı avucuna bıraktı: "Bu geçit artık senin gözlerine emanet."}
+    {not hanci_iceride and hanci_taklit: Gerçek hancı dönmedi — ama onun yüzünü çalan şeyi eşikte tuttuğun için han ayakta kaldı.}
+    İki gece boyunca tek bir taklitçiyi bile içeri almadan şafağı gördün.
   - taklitci_sayisi == 0 and insan_sayisi >= 1:
     #SON:Şafak Tanığı
     Pencereden gri bir gün ışığı sızdı. Ocak hâlâ tütüyor.
     {selim_iceride and not selim_taklit: Selim utana sıkıla lonca kesesini masaya bıraktı; "Hayatımı kurtardın."}
-    {zubeyde_iceride and not zubeyde_taklit: Zübeyde sıcak su tasını iki eliyle kavrayıp sana başıyla selam verdi."}
+    {zubeyde_iceride and not zubeyde_taklit: Zübeyde sıcak su tasını iki eliyle kavrayıp sana başıyla selam verdi.}
     {bekir_iceride and not bekir_taklit: Bekir tüfeğini omzuna astı; "İyi gözlerin var. Bir dahaki kış bu geçidi yalnız tutma."}
     {yusuf_iceride and not yusuf_taklit: Yusuf ocağın başında uyuyakalmış; nefes alıp verişi sakin ve gerçek.}
     Doğru gözlemlerle insanları içeri aldın, taklitçileri eşikte tuttun.
   - taklitci_sayisi == 0 and insan_sayisi == 0:
     #SON:Boş Ocak
     Gün doğdu. Hayattasın. Hanın içinde yalnızca senin nefesin var.
-    Kapıyı açtığında karda donmuş iki insan izi görüyorsun — ve onların çok ötesinde, güneşe rağmen erimeyen iki uzun gölge. Hayatta kaldın, ama bedelini dışarıdakiler ödedi.
-  - taklitci_sayisi == 1 and bekir_iceride and not bekir_taklit and not (yusuf_iceride and yusuf_taklit):
+    Kapıyı açtığında karda donmuş insan izleri görüyorsun — ve onların çok ötesinde, güneşe rağmen erimeyen uzun gölgeler. Hayatta kaldın, ama bedelini dışarıdakiler ödedi.
+  - taklitci_sayisi == 1 and bekir_iceride and not bekir_taklit and not (yusuf_iceride and yusuf_taklit) and not (hanci_iceride and hanci_taklit):
     #SON:Kanlı Eşik
     Geceyarısını az geçe tek bir tüfek sesi duvarları sarstı. Şafakta Bekir omzunu tutarak ocağın başında oturuyor; köşedeki masada ise yalnızca ıslak bir kül yığını var.
     Yanlış bir kapıyı açtın, ama gerçek avcıyı içeri aldığın için sabahı gördün.
@@ -444,8 +679,6 @@ Kapı neredeyse menteşesinden sökülecek gibi vuruldu. Aralıktaki iri yarı a
 -> END
 `;
 
-// Papers, Please × Case of the Golden Idol: her ziyaretçinin o gece insan/taklitçi olmasına göre
-// değişen fiziksel belgeleri, tıklanabilir ipucu satırları ve çelişki/doğrulama tepkileri.
 export const GECE_KAPISI_BELGELER = {
   1: {
     karakter: 'selim',
@@ -568,6 +801,37 @@ export const GECE_KAPISI_BELGELER = {
       celiskiButon: 'Çelişkiyi Yüzüne Vur: "Yusuf iki gün önce kasabaya gitti!"',
       celiskiSonuc: 'Kapının dışındaki ıslık bıçak gibi kesildi. Çocuk sesi bir saniye içinde hancının kalın sesiyle üst üste bindi: "Kapıyı... açar mısın... usta..."',
       icSes: 'ŞÜPHE [Başarılı]: Kesin kanıt. Eşikten içeri alırsan şafağı göremezsin.',
+      korku: true,
+    },
+  },
+  5: {
+    karakter: 'hanci',
+    ad: 'Kayıp Hancı',
+    gerilim: { insan: 0.62, taklit: 0.96 },
+    insan: {
+      baslik: 'Odunluk Demir Mandalı & Talaşlı Mendil',
+      alt: 'Kayıp Hancı · Taze çam talaşı ve ılık kan kokuyor',
+      satirlar: [
+        { id: 'hi1', metin: 'Mendilin kenarında hancının eski baş harfleri işli.', celiski: false },
+        { id: 'hi2', metin: 'Demir mandalın ucu yeni kırılmış; üzerinde taze çam kıymığı ve sıcak kan izi var.', celiski: true },
+        { id: 'hi3', metin: 'Kumaş eriyen kardan sırılsıklam.', celiski: false },
+      ],
+      celiskiButon: 'Kanıtı Deftere İşle: "Mandal gerçekten içeriden kırılmış"',
+      celiskiSonuc: 'Hancı öksürerek kapıya yaslandı: "Bana bile şüpheyle bakman doğru evlat... Ama gerçekten donuyorum."',
+      icSes: 'VİCDAN [Başarılı]: Gerçek hancı. Kapıyı açarsan hanı birlikte kurtarırsınız.',
+      korku: false,
+    },
+    taklit: {
+      baslik: 'Kararmış Han Tapusu',
+      alt: 'Kayıp Hancı · Kâğıt yıllardır kapalı bir sandıktan çıkmış gibi kupkuru',
+      satirlar: [
+        { id: 'ht1', metin: 'Belge: Kuzey Geçidi Hanı — Eski Mülkiyet Kaydı.', celiski: false },
+        { id: 'ht2', metin: 'Arka sayfa notu: "Odunluğa indim, dönersem sürgüyü üç kısa bir uzun vuracağım." (Az önce iki kez vurdu!)', celiski: true },
+        { id: 'ht3', metin: 'Kâğıdın üstünde tek bir kar damlası ya da talaş izi yok.', celiski: false },
+      ],
+      celiskiButon: 'Çelişkiyi Yüzüne Vur: "Gerçek hancı üç kısa bir uzun vururdu!"',
+      celiskiSonuc: 'Hancının yüzündeki yorgun ifade bir maske gibi düştü. Boğuk bir kahkaha kapı aralığından içeri sızdı: "Parolayı unutmuşum..."',
+      icSes: 'ESKİ BİLGİ [Başarılı]: Kesin kanıt. Kapıdaki şey hancı değil.',
       korku: true,
     },
   },
