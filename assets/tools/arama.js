@@ -168,7 +168,7 @@ export function siteAra(indeks, sorgu = '', tur = 'Tümü', limit = 40) {
   // Çok ağır yazım hatalarında (ör. "ctulhu", "pathfnder") MiniSearch bulanık yedek motoru devreye girer
   if (kelimeler.length && sonuclar.length < 5 && mini) {
     const gorulen = new Set(sonuclar.map((x) => x.oge));
-    const yedek = mini.search(q, { fuzzy: 0.32, prefix: true, boost: { baslik: 3, etiket: 2 } });
+    const yedek = mini.search(q, { combineWith: 'AND', fuzzy: 0.22, prefix: true, boost: { baslik: 3, etiket: 2 } });
     for (const h of yedek) {
       const oge = belgeler[h.idx]?.oge;
       if (!oge || gorulen.has(oge)) continue;
