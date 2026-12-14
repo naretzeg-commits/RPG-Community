@@ -17,6 +17,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const DEPO = 'rpgc-kisilik-testi-v2';
 const muhurler = new Set();
 const bulgular = new Map();
+const fenerler = new Map();
 const hatiralar = () => [...muhurler].map(id => MUHURLER[id]);
 
 const urlParam = new URLSearchParams(location.search);
@@ -115,7 +116,7 @@ function odakla(el, hedef = el) {
 
 function kaydet() {
   try {
-    localStorage.setItem(DEPO, JSON.stringify({ adim, cevaplar, kod: sonuc?.kod, muhurler:[...muhurler], bulgular:Object.fromEntries(bulgular) }));
+    localStorage.setItem(DEPO, JSON.stringify({ adim, cevaplar, kod: sonuc?.kod, muhurler:[...muhurler], bulgular:Object.fromEntries(bulgular), fenerler:Object.fromEntries(fenerler) }));
   } catch {
     durum('Tarayıcı kayda izin vermedi. Sayfayı kapatana kadar devam edebilirsin.');
   }
@@ -127,6 +128,8 @@ try {
   if (kayit) {
     ({ adim, cevaplar } = kayit);
     for (const q of SORULAR.slice(0, cevaplar.length + 1)) {
+      const n = ham.fenerler?.[q.id];
+      if (Number.isInteger(n) && n > 0 && n <= (REPLIKLER[q.id].length - 3) / 2) fenerler.set(q.id, n);
       const i = ham.bulgular?.[q.id];
       if (MUHURLER[q.id]?.donus && (i === 0 || i === 1)) bulgular.set(q.id, i);
     }
@@ -323,6 +326,8 @@ function cizSoru(masada = false) {
   const izKaynak = [...bulgular.keys()].find(id => MUHURLER[id].donus === q.id);
   if (!masada || !secildi) konustur($('kt-alan').querySelector('.kt-sahne-kapak'), q.id, {
     onceki: id => cevaplar[SORULAR.findIndex(s => s.id === id)],
+    fener: fenerler.get(q.id),
+    fenerKaydet(n) { fenerler.set(q.id, n); kaydet(); },
     izKaynak,
     izSecimi: bulgular.get(izKaynak || q.id),
     izKaydet(i) { bulgular.set(q.id, i); kaydet(); },
@@ -511,6 +516,7 @@ function cizSonuc() {
     cevaplar = [];
     muhurler.clear();
     bulgular.clear();
+    fenerler.clear();
     adim = 0;
     bekleyenTepki = null;
     try { localStorage.removeItem(DEPO); } catch {}
@@ -553,7 +559,7 @@ function secimYap(idx, masada = false) {
   if (!sec || sonuc) return;
   if (cevaplar[adim] !== idx) {
     // Değişen seçim, sonraki sahnelerin bağlamını da değiştirir.
-    for (const q of SORULAR.slice(adim + 1)) { muhurler.delete(q.id); bulgular.delete(q.id); }
+    for (const q of SORULAR.slice(adim + 1)) { muhurler.delete(q.id); bulgular.delete(q.id); fenerler.delete(q.id); }
     cevaplar = cevaplar.slice(0, adim);
     cevaplar.push(idx);
   }

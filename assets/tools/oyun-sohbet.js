@@ -1,3 +1,4 @@
+import { fenerBagla } from './oyun-feneri.js';
 import { MUHURLER, izSur } from './oyun-muhru.js';
 import { BULGULAR, ARKA_YUZ } from './oyun-bulgulari.js';
 import { pul } from './oyun-masasi.js';
@@ -30,6 +31,11 @@ export function konustur(sahne, id, oyun = {}) {
 
   const muhur = oyun.kazan && MUHURLER[id];
   const sorulan = new Set();
+  const adet = (replik.length - 3) / 2;
+  if (Number.isInteger(oyun.fener) && oyun.fener <= adet) {
+    for (let i=0; i<oyun.fener; i++) sorulan.add(3+2*i);
+  }
+  fenerBagla(sahne.querySelector('[data-eser]'), { id, replik, davet, sorulan, oyun, muhur });
   if (muhur && !oyun.kazanildi) {
     davet.classList.add('iz-var');
     davet.title += ' · Sır mührü';

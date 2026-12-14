@@ -1,3 +1,4 @@
+import { izKonumlari } from '../assets/tools/oyun-feneri.js';
 import { BULGULAR, ARKA_YUZ } from '../assets/tools/oyun-bulgulari.js';
 import { MUHURLER, muhurKazan, pulSirasi } from '../assets/tools/oyun-muhru.js';
 import { REPLIKLER } from '../assets/tools/oyun-replikleri.js';
@@ -23,6 +24,16 @@ const pullar = readFileSync(new URL('../img/sahne/emanetler.svg', import.meta.ur
 const eserler = Object.values(ESERLER);
 for (const [id, replik] of Object.entries(REPLIKLER)) {
   const [portre, ...satirlar] = replik;
+  const izler = izKonumlari(id).slice(0, (replik.length-3)/2);
+  assert.deepEqual(izler, izKonumlari(id).slice(0, izler.length), id);
+  for (const [i,[x,y]] of izler.entries()) {
+    // En dar sahnede dahi 48 px dokunma alanları çakışmamalı.
+    assert.ok(x*2.8 >= 24 && (100-x)*2.8 >= 24 && y*1.7 >= 24 && (100-y)*1.7 >= 24, id);
+    assert.ok((100-x)*2.8 >= 78 || y*1.7 >= 78, id);
+    for (const [u,v] of izler.slice(i+1)) {
+      assert.ok(Math.max(Math.abs(x-u)*2.8,Math.abs(y-v)*1.7) >= 48, id);
+    }
+  }
   assert.ok(Number.isInteger(portre) && existsSync(new URL('../img/sahne/konusma/' + portre + '.webp', import.meta.url)), id);
   assert.ok([7, 9].includes(replik.length) && satirlar.every(s => s.trim()), id);
   assert.equal(new Set(satirlar).size, satirlar.length, id);

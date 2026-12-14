@@ -341,3 +341,48 @@ button.masa-zar:active::after {display:none}
   .masa-yuva {height:59px;width:59px;top:30%}
   .masa-aciklama {font-size:11.5px;height:46%;line-height:1.15}
 }
+
+/* Sahnenin mevcut büyütme düğmesi ve galeri içindeki fener. */
+.masa-eser.fener-var svg {color:#ffd27b;filter:drop-shadow(0 0 4px #f4a423ad)}
+.masa-galeri:has(.fener-saha) {width:min(95vw,1080px)}
+.fener-alan {position:relative;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;cursor:crosshair}
+.masa-galeri .fener-alan img {height:clamp(170px,53vw,58dvh);object-fit:cover;pointer-events:none}
+.fener-sis,.fener-yol {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fener-sis {background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#ffc35218 2%,#ffc5672b 8%,#100c2566 21%,#050313c9 58%);box-shadow:inset 0 0 40px #060311}
+.fener-yol polyline {stroke:#ffe8a5;stroke-width:1.75;vector-effect:non-scaling-stroke;fill:none;filter:drop-shadow(0 0 3px #f80)}
+.fener-alan .fener-iz {
+  position:absolute;translate:-50% -50%;width:48px;height:48px;padding:4px;
+  background:none;border:0;border-radius:50%;cursor:pointer;color:#ffdf91;
+}
+.fener-kor {position:absolute;width:4px;height:4px;border-radius:50%;background:#fff5be;opacity:0;pointer-events:none;box-shadow:0 0 7px 2px #ff9a17}
+.fener-iz::before,.fener-iz::after {content:"";position:absolute;inset:40%;border-radius:50%;background:#ffdf9e;box-shadow:0 0 10px 3px #ffae32}
+.fener-iz::after {inset:18%;background:transparent;box-shadow:none;border:1px solid #ffd37287}
+.fener-iz .masa-pul {opacity:0}
+.fener-iz:is(:focus-visible,:hover,.sicak,.bulundu) .masa-pul {opacity:1}
+.fener-iz:is(:focus-visible,:hover,.sicak,.bulundu)::before {inset:0;background:#211429dc;border:1px solid #ffd376}
+.fener-iz:is(:focus-visible,:hover,.sicak,.bulundu)::after {display:none}
+.fener-alan .fener-iz.dinlenen {outline:2px solid #fff4bf;outline-offset:3px}
+.fener-saha button:focus-visible {outline:3px solid #8ce7ff;outline-offset:2px}
+.fener-tam .fener-sis {background:linear-gradient(transparent,#29172066)}
+.fener-tam .fener-alan,.fener-kapali .fener-alan {touch-action:auto;cursor:auto}
+.fener-kapali .fener-alan>:not(img),.fener-kapali .fener-alt p,.fener-kapali .fener-yardim,.fener-kapali .fener-git {display:none}
+.masa-galeri .fener-kapali .fener-alan img {height:auto;object-fit:contain}
+.fener-alt {background:linear-gradient(110deg,#251923,#120e14);padding:12px 16px;border-bottom:1px solid #ffdf9333}
+.fener-alt p {font:16px/1.45 system-ui;color:#fff4de;margin:0 0 12px;min-height:4.35em}
+.fener-alt b {display:block;color:#ffcf80;font-size:14px}
+.fener-tuslar {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fener-tuslar button {padding:6px 10px;border:1px solid #dbb87866;background:#120d16;color:#ffdeb0;border-radius:10px;font:600 14px/1.3 system-ui;cursor:pointer;min-height:42px}
+.fener-tuslar .fener-git {margin-left:auto;background:#612333;border-color:#ffc474aa}
+.fener-tuslar button:hover {border-color:#ffdb8d}
+@media(max-width:480px){
+  .fener-alt {padding:10px}
+  .fener-tuslar button {padding:5px 7px;font-size:13px}
+  .fener-alt p {font-size:14px;min-height:7.25em}
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.az-hareket) .fener-iz::after {animation:fener-nabiz 1.7s ease-out infinite}
+  html:not(.az-hareket) .fener-iz .masa-pul {transition:opacity .16s}
+  html:not(.az-hareket) .fener-iz.dinlenen .masa-pul {animation:fener-buldu .48s ease-out}
+}
+@keyframes fener-nabiz {from {scale:.4;opacity:1}to {scale:1.55;opacity:0}}
+@keyframes fener-buldu {from {scale:.4;rotate:-20deg}55% {scale:1.3}to {scale:1}}

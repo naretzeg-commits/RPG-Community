@@ -1,3 +1,4 @@
+import { fenerAc } from './oyun-feneri.js';
 import { ESERLER } from './sahne-sanati.js';
 
 const metin = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -47,6 +48,7 @@ function eserAc(dugme) {
     pencere.remove();
     dugme.focus({ preventScroll: true });
   }, { once: true });
+  fenerAc(pencere, dugme, pul);
   document.body.append(pencere);
   pencere.showModal();
 }

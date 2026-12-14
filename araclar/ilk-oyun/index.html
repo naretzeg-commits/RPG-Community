@@ -752,6 +752,11 @@ function cizSahne() {
   const arka = $('vn-sahne-kok');
   if (masa) konustur(arka.querySelector('.vn-oyun-resmi'), resimId, {
     izKaynak: durum.gecmis.length === 1 ? senaryoId + '/giris' : null,
+    fener: durum.bayraklar['fener/' + resimId],
+    fenerKaydet(sayi) {
+      durum = { ...durum, bayraklar:{ ...durum.bayraklar, ['fener/' + resimId]:sayi } };
+      durumKaydet(durum);
+    },
     izSecimi: durum.bayraklar.nesneSecimi,
     izKaydet(i, metin) {
       durum = { ...durum, bayraklar:{ ...durum.bayraklar, nesneSecimi:i },
