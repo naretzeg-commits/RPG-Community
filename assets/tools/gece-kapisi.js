@@ -2,7 +2,7 @@
 import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, rastgeleGeceSec } from './gece-kapisi-ink.js';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, konusmaSesCal, gerilimAyarla, kapiRitmiCal, foleyCal, sinemaSars } from './oyun-sinema.js';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, konusmaSesCal, gerilimAyarla, kapiRitmiCal, surguSesiCal, foleyCal, sinemaSars } from './oyun-sinema.js';
 
 const $ = (id) => document.getElementById(id);
 const SES_RENK = { 'ŞÜPHE': '#8aa4b8', 'İÇGÜDÜ': '#c26b5c', 'VİCDAN': '#8fa88b', 'ESKİ BİLGİ': '#c8a872' };
@@ -77,6 +77,29 @@ function cepDefterCiz() {
   notEl.innerHTML = cepNotlari.length
     ? cepNotlari.map((n) => `<div>${n}</div>`).join('')
     : '<div style="opacity:.6;">Henüz kayıtlı kanıt yok. İnceleme, belge, emanet veya çapraz sorgu notları buraya düşer.</div>';
+
+  // 5 Şafak Sonu koleksiyonu
+  let acilanlar = [];
+  try { acilanlar = JSON.parse(localStorage.getItem(SONLAR_DEPO) || '[]'); } catch {}
+  if (!Array.isArray(acilanlar)) acilanlar = [];
+  const tumSonlar = [
+    { ad: 'Şafak Tanığı', ipucu: 'Yalnızca insanları içeri al' },
+    { ad: 'Boş Ocak', ipucu: 'Kimseye güvenme' },
+    { ad: 'Kanlı Eşik', ipucu: 'Bir taklitçi ve gerçek avcı' },
+    { ad: 'İçerideki Ses', ipucu: 'Yanlış kapıyı aç' },
+    { ad: 'Geçidin Yeni Hancısı', ipucu: '2. Geceyi kusursuz bitir' },
+  ];
+  let sonKutu = panel.querySelector('.gk-cep-sonlar');
+  if (!sonKutu) {
+    sonKutu = document.createElement('div');
+    sonKutu.className = 'gk-cep-sonlar';
+    panel.append(sonKutu);
+  }
+  sonKutu.innerHTML = `<div class="gk-cep-sonlar-bas">Şafak Sonları (${acilanlar.length} / 5)</div>` +
+    tumSonlar.map((s) => {
+      const varMi = acilanlar.includes(s.ad);
+      return `<div class="gk-cep-son${varMi ? ' acik' : ''}">${varMi ? '✓ ' + s.ad : '· ??? — ' + s.ipucu}</div>`;
+    }).join('');
 }
 
 function beklemeDurdur() {
@@ -601,9 +624,13 @@ function surguKur(alSecim, kilitleSecim) {
 
   let tutuldu = false, basX = 0, oran = 0;
   const guncelle = (o) => {
+    const eski = oran;
     oran = Math.max(-1, Math.min(1, o));
     kol.style.left = `${50 + oran * 32}%`;
     kol.textContent = oran < -0.55 ? '← KİLİTLE' : oran > 0.55 ? 'İÇERİ AL →' : '⊞ SÜRGÜ';
+    kol.classList.toggle('esik-kilit', oran <= -0.65);
+    kol.classList.toggle('esik-ac', oran >= 0.65);
+    if (Math.abs(oran - eski) > 0.04) surguSesiCal(oran, sesAcik);
   };
   ray.addEventListener('pointerdown', (e) => {
     tutuldu = true;
@@ -880,6 +907,15 @@ document.addEventListener('visibilitychange', () => {
 });
 
 const delikBtn = $('gk-delik-btn');
+const portreKap = $('gk-portre-kap');
+portreKap.addEventListener('pointermove', (e) => {
+  const r = portreKap.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const x = Math.max(8, Math.min(92, ((e.clientX - r.left) / r.width) * 100));
+  const y = Math.max(8, Math.min(92, ((e.clientY - r.top) / r.height) * 100));
+  portreKap.style.setProperty('--lx', x.toFixed(1) + '%');
+  portreKap.style.setProperty('--ly', y.toFixed(1) + '%');
+}, { passive: true });
 delikBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); delikAc(true); });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => delikBtn.addEventListener(ev, () => delikAc(false)));
 document.addEventListener('keydown', (e) => {

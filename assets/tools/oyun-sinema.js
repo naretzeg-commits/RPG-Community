@@ -284,6 +284,34 @@ export function kapiRitmiCal(karakter = 'selim', taklitMi = false, acik = true) 
   }
 }
 
+let sonSurguSesMs = 0;
+// Demir sürgü sürüklenirken metal sürtünme / klik hissi
+export function surguSesiCal(oran = 0, acik = true) {
+  if (!acik || document.hidden) return;
+  const simdi = performance.now ? performance.now() : Date.now();
+  if (simdi - sonSurguSesMs < 95) return;
+  sonSurguSesMs = simdi;
+  const ctx = sesAc();
+  if (!ctx) return;
+  try {
+    const t = ctx.currentTime;
+    const o = ctx.createOscillator();
+    const flt = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(140 + Math.abs(oran) * 180, t);
+    flt.type = 'bandpass';
+    flt.frequency.value = 680 + Math.abs(oran) * 520;
+    flt.Q.value = 4.5;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.024, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.065);
+    o.connect(flt).connect(g).connect(ctx.destination);
+    o.start(t);
+    o.stop(t + 0.07);
+  } catch {}
+}
+
 export function ortamAyarla(acik, tur = 'mesale') {
   ortamIstenen = Boolean(acik);
   ortamTur = tur || 'mesale';

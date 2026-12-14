@@ -174,6 +174,27 @@ body { margin: 0; background: #09080b; color: #ede3d2; font-family: var(--oyun-s
     pointer-events: none; transition: left .18s ease-out;
   }
   .gk-surgu-kol.surukleniyor { transition: none; border-color: #ffe3a8; }
+  .gk-surgu-kol.esik-kilit { border-color: #d47070; color: #ffd4d4; }
+  .gk-surgu-kol.esik-ac { border-color: #9ab896; color: #e2f6df; }
+  .gk-surgu-ray { touch-action: none; }
+
+  /* Kandil ışık huzmesi: gözetleme deliğinde karanlıkta yüzü bizzat tara */
+  .gk-fener-maske {
+    position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: 0;
+    transition: opacity .24s ease;
+    background: radial-gradient(circle 88px at var(--lx, 50%) var(--ly, 42%),
+      rgba(255, 210, 140, 0.10) 0%,
+      rgba(10, 8, 10, 0.34) 48%,
+      rgba(8, 6, 8, 0.86) 100%);
+  }
+  .gk-portre-kap.gk-aralik-acik .gk-fener-maske { opacity: 1; }
+  .gk-portre-kap.gk-goz-dayadi .gk-fener-maske { opacity: 0; }
+
+  /* Hancı Cep Defteri: 5 Şafak Sonu koleksiyonu */
+  .gk-cep-sonlar { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(200,168,114,.22); display: grid; gap: 4px; }
+  .gk-cep-sonlar-bas { font: 700 10.5px/1.2 var(--font-mono, monospace); color: #c8a872; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; }
+  .gk-cep-son { font: 400 12px/1.35 var(--font-mono, monospace); color: #8c8173; }
+  .gk-cep-son.acik { color: #d9c8a6; }
 
   /* Pentiment: karaktere göre yazı karakteri ve ritmi */
   .gk-tur p.tip-selim { font-style: italic; letter-spacing: .01em; color: #f2e8d6; }
