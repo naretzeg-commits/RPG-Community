@@ -1,5 +1,5 @@
-// RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: rpg-community-20261213).
-const CACHE = 'rpg-community-20261213';
+// RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: rpg-community-20261214).
+const CACHE = 'rpg-community-20261214';
 const ONBELLEK = ['./', './page.css', './araclar/', './bestiyer/', './kulupler/', './duyurular/', './data/arama-indeks.json'];
 const BULTEN = [
   "./bulten/",
@@ -42,17 +42,20 @@ self.addEventListener('fetch', (e) => {
   // Filtreler tarayıcıda uygulanır. Her arama için aynı sayfayı tekrar saklama.
   const bulten = req.mode === 'navigate' && url.pathname === new URL('./bulten/', self.registration.scope).pathname;
   const anahtar = bulten ? url.origin + url.pathname : req;
-  const ag = fetch(req);
-  e.waitUntil(ag.then((res) => {
-    if (!res.ok || res.type !== 'basic') return;
-    const kopya = res.clone();
-    return caches.open(CACHE).then(c => c.put(anahtar, kopya));
-  }).catch(() => {}));
   const duyuru = url.pathname === new URL('./data/bulten-etkinlikler.json', self.registration.scope).pathname;
-  e.respondWith(ag.catch(() => null).then(async yanit => {
-    if (yanit) {
+
+  e.respondWith((async () => {
+    let yanit = null;
+    try {
+      yanit = await fetch(req);
+      if (yanit.ok && yanit.type === 'basic') {
+        const kopya = yanit.clone();
+        e.waitUntil(caches.open(CACHE).then((c) => c.put(anahtar, kopya)).catch(() => {}));
+      }
       if (yanit.status < 500) return yanit;
-      if (!bulten && !duyuru && !BULTEN.some(yol => new URL(yol, self.registration.scope).href === url.href)) return yanit;
+      if (!bulten && !duyuru && !BULTEN.some((yol) => new URL(yol, self.registration.scope).href === url.href)) return yanit;
+    } catch {
+      yanit = null;
     }
     const c = await caches.open(CACHE);
     const kayit = await c.match(anahtar);
@@ -67,5 +70,5 @@ self.addEventListener('fetch', (e) => {
       if (anaSayfa) return anaSayfa;
     }
     return yanit || Response.error();
-  }));
+  })());
 });
