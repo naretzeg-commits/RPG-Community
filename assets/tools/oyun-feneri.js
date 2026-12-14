@@ -42,6 +42,7 @@ export function fenerAc(pencere, dugme, pul) {
       <p role="status" aria-atomic="true"></p>
       <section class="fener-tuslar">
         <button type="button" class="fener-mod">Resmi gör</button>
+        <button type="button" class="fener-ses" aria-pressed="false" aria-label="Yakınlık sesi" title="İze yaklaştıkça ses incelir">Ses</button>
         <button type="button" class="fener-yardim">İpucu</button>
         <button type="button" class="fener-git"></button>
       </section>
@@ -81,12 +82,13 @@ export function fenerAc(pencere, dugme, pul) {
       if (i < sayi) b.setAttribute('aria-label', replik[3+2*i] + ' Tekrar oku');
     });
     yardim.hidden = tam;
+    sesTusu.hidden = tam || !Baglam;
     git.textContent = tam && muhur && !oyun.kazanildi ? 'Mührü aç →' : 'Konuş →';
     yazi.replaceChildren();
     const bas = document.createElement('b');
     bas.textContent = sayi + '/' + adet + '  ·  ' + (secili < 0 ? 'Fenerle iz sür' : replik[1]);
     yazi.append(bas, document.createTextNode(secili < 0
-      ? 'Işığı gezdir. Parıltıyı bulunca üstüne dokun veya parmağını üzerinden geçir.'
+      ? 'Feneri sürükle veya yön tuşlarıyla parıltıya götür. Sesi açarsan ize yaklaştıkça daha ince bir tını duyarsın.'
       : replik[3+2*secili] + ' — ' + replik[4+2*secili]));
   }
   // İzden sıçrayan kıvılcımlar sıradaki yöne süzülür. Son izde halka kapanır.
@@ -119,24 +121,75 @@ export function fenerAc(pencere, dugme, pul) {
       oyun.fener = ++sayi;
       oyun.fenerKaydet?.(sayi);
       kivilcim(i);
-      oyun.ses?.(sayi);
+      if (ses) cinla(0,true);
+      else oyun.ses?.(sayi);
     }
     secili = i;
     goster();
   }
-  function aydinlat(x,y) {
-    alan.style.setProperty('--fx',x+'%');
-    alan.style.setProperty('--fy',y+'%');
+  let fx = 50, fy = 50, ses, sonVurus = -1;
+  const sesTusu = bul('.fener-ses');
+  const Baglam = window.AudioContext || window.webkitAudioContext;
+  function sustur() {
+    ses?.close().catch(() => {});
+    ses = null;
+    sonVurus = -1;
+    sesTusu.setAttribute('aria-pressed','false');
   }
+  pencere.addEventListener('close', sustur, {once:true});
+  function cinla(mesafe, bulundu = false) {
+    if (!ses || ses.state === 'closed') return;
+    const t = ses.currentTime;
+    const yakin = Math.max(0, 1 - mesafe / (alan.clientWidth * .65));
+    if (!bulundu && t - sonVurus < .38 - .27*yakin) return;
+    sonVurus = t;
+    const ton = ses.createOscillator(), gain = ses.createGain();
+    ton.frequency.value = bulundu ? 880 : 220 * 2 ** (Math.round(yakin*12)/12);
+    gain.gain.setValueAtTime(0,t);
+    gain.gain.linearRampToValueAtTime(.055,t+.012);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.19);
+    ton.connect(gain).connect(ses.destination);
+    ton.start(t);
+    ton.stop(t+.2);
+  }
+  sesTusu.onclick = () => {
+    if (ses) { sustur(); return; }
+    try {
+      ses = new Baglam();
+      const aktif = ses;
+      ses.resume().catch(() => { if (ses === aktif) sustur(); });
+      sesTusu.setAttribute('aria-pressed','true');
+      ara(fx,fy,false);
+    } catch { sustur(); sesTusu.hidden = true; }
+  };
+  function aydinlat(x,y) {
+    fx = Math.max(0,Math.min(100,x));
+    fy = Math.max(0,Math.min(100,y));
+    alan.style.setProperty('--fx',fx+'%');
+    alan.style.setProperty('--fy',fy+'%');
+  }
+  function ara(x,y,topla) {
+    if (sayi === adet || saha.classList.contains('fener-kapali')) return;
+    aydinlat(x,y);
+    const [a,b] = konum[sayi];
+    const uzaklik = Math.hypot((fx-a)*alan.clientWidth/100,(fy-b)*alan.clientHeight/100);
+    izler[sayi].classList.toggle('sicak', uzaklik < Math.max(50,alan.clientWidth*.12));
+    if (topla && uzaklik < 24) yakala(sayi);
+    else cinla(uzaklik);
+  }
+  const yonler = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0]};
+  pencere.addEventListener('keydown', e => {
+    if (!Object.hasOwn(yonler,e.key) || e.altKey || e.ctrlKey || e.metaKey ||
+        sayi === adet || saha.classList.contains('fener-kapali')) return;
+    e.preventDefault();
+    const [x,y] = yonler[e.key];
+    const adim = e.shiftKey ? 6 : 20;
+    ara(fx+x*adim*100/alan.clientWidth,fy+y*adim*100/alan.clientHeight,true);
+  });
   function tara(e) {
     if (sayi === adet || (e.pointerType !== 'mouse' && e.pointerId !== isaretci)) return;
     const rect = alan.getBoundingClientRect();
-    const x = e.clientX-rect.left, y = e.clientY-rect.top;
-    aydinlat(100*x/rect.width,100*y/rect.height);
-    const [a,b] = konum[sayi];
-    const uzaklik = Math.hypot(x-rect.width*a/100,y-rect.height*b/100);
-    izler[sayi].classList.toggle('sicak', uzaklik < Math.max(50,rect.width*.12));
-    if (e.pointerId === isaretci && uzaklik < 24) yakala(sayi);
+    ara(100*(e.clientX-rect.left)/rect.width,100*(e.clientY-rect.top)/rect.height,e.pointerId === isaretci);
   }
   alan.onpointerdown = e => {
     if (!e.isPrimary || e.button !== 0 || sayi === adet || e.target.closest('button')) return;
@@ -155,6 +208,7 @@ export function fenerAc(pencere, dugme, pul) {
   };
   mod.onclick = () => {
     const kapali = saha.classList.toggle('fener-kapali');
+    if (kapali) sustur();
     mod.textContent = kapali ? 'Fenerle ara' : 'Resmi gör';
   };
   git.onclick = () => {

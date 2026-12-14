@@ -386,3 +386,12 @@ button.masa-zar:active::after {display:none}
 }
 @keyframes fener-nabiz {from {scale:.4;opacity:1}to {scale:1.55;opacity:0}}
 @keyframes fener-buldu {from {scale:.4;rotate:-20deg}55% {scale:1.3}to {scale:1}}
+
+.fener-kapali .fener-ses {display:none}
+.fener-tuslar .fener-ses[aria-pressed="true"] {color:#261607;background:#ffdc95}
+.fener-saha:not(.fener-tam) .fener-sis::after {
+  content:"";position:absolute;left:var(--fx,50%);top:var(--fy,50%);translate:-50% -50%;
+  width:44px;height:44px;border:1px solid #ffe4a3ab;border-radius:50%;
+  box-shadow:0 0 16px #f7a9325e,inset 0 0 12px #ffc44f4f;
+}
+@media(max-width:380px){.fener-tuslar {gap:4px}.fener-tuslar button {padding-inline:5px}}
