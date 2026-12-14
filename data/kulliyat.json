@@ -114,6 +114,10 @@
         "../araclar/sistemler/"
       ]
     ],
+    "resmiLink": {
+      "etiket": "Türkçe Oyuncu Kiti (edgerunner · itch.io)",
+      "url": "https://edgerunner.itch.io/blades-in-the-dark-oyuncu-kiti"
+    },
     "kimlerIcin": "Saatlerce soygun planlamak yerine doğrudan aksiyona girmek ve gerektiğinde Geriye Dönüş (Flashback) ile plan kurmak isteyenler.",
     "ilkOturum": "Çete tipini 10 dakikada seç ve ilk soygunun hemen kapısından başlat; İlerleme Saatlerini masanın ortasına çiz ki gerilim görünsün.",
     "ucretsizBaslangic": "Blades in the Dark SRD (CC BY 3.0) internet üzerinden tamamen ücretsiz okunabilir ve kendi çete oyununu kurmaya yeter."
@@ -160,14 +164,22 @@
     "ozet": "Sınıfsız, 10 saniyede karakter yaratılan, saldırı zarı olmadan doğrudan hasar atılan ücretsiz CC BY-SA 4.0 OSR sistemi.",
     "araclar": [
       [
-        "Cairn Üretici",
+        "Cairn Karakter Oluşturucu & Nasıl Oynanır?",
         "../araclar/cairn/"
+      ],
+      [
+        "Cairn Türkçe Kurallar (#nasil-oynanir)",
+        "../araclar/cairn/#nasil-oynanir"
       ],
       [
         "5 Odalı Zindan",
         "../araclar/bes-oda/"
       ]
     ],
+    "resmiLink": {
+      "etiket": "Resmî Türkçe SRD (cairnrpg.com)",
+      "url": "https://cairnrpg.com/localization/first-edition/turkish/"
+    },
     "kimlerIcin": "20 sayfalık hafif kural, sınıfsız envanter tabanlı karakter ve eski okul (OSR) ölümcül keşif arayan masalar.",
     "ilkOturum": "Karakteri 3 dakikada zarla çıkar, Yorgunluk yuvalarını çantada işaretle ve sitedeki 4 Türkçe Cairn senaryosundan biriyle hemen oyna.",
     "ucretsizBaslangic": "Cairn 1e ve 2e metinleri CC BY-SA 4.0 ile tamamen ücretsiz; sitedeki Cairn aracı ve 4 çeviri kitapçık anında hazır."
