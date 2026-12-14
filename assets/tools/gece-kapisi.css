@@ -201,7 +201,27 @@ body { margin: 0; background: #09080b; color: #ede3d2; font-family: var(--oyun-s
   .gk-tur p.tip-zubeyde { letter-spacing: .035em; color: #dcd5cc; }
   .gk-tur p.tip-bekir { font-weight: 600; color: #f0dfc8; }
   .gk-tur p.tip-yusuf { font-style: italic; color: #d8cfc4; text-shadow: 0.6px 0 rgba(196,62,62,.32); }
+  .gk-tur p.tip-dervis { letter-spacing: .04em; color: #d6cebf; }
+  .gk-tur p.tip-kenan { font-weight: 500; color: #efe0cb; }
+  .gk-tur p.tip-leyla { font-style: italic; letter-spacing: .02em; color: #e6dee4; }
   .gk-tur p.tip-hanci { font-weight: 600; letter-spacing: .02em; color: #e2cfb2; }
+
+  /* Doğrudan portre üstünden tıklanabilir inceleme bölgeleri (Golden Idol / No, I'm Not a Human) */
+  .gk-hotspots { position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0; transition: opacity .22s ease; }
+  .gk-portre-kap.gk-aralik-acik .gk-hotspots { opacity: 1; pointer-events: auto; }
+  .gk-hotspot {
+    position: absolute; padding: 3px 7px; border-radius: 2px; cursor: crosshair;
+    border: 1px dashed rgba(200,168,114,.42); background: rgba(11,9,12,.58);
+    color: rgba(243,217,168,.88); font: 600 9.5px/1.1 var(--font-mono, monospace);
+    letter-spacing: .05em; text-transform: uppercase;
+    transition: border-color .15s, background .15s, opacity .15s;
+  }
+  .gk-hotspot:hover:not(:disabled) { border-style: solid; border-color: #f3d9a8; background: rgba(24,18,14,.88); color: #fff; }
+  .gk-hotspot:disabled { opacity: .22; cursor: default; border-style: dotted; }
+  .hs-goz   { top: 24%; left: 50%; transform: translateX(-50%); }
+  .hs-nefes { top: 48%; left: 50%; transform: translateX(-50%); }
+  .hs-el    { bottom: 20%; right: 10%; }
+  .hs-golge { bottom: 10%; left: 10%; }
 
   /* Gözetleme deliği (basılı tut) */
   .gk-portre-kap.gk-aralik-kapali img { filter: brightness(.2) contrast(1.2) blur(1.8px); transition: filter .22s ease, transform .35s ease; }

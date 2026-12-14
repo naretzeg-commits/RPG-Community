@@ -1,22 +1,16 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, rastgeleGeceSec } from './gece-kapisi-ink.js';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js';
 import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, konusmaSesCal, gerilimAyarla, kapiRitmiCal, surguSesiCal, foleyCal, sinemaSars } from './oyun-sinema.js';
 
 const $ = (id) => document.getElementById(id);
+const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
 const SES_RENK = { 'ŞÜPHE': '#8aa4b8', 'İÇGÜDÜ': '#c26b5c', 'VİCDAN': '#8fa88b', 'ESKİ BİLGİ': '#c8a872' };
 const SES_PAN = { 'ŞÜPHE': -0.55, 'İÇGÜDÜ': 0.55, 'VİCDAN': -0.35, 'ESKİ BİLGİ': 0.35 };
 const SONLAR_DEPO = 'rpgcommunity-gece-kapisi-sonlar-v1';
 const SON_GECE_DEPO = 'rpgcommunity-gece-kapisi-son-gece-v1';
 const ORIJINAL_BASLIK = document.title;
-const TUM_ZIYARETCILER = [
-  { vakit: 1, key: 'selim', ad: 'Kâtip Selim' },
-  { vakit: 2, key: 'zubeyde', ad: 'Ebe Zübeyde' },
-  { vakit: 3, key: 'bekir', ad: 'Avcı Bekir' },
-  { vakit: 4, key: 'yusuf', ad: 'Çırak Yusuf' },
-  { vakit: 5, key: 'hanci', ad: 'Kayıp Hancı' },
-];
 const azHareket = () => document.documentElement.classList.contains('az-hareket') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let oyun = null;
@@ -109,7 +103,7 @@ function beklemeDurdur() {
 
 function beklemeKur(vakit, belgeVeri) {
   beklemeDurdur();
-  const veri = GECE_KAPISI_BEKLEME[vakit];
+  const veri = belgeVeri ? GECE_KAPISI_BEKLEME[belgeVeri.karakter] : null;
   if (!veri || !belgeVeri) return;
   beklemeZamanlayici = setTimeout(() => {
     if (document.hidden || $('gk-delik-btn').hidden) return;
@@ -132,8 +126,8 @@ function beklemeKur(vakit, belgeVeri) {
 
 function caprazAlaniCiz(vakit, goster) {
   const btn = $('gk-capraz-btn');
-  const veri = goster ? GECE_KAPISI_CAPRAZ[vakit] : null;
   const belge = goster ? vakitBelgesiAl(vakit) : null;
+  const veri = belge ? GECE_KAPISI_CAPRAZ[belge.karakter] : null;
   if (!veri || !belge || sorulmusCapraz.has(vakit)) {
     btn.hidden = true;
     return;
@@ -165,7 +159,11 @@ function caprazAlaniCiz(vakit, goster) {
 }
 
 function aktifZiyaretciler() {
-  return geceDagilim?.ikinciGece ? TUM_ZIYARETCILER : TUM_ZIYARETCILER.slice(0, 4);
+  if (!geceDagilim?.vakitKarakter) {
+    return [KARAKTER_META.selim, KARAKTER_META.zubeyde, KARAKTER_META.bekir, KARAKTER_META.yusuf];
+  }
+  const vakitler = geceDagilim.ikinciGece ? [1, 2, 3, 4, 5] : [1, 2, 3, 4];
+  return vakitler.map((v) => KARAKTER_META[geceDagilim.vakitKarakter[v]]);
 }
 
 function ikinciGeceAcikMi() {
@@ -176,9 +174,12 @@ function ikinciGeceAcikMi() {
 }
 
 function vakitBelgesiAl(vakit) {
-  const kok = GECE_KAPISI_BELGELER[vakit];
-  if (!kok || !geceDagilim) return null;
-  const taklitMi = Boolean(geceDagilim[kok.karakter]);
+  if (!geceDagilim?.vakitKarakter) return null;
+  const karId = geceDagilim.vakitKarakter[vakit];
+  const kok = GECE_KAPISI_BELGELER[karId];
+  const meta = KARAKTER_META[karId];
+  if (!kok || !meta) return null;
+  const taklitMi = Boolean(geceDagilim[meta.key]);
   const varyant = taklitMi ? kok.taklit : kok.insan;
   return {
     karakter: kok.karakter,
@@ -187,6 +188,52 @@ function vakitBelgesiAl(vakit) {
     gerilim: taklitMi ? kok.gerilim.taklit : kok.gerilim.insan,
     ...varyant,
   };
+}
+
+function hotspotlariGuncelle(secimler = []) {
+  const kutu = $('gk-hotspots');
+  if (!kutu) return;
+  for (const btn of kutu.querySelectorAll('.gk-hotspot')) {
+    const anahtar = btn.dataset.incele;
+    const eslesen = secimler.find((c) => c.metin.toLowerCase().includes(anahtar));
+    btn.disabled = !eslesen;
+    btn.onclick = eslesen ? () => {
+      foleyCal('secim', sesAcik, '../../../');
+      odakUygula(eslesen.metin);
+      sahneCiz(oyun.sec(eslesen.index));
+    } : null;
+  }
+}
+
+// Kandil Yağı (+1 Dikkat) veya Belge İncele (-1 Dikkat) sonrası Ink seçim listesini ve hotspot'ları senkronlar
+function secimleriYenile(vakit) {
+  if (!oyun?.story || !vakit) return;
+  try {
+    oyun.story.ChoosePathString(`kapi_${vakit}_secim`);
+    const adim = oyun.ilerle();
+    const secEl = $('gk-secimler');
+    secEl.replaceChildren();
+    const alSecim = adim.secimler.find((c) => c.metin.includes('Sürgüyü çek'));
+    const kilitleSecim = adim.secimler.find((c) => c.metin.includes('Sürgüyü it'));
+    const normalSecimler = (alSecim && kilitleSecim)
+      ? adim.secimler.filter((c) => c !== alSecim && c !== kilitleSecim)
+      : adim.secimler;
+    normalSecimler.forEach((c, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'gk-sec';
+      b.innerHTML = `<span>${i + 1}.</span><span></span>`;
+      b.lastChild.textContent = c.metin;
+      b.onclick = () => {
+        foleyCal('secim', sesAcik, '../../../');
+        odakUygula(c.metin);
+        sahneCiz(oyun.sec(c.index));
+      };
+      secEl.append(b);
+    });
+    hotspotlariGuncelle(normalSecimler);
+    if (alSecim && kilitleSecim) surguKur(alSecim, kilitleSecim);
+  } catch {}
 }
 
 function ocakIziCiz() {
@@ -312,6 +359,7 @@ function delikAc(acik) {
         if (sesAcik) ortamSessizlik(1200);
         pixiOrnek?.korkuDarbesi(1.3, 320);
         sinemaSars($('gk-sol'));
+        haptik([25, 40, 35]);
         const defter = $('gk-defter');
         const tur = document.createElement('div');
         tur.className = 'gk-tur';
@@ -358,6 +406,7 @@ function emanetBarCiz(vakit, goster) {
         defter.append(tur);
         diegeticHudCiz();
         belgeAlaniCiz(vakit, true);
+        secimleriYenile(vakit);
       } else if (e.id === 'tuz') {
         foleyCal(belge.taklitMi ? 'darbe' : 'secim', sesAcik, '../../../');
         if (belge.taklitMi) {
@@ -576,6 +625,7 @@ function belgeAlaniCiz(vakit, goster) {
       oyun.story.variablesState['dikkat'] = kalan - 1;
       acilmisBelgeler.add(vakit);
       diegeticHudCiz();
+      secimleriYenile(vakit);
     }
     kutu.hidden = !kutu.hidden;
     acBtn.lastElementChild.textContent = kutu.hidden ? 'Aç ▾' : 'Kapat ▴';
@@ -701,7 +751,7 @@ function sahneCiz(adim) {
 
   const vakit = Number(oyun?.story?.variablesState?.['vakit']) || 1;
   const belgeVeri = vakitBelgesiAl(vakit);
-  const kapiSahnesiMi = Boolean(adim.secimler.find((c) => c.metin.includes('içeri al')));
+  const kapiSahnesiMi = Boolean(adim.secimler.find((c) => c.metin.includes('Sürgüyü çek')));
   kapidaTaklitVar = Boolean(kapiSahnesiMi && belgeVeri?.taklitMi && !adim.bitti);
   if (yeniKapi && belgeVeri && !adim.bitti && kapiSahnesiMi) {
     aktifKarakter = belgeVeri.karakter;
@@ -819,8 +869,8 @@ function sahneCiz(adim) {
     aksiyon.append(pngBtn);
     secEl.append(aksiyon);
   } else {
-    const alSecim = adim.secimler.find((c) => c.metin.includes('içeri al'));
-    const kilitleSecim = adim.secimler.find((c) => c.metin.includes('kilitle') || c.metin.includes('Kilitle'));
+    const alSecim = adim.secimler.find((c) => c.metin.includes('Sürgüyü çek'));
+    const kilitleSecim = adim.secimler.find((c) => c.metin.includes('Sürgüyü it'));
     const kapiMod = Boolean(alSecim && kilitleSecim);
     belgeAlaniCiz(vakit, kapiMod);
     emanetBarCiz(vakit, kapiMod);
@@ -844,6 +894,7 @@ function sahneCiz(adim) {
     });
 
     if (alSecim && kilitleSecim) surguKur(alSecim, kilitleSecim);
+    hotspotlariGuncelle(normalSecimler);
   }
 
   if (yeniAtmosfer && yeniAtmosfer !== sonAtmosfer) atmosferYenile(yeniAtmosfer);
@@ -877,6 +928,9 @@ async function baslat(ikinciGece = false) {
   oyun = await inkOykusuBaslat(GECE_KAPISI_INK, '../../../');
   oyun.story.variablesState['ikinci_gece'] = geceDagilim.ikinciGece;
   oyun.story.variablesState['yaniltici'] = geceDagilim.yaniltici.id;
+  oyun.story.variablesState['kapi2_kim'] = geceDagilim.kapi2;
+  oyun.story.variablesState['kapi3_kim'] = geceDagilim.kapi3;
+  oyun.story.variablesState['kapi4_kim'] = geceDagilim.kapi4;
   oyun.story.variablesState['selim_taklit'] = geceDagilim.selim;
   oyun.story.variablesState['zubeyde_taklit'] = geceDagilim.zubeyde;
   oyun.story.variablesState['bekir_taklit'] = geceDagilim.bekir;

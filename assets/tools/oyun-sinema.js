@@ -10,8 +10,11 @@ let sonMıriltiMs = 0;
 const SES_PROFILLERI = {
   selim:    { f: 245, q: 4.2, type: 'triangle', vol: 0.024, span: 46 },
   zubeyde:  { f: 162, q: 5.5, type: 'sine',     vol: 0.026, span: 5  },
+  dervis:   { f: 132, q: 3.8, type: 'sine',     vol: 0.024, span: 14 },
   bekir:    { f: 112, q: 2.8, type: 'sawtooth', vol: 0.018, span: 22 },
+  kenan:    { f: 218, q: 3.6, type: 'triangle', vol: 0.022, span: 38 },
   yusuf:    { f: 305, q: 4.5, type: 'triangle', vol: 0.022, span: 32 },
+  leyla:    { f: 278, q: 5.0, type: 'sine',     vol: 0.022, span: 24 },
   hanci:    { f: 126, q: 3.4, type: 'triangle', vol: 0.022, span: 18 },
   anlatici: { f: 188, q: 2.2, type: 'sine',     vol: 0.012, span: 16 },
 };
@@ -254,26 +257,30 @@ export function kapiRitmiCal(karakter = 'selim', taklitMi = false, acik = true) 
         src.stop(t0 + d + 0.32);
       } catch {}
     });
-  } else if (karakter === 'bekir') {
-    // Menteşeyi sarsan 2 ağır darbe
-    vur(0, 82, 0.13, 0.18);
-    vur(0.36, 74, 0.14, 0.2);
-  } else if (karakter === 'yusuf') {
-    // 3 notalı ince ıslık (taklitçiyse 3. nota mekanik detune kayar!)
-    const notalar = taklitMi ? [784, 659, 642] : [784, 659, 880];
+  } else if (karakter === 'dervis') {
+    // 3 ağır tahta asa vuruşu
+    [0, 0.34, 0.68].forEach((d) => vur(d, 152, 0.085, 0.08));
+  } else if (karakter === 'bekir' || karakter === 'kenan') {
+    // Menteşeyi sarsan ağır darbeler
+    vur(0, karakter === 'kenan' ? 98 : 82, 0.13, 0.16);
+    vur(karakter === 'kenan' ? 0.24 : 0.36, 74, 0.14, 0.2);
+  } else if (karakter === 'yusuf' || karakter === 'leyla') {
+    // 3 notalı ince ıslık / ninni (taklitçiyse 3. nota mekanik detune kayar!)
+    const base = karakter === 'leyla' ? [523, 494, 587] : [784, 659, 880];
+    const notalar = taklitMi ? [base[0], base[1], Math.round(base[1] * 0.96)] : base;
     notalar.forEach((f, i) => {
       try {
         const o = ctx.createOscillator();
         const g = ctx.createGain();
         o.type = 'sine';
-        o.frequency.setValueAtTime(f, t0 + i * 0.24);
-        if (taklitMi && i === 2) o.frequency.linearRampToValueAtTime(590, t0 + i * 0.24 + 0.22);
-        g.gain.setValueAtTime(0.0001, t0 + i * 0.24);
-        g.gain.linearRampToValueAtTime(0.032, t0 + i * 0.24 + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.24 + 0.21);
+        o.frequency.setValueAtTime(f, t0 + i * 0.26);
+        if (taklitMi && i === 2) o.frequency.linearRampToValueAtTime(f * 0.88, t0 + i * 0.26 + 0.24);
+        g.gain.setValueAtTime(0.0001, t0 + i * 0.26);
+        g.gain.linearRampToValueAtTime(0.03, t0 + i * 0.26 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.26 + 0.23);
         o.connect(g).connect(ctx.destination);
-        o.start(t0 + i * 0.24);
-        o.stop(t0 + i * 0.24 + 0.23);
+        o.start(t0 + i * 0.26);
+        o.stop(t0 + i * 0.26 + 0.25);
       } catch {}
     });
   } else {

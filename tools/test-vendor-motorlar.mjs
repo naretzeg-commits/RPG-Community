@@ -60,34 +60,39 @@ while (story.canContinue) devam.push(story.Continue().trim());
 assert.ok(devam.some((s) => s.includes('soğuk anahtarı')));
 assert.ok(devam.some((s) => s.includes('Güven: 1')));
 
-// 4. Gece Kapısı (inkjs) 6 rastgele gece, 2. Gece (Kayıp Hancı), Ocak Odası, 5 son ve 10 belge varyantı doğrulanır
-const { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, GECE_KOMBINASYONLARI, YANILTICI_ISARETLER, rastgeleGeceSec } = await import('../assets/tools/gece-kapisi-ink.js');
+// 4. Gece Kapısı (inkjs) 8 karakter, 48 gece havuzu, 16 belge, Ocak Odası, 2. Gece ve 5 son doğrulanır
+const { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, GECE_KOMBINASYONLARI, YANILTICI_ISARETLER, KARAKTER_META, rastgeleGeceSec } = await import('../assets/tools/gece-kapisi-ink.js');
 assert.equal(GECE_KOMBINASYONLARI.length, 6);
 assert.equal(YANILTICI_ISARETLER.length, 3);
-for (const v of [2, 3, 4, 5]) {
-  assert.ok(GECE_KAPISI_CAPRAZ[v]?.soru && GECE_KAPISI_CAPRAZ[v]?.insan && GECE_KAPISI_CAPRAZ[v]?.taklit, `Eksik çapraz sorgu: vakit ${v}`);
-}
-for (const v of [1, 2, 3, 4, 5]) {
-  assert.ok(GECE_KAPISI_BEKLEME[v]?.insan && GECE_KAPISI_BEKLEME[v]?.taklit, `Eksik bekleme tepkisi: vakit ${v}`);
-}
-for (const v of [1, 2, 3, 4, 5]) {
-  const b = GECE_KAPISI_BELGELER[v];
+const tumKarakterler = Object.keys(KARAKTER_META);
+assert.equal(tumKarakterler.length, 8);
+for (const k of tumKarakterler) {
+  const b = GECE_KAPISI_BELGELER[k];
   for (const mod of ['insan', 'taklit']) {
     const d = b?.[mod];
-    assert.ok(d && d.baslik && d.celiskiButon && d.celiskiSonuc, `Eksik belge: vakit ${v} (${mod})`);
-    assert.ok(d.satirlar.some((s) => s.celiski === true), `Çelişki/kanıt satırı yok: vakit ${v} (${mod})`);
+    assert.ok(d && d.baslik && d.celiskiButon && d.celiskiSonuc, `Eksik belge: ${k} (${mod})`);
+    assert.ok(d.satirlar.some((s) => s.celiski === true), `Çelişki/kanıt satırı yok: ${k} (${mod})`);
+  }
+  assert.ok(GECE_KAPISI_BEKLEME[k]?.insan && GECE_KAPISI_BEKLEME[k]?.taklit, `Eksik bekleme tepkisi: ${k}`);
+  assert.ok(fs.existsSync(`img/sahne/konusma/${KARAKTER_META[k].portre}.webp`), `Eksik portre: ${k}`);
+  if (k !== 'selim') {
+    assert.ok(GECE_KAPISI_CAPRAZ[k]?.soru && GECE_KAPISI_CAPRAZ[k]?.insan && GECE_KAPISI_CAPRAZ[k]?.taklit, `Eksik çapraz sorgu: ${k}`);
   }
 }
 const sinemaMod = await import('../assets/tools/oyun-sinema.js');
 assert.equal(typeof sinemaMod.konusmaSesCal, 'function');
 assert.equal(typeof sinemaMod.gerilimAyarla, 'function');
 assert.equal(typeof sinemaMod.kapiRitmiCal, 'function');
+assert.equal(typeof sinemaMod.surguSesiCal, 'function');
 
-function oynaGece(kararlar, { geceIndeks = 4, ikinciGece = false, ocaktaKov = null } = {}) {
+function oynaGece(kararlar, { geceIndeks = 4, ikinciGece = false, ocaktaKov = null, kadro = null } = {}) {
   const st = new inkjs.Compiler(GECE_KAPISI_INK).Compile();
-  const dag = rastgeleGeceSec(geceIndeks, ikinciGece, 0);
+  const dag = rastgeleGeceSec(geceIndeks, ikinciGece, 0, kadro);
   st.variablesState['ikinci_gece'] = dag.ikinciGece;
   st.variablesState['yaniltici'] = dag.yaniltici.id;
+  st.variablesState['kapi2_kim'] = dag.kapi2;
+  st.variablesState['kapi3_kim'] = dag.kapi3;
+  st.variablesState['kapi4_kim'] = dag.kapi4;
   st.variablesState['selim_taklit'] = dag.selim;
   st.variablesState['zubeyde_taklit'] = dag.zubeyde;
   st.variablesState['bekir_taklit'] = dag.bekir;
@@ -104,14 +109,13 @@ function oynaGece(kararlar, { geceIndeks = 4, ikinciGece = false, ocaktaKov = nu
   st.ChooseChoiceIndex(0); // ilk kapıya yaklaş
   ilerle();
   for (const al of kararlar) {
-    // Ocak Odası arası geldiyse kov veya nöbete dön
     const ocakDon = st.currentChoices.findIndex((c) => c.text.includes('nöbetine dön'));
     if (ocakDon >= 0) {
       const kovIdx = ocaktaKov ? st.currentChoices.findIndex((c) => c.text.includes(ocaktaKov)) : -1;
       st.ChooseChoiceIndex(kovIdx >= 0 ? kovIdx : ocakDon);
       ilerle();
     }
-    const idx = st.currentChoices.findIndex((c) => (al ? c.text.includes('içeri al') : c.text.includes('kilitle') || c.text.includes('Kilitle')));
+    const idx = st.currentChoices.findIndex((c) => (al ? c.text.includes('Sürgüyü çek') : c.text.includes('Sürgüyü it')));
     assert.ok(idx >= 0, 'Kapı kararı bulunamadı: ' + st.currentChoices.map((c) => c.text).join(' | '));
     st.ChooseChoiceIndex(idx);
     ilerle();
@@ -126,15 +130,19 @@ for (let i = 0; i < GECE_KOMBINASYONLARI.length; i++) {
   const kararlar = GECE_KOMBINASYONLARI[i].map((taklit) => !taklit);
   assert.equal(oynaGece(kararlar, { geceIndeks: i }), 'Şafak Tanığı', `Kombinasyon ${i} Şafak Tanığı vermeli`);
 }
-// Varsayılan dağılımda (Zübeyde + Yusuf taklitçi, indeks 4) tüm 4 son doğrulanır
-assert.equal(oynaGece([true, false, true, false], { geceIndeks: 4 }), 'Şafak Tanığı');
-assert.equal(oynaGece([false, false, false, false], { geceIndeks: 4 }), 'Boş Ocak');
-assert.equal(oynaGece([false, true, true, false], { geceIndeks: 4 }), 'Kanlı Eşik');
-assert.equal(oynaGece([false, true, false, false], { geceIndeks: 4 }), 'İçerideki Ses');
-// Ocak Odası: yanlışlıkla içeri alınan taklitçi Zübeyde'yi kovarak Şafak Tanığı kurtarılabilir!
-assert.equal(oynaGece([true, true, true, false], { geceIndeks: 4, ocaktaKov: 'Zübeyde' }), 'Şafak Tanığı');
-// 2. Gece: Kayıp Hancı (5 kapı) -> Geçidin Yeni Hancısı sonu
-assert.equal(oynaGece([true, false, true, false, false], { geceIndeks: 4, ikinciGece: true }), 'Geçidin Yeni Hancısı');
+// Klasik kadro 4 son + Ocak Odası kovma + 2. Gece 5. son
+const klasik = { kapi2: 'zubeyde', kapi3: 'bekir', kapi4: 'yusuf' };
+const yeniKadro = { kapi2: 'dervis', kapi3: 'kenan', kapi4: 'leyla' };
+assert.equal(oynaGece([true, false, true, false], { geceIndeks: 4, kadro: klasik }), 'Şafak Tanığı');
+assert.equal(oynaGece([false, false, false, false], { geceIndeks: 4, kadro: klasik }), 'Boş Ocak');
+assert.equal(oynaGece([false, true, true, false], { geceIndeks: 4, kadro: klasik }), 'Kanlı Eşik');
+assert.equal(oynaGece([false, true, false, false], { geceIndeks: 4, kadro: klasik }), 'İçerideki Ses');
+assert.equal(oynaGece([true, true, true, false], { geceIndeks: 4, kadro: klasik, ocaktaKov: 'Zübeyde' }), 'Şafak Tanığı');
+// Yeni 3 karakter (Derviş, Kenan, Leyla) uçtan uca + Ocak Odası Derviş kovma + 2. Gece
+assert.equal(oynaGece([true, false, true, false], { geceIndeks: 4, kadro: yeniKadro }), 'Şafak Tanığı');
+assert.equal(oynaGece([true, true, true, false], { geceIndeks: 4, kadro: yeniKadro, ocaktaKov: 'Derviş' }), 'Şafak Tanığı');
+assert.equal(oynaGece([false, true, true, false], { geceIndeks: 4, kadro: yeniKadro }), 'Kanlı Eşik');
+assert.equal(oynaGece([true, false, true, false, false], { geceIndeks: 4, ikinciGece: true, kadro: yeniKadro }), 'Geçidin Yeni Hancısı');
 
 // 5. Kenney CC0 foley ses dosyaları mevcut
 for (const ses of ['book_flip_2.ogg', 'book_close.ogg', 'creak_1.ogg', 'door_open_1.ogg', 'door_close_1.ogg']) {
