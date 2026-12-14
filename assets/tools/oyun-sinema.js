@@ -1,12 +1,62 @@
-// Sinematik Oyun Modu (100dvh tam kadraj) + WebAudio sürekli ortam sesi & mikro foley.
+import { createBabble } from '../vendor/babble.min.mjs';
+
+// Sinematik Oyun Modu (100dvh tam kadraj) + WebAudio sürekli ortam sesi & açık kaynak @gitchad/babble mırıldanma.
 let ortamCtx = null;
 let ortamDugum = null;
 let ortamKayit = null;
 let gerilimDugum = null;
+let babbleOrnek = null;
 let citirtiZaman = 0;
 let ortamTur = null;
 let ortamIstenen = false;
 let sonMıriltiMs = 0;
+
+const BABBLE_PROFILLERI = {
+  selim:    { pitch: 1.08, formant: 1.04, intonation: 1.45, speed: 1.65, volume: 0.24, softness: 0.65 },
+  zubeyde:  { pitch: 0.86, formant: 0.92, intonation: 0.35, speed: 1.18, volume: 0.24, softness: 0.82 },
+  dervis:   { pitch: 0.72, formant: 0.82, intonation: 0.55, speed: 1.05, volume: 0.25, softness: 0.86 },
+  bekir:    { pitch: 0.64, formant: 0.78, intonation: 1.20, speed: 1.38, volume: 0.26, softness: 0.48 },
+  kenan:    { pitch: 1.02, formant: 1.00, intonation: 1.55, speed: 1.72, volume: 0.24, softness: 0.60 },
+  yusuf:    { pitch: 1.52, formant: 1.28, intonation: 1.35, speed: 1.48, volume: 0.22, softness: 0.78 },
+  leyla:    { pitch: 1.34, formant: 1.18, intonation: 1.15, speed: 1.22, volume: 0.22, softness: 0.88 },
+  hanci:    { pitch: 0.68, formant: 0.80, intonation: 0.85, speed: 1.14, volume: 0.26, softness: 0.62 },
+  anlatici: { pitch: 0.92, formant: 0.96, intonation: 0.45, speed: 1.55, volume: 0.13, softness: 0.92 },
+};
+
+function babbleAl() {
+  if (typeof window === 'undefined') return null;
+  if (!babbleOrnek) {
+    const ctx = sesAc();
+    babbleOrnek = ctx ? createBabble({ context: ctx }) : createBabble();
+  }
+  return babbleOrnek;
+}
+
+export function miriltiDurdur() {
+  try { babbleOrnek?.stop(); } catch {}
+}
+
+// Açık kaynak @gitchad/babble (MIT) ile organik formant karakter mırıldanması
+export function miriltiKonus(karakter = 'anlatici', metin = '', acik = true, bozuk = false) {
+  if (!acik || document.hidden || !metin) return;
+  const b = babbleAl();
+  if (!b) return;
+  const temel = BABBLE_PROFILLERI[karakter] || BABBLE_PROFILLERI.anlatici;
+  const temiz = String(metin)
+    .replace(/~~[^~]+~~/g, '')
+    .replace(/[""«»]/g, '')
+    .trim()
+    .slice(0, 140);
+  if (!temiz) return;
+  try {
+    b.stop();
+    b.speak(temiz, {
+      ...temel,
+      formant: bozuk ? Number((temel.formant * 0.88).toFixed(2)) : temel.formant,
+      intonation: bozuk ? 0.12 : temel.intonation,
+    });
+  } catch {}
+}
 
 const SES_PROFILLERI = {
   selim:    { f: 245, q: 4.2, type: 'triangle', vol: 0.024, span: 46 },
@@ -47,6 +97,7 @@ function kahveGurultuTamponu(ctx, saniye = 4) {
 export function ortamDurdur() {
   clearTimeout(citirtiZaman);
   citirtiZaman = 0;
+  miriltiDurdur();
   if (ortamKayit) {
     try { ortamKayit.pause(); ortamKayit.currentTime = 0; } catch {}
     ortamKayit = null;

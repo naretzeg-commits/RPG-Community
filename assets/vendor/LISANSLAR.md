@@ -20,3 +20,5 @@ Bu klasördeki (`assets/vendor/`) ve `img/sahne/game-icons.svg` dosyasındaki a�
    - Gerçek kaydedilmiş kapı, gıcırtı ve parşömen/kitap foley sesleri (`assets/tools/oyun-sinema.js`).
 9. **Ambient Sounds CC0 Field Recordings** (`assets/audio/ambient_wind.ogg`, `ambient_fire.ogg`) — **CC0 1.0 Universal (Public Domain)** · https://github.com/Muges/ambientsounds (wind: *felix.blume*, fireplace: *inchadney*)
    - Kırpılmış 14 saniyelik gerçek rüzgâr ve ocak çıtırtısı ortam döngüleri (`assets/tools/oyun-sinema.js`).
+10. **@gitchad/babble v0.1.0** (`assets/vendor/babble.min.mjs`) — **MIT License** · https://github.com/git-chad/babble
+   - Sıfır bağımlılıklı, noktalama duyarlı açık kaynak WebAudio formant karakter mırıldanma sentezleyicisi (`assets/tools/oyun-sinema.js`).

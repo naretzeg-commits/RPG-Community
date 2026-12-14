@@ -1,8 +1,8 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=5';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=6';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, konusmaSesCal, gerilimAyarla, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars } from './oyun-sinema.js';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars } from './oyun-sinema.js';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -576,6 +576,9 @@ function metinNode(satir) {
 }
 
 function ritimliYaz(p, tamMetin, karakter = 'anlatici', bozuk = false) {
+  if (tamMetin.trim().startsWith('"') || karakter !== 'anlatici') {
+    miriltiKonus(karakter, tamMetin, sesAcik, bozuk);
+  }
   if (azHareket() || tamMetin.includes('~~')) {
     const node = metinNode(tamMetin);
     if (p.className) node.className = p.className;
@@ -588,15 +591,19 @@ function ritimliYaz(p, tamMetin, karakter = 'anlatici', bozuk = false) {
     if (bitti) return;
     bitti = true;
     p.textContent = tamMetin;
+    miriltiDurdur();
   };
   aktifYazici = tamamla;
   const adim = () => {
     if (bitti) return;
     i += 2;
-    if (i >= tamMetin.length) { tamamla(); return; }
+    if (i >= tamMetin.length) {
+      bitti = true;
+      p.textContent = tamMetin;
+      return;
+    }
     p.textContent = tamMetin.slice(0, i);
     const sonKarakter = tamMetin[i - 1];
-    konusmaSesCal(karakter, sonKarakter, sesAcik, bozuk);
     const gecikme = (sonKarakter === '.' || sonKarakter === '—' || sonKarakter === '…') ? 160 : 20;
     setTimeout(adim, gecikme);
   };
@@ -1060,12 +1067,85 @@ async function baslat(ikinciGece = false) {
   await atmosferYenile('mesale');
 }
 
-// 3. Mod: Bitmeyen Tipi (Endless Survival — 8 karakter havuzu, her 3 vakitte +1 emanet, kişisel rekor)
+// 3. Mod: Bitmeyen Tipi — tekrar etmeyen zengin havuz (karakter bazlı giriş + 4'er inceleme varyantı)
+const sonSecilenMetin = new Map();
+function havuzdanSec(anahtar, liste) {
+  if (!liste?.length) return '';
+  const onceki = sonSecilenMetin.get(anahtar);
+  const adaylar = liste.length > 1 ? liste.filter((x) => x !== onceki) : liste;
+  const secilen = adaylar[Math.floor(Math.random() * adaylar.length)];
+  sonSecilenMetin.set(anahtar, secilen);
+  return secilen;
+}
+
+const SONSUZ_GIRISLER = {
+  selim:   { insan: ['"Kervan dağıldı, defter ıslanmadan içeri girmem gerek!"', '"Ellerim tutmuyor, lonca kesem buz kesti — aç şu sürgüyü!"'], taklit: ['"İçerisi ne kadar sıcak kokuyor... Sürgüyü çek, defterimi getirdim."', '"Beni tanımadın mı? Kâtip Selim... Kapıyı aç, ayaz dinmiyor."'] },
+  zubeyde: { insan: ['"Evladım, üst yaylada doğumdan döndüm, dizlerim tutmuyor..."', '"Bir tas sıcak su yeter, karın içinde iki saat yürüdüm..."'], taklit: ['"Evladım... Sürgüyü çek, ocak başında oturacak yerim hâlâ sıcak."', '"Kapının arkasında nefesini duyuyorum. Aç da biraz soluklanayım."'] },
+  dervis:  { insan: ['"Gözüm görmez bekçi, tipi yolu sildi — bir köşede ısınayım."', '"Asam buza saplandı, elimi hissetmiyorum. Allah rızası için aç."'], taklit: ['"Kandilinin rengini buradan görüyorum bekçi... Sürgüyü sağa çek."', '"Gözüm kapalı ama içeride kaç kişi olduğunu biliyorum. Aç kapıyı."'] },
+  bekir:   { insan: ['"Aç! İki ayaklı şeyler peşimde, tüfeğimde tek fişek kaldı!"', '"Kolum parçalandı, kanım donmadan içeri girmem gerek!"'], taklit: ['"Silahım omzumda, korkma. Sadece sürgüyü aç, birlikte bekleyelim."', '"Dışarıda kimse yok dediler ama ben geldim. Aç şu tahtayı."'] },
+  kenan:   { insan: ['"Beylik postası! Atım uçuruma kaydı, donuyorum!"', '"Mektup elimden düşmeden içeri almazsan ikimiz de biteriz!"'], taklit: ['"Sana bir mektup getirdim... Üstünde kendi adın yazıyor, aç."', '"Atım hiç yorulmadı, ben de üşümedim. Sürgüyü çekmen yeter."'] },
+  yusuf:   { insan: ['"Usta! Tuz çuvalıyla köprüde mahsur kaldım, parmaklarım morardı!"', '"Dışarıda biri benim sesimle ıslık çalıyor, ne olur içeri al!"'], taklit: ['"Usta... Odunlukta kaldım. ~~Kapıyı~~ Sürgüyü açar mısın?"', '"Üç notalı ıslığımı duydun, değil mi? İçeri girip ocağı yakayım."'] },
+  leyla:   { insan: ['"Düğün arabamız devrildi, duvağım buz tuttu — donuyorum!"', '"Kimseyi bulamadım, ayaklarımı hissetmiyorum, ne olur aç!"'], taklit: ['"Beni kırk yıl önce burada unuttular... İçerisi hâlâ sıcak mı?"', '"Ninnimi duydun mu? Sürgüyü aç, düğün yarım kalmasın."'] },
+  hanci:   { insan: ['"Evlat, odunluk kirişi çöktü! Zor çıktım, aç da ocağa varayım!"', '"Kendi hanımın kapısında donacağım, sürgüyü çek evlat!"'], taklit: ['"Kendi hanımı bana mı kilitleyeceksin? Sürgüyü sağa çek."', '"Odunluktan döndüm... Ama içerideki ses benimkiyle aynı değil."'] },
+};
+
 const SONSUZ_IPUCLARI = {
-  goz:   { insan: 'Göz bebekleri kandil alevinde hızla küçüldü; göz akları rüzgârdan kıpkırmızı ve yaşlı.', taklit: 'Göz bebekleri ışığa hiç tepki vermedi — iki kara kuyu gibi sabit bakıyor, bir kez bile kırpmadı.' },
-  el:    { insan: 'Parmakları soğuktan morarmış, titriyor; tırnak dipleri çatlak.', taklit: 'Eldivensiz ama parmakları mermer gibi soluk, tek bir morarma ya da titreme yok.' },
-  nefes: { insan: 'Her nefesinde ağzından yoğun beyaz buhar çıkıyor, dişleri birbirine vuruyor.', taklit: 'Kusursuz konuşuyor ama ayazda dudaklarından tek bir damla buğu çıkmıyor.' },
-  golge: { insan: 'Kandil aleviyle birebir oynayan tek bir insan gölgesi; çizmelerinde eriyen kar var.', taklit: 'Gölgesi kandile geç tepki verdi ve omuz hizası kendisinden bir karış uzun düştü.' },
+  goz: {
+    insan: [
+      'Göz bebekleri kandil alevinde hızla küçüldü; göz akları rüzgârdan kıpkırmızı ve yaşlı.',
+      'Işığı yaklaştırınca gözlerini kısıp elini yüzüne siper etti, kirpiklerinde kırağı eriyor.',
+      'Korkuyla arkasına dönüp karanlığı yokladı; göz kapakları soğuktan titriyor.',
+      'Gözlerinin kenarında donmuş yaş izi var; bakışları telaşlı ama tamamen canlı.',
+    ],
+    taklit: [
+      'Göz bebekleri ışığa hiç tepki vermedi — iki kara kuyu gibi sabit bakıyor, bir kez bile kırpmadı.',
+      'Kandili sağa sola oynattın ama göz kapakları taş gibi hareketsiz kaldı.',
+      'Gözünün akında soluk, donuk bir zar parladı; ışığı yansıtmak yerine içine çekiyor.',
+      'Gülümsemeye çalışırken gözleri hiç değişmedi — iki cam bilye gibi boş bakıyor.',
+    ],
+  },
+  el: {
+    insan: [
+      'Parmakları soğuktan morarmış, istemsizce titriyor; tırnak dipleri çatlak.',
+      'Avuç içleri soğuktan şişmiş ve kızarmış, eldiveninin dikişleri kardan ıslanmış.',
+      'Ellerini ağzına götürüp ısıtmaya çalışıyor; eklemleri kıpkırmızı.',
+      'Parmak uçları ayazdan çatlamış, bileğinde taze çizik ve kan pıhtısı var.',
+    ],
+    taklit: [
+      'Eldivensiz ama parmakları mermer gibi soluk, tek bir morarma ya da titreme yok.',
+      'Parmak boğumları olması gerekenden hafifçe uzun; teni balmumu gibi pürüzsüz.',
+      'Tırnakları tertemiz ve kuru — sanki fırtınanın içinden hiç geçmemiş.',
+      'Eli kapı pervazında taş gibi sabit duruyor; ayazda tek bir damar bile büzüşmemiş.',
+    ],
+  },
+  nefes: {
+    insan: [
+      'Her nefesinde ağzından yoğun beyaz buhar çıkıyor, dişleri birbirine vuruyor.',
+      'Hırıltılı, kesik kesik soluyor; öksürürken sıcak buhar yüzüne çarpıyor.',
+      'Körük gibi nefes alıp veriyor, soğuk havada kalın beyaz buğu bulutu yükseliyor.',
+      'Burnunu çekip titrek bir nefes verdi; yakasının üstünde eriyen buhar izi var.',
+    ],
+    taklit: [
+      'Kusursuz konuşuyor ama ayazda dudaklarından tek bir damla buğu çıkmıyor.',
+      'Konuşurken göğsü hiç inip kalkmıyor — ses sanki boğazından değil, aralıktan geliyor.',
+      'Sesi bir cümle içinde iki ayrı perdede kırıldı; nefesi tamamen soğuk ve sessiz.',
+      'Kelimeleri pürüzsüz diziyor ama ciğerinden tek bir nefes hışırtısı duyulmuyor.',
+    ],
+  },
+  golge: {
+    insan: [
+      'Kandil aleviyle birebir oynayan tek bir insan gölgesi; çizmelerinde eriyen kar var.',
+      'Eşikte ıslak çizme izi ve arkasında karda uzanan düzensiz ayak izleri görünüyor.',
+      'Paltosunun eteği dizine kadar donmuş karla ağırlaşmış; gölgesi normal düşüyor.',
+      'Kandili kaydırdığında gölgesi anında aynı yöne döndü, eşikte eriyen kar suyu birikmiş.',
+    ],
+    taklit: [
+      'Gölgesi kandile geç tepki verdi ve omuz hizası kendisinden bir karış uzun düştü.',
+      'Çizmelerinin altı kupkuru; arkasındaki karda tek bir ayak izi bile uzanmıyor.',
+      'Kandilin ışığında gölgesi eşikte ikiye bölünüyor — arkada tavanı aşan ince bir karaltı.',
+      'Gölgesi pervaza doğru ters uzuyor — sanki ışık onun arkasından vuruyor.',
+    ],
+  },
 };
 
 function sonsuzSecimleriCiz() {
@@ -1113,7 +1193,10 @@ function sonsuzIncele(id, metin) {
   const tur = document.createElement('div');
   tur.className = 'gk-tur';
   const p = document.createElement('p');
-  const sonuc = sonsuzDurum.taklit ? SONSUZ_IPUCLARI[id].taklit : SONSUZ_IPUCLARI[id].insan;
+  const sonuc = havuzdanSec(
+    `${id}_${sonsuzDurum.taklit ? 't' : 'i'}`,
+    sonsuzDurum.taklit ? SONSUZ_IPUCLARI[id].taklit : SONSUZ_IPUCLARI[id].insan
+  );
   tur.append(p);
   defter.append(tur);
   ritimliYaz(p, sonuc, 'anlatici', false);
@@ -1179,9 +1262,8 @@ function sonsuzTurAc() {
   tur.className = 'gk-tur';
   const p = document.createElement('p');
   p.className = `tip-${kar}`;
-  const giris = s.taklit
-    ? `"Dışarıda tipi hiç dinmiyor... Sürgüyü çek, sadece biraz ısınacağım."`
-    : `"Donuyorum! Geçitte hiçbir yer kalmadı, ne olur sürgüyü aç!"`;
+  const girisHavuz = SONSUZ_GIRISLER[kar]?.[s.taklit ? 'taklit' : 'insan'] || ['"Sürgüyü aç..."'];
+  const giris = havuzdanSec(`giris_${kar}_${s.taklit ? 't' : 'i'}`, girisHavuz);
   tur.append(p);
   defter.append(tur);
   ritimliYaz(p, giris, kar, s.taklit);

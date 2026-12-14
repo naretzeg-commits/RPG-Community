@@ -85,6 +85,8 @@ assert.equal(typeof sinemaMod.gerilimAyarla, 'function');
 assert.equal(typeof sinemaMod.kapiRitmiCal, 'function');
 assert.equal(typeof sinemaMod.surguSesiCal, 'function');
 assert.equal(typeof sinemaMod.kibritSesiCal, 'function');
+assert.equal(typeof sinemaMod.miriltiKonus, 'function');
+assert.ok(fs.existsSync('assets/vendor/babble.min.mjs'), 'Eksik @gitchad/babble vendor paketi');
 
 function oynaGece(kararlar, { geceIndeks = 4, ikinciGece = false, ocaktaKov = null, kadro = null } = {}) {
   const st = new inkjs.Compiler(GECE_KAPISI_INK).Compile();

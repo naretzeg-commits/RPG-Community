@@ -136,13 +136,13 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
   ~ b_goz = true
   #FOLEY:secim
   {yaniltici == "goz":
-    Rüzgâr gözlerini kırpmasını engelliyor, akları donuk parlıyor — bu ayazda insan gözü de böyle kuruyabilir. Tek başına emin olamıyorsun.
+    {~ Rüzgâr gözlerini kırpmasını engelliyor, akları donuk parlıyor — bu ayazda insan gözü de böyle kuruyabilir. | Tipi gözlerine vurduğu için bebekleri net seçilemiyor — tek başına gözden emin olamıyorsun. | Soğuktan gözleri sabit görünüyor ama bu ayazda canlı göz de donuklaşır. }
   - else:
     {selim_taklit:
-      Kandili kaldırdığında göz bebekleri hiç küçülmedi. İki siyah cam bilye gibi alevi yutuyor; bir kez bile kırpmadı.
+      {~ Kandili kaldırdığında göz bebekleri hiç küçülmedi. İki siyah cam bilye gibi alevi yutuyor; bir kez bile kırpmadı. | Işık yüzüne vurdu ama göz bebekleri milim oynamadı; bakışları bomboş bir karanlık gibi. }
       #SES:ESKİ BİLGİ [Başarılı]: Işıktan kaçmayan göz canlı bir bedene ait değildir.
     - else:
-      Göz bebekleri kandilin alevini görünce hızla küçüldü. Göz akları rüzgârdan kıpkırmızı ve yaşlı.
+      {~ Göz bebekleri kandilin alevini görünce hızla küçüldü. Göz akları rüzgârdan kıpkırmızı ve yaşlı. | Işığı yaklaştırınca gözlerini kısıp başını çevirdi; kirpiklerinde eriyen kırağı damlaları var. }
       #SES:ESKİ BİLGİ [Başarılı]: Işığa tepki veren göz ve rüzgâr yaşı... Canlı bir bedene ait.
     }
   }
@@ -164,13 +164,13 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
   ~ b_nefes = true
   #FOLEY:secim
   {yaniltici == "nefes":
-    Ağzından ince bir buhar yükseliyor — ama bu gece soğuk buharı taklit edenler var. Kesin konuşamıyorsun.
+    {~ Ağzından ince bir buhar yükseliyor — ama bu gece soğuk buharı taklit edenler var. Kesin konuşamıyorsun. | Aralıkta hafif bir buğu belirdi ama bu gece nefes tek başına güvenilir değil. }
   - else:
     {selim_taklit:
-      Hızlı hızlı yalvarıyor, omuzları titriyor — ama soğuk havada dudaklarından tek bir damla beyaz buğu çıkmıyor.
+      {~ Hızlı hızlı yalvarıyor, omuzları titriyor — ama soğuk havada dudaklarından tek bir damla beyaz buğu çıkmıyor. | Kelimeleri peş peşe sıralıyor ama bu ayazda ağzından hiç buhar yükselmiyor. }
       #SES:ESKİ BİLGİ [Başarılı]: Sıcak olmayan ciğer buğu vermez.
     - else:
-      Her sözünde ağzından yoğun beyaz buğu çıkıyor; dişleri istemsizce birbirine vuruyor.
+      {~ Her sözünde ağzından yoğun beyaz buğu çıkıyor; dişleri istemsizce birbirine vuruyor. | Kesik kesik soluyarak konuşuyor, her nefeste yüzüne kalın beyaz buhar vuruyor. }
       #SES:VİCDAN [Başarılı]: Yalan söylüyor olabilir ama gerçekten donuyor.
     }
   }
@@ -302,10 +302,10 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
     Dudaklarından hafif, kesik bir buğu süzülüyor — ama bu gece buğu tek başına güvenilir değil.
   - else:
     {zubeyde_taklit:
-      Kusursuz, pürüzsüz bir sesle konuşuyor. Ama soğuk havada dudaklarından tek bir damla buğu çıkmıyor.
+      {~ Kusursuz, pürüzsüz bir sesle konuşuyor. Ama soğuk havada dudaklarından tek bir damla buğu çıkmıyor. | Sesi sakin ve ölçülü, fakat bu ayazda ağzından hiç buhar çıkmıyor. }
       #SES:ESKİ BİLGİ [Başarılı]: Sıcak olmayan ciğer buğu vermez.
     - else:
-      Hırıltılı, kesik kesik nefes alıyor; her öksürüğünde beyaz buhar yüzüne çarpıyor.
+      {~ Hırıltılı, kesik kesik nefes alıyor; her öksürüğünde beyaz buhar yüzüne çarpıyor. | Göğsü ağır ağır inip kalkıyor, her solukta kalın beyaz bir buğu dağılıyor. }
     }
   }
   -> kapi_2_secim
@@ -483,9 +483,9 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
     Ağzından kısa beyaz bir buhar çıkıyor — ama bu gece nefes buğusu tek başına yanıltıcı olabilir.
   - else:
     {bekir_taklit:
-      Bağırıyor ama göğsü neredeyse hiç inip kalkmıyor; dudaklarından soğuğa karışan hiçbir buhar yok.
+      {~ Bağırıyor ama göğsü neredeyse hiç inip kalkmıyor; dudaklarından soğuğa karışan hiçbir buhar yok. | Yüksek sesle konuşuyor ama ayazda tek bir damla buğu vermiyor. }
     - else:
-      Körük gibi soluyor; her nefesinde beyaz buhar yüzüne çarpıyor.
+      {~ Körük gibi soluyor; her nefesinde beyaz buhar yüzüne çarpıyor. | Hızlı hızlı soluklanıyor, ağzından çıkan sıcak buhar karanlıkta parlıyor. }
     }
   }
   -> kapi_3_secim
