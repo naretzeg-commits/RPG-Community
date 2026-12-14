@@ -65,7 +65,7 @@ function zarSesiCal(kritik = false) {
 }
 $('io-ses-btn')?.addEventListener('click', () => {
   sesAcik = !sesAcik;
-  $('io-ses-btn').textContent = sesAcik ? 'Zar sesi: Açık' : 'Zar sesi: Kapalı';
+  $('io-ses-btn').textContent = sesAcik ? 'Ses: Açık' : 'Ses: Kapalı';
   $('io-ses-btn').setAttribute('aria-pressed', sesAcik ? 'true' : 'false');
 });
 

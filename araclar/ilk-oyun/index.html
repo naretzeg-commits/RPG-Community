@@ -73,7 +73,9 @@
 <main id="top">
   <style>
     .vn-sen-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:var(--s-4)}
-    .vn-sen-kart{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:92px;padding:10px 12px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#121216;color:#fff;text-align:left;cursor:pointer;transition:border-color .16s ease}
+    .vn-sen-kart{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:92px;padding:10px 12px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#121216;color:#fff;text-align:left;text-decoration:none;cursor:pointer;transition:border-color .16s ease}
+    .io-ses-ikon{background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:5px 10px;color:var(--muted,#a6a29d);font:500 12px/1.2 var(--font-mono,monospace);cursor:pointer;transition:border-color .15s,color .15s}
+    .io-ses-ikon:hover{border-color:rgba(200,168,114,.55);color:#ede3d2}
     .vn-sen-kart:hover{border-color:rgba(255,255,255,.45)}
     .vn-sen-kart.secili{border-color:var(--p-accent);box-shadow:0 0 0 1px var(--p-accent)}
     .vn-sen-kart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52;transition:opacity .2s ease}
@@ -143,16 +145,13 @@
           <p class="t-small" style="margin:0 0 4px;"><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../frp-nedir/">FRP Nedir?</a></p>
           <h1 id="h">FRP Dene</h1>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <a class="btn btn--primary" href="./gece-kapisi/" style="background:#7a2226;border-color:#c8a872;">Yeni: Gece Kapısı (inkjs · WebGL) →</a>
-          <button type="button" class="btn btn--secondary" id="io-sinema-btn" aria-pressed="false">⛶ Sinematik Oyun Modu</button>
-          <button type="button" class="btn btn--secondary" id="io-ses-btn" aria-pressed="true">Ses: Açık</button>
-        </div>
+        <button type="button" class="io-ses-ikon" id="io-ses-btn" aria-pressed="true">Ses: Açık</button>
       </div>
 
       <div id="io-panel-hazir">
         <p class="t-small muted" id="io-ilerleme" style="margin:0 0 10px;" aria-live="polite"></p>
         <div class="vn-sen-grid" id="io-senaryo-bar" role="group" aria-label="Senaryo seçimi">
+          <a class="vn-sen-kart" href="./gece-kapisi/"><img src="../../img/sahne/konusma/85.webp" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">Eşik · Sorgu</span><span class="vn-sen-kart__ad">Gece Kapısı</span></span></a>
           <button type="button" class="vn-sen-kart secili" data-senaryo="kis-hani"><img src="../../img/sahne/masa/ocak.webp" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Korku</span><span class="vn-sen-kart__ad">Kış Gecesi Hanı</span></span></button>
           <button type="button" class="vn-sen-kart" data-senaryo="kayip-muhur"><img src="../../img/sahne/masa/lonca.webp" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Gizem</span><span class="vn-sen-kart__ad">Kayıp Mühür</span></span></button>
           <button type="button" class="vn-sen-kart" data-senaryo="kizkalesi"><img src="../../img/sahne/kizkalesi.jpg" alt="" width="320" height="180" loading="eager"><span class="vn-sen-kart__ic"><span class="vn-sen-kart__sis">D&amp;D 5e · Efsane</span><span class="vn-sen-kart__ad">Kızkalesi'nin Sisi</span></span></button>
@@ -253,7 +252,7 @@ function zarSesiCal(kritik = false) {
 }
 $('io-ses-btn')?.addEventListener('click', () => {
   sesAcik = !sesAcik;
-  $('io-ses-btn').textContent = sesAcik ? 'Zar sesi: Açık' : 'Zar sesi: Kapalı';
+  $('io-ses-btn').textContent = sesAcik ? 'Ses: Açık' : 'Ses: Kapalı';
   $('io-ses-btn').setAttribute('aria-pressed', sesAcik ? 'true' : 'false');
 });
 
