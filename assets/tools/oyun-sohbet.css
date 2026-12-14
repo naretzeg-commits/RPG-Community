@@ -72,6 +72,10 @@
 .oyun-sohbet button:enabled:hover {color:white;background:#7424358c;border-color:#ffc47a}
 .oyun-sohbet button:disabled {opacity:.65;cursor:not-allowed}
 .oyun-sohbet :focus-visible,.sohbet-davet:focus-visible {outline:2px solid #ffdc96;outline-offset:2px}
+@media (max-width:639px) {
+  .sohbet-davet {min-width:44px;min-height:44px;justify-content:center}
+  .sohbet-davet i {width:36px;height:36px}
+}
 @media (max-width:620px) {
   .sohbet-ic {display:flex;flex-direction:column}
   .sohbet-ic::before {background:linear-gradient(#0f091250,#130f17 40%),var(--yer) center/cover}

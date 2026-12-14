@@ -193,7 +193,8 @@ function sohbetAc(id, davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
     const m = muhur || oyun.hatira;
     iz.hidden = !m || karar || inceliyor;
     if (iz.hidden) return;
-    iz.disabled = Boolean(muhur && (!sorulan.has(7) || oyun.kazanildi));
+    const toplamSoru = (replik.length - 3) / 2;
+    iz.disabled = Boolean(muhur && (sorulan.size < toplamSoru || oyun.kazanildi));
     iz.classList.toggle('iz-alindi', Boolean(oyun.kazanildi));
     const etiket = oyun.hatira ? m.ad + ' · Göster' : oyun.kazanildi ? 'Mühür açıldı'
       : iz.disabled ? 'Sır mührü · ' + sorulan.size + '/3' : 'Mührü aç';
@@ -342,7 +343,7 @@ function sohbetAc(id, davet, replik, soz, sorulan, fon, secimler, muhur, oyun) {
     if (ic.hidden) return;
     if (e.repeat) { if ([' ', 'Enter'].includes(e.key)) e.preventDefault(); return; }
     if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
-    if (e.key.toLowerCase() === 'i' && nesne.isConnected && !nesne.hidden) { e.preventDefault(); nesne.click(); }
+    if ((e.code === 'KeyI' || e.key.toLowerCase() === 'i') && nesne.isConnected && !nesne.hidden) { e.preventDefault(); nesne.click(); }
     else if (e.key === ' ' && yazi) { e.preventDefault(); bitir(); }
     else if (/^[1-4]$/.test(e.key)) {
       e.preventDefault();

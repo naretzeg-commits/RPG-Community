@@ -205,6 +205,10 @@ export function fenerAc(pencere, dugme, pul) {
     aydinlat(...konum[sayi]);
     izler[sayi].classList.add('sicak');
     izler[sayi].focus({preventScroll:true});
+    yazi.replaceChildren();
+    const bas = document.createElement('b');
+    bas.textContent = sayi + '/' + adet + '  ·  İpucu';
+    yazi.append(bas, document.createTextNode('Fener ' + (sayi + 1) + '. ize çevrildi — parıltıya tıkla veya Enter’a bas.'));
   };
   mod.onclick = () => {
     const kapali = saha.classList.toggle('fener-kapali');
