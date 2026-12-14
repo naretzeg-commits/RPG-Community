@@ -110,7 +110,9 @@
     .kk-diger__menu{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding:10px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line,rgba(255,255,255,.12))}
     .kk-eylem-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
     .kk-eylem-bar .btn--primary{height:36px;padding:0 16px;font-size:13px;min-height:36px}
-    .kk-arac-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.16));background:rgba(255,255,255,.04);color:var(--ink,#f6f4f0);font:600 12.5px/1 var(--f-sans,sans-serif);cursor:pointer;text-decoration:none;white-space:nowrap;transition:border-color .15s,background .15s}
+    .kk-arac-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.16));background:var(--p-surface,#1a1a1a);color:var(--ink,#f6f4f0);font:600 12.5px/1 var(--f-sans,sans-serif);cursor:pointer;text-decoration:none;white-space:nowrap;transition:border-color .15s,background .15s}
+    select,option,optgroup{background-color:var(--p-surface,#1a1a1a);color:var(--p-ink,#f1efec)}
+    html.acik-tema select,html.acik-tema option,html.acik-tema optgroup{background-color:#fff;color:#101010}
     .kk-arac-btn:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.09)}
     .kk-arac-btn[aria-pressed="true"]{border-color:var(--p-accent,#e4002b);background:rgba(228,0,43,.14)}
     html.acik-tema .kk-arac-btn{background:#fff;border-color:rgba(0,0,0,.16);color:#141414}
@@ -218,6 +220,7 @@
       <div class="grid grid--top">
         <div class="span-5 prose">
           <nav class="kk-crumb" aria-label="Araç gezintisi"><a href="../">← Tüm araçlar</a><span>·</span><a href="../siniflar/">12 Temel Sınıf</a><span>·</span><a href="../buyuler/">144 Büyü</a><span>·</span><a href="../seviye/">Seviye atlama</a></nav>
+          <nav class="kk-crumb" aria-label="Diğer sistem karakter oluşturucuları" style="margin:-4px 0 12px;"><span>Sistemler:</span><b style="color:var(--p-ink);">D&amp;D 5e</b><span>·</span><a href="../dehlizler/">Dehlizler &amp; Devler (TR)</a><span>·</span><a href="../cairn/">Cairn (OSR)</a><span>·</span><a href="../fate/">Fate Condensed</a></nav>
           <h1 id="h" style="font-size:clamp(26px,3vw,36px);line-height:1.12;margin:0 0 8px;">D&amp;D 5e karakter oluşturucu</h1>
           <p class="t-lead" style="margin:0 0 10px;">Irk, sınıf, geçmiş ve puanlarını seç; parşömen karakter kâğıdın anında hesaplansın.</p>
           <p class="kk-srd-not">Açık lisanslı <b>SRD 5.1/5.2 (CC BY 4.0)</b> çekirdek kuralları + 10 hazır geçmiş + 6 özgün Anadolu alt sınıfı. Telifli ek kaynak kitaplar lisans gereği kapsam dışındadır.</p>

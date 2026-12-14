@@ -1423,3 +1423,17 @@ footer.closing:not(:has(.closing__cta)) > .wrap { height: auto; display: block; 
   table { border-collapse: collapse; width: 100%; }
   th, td { border: 1px solid #999 !important; padding: 4pt 6pt !important; color: #111 !important; background: #fff !important; }
 }
+
+/* Windows/Chromium koyu tema <select>/<option> okunabilirlik düzeltmesi */
+html { color-scheme: dark; }
+html.acik-tema { color-scheme: light; }
+select, option, optgroup {
+  background-color: var(--p-surface, #1a1a1a);
+  color: var(--p-ink, #f1efec);
+}
+html.acik-tema select,
+html.acik-tema option,
+html.acik-tema optgroup {
+  background-color: #ffffff;
+  color: #101010;
+}
