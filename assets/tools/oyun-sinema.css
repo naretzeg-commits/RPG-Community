@@ -1,4 +1,28 @@
-/* 2.5D Kamera Nefesi + Paralaks + Sinematik Tam Ekran Oyun Modu */
+/* ==========================================================================
+   Faz 1: Disco Elysium × Pentiment × No, I'm Not a Human Görsel & Sahne Sistemi
+   - Tablo üstündeki amatör çıkartma rozetleri kaldırılır (saf tablo).
+   - Masaüstünde sol saf tablo + sağ edebi defter/diyalog sütunu.
+   - Edebi serif tipografi (Newsreader) + mat is/pirinç/mühür paleti.
+   - 2.5D kamera nefesi, fare paralaksı ve Tam Ekran Sinematik Oyun Modu.
+   ========================================================================== */
+
+:root {
+  --oyun-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --oyun-is: #0e0c0f;
+  --oyun-kagit: #ede3d2;
+  --oyun-soluk: #a99d8b;
+  --oyun-pirinc: #c8a872;
+  --oyun-pirinc-cizgi: rgba(200, 168, 114, 0.28);
+  --oyun-muhur: #9c2b2e;
+}
+
+/* 1. Tablonun üstünü kapatan çizgi-film madalyonlarını kaldır: tablo nefes alsın */
+.vn-oyun-resmi .masa-hamleler,
+.kt-sahne-kapak .masa-hamleler {
+  display: none !important;
+}
+
+/* 2. 2.5D Kamera Nefesi + Paralaks */
 .atmosfer-canli { position: relative; overflow: hidden; }
 .atmosfer-canli > img {
   transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.045);
@@ -7,23 +31,24 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not(.az-hareket) .atmosfer-canli > img {
-    animation: sinema-nefes 14s ease-in-out infinite alternate;
+    animation: sinema-nefes 16s ease-in-out infinite alternate;
   }
 }
 @keyframes sinema-nefes {
-  from { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.035); }
-  to   { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.07); }
+  from { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.03); }
+  to   { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.068); }
 }
 
-/* Sahne geçiş sinematik açılışı */
+/* Sahne geçiş açılışı */
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.az-hareket) #vn-sahne-kok {
-    animation: sinema-sahne-gel 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  html:not(.az-hareket) #vn-sahne-kok,
+  html:not(.az-hareket) #kt-alan:has(> .kt-sahne-kapak) {
+    animation: sinema-sahne-gel 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 @keyframes sinema-sahne-gel {
-  from { opacity: 0; filter: brightness(0.7); transform: scale(0.992); }
-  to   { opacity: 1; filter: none; transform: none; }
+  from { opacity: 0; filter: brightness(0.75); }
+  to   { opacity: 1; filter: none; }
 }
 
 /* Mikro ekran sarsıntısı */
@@ -34,7 +59,261 @@
   50%      { transform: translate3d(-3px, 0, 0); }
 }
 
-/* Tam Ekran Sinematik Oyun Modu (web sitesi çerçevesinden çıkış) */
+/* 3. Mat Pirinç & Mürekkep Sahne Etiketleri (neon kırmızı hap ve parıltı yok) */
+.kt-sahne-kapak .kt-hap,
+.kt-sahne-kapak .kt-hap--ana {
+  background: rgba(14, 12, 15, 0.86) !important;
+  color: var(--oyun-kagit) !important;
+  border: 1px solid var(--oyun-pirinc-cizgi) !important;
+  border-radius: 4px !important;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: none !important;
+}
+.kt-sahne-kapak .kt-hap--ana {
+  border-left: 2px solid var(--oyun-muhur) !important;
+}
+.sohbet-davet {
+  border-radius: 6px !important;
+  border: 1px solid var(--oyun-pirinc-cizgi) !important;
+  background: rgba(14, 12, 15, 0.9) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55) !important;
+}
+.sohbet-davet:hover,
+.sohbet-davet:focus-visible {
+  border-color: var(--oyun-pirinc) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.7) !important;
+}
+.sohbet-davet i {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  border-right: 1px solid var(--oyun-pirinc-cizgi);
+}
+.sohbet-davet b {
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--oyun-pirinc) !important;
+}
+.sohbet-davet span {
+  font-family: var(--oyun-serif);
+  font-style: italic;
+  font-size: 14px !important;
+  color: var(--oyun-kagit);
+}
+.masa-eser {
+  border-radius: 6px !important;
+  border: 1px solid var(--oyun-pirinc-cizgi) !important;
+  background: rgba(14, 12, 15, 0.88) !important;
+  color: var(--oyun-kagit) !important;
+  font-family: var(--font-mono, monospace) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.03em;
+}
+.masa-eser.fener-var svg {
+  color: var(--oyun-pirinc) !important;
+  filter: none !important;
+}
+
+/* 4. KİŞİLİK TESTİ — Disco Elysium Bölünmüş Sahne Kadrajı (Sol Tablo / Sağ Edebi Defter) */
+.kt-kart:has(> #kt-alan > .kt-sahne-kapak) {
+  max-width: 1160px !important;
+  border: 1px solid var(--oyun-pirinc-cizgi) !important;
+  border-radius: 10px !important;
+  background: var(--oyun-is) !important;
+  overflow: hidden;
+}
+#kt-alan:has(> .kt-sahne-kapak) .kt-ilerleme {
+  height: 2px;
+  background: rgba(200, 168, 114, 0.14);
+}
+#kt-alan:has(> .kt-sahne-kapak) .kt-ilerleme__dolgu {
+  background: var(--oyun-pirinc);
+}
+#kt-alan:has(> .kt-sahne-kapak) .kt-pusula {
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(200, 168, 114, 0.12);
+  margin-bottom: 16px;
+}
+#kt-alan:has(> .kt-sahne-kapak) .kt-pusula:hover { opacity: 1; }
+#kt-alan:has(> .kt-sahne-kapak) .kt-eksen__ust {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--oyun-soluk);
+}
+#kt-alan:has(> .kt-sahne-kapak) .kt-eksen__nokta {
+  background: var(--oyun-pirinc);
+  border-color: var(--oyun-is);
+  box-shadow: none;
+}
+#kt-alan:has(> .kt-sahne-kapak) .kt-soru-h {
+  font-family: var(--oyun-serif);
+  font-weight: 500;
+  font-size: clamp(1.2rem, 1.8vw, 1.48rem);
+  line-height: 1.42;
+  color: var(--oyun-kagit);
+  letter-spacing: -0.005em;
+  margin-bottom: 18px;
+}
+#kt-alan:has(> .kt-sahne-kapak) .kt-soru-h [data-yanki] {
+  display: block;
+  font-style: italic;
+  color: var(--oyun-pirinc);
+  font-size: 0.88em;
+  margin-bottom: 6px;
+}
+#kt-alan:has(> .kt-sahne-kapak) .kt-secenekler {
+  display: grid;
+  gap: 8px;
+}
+#kt-alan:has(> .kt-sahne-kapak) .kt-sec {
+  background: rgba(255, 248, 236, 0.025);
+  border: 1px solid rgba(200, 168, 114, 0.16);
+  border-left: 2px solid transparent;
+  border-radius: 5px;
+  padding: 12px 14px;
+  font-family: var(--oyun-serif);
+  font-size: 1.04rem;
+  line-height: 1.42;
+  color: #e4dac9;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease;
+}
+#kt-alan:has(> .kt-sahne-kapak) .kt-sec:hover,
+#kt-alan:has(> .kt-sahne-kapak) .kt-sec:focus-visible {
+  background: rgba(200, 168, 114, 0.08);
+  border-color: rgba(200, 168, 114, 0.38);
+  border-left-color: var(--oyun-pirinc);
+  transform: translateX(3px);
+}
+#kt-alan:has(> .kt-sahne-kapak) .kt-sec.is-secili {
+  background: rgba(156, 43, 46, 0.18);
+  border-color: rgba(200, 168, 114, 0.45);
+  border-left-color: var(--oyun-muhur);
+}
+#kt-alan:has(> .kt-sahne-kapak) .kt-sec__no {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  background: transparent;
+  border: 1px solid var(--oyun-pirinc-cizgi);
+  color: var(--oyun-pirinc);
+  border-radius: 3px;
+}
+#kt-alan:has(> .kt-sahne-kapak) .kt-tepki {
+  border-radius: 6px;
+  border: 1px solid var(--oyun-pirinc-cizgi);
+  border-left: 3px solid var(--oyun-pirinc);
+  background: rgba(200, 168, 114, 0.06);
+  font-family: var(--oyun-serif);
+  font-style: italic;
+  color: var(--oyun-kagit);
+}
+
+@media (min-width: 900px) {
+  #kt-alan:has(> .kt-sahne-kapak) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 540px;
+  }
+  #kt-alan:has(> .kt-sahne-kapak) > .kt-sahne-kapak {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    height: 100% !important;
+    min-height: 540px !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+  }
+  #kt-alan:has(> .kt-sahne-kapak) > .kt-sahne-kapak > img {
+    height: 100% !important;
+    min-height: 540px;
+    object-fit: cover;
+  }
+  #kt-alan:has(> .kt-sahne-kapak) > .kt-ilerleme {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #kt-alan:has(> .kt-sahne-kapak) > .kt-ic {
+    grid-column: 2;
+    grid-row: 2;
+    border-left: 1px solid var(--oyun-pirinc-cizgi);
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+/* 5. FRP DENE — Edebi Serif, Saf Tablo ve Sinematik Bölünmüş Sahne */
+#vn-sahne-kok .vn-oyun-resmi {
+  border-radius: 6px;
+  border: 1px solid var(--oyun-pirinc-cizgi);
+  min-height: clamp(230px, 34vw, 340px);
+}
+#vn-sahne-kok .vn-konusan b {
+  font-family: var(--oyun-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--oyun-kagit);
+}
+#vn-sahne-kok .vn-kisa,
+#vn-sahne-kok .vn-yazi {
+  font-family: var(--oyun-serif);
+  font-size: 1.1rem;
+  line-height: 1.62;
+  color: #e6dccb;
+}
+#vn-sahne-kok .vn-secim {
+  border-radius: 5px;
+  border: 1px solid rgba(200, 168, 114, 0.2);
+  border-left: 2px solid transparent;
+  background: rgba(14, 12, 15, 0.86);
+  font-family: var(--oyun-serif);
+  font-size: 1.03rem;
+}
+#vn-sahne-kok .vn-secim:hover:not(:disabled) {
+  border-color: rgba(200, 168, 114, 0.45);
+  border-left-color: var(--oyun-pirinc);
+  background: rgba(200, 168, 114, 0.1);
+}
+#vn-sahne-kok .vn-secim__no {
+  font-family: var(--font-mono, monospace);
+  border-radius: 3px;
+  background: transparent;
+  border: 1px solid var(--oyun-pirinc-cizgi);
+  color: var(--oyun-pirinc);
+}
+
+/* Diyalog Modalı Edebi Serif */
+dialog.oyun-sohbet {
+  border-color: var(--oyun-pirinc-cizgi) !important;
+  background: #100e11 !important;
+}
+dialog.oyun-sohbet .sohbet-ust h2 {
+  font-family: var(--oyun-serif);
+  font-weight: 600;
+  color: var(--oyun-pirinc) !important;
+}
+dialog.oyun-sohbet .sohbet-soz {
+  font-family: var(--oyun-serif);
+  font-size: 1.2rem !important;
+  line-height: 1.56 !important;
+  color: var(--oyun-kagit) !important;
+}
+dialog.oyun-sohbet .sohbet-sorular button {
+  font-family: var(--oyun-serif);
+  font-size: 1.03rem !important;
+  border-radius: 5px !important;
+  border-color: rgba(200, 168, 114, 0.22) !important;
+}
+
+/* 6. Tam Ekran Sinematik Oyun Modu (web sitesi çerçevesinden tam çıkış) */
 html.sinema-kilit, html.sinema-kilit body { overflow: hidden !important; }
 .vn-cerceve.vn-sinema-aktif {
   position: fixed !important;
@@ -52,14 +331,14 @@ html.sinema-kilit, html.sinema-kilit body { overflow: hidden !important; }
   flex-direction: column;
 }
 .vn-cerceve.vn-sinema-aktif .vn-sahne {
-  width: min(1160px, 96vw);
-  margin: 12px auto auto;
-  border-radius: 14px;
-  border: 1px solid rgba(222, 184, 121, 0.22);
+  width: min(1240px, 96vw);
+  margin: 14px auto auto;
+  border-radius: 10px;
+  border: 1px solid var(--oyun-pirinc-cizgi);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
 }
 .vn-cerceve.vn-sinema-aktif .vn-oyun-resmi {
-  min-height: clamp(240px, 38dvh, 420px);
+  min-height: clamp(260px, 42dvh, 460px);
 }
 .sinema-hud {
   position: sticky;
@@ -71,36 +350,36 @@ html.sinema-kilit, html.sinema-kilit body { overflow: hidden !important; }
   justify-content: space-between;
   gap: 10px;
   padding: 10px 20px;
-  background: rgba(10, 9, 13, 0.92);
-  border-bottom: 1px solid rgba(222, 184, 121, 0.22);
+  background: rgba(10, 9, 12, 0.94);
+  border-bottom: 1px solid var(--oyun-pirinc-cizgi);
   backdrop-filter: blur(8px);
 }
 .sinema-hud[hidden] { display: none !important; }
 .sinema-hud__ad {
-  font: 600 14px/1.2 var(--font-mono, monospace);
-  letter-spacing: 0.04em;
-  color: #f3d9a8;
+  font: 600 13px/1.2 var(--font-mono, monospace);
+  letter-spacing: 0.05em;
+  color: var(--oyun-pirinc);
   text-transform: uppercase;
 }
 .sinema-hud__tuslar { display: flex; flex-wrap: wrap; gap: 8px; }
 .sinema-hud__btn {
   padding: 6px 12px;
   min-height: 36px;
-  border-radius: 8px;
-  border: 1px solid rgba(222, 184, 121, 0.35);
-  background: #17131a;
-  color: #f4e6cc;
-  font: 600 13px/1.2 system-ui, sans-serif;
+  border-radius: 5px;
+  border: 1px solid var(--oyun-pirinc-cizgi);
+  background: #151217;
+  color: var(--oyun-kagit);
+  font: 600 12.5px/1.2 var(--font-mono, monospace);
   cursor: pointer;
 }
 .sinema-hud__btn[aria-pressed="true"] {
-  background: #f3d9a8;
-  color: #16100b;
-  border-color: #f3d9a8;
+  background: var(--oyun-pirinc);
+  color: #14100b;
+  border-color: var(--oyun-pirinc);
 }
-.sinema-hud__btn:hover { border-color: #ffe2a4; }
-.sinema-hud__cik { background: #4a1724; border-color: rgba(228, 0, 43, 0.55); color: #fff; }
+.sinema-hud__btn:hover { border-color: #e6cfa0; }
+.sinema-hud__cik { background: #3b1419; border-color: rgba(156, 43, 46, 0.65); color: #fff; }
 @media (max-width: 639px) {
   .sinema-hud { padding: 8px 12px; }
-  .sinema-hud__btn { min-height: 44px; font-size: 12.5px; }
+  .sinema-hud__btn { min-height: 44px; font-size: 12px; }
 }
