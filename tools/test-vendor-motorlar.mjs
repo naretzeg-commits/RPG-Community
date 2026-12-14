@@ -9,12 +9,27 @@ for (const yol of [
   'assets/vendor/pixi.min.mjs',
   'assets/vendor/ink.min.js',
   'assets/vendor/rive.min.js',
+  'assets/vendor/trystero.min.mjs',
+  'assets/vendor/minisearch.min.mjs',
+  'assets/vendor/rot.min.mjs',
   'assets/vendor/LISANSLAR.md',
   'img/sahne/game-icons.svg',
 ]) {
   assert.ok(fs.existsSync(yol), `Eksik açık kaynak dosyası: ${yol}`);
   assert.ok(fs.statSync(yol).size > 500, `Dosya boş görünüyor: ${yol}`);
 }
+
+// 1b. MiniSearch + rot.js gerçekten ESM olarak çalışıyor
+const { default: MiniSearch } = await import('../assets/vendor/minisearch.min.mjs');
+const ms = new MiniSearch({ fields: ['ad'] });
+ms.addAll([{ id: 1, ad: 'Call of Cthulhu' }, { id: 2, ad: 'Pathfinder 2e' }]);
+assert.equal(ms.search('ctulhu', { fuzzy: 0.35 })[0]?.id, 1, 'MiniSearch bulanık eşleşme çalışmalı');
+
+const ROT = await import('../assets/vendor/rot.min.mjs');
+ROT.RNG.setSeed(42);
+const dig = new ROT.Map.Digger(40, 28);
+dig.create(() => {});
+assert.ok(dig.getRooms().length >= 3, 'rot.js en az 3 prosedürel oda üretmeli');
 
 // 2. game-icons.svg içinde beklenen 13 sembol mevcut
 const ikonlar = fs.readFileSync('img/sahne/game-icons.svg', 'utf8');

@@ -1,5 +1,6 @@
 // Site geneli hızlı arama motoru:
-// Türkçe harf katlama, Damerau-Levenshtein bulanık eşleşme, ek toleransı ve BM25 (IDF + alan ağırlıklı) sıralama.
+// Türkçe harf katlama, Damerau-Levenshtein + MiniSearch (MIT) bulanık eşleşme, ek toleransı ve BM25 sıralama.
+import MiniSearch from '../vendor/minisearch.min.mjs';
 
 export const TURLER = ['Tümü', 'Bestiyer', 'Efsane', 'Araç', 'Büyü', 'Külliyat', 'Sözlük', 'Kulüp'];
 
@@ -73,7 +74,13 @@ function hazirla(indeks) {
 
   const N = belgeler.length || 1;
   const ortUzunluk = toplamUzunluk / N || 1;
-  kayit = { boyut: indeks.length, belgeler, df, N, ortUzunluk };
+  const mini = new MiniSearch({
+    fields: ['baslik', 'ozet', 'etiket'],
+    storeFields: ['idx'],
+    processTerm: (term) => duzelt(term),
+  });
+  mini.addAll(belgeler.map((doc, idx) => ({ id: idx, idx, baslik: doc.baslik, ozet: doc.ozet, etiket: doc.etiket })));
+  kayit = { boyut: indeks.length, belgeler, df, N, ortUzunluk, mini };
   ONBELLEK.set(indeks, kayit);
   return kayit;
 }
@@ -118,7 +125,7 @@ function kelimeEslesir(k, doc) {
 export function siteAra(indeks, sorgu = '', tur = 'Tümü', limit = 40) {
   const q = duzelt(sorgu);
   const kelimeler = q ? q.split(/\s+/).filter(Boolean) : [];
-  const { belgeler, df, N, ortUzunluk } = hazirla(indeks);
+  const { belgeler, df, N, ortUzunluk, mini } = hazirla(indeks);
   const k1 = 1.2, b = 0.75;
   const sonuclar = [];
 
@@ -156,6 +163,19 @@ export function siteAra(indeks, sorgu = '', tur = 'Tümü', limit = 40) {
     const tamMi = eslesmeler.every((e) => e.tip >= 1.5);
     const puan = tamMi ? (alanBonus + bm25 + 2) : (bm25 * 0.5 + alanBonus * 0.15);
     sonuclar.push({ oge: doc.oge, puan });
+  }
+
+  // Çok ağır yazım hatalarında (ör. "ctulhu", "pathfnder") MiniSearch bulanık yedek motoru devreye girer
+  if (kelimeler.length && sonuclar.length < 5 && mini) {
+    const gorulen = new Set(sonuclar.map((x) => x.oge));
+    const yedek = mini.search(q, { fuzzy: 0.32, prefix: true, boost: { baslik: 3, etiket: 2 } });
+    for (const h of yedek) {
+      const oge = belgeler[h.idx]?.oge;
+      if (!oge || gorulen.has(oge)) continue;
+      if (tur && tur !== 'Tümü' && oge.tur !== tur) continue;
+      gorulen.add(oge);
+      sonuclar.push({ oge, puan: h.score * 0.2 });
+    }
   }
 
   sonuclar.sort((a, b) => b.puan - a.puan || a.oge.ad.localeCompare(b.oge.ad, 'tr'));

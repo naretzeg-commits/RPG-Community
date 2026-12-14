@@ -10,3 +10,9 @@ Bu klasördeki (`assets/vendor/`) ve `img/sahne/game-icons.svg` dosyasındaki a�
    - 2D iskelet/durum makinesi karakter animasyon çalışma zamanı (`assets/tools/oyun-rive.js`).
 4. **Game-icons.net SVG Seti** (`img/sahne/game-icons.svg`) — **CC BY 3.0** · https://game-icons.net (Yazarlar: Lorc, Delapouite · https://github.com/game-icons/icons)
    - Tek renkli gravür/mürekkep RPG arayüz simgeleri.
+5. **Trystero v0.20.1** (`trystero.min.mjs`) — **MIT License** · https://github.com/dmotz/trystero
+   - Sunucusuz WebRTC P2P Canlı Zar Odası (`araclar/zar/index.html`).
+6. **MiniSearch v7.1.2** (`minisearch.min.mjs`) — **MIT License** · https://github.com/lucaong/minisearch
+   - Türkçe bulanık (fuzzy) tam metin arama yedek motoru (`assets/tools/arama.js`).
+7. **rot.js v2.2.1** (`rot.min.mjs`) — **BSD-3-Clause License** · https://github.com/ondras/rot.js
+   - Prosedürel oda-koridor zindan harita üreticisi (`araclar/harita/zindan/index.html`).

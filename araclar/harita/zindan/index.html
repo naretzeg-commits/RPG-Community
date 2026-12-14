@@ -120,6 +120,7 @@
       <div class="hr-kapsam">
         <div class="hr-bar">
           <button type="button" class="btn btn--primary" id="ktg-yeni">Yeni</button>
+          <button type="button" class="btn btn--secondary" id="ktg-rot-btn" title="rot.js algoritmasıyla gerçek prosedürel oda-koridor zindan üret">Prosedürel (rot.js)</button>
           <label class="sr-only" for="ktg-kategori">Kategori</label><select id="ktg-kategori"></select>
           <label class="sr-only" for="ktg-stil">Çizim stili</label><select id="ktg-stil">
             <option value="parsomen" selected>Parşömen</option>
@@ -174,7 +175,7 @@
         <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="../../../index.html#topluluk">Topluluk</a></li><li><a href="../../../bestiyer/">Bestiyer</a></li><li><a href="../../../kulliyat/">Külliyat</a></li><li><a href="../../../kulupler/">Kulüpler</a></li><li><a href="../../../duyurular/">Duyurular</a></li><li><a href="../../../rp-arsivi/">RP Arşivi</a></li><li><a href="../">Araçlar</a></li><li><a href="../../../araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="../../../araclar/ara/">Sitede Ara</a></li><li><a href="../../../site-haritasi/">Site Haritası</a></li><li><a href="../../../hakkinda/">Hakkında</a></li><li><a href="../../../gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RPG Community · Son güncelleme: 13 Aralık 2026</span>
+        <span>&copy; 2026 RPG Community · Son güncelleme: 14 Aralık 2026</span>
         <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
@@ -280,6 +281,56 @@ function izgaraUygula() {
 }
 
 $('ktg-yeni').addEventListener('click', () => ciz(true));
+
+// ---- rot.js (BSD-3-Clause) Prosedürel Zindan Üretici ----
+async function rotZindanUret() {
+  const ROT = await import('../../../assets/vendor/rot.min.mjs');
+  const boyut = $('ktg-boyut')?.value || 'orta';
+  const stil = $('ktg-stil')?.value || 'parsomen';
+  const cols = boyut === 'kucuk' ? 36 : boyut === 'buyuk' ? 60 : 48;
+  const rows = boyut === 'kucuk' ? 24 : boyut === 'buyuk' ? 40 : 32;
+  const cell = 20;
+  const seed = Math.floor(Math.random() * 899999 + 100000);
+  $('ktg-seed').value = 'ROT-' + seed;
+  ROT.RNG.setSeed(seed);
+
+  const grid = Array.from({ length: rows }, () => Array(cols).fill(1));
+  const digger = new ROT.Map.Digger(cols, rows, { roomWidth: [4, 9], roomHeight: [4, 7], dugPercentage: 0.42 });
+  digger.create((x, y, val) => { grid[y][x] = val; });
+  const odalar = digger.getRooms();
+
+  const palet = stil === 'blueprint'
+    ? { bg: '#0c2340', zemin: '#163b66', duvar: '#08182e', cizgi: 'rgba(186,230,253,.22)', metin: '#e0f2fe', vurgu: '#38bdf8' }
+    : stil === 'karanlik'
+      ? { bg: '#0b0a0e', zemin: '#242129', duvar: '#0f0e13', cizgi: 'rgba(200,168,114,.16)', metin: '#ede3d2', vurgu: '#c8a872' }
+      : { bg: '#e9dec7', zemin: '#f7f0e0', duvar: '#2b231d', cizgi: 'rgba(43,35,29,.16)', metin: '#231c16', vurgu: '#8f2d2d' };
+
+  const W = cols * cell, H = rows * cell;
+  let rects = '';
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      if (grid[y][x] === 0) {
+        rects += `<rect x="${x * cell}" y="${y * cell}" width="${cell}" height="${cell}" fill="${palet.zemin}" stroke="${$('ktg-izgara')?.checked ? palet.cizgi : 'none'}" stroke-width="0.7"/>`;
+      }
+    }
+  }
+  const etiketler = odalar.map((o, i) => {
+    const [cx, cy] = o.getCenter();
+    return `<g><circle cx="${cx * cell + cell / 2}" cy="${cy * cell + cell / 2}" r="9" fill="${palet.vurgu}" opacity="0.9"/><text x="${cx * cell + cell / 2}" y="${cy * cell + cell / 2 + 4}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#fff">${i + 1}</text></g>`;
+  }).join('');
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${palet.duvar}"/>${rects}${etiketler}<text x="14" y="${H - 12}" font-family="monospace" font-size="11" fill="${palet.metin}" opacity="0.75">PROSEDÜREL ZİNDAN (rot.js) · #${seed} · ${odalar.length} ODA</text></svg>`;
+  $('ktg-svg-alan').innerHTML = svg;
+  sonKtg = { svg, genislik: W, yukseklik: H, ad: `prosedurel-zindan-${seed}`, notlar: odalar.map((o, i) => `Oda ${i + 1} (${o.getRight() - o.getLeft() + 1}×${o.getBottom() - o.getTop() + 1} kare)`) };
+  $('ktg-durum').textContent = `rot.js prosedürel zindan: ${odalar.length} oda, ${cols}×${rows} kare (#${seed})`;
+  const notKutu = $('ktg-notlar-kutu');
+  if (notKutu) {
+    notKutu.hidden = false;
+    $('ktg-notlar').innerHTML = sonKtg.notlar.map((n, i) => `<li contenteditable="true"><span class="hr-not-no">${i + 1}.</span>${esc(n)}</li>`).join('');
+  }
+  metinBagla();
+}
+$('ktg-rot-btn')?.addEventListener('click', rotZindanUret);
 ['ktg-kategori', 'ktg-stil', 'ktg-boyut', 'ktg-gorunum', 'ktg-kat', 'ktg-esya'].forEach((id) => {
   $(id)?.addEventListener('change', () => ciz(false));
 });
