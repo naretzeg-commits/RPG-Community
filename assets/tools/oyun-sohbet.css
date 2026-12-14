@@ -91,7 +91,27 @@
 @media (prefers-reduced-motion:no-preference) {
   html:not(.az-hareket) .sohbet-davet i {animation:sohbet-isaret 1.8s ease-in-out 2}
   html:not(.az-hareket) .oyun-sohbet[open] {animation:sohbet-gel .23s ease-out}
-  html:not(.az-hareket) .sohbet-anlatiyor img {animation:sohbet-isik 1.7s ease-in-out 2}
+  html:not(.az-hareket) .sohbet-yuz img {animation:sohbet-nefes 4.8s ease-in-out infinite}
+  html:not(.az-hareket) .sohbet-anlatiyor .sohbet-yuz img {animation:sohbet-konus-hareket 1.35s ease-in-out infinite}
+  html:not(.az-hareket) .sohbet-yuz::after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 46% 32%,rgba(255,198,118,.14),transparent 66%);
+    animation:sohbet-kandil 3.1s ease-in-out infinite;
+  }
+}
+@keyframes sohbet-nefes {
+  0%,100% {transform:translateY(0) scale(1)}
+  50% {transform:translateY(-2.5px) scale(1.016)}
+}
+@keyframes sohbet-konus-hareket {
+  0%,100% {transform:translateY(0) rotate(0deg) scale(1.01)}
+  35% {transform:translateY(-3px) rotate(-0.6deg) scale(1.022)}
+  70% {transform:translateY(-1px) rotate(0.5deg) scale(1.015)}
+}
+@keyframes sohbet-kandil {
+  0%,100% {opacity:.55}
+  42% {opacity:.95}
+  73% {opacity:.7}
 }
 @keyframes sohbet-isaret {50%{box-shadow:0 0 0 2px #f4cb83,0 0 20px 3px #f5a74eab}}
 @keyframes sohbet-gel {from{opacity:0;transform:translateY(12px)}}

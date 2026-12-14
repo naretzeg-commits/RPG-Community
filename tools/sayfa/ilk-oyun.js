@@ -2,6 +2,7 @@ import { muhurKazan } from '../../assets/tools/oyun-muhru.js';
 import { konustur } from '../../assets/tools/oyun-sohbet.js';
 import { SENARYOLAR_DEMO, YETENEK_AD } from '../../assets/tools/ilk-oyun.js';
 import { atmosfer, atmosferiDurdur } from '../../assets/tools/oyun-hareket.js';
+import { sinemaModuBagla, foleyCal, sinemaSars } from '../../assets/tools/oyun-sinema.js';
 import { ESERLER } from '../../assets/tools/sahne-sanati.js';
 import { masaBagla, hamleler, pul, sanatTusu } from '../../assets/tools/oyun-masasi.js';
 import { MACERA_GIRISLERI, SAHNE_HAMLELERI } from '../../assets/tools/ilk-oyun-hamleleri.js';
@@ -107,6 +108,19 @@ document.addEventListener('keydown', (e) => {
 
 // Her iki kumanda da aynı seçenek denetimine ve tek bir atışa bağlanır.
 masaBagla($('io-sahne-kutu'), 'button[data-secim]');
+
+let sonAtmosferTur = 'mesale';
+const sinema = sinemaModuBagla({
+  cerceve: $('io-sahne-kutu'),
+  buton: $('io-sinema-btn'),
+  baslikAl: () => {
+    const sen = SENARYOLAR_DEMO[senaryoId];
+    const s = durum ? sen?.sahneler?.[durum.sahneId] : null;
+    return s?.baslik ? `${sen.ad} · ${s.baslik}` : (sen?.ad || 'FRP Dene');
+  },
+  sesDurumAl: () => sesAcik,
+  ortamTurAl: () => sonAtmosferTur,
+});
 
 const KAYIT_ONEK = 'rpgcommunity-ilk-oyun-kayit-v2:';
 const SONLAR_DEPO = 'rpgcommunity-ilk-oyun-sonlar-v2';
@@ -291,7 +305,9 @@ function cizRolSecimi() {
       </div>
     </div>
   </div>`;
-  atmosfer($('io-sahne-kutu').querySelector('.vn-sahne--secim'), senaryoId === 'kis-hani' ? 'mesale' : sen.sahneler.giris.atmosfer);
+  sonAtmosferTur = senaryoId === 'kis-hani' ? 'mesale' : sen.sahneler.giris.atmosfer;
+  atmosfer($('io-sahne-kutu').querySelector('.vn-sahne--secim'), sonAtmosferTur);
+  sinema.guncelle();
 }
 
 function cantaHtml() {
@@ -471,7 +487,9 @@ function cizSahne() {
       return 'Çantana eklendi. +1 zar desteğini şimdi hazırla veya sonraya sakla.';
     },
   });
-  atmosfer(arka.querySelector('.vn-oyun-resmi') || arka, eserId === 'kis-hani' ? 'mesale' : s.atmosfer);
+  sonAtmosferTur = eserId === 'kis-hani' ? 'mesale' : s.atmosfer;
+  atmosfer(arka.querySelector('.vn-oyun-resmi') || arka, sonAtmosferTur);
+  sinema.guncelle();
   sahneGirisi();
   if (ilerledi) yeniKazanimlar();
   const baslik = $('vn-sahne-kok').querySelector('.vn-konusan');
@@ -515,6 +533,7 @@ function katmanKapat() {
 
 function zarMasasiAc(secim, tus) {
   if (!durum) return;
+  foleyCal('secim', sesAcik);
   kararTusu = tus;
   const nesneden = tus.hasAttribute('data-hamle');
   if (secim.zarYok) {
@@ -591,7 +610,10 @@ function zarCozVeGoster(itme = {}) {
 function sonucGoster(r, kayittan = false) {
   const sen = aktifSenaryo();
   bekleyenGecis = true;
-  if (!r.zarYok && !kayittan && !document.hidden && !$('io-panel-hazir').hidden) zarSesiCal(r.kritik);
+  if (!r.zarYok && !kayittan && !document.hidden && !$('io-panel-hazir').hidden) {
+    zarSesiCal(r.kritik);
+    if (r.kritik || !r.basarili) { foleyCal('darbe', sesAcik); sinemaSars($('vn-sahne-kok')); }
+  }
 
   const hpDolgu = $('io-hp-dolgu');
   if (hpDolgu) hpDolgu.style.width = `${Math.max(0, Math.round((durum.cp / durum.maxCp) * 100))}%`;

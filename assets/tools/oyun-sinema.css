@@ -1,0 +1,106 @@
+/* 2.5D Kamera Nefesi + Paralaks + Sinematik Tam Ekran Oyun Modu */
+.atmosfer-canli { position: relative; overflow: hidden; }
+.atmosfer-canli > img {
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.045);
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.az-hareket) .atmosfer-canli > img {
+    animation: sinema-nefes 14s ease-in-out infinite alternate;
+  }
+}
+@keyframes sinema-nefes {
+  from { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.035); }
+  to   { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.07); }
+}
+
+/* Sahne geçiş sinematik açılışı */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.az-hareket) #vn-sahne-kok {
+    animation: sinema-sahne-gel 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes sinema-sahne-gel {
+  from { opacity: 0; filter: brightness(0.7); transform: scale(0.992); }
+  to   { opacity: 1; filter: none; transform: none; }
+}
+
+/* Mikro ekran sarsıntısı */
+.sinema-sars { animation: sinema-sars-anim 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+@keyframes sinema-sars-anim {
+  15%, 85% { transform: translate3d(-2px, 1px, 0); }
+  30%, 70% { transform: translate3d(3px, -1px, 0); }
+  50%      { transform: translate3d(-3px, 0, 0); }
+}
+
+/* Tam Ekran Sinematik Oyun Modu (web sitesi çerçevesinden çıkış) */
+html.sinema-kilit, html.sinema-kilit body { overflow: hidden !important; }
+.vn-cerceve.vn-sinema-aktif {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 950 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: #08070a !important;
+  overflow-y: auto !important;
+  padding: 0 0 28px !important;
+  display: flex;
+  flex-direction: column;
+}
+.vn-cerceve.vn-sinema-aktif .vn-sahne {
+  width: min(1160px, 96vw);
+  margin: 12px auto auto;
+  border-radius: 14px;
+  border: 1px solid rgba(222, 184, 121, 0.22);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+}
+.vn-cerceve.vn-sinema-aktif .vn-oyun-resmi {
+  min-height: clamp(240px, 38dvh, 420px);
+}
+.sinema-hud {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 20px;
+  background: rgba(10, 9, 13, 0.92);
+  border-bottom: 1px solid rgba(222, 184, 121, 0.22);
+  backdrop-filter: blur(8px);
+}
+.sinema-hud[hidden] { display: none !important; }
+.sinema-hud__ad {
+  font: 600 14px/1.2 var(--font-mono, monospace);
+  letter-spacing: 0.04em;
+  color: #f3d9a8;
+  text-transform: uppercase;
+}
+.sinema-hud__tuslar { display: flex; flex-wrap: wrap; gap: 8px; }
+.sinema-hud__btn {
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(222, 184, 121, 0.35);
+  background: #17131a;
+  color: #f4e6cc;
+  font: 600 13px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.sinema-hud__btn[aria-pressed="true"] {
+  background: #f3d9a8;
+  color: #16100b;
+  border-color: #f3d9a8;
+}
+.sinema-hud__btn:hover { border-color: #ffe2a4; }
+.sinema-hud__cik { background: #4a1724; border-color: rgba(228, 0, 43, 0.55); color: #fff; }
+@media (max-width: 639px) {
+  .sinema-hud { padding: 8px 12px; }
+  .sinema-hud__btn { min-height: 44px; font-size: 12.5px; }
+}
