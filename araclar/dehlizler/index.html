@@ -88,6 +88,13 @@
     .pr-arac-btn:hover{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.09)}
     html.acik-tema .dd-kapak-band{background:#f5f2ec;border-color:rgba(0,0,0,.12)}
     html.acik-tema .pr-arac-btn{background:#fff;border-color:rgba(0,0,0,.18);color:#141414}
+    .dd-oz-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;grid-column:1/-1}
+    @media (max-width:560px){.dd-oz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .dd-oz-grid input{text-align:center;font-family:var(--font-mono,monospace);font-weight:700;padding-inline:4px}
+    .dd-detay{margin-top:8px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02);grid-column:1/-1}
+    .dd-detay summary{cursor:pointer;font:600 13.5px/1.3 var(--f-sans,sans-serif);color:var(--p-ink,#f1efec)}
+    .dd-detay__ic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+    @media (max-width:560px){.dd-detay__ic{grid-template-columns:1fr}}
     @media print{.dd-kapak-band,.span-5.prose,.rapor-araclar,#dd-durum,#dd-kurallar,#dd-savasmasasi{display:none!important}.grid.grid--top{display:block!important}.span-7{width:100%!important;max-width:none!important}.pr-parsomen{background:#fff!important;color:#111!important;border:1.5px solid #222!important;box-shadow:none!important}}
   </style>
   <section class="section page-top" aria-labelledby="h">
@@ -115,24 +122,62 @@
             <a class="btn btn--secondary" href="../fate/">Fate Condensed</a>
             <a class="btn btn--secondary" href="../solo/">Solo (Ironsworn)</a>
           </nav>
-          <h1 id="h">Dehlizler &amp; Devler karakter üretici</h1>
-          <p class="t-lead">Kitabın 1. Bölüm kurallarına göre 3z6 sırayla (KUV, ZEK, BİL, ÇEV, BÜN, KAR) 1. seviye karakter çıkar; 7 klasik sınıf, servet (as), teçhizat ve kurtulma zarları anında hazır.</p>
-          <div class="field" style="margin-top: var(--s-3);">
-            <label for="dd-sinif">Sınıf seçimi</label>
-            <select id="dd-sinif">
-              <option value="oto">Özelliklere en uygun sınıf (Otomatik)</option>
-              <option value="savasci">Savaşçı (1z8 CP)</option>
-              <option value="ruhban">Ruhban (1z6 CP)</option>
-              <option value="buyucu">Büyücü (1z4 CP)</option>
-              <option value="hirsiz">Hırsız (1z4 CP)</option>
-              <option value="cuce">Cüce (1z8 CP · Yeraltı)</option>
-              <option value="elf">Elf (1z6 CP · Kılıç &amp; Büyü)</option>
-              <option value="bucukluk">Buçukluk (1z6 CP · Atış)</option>
-            </select>
-          </div>
-          <div class="pr-eylem-bar">
-            <button class="btn btn--primary" type="button" id="dd-uret">Yeni karakter üret</button>
-          </div>
+          <h1 id="h">Dehlizler &amp; Devler karakter oluşturucu</h1>
+          <p class="t-lead">Kitabın 1. Bölüm kurallarına göre 3z6 ile rastgele karakter çıkar veya tüm özellikleri, sınıfı ve teçhizatı kendin düzenleyip resmî Türkçe PDF indir.</p>
+          <form id="dd-form" class="form" novalidate style="margin-top:var(--s-3);">
+            <div class="field field--full">
+              <label for="dd-sinif">Sınıf seçimi</label>
+              <select id="dd-sinif">
+                <option value="oto">Özelliklere en uygun sınıf (Otomatik)</option>
+                <option value="savasci">Savaşçı (1z8 CP)</option>
+                <option value="ruhban">Ruhban (1z6 CP)</option>
+                <option value="buyucu">Büyücü (1z4 CP)</option>
+                <option value="hirsiz">Hırsız (1z4 CP)</option>
+                <option value="cuce">Cüce (1z8 CP · Yeraltı)</option>
+                <option value="elf">Elf (1z6 CP · Kılıç &amp; Büyü)</option>
+                <option value="bucukluk">Buçukluk (1z6 CP · Atış)</option>
+              </select>
+            </div>
+            <div class="field"><label for="dd-ad">Karakter adı</label><input id="dd-ad" type="text" maxlength="50"></div>
+            <div class="field"><label for="dd-taraf">Taraf</label>
+              <select id="dd-taraf">
+                <option value="Düzen">Düzen</option>
+                <option value="Tarafsızlık">Tarafsızlık</option>
+                <option value="Kaos">Kaos</option>
+              </select>
+            </div>
+            <div class="dd-oz-grid">
+              <div class="field"><label for="dd-kuv">KUV</label><input id="dd-kuv" type="number" min="3" max="18"></div>
+              <div class="field"><label for="dd-zek">ZEK</label><input id="dd-zek" type="number" min="3" max="18"></div>
+              <div class="field"><label for="dd-bil">BİL</label><input id="dd-bil" type="number" min="3" max="18"></div>
+              <div class="field"><label for="dd-cev">ÇEV</label><input id="dd-cev" type="number" min="3" max="18"></div>
+              <div class="field"><label for="dd-bun">BÜN</label><input id="dd-bun" type="number" min="3" max="18"></div>
+              <div class="field"><label for="dd-kar">KAR</label><input id="dd-kar" type="number" min="3" max="18"></div>
+            </div>
+            <details class="dd-detay">
+              <summary>Can Puanı, Servet, Silah ve Teçhizat düzenle</summary>
+              <div class="dd-detay__ic">
+                <div class="field"><label for="dd-cp">Can Puanı (CP)</label><input id="dd-cp" type="number" min="1" max="30"></div>
+                <div class="field"><label for="dd-servet">Servet (as)</label><input id="dd-servet" type="number" min="0" max="9999"></div>
+                <div class="field field--full"><label for="dd-silah">Silahlar</label><input id="dd-silah" type="text" maxlength="90"></div>
+                <div class="field field--full"><label for="dd-zirh">Zırh</label>
+                  <select id="dd-zirh">
+                    <option value="Zırhsız (ZS 9)">Zırhsız (ZS 9)</option>
+                    <option value="Deri (ZS 7)">Deri (ZS 7)</option>
+                    <option value="Deri (ZS 7) ve Kalkan (-1)">Deri (ZS 7) ve Kalkan (-1)</option>
+                    <option value="Örgü (ZS 5)">Örgü (ZS 5)</option>
+                    <option value="Örgü (ZS 5) ve Kalkan (-1)">Örgü (ZS 5) ve Kalkan (-1)</option>
+                    <option value="Levha (ZS 3) ve Kalkan (-1)">Levha (ZS 3) ve Kalkan (-1)</option>
+                  </select>
+                </div>
+                <div class="field field--full"><label for="dd-esya">Teçhizat (her satır 1 eşya)</label><textarea id="dd-esya" rows="4" maxlength="450"></textarea></div>
+              </div>
+            </details>
+            <div class="pr-eylem-bar" style="grid-column:1/-1;">
+              <button class="btn btn--primary" type="button" id="dd-uret">Rastgele karakter üret</button>
+              <a class="pr-arac-btn" href="../karakter/">← Sistem değiştir</a>
+            </div>
+          </form>
           <p class="t-small muted" style="margin-top: var(--s-4);">2–6 kişi (biri Hakem), kalem, kâğıt ve bir zar takımı yeter. Bir oturum ortalama 3–4 saat sürer; ortak dil Kamuca, başlangıç deneyimi 0 DP'dir.</p>
         </div>
         <div class="span-7">
@@ -235,19 +280,81 @@
   </div>
 </footer>
 <script type="module">
-import { dehlizlerUret, dehlizlerHtml, dehlizlerMetin } from '../../assets/tools/dehlizler.js';
+import { SINIFLAR, bxMod, dehlizlerUret, dehlizlerHtml, dehlizlerMetin } from '../../assets/tools/dehlizler.js';
 import { resmiDehlizlerPdfIndir } from '../../assets/tools/karakter-pdf.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 let son = null;
 
+const ZIRH_ZS = {
+  'Zırhsız (ZS 9)': [9, 10],
+  'Deri (ZS 7)': [7, 12],
+  'Deri (ZS 7) ve Kalkan (-1)': [6, 13],
+  'Örgü (ZS 5)': [5, 14],
+  'Örgü (ZS 5) ve Kalkan (-1)': [4, 15],
+  'Levha (ZS 3) ve Kalkan (-1)': [2, 17],
+};
+
+function formaYaz(k) {
+  $('dd-ad').value = k.ad;
+  $('dd-taraf').value = k.taraf;
+  $('dd-kuv').value = k.ozellikler.KUV;
+  $('dd-zek').value = k.ozellikler.ZEK;
+  $('dd-bil').value = k.ozellikler.BİL;
+  $('dd-cev').value = k.ozellikler.ÇEV;
+  $('dd-bun').value = k.ozellikler.BÜN;
+  $('dd-kar').value = k.ozellikler.KAR;
+  $('dd-cp').value = k.cp;
+  $('dd-servet').value = k.servet;
+  $('dd-silah').value = k.silah;
+  $('dd-zirh').value = ZIRH_ZS[k.sinif.zirh] ? k.sinif.zirh : 'Zırhsız (ZS 9)';
+  $('dd-esya').value = (k.esya || []).join('\n');
+}
+
+function formdanOku() {
+  if (!son) return;
+  const num = (id, def, min, max) => Math.max(min, Math.min(max, Number($(id).value) || def));
+  const ozellikler = {
+    KUV: num('dd-kuv', 10, 3, 18),
+    ZEK: num('dd-zek', 10, 3, 18),
+    BİL: num('dd-bil', 10, 3, 18),
+    ÇEV: num('dd-cev', 10, 3, 18),
+    BÜN: num('dd-bun', 10, 3, 18),
+    KAR: num('dd-kar', 10, 3, 18),
+  };
+  const sinifSec = $('dd-sinif').value;
+  const bazSinif = SINIFLAR[sinifSec] || son.sinif;
+  const zirhAd = $('dd-zirh').value;
+  const [bazInen, bazCikan] = ZIRH_ZS[zirhAd] || [bazSinif.zsInen, bazSinif.zsCikan];
+  const cevMod = bxMod(ozellikler.ÇEV);
+  const ekDil = Math.max(0, bxMod(ozellikler.ZEK));
+  son = {
+    ad: $('dd-ad').value.trim() || 'Maceracı',
+    sinif: { ...bazSinif, zirh: zirhAd },
+    taraf: $('dd-taraf').value || 'Tarafsızlık',
+    ozellikler,
+    cp: num('dd-cp', 4, 1, 30),
+    zsInen: bazInen - cevMod,
+    zsCikan: bazCikan + cevMod,
+    servet: num('dd-servet', 0, 0, 9999),
+    diller: ekDil > 0 ? `Kamuca + ${ekDil} ek dil` : 'Kamuca',
+    silah: $('dd-silah').value.trim() || 'Kılıç (10 as)',
+    esya: $('dd-esya').value.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 10),
+  };
+  $('dd-kart').innerHTML = dehlizlerHtml(son);
+}
+
 function uret() {
   son = dehlizlerUret($('dd-sinif').value);
+  formaYaz(son);
   $('dd-kart').innerHTML = dehlizlerHtml(son);
 }
 
 $('dd-uret').addEventListener('click', uret);
 $('dd-sinif').addEventListener('change', uret);
+$('dd-form').addEventListener('input', (e) => { if (e.target.id !== 'dd-sinif') formdanOku(); });
+$('dd-form').addEventListener('change', (e) => { if (e.target.id !== 'dd-sinif') formdanOku(); });
+$('dd-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
 $('dd-yazdir').addEventListener('click', async () => {
   if (!son) return;
   const btn = $('dd-yazdir');
