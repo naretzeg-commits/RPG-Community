@@ -362,15 +362,16 @@
             </div>
           </div>
           <div class="kk-eylem-bar rapor-araclar">
-            <button class="btn btn--primary" type="button" id="kk-savas-turu">Savaş Turu Dene</button>
+            <button class="btn btn--primary" type="button" id="kk-yazdir">Resmî 5e PDF İndir</button>
+            <button class="kk-arac-btn" type="button" id="kk-savas-turu">Savaş Turu Dene</button>
             <button class="kk-arac-btn" type="button" id="kk-onizle">Tam Ekran</button>
-            <button class="kk-arac-btn" type="button" id="kk-yazdir">A4 PDF</button>
             <button class="kk-arac-btn" type="button" id="kk-link-kopya">Paylaş</button>
           </div>
           <details class="kk-diger rapor-araclar">
             <summary>Dışa aktar, kaydet &amp; diğer araçlar ▾</summary>
             <div class="kk-diger__menu">
-              <button class="kk-arac-btn" type="button" id="kk-yazdir-sb">A4 S/B (Kalem Kutulu)</button>
+              <a class="kk-arac-btn" href="../../assets/pdf/5E_CharacterSheet_Fillable.pdf" target="_blank" rel="noopener">Boş 5e PDF Şablonu</a>
+              <button class="kk-arac-btn" type="button" id="kk-yazdir-sb">Tarayıcıdan Yazdır (S/B)</button>
               <button class="kk-arac-btn" type="button" id="kk-oturum-gonder">Oturuma Gönder</button>
               <button class="kk-arac-btn" type="button" id="kk-ai-oyna">AI Roleplay'de Oyna</button>
               <button class="kk-arac-btn" type="button" id="kk-kopya">Metni Kopyala</button>
@@ -445,6 +446,7 @@ import { RENK, satirlaraBol, zeminCiz, kilimCiz, pngIndir, dosyaAdi } from '../.
 
 import { hizliZarBagla } from '../../assets/tools/hizli-zar.js';
 import { oturumaAktar, linkKodla, linkCoz } from '../../assets/tools/disa-aktar.js';
+import { resmi5ePdfIndir } from '../../assets/tools/karakter-pdf.js';
 
 const $ = (id) => document.getElementById(id);
 hizliZarBagla($('kk-kagit-wrap'));
@@ -1029,7 +1031,23 @@ function a4Yazdir(sbMi) {
   aktifSekme = onceki;
   sekmeUygula();
 }
-$('kk-yazdir').addEventListener('click', () => a4Yazdir(false));
+$('kk-yazdir').addEventListener('click', async () => {
+  if (!son) return;
+  const btn = $('kk-yazdir');
+  const eski = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'PDF hazırlanıyor...';
+  try {
+    const dosya = await resmi5ePdfIndir(son);
+    $('kk-durum').textContent = `Resmî doldurulabilir 5e PDF indirildi (${dosya}).`;
+  } catch (err) {
+    $('kk-durum').textContent = 'PDF indirilemedi; tarayıcı yazdırma ekranı açılıyor.';
+    a4Yazdir(false);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = eski;
+  }
+});
 $('kk-yazdir-sb')?.addEventListener('click', () => a4Yazdir(true));
 $('kk-kopya').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(karakterMetni(son)); $('kk-durum').textContent = 'Karakter metni kopyalandı.'; }
