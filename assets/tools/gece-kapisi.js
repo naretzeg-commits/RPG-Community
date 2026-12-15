@@ -1746,6 +1746,11 @@ function sohbetAlaniCiz(vakit, goster) {
       e.stopPropagation();
       if (zarKilidi || bekleyenRisk || sorulmusSohbetler.has(anahtar) || konusmaKesildi.has(vakit)) return;
       sorulmusSohbetler.add(anahtar);
+      if (sorulmusSohbetler.size === 1 || !vakitIfadeleri.get(vakit)?.some((x) => x.tur === 'iddia')) {
+        const kMeta = KADRO_P3[belge.karakter];
+        const iddiaMetin = (vakit === 1 && belge.karakter === 'selim' && !sonsuzDurum) ? SELIM_P1_SAHNE.iddia : kMeta?.iddia;
+        if (iddiaMetin) ifadeEkle(vakit, belge.karakter, 'iddia', iddiaMetin);
+      }
       sohbetAlaniCiz(vakit, true);
       caprazAlaniCiz(vakit, true);
       alametAlaniCiz(vakit, true);
@@ -3341,29 +3346,8 @@ function sahneCiz(adim) {
   let yalanVar = gosterilecekSatirlar.some((s) => s.includes('~~'));
   const ekBloklar = [];
   if (p1SelimGirisiMi) {
-    const ucretsiz = document.createElement('div');
-    ucretsiz.className = 'gk-ucretsiz-kutu';
-    ucretsiz.innerHTML =
-      `<div><b>Ücretsiz gözlem:</b> ${SELIM_P1_SAHNE.ucretsizAyrinti}</div>` +
-      `<div><b>İddia:</b> ${SELIM_P1_SAHNE.iddia}</div>`;
-    ekBloklar.push(ucretsiz);
-    cepNotEkle(`1. Vakit (Ücretsiz gözlem): ${SELIM_P1_SAHNE.ucretsizAyrinti}`);
-    cepNotEkle(`1. Vakit (İddia): ${SELIM_P1_SAHNE.iddia}`);
-    bulguEkle(1, `Ücretsiz gözlem: ${SELIM_P1_SAHNE.ucretsizAyrinti}`);
-    ifadeEkle(1, 'selim', 'iddia', SELIM_P1_SAHNE.iddia);
+    // Ücretsiz gözlem / iddia meta kartı gösterilmez — kapıda yalnız karakterin sözü kalır; oyuncu konuşup belgeyi inceleyerek öğrenir.
   } else if (yeniKapi && kapiSahnesiMi && belgeVeri && !adim.bitti) {
-    const kMeta = KADRO_P3[belgeVeri.karakter];
-    if (kMeta) {
-      const ucretsiz = document.createElement('div');
-      ucretsiz.className = 'gk-ucretsiz-kutu';
-      ucretsiz.innerHTML =
-        `<div><b>Ücretsiz gözlem:</b> ${kMeta.ucretsizAyrinti}</div>` +
-        `<div><b>İddia:</b> ${kMeta.iddia}</div>`;
-      ekBloklar.push(ucretsiz);
-      cepNotEkle(`${vakit}. Vakit (Ücretsiz gözlem): ${kMeta.ucretsizAyrinti}`);
-      cepNotEkle(`${vakit}. Vakit (İddia): ${kMeta.iddia}`);
-      ifadeEkle(vakit, belgeVeri.karakter, 'iddia', kMeta.iddia);
-    }
     const canlilar = icerideCanliKarakterlerAl(vakit);
     const tanikliklar = canliTanikliklariAl({ vakit, hedefKarakter: belgeVeri.karakter, icerideCanliKarakterler: canlilar });
     for (const t of tanikliklar) {
