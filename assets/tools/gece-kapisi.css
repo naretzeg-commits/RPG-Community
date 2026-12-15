@@ -1919,8 +1919,8 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
     bottom: 6px !important;
     width: 58% !important;
     z-index: 7 !important;
-    background: rgba(5, 9, 8, 0.86) !important;
-    border: 1px solid rgba(154, 198, 170, 0.24) !important;
+    background: rgba(10, 8, 7, 0.86) !important;
+    border: 1px solid rgba(200, 168, 114, 0.28) !important;
     border-radius: 3px !important;
     padding: 6px 8px !important;
     backdrop-filter: blur(2px);
@@ -1930,7 +1930,7 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   }
   #top[data-kapi-aktif="1"] .gk-diyalog-kutu .gk-baslik {
     font-size: 9px !important;
-    color: #9ec8ae !important;
+    color: #d6ba8a !important;
     letter-spacing: .02em;
     white-space: nowrap !important;
     overflow: hidden !important;
@@ -1939,7 +1939,7 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   #top[data-kapi-aktif="1"] .gk-diyalog-kutu .gk-defter {
     font-size: 12.5px !important;
     line-height: 1.32 !important;
-    color: #e6f2ea !important;
+    color: #ede3d2 !important;
     overflow: hidden !important;
     flex: 1 1 auto !important;
     display: flex !important;
@@ -2701,7 +2701,7 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   object-position: 50% 24%;
   -webkit-mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 50%, rgba(0,0,0,.62) 74%, transparent 98%);
   mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 50%, rgba(0,0,0,.62) 74%, transparent 98%);
-  filter: sepia(.92) hue-rotate(96deg) saturate(1.12) contrast(1.18) brightness(.84);
+  filter: sepia(.36) saturate(.75) contrast(1.16) brightness(.88);
   transition: filter .32s ease, transform .38s ease;
 }
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-maske-dustu:not(.gk-cutout) img {
@@ -2752,9 +2752,9 @@ html.az-hareket #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-yaklas
 }
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .gk-hotspot:not(:disabled) {
   opacity: .92;
-  border: 1px solid rgba(164,214,186,.55);
-  background: rgba(5,10,9,.9);
-  color: #dff5e6;
+  border: 1px solid rgba(208,176,124,.58);
+  background: rgba(12,9,8,.9);
+  color: #f0e2c8;
   font-size: 10.5px;
   padding: 4px 8px;
 }
@@ -2764,9 +2764,9 @@ html.az-hareket #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-yaklas
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .hs-golge { bottom: 6%; left: 8%; }
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .gk-hotspot:hover:not(:disabled) {
   opacity: 1;
-  border-color: #d8ffe6;
-  background: rgba(14,28,22,.96);
-  color: #f4fff7;
+  border-color: #ffe2a8;
+  background: rgba(34,24,16,.96);
+  color: #fff8ea;
 }
 /* Kapı açıkken adamın doğrudan üstünden inceleme noktaları net ve dokunulabilir */
 #top[data-kapi-aktif="1"] .gk-portre-kap.gk-aralik-acik .gk-hotspot:not(:disabled) {
@@ -2930,3 +2930,53 @@ html.az-hareket .gk-portre-kap.gk-maske-dustu.gk-cutout img {
   color: rgba(232, 242, 234, .68);
 }
 html.az-hareket .gk-bilincalti { display: none !important; }
+
+/* === MASAÜSTÜ TAM-SAHNE RPG DÜZENİ: ALTTAKİ BÖLME GİDER, SAĞ ÜSTTE SÖYLEDİKLERİ, ALTINDA CEVAPLAR === */
+@media (min-width: 861px) {
+  #top[data-kapi-aktif="1"] > .gk-sahne-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(390px, 0.85fr) !important;
+    grid-template-rows: minmax(170px, auto) minmax(0, 1fr) !important;
+    height: calc(100dvh - 44px) !important;
+    max-height: calc(100dvh - 44px) !important;
+    overflow: hidden !important;
+  }
+  #top[data-kapi-aktif="1"] > .gk-sahne-grid > .gk-sol-sutun {
+    display: contents !important;
+  }
+  #top[data-kapi-aktif="1"] #gk-sol {
+    grid-column: 1 !important;
+    grid-row: 1 / 3 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+  #top[data-kapi-aktif="1"] #gk-portre-kap.gk-cutout {
+    left: 6% !important;
+    bottom: 0 !important;
+    width: min(76%, 520px) !important;
+    height: 88% !important;
+  }
+  #top[data-kapi-aktif="1"] #gk-diyalog-kutu {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    border-top: 0 !important;
+    border-left: 1px solid rgba(200,168,114,.22) !important;
+    border-bottom: 1px solid rgba(200,168,114,.18) !important;
+    background: linear-gradient(180deg, rgba(16,13,11,.96), rgba(11,9,8,.98)) !important;
+    padding: 14px 18px 12px !important;
+    max-height: 36dvh !important;
+    min-height: 168px !important;
+    overflow: hidden !important;
+  }
+  #top[data-kapi-aktif="1"] #gk-diyalog-kutu .gk-defter {
+    font-size: 16.5px !important;
+    line-height: 1.5 !important;
+    color: #efe4d2 !important;
+  }
+  #top[data-kapi-aktif="1"] > .gk-sahne-grid > .gk-sag {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    border-left: 1px solid rgba(200,168,114,.22) !important;
+  }
+}
