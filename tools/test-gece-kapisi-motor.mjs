@@ -351,7 +351,7 @@ assert.ok(KUSATMA_GECELERI[3].beklemeMs < KUSATMA_GECELERI[1].beklemeMs, '3. gec
   const visBlok = kaynak.match(/addEventListener\('visibilitychange'[\s\S]*?\}\);/)?.[0] || '';
   assert.ok(visBlok.length > 0, 'visibilitychange bulunamadı');
   assert.equal(/kapidaTaklitVar/.test(visBlok), false, 'visibilitychange kimliğe göre sekme başlığı değiştirmemeli');
-  for (const id of ['gk-kapak-surgu', 'gk-han-odalar', 'gk-pencere-oda', 'gk-ocak-harla', 'gk-sekme-bar', 'gk-emanet-efekt', 'gk-kibrit-serit', 'gk-cep-hanci']) {
+  for (const id of ['gk-kapak-surgu', 'gk-han-odalar', 'gk-pencere-oda', 'gk-ocak-harla', 'gk-sekme-bar', 'gk-emanet-efekt', 'gk-kibrit-serit', 'gk-cep-hanci', 'gk-talimat-kart', 'gk-cep-arsiv']) {
     assert.ok(html.includes(`id="${id}"`), `index.html içinde #${id} bulunamadı`);
   }
   // Kritik import ve TDZ regresyon koruması

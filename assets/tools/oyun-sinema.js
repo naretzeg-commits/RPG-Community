@@ -1009,3 +1009,38 @@ export function kibritSurtmeCal(ilerleme = 0.5, acik = true) {
     src.start(t0, Math.random() * 2, 0.1);
   } catch {}
 }
+
+// Analog kaset kesintisi (tape splice) + 60Hz düşük uğultu
+export function analogStatikCal(sureMs = 240, acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.01;
+  const sn = Math.max(0.12, Math.min(0.65, sureMs / 1000));
+  try {
+    const src = ctx.createBufferSource();
+    src.buffer = kahveGurultuTamponu(ctx, 4);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(1950, t0);
+    flt.Q.value = 1.4;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.055, t0 + 0.015);
+    g.gain.setValueAtTime(0.048, t0 + sn * 0.72);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + sn);
+    src.connect(flt).connect(g).connect(ctx.destination);
+    src.start(t0, Math.random() * 2.2, sn + 0.02);
+
+    const hum = ctx.createOscillator();
+    const hg = ctx.createGain();
+    hum.type = 'sawtooth';
+    hum.frequency.setValueAtTime(58, t0);
+    hg.gain.setValueAtTime(0.0001, t0);
+    hg.gain.linearRampToValueAtTime(0.022, t0 + 0.02);
+    hg.gain.exponentialRampToValueAtTime(0.0001, t0 + sn);
+    hum.connect(hg).connect(ctx.destination);
+    hum.start(t0);
+    hum.stop(t0 + sn + 0.02);
+  } catch {}
+}

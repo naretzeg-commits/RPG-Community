@@ -2802,3 +2802,89 @@ html.az-hareket #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-yaklas
     padding: 3px 6px;
   }
 }
+
+/* === MANDELA CATALOGUE ESİNLİ ANALOG KORKU: GEÇİT TALİMATNAMESİ, TAPE SPLICE VE ARŞİV === */
+.gk-talimat-kart {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.028) 0 1px, transparent 1px 3px),
+    #030304;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  cursor: pointer;
+}
+.gk-talimat-kart[hidden] { display: none !important; }
+.gk-talimat-ic {
+  max-width: 480px;
+  width: 100%;
+  display: grid;
+  gap: 18px;
+  color: #f1f0ec;
+  border-top: 1px solid rgba(255,255,255,.26);
+  border-bottom: 1px solid rgba(255,255,255,.26);
+  padding: 22px 4px;
+}
+.gk-talimat-ust {
+  font: 700 11px/1.3 var(--font-mono, monospace);
+  letter-spacing: .16em;
+  color: #b7b5ae;
+  text-transform: uppercase;
+}
+.gk-talimat-liste {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 12px;
+  font: 400 16px/1.45 "Newsreader", Georgia, serif;
+}
+.gk-talimat-liste b {
+  color: #ffffff;
+  font-weight: 600;
+}
+.gk-talimat-alt {
+  font: 500 10.5px/1.2 var(--font-mono, monospace);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(241,240,236,.52);
+  text-align: right;
+}
+
+/* Analog tape splice + kusurlu oran (Alternate) maske düşüşü */
+.gk-sol.gk-tape-splice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: #020203;
+  pointer-events: none;
+}
+.gk-portre-kap.gk-maske-dustu.gk-cutout img {
+  transform: scaleY(1.09) scaleX(.95) !important;
+  filter: contrast(2.05) brightness(.96) drop-shadow(0 12px 28px rgba(0,0,0,.95)) !important;
+  transition: transform .08s steps(2), filter .08s steps(2);
+}
+html.az-hareket .gk-portre-kap.gk-maske-dustu.gk-cutout img {
+  transform: none !important;
+}
+
+.gk-cep-arsiv {
+  padding: 8px 10px;
+  border-left: 2px solid rgba(190,196,188,.48);
+  background: rgba(12,13,13,.88);
+  display: grid;
+  gap: 4px;
+}
+.gk-cep-arsiv-bas {
+  color: #d8dcd6;
+  font: 700 10px/1.2 var(--font-mono, monospace);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.gk-cep-arsiv-satir {
+  margin: 0;
+  color: #b7beb5;
+  font: 400 11.5px/1.35 "Newsreader", Georgia, serif;
+}
