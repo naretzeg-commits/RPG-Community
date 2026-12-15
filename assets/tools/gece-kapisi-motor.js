@@ -620,6 +620,14 @@ export const GERILIM_OLAYLARI = [
     sesOnceligi: 2,
     metin: 'Kapı aralığından buz gibi bir cereyan esti; alev bir anlığına maviye döndü.',
   },
+  {
+    id: 'pencere_siluet',
+    minVakit: 2,
+    gecikmeMs: 9500,
+    tekrarAraligiMs: 45000,
+    sesOnceligi: 2,
+    metin: 'Pencerenin dışından omuz hizası çatıyı aşan uzun bir gölge geçti; camda bir an donuk bir el izi belirdi.',
+  },
 ];
 
 export function gerilimOlayiUygunMu({

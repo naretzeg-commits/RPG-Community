@@ -514,3 +514,72 @@ export const KARAKTER_SOHBET = {
   ],
 };
 
+// Etkileşimli Ocak Odası: içeri alınan her karakterin han içi davranışı, sosyal paranoya/suçlaması ve kovulma tepkisi.
+export const OCAK_SOHBET = {
+  selim: {
+    oturus: 'Ocağın kenarında lonca kesesini dizine bastırmış oturuyor.',
+    insanSoz: '“Ellerim yeni yeni çözüldü... Dışarıdaki o sesler hâlâ kulağımda. Kimi alacağına çok dikkat et.”',
+    taklitSoz: '“Ateş fazla harlı, biraz geride oturayım. Kapıyı çalanlara iyi bak, dışarısı çok soğuk.”',
+    suclama: '“Şu köşedeki yolcuya dikkat ettin mi? Az önce kımıldadı ama gölgesi bir an geç geldi... Onu burada tutma.”',
+    insanKov: '“Hayır! Beni bu ayaza mı atıyorsun? Ben insanım, yemin ederim!” Sürgüyü arkasından ittiğinde yumrukları bir süre daha tahtayı dövdü.',
+    taklitKov: 'Gülümsemesi bir anda yırtılır gibi genişledi; karanlıkta yalnızca iki donuk gözü parladı. “Beni dışarıda tutabileceğini mi sanıyorsun?”',
+  },
+  zubeyde: {
+    oturus: 'Şalını omuzlarına çekmiş, sıcak su tasını iki eliyle kavramış.',
+    insanSoz: '“Allah razı olsun evladım, kemiklerim ısındı. Ama rüzgâr her estiğinde içim ürperiyor.”',
+    taklitSoz: '“Ne güzel, hepimiz bir aradayız. Kapı çalarsa çekinme, bu ayazda kimse dışarıda kalmasın.”',
+    suclama: '“Evladım, yanımızdaki şu adam ocağa hiç yaklaşmıyor, tek bir kez bile titremiyor... İçim hiç rahat değil.”',
+    insanKov: '“Evladım yapma, dizlerim tutmuyor, iki adımda donarım!” Fırtına yaşlı kadının hıçkırığını anında yuttu.',
+    taklitKov: 'Şalı omzundan kaydı; sesi bir oktav kalınlaşıp ikiye bölündü: “Daha yeni ısınıyorduk evladım...”',
+  },
+  dervis: {
+    oturus: 'Asasını dizinin üstüne koymuş, başını kapıya doğru dinliyor.',
+    insanSoz: '“Gözüm görmez ama kulağım yanılmaz bekçi. Ocağın çıtırtısı bile bu gece huzursuz.”',
+    taklitSoz: '“Sessiz bir köşe bana yeter. İçerideki nefesleri tek tek sayıyorum, merak etme.”',
+    suclama: '“Bekçi... Yanımda oturanın nefes sesi çıkmıyor. Bir insan ocağın başında böyle taş gibi sessiz oturmaz.”',
+    insanKov: '“Kör bir yolcuyu tipiye mi sürüyorsun bekçi? Allah şahit olsun...” Asasının sesi karda yitip gitti.',
+    taklitKov: 'Süt beyazı gözlerinin altından kapkara iki göz bebeği doğrudan yüzüne kilitlendi: “Görmediğimi mi sandın?”',
+  },
+  bekir: {
+    oturus: 'Tüfeği dizinde, gözünü kapıdan ve diğer konuklardan ayırmıyor.',
+    insanSoz: '“Tek fişeğim kaldı. İçeride yanlış biri varsa gözünü kırpmadan söyle, işini bitireyim.”',
+    taklitSoz: '“Silahım yanımda, rahat ol. Sen sadece sıradaki kapıya bak, burayı ben kollarım.”',
+    suclama: '“Şu köşedekinin bakışları hiç hoşuma gitmedi. Bir kez bile kırptığını görmedim. At dışarı şunu.”',
+    insanKov: '“Beni dışarı atarsan içeride seni kim koruyacak?! Hata ediyorsun!” Tüfeğini omzuna atıp karanlığa karıştı.',
+    taklitKov: 'Boş tüfeği gülerek yere bıraktı; uzun parmakları kapı pervazını kazıdı: “Tüfek zaten boştu...”',
+  },
+  kenan: {
+    oturus: 'Yaralı omzunu tutarak duvar dibine yaslanmış, kılıfını göğsünde tutuyor.',
+    insanSoz: '“Kolum hâlâ zonkluyor ama ateş iyi geldi. Sabah ilk ışıkta sancağa dönmem gerek.”',
+    taklitSoz: '“Mektup güvende. Kapıdakileri fazla bekletme, gece uzun.”',
+    suclama: '“İçerideki diğer yolcu az önce fısıldadı ama dudakları kıpırdamadı... Gözünü üstünden ayırma.”',
+    insanKov: '“Yaralı ulağı tipiye mi atıyorsun?! Beylik bunu duyarsa...” Sesi rüzgârda kesildi.',
+    taklitKov: 'Yaralı dediği kolunu hiç acımadan çevirip kapı aralığına dayadı: “Mektupta tek bir kelime vardı: AÇ.”',
+  },
+  yusuf: {
+    oturus: 'Ocağın en dibine çökmüş, ellerini aleve uzatmış titriyor.',
+    insanSoz: '“Usta... Hancı geri gelecek, değil mi? Pencerenin arkasında az önce bir şey geçti sandım.”',
+    taklitSoz: '“Burada çok güzel ısınıyoruz usta. Dışarıda daha çok kişi var, onları da alalım mı?”',
+    suclama: '“Usta, şu oturan kişi bana az önce senin sesinle fısıldadı... Korkuyorum, gönder onu!”',
+    insanKov: '“Usta ne olur yapma! Ben Yusuf, yemin ederim ben Yusuf’um!” Küçük yumrukları tahtada yankılandı.',
+    taklitKov: 'Çocuk yüzü bir saniye karanlıkta uzadı; hancının kalın sesiyle güldü: “Yusuf iki gün önce gitti usta...”',
+  },
+  leyla: {
+    oturus: 'Duvağını dizine toplamış, sessizce ateşin kıvılcımlarına bakıyor.',
+    insanSoz: '“Beni içeri aldığın için sağ ol... Dışarıda kalsaydım sabaha çıkmazdım.”',
+    taklitSoz: '“Düğün türküsü hâlâ kulağımda. İçerisi biraz fazla sessiz değil mi?”',
+    suclama: '“Karşımdaki kişi az önce gülümsedi ama gözleri hiç değişmedi... Ne olur onu dışarı çıkar.”',
+    insanKov: '“İncecik elbiseyle beni karın içine mi atıyorsun?! Vicdanın yok mu!”',
+    taklitKov: 'Duvağın altından buz gibi bir ninni yükseldi; gözleri karanlıkta parladı: “Geçitte görüşürüz...”',
+  },
+  hanci: {
+    oturus: 'Eski taburesine çökmüş, kırık mandalı avucunda evirip çeviriyor.',
+    insanSoz: '“İyi dayandın evlat. Bu gece bitince geçidin anahtarını sana bırakacağım.”',
+    taklitSoz: '“Hanıma döndüm sonunda. Sen artık dinlen evlat, sürgüyü bana bırak.”',
+    suclama: '“İçerideki yüzlerden biri bu geçitten değil evlat... Gözümün ucuyla gördüm, gölgesi çift düşüyor.”',
+    insanKov: '“Beni kendi hanımdan mı kovuyorsun evlat?! Kapıdaki ben değilsem kim hancı?!”',
+    taklitKov: 'Yorgun maskesi düştü; boğuk kahkahası eşiği sarstı: “Kendi hanını bile tanıyamadın...”',
+  },
+};
+
+

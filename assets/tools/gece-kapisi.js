@@ -22,9 +22,10 @@ import {
 import {
   KADRO_P3,
   KARAKTER_SOHBET,
+  OCAK_SOHBET,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=2';
+} from './gece-kapisi-kadro.js?v=3';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=2';
@@ -70,6 +71,29 @@ function korkuGlitchOynat() {
   if (!sol) return;
   sol.classList.add('gk-glitch');
   setTimeout(() => sol.classList.remove('gk-glitch'), 190);
+}
+
+function portreMaskeDusur(sureMs = 2600) {
+  fisiltiCal(sesAcik);
+  kalpAtisiCal(0.95, sesAcik);
+  pixiOrnek?.korkuDarbesi(1.25, 290);
+  if (azHareket()) return;
+  const kap = $('gk-portre-kap');
+  if (!kap) return;
+  kap.classList.add('gk-maske-dustu');
+  setTimeout(() => kap.classList.remove('gk-maske-dustu'), sureMs);
+}
+
+function pencereSiluetiGecir() {
+  fisiltiCal(sesAcik);
+  foleyCal('gicirti', sesAcik, '../../../');
+  if (azHareket()) return;
+  const s = $('gk-pencere-siluet');
+  if (!s) return;
+  s.classList.remove('geciyor');
+  void s.offsetWidth;
+  s.classList.add('geciyor');
+  setTimeout(() => s.classList.remove('geciyor'), 3700);
 }
 
 function korkuSekansiOynat(ustMetin, anaMetin, kirilmaMi = false) {
@@ -323,7 +347,8 @@ function zamanlayiciDuraklatilmaliMi() {
     document.hidden ||
     zarKilidi ||
     bekleyenRisk ||
-    ($('gk-cep-panel') && !$('gk-cep-panel').hidden)
+    ($('gk-cep-panel') && !$('gk-cep-panel').hidden) ||
+    ($('gk-ocak-oda') && !$('gk-ocak-oda').hidden)
   );
 }
 
@@ -633,6 +658,18 @@ function kandilSondurPlanla(vakit) {
       korkuGlitchOynat();
       haptik([30, 50, 30]);
       metanetTetikle('oda_ses', vakit);
+    } else if (olay.id === 'pencere_siluet') {
+      pencereSiluetiGecir();
+      const defter = $('gk-defter');
+      const tur = document.createElement('div');
+      tur.className = 'gk-tur';
+      const p = document.createElement('p');
+      p.style.opacity = '.88';
+      p.style.fontStyle = 'italic';
+      p.textContent = olay.metin;
+      tur.append(p);
+      defter.append(tur);
+      sadeceSonTuruGoster(defter);
     } else {
       foleyCal('gicirti', sesAcik, '../../../');
       fisiltiCal(sesAcik);
@@ -1539,12 +1576,108 @@ function secimleriYenile(vakit, secenekler = {}) {
   } catch {}
 }
 
+function ocakOdasiAcKapa(ac) {
+  const modal = $('gk-ocak-oda');
+  if (!modal) return;
+  const durum = typeof ac === 'boolean' ? ac : modal.hidden;
+  modal.hidden = !durum;
+  if (durum) ocakOdasiCiz();
+  zamanlayicilariSenkronla();
+}
+
+function ocakOdasiCiz(mesajHtml = '') {
+  const grid = $('gk-ocak-grid');
+  const diyalog = $('gk-ocak-diyalog');
+  const vars = oyun?.story?.variablesState;
+  if (!grid || !vars) return;
+  grid.replaceChildren();
+  if (mesajHtml && diyalog) {
+    diyalog.innerHTML = mesajHtml;
+    diyalog.hidden = false;
+  } else if (diyalog && !mesajHtml) {
+    diyalog.hidden = true;
+  }
+
+  const vakit = Number(vars['vakit']) || 1;
+  const iceridekiler = aktifZiyaretciler().filter((z) => Boolean(vars[`${z.key}_iceride`]));
+  if (!iceridekiler.length) {
+    grid.innerHTML = '<p class="gk-ocak-kart-not">Ocak başında kimse yok. Yalnızca ateş çıtırdıyor...</p>';
+    return;
+  }
+  const erkenTaklitVar = Boolean((vars['selim_iceride'] && vars['selim_taklit']) || (vars['zubeyde_iceride'] && vars['zubeyde_taklit']));
+
+  for (const z of iceridekiler) {
+    const karId = geceDagilim?.vakitKarakter?.[z.vakit] || z.key;
+    const taklit = Boolean(vars[`${z.key}_taklit`]);
+    const kayip = vakit >= 3 && erkenTaklitVar && !taklit && z.vakit <= 2;
+    const sohbet = OCAK_SOHBET[karId] || OCAK_SOHBET.selim;
+
+    const kart = document.createElement('div');
+    kart.className = `gk-ocak-kart${kayip ? ' kayip' : ''}`;
+    kart.innerHTML =
+      `<div class="gk-ocak-kart-ust">` +
+        `<img src="../../../img/sahne/konusma/${z.portre}.webp" alt="${z.ad}">` +
+        `<div><div class="gk-ocak-kart-ad">${z.ad}</div><p class="gk-ocak-kart-not">${kayip ? 'Taburesi devrilmiş — ortada yok.' : sohbet.oturus}</p></div>` +
+      `</div>`;
+
+    if (!kayip) {
+      const aks = document.createElement('div');
+      aks.className = 'gk-ocak-aksiyon';
+      const konusBtn = document.createElement('button');
+      konusBtn.type = 'button';
+      konusBtn.className = 'gk-ocak-konus-btn';
+      konusBtn.textContent = 'Konuş';
+      konusBtn.onclick = () => {
+        foleyCal('secim', sesAcik, '../../../');
+        const anaSoz = taklit ? sohbet.taklitSoz : sohbet.insanSoz;
+        const paranoya = iceridekiler.length >= 2 ? `<p style="margin:0;color:#e6c9b8;font-style:italic;">${sohbet.suclama}</p>` : '';
+        miriltiKonus(karId, anaSoz, sesAcik, false);
+        ocakOdasiCiz(`<b>${z.ad}</b><div>${anaSoz}</div>${paranoya}`);
+        cepNotEkle(`Ocak (${z.ad}): ${anaSoz.slice(0, 90)}…`);
+      };
+
+      const kovBtn = document.createElement('button');
+      kovBtn.type = 'button';
+      kovBtn.className = 'gk-ocak-kov-btn';
+      kovBtn.textContent = 'Kapı Dışarı Et';
+      kovBtn.onclick = () => {
+        vars[`${z.key}_iceride`] = false;
+        if (taklit) {
+          vars['taklitci_sayisi'] = Math.max(0, Number(vars['taklitci_sayisi'] || 0) - 1);
+          kapiKirilmaCal(sesAcik);
+          fisiltiCal(sesAcik);
+          kalpAtisiCal(1.0, sesAcik);
+          pixiOrnek?.korkuDarbesi(1.3, 300);
+          sinemaSars($('gk-sol'));
+        } else {
+          vars['insan_sayisi'] = Math.max(0, Number(vars['insan_sayisi'] || 0) - 1);
+          foleyCal('kapiKapat', sesAcik, '../../../');
+          kalpAtisiCal(0.8, sesAcik);
+        }
+        const tepki = taklit ? sohbet.taklitKov : sohbet.insanKov;
+        cepNotEkle(`Ocak (Kovuldu · ${z.ad}): ${tepki.slice(0, 90)}…`);
+        ocakIziCiz();
+        ocakOdasiCiz(`<b>${z.ad} · Kapı Dışarı Edildi</b><div>${tepki}</div>`);
+        nobetKaydet();
+      };
+      aks.append(konusBtn, kovBtn);
+      kart.append(aks);
+    }
+    grid.append(kart);
+  }
+}
+
 function ocakIziCiz() {
   const alan = $('gk-ocak-iz');
+  const btn = $('gk-ocak-btn');
   const vars = oyun?.story?.variablesState;
   if (!alan || !vars) return;
   const vakit = Number(vars['vakit']) || 1;
   const iceridekiler = aktifZiyaretciler().filter((z) => Boolean(vars[`${z.key}_iceride`]));
+  if (btn) {
+    btn.hidden = Boolean(sonsuzDurum || !iceridekiler.length);
+    btn.textContent = `Ocak Odası (${iceridekiler.length})`;
+  }
   if (!iceridekiler.length) { alan.hidden = true; return; }
   const erkenTaklitVar = Boolean((vars['selim_iceride'] && vars['selim_taklit']) || (vars['zubeyde_iceride'] && vars['zubeyde_taklit']));
   alan.hidden = false;
@@ -1555,6 +1688,8 @@ function ocakIziCiz() {
     const koruma = z.key === 'bekir' && !vars['bekir_taklit'];
     return `<span class="gk-ocak-tag${kayip ? ' kayip' : ''}${koruma ? ' koruma' : ''}">${z.ad}${koruma ? ' · Tek Kurşun' : ''}</span>`;
   }).join('');
+  alan.style.cursor = 'pointer';
+  alan.onclick = () => ocakOdasiAcKapa(true);
   if (kayipVar) metanetTetikle('kayip_yuz', vakit);
 }
 
@@ -1736,7 +1871,7 @@ function emanetBarCiz(vakit, goster) {
         foleyCal(belge.taklitMi ? 'darbe' : 'secim', sesAcik, '../../../');
         if (belge.taklitMi) {
           if (sesAcik) ortamSessizlik(1200);
-          pixiOrnek?.korkuDarbesi(1.15, 260);
+          portreMaskeDusur();
           sinemaSars($('gk-sol'));
           tur.append(metinNode('Eşiğin altına bir avuç kaya tuzu serptin. Karşındaki tek bir adım geri sıçradı — sanki kor ateşten sakınıyor.'));
           tur.append(icSesKutusu('ESKİ BİLGİ [Kaya Tuzu]: Kesin sonuç. Tuzdan irkilen şey insan değildir.'));
@@ -1751,7 +1886,7 @@ function emanetBarCiz(vakit, goster) {
         foleyCal(belge.taklitMi ? 'darbe' : 'secim', sesAcik, '../../../');
         if (belge.taklitMi) {
           if (sesAcik) ortamSessizlik(1100);
-          pixiOrnek?.korkuDarbesi(1.1, 240);
+          portreMaskeDusur();
           tur.append(metinNode('Kırık aynayı kapı aralığından uzattın. Yüzü aynada bir saniye geç belirdi — ardından cam kendi kendine ince bir sesle çatladı.'));
           tur.append(icSesKutusu('ŞÜPHE [Kırık Ayna]: Geciken yansıma... Karşındaki bir taklitçi.'));
           cepNotEkle(`${vakit}. Vakit (Kırık Ayna): Yansıması gecikti, cam çatladı — TAKLİTÇİ.`);
@@ -1980,7 +2115,7 @@ function belgeAlaniCiz(vakit, goster) {
             foleyCal(belge.korku ? 'darbe' : 'secim', sesAcik, '../../../');
             if (belge.korku) {
               if (sesAcik) ortamSessizlik(1300);
-              pixiOrnek?.korkuDarbesi(1.25, 290);
+              portreMaskeDusur();
               sinemaSars($('gk-sol'));
               sonGerilim = 0.96;
               gerilimAyarla(sonGerilim, sesAcik);
@@ -2552,6 +2687,8 @@ async function baslat(ikinciGece = false) {
   nobetBittiBilgi = null;
   zarKatmaniKapat();
   riskKutusunuCiz();
+  ocakOdasiAcKapa(false);
+  if ($('gk-ocak-btn')) $('gk-ocak-btn').hidden = true;
   islemDefteri.clear();
   gorulenBulgular.clear();
   vakitIfadeleri.clear();
@@ -3043,6 +3180,8 @@ async function sonsuzModBaslat() {
   aktifZarBitir = null;
   zarKatmaniKapat();
   riskKutusunuCiz();
+  ocakOdasiAcKapa(false);
+  if ($('gk-ocak-btn')) $('gk-ocak-btn').hidden = true;
   emanetler.tuz = true; emanetler.ayna = true; emanetler.yag = true;
   cepNotlari.length = 0;
   sonsuzDurum = { vakit: 1, dikkat: 2, ardisikMasum: 0, sonKar: '', taklit: false, bakilan: new Set(), sonIlkIncelemeler: [], uyarlamaSayisi: 0, uyarlananKanal: null };
@@ -3071,6 +3210,8 @@ const cepAcKapa = (ac) => {
 };
 $('gk-cep-btn').addEventListener('click', () => cepAcKapa());
 $('gk-cep-kapat').addEventListener('click', () => cepAcKapa(false));
+$('gk-ocak-btn')?.addEventListener('click', () => ocakOdasiAcKapa());
+$('gk-ocak-kapat')?.addEventListener('click', () => ocakOdasiAcKapa(false));
 
 document.addEventListener('visibilitychange', () => {
   zamanlayicilariSenkronla();
@@ -3119,6 +3260,8 @@ document.addEventListener('keydown', (e) => {
     delikAc(true);
   } else if (e.code === 'KeyD' && !e.ctrlKey && !e.metaKey && !e.altKey) {
     cepAcKapa();
+  } else if (e.key === 'Escape' && $('gk-ocak-oda') && !$('gk-ocak-oda').hidden) {
+    ocakOdasiAcKapa(false);
   } else if (e.key === 'Escape' && !$('gk-cep-panel').hidden) {
     cepAcKapa(false);
   }

@@ -1373,6 +1373,184 @@ html, body {
 }
 html.az-hareket .gk-korku-sekans__bas,
 html.az-hareket .gk-kapsam[data-korku="3"] .gk-sol::after { animation: none !important; }
+
+/* Maske düşmesi: yüz karanlığa gömülür, yalnız iki soluk göz parlar */
+.gk-portre-kap.gk-maske-dustu img {
+  filter: brightness(.24) contrast(2.1) saturate(.18) !important;
+  transform: scale(1.12) !important;
+}
+.gk-goz-parilti {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease;
+  background:
+    radial-gradient(circle 6px at 41% 31%, rgba(246,250,255,.95) 0%, rgba(190,218,238,.42) 45%, transparent 72%),
+    radial-gradient(circle 6px at 59% 31%, rgba(246,250,255,.95) 0%, rgba(190,218,238,.42) 45%, transparent 72%);
+}
+.gk-portre-kap.gk-maske-dustu .gk-goz-parilti {
+  opacity: 1;
+  animation: gk-goz-titreme .28s ease-in-out infinite alternate;
+}
+@keyframes gk-goz-titreme {
+  from { opacity: .78; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.03); }
+}
+
+/* Pencereden geçen uzun ürpertici siluet */
+.gk-pencere-siluet {
+  position: absolute;
+  top: 6%;
+  bottom: 0;
+  left: -30%;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse 46px 140px at 50% 42%, rgba(3,2,5,.92) 0%, rgba(3,2,5,.65) 55%, transparent 80%);
+  filter: blur(4px);
+}
+.gk-pencere-siluet.geciyor {
+  animation: gk-siluet-gecis 3.6s ease-in-out forwards;
+}
+@keyframes gk-siluet-gecis {
+  0%   { left: -24%; opacity: 0; transform: scaleY(1.15); }
+  18%  { opacity: .88; }
+  55%  { left: 48%; opacity: .94; transform: scaleY(1.24); }
+  85%  { opacity: .7; }
+  100% { left: 112%; opacity: 0; transform: scaleY(1.1); }
+}
+
+/* Etkileşimli Ocak Odası (hanın içindeki konuklarla konuşma, suçlama ve yüzleşme/kovma) */
+.gk-ocak-oda {
+  position: fixed;
+  inset: 0;
+  z-index: 42;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: radial-gradient(circle at 50% 35%, rgba(44,24,14,.92) 0%, rgba(6,5,8,.97) 75%);
+  animation: gkKarartmaIn .2s ease both;
+}
+.gk-ocak-oda[hidden] { display: none; }
+.gk-ocak-oda-ic {
+  width: min(820px, 100%);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  padding: 18px 20px;
+  border-radius: 6px;
+  border: 1px solid rgba(200,168,114,.42);
+  background: linear-gradient(180deg, #171210, #0d0a0c);
+  box-shadow: 0 24px 64px rgba(0,0,0,.85);
+  display: grid;
+  gap: 14px;
+}
+.gk-ocak-oda-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(200,168,114,.22);
+}
+.gk-ocak-oda-etiket {
+  display: block;
+  font: 700 10px/1.2 var(--font-mono, monospace);
+  letter-spacing: .12em;
+  color: #c8a872;
+}
+.gk-ocak-oda-bas {
+  margin: 3px 0 0;
+  font: 500 22px/1.2 "Newsreader", Georgia, serif;
+  color: #f3e4cb;
+}
+.gk-ocak-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.gk-ocak-kart {
+  padding: 11px;
+  border-radius: 4px;
+  border: 1px solid rgba(200,168,114,.26);
+  background: rgba(14,11,13,.9);
+  display: grid;
+  gap: 8px;
+}
+.gk-ocak-kart.kayip {
+  border-color: rgba(194,85,85,.55);
+  background: rgba(34,12,14,.75);
+}
+.gk-ocak-kart-ust {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gk-ocak-kart img {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 1px solid rgba(200,168,114,.32);
+}
+.gk-ocak-kart.kayip img {
+  filter: grayscale(1) brightness(.35) contrast(1.4);
+}
+.gk-ocak-kart-ad {
+  font: 600 15px/1.2 "Newsreader", Georgia, serif;
+  color: #f3d9a8;
+}
+.gk-ocak-kart-not {
+  margin: 0;
+  font: 400 12.5px/1.4 "Newsreader", Georgia, serif;
+  color: #bfb4a4;
+}
+.gk-ocak-aksiyon {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.gk-ocak-aksiyon button {
+  flex: 1 1 90px;
+  padding: 6px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  font: 600 10.5px/1.2 var(--font-mono, monospace);
+}
+.gk-ocak-konus-btn {
+  border: 1px solid rgba(200,168,114,.4);
+  background: rgba(28,22,17,.92);
+  color: #f3d9a8;
+}
+.gk-ocak-konus-btn:hover { background: rgba(44,34,24,.96); border-color: #ffe3a8; }
+.gk-ocak-kov-btn {
+  border: 1px solid rgba(194,85,85,.55);
+  background: rgba(68,18,22,.65);
+  color: #f6c2bc;
+}
+.gk-ocak-kov-btn:hover { background: rgba(112,26,30,.85); border-color: #ff9e96; }
+.gk-ocak-diyalog {
+  padding: 12px 14px;
+  border-left: 2px solid #c8a872;
+  background: rgba(24,19,16,.94);
+  font: 400 14.5px/1.5 "Newsreader", Georgia, serif;
+  color: #f1e6d4;
+  display: grid;
+  gap: 6px;
+}
+.gk-ocak-diyalog[hidden] { display: none; }
+.gk-ocak-diyalog b {
+  font: 700 10.5px/1.2 var(--font-mono, monospace);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #c8a872;
+}
+html.az-hareket .gk-pencere-siluet.geciyor,
+html.az-hareket .gk-portre-kap.gk-maske-dustu .gk-goz-parilti { animation: none !important; }
 .gk-tur.retro-gizli { display: none; }
 .gk-diyalog-alt {
   display: flex;

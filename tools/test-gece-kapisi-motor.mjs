@@ -6,6 +6,7 @@ import {
 import {
   KADRO_P3,
   KARAKTER_SOHBET,
+  OCAK_SOHBET,
   canliTanikliklariAl,
   ifadeleriEslestir,
 } from '../assets/tools/gece-kapisi-kadro.js';
@@ -227,6 +228,8 @@ for (const k of tumKar) {
   for (const s of KARAKTER_SOHBET[k]) {
     assert.ok(s.id && s.soru && s.insan && s.taklit, `Eksik sohbet içeriği: ${k}/${s.id}`);
   }
+  const oc = OCAK_SOHBET[k];
+  assert.ok(oc && oc.oturus && oc.insanSoz && oc.taklitSoz && oc.suclama && oc.insanKov && oc.taklitKov, `Eksik Ocak Odası verisi: ${k}`);
   for (const y of YANILTICI_ISARETLER) {
     const saglamYollar = m.kanitYollari.filter((yol) => yol !== y.id);
     assert.ok(saglamYollar.length >= 2, `${k} (${y.id}) için en az 2 bağımsız kanıt yolu olmalı`);
