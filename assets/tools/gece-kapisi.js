@@ -3134,7 +3134,7 @@ function sahneCiz(adim) {
       const kapiModuIcinCutout = Boolean(aktifPortreKarakter && KARAKTER_META[aktifPortreKarakter]?.ifadeler && adim.secimler.some((c) => c.metin.includes('Sürgüyü çek')));
       $('gk-portre').src = kapiModuIcinCutout
         ? portreYoluBul(aktifPortreKarakter, 'normal')
-        : `../../../img/sahne/konusma/${id}.webp`;
+        : (id === '85' ? '../../../img/sahne/gece-kapisi/hanci/giris.webp' : `../../../img/sahne/konusma/${id}.webp`);
       const pKap = $('gk-portre-kap');
       pKap.classList.toggle('gk-cutout', kapiModuIcinCutout);
       pKap.classList.remove('gk-hotspots-acik', 'gk-yaklasma');
