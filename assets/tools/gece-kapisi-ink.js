@@ -17,7 +17,15 @@ export const YANILTICI_ISARETLER = [
 ];
 
 export const KARAKTER_META = {
-  selim:   { vakit: 1, key: 'selim',   ad: 'Kâtip Selim',   portre: '68'  },
+  selim:   {
+    vakit: 1, key: 'selim', ad: 'Kâtip Selim', portre: '68',
+    ifadeler: {
+      normal: 'gece-kapisi/selim/normal',
+      konus:  'gece-kapisi/selim/konus',
+      korku:  'gece-kapisi/selim/korku',
+      bozuk:  'gece-kapisi/selim/bozuk',
+    },
+  },
   zubeyde: { vakit: 2, key: 'zubeyde', ad: 'Ebe Zübeyde',   portre: '15'  },
   dervis:  { vakit: 2, key: 'zubeyde', ad: 'Kör Derviş',    portre: '116' },
   bekir:   { vakit: 3, key: 'bekir',   ad: 'Avcı Bekir',    portre: '130' },

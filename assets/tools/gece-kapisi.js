@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=10';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=11';
 import {
   GECMISLER,
   BECERI_ADLARI,
@@ -258,11 +258,65 @@ function korkuGlitchOynat() {
   setTimeout(() => sol.classList.remove('gk-glitch'), 190);
 }
 
+let aktifPortreKarakter = null;
+let konusmaIfadeTimer = 0;
+let ifadeGeriDonTimer = 0;
+const onYuklenenIfadeler = new Set();
+
+function portreYoluBul(karVeyaId, ifade = 'normal') {
+  let meta = null;
+  if (karVeyaId && typeof karVeyaId === 'object') {
+    meta = karVeyaId;
+  } else if (karVeyaId && KARAKTER_META[karVeyaId]) {
+    meta = KARAKTER_META[karVeyaId];
+  } else if (karVeyaId) {
+    meta = Object.values(KARAKTER_META).find((m) => String(m.portre) === String(karVeyaId)) || null;
+  }
+  const ozel = meta?.ifadeler?.[ifade] || meta?.ifadeler?.normal;
+  if (ozel) return `../../../img/sahne/${ozel}.webp`;
+  const id = meta?.portre || karVeyaId || '85';
+  return `../../../img/sahne/konusma/${id}.webp`;
+}
+
+function karakterKimlikPortreden(karVeyaId) {
+  if (karVeyaId && KARAKTER_META[karVeyaId]) return karVeyaId;
+  for (const [k, m] of Object.entries(KARAKTER_META)) {
+    if (String(m.portre) === String(karVeyaId)) return k;
+  }
+  return null;
+}
+
+function ifadeleriOnYukle(karId) {
+  const ifadeler = KARAKTER_META[karId]?.ifadeler;
+  if (!ifadeler || onYuklenenIfadeler.has(karId)) return;
+  onYuklenenIfadeler.add(karId);
+  for (const yol of Object.values(ifadeler)) {
+    const img = new Image();
+    img.src = `../../../img/sahne/${yol}.webp`;
+  }
+}
+
+function portreIfadeAyarla(karId, ifade = 'normal', sureMs = 0) {
+  const hedef = karId || aktifPortreKarakter;
+  if (!hedef || !KARAKTER_META[hedef]?.ifadeler) return;
+  const img = $('gk-portre');
+  if (!img) return;
+  clearTimeout(ifadeGeriDonTimer);
+  ifadeGeriDonTimer = 0;
+  img.src = portreYoluBul(hedef, ifade);
+  if (sureMs > 0 && ifade !== 'normal') {
+    ifadeGeriDonTimer = setTimeout(() => {
+      if (aktifPortreKarakter === hedef) img.src = portreYoluBul(hedef, 'normal');
+    }, sureMs);
+  }
+}
+
 function portreMaskeDusur(sureMs = 2600) {
   fisiltiCal(sesAcik);
   kalpAtisiCal(0.95, sesAcik);
   kulakCinlamasiCal(0.65, sesAcik);
   pixiOrnek?.korkuDarbesi(1.25, 290);
+  portreIfadeAyarla(aktifPortreKarakter, 'bozuk', sureMs);
   if (azHareket()) return;
   const kap = $('gk-portre-kap');
   if (!kap) return;
@@ -316,6 +370,20 @@ function konusmaDurumuAyarla(acik, karakter = 'anlatici') {
   const etiket = $('gk-konusan-etiket');
   const aktifMi = Boolean(acik && karakter && karakter !== 'anlatici');
   if (kap) kap.classList.toggle('gk-konusuyor', aktifMi);
+  clearInterval(konusmaIfadeTimer);
+  konusmaIfadeTimer = 0;
+  if (aktifMi && KARAKTER_META[karakter]?.ifadeler?.konus && !azHareket()) {
+    let agizAcik = false;
+    konusmaIfadeTimer = setInterval(() => {
+      if (aktifPortreKarakter !== karakter || ifadeGeriDonTimer) return;
+      agizAcik = !agizAcik;
+      const img = $('gk-portre');
+      if (img) img.src = portreYoluBul(karakter, agizAcik ? 'konus' : 'normal');
+    }, 155);
+  } else if (aktifPortreKarakter && KARAKTER_META[aktifPortreKarakter]?.ifadeler && !ifadeGeriDonTimer) {
+    const img = $('gk-portre');
+    if (img) img.src = portreYoluBul(aktifPortreKarakter, 'normal');
+  }
   if (etiket) {
     etiket.hidden = !aktifMi;
     if (aktifMi) {
@@ -1053,6 +1121,7 @@ function cepDefterCiz() {
                 const notM = aktifBelge.taklitMi ? es.taklitDefter : es.insanDefter;
                 cepNotEkle(`${aktifVakit}. Vakit (${notM})`);
                 bulguEkle(aktifVakit, notM);
+                portreIfadeAyarla(aktifBelge.karakter, 'korku', 2200);
               }
               sadeceSonTuruGoster(defter);
               beklemeKur(aktifVakit, aktifBelge);
@@ -1556,6 +1625,7 @@ function caprazAlaniCiz(vakit, goster) {
         if (z.basarili) {
           cepNotEkle(`1. Vakit (${dal.defter})`);
           bulguEkle(vakit, dal.defter);
+          portreIfadeAyarla(belge.karakter, 'korku', 2400);
         }
       } else {
         const cevap = z.basarili
@@ -1565,6 +1635,7 @@ function caprazAlaniCiz(vakit, goster) {
         if (z.basarili && belge.taklitMi) {
           tur.append(icSesKutusu(`ŞÜPHE [Çapraz Sorgu]: ${veri.taklitIpucu}`));
           pixiOrnek?.korkuDarbesi(0.75, 200);
+          portreIfadeAyarla(belge.karakter, 'korku', 2400);
           cepNotEkle(`${vakit}. Vakit (Sorgu): ${veri.taklitIpucu}`);
           bulguEkle(vakit, veri.taklitIpucu);
         } else if (z.basarili) {
@@ -2000,7 +2071,7 @@ function ocakOdasiCiz(mesajHtml = '') {
     kart.className = `gk-ocak-kart${kayip ? ' kayip' : ''}`;
     kart.innerHTML =
       `<div class="gk-ocak-kart-ust">` +
-        `<img src="../../../img/sahne/konusma/${z.portre}.webp" alt="${z.ad}">` +
+        `<img src="${portreYoluBul(z, 'normal')}" alt="${z.ad}">` +
         `<div><div class="gk-ocak-kart-ad">${z.ad}</div><p class="gk-ocak-kart-not">${kayip ? 'Taburesi devrilmiş — ortada yok.' : sohbet.oturus}</p></div>` +
       `</div>`;
 
@@ -2738,6 +2809,7 @@ function belgeAlaniCiz(vakit, goster) {
         if (z.basarili) {
           cepNotEkle(`1. Vakit (${dal.defter})`);
           bulguEkle(vakit, dal.defter);
+          portreIfadeAyarla(belge.karakter, 'korku', 2400);
         } else if (z.seviye === 'basarisiz') {
           riskTeklifiKontrolEt({ kayit, vakit, karakter: belge.karakter, taklitMi: belge.taklitMi });
         }
@@ -2903,7 +2975,11 @@ function sahneCiz(adim) {
     if (tag.startsWith('BASLIK:')) { $('gk-baslik').textContent = tag.slice(7).trim(); yeniKapi = true; }
     else if (tag.startsWith('PORTRE:')) {
       const id = tag.slice(7).trim();
-      $('gk-portre').src = `../../../img/sahne/konusma/${id}.webp`;
+      aktifPortreKarakter = karakterKimlikPortreden(id);
+      if (aktifPortreKarakter) ifadeleriOnYukle(aktifPortreKarakter);
+      clearTimeout(ifadeGeriDonTimer);
+      ifadeGeriDonTimer = 0;
+      $('gk-portre').src = portreYoluBul(aktifPortreKarakter || id, 'normal');
       $('gk-portre-kap').hidden = false;
       odakSifirla();
     } else if (tag.startsWith('ATMOSFER:')) yeniAtmosfer = tag.slice(9).trim();
@@ -3594,7 +3670,11 @@ function sonsuzTurAc() {
   const baslik = `${s.vakit}. Vakit · Bitmeyen Tipi — ${meta.ad}`;
   $('gk-baslik').textContent = baslik;
   vakitKarartmaGoster(baslik);
-  $('gk-portre').src = `../../../img/sahne/konusma/${meta.portre}.webp`;
+  aktifPortreKarakter = kar;
+  ifadeleriOnYukle(kar);
+  clearTimeout(ifadeGeriDonTimer);
+  ifadeGeriDonTimer = 0;
+  $('gk-portre').src = portreYoluBul(kar, 'normal');
   $('gk-portre-kap').hidden = false;
   $('gk-portre-kap').classList.add('gk-aralik-kapali');
   $('gk-portre-kap').classList.remove('gk-aralik-acik', 'gk-goz-dayadi', 'gk-usume');
@@ -4126,7 +4206,11 @@ async function nobetYukle() {
       const kar = sonsuzDurum.sonKar || 'selim';
       const meta = KARAKTER_META[kar] || KARAKTER_META.selim;
       $('gk-baslik').textContent = `${sonsuzDurum.vakit}. Vakit · Bitmeyen Tipi — ${meta.ad}`;
-      $('gk-portre').src = `../../../img/sahne/konusma/${meta.portre}.webp`;
+      aktifPortreKarakter = kar;
+      ifadeleriOnYukle(kar);
+      clearTimeout(ifadeGeriDonTimer);
+      ifadeGeriDonTimer = 0;
+      $('gk-portre').src = portreYoluBul(kar, 'normal');
       $('gk-portre-kap').hidden = false;
       $('gk-delik-btn').hidden = false;
       diegeticHudCiz();
