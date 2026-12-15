@@ -2996,8 +2996,13 @@ function sahneCiz(adim) {
       clearTimeout(ifadeGeriDonTimer);
       ifadeGeriDonTimer = 0;
       $('gk-portre').src = portreYoluBul(aktifPortreKarakter || id, 'normal');
-      $('gk-portre-kap').classList.toggle('gk-cutout', Boolean(aktifPortreKarakter && KARAKTER_META[aktifPortreKarakter]?.ifadeler));
-      $('gk-portre-kap').hidden = false;
+      const pKap = $('gk-portre-kap');
+      pKap.classList.toggle('gk-cutout', Boolean(aktifPortreKarakter && KARAKTER_META[aktifPortreKarakter]?.ifadeler));
+      pKap.classList.remove('gk-hotspots-acik', 'gk-yaklasma');
+      pKap.hidden = false;
+      void pKap.offsetWidth;
+      pKap.classList.add('gk-yaklasma');
+      setTimeout(() => pKap.classList.remove('gk-yaklasma'), 450);
       odakSifirla();
     } else if (tag.startsWith('ATMOSFER:')) yeniAtmosfer = tag.slice(9).trim();
     else if (tag.startsWith('FOLEY:')) {
@@ -4019,7 +4024,7 @@ document.addEventListener('visibilitychange', () => {
         tur.className = 'gk-tur';
         tur.append(icSesKutusu('İÇGÜDÜ: Gözünü ayırdığında kapı aralığındaki nefes biraz daha yaklaşmıştı.'));
         defter.append(tur);
-        defter.scrollTop = defter.scrollHeight;
+        sadeceSonTuruGoster(defter);
       }
     }
   }
@@ -4056,6 +4061,9 @@ const portreKandilTasi = (e) => {
 };
 portreKap.addEventListener('pointermove', portreKandilTasi, { passive: true });
 portreKap.addEventListener('pointerdown', (e) => {
+  if (!e.target?.closest?.('.gk-hotspot') && kapiModuAktif) {
+    portreKap.classList.toggle('gk-hotspots-acik');
+  }
   if (!portreKap.classList.contains('gk-aralik-acik')) return;
   portreKandilTasi(e);
 }, { passive: true });

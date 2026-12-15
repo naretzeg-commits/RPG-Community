@@ -2579,6 +2579,21 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   object-position: 50% 24%;
   -webkit-mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 50%, rgba(0,0,0,.62) 74%, transparent 98%);
   mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 50%, rgba(0,0,0,.62) 74%, transparent 98%);
+  filter: sepia(.92) hue-rotate(96deg) saturate(1.12) contrast(1.18) brightness(.84);
+  transition: filter .32s ease, transform .38s ease;
+}
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-maske-dustu:not(.gk-cutout) img {
+  filter: sepia(.95) hue-rotate(-32deg) saturate(1.65) contrast(1.38) brightness(.88);
+}
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-yaklasma img {
+  animation: gkYaklas .42s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes gkYaklas {
+  0% { opacity: 0; transform: scale(.92) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+html.az-hareket #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-yaklasma img {
+  animation: none !important;
 }
 /* Şeffaf belden-yukarı cutout figür: kutusuz, perdesiz, doğrudan ahşap eşik tahtalarının önünde sol-altta */
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout {
@@ -2609,7 +2624,8 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   transition: opacity .22s ease;
 }
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout:hover .gk-hotspots,
-#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout:focus-within .gk-hotspots {
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout:focus-within .gk-hotspots,
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-hotspots-acik .gk-hotspots {
   opacity: 1;
 }
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .gk-hotspot:not(:disabled) {
