@@ -1048,17 +1048,25 @@ function caprazAlaniCiz(vakit, goster) {
   const belge = goster ? vakitBelgesiAl(vakit) : null;
   const p1SelimMi = Boolean(!sonsuzDurum && vakit === 1 && belge?.karakter === 'selim');
   const veri = p1SelimMi ? SELIM_P1_SAHNE.kanallar.capraz : (belge ? GECE_KAPISI_CAPRAZ[belge.karakter] : null);
-  if (!veri || !belge || sorulmusCapraz.has(vakit) || konusmaKesildi.has(vakit)) {
+  if (!veri || !belge) {
     btn.hidden = true;
     return;
   }
+  const soruldu = sorulmusCapraz.has(vakit);
+  const sustu = konusmaKesildi.has(vakit);
   const beceri = beceriDegeri('ikna');
   const olasilik = etkinOlasilik(beceri, 'normal', 0);
   btn.hidden = false;
+  btn.disabled = soruldu || sustu;
   const kisaSoru = veri.soru.replace(/^Sorgula:\s*/i, '');
-  btn.innerHTML = `<span class="gk-rozet-etiket ucretsiz">Sorgula · Ücretsiz</span>${kisaSoru} · İkna %${olasilik.yuzde}`;
+  btn.innerHTML = soruldu
+    ? `<span class="gk-rozet-etiket">✓ Soruldu</span>${kisaSoru}`
+    : sustu
+      ? `<span class="gk-rozet-etiket">Sustu</span>Karşındaki artık konuşmuyor`
+      : `<span class="gk-rozet-etiket ucretsiz">Sorgula · Ücretsiz</span>${kisaSoru} · İkna %${olasilik.yuzde}`;
   btn.title = `İkna · Normal · ${beceri} veya altı · 0 dikkat`;
-  btn.onclick = () => {
+  btn.onclick = (e) => {
+    e.stopPropagation();
     if (zarKilidi || bekleyenRisk || sorulmusCapraz.has(vakit) || konusmaKesildi.has(vakit)) return;
     const { kayit } = kayitliIslemCoz(islemDefteri, {
       nobetId,
@@ -1074,7 +1082,7 @@ function caprazAlaniCiz(vakit, goster) {
     });
     if (!kayit) return;
     sorulmusCapraz.add(vakit);
-    btn.hidden = true;
+    caprazAlaniCiz(vakit, true);
     foleyCal('secim', sesAcik, '../../../');
     zarAnimasyonuOynat(kayit, 'Çapraz sorgu · İkna', () => {
       const defter = $('gk-defter');
@@ -1131,17 +1139,22 @@ function alametAlaniCiz(vakit, goster) {
   if (!btn) return;
   const belge = goster ? vakitBelgesiAl(vakit) : null;
   const p1SelimMi = Boolean(!sonsuzDurum && vakit === 1 && belge?.karakter === 'selim');
-  if (!p1SelimMi || sorulmusAlamet.has(vakit)) {
+  if (!p1SelimMi) {
     btn.hidden = true;
     return;
   }
+  const soruldu = sorulmusAlamet.has(vakit);
   const veri = SELIM_P1_SAHNE.kanallar.alamet;
   const beceri = beceriDegeri('halkInanislari');
   const olasilik = etkinOlasilik(beceri, 'normal', 0);
   btn.hidden = false;
-  btn.innerHTML = `<span class="gk-rozet-etiket ucretsiz">Alamet · Ücretsiz</span>${veri.etiket} · Halk inanışları %${olasilik.yuzde}`;
+  btn.disabled = soruldu;
+  btn.innerHTML = soruldu
+    ? `<span class="gk-rozet-etiket">✓ Tartıldı</span>${veri.etiket}`
+    : `<span class="gk-rozet-etiket ucretsiz">Alamet · Ücretsiz</span>${veri.etiket} · Halk inanışları %${olasilik.yuzde}`;
   btn.title = `Halk inanışları · Normal · ${beceri} veya altı · 0 dikkat`;
-  btn.onclick = () => {
+  btn.onclick = (e) => {
+    e.stopPropagation();
     if (zarKilidi || bekleyenRisk || sorulmusAlamet.has(vakit)) return;
     const { kayit } = kayitliIslemCoz(islemDefteri, {
       nobetId,
@@ -1157,7 +1170,7 @@ function alametAlaniCiz(vakit, goster) {
     });
     if (!kayit) return;
     sorulmusAlamet.add(vakit);
-    btn.hidden = true;
+    alametAlaniCiz(vakit, true);
     foleyCal('secim', sesAcik, '../../../');
     zarAnimasyonuOynat(kayit, 'Eşik alameti · Halk inanışları', () => {
       const dal = belge.taklitMi ? veri.taklit : veri.insan;
