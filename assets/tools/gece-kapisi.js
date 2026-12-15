@@ -44,6 +44,39 @@ const NOBET_DEPO = 'rpgcommunity-gece-kapisi-nobet-v1';
 const GECELER_DEPO = 'rpgcommunity-gece-kapisi-geceler-v1';
 const NOBET_SURUM = 1;
 const ORIJINAL_BASLIK = document.title;
+const KORKU_FAVICON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#12090b"/><ellipse cx="16" cy="16" rx="12" ry="7" fill="none" stroke="#c85242" stroke-width="2"/><circle cx="16" cy="16" r="3.6" fill="#e65a44"/></svg>');
+let orijinalFaviconHref = '';
+let sekmeGizliBasMs = 0;
+
+function faviconDegistir(korkuMu) {
+  let link = document.querySelector('link[rel~="icon"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = 'icon';
+    document.head.append(link);
+  }
+  if (!orijinalFaviconHref) orijinalFaviconHref = link.getAttribute('href') || '../../../favicon.ico';
+  link.href = korkuMu ? KORKU_FAVICON : orijinalFaviconHref;
+}
+
+function gecitKaydiOlustur(sonAd, vars) {
+  const liste = aktifZiyaretciler();
+  const kurtarilan = liste.filter((z) => Boolean(vars?.[`${z.key}_iceride`]) && !Boolean(vars?.[`${z.key}_taklit`])).length;
+  const gecmisAd = aktifGecmis?.ad || 'Gece Bekçisi';
+  if (sonAd === 'Boş Ocak') {
+    return `15. Kış Sabahı · Geçit Kaydı: Hanın kapısı içeriden değil dışarıdan parçalanmış bulundu. Ocak buz tutmuştu; ${gecmisAd.toLowerCase()} geceyi tek başına geçirmeye kalkışmış.`;
+  }
+  if (sonAd === 'İçerideki Ses') {
+    return `15. Kış Sabahı · Geçit Kaydı: Sabah kervanı handan duman tüttüğünü gördü ama içeride kimseyi bulamadı. Sürgü sağlamdı; ne olduysa içeride olmuş.`;
+  }
+  if (sonAd === 'Kanlı Eşik') {
+    return `15. Kış Sabahı · Geçit Kaydı: Eşikte barut isi ve kurumuş izler vardı. ${gecmisAd} ile içerideki silahlı yolcu şafağı zor çıkardı; ${kurtarilan} yolcu hayatta kaldı.`;
+  }
+  if (sonAd === 'Nöbeti devret') {
+    return `15. Kış Sabahı · Geçit Kaydı: Nöbet defteri yarıda bırakılmış, kandil masada sönmüştü. ${gecmisAd} sabah kervanıyla geçitten indi.`;
+  }
+  return `15. Kış Sabahı · Geçit Kaydı: Tipi dindiğinde hanın kapısı sağlamdı. ${gecmisAd} şafağa ${kurtarilan} sağ yolcuyla çıktı; geçit halkı o geceyi uzun süre konuştu.`;
+}
 const azHareket = () => document.documentElement.classList.contains('az-hareket') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let oyun = null;
@@ -1780,6 +1813,21 @@ function ocakOdasiCiz(mesajHtml = '') {
     grid.innerHTML = '<p class="gk-ocak-kart-not">Ocak başında kimse yok. Yalnızca ateş çıtırdıyor...</p>';
     return;
   }
+  // 4. Duvar / Ortam kayması: 3. vakitten sonra ocak odasında ince atmosferik huzursuzluk (kanıt metnini değiştirmez).
+  if (vakit >= 3) {
+    const kaymalar = [
+      'Ocak taşının kenarında yeni erimiş kar suyu birikmiş.',
+      'Duvar çıtasında daha önce olmayan taze tırnak izleri seçiliyor.',
+      'Kandilin duvardaki gölgesi içerideki kişi sayısından bir fazla gibi oynuyor.',
+    ];
+    const notP = document.createElement('p');
+    notP.className = 'gk-ocak-kart-not';
+    notP.style.gridColumn = '1 / -1';
+    notP.style.fontStyle = 'italic';
+    notP.style.color = '#b8a48c';
+    notP.textContent = kaymalar[(vakit + iceridekiler.length) % kaymalar.length];
+    grid.append(notP);
+  }
   const erkenTaklitVar = Boolean((vars['selim_iceride'] && vars['selim_taklit']) || (vars['zubeyde_iceride'] && vars['zubeyde_taklit']));
 
   for (const z of iceridekiler) {
@@ -1902,33 +1950,48 @@ function sonMuhruIndir(sonAd) {
 
   ctx.fillStyle = '#c8a872';
   ctx.font = '600 14px monospace';
-  ctx.fillText('RPG COMMUNITY · GECE KAPISI · ŞAFAK KAYDI', 56, 72);
+  ctx.fillText(`RPG COMMUNITY · GECE KAPISI · ${aktifGecmis?.ad?.toUpperCase() || 'GECE BEKÇİSİ'} · METANET ${mevcutMetanet}`, 56, 72);
 
   ctx.fillStyle = '#ede3d2';
-  ctx.font = '600 42px Georgia, serif';
-  ctx.fillText(sonAd || 'Şafak', 56, 128);
+  ctx.font = '600 40px Georgia, serif';
+  ctx.fillText(sonAd || 'Şafak', 56, 122);
 
   ctx.strokeStyle = 'rgba(200,168,114,0.28)';
-  ctx.beginPath(); ctx.moveTo(56, 152); ctx.lineTo(904, 152); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(56, 144); ctx.lineTo(904, 144); ctx.stroke();
 
-  let y = 195;
+  let y = 182;
   const liste = aktifZiyaretciler();
-  const adimY = liste.length > 4 ? 50 : 58;
+  const adimY = liste.length > 4 ? 42 : 48;
   for (const z of liste) {
     const iceride = Boolean(vars?.[`${z.key}_iceride`]);
     const taklit = Boolean(vars?.[`${z.key}_taklit`]);
     ctx.fillStyle = '#ede3d2';
-    ctx.font = '600 20px Georgia, serif';
+    ctx.font = '600 19px Georgia, serif';
     ctx.fillText(`${z.vakit}. Vakit · ${z.ad}`, 56, y);
 
     ctx.fillStyle = taklit ? '#d47070' : '#9ab896';
-    ctx.font = '600 15px monospace';
+    ctx.font = '600 14px monospace';
     ctx.fillText(taklit ? 'GERÇEK: TAKLİTÇİ' : 'GERÇEK: İNSAN', 470, y);
 
     ctx.fillStyle = '#c8a872';
     ctx.fillText(iceride ? 'KARAR: İÇERİ ALDIN' : 'KARAR: KİLİTLEDİN', 690, y);
     y += adimY;
   }
+
+  // Sabah Geçit Kaydı özeti (2 satır)
+  const kayit = gecitKaydiOlustur(sonAd, vars);
+  ctx.strokeStyle = 'rgba(200,168,114,0.2)';
+  ctx.beginPath(); ctx.moveTo(56, 404); ctx.lineTo(904, 404); ctx.stroke();
+  ctx.fillStyle = '#d4c6ae';
+  ctx.font = 'italic 15px Georgia, serif';
+  const kelimeler = kayit.split(' ');
+  let satir1 = '', satir2 = '';
+  for (const k of kelimeler) {
+    if ((satir1 + ' ' + k).length <= 92) satir1 = (satir1 + ' ' + k).trim();
+    else satir2 = (satir2 + ' ' + k).trim();
+  }
+  ctx.fillText(satir1, 56, 430);
+  if (satir2) ctx.fillText(satir2.slice(0, 96), 56, 452);
 
   // Balmumu mühür
   ctx.fillStyle = '#7a2226';
@@ -1943,7 +2006,7 @@ function sonMuhruIndir(sonAd) {
 
   ctx.fillStyle = '#9d907e';
   ctx.font = '400 13px monospace';
-  ctx.fillText('rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/', 56, 488);
+  ctx.fillText('rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/', 56, 492);
 
   const a = document.createElement('a');
   a.download = `gece-kapisi-${(sonAd || 'safak').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
@@ -2866,7 +2929,8 @@ function sahneCiz(adim) {
         : sonBaslik === 'Kanlı Eşik'
           ? 'İçerideki silahlı yolcu taklitçiyi durdurdu, şafağa sağ ulaştın.'
           : 'Taklitçileri dışarıda tutup insanları kurtararak şafağı gördün.';
-    ozetKart.innerHTML = `<div class="gk-son-ozet-bas">${durumEtiket}</div><p class="gk-son-ozet-alt">${ozetMetin}</p>`;
+    const kayitMetin = gecitKaydiOlustur(sonBaslik, vars);
+    ozetKart.innerHTML = `<div class="gk-son-ozet-bas">${durumEtiket}</div><p class="gk-son-ozet-alt">${ozetMetin}</p><p class="gk-son-ozet-alt" style="margin-top:6px;font-style:italic;color:#c8b89f;">${kayitMetin}</p>`;
     secEl.append(ozetKart);
 
     const aksiyon = document.createElement('div');
@@ -3460,10 +3524,33 @@ $('gk-ocak-kapat')?.addEventListener('click', () => ocakOdasiAcKapa(false));
 
 document.addEventListener('visibilitychange', () => {
   zamanlayicilariSenkronla();
-  if (document.hidden && kapidaTaklitVar) {
+  // Kimlikten bağımsız 4. duvar gerilimi: kapıda biri varken sekmeden çıkınca başlık ve favicon değişir.
+  if (document.hidden && kapiModuAktif) {
+    sekmeGizliBasMs = Date.now();
     document.title = 'KAPIYI AÇ';
-  } else if (!document.hidden && document.title !== ORIJINAL_BASLIK) {
-    setTimeout(() => { document.title = ORIJINAL_BASLIK; }, 750);
+    faviconDegistir(true);
+  } else if (!document.hidden) {
+    const gecenMs = sekmeGizliBasMs ? Date.now() - sekmeGizliBasMs : 0;
+    sekmeGizliBasMs = 0;
+    if (document.title !== ORIJINAL_BASLIK) {
+      setTimeout(() => {
+        document.title = ORIJINAL_BASLIK;
+        faviconDegistir(false);
+      }, 850);
+    } else {
+      faviconDegistir(false);
+    }
+    if (kapiModuAktif && gecenMs >= 10000 && !$('gk-delik-btn')?.hidden) {
+      fisiltiCal(sesAcik);
+      const defter = $('gk-defter');
+      if (defter) {
+        const tur = document.createElement('div');
+        tur.className = 'gk-tur';
+        tur.append(icSesKutusu('İÇGÜDÜ: Gözünü ayırdığında kapı aralığındaki nefes biraz daha yaklaşmıştı.'));
+        defter.append(tur);
+        defter.scrollTop = defter.scrollHeight;
+      }
+    }
   }
 });
 

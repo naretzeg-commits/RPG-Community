@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {
   KARAKTER_META,
   YANILTICI_ISARETLER,
@@ -7,6 +8,7 @@ import {
   KADRO_P3,
   KARAKTER_SOHBET,
   OCAK_SOHBET,
+  HAN_KAYIT_DEFTERI,
   canliTanikliklariAl,
   ifadeleriEslestir,
 } from '../assets/tools/gece-kapisi-kadro.js';
@@ -317,4 +319,28 @@ assert.equal(HANCI_SIRRI_KAYNAKLAR.length, 3);
   assert.equal(dikkat, 1, 'Selim içerideyken belge açılışı ücretsiz olmalı');
 }
 
-console.log('test-gece-kapisi-motor: OK (d100, 49/50, 1000 bonus/ceza, RNG, idempotent, 3 geçmiş, riskli tekrar, metanet, P3 8 karakter + tanıklık, P4 gerilim + öğrenen + geceler arası, P5 kaynak zinciri)');
+// 17. Han Kayıt Defteri & 8/8 karakter tam kapsamı
+for (const kar of Object.keys(KADRO_P3)) {
+  const def = HAN_KAYIT_DEFTERI[kar];
+  assert.ok(def && def.baslik && def.kayitlar.length >= 2, `${kar} için Han Kayıt Defteri eksik`);
+  assert.ok(def.kandilIz?.insan && def.kandilIz?.taklit, `${kar} için kandil izi (insan/taklit) eksik`);
+  assert.ok(KARAKTER_SOHBET[kar]?.length >= 3, `${kar} için en az 3 sohbet sorusu olmalı`);
+  assert.ok(OCAK_SOHBET[kar]?.suclama && OCAK_SOHBET[kar]?.insanKov && OCAK_SOHBET[kar]?.taklitKov, `${kar} için Ocak Odası tepkisi eksik`);
+}
+
+// 18. Gizlilik ve bedava kimlik sızıntısı regresyon koruması (gece-kapisi.js)
+{
+  const kaynak = fs.readFileSync(new URL('../assets/tools/gece-kapisi.js', import.meta.url), 'utf8');
+  assert.equal(/—\s*(TAKLİTÇİ|İNSAN)/.test(kaynak), false, 'Cep defterinde doğrudan kimlik damgası (— TAKLİTÇİ / — İNSAN) olmamalı');
+  const delikBlok = kaynak.match(/function delikAc\([\s\S]*?\n\}/)?.[0] || '';
+  assert.ok(delikBlok.length > 0, 'delikAc bulunamadı');
+  assert.equal(/taklitMi/.test(delikBlok), false, 'delikAc kimliğe göre dallanmamalı (bedava taklitçi dedektörü)');
+  const beklemeBlok = kaynak.match(/function beklemeKur\([\s\S]*?\n\}/)?.[0] || '';
+  assert.ok(beklemeBlok.length > 0, 'beklemeKur bulunamadı');
+  assert.equal(/taklitMi/.test(beklemeBlok), false, 'beklemeKur kimliğe göre dallanmamalı (bedava bekleme dedektörü)');
+  const visBlok = kaynak.match(/addEventListener\('visibilitychange'[\s\S]*?\}\);/)?.[0] || '';
+  assert.ok(visBlok.length > 0, 'visibilitychange bulunamadı');
+  assert.equal(/kapidaTaklitVar/.test(visBlok), false, 'visibilitychange kimliğe göre sekme başlığı değiştirmemeli');
+}
+
+console.log('test-gece-kapisi-motor: OK (d100, 49/50, 1000 bonus/ceza, RNG, idempotent, 3 geçmiş, riskli tekrar, metanet, P3 8 karakter + tanıklık, P4 gerilim + öğrenen + geceler arası, P5 kaynak zinciri, Han Defteri + gizlilik koruması)');
