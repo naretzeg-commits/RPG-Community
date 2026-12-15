@@ -24,9 +24,10 @@ import {
   KARAKTER_SOHBET,
   OCAK_SOHBET,
   HAN_KAYIT_DEFTERI,
+  KUSATMA_GECELERI,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=8';
+} from './gece-kapisi-kadro.js?v=9';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=3';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=2';
@@ -63,19 +64,26 @@ function gecitKaydiOlustur(sonAd, vars) {
   const liste = aktifZiyaretciler();
   const kurtarilan = liste.filter((z) => Boolean(vars?.[`${z.key}_iceride`]) && !Boolean(vars?.[`${z.key}_taklit`])).length;
   const gecmisAd = aktifGecmis?.ad || 'Gece Bekçisi';
+  const geceNo = geceDagilim?.geceNo || (geceDagilim?.ikinciGece ? 2 : 1);
+  const gunEtiket = `${14 + geceNo}. Kış Sabahı · ${geceNo}/3 Gece`;
   if (sonAd === 'Boş Ocak') {
-    return `15. Kış Sabahı · Geçit Kaydı: Hanın kapısı içeriden değil dışarıdan parçalanmış bulundu. Ocak buz tutmuştu; ${gecmisAd.toLowerCase()} geceyi tek başına geçirmeye kalkışmış.`;
+    return `${gunEtiket}: Hanın kapısı dışarıdan parçalanmış bulundu. Ocak buz tutmuştu; ${gecmisAd.toLowerCase()} geceyi tek başına geçirmeye kalkışmış.`;
   }
   if (sonAd === 'İçerideki Ses') {
-    return `15. Kış Sabahı · Geçit Kaydı: Sabah kervanı handan duman tüttüğünü gördü ama içeride kimseyi bulamadı. Sürgü sağlamdı; ne olduysa içeride olmuş.`;
+    return `${gunEtiket}: Sabah kervanı handan duman tüttüğünü gördü ama içeride kimseyi bulamadı. Sürgü sağlamdı; ne olduysa içeride olmuş.`;
   }
   if (sonAd === 'Kanlı Eşik') {
-    return `15. Kış Sabahı · Geçit Kaydı: Eşikte barut isi ve kurumuş izler vardı. ${gecmisAd} ile içerideki silahlı yolcu şafağı zor çıkardı; ${kurtarilan} yolcu hayatta kaldı.`;
+    return `${gunEtiket}: Eşikte barut isi ve kurumuş izler vardı. ${gecmisAd} ile içerideki silahlı yolcu şafağı zor çıkardı; ${kurtarilan} yolcu hayatta kaldı.`;
   }
   if (sonAd === 'Nöbeti devret') {
-    return `15. Kış Sabahı · Geçit Kaydı: Nöbet defteri yarıda bırakılmış, kandil masada sönmüştü. ${gecmisAd} sabah kervanıyla geçitten indi.`;
+    return `${gunEtiket}: Nöbet defteri yarıda bırakılmış, kandil masada sönmüştü. ${gecmisAd} sabah kervanıyla geçitten indi.`;
   }
-  return `15. Kış Sabahı · Geçit Kaydı: Tipi dindiğinde hanın kapısı sağlamdı. ${gecmisAd} şafağa ${kurtarilan} sağ yolcuyla çıktı; geçit halkı o geceyi uzun süre konuştu.`;
+  if (geceNo === 3) {
+    const hafiza = geceHafizaOku();
+    const toplamKurtarilan = Number(hafiza?.toplamKurtarilan || 0);
+    return `${gunEtiket} · Kış Kuşatması Bitti: Üç gecenin ardından tipi dindi, geçit açıldı. ${gecmisAd} kuşatma boyunca ${Math.max(kurtarilan, toplamKurtarilan)} yolcuyu sağ çıkardı.`;
+  }
+  return `${gunEtiket}: Tipi dindiğinde hanın kapısı sağlamdı. ${gecmisAd} şafağa ${kurtarilan} sağ yolcuyla çıktı; geçit halkı o geceyi uzun süre konuştu.`;
 }
 const azHareket = () => document.documentElement.classList.contains('az-hareket') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -757,9 +765,10 @@ function geceHafizaOku() {
   } catch { return null; }
 }
 
-function geceHafizaKaydet() {
+function geceHafizaKaydet(basariliMi = false) {
   const vars = oyun?.story?.variablesState;
   if (!vars || sonsuzDurum) return;
+  const onceki = geceHafizaOku() || {};
   const kurtarilanlar = [];
   let kapidaKalanMasum = null;
   for (const z of aktifZiyaretciler()) {
@@ -768,11 +777,20 @@ function geceHafizaKaydet() {
     if (iceride && !taklit) kurtarilanlar.push(z.key);
     if (!iceride && !taklit && !kapidaKalanMasum) kapidaKalanMasum = z.ad;
   }
+  const geceNo = geceDagilim?.geceNo || (geceDagilim?.ikinciGece ? 2 : 1);
+  const tamamlananGeceler = basariliMi
+    ? Math.max(Number(onceki.tamamlananGeceler || 0), geceNo)
+    : Number(onceki.tamamlananGeceler || 0);
+  const toplamKurtarilan = geceNo === 1
+    ? kurtarilanlar.length
+    : Number(onceki.toplamKurtarilan || 0) + kurtarilanlar.length;
   try {
     localStorage.setItem(GECELER_DEPO, JSON.stringify({
-      surum: 1,
+      surum: 2,
       kurtarilanlar,
       kapidaKalanMasum,
+      tamamlananGeceler,
+      toplamKurtarilan,
       hanciSirriBulunan: [...hanciSirriBulunan],
     }));
   } catch {}
@@ -1073,8 +1091,9 @@ function beklemeKur(vakit, belgeVeri) {
     defter.scrollTop = defter.scrollHeight;
   };
 
-  // Aşama 1 (18 sn): Ortak sabırsızlık tepkisi (iki kimlikte de aynı, bedava ipucu vermez)
-  beklemeTimer.baslat(18000, () => {
+  // Aşama 1 (14–18 sn; 3. gecede baskı daha erken başlar — kimliği bedava ele vermez)
+  const geceMeta = KUSATMA_GECELERI[geceDagilim?.geceNo || 1] || KUSATMA_GECELERI[1];
+  beklemeTimer.baslat(geceMeta.beklemeMs, () => {
     if (zamanlayiciDuraklatilmaliMi() || $('gk-delik-btn').hidden) return;
     kapiRitmiCal(belgeVeri.karakter, false, sesAcik);
     if (!beklemeNotuVakitler.has(vakit)) {
@@ -1587,8 +1606,14 @@ function aktifZiyaretciler() {
 function ikinciGeceAcikMi() {
   try {
     const k = JSON.parse(localStorage.getItem(SONLAR_DEPO) || '[]');
-    return Array.isArray(k) && (k.includes('Şafak Tanığı') || k.includes('Geçidin Yeni Hancısı'));
+    const h = geceHafizaOku();
+    return (Array.isArray(k) && (k.includes('Şafak Tanığı') || k.includes('Kanlı Eşik') || k.includes('Geçidin Yeni Hancısı')))
+      || Number(h?.tamamlananGeceler || 0) >= 1;
   } catch { return false; }
+}
+
+function ucuncuGeceAcikMi() {
+  return Number(geceHafizaOku()?.tamamlananGeceler || 0) >= 2;
 }
 
 function vakitBelgesiAl(vakit) {
@@ -3001,7 +3026,7 @@ function sahneCiz(adim) {
     caprazAlaniCiz(vakit, false);
     alametAlaniCiz(vakit, false);
     const toplamSon = sonKaydet(sonBaslik);
-    geceHafizaKaydet();
+    geceHafizaKaydet(!kotuSonMu);
     const vars = oyun?.story?.variablesState;
     const kotuSonMu = sonBaslik === 'İçerideki Ses' || sonBaslik === 'Boş Ocak' || sonBaslik === 'Nöbeti devret';
     if (kotuSonMu) {
@@ -3079,8 +3104,16 @@ function sahneCiz(adim) {
       b2.type = 'button';
       b2.className = 'gk-sec';
       b2.innerHTML = '<span>☽</span><span>2. Gece: Kayıp Hancı (5 Kapı)</span>';
-      b2.onclick = () => baslat(true);
+      b2.onclick = () => baslat(2);
       aksiyon.append(b2);
+    }
+    if (ucuncuGeceAcikMi()) {
+      const b3 = document.createElement('button');
+      b3.type = 'button';
+      b3.className = 'gk-sec';
+      b3.innerHTML = '<span>✦</span><span>3. Gece: Kış Kuşatması (Final · 5 Kapı)</span>';
+      b3.onclick = () => baslat(3);
+      aksiyon.append(b3);
     }
     const bSonsuz = document.createElement('button');
     bSonsuz.type = 'button';
@@ -3109,7 +3142,10 @@ function sahneCiz(adim) {
   nobetKaydet();
 }
 
-async function baslat(ikinciGece = false) {
+async function baslat(geceParam = 1) {
+  const geceNo = geceParam === true ? 2 : (Number(geceParam) === 3 ? 3 : Number(geceParam) === 2 ? 2 : 1);
+  const ikinciGece = geceNo >= 2;
+  const kusatma = KUSATMA_GECELERI[geceNo] || KUSATMA_GECELERI[1];
   nobetTemizle();
   ocakKriziGecildi = false;
   ocakHarlandi = false;
@@ -3153,7 +3189,7 @@ async function baslat(ikinciGece = false) {
   kandilOlayiOldu = false;
   kandilTimer.iptal();
   $('gk-kibrit-katman').hidden = true;
-  $('gk-baslik').textContent = ikinciGece ? 'Gece Kapısı · 2. Gece' : 'Gece Kapısı · Giriş';
+  $('gk-baslik').textContent = kusatma.ad;
   $('gk-defter').innerHTML = '<div class="gk-tur"><p style="opacity:.7;">Ink anlatı motoru hazırlanıyor...</p></div>';
   odakSifirla();
   beklemeDurdur();
@@ -3166,12 +3202,19 @@ async function baslat(ikinciGece = false) {
   kapidaTaklitVar = false;
   emanetler.tuz = true; emanetler.ayna = true; emanetler.yag = true;
   aktifKarakter = 'anlatici';
-  sonGerilim = 0.15;
+  sonGerilim = geceNo === 3 ? 0.34 : geceNo === 2 ? 0.22 : 0.15;
   sonBaslik = '';
   let aday = rastgeleGeceSec(undefined, Boolean(ikinciGece));
   if (aday.indeks === sonGeceIdx) aday = rastgeleGeceSec(sonGeceIdx + 1, Boolean(ikinciGece));
-  geceDagilim = aday;
+  geceDagilim = { ...aday, geceNo };
   sonGeceIdx = aday.indeks;
+  if (kusatma.metanetYorgunluk > 0) {
+    mevcutMetanet = Math.max(50, mevcutMetanet - kusatma.metanetYorgunluk);
+  }
+  cepNotEkle(`${kusatma.ad}: ${kusatma.pusula}`);
+  if (geceNo >= 2 && oncekiHafiza?.kurtarilanlar?.length) {
+    cepNotEkle(`Önceki geceden sağ çıkanlar: ${oncekiHafiza.kurtarilanlar.length} yolcu.`);
+  }
 
   const uyari = $('gk-uyari-serit');
   uyari.textContent = geceDagilim.yaniltici.not;

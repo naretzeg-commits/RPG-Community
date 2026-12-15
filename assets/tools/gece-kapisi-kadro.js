@@ -707,5 +707,34 @@ export const HAN_KAYIT_DEFTERI = {
   },
 };
 
+// Faz 4: 3 Gecelik Kış Kuşatması kampanya verisi (her gece değişen geçit pusulası kuralı)
+export const KUSATMA_GECELERI = {
+  1: {
+    no: 1,
+    ad: '1. Gece · İlk Tipi',
+    kapilar: 4,
+    pusula: 'Geçit yeni kapandı. Kapıya gelenleri tek bir işaretle yargılama; sözü belgeyle tart.',
+    beklemeMs: 18000,
+    metanetYorgunluk: 0,
+  },
+  2: {
+    no: 2,
+    ad: '2. Gece · Kayıp Hancı',
+    kapilar: 5,
+    pusula: 'Dün gece içeri aldıkların bu gece de geçitte konuşuluyor. Tipi sertleşti; odunluktan haber yok.',
+    beklemeMs: 17000,
+    metanetYorgunluk: 0,
+  },
+  3: {
+    no: 3,
+    ad: '3. Gece · Kış Kuşatması (Final)',
+    kapilar: 5,
+    pusula: 'Üçüncü gece. Yollar tamamen silindi; dışarıdakiler daha sabırsız, soğuk daha ağır. Şafağa çıkarsan kuşatma kırılır.',
+    beklemeMs: 14000,
+    metanetYorgunluk: 5,
+  },
+};
+
+
 
 
