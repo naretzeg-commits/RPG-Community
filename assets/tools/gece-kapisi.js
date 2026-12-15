@@ -59,6 +59,62 @@ $('gk-vizor-kapat')?.addEventListener('click', () => vizor.durdur());
 
 let delikAcikMi = false;
 let ocakKriziGecildi = false;
+let aktifSekme = 'konus';
+let kapiModuAktif = false;
+
+function sekmeAyarla(sekme = 'konus') {
+  aktifSekme = sekme;
+  const bar = $('gk-sekme-bar');
+  if (bar) {
+    for (const b of bar.querySelectorAll('.gk-sekme-btn')) {
+      const secili = b.dataset.sekme === aktifSekme;
+      b.classList.toggle('aktif', secili);
+      b.setAttribute('aria-selected', secili ? 'true' : 'false');
+    }
+  }
+  if (!kapiModuAktif) return;
+  if ($('gk-sekme-konus')) $('gk-sekme-konus').hidden = aktifSekme !== 'konus';
+  if ($('gk-sekme-incele')) $('gk-sekme-incele').hidden = aktifSekme !== 'incele';
+  if ($('gk-sekme-belge')) $('gk-sekme-belge').hidden = aktifSekme !== 'belge';
+  if (aktifSekme === 'konus' && $('gk-nokta-konus')) $('gk-nokta-konus').hidden = true;
+}
+
+function sekmeModuAyarla(kapiAktif, sifirla = false) {
+  kapiModuAktif = Boolean(kapiAktif);
+  const kapsam = document.querySelector('.gk-kapsam');
+  if (kapsam) kapsam.dataset.kapiAktif = kapiModuAktif ? '1' : '0';
+  const bar = $('gk-sekme-bar');
+  if (bar) bar.hidden = !kapiModuAktif;
+  if (kapiModuAktif) {
+    if (sifirla) {
+      if ($('gk-nokta-konus')) $('gk-nokta-konus').hidden = true;
+      sekmeAyarla('konus');
+    } else {
+      sekmeAyarla(aktifSekme);
+    }
+  } else {
+    if ($('gk-sekme-konus')) $('gk-sekme-konus').hidden = true;
+    if ($('gk-sekme-belge')) $('gk-sekme-belge').hidden = true;
+    if ($('gk-sekme-incele')) $('gk-sekme-incele').hidden = false;
+  }
+}
+
+function sorguAcikMi(vakit) {
+  if (sorulmusCapraz.has(vakit) || sorulmusAlamet.has(vakit) || acilmisBelgeler.has(vakit)) return true;
+  for (const x of sorulmusSohbetler) {
+    if (x.startsWith(`${vakit}:`)) return true;
+  }
+  const ifadeler = vakitIfadeleri.get(vakit) || [];
+  return ifadeler.some((i) => i.tur === 'bulgu');
+}
+
+document.querySelectorAll('#gk-sekme-bar .gk-sekme-btn').forEach((b) => {
+  b.addEventListener('click', () => {
+    if (zarKilidi || bekleyenRisk) return;
+    foleyCal('secim', sesAcik, '../../../');
+    sekmeAyarla(b.dataset.sekme || 'konus');
+  });
+});
 
 function korkuSeviyesiGuncelle() {
   const kapsam = document.querySelector('.gk-kapsam');
@@ -461,6 +517,8 @@ function bulguEkle(vakit, metin) {
   const belge = vakitBelgesiAl(vakit);
   if (belge?.karakter) {
     ifadeEkle(vakit, belge.karakter, 'bulgu', metin);
+    caprazAlaniCiz(vakit, true);
+    alametAlaniCiz(vakit, true);
   }
 }
 
@@ -1064,6 +1122,7 @@ function nobetiDevret(sebep = 'Metanetin tükendi. Sürgüyü bir sonraki bekçi
   nobetBittiBilgi = { sonAd: 'Nöbeti devret', sebep };
   delikAcikMi = false;
   $('gk-delik-btn').hidden = true;
+  sekmeModuAyarla(false);
   korkuSeviyesiGuncelle();
   $('gk-belge-alan').hidden = true;
   $('gk-emanet-kap').hidden = true;
@@ -1268,6 +1327,8 @@ function sohbetAlaniCiz(vakit, goster) {
       if (zarKilidi || bekleyenRisk || sorulmusSohbetler.has(anahtar) || konusmaKesildi.has(vakit)) return;
       sorulmusSohbetler.add(anahtar);
       sohbetAlaniCiz(vakit, true);
+      caprazAlaniCiz(vakit, true);
+      alametAlaniCiz(vakit, true);
       foleyCal('secim', sesAcik, '../../../');
       if (aktifYazici) { aktifYazici(); aktifYazici = null; }
       retroAkisDurdur();
@@ -1296,9 +1357,12 @@ function caprazAlaniCiz(vakit, goster) {
   const belge = goster ? vakitBelgesiAl(vakit) : null;
   const p1SelimMi = Boolean(!sonsuzDurum && vakit === 1 && belge?.karakter === 'selim');
   const veri = p1SelimMi ? SELIM_P1_SAHNE.kanallar.capraz : (belge ? GECE_KAPISI_CAPRAZ[belge.karakter] : null);
-  if (!veri || !belge) {
+  if (!veri || !belge || !sorguAcikMi(vakit)) {
     btn.hidden = true;
     return;
+  }
+  if (aktifSekme !== 'konus' && !sorulmusCapraz.has(vakit) && $('gk-nokta-konus')) {
+    $('gk-nokta-konus').hidden = false;
   }
   const soruldu = sorulmusCapraz.has(vakit);
   const sustu = konusmaKesildi.has(vakit);
@@ -1387,7 +1451,7 @@ function alametAlaniCiz(vakit, goster) {
   if (!btn) return;
   const belge = goster ? vakitBelgesiAl(vakit) : null;
   const p1SelimMi = Boolean(!sonsuzDurum && vakit === 1 && belge?.karakter === 'selim');
-  if (!p1SelimMi) {
+  if (!p1SelimMi || !sorguAcikMi(vakit)) {
     btn.hidden = true;
     return;
   }
@@ -2089,6 +2153,7 @@ function incelemeEtiketi(b, metin) {
 function diegeticHudCiz() {
   const hak = sonsuzDurum?.dikkat ?? oyun?.story?.variablesState?.['dikkat'] ?? 2;
   $('gk-kalan').textContent = 'Kalan dikkat ' + hak;
+  if ($('gk-sekme-dikkat')) $('gk-sekme-dikkat').textContent = String(hak);
   if ($('gk-metanet')) $('gk-metanet').textContent = 'Metanet ' + mevcutMetanet;
   korkuSeviyesiGuncelle();
   adimRehberiGuncelle();
@@ -2420,6 +2485,8 @@ function belgeAlaniCiz(vakit, goster) {
       }
       acilmisBelgeler.add(vakit);
       diegeticHudCiz();
+      caprazAlaniCiz(vakit, true);
+      alametAlaniCiz(vakit, true);
       if (sonsuzDurum) sonsuzSecimleriCiz();
       else secimleriYenile(vakit, { belgeYenile: false });
     }
@@ -2588,6 +2655,7 @@ function sahneCiz(adim) {
     delikAcikMi = false;
     $('gk-bugu').classList.remove('aktif');
     $('gk-delik-btn').hidden = false;
+    sekmeModuAyarla(true, true);
     korkuSeviyesiGuncelle();
     beklemeKur(vakit, belgeVeri);
     kandilSondurPlanla(vakit);
@@ -2596,6 +2664,7 @@ function sahneCiz(adim) {
     beklemeDurdur();
     delikAcikMi = false;
     $('gk-delik-btn').hidden = true;
+    sekmeModuAyarla(false);
     korkuSeviyesiGuncelle();
     $('gk-bugu').classList.remove('aktif');
     $('gk-portre-kap').classList.remove('gk-aralik-kapali', 'gk-aralik-acik', 'gk-goz-dayadi', 'gk-usume');
@@ -3210,6 +3279,7 @@ function sonsuzTurAc() {
   $('gk-bugu').classList.remove('aktif');
   $('gk-delik-btn').hidden = false;
   kapidaTaklitVar = s.taklit;
+  sekmeModuAyarla(true, true);
 
   kapiRitmiCal(kar, false, sesAcik);
   sonGerilim = Math.min(0.95, 0.35 + s.vakit * 0.06);
@@ -3318,6 +3388,7 @@ function sonsuzBitir(sebep) {
   kapidaTaklitVar = false;
   delikAcikMi = false;
   $('gk-delik-btn').hidden = true;
+  sekmeModuAyarla(false);
   korkuSeviyesiGuncelle();
   $('gk-emanet-kap').hidden = true;
   $('gk-belge-alan').hidden = true;
