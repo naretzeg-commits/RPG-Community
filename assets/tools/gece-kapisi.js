@@ -2768,16 +2768,14 @@ function ritimliYaz(p, tamMetin, karakter = 'anlatici', bozuk = false, bittiCb =
 
 function icSesKutusu(govde) {
   const m = govde.match(/^([^:]+):(.*)$/);
-  const div = document.createElement('div');
-  div.className = 'gk-ses';
-  const ad = m ? m[1].trim() : 'İÇ SES';
+  const ad = m ? m[1].trim() : '';
   const anahtar = Object.keys(SES_RENK).find((k) => ad.startsWith(k));
-  div.style.setProperty('--ses-r', SES_RENK[anahtar] || '#c8a872');
-  const b = document.createElement('b');
-  b.textContent = ad;
-  div.append(b, document.createTextNode(m ? ' — ' + m[2].trim() : govde));
+  const metin = m ? m[2].trim() : govde.trim();
+  const p = document.createElement('p');
+  p.className = 'gk-ic-fisilti';
+  p.textContent = metin;
   icSesStereoTon(SES_PAN[anahtar] ?? 0, sesAcik);
-  return div;
+  return p;
 }
 
 function belgeAlaniCiz(vakit, goster) {
@@ -3379,10 +3377,7 @@ function sahneCiz(adim) {
     pixiOrnek?.korkuDarbesi(0.9, 240);
   }
 
-  for (const tag of adim.etiketler) {
-    if (!tag.startsWith('SES:')) continue;
-    ekBloklar.push(icSesKutusu(tag.slice(4).trim()));
-  }
+  // Sahne girişindeki SES: etiketleri konuşmayı ezmez; karakterin kendi sözü ekranda kalır.
 
   // Meta-korku: geçen gece "İçerideki Ses" ile yenildiysen ilk taklitçi bunu hatırlar
   if (yeniKapi && kapiSahnesiMi && belgeVeri?.taklitMi && !oncekiYenilgiHatirlandi) {

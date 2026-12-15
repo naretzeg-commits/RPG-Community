@@ -3085,6 +3085,8 @@ html.az-hareket .gk-bilincalti { display: none !important; }
 
   /* Kafa karıştıran duvar notu / pano kutularını kaldır */
   #top .gk-pusula-not,
+  #top #gk-uyari-serit,
+  #top .gk-gecmis-bas,
   #top .gk-gecmis-baslik,
   #top #gk-talimat-kart {
     display: none !important;
@@ -3166,4 +3168,15 @@ html.az-hareket .gk-bilincalti { display: none !important; }
 #top[data-konusma-asama="1"] #gk-hotspots {
   opacity: 0 !important;
   pointer-events: none !important;
+}
+
+/* Etiketsiz, kutusuz iç düşünce fısıltısı (ESKİ BİLGİ / İÇGÜDÜ [Başarısız] kutusu yerine) */
+.gk-ic-fisilti {
+  margin: 8px 0 0;
+  padding: 0;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(214, 200, 178, .72);
+  text-shadow: 0 1px 8px rgba(0,0,0,.95);
 }
