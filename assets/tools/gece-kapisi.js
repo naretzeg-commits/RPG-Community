@@ -2981,7 +2981,8 @@ function sahneCiz(adim) {
         `<span class="gk-gecmis-guclu">${g.ad}</span>`;
       btn.onclick = () => {
         aktifGecmis = g;
-        mevcutMetanet = g.beceriler.metanet;
+        const yorgunluk = KUSATMA_GECELERI[geceDagilim?.geceNo || 1]?.metanetYorgunluk || 0;
+      mevcutMetanet = Math.max(45, g.beceriler.metanet - yorgunluk);
         foleyCal('secim', sesAcik, '../../../');
         for (const el of gListe.querySelectorAll('.gk-gecmis-btn')) {
           el.classList.toggle('secili', el.dataset.gecmis === g.id);

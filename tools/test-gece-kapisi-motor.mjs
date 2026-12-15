@@ -9,6 +9,7 @@ import {
   KARAKTER_SOHBET,
   OCAK_SOHBET,
   HAN_KAYIT_DEFTERI,
+  KUSATMA_GECELERI,
   canliTanikliklariAl,
   ifadeleriEslestir,
 } from '../assets/tools/gece-kapisi-kadro.js';
@@ -319,18 +320,24 @@ assert.equal(HANCI_SIRRI_KAYNAKLAR.length, 3);
   assert.equal(dikkat, 1, 'Selim içerideyken belge açılışı ücretsiz olmalı');
 }
 
-// 17. Han Kayıt Defteri & 8/8 karakter tam kapsamı
+// 17. Han Kayıt Defteri (ön + arka yüz) & 8/8 karakter tam kapsamı + 3 Gecelik Kış Kuşatması
 for (const kar of Object.keys(KADRO_P3)) {
   const def = HAN_KAYIT_DEFTERI[kar];
   assert.ok(def && def.baslik && def.kayitlar.length >= 2, `${kar} için Han Kayıt Defteri eksik`);
   assert.ok(def.kandilIz?.insan && def.kandilIz?.taklit, `${kar} için kandil izi (insan/taklit) eksik`);
+  assert.ok(def.arkaYuz?.insan && def.arkaYuz?.taklit, `${kar} için belge arka yüzü (insan/taklit) eksik`);
   assert.ok(KARAKTER_SOHBET[kar]?.length >= 3, `${kar} için en az 3 sohbet sorusu olmalı`);
   assert.ok(OCAK_SOHBET[kar]?.suclama && OCAK_SOHBET[kar]?.insanKov && OCAK_SOHBET[kar]?.taklitKov, `${kar} için Ocak Odası tepkisi eksik`);
 }
+for (const no of [1, 2, 3]) {
+  assert.ok(KUSATMA_GECELERI[no]?.ad && KUSATMA_GECELERI[no]?.pusula, `${no}. gece kuşatma verisi eksik`);
+}
+assert.ok(KUSATMA_GECELERI[3].beklemeMs < KUSATMA_GECELERI[1].beklemeMs, '3. gecede kapı baskısı daha hızlı tırmanmalı');
 
-// 18. Gizlilik ve bedava kimlik sızıntısı regresyon koruması (gece-kapisi.js)
+// 18. Gizlilik, bedava kimlik sızıntısı ve interaktif DOM bütünlüğü koruması
 {
   const kaynak = fs.readFileSync(new URL('../assets/tools/gece-kapisi.js', import.meta.url), 'utf8');
+  const html = fs.readFileSync(new URL('../araclar/ilk-oyun/gece-kapisi/index.html', import.meta.url), 'utf8');
   assert.equal(/—\s*(TAKLİTÇİ|İNSAN)/.test(kaynak), false, 'Cep defterinde doğrudan kimlik damgası (— TAKLİTÇİ / — İNSAN) olmamalı');
   const delikBlok = kaynak.match(/function delikAc\([\s\S]*?\n\}/)?.[0] || '';
   assert.ok(delikBlok.length > 0, 'delikAc bulunamadı');
@@ -338,9 +345,15 @@ for (const kar of Object.keys(KADRO_P3)) {
   const beklemeBlok = kaynak.match(/function beklemeKur\([\s\S]*?\n\}/)?.[0] || '';
   assert.ok(beklemeBlok.length > 0, 'beklemeKur bulunamadı');
   assert.equal(/taklitMi/.test(beklemeBlok), false, 'beklemeKur kimliğe göre dallanmamalı (bedava bekleme dedektörü)');
+  const odaBlok = kaynak.match(/function hanOdaAyarla\([\s\S]*?\n\}/)?.[0] || '';
+  assert.ok(odaBlok.length > 0, 'hanOdaAyarla bulunamadı');
+  assert.equal(/taklitMi/.test(odaBlok), false, 'hanOdaAyarla / Pencere kimliğe göre dallanmamalı');
   const visBlok = kaynak.match(/addEventListener\('visibilitychange'[\s\S]*?\}\);/)?.[0] || '';
   assert.ok(visBlok.length > 0, 'visibilitychange bulunamadı');
   assert.equal(/kapidaTaklitVar/.test(visBlok), false, 'visibilitychange kimliğe göre sekme başlığı değiştirmemeli');
+  for (const id of ['gk-kapak-surgu', 'gk-han-odalar', 'gk-pencere-oda', 'gk-ocak-harla', 'gk-sekme-bar']) {
+    assert.ok(html.includes(`id="${id}"`), `index.html içinde #${id} bulunamadı`);
+  }
 }
 
-console.log('test-gece-kapisi-motor: OK (d100, 49/50, 1000 bonus/ceza, RNG, idempotent, 3 geçmiş, riskli tekrar, metanet, P3 8 karakter + tanıklık, P4 gerilim + öğrenen + geceler arası, P5 kaynak zinciri, Han Defteri + gizlilik koruması)');
+console.log('test-gece-kapisi-motor: OK (d100, 49/50, 1000 bonus/ceza, RNG, idempotent, 3 geçmiş, riskli tekrar, metanet, P3 8 karakter + tanıklık, P4 gerilim + öğrenen + geceler arası, P5 kaynak zinciri, Faz 1–4 interaktif + 3 gece + gizlilik koruması)');
