@@ -191,6 +191,23 @@ function sekmeAyarla(sekme = 'konus') {
   if ($('gk-sekme-incele')) $('gk-sekme-incele').hidden = aktifSekme !== 'incele';
   if ($('gk-sekme-belge')) $('gk-sekme-belge').hidden = aktifSekme !== 'belge';
   if (aktifSekme === 'konus' && $('gk-nokta-konus')) $('gk-nokta-konus').hidden = true;
+  for (const panelId of ['gk-sekme-incele', 'gk-sekme-belge']) {
+    const panel = $(panelId);
+    if (!panel) continue;
+    let donBtn = panel.querySelector('.gk-konusma-don');
+    if (!donBtn) {
+      donBtn = document.createElement('button');
+      donBtn.type = 'button';
+      donBtn.className = 'gk-konusma-don';
+      donBtn.textContent = '← Konuşmaya dön';
+      donBtn.onclick = () => {
+        foleyCal('secim', sesAcik, '../../../');
+        sekmeAyarla('konus');
+      };
+      panel.prepend(donBtn);
+    }
+    donBtn.hidden = !kapiModuAktif;
+  }
 }
 
 function sekmeModuAyarla(kapiAktif, sifirla = false) {
@@ -226,6 +243,7 @@ function sekmeModuAyarla(kapiAktif, sifirla = false) {
     if ($('gk-sekme-konus')) $('gk-sekme-konus').hidden = true;
     if ($('gk-sekme-belge')) $('gk-sekme-belge').hidden = true;
     if ($('gk-sekme-incele')) $('gk-sekme-incele').hidden = false;
+    document.querySelectorAll('.gk-konusma-don').forEach((b) => { b.hidden = true; });
   }
 }
 
@@ -1729,28 +1747,50 @@ function sohbetAlaniCiz(vakit, goster) {
   }
   liste.replaceChildren();
   const sustu = konusmaKesildi.has(vakit);
+  const ilkAnahtar = `${vakit}:${sorular[0].id}`;
+  const ilkSoruldu = sorulmusSohbetler.has(ilkAnahtar);
+
+  const eylemSatirlariEkle = () => {
+    if (!ilkSoruldu) return;
+    const kalanDikkat = Math.max(0, Number($('gk-sekme-dikkat')?.textContent || 0));
+    const inceleBtn = document.createElement('button');
+    inceleBtn.type = 'button';
+    inceleBtn.className = 'gk-sohbet-btn gk-sohbet-eylem';
+    inceleBtn.textContent = kalanDikkat > 0
+      ? `“Dur bir saniye... Yüzüne, ellerine yakından bakayım.” (${kalanDikkat})`
+      : '“Dur bir saniye... Yüzüne, ellerine yakından bakayım.”';
+    inceleBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (zarKilidi || bekleyenRisk) return;
+      foleyCal('secim', sesAcik, '../../../');
+      sekmeAyarla('incele');
+    };
+    const belgeBtn = document.createElement('button');
+    belgeBtn.type = 'button';
+    belgeBtn.className = 'gk-sohbet-btn gk-sohbet-eylem';
+    belgeBtn.textContent = '“Belgelerini çıkar, geçit mührüne bakacağım.”';
+    belgeBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (zarKilidi || bekleyenRisk) return;
+      foleyCal('secim', sesAcik, '../../../');
+      sekmeAyarla('belge');
+    };
+    liste.append(inceleBtn, belgeBtn);
+  };
+
   if (sustu) {
     const not = document.createElement('p');
     not.className = 'gk-sohbet-bitti';
     not.textContent = 'Karşındaki ağzını kapattı — artık cevap vermiyor.';
     liste.append(not);
+    eylemSatirlariEkle();
     return;
   }
 
   // Aşamalı RPG diyaloğu: anket listesi yerine önce tek giriş sorusu, sonra cevaba göre dallanan takip seçenekleri
-  const ilkAnahtar = `${vakit}:${sorular[0].id}`;
-  const ilkSoruldu = sorulmusSohbetler.has(ilkAnahtar);
   const gorunenler = !ilkSoruldu
     ? [sorular[0]]
     : sorular.slice(1).filter((s) => !sorulmusSohbetler.has(`${vakit}:${s.id}`));
-
-  if (!gorunenler.length) {
-    const not = document.createElement('p');
-    not.className = 'gk-sohbet-bitti';
-    not.textContent = 'Söyleyeceklerini dinledin — şimdi incele, belgesine bak ya da sürgüyü çek.';
-    liste.append(not);
-    return;
-  }
 
   for (const s of gorunenler) {
     const anahtar = `${vakit}:${s.id}`;
@@ -1806,6 +1846,7 @@ function sohbetAlaniCiz(vakit, goster) {
     };
     liste.append(b);
   }
+  eylemSatirlariEkle();
 }
 
 function caprazAlaniCiz(vakit, goster) {
