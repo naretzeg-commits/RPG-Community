@@ -2036,3 +2036,67 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
 #gk-sekme-konus .gk-capraz-btn {
   border-left-color: rgba(143,168,139,.65);
 }
+
+/* === FAZ 1: SÜRÜKLENEBİLİR METAL GÖZETLEME KAPAĞI + CANLI KANDİL HUZMESİ === */
+.gk-kapak-surgu {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.03) 0 2px, transparent 2px 9px),
+    linear-gradient(135deg, #1a1513 0%, #0d0a09 55%, #1d1612 100%);
+  border-right: 2px solid rgba(200,168,114,.32);
+  box-shadow: inset -12px 0 20px rgba(0,0,0,.78);
+  transform: translateX(calc(var(--kapak, 0) * 100%));
+  transition: transform .18s cubic-bezier(.22,.61,.36,1), opacity .2s ease;
+  opacity: .92;
+}
+.gk-kapak-surgu::after {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 12%;
+  right: 12%;
+  height: 12px;
+  border-radius: 2px;
+  background: rgba(0,0,0,.76);
+  border-top: 1px solid rgba(200,168,114,.18);
+  border-bottom: 1px solid rgba(200,168,114,.12);
+}
+.gk-portre-kap.gk-aralik-acik .gk-kapak-surgu {
+  opacity: .35;
+}
+.gk-portre-kap:not(.gk-aralik-kapali):not(.gk-aralik-acik) .gk-kapak-surgu {
+  display: none;
+}
+
+/* Gerçek karanlık maske: kandil huzmesi dışındaki yüz derin gölgede kalır */
+.gk-portre-kap.gk-aralik-acik .gk-fener-maske {
+  opacity: 1;
+  background: radial-gradient(circle 92px at var(--lx, 50%) var(--ly, 42%),
+    rgba(255, 206, 130, 0.14) 0%,
+    rgba(10, 8, 9, 0.42) 44%,
+    rgba(5, 4, 6, 0.94) 88%);
+}
+/* Kandil ışığı yaklaştıkça portre üzerindeki inceleme bölgeleri canlı aydınlanır */
+.gk-portre-kap.gk-aralik-acik .gk-hotspot:not(:disabled) {
+  opacity: .18;
+  transition: opacity .16s ease, border-color .16s ease, background .16s ease, transform .16s ease;
+}
+.gk-portre-kap.gk-aralik-acik .gk-hotspot.aydinlik:not(:disabled),
+.gk-portre-kap.gk-aralik-acik .gk-hotspot:focus-visible:not(:disabled) {
+  opacity: 1;
+  border-style: solid;
+  border-color: #f3d9a8;
+  background: rgba(28,20,14,.92);
+  color: #fff6e5;
+  transform: scale(1.06);
+}
+.gk-portre-kap.gk-aralik-acik .hs-goz.aydinlik:not(:disabled),
+.gk-portre-kap.gk-aralik-acik .hs-nefes.aydinlik:not(:disabled) {
+  transform: translateX(-50%) scale(1.06);
+}
+.gk-delik-btn {
+  background: linear-gradient(90deg, rgba(200,168,114,.22) calc(var(--kapak, 0) * 100%), rgba(12,9,10,.92) calc(var(--kapak, 0) * 100%));
+}

@@ -2035,9 +2035,11 @@ function delikAc(acik) {
   btn.classList.toggle('aktif', acik);
   // Mobilde buton metnini açık/kapalı göster
   const dokunmatik = matchMedia('(pointer: coarse)').matches;
+  kap.style.setProperty('--kapak', acik ? '1' : '0');
+  btn.style.setProperty('--kapak', acik ? '1' : '0');
   btn.textContent = acik
-    ? (dokunmatik ? 'Deliği Kapat' : 'Delikten Bakılıyor...')
-    : (dokunmatik ? 'Delikten Bak (Dokun)' : 'Delikten Bak (Basılı Tut / Space)');
+    ? (dokunmatik ? 'Kapağı Kapat' : 'Gözetleme Açık (Kandili Gezdir)')
+    : (dokunmatik ? 'Kapağı Kaydır / Dokun' : 'Kapağı Kaydır (Sürükle / Space)');
   if (acik) {
     // Kimlikten bağımsız gerilim: deliğe uzun bakınca dışarıdaki de içeri yaklaşır (kimliği bedava ele vermez).
     delikZamanlayici = setTimeout(() => {
@@ -3557,25 +3559,78 @@ document.addEventListener('visibilitychange', () => {
 const delikBtn = $('gk-delik-btn');
 const portreKap = $('gk-portre-kap');
 $('gk-sol').addEventListener('contextmenu', (e) => e.preventDefault());
-portreKap.addEventListener('pointermove', (e) => {
+
+function kandilHotspotAydinlat(px, py) {
+  const kutu = $('gk-hotspots');
+  if (!kutu) return;
+  const kapRect = portreKap.getBoundingClientRect();
+  if (!kapRect.width || !kapRect.height) return;
+  const cx = kapRect.left + (px / 100) * kapRect.width;
+  const cy = kapRect.top + (py / 100) * kapRect.height;
+  for (const h of kutu.querySelectorAll('.gk-hotspot')) {
+    const hr = h.getBoundingClientRect();
+    const hx = hr.left + hr.width * 0.5;
+    const hy = hr.top + hr.height * 0.5;
+    const mesafe = Math.hypot(cx - hx, cy - hy);
+    h.classList.toggle('aydinlik', mesafe < Math.max(82, kapRect.width * 0.34));
+  }
+}
+
+const portreKandilTasi = (e) => {
   const r = portreKap.getBoundingClientRect();
   if (!r.width || !r.height) return;
-  const x = Math.max(8, Math.min(92, ((e.clientX - r.left) / r.width) * 100));
-  const y = Math.max(8, Math.min(92, ((e.clientY - r.top) / r.height) * 100));
+  const x = Math.max(6, Math.min(94, ((e.clientX - r.left) / r.width) * 100));
+  const y = Math.max(6, Math.min(94, ((e.clientY - r.top) / r.height) * 100));
   portreKap.style.setProperty('--lx', x.toFixed(1) + '%');
   portreKap.style.setProperty('--ly', y.toFixed(1) + '%');
+  kandilHotspotAydinlat(x, y);
+};
+portreKap.addEventListener('pointermove', portreKandilTasi, { passive: true });
+portreKap.addEventListener('pointerdown', (e) => {
+  if (!portreKap.classList.contains('gk-aralik-acik')) return;
+  portreKandilTasi(e);
 }, { passive: true });
+
+// Sürüklenebilir metal gözetleme kapağı: sağa kaydırarak veya dokunarak aç/kapat
 delikBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+let kapakSurukle = null;
 delikBtn.addEventListener('pointerdown', (e) => {
   e.preventDefault();
-  if (e.pointerType === 'touch') {
-    delikAc(!delikBtn.classList.contains('aktif'));
-  } else {
+  delikBtn.setPointerCapture?.(e.pointerId);
+  kapakSurukle = { x0: e.clientX, suruklendi: false, acikBas: delikBtn.classList.contains('aktif') };
+  if (e.pointerType !== 'touch') {
+    surguSesiCal(0.35, sesAcik);
     delikAc(true);
   }
 });
-['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => delikBtn.addEventListener(ev, (e) => {
-  if (e.pointerType !== 'touch') delikAc(false);
+delikBtn.addEventListener('pointermove', (e) => {
+  if (!kapakSurukle) return;
+  const dx = e.clientX - kapakSurukle.x0;
+  if (Math.abs(dx) > 8) kapakSurukle.suruklendi = true;
+  if (!kapakSurukle.suruklendi) return;
+  const oran = Math.max(0, Math.min(1, (kapakSurukle.acikBas ? 1 : 0) + dx / 90));
+  portreKap.style.setProperty('--kapak', oran.toFixed(2));
+  delikBtn.style.setProperty('--kapak', oran.toFixed(2));
+  surguSesiCal(oran, sesAcik);
+  if (oran >= 0.6 && !delikBtn.classList.contains('aktif')) delikAc(true);
+  else if (oran <= 0.35 && delikBtn.classList.contains('aktif')) delikAc(false);
+});
+['pointerup', 'pointercancel'].forEach((ev) => delikBtn.addEventListener(ev, (e) => {
+  if (!kapakSurukle) return;
+  const bilgi = kapakSurukle;
+  kapakSurukle = null;
+  if (!bilgi.suruklendi) {
+    if (e.pointerType === 'touch') {
+      surguSesiCal(0.6, sesAcik);
+      delikAc(!bilgi.acikBas);
+    } else {
+      delikAc(false);
+    }
+  } else {
+    const aktif = delikBtn.classList.contains('aktif');
+    portreKap.style.setProperty('--kapak', aktif ? '1' : '0');
+    delikBtn.style.setProperty('--kapak', aktif ? '1' : '0');
+  }
 }));
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && aktifZarBitir) {
