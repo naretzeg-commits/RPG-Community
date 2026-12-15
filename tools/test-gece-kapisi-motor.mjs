@@ -5,6 +5,7 @@ import {
 } from '../assets/tools/gece-kapisi-ink.js';
 import {
   KADRO_P3,
+  KARAKTER_SOHBET,
   canliTanikliklariAl,
   ifadeleriEslestir,
 } from '../assets/tools/gece-kapisi-kadro.js';
@@ -222,6 +223,10 @@ for (const k of tumKar) {
   assert.ok(m.ucretsizAyrinti && m.iddia && m.insanSirri && m.taklitKusuru, `Eksik P3 alanları: ${k}`);
   assert.ok(m.sabahAciklama?.insan && m.sabahAciklama?.taklit, `Eksik sabah açıklaması: ${k}`);
   assert.ok(m.eslesme?.bagId && m.eslesme?.soru && m.eslesme?.insanCevap && m.eslesme?.taklitCevap, `Eksik eşleştirme: ${k}`);
+  assert.equal(KARAKTER_SOHBET[k]?.length, 3, `Eksik sohbet soruları: ${k}`);
+  for (const s of KARAKTER_SOHBET[k]) {
+    assert.ok(s.id && s.soru && s.insan && s.taklit, `Eksik sohbet içeriği: ${k}/${s.id}`);
+  }
   for (const y of YANILTICI_ISARETLER) {
     const saglamYollar = m.kanitYollari.filter((yol) => yol !== y.id);
     assert.ok(saglamYollar.length >= 2, `${k} (${y.id}) için en az 2 bağımsız kanıt yolu olmalı`);

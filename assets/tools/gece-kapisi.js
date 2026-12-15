@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=9';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=10';
 import {
   GECMISLER,
   BECERI_ADLARI,
@@ -21,9 +21,10 @@ import {
 } from './gece-kapisi-motor.js?v=3';
 import {
   KADRO_P3,
+  KARAKTER_SOHBET,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=1';
+} from './gece-kapisi-kadro.js?v=2';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=2';
@@ -238,6 +239,7 @@ const gorulenBulgular = new Map();
 const vakitIfadeleri = new Map();
 const seciliIfadeIdler = new Set();
 const sorulmusEslesmeler = new Set();
+const sorulmusSohbetler = new Set();
 const metanetOlaylari = new Set();
 const tekrarKullanildi = new Set();
 const konusmaKesildi = new Set();
@@ -368,6 +370,7 @@ function nobetKaydet() {
     gorulenBulgular: [...gorulenBulgular.entries()],
     vakitIfadeleri: [...vakitIfadeleri.entries()],
     sorulmusEslesmeler: [...sorulmusEslesmeler],
+    sorulmusSohbetler: [...sorulmusSohbetler],
     metanetOlaylari: [...metanetOlaylari],
     uygulananBaglar: [...uygulananBaglar],
     hanciSirriBulunan: [...hanciSirriBulunan],
@@ -1099,6 +1102,59 @@ function riskTeklifiKontrolEt({ kayit, vakit, karakter, basariMetni = '', basari
   return true;
 }
 
+function sohbetAlaniCiz(vakit, goster) {
+  const kap = $('gk-diyalog-cevaplar');
+  if (!kap) return;
+  let liste = kap.querySelector('.gk-sohbet-liste');
+  const belge = goster ? vakitBelgesiAl(vakit) : null;
+  const sorular = belge ? KARAKTER_SOHBET[belge.karakter] : null;
+  if (!sorular || !belge) {
+    if (liste) liste.remove();
+    return;
+  }
+  if (!liste) {
+    liste = document.createElement('div');
+    liste.className = 'gk-sohbet-liste';
+    kap.prepend(liste);
+  }
+  liste.replaceChildren();
+  const sustu = konusmaKesildi.has(vakit);
+  for (const s of sorular) {
+    const anahtar = `${vakit}:${s.id}`;
+    const soruldu = sorulmusSohbetler.has(anahtar);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gk-sohbet-btn';
+    b.disabled = soruldu || sustu;
+    b.textContent = soruldu ? `✓ ${s.soru}` : s.soru;
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (zarKilidi || bekleyenRisk || sorulmusSohbetler.has(anahtar) || konusmaKesildi.has(vakit)) return;
+      sorulmusSohbetler.add(anahtar);
+      sohbetAlaniCiz(vakit, true);
+      foleyCal('secim', sesAcik, '../../../');
+      if (aktifYazici) { aktifYazici(); aktifYazici = null; }
+      retroAkisDurdur();
+      const defter = $('gk-defter');
+      const tur = document.createElement('div');
+      tur.className = 'gk-tur';
+      const soruP = document.createElement('p');
+      soruP.className = 'gk-soru-etiket';
+      soruP.textContent = `Sen: ${s.soru}`;
+      const cevapP = document.createElement('p');
+      cevapP.className = `tip-${belge.karakter}`;
+      const cevapMetin = belge.taklitMi ? s.taklit : s.insan;
+      tur.append(soruP, cevapP);
+      defter.append(tur);
+      sadeceSonTuruGoster(defter);
+      ritimliYaz(cevapP, cevapMetin, belge.karakter, false);
+      cepNotEkle(`${vakit}. Vakit (Konuşma): ${cevapMetin.slice(0, 96)}${cevapMetin.length > 96 ? '…' : ''}`);
+      nobetKaydet();
+    };
+    liste.append(b);
+  }
+}
+
 function caprazAlaniCiz(vakit, goster) {
   const btn = $('gk-capraz-btn');
   const belge = goster ? vakitBelgesiAl(vakit) : null;
@@ -1431,6 +1487,7 @@ function secimleriListele(adim, vakit, { belgeYenile = true } = {}) {
   if ($('gk-grup-sorgu')) $('gk-grup-sorgu').hidden = !kapiMod;
   if (belgeYenile) belgeAlaniCiz(vakit, kapiMod);
   emanetBarCiz(vakit, kapiMod);
+  sohbetAlaniCiz(vakit, kapiMod);
   caprazAlaniCiz(vakit, kapiMod);
   alametAlaniCiz(vakit, kapiMod);
   const normalSecimler = kapiMod
@@ -2301,12 +2358,17 @@ function sahneCiz(adim) {
     retroSatirlariOynat(turEl, gosterilecekSatirlar, { karakter: aktifKarakter, ekBloklar });
   }
 
-  // Giriş ekranında geçmiş seçimi (3 geçmiş) sağ kontrol panelinde doğrudan görünür (metin kutusunu boğmaz)
+  // Giriş ekranında soğuk form değil, hancıya verilen 3 doğal diyalog cevabı (istatistikler Cep Defteri'nde kalır)
   const girisEkraniMi = !adim.bitti && adim.secimler.some((c) => c.metin.includes('ilk kapıya yaklaş'));
   if (girisEkraniMi) {
+    const cevapMetinleri = {
+      muhafiz: '“Sınır muhafızıydım. Bir adamın nereden geldiğini çizmesinden, sesinden anlarım.”',
+      medrese: '“Medresede kâğıt okudum. Mühür tutsa bile alttaki tarih ele verir.”',
+      emektar: '“Yıllarca han işlettim. Yalan söyleyen aç da olabilir, katil de.”',
+    };
     const gecmisKart = document.createElement('div');
     gecmisKart.className = 'gk-gecmis-kart';
-    gecmisKart.innerHTML = '<div class="gk-gecmis-bas">Nöbeti Devral · Geçmişini Seç</div>';
+    gecmisKart.innerHTML = '<div class="gk-gecmis-bas">Hancıya Yanıt Ver</div>';
     const gListe = document.createElement('div');
     gListe.className = 'gk-gecmis-liste';
     const hanciNot = document.createElement('p');
@@ -2319,10 +2381,9 @@ function sahneCiz(adim) {
       btn.type = 'button';
       btn.className = `gk-gecmis-btn${aktifGecmis?.id === g.id ? ' secili' : ''}`;
       btn.dataset.gecmis = g.id;
-      const gucluMetin = g.guclu.map((k) => `${BECERI_ADLARI[k]} %${g.beceriler[k]}`).join(' · ');
       btn.innerHTML =
-        `<span class="gk-gecmis-ust"><span class="gk-gecmis-ad">${g.ad}</span><span class="gk-gecmis-guclu">${gucluMetin}</span></span>` +
-        `<span class="gk-gecmis-soz">${g.soz}</span>`;
+        `<span class="gk-gecmis-soz">${cevapMetinleri[g.id] || g.soz}</span>` +
+        `<span class="gk-gecmis-guclu">${g.ad}</span>`;
       btn.onclick = () => {
         aktifGecmis = g;
         mevcutMetanet = g.beceriler.metanet;
@@ -2332,6 +2393,15 @@ function sahneCiz(adim) {
         }
         hanciNot.textContent = g.hanciYorum;
         hanciNot.hidden = false;
+        // Hancı konuşma animasyonuyla son sözünü söyler
+        const tur = document.createElement('div');
+        tur.className = 'gk-tur';
+        const p = document.createElement('p');
+        p.className = 'tip-hanci';
+        tur.append(p);
+        defter.append(tur);
+        sadeceSonTuruGoster(defter);
+        ritimliYaz(p, g.hanciYorum, 'hanci', false);
         diegeticHudCiz();
         cepDefterCiz();
         for (const sb of $('gk-secimler').querySelectorAll('button.gk-sec')) {
@@ -2357,6 +2427,7 @@ function sahneCiz(adim) {
     if ($('gk-grup-sorgu')) $('gk-grup-sorgu').hidden = true;
     belgeAlaniCiz(vakit, false);
     emanetBarCiz(vakit, false);
+    sohbetAlaniCiz(vakit, false);
     caprazAlaniCiz(vakit, false);
     alametAlaniCiz(vakit, false);
     const toplamSon = sonKaydet(sonBaslik);
@@ -2486,6 +2557,7 @@ async function baslat(ikinciGece = false) {
   vakitIfadeleri.clear();
   seciliIfadeIdler.clear();
   sorulmusEslesmeler.clear();
+  sorulmusSohbetler.clear();
   metanetOlaylari.clear();
   uygulananBaglar.clear();
   hanciSirriBulunan.clear();
@@ -2826,6 +2898,7 @@ function sonsuzTurAc() {
   diegeticHudCiz();
   emanetBarCiz(s.vakit, true);
   belgeAlaniCiz(s.vakit, true);
+  sohbetAlaniCiz(s.vakit, true);
   caprazAlaniCiz(s.vakit, false);
   alametAlaniCiz(s.vakit, false);
   if ($('gk-grup-incele')) $('gk-grup-incele').hidden = false;
@@ -2907,6 +2980,7 @@ function sonsuzBitir(sebep) {
   $('gk-emanet-kap').hidden = true;
   $('gk-belge-alan').hidden = true;
   if ($('gk-alamet-btn')) $('gk-alamet-btn').hidden = true;
+  sohbetAlaniCiz(0, false);
   if ($('gk-grup-incele')) $('gk-grup-incele').hidden = true;
   if ($('gk-grup-sorgu')) $('gk-grup-sorgu').hidden = true;
   zarKatmaniKapat();
@@ -2951,6 +3025,7 @@ async function sonsuzModBaslat() {
   vakitIfadeleri.clear();
   seciliIfadeIdler.clear();
   sorulmusEslesmeler.clear();
+  sorulmusSohbetler.clear();
   metanetOlaylari.clear();
   uygulananBaglar.clear();
   hanciSirriBulunan.clear();
@@ -3107,6 +3182,8 @@ async function nobetYukle() {
     seciliIfadeIdler.clear();
     sorulmusEslesmeler.clear();
     for (const x of (veri.sorulmusEslesmeler || [])) sorulmusEslesmeler.add(x);
+    sorulmusSohbetler.clear();
+    for (const x of (veri.sorulmusSohbetler || [])) sorulmusSohbetler.add(x);
     metanetOlaylari.clear();
     for (const x of (veri.metanetOlaylari || [])) metanetOlaylari.add(x);
     uygulananBaglar.clear();

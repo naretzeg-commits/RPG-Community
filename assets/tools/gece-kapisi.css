@@ -1176,6 +1176,44 @@ html, body {
   cursor: default;
   border-style: dashed;
 }
+.gk-sohbet-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 5px;
+}
+.gk-sohbet-btn {
+  width: 100%;
+  text-align: left;
+  padding: 6px 9px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid rgba(200,168,114,.3);
+  background: rgba(20,16,14,.9);
+  color: #efe3cf;
+  font: 400 12.5px/1.32 "Newsreader", Georgia, serif;
+  transition: border-color .15s, background .15s;
+}
+.gk-sohbet-btn:hover:not(:disabled) {
+  border-color: #f0cf95;
+  background: rgba(36,28,20,.96);
+}
+.gk-sohbet-btn:disabled {
+  opacity: .42;
+  cursor: default;
+  border-style: dashed;
+}
+.gk-soru-etiket {
+  margin: 0 0 2px;
+  font: 400 12px/1.35 "Newsreader", Georgia, serif;
+  font-style: italic;
+  color: #b7aa96;
+}
+.gk-diyalog-cevaplar {
+  max-height: 118px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.gk-diyalog-cevaplar::-webkit-scrollbar { display: none; }
 
 /* Şafak ekranı: üstteki SON rozeti ve tüm ziyaretçiler kesilmeden görünür */
 .gk-diyalog-kutu .gk-defter.safak-mod {

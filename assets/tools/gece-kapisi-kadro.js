@@ -348,3 +348,169 @@ export function ifadeleriEslestir(ifadeA, ifadeB, aktifVakit, aktifKarakter) {
     tanikBonusu: turler.has('tanik') ? 1 : 0,
   };
 }
+
+// 8 karakter için 3'er karşılıklı konuşma seçeneği (0 dikkat).
+// Hiçbiri kimliği bedava ele vermez; karakterin hikâyesini, korkusunu ve insani/tuhaf tonunu açar.
+export const KARAKTER_SOHBET = {
+  selim: [
+    {
+      id: 'selim_kervan',
+      soru: '“Kervana ne oldu, diğerleri nerede?”',
+      insan: '“Üç katır kayalıkta ürktü, yük uçuruma gitti. Kervancıbaşının sesi sisin içinde bir an iki yerden birden geldi... Arkama bakmadan koştum, belki hâlâ hayattalar ama dönemedim.”',
+      taklit: '“Üç katır kayalıkta ürktü, yük uçuruma gitti. Herkes dağıldı, ben de sıcak ışığı görünce buraya kadar yürüdüm. Ne kadar sessiz bir gece, değil mi?”',
+    },
+    {
+      id: 'selim_disari',
+      soru: '“Dışarıda ne gördün? Neden bu kadar telaşlısın?”',
+      insan: '“Karda yürüyen biri benim adımı söyledi... ama kendi sesimle. Önce rüzgâr sandım, sonra feneri çevirdim; orada kimse yoktu, sadece iki uzun gölge vardı.”',
+      taklit: '“Dışarıda sadece ayaz ve kurtlar var. İnsan karanlıkta her şeyi ses sanıyor. Kapıyı açarsan ocağın başında hepsini anlatırım.”',
+    },
+    {
+      id: 'selim_sir',
+      soru: '“Doğruyu söyle, benden ne saklıyorsun?”',
+      insan: '“Bak... defterde benim de borcum yazılıydı. Suya düştü dedim ama iki sayfayı kendi elimle kopardım. Hırsız de, korkak de, ama dışarıda bırakma beni.”',
+      taklit: '“Saklayacak neyim olsun? Kâtip adamım, canımdan başka malım yok. Sürgüyü çek, ellerimi ısıtayım, defteri sana da veririm.”',
+    },
+  ],
+  zubeyde: [
+    {
+      id: 'zubeyde_dogum',
+      soru: '“Bu tipide hangi köyden geliyorsun, bebek sağ mı?”',
+      insan: '“Üst yaylada demircinin gelini doğurdu. Çocuk mor doğdu, yarım saat sırtına vurdum da ağladı... O ağlayınca bütün yorgunluğum gitti ama yola geç çıktım, tipi bastırdı.”',
+      taklit: '“Doğum bitti, üç canlı bıraktım. Ev sıcaktı, ocağı yanıyordu. Ben de sıcak bir yer ararken bu kapıya geldim. İçerisi de sıcak, kokusunu alıyorum.”',
+    },
+    {
+      id: 'zubeyde_disari',
+      soru: '“Yolda kimseye rastladın mı, dışarıda ne oluyor?”',
+      insan: '“Geçidin ağzında eski komşumun sesini duydum... Oysa iki kış önce gömdük onu. Şalımı kulaklarıma bastırıp dua okuyarak indim buraya.”',
+      taklit: '“Yolda çok ses vardı, hepsi tanıdık. İnsanlar kapıların arkasında saklanıyor ama soğuk uzun sürmez. Beni içeri al, sana da ıhlamur kaynatırım.”',
+    },
+    {
+      id: 'zubeyde_neden',
+      soru: '“Neden köyde kalmadın da bu ayazda yola düştün?”',
+      insan: '“Muhtar beni geç kaldım diye zaten tersledi, bir de kızım aşağı handa bekliyor sanıyordum... Meğer yol kapanmış. Dizlerim artık taşımıyordu.”',
+      taklit: '“Ebe yerinde durmaz evladım, çağrıldığı yere gider. Bu handan da biri beni çağırdı sanki. Kapıyı aç, ayakta bekletme yaşlı kadını.”',
+    },
+  ],
+  dervis: [
+    {
+      id: 'dervis_yol',
+      soru: '“Gözlerin görmezken bu tipide hanı nasıl buldun?”',
+      insan: '“Yirmi yıldır aynı geçitten inerim bekçi. Rüzgâr çamların arasından başka eser, hanın çatı kirişinden başka uğuldar. Bir de bacanın çam isini yüz adımdan alırım.”',
+      taklit: '“Yolu biliyorum bekçi. Karanlık bana engel değil; ışık yanan her pencereyi uzaktan hissederim. Sen de feneri az önce sola aldın, değil mi?”',
+    },
+    {
+      id: 'dervis_tekke',
+      soru: '“Tekkeden neden bu vakitte çıktın?”',
+      insan: '“Doğruyu diyeyim: şeyhim izin vermedi. Aşağı köyde hasta bir ihtiyar vardı, son duasını okumaya gittim. Şimdi fırtınada kaldım, günahım da boynuma.”',
+      taklit: '“Tekke boşaldı bekçi. Herkes sustu, ben de yürümeye devam ettim. Sıcak bir köşe yeter, kimseye yük olmam.”',
+    },
+    {
+      id: 'dervis_ses',
+      soru: '“Dışarıda tuhaf bir şey duydun mu?”',
+      insan: '“Asamın sesi karda yankılanmadı... ama iki adım arkamda biri benim gibi ağır ağır nefes alıyordu. Durdum, o da durdu. Allah aşkına aç şu kapıyı.”',
+      taklit: '“Kış gecesi her şey konuşur. Rüzgâr da insan sesine benzer, insan da rüzgâra. Korkacak bir şey yok, sürgüyü çek.”',
+    },
+  ],
+  bekir: [
+    {
+      id: 'bekir_karakol',
+      soru: '“Geçit karakolunda ne oldu, arkadaşların nerede?”',
+      insan: '“İki gece önce nöbetçi Hasan dışarıdaki bir çocuğun sesine çıktı. Geri geldiğinde Hasan’ın yüzü vardı ama gölgesi sobadan ters düşüyordu... Tek el sıktım, kaçtım.”',
+      taklit: '“Karakol kar altında kaldı, devriye dağıldı. Tüfeğimde tek fişek var, beni içeri alırsan ikimizi de korurum. Dışarıda durmamın kimseye faydası yok.”',
+    },
+    {
+      id: 'bekir_yara',
+      soru: '“Kolundaki yara nasıl oldu?”',
+      insan: '“Karanlıkta kapıyı tutarken bir şey yenimden kavradı — parmakları insan parmağı gibi değildi, buz gibiydi ve tırnakları derimi yarıp geçti. Hâlâ sızlıyor.”',
+      taklit: '“Kayalıkta düştüm, tüfeğin namlusu çizdi. Önemsiz, canım acımıyor bile. Sadece şu tahtayı aç da ocağa varayım.”',
+    },
+    {
+      id: 'bekir_emir',
+      soru: '“Nöbet yerini emirsiz mi terk ettin?”',
+      insan: '“Evet! Divan-ı harbe verin, asın isterseniz! Ama o şey Hasan’ın sesiyle bana ‘gel ısın’ derken orada kalamazdım.”',
+      taklit: '“Emir falan kalmadı bu dağda. Hayatta kalan kazanır. Aç kapıyı, birlikte bekleyelim.”',
+    },
+  ],
+  kenan: [
+    {
+      id: 'kenan_posta',
+      soru: '“Bu fırtınada ne mektubu taşıyorsun?”',
+      insan: '“Sancak beyinden geçit karakoluna mühürlü emir. ‘Geçidi kapatın, gelenlere bakmadan ateş edin’ yazıyormuş dediler. Atım uçuruma kaydı, yürüyerek geldim.”',
+      taklit: '“Çok önemli bir devlet postası. İçeride ocağın ışığında açıp sana da gösteririm. Sadece kılıfım donmadan içeri al.”',
+    },
+    {
+      id: 'kenan_at',
+      soru: '“Atına ne oldu, yaralı mısın?”',
+      insan: '“Karanlıkta iki ayaklı bir karaltı yolun ortasına çıktı, at şaha kalkıp kayadan yuvarlandı. Omzum taşın üstüne geldi, sol kolumu kaldıramıyorum.”',
+      taklit: '“Atım kaydı, ben kurtuldum. Omzum biraz uyuşuk ama iyiyim. Bu kadar soru yeter, kapıyı aç artık.”',
+    },
+    {
+      id: 'kenan_muhur',
+      soru: '“Zarfın mührünü neden kurcaladın?”',
+      insan: '“Korktum! Bizi ölüme mi yolluyorlar diye merak ettim, tırnağımla ucunu yokladım ama açmadım. Yemin ederim mektup sağlam.”',
+      taklit: '“Mühre dokunmadım bile. Kâğıda ne bakıyorsun, beni içeri al ki vazifemi yapayım.”',
+    },
+  ],
+  yusuf: [
+    {
+      id: 'yusuf_nerede',
+      soru: '“Yusuf, iki gündür neredeydin? Hancı seni kasabaya yollamıştı.”',
+      insan: '“Tuz çuvalını aldım ama köprüde fırtına patladı usta... Çuvalın yarısı dereye döküldü, hancı çok kızar diye dönmeye korktum. Sonra karanlıkta bir şey benim sesimle ıslık çalınca koşa koşa geldim!”',
+      taklit: '“Kasabadan geldim usta, sonra odunluğa baktım ama kimse yoktu. Çok üşüdüm, ellerimi hissetmiyorum. Beni içeri al, bir daha geç kalmam.”',
+    },
+    {
+      id: 'yusuf_hanci',
+      soru: '“Hancıyı dışarıda gördün mü?”',
+      insan: '“Odunluğun kapısı açıktı usta, kar dolmuştu içine... Hancıya seslendim, cevap gelmedi. Sadece ağacın arkasından uzun bir şey bana baktı.”',
+      taklit: '“Hancı iyi usta, birazdan o da gelecek. Sen kapıyı aç, ocağın başında birlikte bekleyelim.”',
+    },
+    {
+      id: 'yusuf_islik',
+      soru: '“Az önce neden ıslığın yarıda kesildi?”',
+      insan: '“Dudaklarım dondu usta, bir de arkamdan başka bir ıslık benimkinin aynısını tekrarladı... Ödüm koptu!”',
+      taklit: '“Nefesim kesildi usta. İstersen yine çalarım, bak, aynı üç nota... Sürgüyü çek artık.”',
+    },
+  ],
+  leyla: [
+    {
+      id: 'leyla_alay',
+      soru: '“Düğün alayına ne oldu, diğerleri nerede?”',
+      insan: '“Yukarı geçitte araba devrildi, atlar kaçtı. Herkes birbirini ararken sis çöktü... Aslında ben geri dönüp bağırmadım bile. O adamla evlenmek istemiyordum.”',
+      taklit: '“Alay geçitte kaldı, kar her şeyi örttü. Ben ışığı görünce buraya yürüdüm. İçerisi ne kadar sıcak, düğün burada olsun.”',
+    },
+    {
+      id: 'leyla_soguk',
+      soru: '“İnce duvakla bu ayazda nasıl sağ kaldın?”',
+      insan: '“Kalmıyorum ki! Ayak parmaklarımı yarım saattir hissetmiyorum, arabadan kaptığım keçe şal da yolda düştü. Ne olur bir köşede ısınayım.”',
+      taklit: '“Soğuk bana dokunmuyor artık, alıştım. Sadece içeride biraz oturmak istiyorum, sesini duymak iyi geldi.”',
+    },
+    {
+      id: 'leyla_ninni',
+      soru: '“Az önce kapıda ne mırıldanıyordun?”',
+      insan: '“Annemin öğrettiği dua... Korkunca hep onu okurum, dişlerim birbirine vurduğu için ninni gibi gelmiştir.”',
+      taklit: '“Eski bir geçit türküsü. Bu dağda kalanlar hep aynı türküyü söyler, sen de bilirsin.”',
+    },
+  ],
+  hanci: [
+    {
+      id: 'hanci_odunluk',
+      soru: '“Saatlerdir neredeydin? Odunluğa inip neden dönmedin?”',
+      insan: '“Kiriş başıma çöktü evlat, kapı da dışarıdan donup sıkıştı. Saatlerce mandalı taşla dövdüm. Dışarı çıktığımda senin sesinle bana ‘gelme’ diyen bir şey duydum... Kendi hanıma korkarak yürüdüm.”',
+      taklit: '“Odunluğun kapısı üstüme kilitlendi evlat. Zor açtım, hemen koştum. Kendi hanımın kapısında beni sorguya mı çekiyorsun?”',
+    },
+    {
+      id: 'hanci_sir',
+      soru: '“Bu handa ne oluyor? Bu şeyler nereden geliyor?”',
+      insan: '“Her sert kışta geçit kapanınca inerler... Yalnız kalanın kapısını kırarlar, kalabalığın içine de tanıdık yüzle sızarlar. Sana bunu baştan söylemedim çünkü korkup kaçmandan çekindim.”',
+      taklit: '“Kışın dağda her şey olur evlat. Fazla düşünme, sürgüyü çek de ocağı harlayalım. Sabaha bir şey kalmadı.”',
+    },
+    {
+      id: 'hanci_parola',
+      soru: '“Giderken bana bir işaret bırakmıştın — neydi o?”',
+      insan: '“Üç kısa, bir uzun vuruş! Ama kirişin altında sağ elim ezildi, iki kez zor vurabildim. İnanmıyorsan mendilime bak, hâlâ çam talaşı kokuyor.”',
+      taklit: '“İşaret mi... Bu soğukta aklım mı kaldı evlat? Sesimi, yüzümü tanımıyor musun? Aç şu sürgüyü!”',
+    },
+  ],
+};
+

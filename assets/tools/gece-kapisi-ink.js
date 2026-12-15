@@ -91,10 +91,10 @@ VAR b_golge = false
 #ATMOSFER:mesale
 #FOLEY:gicirti
 {ikinci_gece:
-  İkinci gece. Tipi camları zangırdatıyor. Şafağa beş vakit var — ve akşamüstü kaybolan hancının kendisi de bu gece kapıya dönebilir.
+  "İkinci gece... Tipi camları zangırdatıyor. Bu gece kapıya kim gelirse gelsin, sesine kanma."
 - else:
-  Dağ geçidindeki son handasın. Dışarıda tipi çatı kirişlerini inleterek esiyor. Hancı akşamüstü odunluğa indi, bir daha dönmedi.
-  Kapının sürgüsü senin elinde. Dışarıdaki yüzlerin hepsi gerçek değil — ama bu handa sabaha kadar tek başına da kalınmaz.
+  "Tipi geçidi kapattı. Odunluğa inip biraz çam çıkarmam gerek... Kapıyı sana bırakıyorum."
+  "Her çalan insan değil. Ama bu handa tek başına da sabah olmaz. Eskiden elin neye yatkındı?"
 }
 {
   - yaniltici == "goz":
