@@ -26,7 +26,7 @@ import {
   HAN_KAYIT_DEFTERI,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=7';
+} from './gece-kapisi-kadro.js?v=8';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=3';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=2';
@@ -2322,23 +2322,107 @@ function belgeAlaniCiz(vakit, goster) {
   kutu.className = 'gk-belge-kutu';
   kutu.hidden = true;
 
+  const ustSatir = document.createElement('div');
+  ustSatir.className = 'gk-belge-ust';
   const bas = document.createElement('div');
   bas.className = 'gk-belge-baslik';
   bas.textContent = belge.baslik;
+  const hanKayit = HAN_KAYIT_DEFTERI[belge.karakter];
+  const cevirBtn = document.createElement('button');
+  cevirBtn.type = 'button';
+  cevirBtn.className = 'gk-belge-cevir-btn';
+  cevirBtn.textContent = 'Arka Yüzü Çevir ↻';
+  ustSatir.append(bas);
+  if (hanKayit?.arkaYuz) ustSatir.append(cevirBtn);
   const alt = document.createElement('div');
   alt.className = 'gk-belge-alt';
   alt.textContent = belge.alt;
   const not = document.createElement('div');
   not.className = 'gk-celiski-not';
-  not.textContent = 'Şüpheli gördüğün satıra dokun.';
-  kutu.append(bas, alt);
+  not.textContent = 'Kâğıttan 1 satır + Han Defterinden 1 kayıt seçip kırmızı mühürle eşleştir.';
+  kutu.append(ustSatir, alt);
 
-  // Belge satırları (sol) + Han Kayıt Defteri (sağ) yan yana karşılaştırma (Papers, Please tarzı)
+  // Belge satırları (sol: ön/arka yüz) + Han Kayıt Defteri (sağ: tıklanabilir kırmızı tebeşir eşleştirme)
   const karsilastir = document.createElement('div');
   karsilastir.className = 'gk-belge-karsilastir';
   const solSutun = document.createElement('div');
+  solSutun.className = 'gk-belge-yuz-kap';
+  const onYuz = document.createElement('div');
+  onYuz.className = 'gk-belge-on';
+  const arkaYuzEl = document.createElement('div');
+  arkaYuzEl.className = 'gk-belge-arka';
+  arkaYuzEl.hidden = true;
+  if (hanKayit?.arkaYuz) {
+    arkaYuzEl.textContent = belge.taklitMi ? hanKayit.arkaYuz.taklit : hanKayit.arkaYuz.insan;
+  }
+  cevirBtn.onclick = () => {
+    foleyCal('secim', sesAcik, '../../../');
+    const arkaAcik = arkaYuzEl.hidden;
+    onYuz.hidden = arkaAcik;
+    arkaYuzEl.hidden = !arkaAcik;
+    cevirBtn.textContent = arkaAcik ? 'Ön Yüze Dön ↺' : 'Arka Yüzü Çevir ↻';
+    if (arkaAcik && hanKayit?.arkaYuz) {
+      const m = belge.taklitMi ? hanKayit.arkaYuz.taklit : hanKayit.arkaYuz.insan;
+      cepNotEkle(`${vakit}. Vakit (Belge Arka Yüz): ${m}`);
+    }
+  };
+
   const karisikSatirlar = [...belge.satirlar].sort(() => Math.random() - 0.5);
   let celiskiBtn = null;
+  let seciliBelge = null;
+  let seciliKayit = null;
+
+  const eslestirmeKontrol = () => {
+    if (!seciliBelge || !seciliKayit) return;
+    if (seciliBelge.veri.celiski) {
+      seciliBelge.el.classList.remove('secili');
+      seciliKayit.classList.remove('secili');
+      seciliBelge.el.classList.add('yakalandi', 'eslesti');
+      seciliKayit.classList.add('eslesti');
+      foleyCal('darbe', sesAcik, '../../../');
+      not.innerHTML = '<span class="gk-kirmizi-damga">EŞLEŞTİRİLDİ</span> Kâğıt ile Han Defteri arasındaki iz işaretlendi.';
+      if (!celiskiBtn) {
+        celiskiBtn = document.createElement('button');
+        celiskiBtn.type = 'button';
+        celiskiBtn.className = 'gk-celiski-btn';
+        celiskiBtn.textContent = belge.celiskiButon;
+        celiskiBtn.onclick = () => {
+          cozulmusBelgeler.add(vakit);
+          alan.hidden = true;
+          foleyCal(belge.korku ? 'darbe' : 'secim', sesAcik, '../../../');
+          if (belge.korku) {
+            if (sesAcik) ortamSessizlik(1300);
+            portreMaskeDusur();
+            sinemaSars($('gk-sol'));
+            sonGerilim = 0.96;
+            gerilimAyarla(sonGerilim, sesAcik);
+          }
+          const defter = $('gk-defter');
+          const tur = document.createElement('div');
+          tur.className = 'gk-tur';
+          const p = document.createElement('p');
+          p.className = `tip-${belge.karakter}`;
+          tur.append(p);
+          tur.append(icSesKutusu(belge.icSes));
+          defter.append(tur);
+          ritimliYaz(p, belge.celiskiSonuc, belge.karakter, belge.korku);
+          cepNotEkle(`${vakit}. Vakit (Belge): ${belge.korku ? 'Kâğıttaki tutarsızlık yüzüne vuruldu.' : 'Belgedeki kayıt sözüyle örtüştü.'}`);
+          defter.scrollTop = defter.scrollHeight;
+        };
+        kutu.append(celiskiBtn);
+      }
+      seciliBelge = null;
+      seciliKayit = null;
+    } else {
+      seciliBelge.el.classList.remove('secili');
+      seciliBelge.el.classList.add('temiz');
+      seciliKayit.classList.remove('secili');
+      not.textContent = 'Bu iki satır doğrudan örtüşmüyor — kâğıttan başka bir satır seç.';
+      seciliBelge = null;
+      seciliKayit = null;
+    }
+  };
+
   for (const s of karisikSatirlar) {
     const sb = document.createElement('button');
     sb.type = 'button';
@@ -2346,49 +2430,23 @@ function belgeAlaniCiz(vakit, goster) {
     sb.textContent = s.metin;
     sb.onclick = () => {
       foleyCal('secim', sesAcik, '../../../');
-      if (s.celiski) {
-        sb.classList.add('yakalandi');
-        not.textContent = 'Kanıt işaretlendi.';
-        if (!celiskiBtn) {
-          celiskiBtn = document.createElement('button');
-          celiskiBtn.type = 'button';
-          celiskiBtn.className = 'gk-celiski-btn';
-          celiskiBtn.textContent = belge.celiskiButon;
-          celiskiBtn.onclick = () => {
-            cozulmusBelgeler.add(vakit);
-            alan.hidden = true;
-            foleyCal(belge.korku ? 'darbe' : 'secim', sesAcik, '../../../');
-            if (belge.korku) {
-              if (sesAcik) ortamSessizlik(1300);
-              portreMaskeDusur();
-              sinemaSars($('gk-sol'));
-              sonGerilim = 0.96;
-              gerilimAyarla(sonGerilim, sesAcik);
-            }
-            const defter = $('gk-defter');
-            const tur = document.createElement('div');
-            tur.className = 'gk-tur';
-            const p = document.createElement('p');
-            p.className = `tip-${belge.karakter}`;
-            tur.append(p);
-            tur.append(icSesKutusu(belge.icSes));
-            defter.append(tur);
-            ritimliYaz(p, belge.celiskiSonuc, belge.karakter, belge.korku);
-            cepNotEkle(`${vakit}. Vakit (Belge): ${belge.korku ? 'Kâğıttaki tutarsızlık yüzüne vuruldu.' : 'Belgedeki kayıt sözüyle örtüştü.'}`);
-            defter.scrollTop = defter.scrollHeight;
-          };
-          kutu.append(celiskiBtn);
-        }
+      for (const x of onYuz.querySelectorAll('.gk-belge-satir')) x.classList.remove('secili');
+      sb.classList.add('secili');
+      seciliBelge = { el: sb, veri: s };
+      if (!hanKayit) {
+        seciliKayit = sb;
+        eslestirmeKontrol();
+      } else if (seciliKayit) {
+        eslestirmeKontrol();
       } else {
-        sb.classList.add('temiz');
-        not.textContent = 'Bu satırda doğrudan bir çelişki yok — diğer satırlara bak.';
+        not.textContent = 'Şimdi sağdaki Han Defterinden ilgili kayda dokun.';
       }
     };
-    solSutun.append(sb);
+    onYuz.append(sb);
   }
+  solSutun.append(onYuz, arkaYuzEl);
   karsilastir.append(solSutun);
 
-  const hanKayit = HAN_KAYIT_DEFTERI[belge.karakter];
   if (hanKayit) {
     const sagKayit = document.createElement('aside');
     sagKayit.className = 'gk-han-kayit';
@@ -2396,11 +2454,22 @@ function belgeAlaniCiz(vakit, goster) {
     const kayitBas = document.createElement('div');
     kayitBas.className = 'gk-han-kayit-bas';
     kayitBas.textContent = hanKayit.baslik;
-    const liste = document.createElement('ul');
+    const liste = document.createElement('div');
+    liste.className = 'gk-kayit-liste';
     for (const satir of hanKayit.kayitlar) {
-      const li = document.createElement('li');
-      li.textContent = satir;
-      liste.append(li);
+      const kb = document.createElement('button');
+      kb.type = 'button';
+      kb.className = 'gk-kayit-satir';
+      kb.textContent = satir;
+      kb.onclick = () => {
+        foleyCal('secim', sesAcik, '../../../');
+        for (const x of liste.querySelectorAll('.gk-kayit-satir')) x.classList.remove('secili');
+        kb.classList.add('secili');
+        seciliKayit = kb;
+        if (seciliBelge) eslestirmeKontrol();
+        else not.textContent = 'Şimdi soldaki kâğıttan karşılaştıracağın satıra dokun.';
+      };
+      liste.append(kb);
     }
     sagKayit.append(kayitBas, liste);
     karsilastir.append(sagKayit);

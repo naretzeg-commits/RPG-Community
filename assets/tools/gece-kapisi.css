@@ -2100,3 +2100,71 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
 .gk-delik-btn {
   background: linear-gradient(90deg, rgba(200,168,114,.22) calc(var(--kapak, 0) * 100%), rgba(12,9,10,.92) calc(var(--kapak, 0) * 100%));
 }
+
+/* === FAZ 2: ÖN/ARKA ÇEVRİLEBİLİR BELGE + KIRMIZI TEBEŞİR EŞLEŞTİRME === */
+.gk-belge-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gk-belge-cevir-btn {
+  padding: 3px 8px;
+  border-radius: 2px;
+  border: 1px solid rgba(200,168,114,.38);
+  background: rgba(30,23,17,.9);
+  color: #f0d7a7;
+  font: 700 10px/1.2 var(--font-mono, monospace);
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+.gk-belge-cevir-btn:hover { border-color: #ffe2a8; background: rgba(48,36,24,.95); }
+.gk-belge-arka {
+  padding: 10px 11px;
+  border-radius: 2px;
+  border: 1px dashed rgba(200,168,114,.34);
+  background: repeating-linear-gradient(180deg, rgba(200,168,114,.03) 0 18px, transparent 18px 36px), rgba(18,14,11,.94);
+  font: 400 12.5px/1.44 "Newsreader", Georgia, serif;
+  font-style: italic;
+  color: #e6d8be;
+}
+.gk-kayit-liste {
+  display: grid;
+  gap: 5px;
+}
+.gk-kayit-satir {
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  border: 0;
+  border-left: 2px solid rgba(200,168,114,.28);
+  border-radius: 2px;
+  background: rgba(16,12,10,.78);
+  color: #d4c6ae;
+  font: 400 11.5px/1.35 "Newsreader", Georgia, serif;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.gk-kayit-satir:hover { border-left-color: #e6be7c; background: rgba(34,26,18,.9); }
+.gk-belge-satir.secili,
+.gk-kayit-satir.secili {
+  border-left: 3px solid #e6be7c !important;
+  background: rgba(200,168,114,.16) !important;
+  color: #fff6e5;
+}
+.gk-belge-satir.eslesti,
+.gk-kayit-satir.eslesti {
+  border-left: 3px solid #c94e42 !important;
+  background: rgba(168,46,38,.22) !important;
+  color: #ffe2dc;
+}
+.gk-kirmizi-damga {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 6px;
+  border: 1px solid #d4584a;
+  color: #ffb8ae;
+  background: rgba(154,36,28,.35);
+  font: 700 9.5px/1.2 var(--font-mono, monospace);
+  letter-spacing: .08em;
+}

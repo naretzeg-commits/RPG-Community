@@ -595,6 +595,10 @@ export const HAN_KAYIT_DEFTERI = {
       insan: 'Kandil eğik vurunca: Kâğıdın alt kenarı sudan şişmiş, koparılmış iki sayfanın taze yırtığı seçiliyor.',
       taklit: 'Kandil eğik vurunca: Islak parlayan mührün hemen altındaki ince toz tabakası tek damla su görmemiş.',
     },
+    arkaYuz: {
+      insan: 'Arka yüz: Kâğıdın arkasına kurşun kalemle karalanmış borç hesabı suyla dağılmış, kenarı aceleyle yırtılmış.',
+      taklit: 'Arka yüz: Ön yüzdeki ıslak mührün tam arkasında tek bir nem halkası yok; kâğıt raftan yeni inmiş gibi kuru.',
+    },
   },
   zubeyde: {
     baslik: 'Han Defteri · Köy & Yayla',
@@ -605,6 +609,10 @@ export const HAN_KAYIT_DEFTERI = {
     kandilIz: {
       insan: 'Kandil eğik vurunca: Kâğıtta erimiş kar damlaları ve taze kömür kalemi bastırışı görünüyor.',
       taklit: 'Kandil eğik vurunca: Kâğıt üç yıllık sandık sarısı; yüzeyde tek damla kar suyu kabarması yok.',
+    },
+    arkaYuz: {
+      insan: 'Arka yüz: Üst yayla muhtarının taze reçine kokan parmak izi ve kar suyundan buruşmuş kat yeri var.',
+      taklit: 'Arka yüz: Sol alt köşede soluk eski bir tarih damgası: üç kış önceki kayıttan koparılmış.',
     },
   },
   dervis: {
@@ -617,6 +625,10 @@ export const HAN_KAYIT_DEFTERI = {
       insan: 'Kandil eğik vurunca: Sol kenardaki beş kabartma çentik gölge düşürüyor; parmak izi taze.',
       taklit: 'Kandil eğik vurunca: Kâğıt pürüzsüz ve çentiksiz; satırlar cetvelle çizilmiş gibi tekdüze.',
     },
+    arkaYuz: {
+      insan: 'Arka yüz: Beş kabartma çentiğin arka baskısı parmakla hissediliyor; kâğıt katlana katlana yumuşamış.',
+      taklit: 'Arka yüz: Kâğıt dümdüz ve sert; ne kabartma izi ne de parmakla yoklanmış bir aşınma var.',
+    },
   },
   bekir: {
     baslik: 'Han Defteri · Geçit Karakolu',
@@ -627,6 +639,10 @@ export const HAN_KAYIT_DEFTERI = {
     kandilIz: {
       insan: 'Kandil eğik vurunca: Pusulanın köşesinde gri barut isi ve kurumamış pas rengi damla parlıyor.',
       taklit: 'Kandil eğik vurunca: Künyenin arkasına incecik “tüfek boşaltıldı” kazınmış; leke mat katran.',
+    },
+    arkaYuz: {
+      insan: 'Arka yüz: Barut isi kâğıdın kat yerine sinmiş; aceleyle yazılmış "tek fişek kaldı" notu seçiliyor.',
+      taklit: 'Arka yüz: Paslı bir çiviyle incecik "tüfek boşaltıldı · karakol kapalı" kazınmış; köşedeki siyah leke katran.',
     },
   },
   kenan: {
@@ -639,6 +655,10 @@ export const HAN_KAYIT_DEFTERI = {
       insan: 'Kandil eğik vurunca: Balmumu mührün kenarında tırnak çiziği var ama 14. Kış damgası sahici.',
       taklit: 'Kandil eğik vurunca: Zarfın içindeki kâğıtta mürekkep yok — tırnakla tekrar tekrar “AÇ” kazınmış.',
     },
+    arkaYuz: {
+      insan: 'Arka yüz: Sancak çıkış mührünün kırmızı mumu çatlamış ama kırılmamış; kenarı at terinden yumuşamış.',
+      taklit: 'Arka yüz: Zarfın arkasında geçen yazdan kalma tozlu bir damga var; içi tamamen kuru ve bomboş.',
+    },
   },
   yusuf: {
     baslik: 'Han Defteri · Hancı Notu',
@@ -649,6 +669,10 @@ export const HAN_KAYIT_DEFTERI = {
     kandilIz: {
       insan: 'Kandil eğik vurunca: Bugün öğleden sonra tarihli kasaba tuz damgası ve küçük çocuk imzası net.',
       taklit: 'Kandil eğik vurunca: Kâğıdın alt yarısında üç paralel uzun tırnak çiziği ışığı kırıyor.',
+    },
+    arkaYuz: {
+      insan: 'Arka yüz: Kasaba bakkalının kurşun kalemle yazdığı "yarım çuval tuz" notu ıslanıp dağılmış.',
+      taklit: 'Arka yüz: Kâğıdın arkasında üç uzun paralel tırnak yarığı var; çocuk elinden çıkamayacak kadar derin.',
     },
   },
   leyla: {
@@ -661,6 +685,10 @@ export const HAN_KAYIT_DEFTERI = {
       insan: 'Kandil eğik vurunca: 14. Kış mürekkebi gözyaşı ve kar suyuyla hafifçe dağılmış.',
       taklit: 'Kandil eğik vurunca: Kâğıdın dokusunda 38 yıllık küf benekleri ve soluk eski tarih görünüyor.',
     },
+    arkaYuz: {
+      insan: 'Arka yüz: Bugünün tarihini taşıyan şahit imzası taze mürekkepten arka yüze hafifçe geçmiş.',
+      taklit: 'Arka yüz: Eski toprak ve rutubet kokuyor; soluk bir mühürde 38 yıl öncesinin kış yılı yazılı.',
+    },
   },
   hanci: {
     baslik: 'Han Defteri · Kapı Parolası',
@@ -671,6 +699,10 @@ export const HAN_KAYIT_DEFTERI = {
     kandilIz: {
       insan: 'Kandil eğik vurunca: Mendilin kıvrımında taze sarı çam talaşı ve kırık mandal pası parlıyor.',
       taklit: 'Kandil eğik vurunca: Tapu kâğıdı yıllanmış ve kupkuru; ne kar nemi ne tek bir talaş izi var.',
+    },
+    arkaYuz: {
+      insan: 'Arka yüz: Kumaşın kıvrımında taze çam kıymıkları ve paslı demir izi kalmış.',
+      taklit: 'Arka yüz: Yıllanmış tapu kâğıdı kupkuru; hancının parola notunun olduğu köşe düzgünce koparılmış.',
     },
   },
 };
