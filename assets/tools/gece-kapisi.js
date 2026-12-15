@@ -1055,7 +1055,8 @@ function caprazAlaniCiz(vakit, goster) {
   const beceri = beceriDegeri('ikna');
   const olasilik = etkinOlasilik(beceri, 'normal', 0);
   btn.hidden = false;
-  btn.textContent = `${veri.soru} · İkna %${olasilik.yuzde}`;
+  const kisaSoru = veri.soru.replace(/^Sorgula:\s*/i, '');
+  btn.innerHTML = `<span class="gk-rozet-etiket ucretsiz">Sorgula · Ücretsiz</span>${kisaSoru} · İkna %${olasilik.yuzde}`;
   btn.title = `İkna · Normal · ${beceri} veya altı · 0 dikkat`;
   btn.onclick = () => {
     if (zarKilidi || bekleyenRisk || sorulmusCapraz.has(vakit) || konusmaKesildi.has(vakit)) return;
@@ -1138,7 +1139,7 @@ function alametAlaniCiz(vakit, goster) {
   const beceri = beceriDegeri('halkInanislari');
   const olasilik = etkinOlasilik(beceri, 'normal', 0);
   btn.hidden = false;
-  btn.textContent = `${veri.etiket} · Halk inanışları %${olasilik.yuzde}`;
+  btn.innerHTML = `<span class="gk-rozet-etiket ucretsiz">Alamet · Ücretsiz</span>${veri.etiket} · Halk inanışları %${olasilik.yuzde}`;
   btn.title = `Halk inanışları · Normal · ${beceri} veya altı · 0 dikkat`;
   btn.onclick = () => {
     if (zarKilidi || bekleyenRisk || sorulmusAlamet.has(vakit)) return;
@@ -1357,6 +1358,8 @@ function secimleriListele(adim, vakit, { belgeYenile = true } = {}) {
   const alSecim = adim.secimler.find((c) => c.metin.includes('Sürgüyü çek'));
   const kilitleSecim = adim.secimler.find((c) => c.metin.includes('Sürgüyü it'));
   const kapiMod = Boolean(alSecim && kilitleSecim);
+  if ($('gk-grup-incele')) $('gk-grup-incele').hidden = !kapiMod;
+  if ($('gk-grup-sorgu')) $('gk-grup-sorgu').hidden = !kapiMod;
   if (belgeYenile) belgeAlaniCiz(vakit, kapiMod);
   emanetBarCiz(vakit, kapiMod);
   caprazAlaniCiz(vakit, kapiMod);
@@ -1671,7 +1674,7 @@ function incelemeEtiketi(b, metin) {
   const beceri = beceriDegeri(beceriId);
   const olasilik = etkinOlasilik(beceri, 'normal', 0);
   const beceriAd = BECERI_ADLARI[beceriId];
-  b.lastChild.textContent = `${ad} · ${beceriAd} %${olasilik.yuzde}`;
+  b.lastChild.textContent = ad;
   const kisa = document.createElement('span');
   kisa.className = 'gk-kisa';
   const kisaAd = kanal === 'goz' ? 'Gözler' : kanal === 'el' ? 'Eller' : kanal === 'nefes' ? 'Nefes' : 'Gölge';
@@ -1679,7 +1682,7 @@ function incelemeEtiketi(b, metin) {
   b.append(kisa);
   const bedel = document.createElement('span');
   bedel.className = 'gk-bedel';
-  bedel.textContent = '−1 dikkat';
+  bedel.textContent = `${beceriAd} %${olasilik.yuzde} · −1 dikkat`;
   b.append(bedel);
   b.title = `${beceriAd} · Normal · ${beceri} veya altı · 1 dikkat harcar`;
   b.setAttribute('aria-label', `${ad}, ${beceriAd} yüzde ${olasilik.yuzde}, 1 dikkat harcar`);
@@ -1805,7 +1808,7 @@ function belgeAlaniCiz(vakit, goster) {
   acBtn.type = 'button';
   acBtn.className = 'gk-belge-btn';
   acBtn.title = `Belge · Normal · ${belgeBeceri} veya altı`;
-  acBtn.innerHTML = `<span>Belge: ${belge.baslik}</span><span>${acildiMi ? 'Tekrar aç · ücretsiz ▾' : bedavaSelim ? 'Selim · ücretsiz ▾' : `Belge %${belgeOlasilik.yuzde} · −1 dikkat ▾`}</span>`;
+  acBtn.innerHTML = `<span><span class="gk-rozet-etiket">Belge</span>${belge.baslik}</span><span>${acildiMi ? 'Tekrar aç · ücretsiz ▾' : bedavaSelim ? 'Selim · ücretsiz ▾' : `Belge %${belgeOlasilik.yuzde} · −1 dikkat ▾`}</span>`;
 
   const kutu = document.createElement('div');
   kutu.className = 'gk-belge-kutu';
@@ -2278,6 +2281,8 @@ function sahneCiz(adim) {
   ocakIziCiz();
 
   if (adim.bitti) {
+    if ($('gk-grup-incele')) $('gk-grup-incele').hidden = true;
+    if ($('gk-grup-sorgu')) $('gk-grup-sorgu').hidden = true;
     belgeAlaniCiz(vakit, false);
     emanetBarCiz(vakit, false);
     caprazAlaniCiz(vakit, false);
@@ -2722,6 +2727,8 @@ function sonsuzTurAc() {
   belgeAlaniCiz(s.vakit, true);
   caprazAlaniCiz(s.vakit, false);
   alametAlaniCiz(s.vakit, false);
+  if ($('gk-grup-incele')) $('gk-grup-incele').hidden = false;
+  if ($('gk-grup-sorgu')) $('gk-grup-sorgu').hidden = false;
   sonsuzSecimleriCiz();
   beklemeKur(s.vakit, vakitBelgesiAl(s.vakit));
 
@@ -2799,6 +2806,8 @@ function sonsuzBitir(sebep) {
   $('gk-emanet-kap').hidden = true;
   $('gk-belge-alan').hidden = true;
   if ($('gk-alamet-btn')) $('gk-alamet-btn').hidden = true;
+  if ($('gk-grup-incele')) $('gk-grup-incele').hidden = true;
+  if ($('gk-grup-sorgu')) $('gk-grup-sorgu').hidden = true;
   zarKatmaniKapat();
   $('gk-surgu-alan').replaceChildren();
   pixiOrnek?.korkuDarbesi(1.2, 300);
