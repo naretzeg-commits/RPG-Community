@@ -2669,15 +2669,14 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   border-bottom: 1px solid rgba(90,64,42,.25);
 }
 
-/* Kapı modunda dış geçit & ahşap eşik tam netlikte, PixiJS eski ocak tuvali gizlenir, dikdörtgen kapak kutusu yok */
-#top[data-kapi-aktif="1"] .gk-sol > canvas {
+/* Giriş ve kapı sahnesinde yeni Lovecraftian dağ geçidi arka planı net görünür (eski PixiJS ocak tuvali gizli) */
+#top .gk-sol > canvas {
   opacity: 0 !important;
   pointer-events: none !important;
 }
-#top[data-kapi-aktif="1"] .gk-arka {
+#top .gk-arka {
   filter: none;
   opacity: 1;
-  transition: filter .4s ease;
 }
 #top[data-kapi-aktif="1"] .gk-kapi-kanat,
 #top[data-kapi-aktif="1"] .gk-kapak-surgu {

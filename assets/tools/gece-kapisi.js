@@ -201,7 +201,7 @@ function sekmeModuAyarla(kapiAktif, sifirla = false) {
   if (arkaImg) {
     const hedefArka = kapiModuAktif
       ? '../../../img/sahne/gece-kapisi/kapi-dis-esik.webp'
-      : '../../../img/sahne/masa/ocak.webp';
+      : '../../../img/sahne/gece-kapisi/han-giris.webp';
     if (!arkaImg.getAttribute('src')?.endsWith(hedefArka.replace('../../../', ''))) {
       arkaImg.src = hedefArka;
     }
