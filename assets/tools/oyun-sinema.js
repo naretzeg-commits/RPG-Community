@@ -1092,3 +1092,26 @@ export function yanlisFrekansCal(acik = true) {
     }
   } catch {}
 }
+
+// İfşa / maske düşüşünden 460 ms sonra arkadan gelen boğuk, alçak tonlu ters-nefes yankısı
+export function gecikmeliYankiCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.46;
+  try {
+    const src = ctx.createBufferSource();
+    src.buffer = kahveGurultuTamponu(ctx, 4);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(520, t0);
+    flt.frequency.exponentialRampToValueAtTime(165, t0 + 0.65);
+    flt.Q.value = 3.2;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.048, t0 + 0.34);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.72);
+    src.connect(flt).connect(g).connect(ctx.destination);
+    src.start(t0, Math.random() * 2, 0.75);
+  } catch {}
+}

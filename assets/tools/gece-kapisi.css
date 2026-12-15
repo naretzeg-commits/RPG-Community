@@ -2872,11 +2872,18 @@ html.az-hareket #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-yaklas
   pointer-events: none;
 }
 .gk-portre-kap.gk-maske-dustu.gk-cutout img {
-  transform: scaleY(1.09) scaleX(.95) !important;
+  animation: gkKirikBas 2.4s steps(1) both;
   filter: contrast(2.05) brightness(.96) drop-shadow(0 12px 28px rgba(0,0,0,.95)) !important;
-  transition: transform .08s steps(2), filter .08s steps(2);
+}
+@keyframes gkKirikBas {
+  0%   { transform: scaleY(1.06) scaleX(.96) rotate(0deg); }
+  24%  { transform: scaleY(1.10) scaleX(.94) rotate(-3.2deg); }
+  58%  { transform: scaleY(1.10) scaleX(.94) rotate(-3.2deg); }
+  66%  { transform: scaleY(1.08) scaleX(.95) rotate(2.1deg); }
+  100% { transform: scaleY(1.07) scaleX(.95) rotate(0deg); }
 }
 html.az-hareket .gk-portre-kap.gk-maske-dustu.gk-cutout img {
+  animation: none !important;
   transform: none !important;
 }
 
