@@ -367,6 +367,20 @@ assert.ok(KUSATMA_GECELERI[3].beklemeMs < KUSATMA_GECELERI[1].beklemeMs, '3. gec
   for (const gId of ['muhafiz', 'medrese', 'emektar']) {
     assert.ok(kadroMod.GECMIS_IZLERI[gId]?.[2] && kadroMod.GECMIS_IZLERI[gId]?.[4], `GECMIS_IZLERI[${gId}] 2. ve 4. vakit izlerini içermeli`);
   }
+
+  // 19. Gizlilik sızıntısı, reload soft-lock, canvas stub ve CSS z-index regresyon koruması
+  assert.equal(/sonGerilim\s*=\s*belgeVeri\.gerilim/.test(kaynak), false, 'Kapı girişinde sonGerilim taklitMi bazlı belgeVeri.gerilim kullanmamalı');
+  assert.equal(/belgeVeri\?\.taklitMi\s*&&\s*!oncekiYenilgiHatirlandi/.test(kaynak), false, 'Meta-korku satırı taklitMi ile dallanmamalı');
+  assert.equal(/z\.key\s*===\s*'bekir'\s*&&\s*!vars\['bekir_taklit'\]/.test(kaynak), false, 'ocakIziCiz Bekir rozetinde taklit bilgisini sızdırmamalı');
+  const yukleBlok = kaynak.match(/async function nobetYukle\([\s\S]*?\n\}/)?.[0] || '';
+  assert.ok(yukleBlok.includes('sonsuzKararAlaniKur()'), 'nobetYukle Bitmeyen Tipi modunda karar alanını kurmalı');
+  assert.ok((yukleBlok.match(/sekmeModuAyarla\(true,\s*true\)/g) || []).length >= 2, 'nobetYukle hem sonsuz hem hikâye kapı sahnesinde sekmeModuAyarla(true, true) çağırmalı');
+  assert.ok(kaynak.includes('kararAcikVakitler: [...kararAcikVakitler]'), 'nobetKaydet kararAcikVakitler setini kaydetmeli');
+  const pencereKaynak = fs.readFileSync(new URL('../assets/tools/gece-kapisi-pencere.js', import.meta.url), 'utf8');
+  assert.ok(/return\s*\{\s*baslat\(\)\s*\{\},\s*durdur\(\)\s*\{\},\s*sifirla\(\)\s*\{\},\s*buzSil\(\)\s*\{\}/.test(pencereKaynak), 'pencereMotoruKur null stub içinde buzSil() bulunmalı');
+  const cssKaynak = fs.readFileSync(new URL('../assets/tools/gece-kapisi.css', import.meta.url), 'utf8');
+  assert.ok(cssKaynak.includes('#top #gk-pencere-oda { z-index: 24 !important; }'), 'Desktop z-index: Pencere katmanı yüzen diyalog/seçeneklerin üstünde olmalı');
+  assert.ok(cssKaynak.includes('#top #gk-vizor-kap   { z-index: 25 !important; }'), 'Desktop z-index: Vizör katmanı yüzen diyalog/seçeneklerin üstünde olmalı');
 }
 
 console.log('test-gece-kapisi-motor: OK (d100, 49/50, 1000 bonus/ceza, RNG, idempotent, 3 geçmiş, riskli tekrar, metanet, P3 8 karakter + tanıklık, P4 gerilim + öğrenen + geceler arası, P5 kaynak zinciri, Faz 1–4 interaktif + 3 gece + gizlilik koruması)');

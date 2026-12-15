@@ -16,7 +16,7 @@ export const KADRO_P3 = {
       taklit: 'Aynı lekenin iki yüzeydeki birebir izi ve kuru toz birlikte taklidi ele veriyor.',
     },
     kacirilanIpucu: {
-      insan: 'Tırnağının altındaki kurumuş mürekkep ve suyun dağıttığı hesaplar, sakladığı şeyin borç olduğunu gösteriyordu.',
+      insan: 'Kaynar bakır tastaki sıcaktan irkilmesi ve suyun dağıttığı hesaplar, sakladığı şeyin borç olduğunu gösteriyordu.',
       taklit: 'Eldivenin üstünde ve altında birebir duran leke ile ıslak mührün altındaki kuru toz birbirini yalanlıyordu.',
     },
     kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
@@ -39,7 +39,7 @@ export const KADRO_P3 = {
     taklitKusuru: 'Aşağı köy iki kış önce boşaltıldı; taşıdığı defter kupkuru ve üç yıl öncesine ait.',
     sabahAciklama: {
       insan: 'Yayla muhtarı sabah geçide indi; Zübeyde’nin iki saat tipide yürüdüğünü doğruladı.',
-      taklit: 'Boşaltılmış aşağı köyün üç yıllık kuru defteri ve sabit bakışları taklidi ele veriyor.',
+      taklit: 'Boşaltılmış aşağı köyün üç yıllık kuru defteri ve cep saatindeki mekanik ritmi taklidi ele veriyor.',
     },
     kacirilanIpucu: {
       insan: 'Üst yayla pusulasındaki taze muhtar imzası ve kar suyundan ıslanmış bohça sözünü doğruluyordu.',
@@ -64,12 +64,12 @@ export const KADRO_P3 = {
     insanSirri: 'Tekkeden izinsiz çıktığı için şeyhinin öfkesinden çekiniyor.',
     taklitKusuru: 'Kör olduğunu söylediği halde kandilin rengini ve hareketini takip ediyor.',
     sabahAciklama: {
-      insan: 'Kabartma tekke izni ve gerçekten ışığa tepkisiz süt beyazı gözleri gerçekliğini doğruladı.',
-      taklit: 'Kör birinin yazamayacağı ince el yazısı ve kandili izleyen göz bebekleri taklidi ele veriyor.',
+      insan: 'Kabartma tekke izni ve bakır tastaki sıcak tepkisi gerçekten âmâ bir yolcu olduğunu doğruladı.',
+      taklit: 'Kör birinin yazamayacağı ince el yazısı ve iki oktavlı ağıt yankısı taklidi ele veriyor.',
     },
     kacirilanIpucu: {
       insan: 'Kabartma çentikli yol izni ve soğuktan buz tutmuş tespih, gerçekten âmâ bir yolcu olduğunu gösteriyordu.',
-      taklit: 'Kör olduğunu söylerken kandil alevini takip etmesi ve kabartmasız el yazısı çelişiyordu.',
+      taklit: 'Kandil alevine ters düşen gölgesi ve kabartmasız ince el yazısı çelişiyordu.',
     },
     kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
     eslesme: {
@@ -143,7 +143,7 @@ export const KADRO_P3 = {
     taklitKusuru: 'Hancının notuna göre Yusuf iki gün önce kasabaya gitti; kâğıdın altında üç paralel tırnak izi var.',
     sabahAciklama: {
       insan: 'Bugün tarihli tuz makbuzu ve donmuş çocuk el yazısı gerçek çırağın döndüğünü doğruladı.',
-      taklit: 'Hancının kiler anahtarındaki parmak buğusu eksikliği ve çift sesli fısıltı taklidi ele veriyor.',
+      taklit: 'Bakır tasta tutunan kırağı ve iki oktavlı ağıt yankısı taklidi ele veriyor.',
     },
     kacirilanIpucu: {
       insan: 'Bugün öğleden sonra tarihli kasaba tuz makbuzu Yusuf’un gerçekten köprüden döndüğünü gösteriyordu.',
@@ -362,7 +362,7 @@ export const KARAKTER_SOHBET = {
     {
       id: 'selim_disari',
       soru: '“Dışarıda ne gördün? Neden bu kadar telaşlısın?”',
-      insan: '“Gülme... gülmüyorum, çenem kilitlendi! Karda biri benim sesimle bana sövdü, sonra feneri yüzüne tuttum — yüzü yoktu, sadece iki uzun gölge vardı! Kapa şu deliği, arkamda mı?!”',
+      insan: '“Gülme... gülmüyorum, çenem kilitlendi! Karda biri benim sesimle bana sövdü, sonra feneri yüzüne tuttum — yüzü yoktu, sadece iki uzun gölge vardı! Kapa şu kapıyı, arkamda mı?!”',
       taklit: '“Dışarıda yalnızca tipi ve yorgunluk var bekçi. Soğuk insanın aklına oyun eder; sakin olalım. Sürgüyü çekersen ocağın başında sana kervan kayıtlarını da gösteririm.”',
     },
     {

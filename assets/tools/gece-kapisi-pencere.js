@@ -4,16 +4,25 @@
 
 export function pencereMotoruKur({ sahneCanvas, buzCanvas, azHareketFn, temizlendiCb }) {
   if (!sahneCanvas || !buzCanvas) {
-    return { baslat() {}, durdur() {}, sifirla() {}, siluetGecir() {} };
+    return { baslat() {}, durdur() {}, sifirla() {}, buzSil() {}, siluetGecir() {} };
   }
   const sCtx = sahneCanvas.getContext('2d');
   const bCtx = buzCanvas.getContext('2d');
   if (!sCtx || !bCtx) {
-    return { baslat() {}, durdur() {}, sifirla() {}, siluetGecir() {} };
+    return { baslat() {}, durdur() {}, sifirla() {}, buzSil() {}, siluetGecir() {} };
   }
 
-  const W = sahneCanvas.width || 420;
-  const H = sahneCanvas.height || 240;
+  const W = Number(sahneCanvas.getAttribute('width')) || 420;
+  const H = Number(sahneCanvas.getAttribute('height')) || 240;
+  const dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
+  if (dpr > 1) {
+    sahneCanvas.width = Math.round(W * dpr);
+    sahneCanvas.height = Math.round(H * dpr);
+    buzCanvas.width = Math.round(W * dpr);
+    buzCanvas.height = Math.round(H * dpr);
+    sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
   let rafId = 0;
   let aktif = false;
   let t = 0;
@@ -264,6 +273,8 @@ export function pencereMotoruKur({ sahneCanvas, buzCanvas, azHareketFn, temizlen
     sifirla(zatenTemiz = false) {
       silinenPuan = zatenTemiz ? 12 : 0;
       temizBildirildi = Boolean(zatenTemiz);
+      siluetAktif = false;
+      siluetX = -120;
       buzKatmaniCiz(zatenTemiz ? 0.25 : 1);
       sahneCiz(0.016);
     },
@@ -280,8 +291,14 @@ export function ocakAtesiKur({ canvasEl, azHareketFn }) {
   if (!canvasEl) return { baslat() {}, durdur() {}, harla() {} };
   const ctx = canvasEl.getContext('2d');
   if (!ctx) return { baslat() {}, durdur() {}, harla() {} };
-  const W = canvasEl.width || 480;
-  const H = canvasEl.height || 68;
+  const W = Number(canvasEl.getAttribute('width')) || 480;
+  const H = Number(canvasEl.getAttribute('height')) || 68;
+  const dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
+  if (dpr > 1) {
+    canvasEl.width = Math.round(W * dpr);
+    canvasEl.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
   let rafId = 0;
   let aktif = false;
   let t = 0;

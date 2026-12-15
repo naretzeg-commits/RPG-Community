@@ -11,9 +11,9 @@ export const GECE_KOMBINASYONLARI = [
 ];
 
 export const YANILTICI_ISARETLER = [
-  { id: 'goz', ad: 'Göz Belirtisi', not: 'Hancı Duvar Notu: "Bu ayazda insanların da gözü kurur, kırpmayabilir — tek başına göze güvenme."' },
-  { id: 'nefes', ad: 'Nefes Buğusu', not: 'Hancı Duvar Notu: "Taklitçiler bu gece soğuk buharı taklit edebiliyor — nefes tek başına kanıt değil."' },
-  { id: 'golge', ad: 'Eşik Gölgesi', not: 'Hancı Duvar Notu: "Tipi kandili savuruyor, gölgeler bu gece şaşırtır — başka bir işaretle doğrula."' },
+  { id: 'goz', ad: 'Kurmalı Cep Saati', not: 'Hancı Duvar Notu: "Bu ayazda zemberek donuyor, saat de yolcu da şaşabiliyor — tek başına saate güvenme."' },
+  { id: 'nefes', ad: 'Yarım Ağıt & Yankı', not: 'Hancı Duvar Notu: "Tipi geçitte sesi boğup yankılıyor — tek başına ağıt sınamasına güvenme."' },
+  { id: 'golge', ad: 'Kandil & Ters Gölge', not: 'Hancı Duvar Notu: "Rüzgâr kandili savuruyor, gölgeler bu gece şaşırtır — başka bir sınamayla doğrula."' },
 ];
 
 export const KARAKTER_META = {

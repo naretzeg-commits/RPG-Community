@@ -9,6 +9,8 @@ let masterFiltre = null;
 let babbleOrnek = null;
 let citirtiZaman = 0;
 let mikroSesZaman = 0;
+let sessizlikZaman = 0;
+let gerilimDurdurZaman = 0;
 let ortamTur = null;
 let ortamIstenen = false;
 let sonMıriltiMs = 0;
@@ -85,6 +87,7 @@ function sesAc() {
     ortamCtx = new AC();
     masterFiltre = null;
     onbellekGurultu = null;
+    babbleOrnek = null;
     try {
       const L = ortamCtx.listener;
       if (L?.positionX) {
@@ -151,6 +154,10 @@ export function ortamDurdur() {
   citirtiZaman = 0;
   clearTimeout(mikroSesZaman);
   mikroSesZaman = 0;
+  clearTimeout(sessizlikZaman);
+  sessizlikZaman = 0;
+  clearTimeout(gerilimDurdurZaman);
+  gerilimDurdurZaman = 0;
   miriltiDurdur();
   if (ortamKayit) {
     try { ortamKayit.pause(); ortamKayit.currentTime = 0; } catch {}
@@ -184,21 +191,28 @@ export function ortamDurdur() {
 
 // Korku / yalan anında ortam sesini kısa süre tamamen keser (diegetic silence)
 export function ortamSessizlik(ms = 1200) {
+  clearTimeout(sessizlikZaman);
+  sessizlikZaman = 0;
   if (ortamKayit) {
-    const eskiVol = ortamKayit.volume || 0.22;
     try {
       ortamKayit.volume = 0.001;
-      setTimeout(() => { if (ortamKayit) ortamKayit.volume = eskiVol; }, ms);
+      sessizlikZaman = setTimeout(() => {
+        sessizlikZaman = 0;
+        if (ortamKayit) {
+          const baz = (ortamTur === 'mesale' || ortamTur === 'safak') ? 0.22 : 0.18;
+          try { ortamKayit.volume = Math.max(0.04, baz * (1 - klostrofobiSeviye * 0.65)); } catch {}
+        }
+      }, ms);
     } catch {}
   }
   if (!ortamDugum || !ortamCtx) return;
   try {
     const t = ortamCtx.currentTime;
     const g = ortamDugum.gain.gain;
-    const eski = Math.max(0.03, g.value || 0.044);
+    const hedefGain = ortamTur === 'yagmur' ? 0.038 : 0.046;
     g.cancelScheduledValues(t);
     g.setTargetAtTime(0.0001, t, 0.04);
-    g.setTargetAtTime(eski, t + ms / 1000, 0.35);
+    g.setTargetAtTime(hedefGain, t + ms / 1000, 0.35);
   } catch {}
 }
 
@@ -275,13 +289,23 @@ export function konusmaSesCal(karakter = 'anlatici', ch = '', acik = true, bozuk
 // 3 Katmanlı Etkileşimli Korku Gerilim Drone'u (Vertical Remixing: 0.0 -> 1.0)
 export function gerilimAyarla(seviye = 0, acik = true) {
   const s = acik && !document.hidden ? Math.max(0, Math.min(1, Number(seviye) || 0)) : 0;
+  clearTimeout(gerilimDurdurZaman);
+  gerilimDurdurZaman = 0;
   if (s <= 0.05) {
     if (gerilimDugum && ortamCtx) {
       const t = ortamCtx.currentTime;
+      const duracak = gerilimDugum;
       try {
-        gerilimDugum.subGain.gain.setTargetAtTime(0.0001, t, 0.35);
-        gerilimDugum.droneGain.gain.setTargetAtTime(0.0001, t, 0.35);
+        duracak.subGain.gain.setTargetAtTime(0.0001, t, 0.35);
+        duracak.droneGain.gain.setTargetAtTime(0.0001, t, 0.35);
       } catch {}
+      gerilimDurdurZaman = setTimeout(() => {
+        gerilimDurdurZaman = 0;
+        if (gerilimDugum === duracak) {
+          try { duracak.o1.stop(); duracak.o2.stop(); duracak.o3.stop(); duracak.lfo.stop(); } catch {}
+          gerilimDugum = null;
+        }
+      }, 1400);
     }
     return;
   }
@@ -514,41 +538,43 @@ export function ortamAyarla(acik, tur = 'mesale') {
 
     // Sessizlik mimarisi: 15–32 sn aralıkla uzaktan rastgele tahta gıcırtısı / cam tıklaması (stereo panlı)
     const mikroSesCal = () => {
-      if (!ortamDugum || !ortamCtx || document.hidden) return;
-      try {
-        const ct = ortamCtx.currentTime;
-        const panYon = (Math.random() < 0.5 ? -1 : 1) * (0.45 + Math.random() * 0.45);
-        const cikis = typeof ortamCtx.createStereoPanner === 'function'
-          ? (() => { const p = ortamCtx.createStereoPanner(); p.pan.value = panYon; p.connect(masterCikisAl(ortamCtx)); return p; })()
-          : masterCikisAl(ortamCtx);
-        if (Math.random() < 0.55) {
-          // Uzak döşeme tahtası gıcırtısı
-          const o = ortamCtx.createOscillator();
-          const f = ortamCtx.createBiquadFilter();
-          const g = ortamCtx.createGain();
-          o.type = 'sawtooth';
-          o.frequency.setValueAtTime(78 + Math.random() * 34, ct);
-          o.frequency.linearRampToValueAtTime(62 + Math.random() * 18, ct + 0.42);
-          f.type = 'bandpass'; f.frequency.value = 340; f.Q.value = 5.5;
-          g.gain.setValueAtTime(0.0001, ct);
-          g.gain.linearRampToValueAtTime(0.012, ct + 0.14);
-          g.gain.exponentialRampToValueAtTime(0.0001, ct + 0.46);
-          o.connect(f).connect(g).connect(cikis);
-          o.start(ct); o.stop(ct + 0.48);
-        } else {
-          // Uzak pencere / ahşap tıklaması
-          const o = ortamCtx.createOscillator();
-          const g = ortamCtx.createGain();
-          o.type = 'triangle';
-          o.frequency.setValueAtTime(420 + Math.random() * 280, ct);
-          o.frequency.exponentialRampToValueAtTime(110, ct + 0.045);
-          g.gain.setValueAtTime(0.0001, ct);
-          g.gain.linearRampToValueAtTime(0.016, ct + 0.005);
-          g.gain.exponentialRampToValueAtTime(0.0001, ct + 0.055);
-          o.connect(g).connect(cikis);
-          o.start(ct); o.stop(ct + 0.06);
-        }
-      } catch {}
+      if (!ortamDugum || !ortamCtx) return;
+      if (!document.hidden && ortamCtx.state === 'running') {
+        try {
+          const ct = ortamCtx.currentTime;
+          const panYon = (Math.random() < 0.5 ? -1 : 1) * (0.45 + Math.random() * 0.45);
+          const cikis = typeof ortamCtx.createStereoPanner === 'function'
+            ? (() => { const p = ortamCtx.createStereoPanner(); p.pan.value = panYon; p.connect(masterCikisAl(ortamCtx)); return p; })()
+            : masterCikisAl(ortamCtx);
+          if (Math.random() < 0.55) {
+            // Uzak döşeme tahtası gıcırtısı
+            const o = ortamCtx.createOscillator();
+            const f = ortamCtx.createBiquadFilter();
+            const g = ortamCtx.createGain();
+            o.type = 'sawtooth';
+            o.frequency.setValueAtTime(78 + Math.random() * 34, ct);
+            o.frequency.linearRampToValueAtTime(62 + Math.random() * 18, ct + 0.42);
+            f.type = 'bandpass'; f.frequency.value = 340; f.Q.value = 5.5;
+            g.gain.setValueAtTime(0.0001, ct);
+            g.gain.linearRampToValueAtTime(0.012, ct + 0.14);
+            g.gain.exponentialRampToValueAtTime(0.0001, ct + 0.46);
+            o.connect(f).connect(g).connect(cikis);
+            o.start(ct); o.stop(ct + 0.48);
+          } else {
+            // Uzak pencere / ahşap tıklaması
+            const o = ortamCtx.createOscillator();
+            const g = ortamCtx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(420 + Math.random() * 280, ct);
+            o.frequency.exponentialRampToValueAtTime(110, ct + 0.045);
+            g.gain.setValueAtTime(0.0001, ct);
+            g.gain.linearRampToValueAtTime(0.016, ct + 0.005);
+            g.gain.exponentialRampToValueAtTime(0.0001, ct + 0.055);
+            o.connect(g).connect(cikis);
+            o.start(ct); o.stop(ct + 0.06);
+          }
+        } catch {}
+      }
       mikroSesZaman = setTimeout(mikroSesCal, 15000 + Math.random() * 17000);
     };
     mikroSesZaman = setTimeout(mikroSesCal, 12000 + Math.random() * 10000);
@@ -556,21 +582,23 @@ export function ortamAyarla(acik, tur = 'mesale') {
     // Ocak çıtırtısı (yalnızca mesale/kar sahnelerinde)
     if (ortamTur === 'mesale' || ortamTur === 'kar') {
       const citir = () => {
-        if (!ortamDugum || !ortamCtx || document.hidden) return;
-        try {
-          const ct = ortamCtx.currentTime;
-          const o = ortamCtx.createOscillator();
-          const g = ortamCtx.createGain();
-          o.type = 'triangle';
-          o.frequency.setValueAtTime(900 + Math.random() * 1600, ct);
-          o.frequency.exponentialRampToValueAtTime(220, ct + 0.018);
-          g.gain.setValueAtTime(0.0001, ct);
-          g.gain.linearRampToValueAtTime(0.014 + Math.random() * 0.012, ct + 0.003);
-          g.gain.exponentialRampToValueAtTime(0.0001, ct + 0.022);
-          o.connect(g).connect(ortamCtx.destination);
-          o.start(ct);
-          o.stop(ct + 0.025);
-        } catch {}
+        if (!ortamDugum || !ortamCtx) return;
+        if (!document.hidden && ortamCtx.state === 'running') {
+          try {
+            const ct = ortamCtx.currentTime;
+            const o = ortamCtx.createOscillator();
+            const g = ortamCtx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(900 + Math.random() * 1600, ct);
+            o.frequency.exponentialRampToValueAtTime(220, ct + 0.018);
+            g.gain.setValueAtTime(0.0001, ct);
+            g.gain.linearRampToValueAtTime(0.014 + Math.random() * 0.012, ct + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.0001, ct + 0.022);
+            o.connect(g).connect(ortamCtx.destination);
+            o.start(ct);
+            o.stop(ct + 0.025);
+          } catch {}
+        }
         citirtiZaman = setTimeout(citir, 650 + Math.random() * 2200);
       };
       citirtiZaman = setTimeout(citir, 900);

@@ -1947,11 +1947,15 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
     font-size: 12.5px !important;
     line-height: 1.32 !important;
     color: #ede3d2 !important;
-    overflow: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
     flex: 1 1 auto !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
+    justify-content: flex-start !important;
+  }
+  #top[data-kapi-aktif="1"] .gk-diyalog-kutu .gk-tur {
+    margin: auto 0 !important;
   }
   #top[data-kapi-aktif="1"] .gk-diyalog-kutu .gk-tur p {
     margin: 0 0 4px !important;
@@ -2033,7 +2037,8 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   #top .gk-panel {
     flex: 1 1 auto;
     min-height: 0;
-    overflow: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     padding: 5px 7px;
   }
   #top .gk-uyari-serit {
@@ -2976,8 +2981,10 @@ html.az-hareket .gk-bilincalti { display: none !important; }
     display: block !important;
     position: relative !important;
     width: 100% !important;
-    height: calc(100dvh - 44px) !important;
-    max-height: calc(100dvh - 44px) !important;
+    flex: 1 1 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
     overflow: hidden !important;
     background: #040406 !important;
   }
@@ -3073,6 +3080,7 @@ html.az-hareket .gk-bilincalti { display: none !important; }
     top: auto !important;
     width: min(44%, 560px) !important;
     max-height: 46dvh !important;
+    min-height: 0 !important;
     height: auto !important;
     z-index: 19 !important;
     background: transparent !important;
@@ -3080,8 +3088,13 @@ html.az-hareket .gk-bilincalti { display: none !important; }
     box-shadow: none !important;
     padding: 0 !important;
     gap: 8px !important;
-    overflow: visible !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
   }
+  /* Tam ekran katmanlar (Pencere, Vizör, Zar) yüzen diyalog (18) ve seçeneklerin (19) üstünde kalmalı */
+  #top #gk-pencere-oda { z-index: 24 !important; }
+  #top #gk-vizor-kap   { z-index: 25 !important; }
+  #top #gk-zar-katman  { z-index: 26 !important; }
 
   /* Kafa karıştıran duvar notu / pano kutularını kaldır */
   #top .gk-pusula-not,
