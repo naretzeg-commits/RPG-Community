@@ -94,7 +94,7 @@ VAR b_golge = false
   İkinci gece. Tipi camları zangırdatıyor. Şafağa beş vakit var — ve akşamüstü kaybolan hancının kendisi de bu gece kapıya dönebilir.
 - else:
   Dağ geçidindeki son handasın. Dışarıda tipi çatı kirişlerini inleterek esiyor. Hancı akşamüstü odunluğa indi, bir daha dönmedi.
-  Kapının sürgüsü senin elinde. Şafağa dört vakit var — ve bu gece dışarıdaki yüzlerden ikisi gerçek değil.
+  Kapının sürgüsü senin elinde. Dışarıdaki yüzlerin hepsi gerçek değil — ama bu handa sabaha kadar tek başına da kalınmaz.
 }
 {
   - yaniltici == "goz":

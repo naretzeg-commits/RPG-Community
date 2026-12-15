@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=8';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=9';
 import {
   GECMISLER,
   BECERI_ADLARI,
@@ -87,39 +87,17 @@ function korkuSekansiOynat(ustMetin, anaMetin, kirilmaMi = false) {
 }
 
 function adimRehberiGuncelle() {
+  // Oyuncuya spoiler veya yapay "Adım 1/3" talimatı vermez; yalnız risk anında sessizce uyarır.
   const el = $('gk-adim-serit');
   if (!el) return;
   el.classList.remove('karar', 'risk');
-  if (nobetBittiBilgi || (!sonsuzDurum && oyun?.story && !oyun.story.canContinue && oyun.story.currentChoices.length === 0)) {
-    el.hidden = true;
-    return;
-  }
-  if (!aktifGecmis && !sonsuzDurum) {
-    el.hidden = false;
-    el.textContent = 'Başlangıç · Aşağıdan geçmişini seç ve ilk kapıya yaklaş.';
-    return;
-  }
   if (bekleyenRisk) {
     el.hidden = false;
     el.classList.add('risk');
-    el.textContent = 'Riskli Tekrar · Karar ver: Yaklaş (0 dikkat) veya Vazgeç.';
+    el.textContent = 'Yaklaşacak mısın, vaz mı geçeceksin?';
     return;
   }
-  const dikkat = sonsuzDurum ? sonsuzDurum.dikkat : Number(oyun?.story?.variablesState?.['dikkat'] ?? 2);
-  const kapiAcik = !$('gk-delik-btn')?.hidden;
-  if (!kapiAcik) {
-    el.hidden = true;
-    return;
-  }
-  el.hidden = false;
-  if (dikkat >= 2) {
-    el.textContent = 'Adım 1/3 · Önce inceleme veya belge seç (2 hakkın var) ya da sol alttan ücretsiz Sorgula.';
-  } else if (dikkat === 1) {
-    el.textContent = 'Adım 2/3 · 1 dikkat kaldı — ikinci bir kanıtla doğrula veya sol alttan Sorgula.';
-  } else {
-    el.classList.add('karar');
-    el.textContent = 'Adım 3/3 · Karar zamanı: Alttaki Demir Sürgüyü sola (Kilitle) veya sağa (İçeri Al) çek.';
-  }
+  el.hidden = true;
 }
 
 function konusmaDurumuAyarla(acik, karakter = 'anlatici') {
@@ -837,7 +815,7 @@ function cepDefterCiz() {
   if (!Array.isArray(acilanlar)) acilanlar = [];
   const tumSonlar = [
     { ad: 'Şafak Tanığı', ipucu: 'Yalnızca insanları içeri al' },
-    { ad: 'Boş Ocak', ipucu: 'Yalnız kal — dışarıdaki varlık içeri dalar' },
+    { ad: 'Boş Ocak', ipucu: 'Kimseyi içeri alma' },
     { ad: 'Kanlı Eşik', ipucu: 'Bir taklitçi ve gerçek avcı' },
     { ad: 'İçerideki Ses', ipucu: 'Yanlış kapıyı aç' },
     { ad: 'Geçidin Yeni Hancısı', ipucu: '2. Geceyi kusursuz bitir' },
@@ -1510,15 +1488,7 @@ function ocakIziCiz() {
   if (!alan || !vars) return;
   const vakit = Number(vars['vakit']) || 1;
   const iceridekiler = aktifZiyaretciler().filter((z) => Boolean(vars[`${z.key}_iceride`]));
-  if (!iceridekiler.length) {
-    if (vakit >= 2 && !$('gk-delik-btn')?.hidden) {
-      alan.hidden = false;
-      alan.innerHTML = '<span class="gk-ocak-tag bos-uyari">Ocak boş · Yalnız kalma!</span>';
-    } else {
-      alan.hidden = true;
-    }
-    return;
-  }
+  if (!iceridekiler.length) { alan.hidden = true; return; }
   const erkenTaklitVar = Boolean((vars['selim_iceride'] && vars['selim_taklit']) || (vars['zubeyde_iceride'] && vars['zubeyde_taklit']));
   alan.hidden = false;
   let kayipVar = false;
@@ -2372,14 +2342,6 @@ function sahneCiz(adim) {
       gListe.append(btn);
     }
     gecmisKart.append(gListe, hanciNot);
-    const amacKart = document.createElement('div');
-    amacKart.className = 'gk-amac-kart';
-    amacKart.innerHTML =
-      '<div class="gk-amac-bas">Bu Gece Amacın</div>' +
-      '<p class="gk-amac-satir"><b>1. Kimler geliyor:</b> Kapıya 4 yabancı gelecek — 2’si gerçek insan, 2’si insan kılığında taklitçi.</p>' +
-      '<p class="gk-amac-satir"><b>2. Hayatta kal:</b> En az 1 gerçek insanı içeri al (yalnız kalırsan dışarıdaki varlık içeri dalar!), tek bir taklitçiyi bile alma.</p>' +
-      '<p class="gk-amac-satir"><b>3. Nasıl oynanır:</b> Geçmişini seç → Delikten bak, incele/sorgula → Alttaki Demir Sürgü ile karar ver.</p>';
-    secEl.parentElement.insertBefore(amacKart, secEl);
     secEl.parentElement.insertBefore(gecmisKart, secEl);
   }
 
