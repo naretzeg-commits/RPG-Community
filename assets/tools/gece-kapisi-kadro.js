@@ -767,6 +767,39 @@ export const OCAK_IKILI_SOHBET = [
   },
 ];
 
+// Kapıdaki ün hafızası: ziyaretçiler oyuncunun önceki kapılardaki kararlarına doğrudan tepki verir (kimlikten bağımsız).
+export const UN_TEPKILERI = {
+  sert_kilit: {
+    etiket: 'Ün · Sert Bekçi',
+    metin: '“Eşikte geri dönen ayak izlerini gördüm, kar daha örtmemiş. Kimseyi kolay kolay içeri almıyormuşsun bekçi... beni de mi ayazda bırakacaksın?”',
+  },
+  merhametli: {
+    etiket: 'Ün · Açık Ocak',
+    metin: '“Kapının altından sıcak ocak kokusu ve alçak sesler geliyor. Demek bu gecede hâlâ sürgüyü açabilen biri varmış.”',
+  },
+  sorgucu: {
+    etiket: 'Ün · İnce Sorgu',
+    metin: '“Kâğıtları tek tek mühürden sınadığını duydum. İstersen benimkini de şimdi al, saklayacak bir şeyim yok.”',
+  },
+};
+
+// Bekçinin kendi saklı hikâyesi: 3 geçmişin her biri için 2. ve 4. vakitte ziyaretçilerin fark ettiği kişisel izler.
+export const GECMIS_IZLERI = {
+  muhafiz: {
+    2: '“Sol bileğindeki eski kılıç yarasını gizleme bekçi. Sınır karakolundan ayrılanları bu geçitte herkes tanır.”',
+    4: '“Nöbeti bıraktığın gece geride kalanları hâlâ rüyanda görüyor musun? Bu yüzden mi demir sürgüye bu kadar sarıldın?”',
+  },
+  medrese: {
+    2: '“Parmaklarındaki eski mürekkep izi gitmemiş. Yasak defteri yaktığın gece medreseden bu yüzden mi çıktın?”',
+    4: '“Kâğıtlarda yanlış tarih arıyorsun ama kendi adını sildiğin sayfayı hâlâ cebinde taşıyorsun.”',
+  },
+  emektar: {
+    2: '“Eski hancı odunluğa inmeden önce seninle tartıştı, değil mi? Ocak taşındaki çatlak yeni değil.”',
+    4: '“Yıllardır kapı tutuyorsun ama bir kez olsun bu geçitten aşağı inmedin. Dışarıdakinden değil, inmekten korkuyorsun.”',
+  },
+};
+
+
 
 
 

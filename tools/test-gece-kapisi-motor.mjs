@@ -356,8 +356,14 @@ assert.ok(KUSATMA_GECELERI[3].beklemeMs < KUSATMA_GECELERI[1].beklemeMs, '3. gec
   }
   // Kritik import ve TDZ regresyon koruması
   assert.ok(/import\s*\{[\s\S]*?islemIdUret[\s\S]*?\}\s*from\s*'\.\/gece-kapisi-motor\.js/.test(kaynak), 'islemIdUret motor importunda olmalı');
+  assert.ok(/import\s*\{[\s\S]*?UN_TEPKILERI[\s\S]*?GECMIS_IZLERI[\s\S]*?\}\s*from\s*'\.\/gece-kapisi-kadro\.js/.test(kaynak), 'UN_TEPKILERI ve GECMIS_IZLERI kadro importunda olmalı');
   assert.ok(/import\s*\{[\s\S]*?bantTakilmaCal[\s\S]*?yanlisFrekansCal[\s\S]*?\}\s*from\s*'\.\/oyun-sinema\.js/.test(kaynak), 'analog korku ses importları eksik');
   assert.ok(kaynak.indexOf('const kotuSonMu') < kaynak.indexOf('geceHafizaKaydet(!kotuSonMu)'), 'kotuSonMu geceHafizaKaydet çağrısından önce tanımlanmalı');
+  const kadroMod = await import('../assets/tools/gece-kapisi-kadro.js');
+  assert.equal(Object.keys(kadroMod.UN_TEPKILERI).length, 3, 'UN_TEPKILERI 3 ün tepkisi içermeli');
+  for (const gId of ['muhafiz', 'medrese', 'emektar']) {
+    assert.ok(kadroMod.GECMIS_IZLERI[gId]?.[2] && kadroMod.GECMIS_IZLERI[gId]?.[4], `GECMIS_IZLERI[${gId}] 2. ve 4. vakit izlerini içermeli`);
+  }
 }
 
 console.log('test-gece-kapisi-motor: OK (d100, 49/50, 1000 bonus/ceza, RNG, idempotent, 3 geçmiş, riskli tekrar, metanet, P3 8 karakter + tanıklık, P4 gerilim + öğrenen + geceler arası, P5 kaynak zinciri, Faz 1–4 interaktif + 3 gece + gizlilik koruması)');

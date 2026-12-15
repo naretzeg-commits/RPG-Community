@@ -27,9 +27,11 @@ import {
   HAN_KAYIT_DEFTERI,
   KUSATMA_GECELERI,
   OCAK_IKILI_SOHBET,
+  UN_TEPKILERI,
+  GECMIS_IZLERI,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=10';
+} from './gece-kapisi-kadro.js?v=11';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=3';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=3';
@@ -353,6 +355,8 @@ const BEKLEME_MANIPULASYON = [
   'Tahtanın ötesinden alçak bir fısıltı yükseldi: "Sadece bir dakika dinle. Senin hakkında bir şey biliyorum."',
 ];
 let talimatGosterildi = false;
+const kullanilanUnTepkileri = new Set();
+const gorulenGecmisIzleri = new Set();
 
 function bilincaltiFlashOynat() {
   if (azHareket() || !kapiModuAktif) return;
@@ -3177,6 +3181,34 @@ function sahneCiz(adim) {
       foleyCal('gicirti', sesAcik, '../../../');
       cepNotEkle(`${vakit}. Vakit (Kuşatma): ${olayMetin}`);
     }
+    // Kapıdaki ün hafızası: önceki kapılardaki kararlara göre ziyaretçi tepkisi (kimlikten bağımsız)
+    if (vakit >= 2) {
+      const vars = oyun?.story?.variablesState;
+      const oncekiler = aktifZiyaretciler().filter((z) => z.vakit < vakit);
+      const icerideSayi = oncekiler.filter((z) => Boolean(vars?.[`${z.key}_iceride`])).length;
+      const kilitliSayi = Math.max(0, oncekiler.length - icerideSayi);
+      const sorguSayi = sorulmusCapraz.size + cozulmusBelgeler.size;
+      let unTip = null;
+      if (kilitliSayi >= 2 && !kullanilanUnTepkileri.has('sert_kilit')) unTip = 'sert_kilit';
+      else if (icerideSayi >= 2 && !kullanilanUnTepkileri.has('merhametli')) unTip = 'merhametli';
+      else if (sorguSayi >= 2 && !kullanilanUnTepkileri.has('sorgucu')) unTip = 'sorgucu';
+      if (unTip && UN_TEPKILERI[unTip]) {
+        kullanilanUnTepkileri.add(unTip);
+        const u = UN_TEPKILERI[unTip];
+        turEl.append(icSesKutusu(`YABANCI [${u.etiket}]: ${u.metin}`));
+        cepNotEkle(`${vakit}. Vakit (${u.etiket}): ${u.metin}`);
+      }
+    }
+    // Bekçinin kendi saklı hikâyesi (2. ve 4. vakitte geçmişine özgü okuma)
+    if ((vakit === 2 || vakit === 4) && aktifGecmis?.id && GECMIS_IZLERI[aktifGecmis.id]?.[vakit]) {
+      const izAnahtar = `${aktifGecmis.id}:${vakit}`;
+      if (!gorulenGecmisIzleri.has(izAnahtar)) {
+        gorulenGecmisIzleri.add(izAnahtar);
+        const izMetin = GECMIS_IZLERI[aktifGecmis.id][vakit];
+        turEl.append(icSesKutusu(`ŞÜPHE [Seni Okudu]: ${izMetin}`));
+        cepNotEkle(`${vakit}. Vakit (Bekçi İzi): ${izMetin}`);
+      }
+    }
   } else if (adim.bitti || !kapiSahnesiMi) {
     beklemeDurdur();
     delikAcikMi = false;
@@ -3479,6 +3511,8 @@ async function baslat(geceParam = 1) {
   ocakKriziGecildi = false;
   ocakHarlandi = false;
   talimatGosterildi = false;
+  kullanilanUnTepkileri.clear();
+  gorulenGecmisIzleri.clear();
   beklemeNotuVakitler.clear();
   pencereBakilanVakitler.clear();
   sonsuzDurum = null;
