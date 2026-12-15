@@ -17,7 +17,7 @@ export const YANILTICI_ISARETLER = [
 ];
 
 export const KARAKTER_META = {
-  selim:   {
+  selim: {
     vakit: 1, key: 'selim', ad: 'Kâtip Selim', portre: '68',
     ifadeler: {
       normal: 'gece-kapisi/selim/normal',
@@ -26,13 +26,34 @@ export const KARAKTER_META = {
       bozuk:  'gece-kapisi/selim/bozuk',
     },
   },
-  zubeyde: { vakit: 2, key: 'zubeyde', ad: 'Ebe Zübeyde',   portre: '15'  },
-  dervis:  { vakit: 2, key: 'zubeyde', ad: 'Kör Derviş',    portre: '116' },
-  bekir:   { vakit: 3, key: 'bekir',   ad: 'Avcı Bekir',    portre: '130' },
-  kenan:   { vakit: 3, key: 'bekir',   ad: 'Ulak Kenan',    portre: '134' },
-  yusuf:   { vakit: 4, key: 'yusuf',   ad: 'Çırak Yusuf',   portre: '99'  },
-  leyla:   { vakit: 4, key: 'yusuf',   ad: 'Gelin Leyla',   portre: '41'  },
-  hanci:   { vakit: 5, key: 'hanci',   ad: 'Kayıp Hancı',   portre: '85'  },
+  zubeyde: {
+    vakit: 2, key: 'zubeyde', ad: 'Ebe Zübeyde', portre: '15',
+    ifadeler: { normal: 'gece-kapisi/zubeyde/normal', bozuk: 'gece-kapisi/zubeyde/bozuk' },
+  },
+  dervis: {
+    vakit: 2, key: 'zubeyde', ad: 'Kör Derviş', portre: '116',
+    ifadeler: { normal: 'gece-kapisi/dervis/normal', bozuk: 'gece-kapisi/dervis/bozuk' },
+  },
+  bekir: {
+    vakit: 3, key: 'bekir', ad: 'Avcı Bekir', portre: '130',
+    ifadeler: { normal: 'gece-kapisi/bekir/normal', bozuk: 'gece-kapisi/bekir/bozuk' },
+  },
+  kenan: {
+    vakit: 3, key: 'bekir', ad: 'Ulak Kenan', portre: '134',
+    ifadeler: { normal: 'gece-kapisi/kenan/normal', bozuk: 'gece-kapisi/kenan/bozuk' },
+  },
+  yusuf: {
+    vakit: 4, key: 'yusuf', ad: 'Çırak Yusuf', portre: '99',
+    ifadeler: { normal: 'gece-kapisi/yusuf/normal', bozuk: 'gece-kapisi/yusuf/bozuk' },
+  },
+  leyla: {
+    vakit: 4, key: 'yusuf', ad: 'Gelin Leyla', portre: '41',
+    ifadeler: { normal: 'gece-kapisi/leyla/normal', bozuk: 'gece-kapisi/leyla/bozuk' },
+  },
+  hanci: {
+    vakit: 5, key: 'hanci', ad: 'Kayıp Hancı', portre: '85',
+    ifadeler: { normal: 'gece-kapisi/hanci/normal', bozuk: 'gece-kapisi/hanci/bozuk' },
+  },
 };
 
 export function rastgeleGeceSec(indeks, ikinciGece = false, yanilticiIdx = null, kadro = null) {

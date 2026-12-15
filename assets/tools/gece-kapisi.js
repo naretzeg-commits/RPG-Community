@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=11';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=12';
 import {
   GECMISLER,
   BECERI_ADLARI,
@@ -2996,9 +2996,12 @@ function sahneCiz(adim) {
       if (aktifPortreKarakter) ifadeleriOnYukle(aktifPortreKarakter);
       clearTimeout(ifadeGeriDonTimer);
       ifadeGeriDonTimer = 0;
-      $('gk-portre').src = portreYoluBul(aktifPortreKarakter || id, 'normal');
+      const kapiModuIcinCutout = Boolean(aktifPortreKarakter && KARAKTER_META[aktifPortreKarakter]?.ifadeler && adim.secimler.some((c) => c.metin.includes('Sürgüyü çek')));
+      $('gk-portre').src = kapiModuIcinCutout
+        ? portreYoluBul(aktifPortreKarakter, 'normal')
+        : `../../../img/sahne/konusma/${id}.webp`;
       const pKap = $('gk-portre-kap');
-      pKap.classList.toggle('gk-cutout', Boolean(aktifPortreKarakter && KARAKTER_META[aktifPortreKarakter]?.ifadeler));
+      pKap.classList.toggle('gk-cutout', kapiModuIcinCutout);
       pKap.classList.remove('gk-hotspots-acik', 'gk-yaklasma');
       pKap.hidden = false;
       void pKap.offsetWidth;
