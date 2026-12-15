@@ -1031,10 +1031,25 @@ html.az-hareket .gk-konusan-etiket::before { animation: none !important; }
   display: none;
 }
 .gk-diyalog-kutu .gk-defter {
-  overflow-y: auto;
+  overflow: hidden;
   justify-content: flex-start;
   padding-right: 0;
   gap: 8px;
+}
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+.gk-kapsam {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+.gk-sahne-grid {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
 }
 .gk-tur.retro-gizli { display: none; }
 .gk-diyalog-alt {
