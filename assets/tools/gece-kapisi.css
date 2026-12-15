@@ -2937,31 +2937,51 @@ html.az-hareket .gk-portre-kap.gk-maske-dustu.gk-cutout img {
 }
 html.az-hareket .gk-bilincalti { display: none !important; }
 
+/* Giriş ekranı ve tüm sahnelerde .gk-cutout: kare çerçeve / siyah kutu yok, doğrudan arka planın önünde durur */
+#top .gk-sol-sutun .gk-portre-kap.gk-cutout {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#top .gk-sol-sutun .gk-portre-kap.gk-cutout::before {
+  display: none !important;
+}
+#top .gk-sol-sutun .gk-portre-kap.gk-cutout img {
+  object-fit: contain;
+  object-position: 50% 100%;
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: sepia(.24) contrast(1.06) brightness(.96) drop-shadow(0 14px 28px rgba(0,0,0,.9));
+}
+
 /* === MASAÜSTÜ TAM-SAHNE RPG DÜZENİ: ALTTAKİ BÖLME GİDER, SAĞ ÜSTTE SÖYLEDİKLERİ, ALTINDA CEVAPLAR === */
 @media (min-width: 861px) {
-  #top[data-kapi-aktif="1"] > .gk-sahne-grid {
+  #top > .gk-sahne-grid {
     grid-template-columns: minmax(0, 1.15fr) minmax(390px, 0.85fr) !important;
     grid-template-rows: minmax(170px, auto) minmax(0, 1fr) !important;
     height: calc(100dvh - 44px) !important;
     max-height: calc(100dvh - 44px) !important;
     overflow: hidden !important;
   }
-  #top[data-kapi-aktif="1"] > .gk-sahne-grid > .gk-sol-sutun {
+  #top > .gk-sahne-grid > .gk-sol-sutun {
     display: contents !important;
   }
-  #top[data-kapi-aktif="1"] #gk-sol {
+  #top #gk-sol {
     grid-column: 1 !important;
     grid-row: 1 / 3 !important;
     height: 100% !important;
     min-height: 0 !important;
   }
-  #top[data-kapi-aktif="1"] #gk-portre-kap.gk-cutout {
+  #top #gk-portre-kap.gk-cutout {
+    position: absolute !important;
     left: 6% !important;
     bottom: 0 !important;
     width: min(76%, 520px) !important;
     height: 88% !important;
+    margin: 0 !important;
   }
-  #top[data-kapi-aktif="1"] #gk-diyalog-kutu {
+  #top #gk-diyalog-kutu {
     grid-column: 2 !important;
     grid-row: 1 !important;
     border-top: 0 !important;
@@ -2973,12 +2993,12 @@ html.az-hareket .gk-bilincalti { display: none !important; }
     min-height: 168px !important;
     overflow: hidden !important;
   }
-  #top[data-kapi-aktif="1"] #gk-diyalog-kutu .gk-defter {
+  #top #gk-diyalog-kutu .gk-defter {
     font-size: 16.5px !important;
     line-height: 1.5 !important;
     color: #efe4d2 !important;
   }
-  #top[data-kapi-aktif="1"] > .gk-sahne-grid > .gk-sag {
+  #top > .gk-sahne-grid > .gk-sag {
     grid-column: 2 !important;
     grid-row: 2 !important;
     min-height: 0 !important;
