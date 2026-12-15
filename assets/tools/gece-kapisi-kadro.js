@@ -23,7 +23,7 @@ export const KADRO_P3 = {
     eslesme: {
       bagId: 'selim_muhur_toz',
       soru: 'Sorgula: “Defter suya düştüyse kenardaki kuru yaprak ve mührün altındaki toz ne iş?”',
-      insanCevap: '“Kuru yaprağı ben ekledim. Borcumu kervancıdan saklıyorum — loncaya varırsam hesabım kesilir.”',
+      insanCevap: '“Kuru yaprağı ben koydum. Borcumu kervancıdan saklıyorum, loncaya varırsam hesabım kesilir.”',
       taklitCevap: '“Önce defteri kuruttum.” Suya düşen defteri ayazda nasıl kuruttuğunu sorunca aynı cümleyi tekrarladı.',
       insanDefter: 'Eşleştirme (Selim): Borcunu gizlemek için kuru yaprak eklediğini itiraf etti.',
       taklitDefter: 'Eşleştirme (Selim): Suya düşen defter çelişkisini açıklayamayıp aynı cümleyi tekrarladı.',
@@ -48,7 +48,7 @@ export const KADRO_P3 = {
     kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
     eslesme: {
       bagId: 'zubeyde_koy_tarih',
-      soru: 'Sorgula: “Üst yayladan geliyorum diyorsun ama köy ve tarih tutmuyor — hangi evde doğum vardı?”',
+      soru: 'Sorgula: “Üst yayladan geliyorum diyorsun ama köy ve tarih tutmuyor. Hangi evde doğum vardı?”',
       insanCevap: '“Muhtarın yeğeni! Yolda geç kaldım diye kızar sandım, o yüzden acele ettim. Pusuladaki imza taze.”',
       taklitCevap: '“Aşağı köyde üç canlı bıraktım.” Köyün iki kış önce boşaltıldığını duyunca sesi bir perde kaydı.',
       insanDefter: 'Eşleştirme (Zübeyde): Gecikme kaygısıyla acele ettiğini anlattı; üst yayla tarifi tutarlı.',
@@ -74,7 +74,7 @@ export const KADRO_P3 = {
     kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
     eslesme: {
       bagId: 'dervis_korluk_kandil',
-      soru: 'Sorgula: “Çocukluktan âmâyım diyorsun — bu kâğıttaki ince yazıyı ve kandil rengini nereden biliyorsun?”',
+      soru: 'Sorgula: “Çocukluktan âmâyım diyorsun. Bu kâğıttaki ince yazıyı ve kandil rengini nereden biliyorsun?”',
       insanCevap: '“Şeyhime haber vermeden yola çıktım, o yüzden çekindim. Ama kâğıdımdaki çentikleri parmağımla okurum.”',
       taklitCevap: '“Kandilin sarı alevi gözümü aldı.” Kendi sözünü fark edince asasını sımsıkı kavrayıp sustu.',
       insanDefter: 'Eşleştirme (Derviş): İzinsiz yolculuk sırrını açtı; kabartma çentikleri sahici.',
@@ -100,9 +100,9 @@ export const KADRO_P3 = {
     kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
     eslesme: {
       bagId: 'bekir_karakol_leke',
-      soru: 'Sorgula: “Karakoldan yeni çıktım diyorsun — tüfeğindeki barut ve kolundaki leke neden tutmuyor?”',
-      insanCevap: '“Emirsiz bıraktım karakolu, evet! Ama iki arkadaşım kayboldu, tek fişekle kaldım.”',
-      taklitCevap: '“Karakol sıcaktı, nöbeti devrettim.” Kolundaki donmuş katranı gösterince yüzündeki öfke bir anda silindi.',
+      soru: 'Sorgula: “Karakoldan yeni çıktım diyorsun. Tüfeğindeki barut ve kolundaki leke neden tutmuyor?”',
+      insanCevap: '“Emirsiz bıraktım karakolu, evet! İki arkadaşım kayboldu, bir fişekle kaldım.”',
+      taklitCevap: '“Karakol sıcaktı, nöbeti devrettim.” Kolundaki donmuş katranı gösterince yüzündeki öfke kesiliverdi.',
       insanDefter: 'Eşleştirme (Bekir): Nöbeti izinsiz bıraktığını itiraf etti; barut ve yara sahici.',
       taklitDefter: 'Eşleştirme (Bekir): Terk edilmiş karakol ve katran lekesi çelişkisini kapatamadı.',
     },
@@ -126,9 +126,9 @@ export const KADRO_P3 = {
     kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
     eslesme: {
       bagId: 'kenan_posta_zarf',
-      soru: 'Sorgula: “Acil kış postası diyorsun — bu zarfın tarihini ve kılıftaki kuruluğu nasıl açıklarsın?”',
+      soru: 'Sorgula: “Acil kış postası diyorsun. Bu zarfın tarihini ve kılıftaki kuruluğu nasıl açıklarsın?”',
       insanCevap: '“Mühre göz ucuyla baktım diye korktum, hepsi bu! İki saat önce sancaktan çıktım, kolum kanıyor.”',
-      taklitCevap: '“Mektup içeride okunur, aç sürgüyü.” Zarfın boş olduğunu söyleyince panik ifadesi bir anda kayboldu.',
+      taklitCevap: '“Mektup içeride okunur, aç sürgüyü.” Zarfın boş olduğunu duyunca telaşlı hali hemen söndü.',
       insanDefter: 'Eşleştirme (Kenan): Mührü merak ettiğini itiraf etti; sancak tarihi ve yara tutarlı.',
       taklitDefter: 'Eşleştirme (Kenan): Boş zarfı ve eski yaz damgasını açıklayamadı.',
     },
@@ -154,7 +154,7 @@ export const KADRO_P3 = {
       bagId: 'yusuf_tuz_odunluk',
       soru: 'Sorgula: “Kasabadan mı geldin odunluktan mı? Tuz makbuzu ile hancının notu birbirini tutmuyor.”',
       insanCevap: '“Tuzun yarısını köprüde düşürdüm usta, hancı kızar diye çekindim! Ama makbuz cebimde, bugünün tarihi var.”',
-      taklitCevap: '“Hancı odunlukta beni bekliyor...” Çocuk sesi bir anlığına hancının kalın sesiyle üst üste bindi.',
+      taklitCevap: '“Hancı odunlukta beni bekliyor...” Çocuk sesi hancının kalın sesiyle üst üste bindi.',
       insanDefter: 'Eşleştirme (Yusuf): Düşürdüğü tuzdan korktuğunu itiraf etti; bugünkü makbuz tutarlı.',
       taklitDefter: 'Eşleştirme (Yusuf): Odunluk ve kasaba çelişkisini açıklayamadı, sesi çiftlendi.',
     },
@@ -178,7 +178,7 @@ export const KADRO_P3 = {
     kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
     eslesme: {
       bagId: 'leyla_alay_yil',
-      soru: 'Sorgula: “Bugünkü düğün alayından geldim diyorsun — bu kâğıttaki yıl ve alay kaydı neden tutmuyor?”',
+      soru: 'Sorgula: “Bugünkü düğün alayından geldim diyorsun. Bu kâğıttaki yıl ve alay kaydı neden tutmuyor?”',
       insanCevap: '“Araba devrilince geri dönmek istemedim, o evlilikten kaçtım... Ama kâğıdım bugüne ait, hâlâ ıslak.”',
       taklitCevap: '“Alay geçitte beni bekliyor...” Kâğıdın 38 yıllık olduğunu duyunca kısık bir ninni mırıldandı.',
       insanDefter: 'Eşleştirme (Leyla): Evlilikten kaçtığını itiraf etti; bugünkü ıslak kâğıt tutarlı.',
@@ -204,9 +204,9 @@ export const KADRO_P3 = {
     kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
     eslesme: {
       bagId: 'hanci_parola_mandal',
-      soru: 'Sorgula: “Odunluktan döndüm diyorsun — kapıyı neden kendi parolanla vurmadın?”',
+      soru: 'Sorgula: “Odunluktan döndüm diyorsun. Kapıyı neden kendi parolanla vurmadın?”',
       insanCevap: '“Kiriş düşünce korkudan aklım çıktı evlat, mandalı zor kırdım! Mendilimdeki talaş hâlâ ıslak.”',
-      taklitCevap: '“Parola mı... Kendi hanıma parola mı söyleyeceğim?” Yüzündeki yorgunluk bir maske gibi düştü.',
+      taklitCevap: '“Parola mı? Kendi hanıma parola mı vereceğim?” Yüzündeki yorgun ifade silindi, gözleri sabitlendi.',
       insanDefter: 'Eşleştirme (Hancı): Odunluktaki korkusunu itiraf etti; kırık mandal ve talaş sahici.',
       taklitDefter: 'Eşleştirme (Hancı): Kendi kapı parolasını hatırlayamadı.',
     },
@@ -522,7 +522,7 @@ export const OCAK_SOHBET = {
     taklitSoz: '“Çok yoruldun bekçi, ocağın başında biraz soluklan. İstersen sen dinlenirken kapı sesine ben kulak kabartırım.”',
     suclama: '“Şu köşedeki yolcuya dikkat ettin mi? Az önce kımıldadı ama gölgesi bir an geç geldi... Onu burada tutma.”',
     insanKov: '“Hayır! Beni bu ayaza mı atıyorsun? Ben insanım, yemin ederim!” Sürgüyü arkasından ittiğinde yumrukları bir süre daha tahtayı dövdü.',
-    taklitKov: 'Gülümsemesi bir anda yırtılır gibi genişledi; karanlıkta yalnızca iki donuk gözü parladı. “Beni dışarıda tutabileceğini mi sanıyorsun?”',
+    taklitKov: 'Ağzı kulaklarına doğru gerildi, gözleri karanlıkta parıltı vermeden kapıya dikildi: “Beni dışarıda tutabileceğini mi sanıyorsun?”',
   },
   zubeyde: {
     oturus: 'Şalını omuzlarına çekmiş, sıcak su tasını iki eliyle kavramış.',
@@ -570,7 +570,7 @@ export const OCAK_SOHBET = {
     taklitSoz: '“Düğün türküsü hâlâ kulağımda. İçerisi biraz fazla sessiz değil mi?”',
     suclama: '“Karşımdaki kişi az önce gülümsedi ama gözleri hiç değişmedi... Ne olur onu dışarı çıkar.”',
     insanKov: '“İncecik elbiseyle beni karın içine mi atıyorsun?! Vicdanın yok mu!”',
-    taklitKov: 'Duvağın altından buz gibi bir ninni yükseldi; gözleri karanlıkta parladı: “Geçitte görüşürüz...”',
+    taklitKov: 'Duvağın altından kuru bir ninni yükseldi, başını yana eğip eşikte durdu: “Geçitte görüşürüz...”',
   },
   hanci: {
     oturus: 'Eski taburesine çökmüş, kırık mandalı avucunda evirip çeviriyor.',
@@ -578,7 +578,7 @@ export const OCAK_SOHBET = {
     taklitSoz: '“Hanıma döndüm sonunda. Sen artık dinlen evlat, sürgüyü bana bırak.”',
     suclama: '“İçerideki yüzlerden biri bu geçitten değil evlat... Gözümün ucuyla gördüm, gölgesi çift düşüyor.”',
     insanKov: '“Beni kendi hanımdan mı kovuyorsun evlat?! Kapıdaki ben değilsem kim hancı?!”',
-    taklitKov: 'Yorgun maskesi düştü; boğuk kahkahası eşiği sarstı: “Kendi hanını bile tanıyamadın...”',
+    taklitKov: 'Yüzündeki yorgunluk çekildi, boğuk kahkahası eşiği sarstı: “Kendi hanını bile tanıyamadın...”',
   },
 };
 

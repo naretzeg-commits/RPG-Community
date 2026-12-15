@@ -26,7 +26,7 @@ import {
   HAN_KAYIT_DEFTERI,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=6';
+} from './gece-kapisi-kadro.js?v=7';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=3';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=2';
@@ -61,6 +61,7 @@ let delikAcikMi = false;
 let ocakKriziGecildi = false;
 let aktifSekme = 'konus';
 let kapiModuAktif = false;
+const beklemeNotuVakitler = new Set();
 
 function sekmeAyarla(sekme = 'konus') {
   aktifSekme = sekme;
@@ -469,6 +470,7 @@ function nobetKaydet() {
     hanciSirriBulunan: [...hanciSirriBulunan],
     korkuIzleri: [...korkuIzleri],
     ilkIncelemeYapildi,
+    ocakKriziGecildi,
     tekrarKullanildi: [...tekrarKullanildi],
     konusmaKesildi: [...konusmaKesildi],
     sorulmusAlamet: [...sorulmusAlamet],
@@ -967,11 +969,10 @@ function beklemeDurdur() {
   kapiBaskiGoster('');
 }
 
-// 3 Aşamalı Tırmanan Kapı Baskısı (18 sn -> 36 sn -> 56 sn; zar/defter/risk açıkken duraklar)
+// 3 Aşamalı Tırmanan Kapı Baskısı (18 sn -> 36 sn -> 56 sn; kimliği bedava ele vermez, duraklatılabilir)
 function beklemeKur(vakit, belgeVeri) {
   beklemeDurdur();
-  const veri = belgeVeri ? GECE_KAPISI_BEKLEME[belgeVeri.karakter] : null;
-  if (!veri || !belgeVeri) return;
+  if (!belgeVeri) return;
 
   const deftereEkle = (metin, karakterTip, bozukMu = false, icSesMetin = '') => {
     const defter = $('gk-defter');
@@ -987,74 +988,51 @@ function beklemeKur(vakit, belgeVeri) {
     defter.scrollTop = defter.scrollHeight;
   };
 
-  // Aşama 1 (18 sn): İlk sabırsızlık / soğuk tepkisi
+  // Aşama 1 (18 sn): Ortak sabırsızlık tepkisi (iki kimlikte de aynı, bedava ipucu vermez)
   beklemeTimer.baslat(18000, () => {
     if (zamanlayiciDuraklatilmaliMi() || $('gk-delik-btn').hidden) return;
-    const metin = belgeVeri.taklitMi ? veri.taklit : veri.insan;
-    if (!belgeVeri.taklitMi) kapiRitmiCal(belgeVeri.karakter, false, sesAcik);
-    deftereEkle(metin, belgeVeri.taklitMi ? '' : belgeVeri.karakter, false);
-    cepNotEkle(`${vakit}. Vakit (Bekleme): ${belgeVeri.taklitMi ? '18 sn hiç üşümedi/titremedi.' : 'Soğuktan öksürüp sabırsızlandı.'}`);
-    kapiBaskiGoster('Kapının ardındaki bekleyiş geriliyor — karar vermen gerek.', false);
+    kapiRitmiCal(belgeVeri.karakter, false, sesAcik);
+    if (!beklemeNotuVakitler.has(vakit)) {
+      beklemeNotuVakitler.add(vakit);
+      deftereEkle('Kapının dışından ağır bir nefes ve sabırsız iki tıkırtı geldi. "Bekletme artık, ayaz kesiyor..."', belgeVeri.karakter, false);
+    }
+    kapiBaskiGoster('Kapının ardındaki bekleyiş geriliyor.', false);
 
-    // Aşama 2 (+18 sn -> 36 sn): Kapıya sert yüklenme / sürgüyü yoklama
+    // Aşama 2 (+18 sn -> 36 sn): Kapı tokmağı / sürgü zorlanır (ortak gerilim)
     beklemeTimer.baslat(18000, () => {
       if (zamanlayiciDuraklatilmaliMi() || $('gk-delik-btn').hidden) return;
       sinemaSars($('gk-sol'));
       kalpAtisiCal(0.85, sesAcik);
-      if (belgeVeri.taklitMi) {
-        surguSesiCal(0.75, sesAcik);
-        fisiltiCal(sesAcik);
-        kapiBaskiGoster('Demir sürgü dışarıdan hafifçe zorlandı — bir şey kilidi yokluyor.', true);
-        deftereEkle(
-          'Kapının dışından madeni bir sürtünme sesi geldi; demir sürgü milim kıpırdadı.',
-          '',
-          true,
-          'İÇGÜDÜ [Uyarı]: Fazla oyalandın. Dışarıdaki artık yalnızca beklemiyor.'
-        );
-        const kutu = document.querySelector('.gk-surgu-kutu');
-        if (kutu) { kutu.classList.remove('gk-surgu-zorla'); void kutu.offsetWidth; kutu.classList.add('gk-surgu-zorla'); }
-      } else {
-        kapiRitmiCal(belgeVeri.karakter, false, sesAcik);
-        foleyCal('darbe', sesAcik, '../../../');
-        kapiBaskiGoster('Dışarıdaki yumrukları zayıflıyor — ayaz ağırlaşıyor.', false);
-        deftereEkle(
-          'Tahtaya iki zayıf yumruk daha indi; rüzgârın arasından boğuk bir inilti duyuldu: “Açmayacaksan söyle... ayaklarım tutmuyor...”',
-          belgeVeri.karakter,
-          false,
-          'VİCDAN [Uyarı]: Bekledikçe soğuk dışarıdakini tüketiyor.'
-        );
-      }
+      surguSesiCal(0.7, sesAcik);
+      foleyCal('darbe', sesAcik, '../../../');
+      kapiBaskiGoster('Dışarıdaki tokmağı sarstı, tahta gıcırdıyor.', true);
+      deftereEkle(
+        'Tahtaya sert bir omuz indi, demir sürgü milim titredi.',
+        '',
+        false,
+        'İÇGÜDÜ [Uyarı]: Fazla oyalandın. Karar vermen gerek.'
+      );
+      const kutu = document.querySelector('.gk-surgu-kutu');
+      if (kutu) { kutu.classList.remove('gk-surgu-zorla'); void kutu.offsetWidth; kutu.classList.add('gk-surgu-zorla'); }
 
-      // Aşama 3 (+20 sn -> 56 sn): Kriz — sürgü darbesi & metanet sarsıntısı
+      // Aşama 3 (+20 sn -> 56 sn): Kriz — ağır darbe & metanet sarsıntısı
       beklemeTimer.baslat(20000, () => {
         if (zamanlayiciDuraklatilmaliMi() || $('gk-delik-btn').hidden) return;
-        pixiOrnek?.korkuDarbesi(1.3, 320);
+        pixiOrnek?.korkuDarbesi(1.25, 300);
         sinemaSars($('gk-sol'));
         kalpAtisiCal(1, sesAcik);
-        kulakCinlamasiCal(0.75, sesAcik);
+        kulakCinlamasiCal(0.7, sesAcik);
+        kapiKirilmaCal(sesAcik);
         haptik([35, 35, 50]);
-        if (belgeVeri.taklitMi) {
-          kapiKirilmaCal(sesAcik);
-          surguSesiCal(1, sesAcik);
-          kapiBaskiGoster('KRİZ: Kapı kirişi sarsıldı! Sürgüyü kilitle ya da yüzleş.', true);
-          deftereEkle(
-            'Ağır bir darbe eşiği sarstı, kapı aralığından buz gibi bir rüzgâr fışkırdı. Sürgü dayandı ama nefesin kesildi.',
-            '',
-            true
-          );
-          const kutu = document.querySelector('.gk-surgu-kutu');
-          if (kutu) { kutu.classList.remove('gk-surgu-zorla'); void kutu.offsetWidth; kutu.classList.add('gk-surgu-zorla'); }
-          metanetTetikle('oda_ses', vakit);
-        } else {
-          foleyCal('gicirti', sesAcik, '../../../');
-          kapiBaskiGoster('Dışarıda ses kesildi — hâlâ orada mı yoksa yığıldı mı belli değil.', true);
-          deftereEkle(
-            'Kapıya yaslanan ağır bir gövdenin tahtadan aşağı kaydığını duydun. Ardından yalnız tipinin uğultusu kaldı.',
-            '',
-            false,
-            'VİCDAN [Sarsıntı]: Kararsızlığın bir cana mal olabilir.'
-          );
-        }
+        kapiBaskiGoster('Kapı kirişi sarsıldı! Sürgüyü çek ya da kilitle.', true);
+        deftereEkle(
+          'Ağır bir darbe eşiği sarstı, aralıktan soğuk rüzgâr içeri doldu. Sürgü dayandı ama nefesin kesildi.',
+          '',
+          false
+        );
+        const kutu2 = document.querySelector('.gk-surgu-kutu');
+        if (kutu2) { kutu2.classList.remove('gk-surgu-zorla'); void kutu2.offsetWidth; kutu2.classList.add('gk-surgu-zorla'); }
+        metanetTetikle('oda_ses', vakit);
       });
     });
   });
@@ -1372,10 +1350,10 @@ function caprazAlaniCiz(vakit, goster) {
   btn.disabled = soruldu || sustu;
   const kisaSoru = veri.soru.replace(/^Sorgula:\s*/i, '');
   btn.innerHTML = soruldu
-    ? `<span class="gk-rozet-etiket">✓ Soruldu</span>${kisaSoru}`
+    ? `<span class="gk-rozet-etiket">Soruldu</span>${kisaSoru}`
     : sustu
       ? `<span class="gk-rozet-etiket">Sustu</span>Karşındaki artık konuşmuyor`
-      : `<span class="gk-rozet-etiket ucretsiz">Sorgula · Ücretsiz</span>${kisaSoru} · İkna %${olasilik.yuzde}`;
+      : `<span class="gk-rozet-etiket ucretsiz">Üstüne git</span>${kisaSoru} · İkna %${olasilik.yuzde}`;
   btn.title = `İkna · Normal · ${beceri} veya altı · 0 dikkat`;
   btn.onclick = (e) => {
     e.stopPropagation();
@@ -1462,8 +1440,8 @@ function alametAlaniCiz(vakit, goster) {
   btn.hidden = false;
   btn.disabled = soruldu;
   btn.innerHTML = soruldu
-    ? `<span class="gk-rozet-etiket">✓ Tartıldı</span>${veri.etiket}`
-    : `<span class="gk-rozet-etiket ucretsiz">Alamet · Ücretsiz</span>${veri.etiket} · Halk inanışları %${olasilik.yuzde}`;
+    ? `<span class="gk-rozet-etiket">Tartıldı</span>${veri.etiket}`
+    : `<span class="gk-rozet-etiket ucretsiz">Alamet</span>${veri.etiket} · Halk inanışları %${olasilik.yuzde}`;
   btn.title = `Halk inanışları · Normal · ${beceri} veya altı · 0 dikkat`;
   btn.onclick = (e) => {
     e.stopPropagation();
@@ -1761,9 +1739,11 @@ function ocakKriziKontrolEt(vakit) {
   });
   if (canlilar.length < 2) return;
   ocakKriziGecildi = true;
-  const suclayan = canlilar.find((z) => !vars[`${z.key}_taklit`]) || canlilar[0];
-  const hedef = canlilar.find((z) => z.key !== suclayan.key && vars[`${z.key}_taklit`])
-    || canlilar.find((z) => z.key !== suclayan.key);
+  // Kimlik bayrağına bakmadan rastgele iki konuk seç (masumlar da birbirinden şüphelenebilir)
+  const ilkInd = Math.floor(rngAkis.ziyaretci() * canlilar.length);
+  const suclayan = canlilar[ilkInd];
+  const kalanlar = canlilar.filter((z) => z.key !== suclayan.key);
+  const hedef = kalanlar[Math.floor(rngAkis.ziyaretci() * kalanlar.length)];
   if (!suclayan || !hedef) return;
   const suclayanId = geceDagilim?.vakitKarakter?.[suclayan.vakit] || suclayan.key;
   const sohbet = OCAK_SOHBET[suclayanId] || OCAK_SOHBET.selim;
@@ -1772,11 +1752,12 @@ function ocakKriziKontrolEt(vakit) {
     foleyCal('darbe', sesAcik, '../../../');
     kalpAtisiCal(0.85, sesAcik);
     fisiltiCal(sesAcik);
-    cepNotEkle(`Ocak Krizi (${suclayan.ad} → ${hedef.ad}): ${sohbet.suclama.slice(0, 90)}…`);
+    cepNotEkle(`Ocak (${suclayan.ad}, ${hedef.ad} hakkında): ${sohbet.suclama.slice(0, 90)}…`);
     ocakOdasiAcKapa(
       true,
-      `<b>İÇERİDEN BAĞRIŞMA · ${suclayan.ad} → ${hedef.ad}</b><div>${sohbet.suclama}</div><p style="margin:4px 0 0;color:#b8ab96;font-size:11.5px;">İstersen ikisini de dinle, birini kapı dışarı et ya da kapatıp kapıya dön.</p>`
+      `<b>Ocakta tartışma · ${suclayan.ad} ve ${hedef.ad}</b><div>${sohbet.suclama}</div><p style="margin:4px 0 0;color:#b8ab96;font-size:11.5px;">İkisini de dinleyebilir, birini kapı dışarı edebilir ya da kapatıp kapıya dönebilirsin.</p>`
     );
+    nobetKaydet();
   }, 1150);
 }
 
@@ -1995,29 +1976,26 @@ function delikAc(acik) {
     ? (dokunmatik ? 'Deliği Kapat' : 'Delikten Bakılıyor...')
     : (dokunmatik ? 'Delikten Bak (Dokun)' : 'Delikten Bak (Basılı Tut / Space)');
   if (acik) {
-    const vakit = Number(oyun?.story?.variablesState?.['vakit']) || 1;
-    const belge = vakitBelgesiAl(vakit);
-    if (belge?.taklitMi) {
-      delikZamanlayici = setTimeout(() => {
-        if (!btn.classList.contains('aktif')) return;
-        kap.classList.add('gk-goz-dayadi');
-        foleyCal('darbe', sesAcik, '../../../');
-        fisiltiCal(sesAcik);
-        kalpAtisiCal(0.95, sesAcik);
-        kulakCinlamasiCal(0.85, sesAcik);
-        korkuGlitchOynat();
-        if (sesAcik) ortamSessizlik(1200);
-        pixiOrnek?.korkuDarbesi(1.3, 320);
-        sinemaSars($('gk-sol'));
-        haptik([25, 40, 35]);
-        const defter = $('gk-defter');
-        const tur = document.createElement('div');
-        tur.className = 'gk-tur';
-        tur.append(icSesKutusu('İÇGÜDÜ [Uyarı]: Deliğe çok uzun baktın — karşıdaki gözünü doğrudan aralığa dayadı.'));
-        defter.append(tur);
-        defter.scrollTop = defter.scrollHeight;
-      }, 2400);
-    }
+    // Kimlikten bağımsız gerilim: deliğe uzun bakınca dışarıdaki de içeri yaklaşır (kimliği bedava ele vermez).
+    delikZamanlayici = setTimeout(() => {
+      if (!btn.classList.contains('aktif')) return;
+      kap.classList.add('gk-goz-dayadi');
+      foleyCal('darbe', sesAcik, '../../../');
+      fisiltiCal(sesAcik);
+      kalpAtisiCal(0.9, sesAcik);
+      kulakCinlamasiCal(0.75, sesAcik);
+      korkuGlitchOynat();
+      if (sesAcik) ortamSessizlik(900);
+      pixiOrnek?.korkuDarbesi(1.15, 260);
+      sinemaSars($('gk-sol'));
+      haptik([25, 35, 30]);
+      const defter = $('gk-defter');
+      const tur = document.createElement('div');
+      tur.className = 'gk-tur';
+      tur.append(icSesKutusu('İÇGÜDÜ [Uyarı]: Aralığa uzun baktın, karşıdaki yüzünü tahtaya yaklaştırıp içeri göz attı.'));
+      defter.append(tur);
+      defter.scrollTop = defter.scrollHeight;
+    }, 2600);
   } else {
     kap.classList.remove('gk-goz-dayadi');
   }
@@ -2071,13 +2049,13 @@ function emanetBarCiz(vakit, goster) {
           if (sesAcik) ortamSessizlik(1200);
           portreMaskeDusur();
           sinemaSars($('gk-sol'));
-          tur.append(metinNode('Eşiğin altına bir avuç kaya tuzu serptin. Karşındaki tek bir adım geri sıçradı — sanki kor ateşten sakınıyor.'));
-          tur.append(icSesKutusu('ESKİ BİLGİ [Kaya Tuzu]: Kesin sonuç. Tuzdan irkilen şey insan değildir.'));
-          cepNotEkle(`${vakit}. Vakit (Kaya Tuzu): Tuzdan geri sıçradı — TAKLİTÇİ.`);
+          tur.append(metinNode('Eşiğin altına bir avuç kaya tuzu serptin. Karşındaki ateş görmüş gibi bir adım geri sıçradı.'));
+          tur.append(icSesKutusu('ESKİ BİLGİ [Kaya Tuzu]: Tuz çizgisinden bu kadar ürken yolcu hayra alamet değil.'));
+          cepNotEkle(`${vakit}. Vakit (Kaya Tuzu): Tuz çizgisinden geri sıçradı.`);
         } else {
           tur.append(metinNode('Eşiğin altına kaya tuzu serptin. "Tuz mu serptin? Bu soğukta aklını mı kaçırdın!" diye bağırdı ama ayağını geri çekmedi.'));
-          tur.append(icSesKutusu('VİCDAN [Kaya Tuzu]: Tuzdan hiç etkilenmedi — karşındaki gerçek bir insan.'));
-          cepNotEkle(`${vakit}. Vakit (Kaya Tuzu): Hiç etkilenmedi — İNSAN.`);
+          tur.append(icSesKutusu('VİCDAN [Kaya Tuzu]: Tuz çizgisine aldırmadı, olduğu yerde kaldı.'));
+          cepNotEkle(`${vakit}. Vakit (Kaya Tuzu): Tuz çizgisinden etkilenmedi.`);
         }
         defter.append(tur);
       } else if (e.id === 'ayna') {
@@ -2085,13 +2063,13 @@ function emanetBarCiz(vakit, goster) {
         if (belge.taklitMi) {
           if (sesAcik) ortamSessizlik(1100);
           portreMaskeDusur();
-          tur.append(metinNode('Kırık aynayı kapı aralığından uzattın. Yüzü aynada bir saniye geç belirdi — ardından cam kendi kendine ince bir sesle çatladı.'));
-          tur.append(icSesKutusu('ŞÜPHE [Kırık Ayna]: Geciken yansıma... Karşındaki bir taklitçi.'));
-          cepNotEkle(`${vakit}. Vakit (Kırık Ayna): Yansıması gecikti, cam çatladı — TAKLİTÇİ.`);
+          tur.append(metinNode('Kırık aynayı kapı aralığından uzattın. Yüzü camda bir nefes geç belirdi, ardından sır ince bir çıtırtıyla çatladı.'));
+          tur.append(icSesKutusu('ŞÜPHE [Kırık Ayna]: Geciken yansıma ve çatlayan cam... Bir terslik var.'));
+          cepNotEkle(`${vakit}. Vakit (Kırık Ayna): Yansıması bir nefes geç geldi, cam çatladı.`);
         } else {
           tur.append(metinNode('Kırık aynayı aralığa tuttun. Donmuş yüzü ve ağzından çıkan buğu aynada anında, eksiksiz yansıdı.'));
           tur.append(icSesKutusu('ESKİ BİLGİ [Kırık Ayna]: Yansıması temiz ve gecikmesiz.'));
-          cepNotEkle(`${vakit}. Vakit (Kırık Ayna): Yansıma temiz — İNSAN.`);
+          cepNotEkle(`${vakit}. Vakit (Kırık Ayna): Yansıma gecikmesiz ve net.`);
         }
         defter.append(tur);
       }
@@ -2331,7 +2309,7 @@ function belgeAlaniCiz(vakit, goster) {
             tur.append(icSesKutusu(belge.icSes));
             defter.append(tur);
             ritimliYaz(p, belge.celiskiSonuc, belge.karakter, belge.korku);
-            cepNotEkle(`${vakit}. Vakit (Belge): ${belge.korku ? 'Yalan yakalandı — TAKLİTÇİ.' : 'Belge doğrulandı.'}`);
+            cepNotEkle(`${vakit}. Vakit (Belge): ${belge.korku ? 'Kâğıttaki tutarsızlık yüzüne vuruldu.' : 'Belgedeki kayıt sözüyle örtüştü.'}`);
             defter.scrollTop = defter.scrollHeight;
           };
           kutu.append(celiskiBtn);
@@ -2364,52 +2342,36 @@ function belgeAlaniCiz(vakit, goster) {
   }
   kutu.append(karsilastir);
 
-  // Kandille kâğıt tarama: fare/parmak gezdirilince (veya tıklanınca) eğik ışık altındaki fiziksel iz ortaya çıkar.
-  if (hanKayit?.kandilIz) {
-    const izMetni = belge.taklitMi ? hanKayit.kandilIz.taklit : hanKayit.kandilIz.insan;
-    const kandilBtn = document.createElement('button');
-    kandilBtn.type = 'button';
-    kandilBtn.className = 'gk-kandil-iz';
-    kandilBtn.innerHTML = `<span class="gk-kandil-iz-bas">Kandili kâğıtta gezdir (veya dokun)</span><span class="gk-kandil-iz-metin">${izMetni}</span>`;
-    let taramaAdim = 0;
-    let acildi = false;
-    const iziAc = () => {
-      if (acildi) return;
-      acildi = true;
-      kandilBtn.classList.add('gorundu');
-      kandilBtn.querySelector('.gk-kandil-iz-bas').textContent = 'Kandil ışığında görülen fiziksel iz';
-      foleyCal('secim', sesAcik, '../../../');
-      cepNotEkle(`${vakit}. Vakit (Kandil): ${izMetni}`);
-      bulguEkle(vakit, izMetni);
-    };
-    kandilBtn.addEventListener('pointermove', (e) => {
-      const r = kandilBtn.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      const x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
-      const y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
-      kandilBtn.style.setProperty('--kx', `${x.toFixed(1)}%`);
-      kandilBtn.style.setProperty('--ky', `${y.toFixed(1)}%`);
-      kandilBtn.classList.add('taraniyor');
-      taramaAdim += 1;
-      if (taramaAdim >= 10) iziAc();
-    });
-    kandilBtn.addEventListener('pointerleave', () => kandilBtn.classList.remove('taraniyor'));
-    kandilBtn.addEventListener('click', iziAc);
-    kutu.append(kandilBtn);
-  }
-  kutu.append(not);
-
-  // Belge içeriği ücretsiz okunur; ek beceri yorumu ayrı d100 Belge zarıyla yapılır.
-  const belgeZarBtn = document.createElement('button');
-  belgeZarBtn.type = 'button';
-  belgeZarBtn.className = 'gk-belge-zar-btn';
+  // Kandille kâğıt tarama = Belge d100 zarının görsel karşılığı (tek mekanik, bedava kesin cevap yok).
   const belgeZariYapildi = belgeZarAtildi.has(vakit);
-  belgeZarBtn.disabled = belgeZariYapildi;
-  belgeZarBtn.textContent = belgeZariYapildi
-    ? 'Belge ayrıntı incelemesi tamamlandı'
-    : `Mühür ve kâğıdı yakından incele · Belge %${belgeOlasilik.yuzde} (ek yorum)`;
-  belgeZarBtn.title = `Belge · Normal · ${belgeBeceri} veya altı`;
-  belgeZarBtn.onclick = () => {
+  const izMetni = hanKayit?.kandilIz
+    ? (belge.taklitMi ? hanKayit.kandilIz.taklit : hanKayit.kandilIz.insan)
+    : (belge.satirlar.find((x) => x.celiski)?.metin || '');
+  const kandilBtn = document.createElement('button');
+  kandilBtn.type = 'button';
+  kandilBtn.className = 'gk-kandil-iz';
+  kandilBtn.disabled = belgeZariYapildi;
+  kandilBtn.title = `Belge · Normal · ${belgeBeceri} veya altı`;
+  const oncekiKayit = islemDefteri.get(islemIdUret({ nobetId, vakit, karakter: belge.karakter, eylem: 'belge', deneme: 1 }));
+  if (belgeZariYapildi && oncekiKayit?.zar?.basarili) {
+    kandilBtn.classList.add('gorundu');
+    kandilBtn.innerHTML = `<span class="gk-kandil-iz-bas">Kandil ışığında seçilen iz</span><span class="gk-kandil-iz-metin">${izMetni}</span>`;
+  } else if (belgeZariYapildi) {
+    kandilBtn.innerHTML = `<span class="gk-kandil-iz-bas">Kâğıt ışığa tutuldu</span><span class="gk-kandil-iz-metin">Kandil alevi titredi, mürekkebin ayrıntısı seçilemedi.</span>`;
+  } else {
+    kandilBtn.innerHTML = `<span class="gk-kandil-iz-bas">Kâğıdı ışığa tut · Belge %${belgeOlasilik.yuzde}</span><span class="gk-kandil-iz-metin">Kâğıdı kandil alevine yaklaştırıp mühür ve dokuyu yokla...</span>`;
+  }
+  kandilBtn.addEventListener('pointermove', (e) => {
+    const r = kandilBtn.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+    const y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+    kandilBtn.style.setProperty('--kx', `${x.toFixed(1)}%`);
+    kandilBtn.style.setProperty('--ky', `${y.toFixed(1)}%`);
+    kandilBtn.classList.add('taraniyor');
+  });
+  kandilBtn.addEventListener('pointerleave', () => kandilBtn.classList.remove('taraniyor'));
+  kandilBtn.onclick = () => {
     if (zarKilidi || bekleyenRisk || belgeZarAtildi.has(vakit)) return;
     const { kayit } = kayitliIslemCoz(islemDefteri, {
       nobetId,
@@ -2425,10 +2387,9 @@ function belgeAlaniCiz(vakit, goster) {
     });
     if (!kayit) return;
     belgeZarAtildi.add(vakit);
-    belgeZarBtn.disabled = true;
-    belgeZarBtn.textContent = 'Belge ayrıntı incelemesi tamamlandı';
+    kandilBtn.disabled = true;
     foleyCal('secim', sesAcik, '../../../');
-    zarAnimasyonuOynat(kayit, 'Belge incelemesi · Belge', () => {
+    zarAnimasyonuOynat(kayit, 'Kâğıdı ışığa tut · Belge', () => {
       const z = kayit.zar;
       const p1SelimMi = Boolean(!sonsuzDurum && vakit === 1 && belge.karakter === 'selim');
       const defter = $('gk-defter');
@@ -2436,6 +2397,14 @@ function belgeAlaniCiz(vakit, goster) {
       tur.className = 'gk-tur';
       tur.append(zarSeridiOlustur(kayit, 'Belge'));
       const p = document.createElement('p');
+      if (z.basarili) {
+        kandilBtn.classList.add('gorundu');
+        kandilBtn.querySelector('.gk-kandil-iz-bas').textContent = 'Kandil ışığında seçilen iz';
+        kandilBtn.querySelector('.gk-kandil-iz-metin').textContent = izMetni;
+      } else {
+        kandilBtn.querySelector('.gk-kandil-iz-bas').textContent = 'Kâğıt ışığa tutuldu';
+        kandilBtn.querySelector('.gk-kandil-iz-metin').textContent = 'Kandil alevi titredi, ayrıntı seçilemedi.';
+      }
       if (p1SelimMi) {
         const dal = belge.taklitMi ? SELIM_P1_SAHNE.kanallar.belge.taklit : SELIM_P1_SAHNE.kanallar.belge.insan;
         const metin = z.basarili ? dal[z.seviye] : (z.seviye === 'agir_basarisiz' ? dal.agir_basarisiz : dal.basarisiz);
@@ -2449,27 +2418,26 @@ function belgeAlaniCiz(vakit, goster) {
           riskTeklifiKontrolEt({ kayit, vakit, karakter: belge.karakter, taklitMi: belge.taklitMi });
         }
       } else {
-        const celiskiSatir = belge.satirlar.find((x) => x.celiski)?.metin || '';
         const metin = z.basarili
-          ? `Kâğıdın kenarında dikkat çeken ayrıntı: ${celiskiSatir}`
+          ? izMetni
           : genelBasarisizMetni('belge', z.seviye === 'agir_basarisiz');
         tur.append(p);
         defter.append(tur);
         ritimliYaz(p, metin, 'anlatici', false);
-        if (z.basarili && celiskiSatir) {
-          cepNotEkle(`${vakit}. Vakit (Belge): ${celiskiSatir}`);
-          bulguEkle(vakit, `Belge: ${celiskiSatir}`);
+        if (z.basarili && izMetni) {
+          cepNotEkle(`${vakit}. Vakit (Belge): ${izMetni}`);
+          bulguEkle(vakit, `Belge: ${izMetni}`);
           if (vakit === 2 || vakit === 3) hanciSirriEkle('hanci_sir_2');
           if (vakit >= 4) hanciSirriEkle('hanci_sir_3');
         } else if (!z.basarili && z.seviye === 'basarisiz') {
-          riskTeklifiKontrolEt({ kayit, vakit, karakter: belge.karakter, basariMetni: celiskiSatir, basariDefter: `Belge: ${celiskiSatir}`, taklitMi: belge.taklitMi });
+          riskTeklifiKontrolEt({ kayit, vakit, karakter: belge.karakter, basariMetni: izMetni, basariDefter: `Belge: ${izMetni}`, taklitMi: belge.taklitMi });
         }
       }
       defter.scrollTop = defter.scrollHeight;
-      beklemeKur(vakit, belge);
+      nobetKaydet();
     });
   };
-  kutu.append(belgeZarBtn);
+  kutu.append(kandilBtn, not);
 
   acBtn.onclick = () => {
     if (zarKilidi || bekleyenRisk) return;
@@ -2947,6 +2915,7 @@ function sahneCiz(adim) {
 async function baslat(ikinciGece = false) {
   nobetTemizle();
   ocakKriziGecildi = false;
+  beklemeNotuVakitler.clear();
   sonsuzDurum = null;
   aktifGecmis = null;
   mevcutMetanet = 65;
@@ -3613,6 +3582,7 @@ async function nobetYukle() {
     korkuIzleri.length = 0;
     korkuIzleri.push(...(veri.korkuIzleri || []));
     ilkIncelemeYapildi = Boolean(veri.ilkIncelemeYapildi);
+    ocakKriziGecildi = Boolean(veri.ocakKriziGecildi);
     tekrarKullanildi.clear();
     for (const x of (veri.tekrarKullanildi || [])) tekrarKullanildi.add(x);
     konusmaKesildi.clear();
