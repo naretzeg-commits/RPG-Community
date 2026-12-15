@@ -44,7 +44,12 @@ export const KARAKTER_META = {
   },
   yusuf: {
     vakit: 4, key: 'yusuf', ad: 'Çırak Yusuf', portre: '99',
-    ifadeler: { normal: 'gece-kapisi/yusuf/normal', bozuk: 'gece-kapisi/yusuf/bozuk' },
+    ifadeler: {
+      normal: 'gece-kapisi/yusuf/normal',
+      konus:  'gece-kapisi/yusuf/konus',
+      korku:  'gece-kapisi/yusuf/korku',
+      bozuk:  'gece-kapisi/yusuf/bozuk',
+    },
   },
   leyla: {
     vakit: 4, key: 'yusuf', ad: 'Gelin Leyla', portre: '41',
