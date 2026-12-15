@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Martian+Mono:wght@400..500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/system.css">
 <link rel="stylesheet" href="../../../assets/tools/oyun-sinema.css?v=2">
-<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=26">
+<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=27">
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/">
 <link rel="manifest" href="../../../manifest.webmanifest">
@@ -58,9 +58,9 @@
         </nav>
         <div class="gk-pencere-oda" id="gk-pencere-oda" hidden aria-label="Buzlu han penceresi">
           <div class="gk-pencere-cam" id="gk-pencere-cam" role="button" tabindex="0" aria-label="Buzlu camı silip dışarı bak">
-            <span class="gk-pencere-kar" aria-hidden="true"></span>
-            <span class="gk-pencere-buz" id="gk-pencere-buz" aria-hidden="true"></span>
-            <p class="gk-pencere-goruntu" id="gk-pencere-goruntu">Cam kırağı tutmuş — parmağınla ya da fareyle silip dışarı bak.</p>
+            <canvas id="gk-pencere-sahne" class="gk-pencere-canvas" width="420" height="240" aria-hidden="true"></canvas>
+            <canvas id="gk-pencere-buz-canvas" class="gk-pencere-canvas gk-pencere-buz-c" width="420" height="240" aria-hidden="true"></canvas>
+            <p class="gk-pencere-goruntu" id="gk-pencere-goruntu">Cam kırağı tutmuş — parmağınla ya da fareyle kazıyıp dışarı bak.</p>
           </div>
           <button type="button" class="gk-pencere-don" id="gk-pencere-don">Kapıya Dön</button>
         </div>
@@ -180,6 +180,6 @@
     <div class="gk-cep-notlar" id="gk-cep-notlar"></div>
   </aside>
 </main>
-<script type="module" src="../../../assets/tools/gece-kapisi.js?v=33&amp;mobil=1"></script>
+<script type="module" src="../../../assets/tools/gece-kapisi.js?v=34&amp;mobil=1"></script>
 </body>
 </html>

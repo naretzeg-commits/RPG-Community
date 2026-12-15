@@ -732,6 +732,10 @@ export const KUSATMA_GECELERI = {
     pusula: 'Üçüncü gece. Yollar tamamen silindi; dışarıdakiler daha sabırsız, soğuk daha ağır. Şafağa çıkarsan kuşatma kırılır.',
     beklemeMs: 14000,
     metanetYorgunluk: 5,
+    olaylar: {
+      2: 'Çatı kirişi karın ağırlığıyla inledi. Arka odunluk kapısından iki kısa tıkırtı geldi, sonra kesildi.',
+      4: 'Tipi pencere pervazını zorluyor. Hanın dört bir yanında aynı anda ayak sesleri dolaşıyor gibi.',
+    },
   },
 };
 
