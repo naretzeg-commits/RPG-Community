@@ -92,9 +92,53 @@ $('gk-vizor-kapat')?.addEventListener('click', () => vizor.durdur());
 
 let delikAcikMi = false;
 let ocakKriziGecildi = false;
+let ocakHarlandi = false;
 let aktifSekme = 'konus';
 let kapiModuAktif = false;
 const beklemeNotuVakitler = new Set();
+const pencereBakilanVakitler = new Set();
+
+const PENCERE_GOZLEMLERI = [
+  'Karda iki ayrı ayak izi birleşip kapının önüne kadar uzanıyor. Rüzgâr izleri hızla örtüyor.',
+  'Odunluğun çatısında uzun bir karaltı tipiye rağmen kıpırdamadan duruyor.',
+  'Pencerenin dış camında yuvarlak bir nefes buğusu belirdi, sonra soğukta dağıldı.',
+  'Çamların arasında sönük bir fener ışığı iki kez yanıp söndü. Kervan yolu kapalı.',
+  'Geçit taşının dibinde karın üstüne bırakılmış bir heybe görünüyor, sahibi ortada yok.',
+];
+
+function hanOdaAyarla(oda = 'kapi') {
+  const nav = $('gk-han-odalar');
+  if (nav) {
+    for (const b of nav.querySelectorAll('.gk-oda-btn')) {
+      b.classList.toggle('aktif', b.dataset.oda === oda);
+    }
+  }
+  const pencereEl = $('gk-pencere-oda');
+  if (oda === 'ocak') {
+    if (pencereEl) pencereEl.hidden = true;
+    ocakOdasiAcKapa(true);
+  } else if (oda === 'pencere') {
+    ocakOdasiAcKapa(false);
+    delikAc(false);
+    if (pencereEl) {
+      pencereEl.hidden = false;
+      const cam = $('gk-pencere-cam');
+      const gor = $('gk-pencere-goruntu');
+      const vakit = sonsuzDurum ? sonsuzDurum.vakit : (Number(oyun?.story?.variablesState?.['vakit']) || 1);
+      if (cam && gor) {
+        const bakildi = pencereBakilanVakitler.has(vakit);
+        cam.classList.toggle('temiz', bakildi);
+        gor.textContent = bakildi
+          ? PENCERE_GOZLEMLERI[(vakit - 1) % PENCERE_GOZLEMLERI.length]
+          : 'Cam kırağı tutmuş — parmağınla ya da fareyle silip dışarı bak.';
+      }
+    }
+    foleyCal('gicirti', sesAcik, '../../../');
+  } else {
+    if (pencereEl) pencereEl.hidden = true;
+    ocakOdasiAcKapa(false);
+  }
+}
 
 function sekmeAyarla(sekme = 'konus') {
   aktifSekme = sekme;
@@ -119,8 +163,15 @@ function sekmeModuAyarla(kapiAktif, sifirla = false) {
   if (kapsam) kapsam.dataset.kapiAktif = kapiModuAktif ? '1' : '0';
   const bar = $('gk-sekme-bar');
   if (bar) bar.hidden = !kapiModuAktif;
+  const odaNav = $('gk-han-odalar');
+  if (odaNav) odaNav.hidden = !kapiModuAktif;
+  if (!kapiModuAktif && $('gk-pencere-oda')) $('gk-pencere-oda').hidden = true;
   if (kapiModuAktif) {
     if (sifirla) {
+      if ($('gk-pencere-oda')) $('gk-pencere-oda').hidden = true;
+      for (const b of document.querySelectorAll('#gk-han-odalar .gk-oda-btn')) {
+        b.classList.toggle('aktif', b.dataset.oda === 'kapi');
+      }
       if ($('gk-nokta-konus')) $('gk-nokta-konus').hidden = true;
       sekmeAyarla('konus');
     } else {
@@ -504,6 +555,7 @@ function nobetKaydet() {
     korkuIzleri: [...korkuIzleri],
     ilkIncelemeYapildi,
     ocakKriziGecildi,
+    ocakHarlandi,
     tekrarKullanildi: [...tekrarKullanildi],
     konusmaKesildi: [...konusmaKesildi],
     sorulmusAlamet: [...sorulmusAlamet],
@@ -1755,6 +1807,16 @@ function ocakOdasiAcKapa(ac, ozelMesajHtml = '') {
   if (!modal) return;
   const durum = typeof ac === 'boolean' ? ac : modal.hidden;
   modal.hidden = !durum;
+  const harlaBtn = $('gk-ocak-harla');
+  if (harlaBtn) {
+    harlaBtn.disabled = ocakHarlandi;
+    harlaBtn.textContent = ocakHarlandi ? 'Ocak Harlandı' : 'Ocağı Harla (+4 Metanet)';
+  }
+  if (!durum) {
+    for (const b of document.querySelectorAll('#gk-han-odalar .gk-oda-btn')) {
+      b.classList.toggle('aktif', b.dataset.oda === 'kapi');
+    }
+  }
   if (durum) ocakOdasiCiz(ozelMesajHtml);
   zamanlayicilariSenkronla();
 }
@@ -3050,7 +3112,9 @@ function sahneCiz(adim) {
 async function baslat(ikinciGece = false) {
   nobetTemizle();
   ocakKriziGecildi = false;
+  ocakHarlandi = false;
   beklemeNotuVakitler.clear();
+  pencereBakilanVakitler.clear();
   sonsuzDurum = null;
   aktifGecmis = null;
   mevcutMetanet = 65;
@@ -3592,6 +3656,54 @@ $('gk-cep-btn').addEventListener('click', () => cepAcKapa());
 $('gk-cep-kapat').addEventListener('click', () => cepAcKapa(false));
 $('gk-ocak-btn')?.addEventListener('click', () => ocakOdasiAcKapa());
 $('gk-ocak-kapat')?.addEventListener('click', () => ocakOdasiAcKapa(false));
+$('gk-ocak-harla')?.addEventListener('click', () => {
+  if (ocakHarlandi) return;
+  ocakHarlandi = true;
+  const tavan = aktifGecmis?.beceriler?.metanet || 65;
+  mevcutMetanet = Math.min(tavan, mevcutMetanet + 4);
+  kibritSesiCal(sesAcik);
+  diegeticHudCiz();
+  const btn = $('gk-ocak-harla');
+  if (btn) { btn.disabled = true; btn.textContent = 'Ocak Harlandı'; }
+  ocakOdasiCiz('<b>Ocak Başı</b><div>Kuru çam odunlarını korların üstüne attın. Alev yükseldi, soğuk biraz kırıldı (+4 Metanet).</div>');
+  cepNotEkle('Ocak Başı: Ateş harlandı (+4 Metanet).');
+  nobetKaydet();
+});
+document.querySelectorAll('#gk-han-odalar .gk-oda-btn').forEach((b) => {
+  b.addEventListener('click', () => {
+    if (zarKilidi || bekleyenRisk) return;
+    hanOdaAyarla(b.dataset.oda || 'kapi');
+  });
+});
+$('gk-pencere-don')?.addEventListener('click', () => hanOdaAyarla('kapi'));
+{
+  const cam = $('gk-pencere-cam');
+  const gor = $('gk-pencere-goruntu');
+  let silAdim = 0;
+  const camSil = () => {
+    if (!cam || !gor) return;
+    const vakit = sonsuzDurum ? sonsuzDurum.vakit : (Number(oyun?.story?.variablesState?.['vakit']) || 1);
+    if (pencereBakilanVakitler.has(vakit)) return;
+    pencereBakilanVakitler.add(vakit);
+    cam.classList.add('temiz');
+    const metin = PENCERE_GOZLEMLERI[(vakit - 1) % PENCERE_GOZLEMLERI.length];
+    gor.textContent = metin;
+    pencereSiluetiGecir();
+    cepNotEkle(`${vakit}. Vakit (Pencere): ${metin}`);
+  };
+  cam?.addEventListener('pointermove', (e) => {
+    const r = cam.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const x = Math.max(5, Math.min(95, ((e.clientX - r.left) / r.width) * 100));
+    const y = Math.max(5, Math.min(95, ((e.clientY - r.top) / r.height) * 100));
+    cam.style.setProperty('--cx', x.toFixed(1) + '%');
+    cam.style.setProperty('--cy', y.toFixed(1) + '%');
+    silAdim += 1;
+    if (silAdim >= 12) { silAdim = 0; camSil(); }
+  }, { passive: true });
+  cam?.addEventListener('click', camSil);
+  cam?.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.code === 'Space') { e.preventDefault(); camSil(); } });
+}
 
 document.addEventListener('visibilitychange', () => {
   zamanlayicilariSenkronla();
@@ -3794,6 +3906,7 @@ async function nobetYukle() {
     korkuIzleri.push(...(veri.korkuIzleri || []));
     ilkIncelemeYapildi = Boolean(veri.ilkIncelemeYapildi);
     ocakKriziGecildi = Boolean(veri.ocakKriziGecildi);
+    ocakHarlandi = Boolean(veri.ocakHarlandi);
     tekrarKullanildi.clear();
     for (const x of (veri.tekrarKullanildi || [])) tekrarKullanildi.add(x);
     konusmaKesildi.clear();
