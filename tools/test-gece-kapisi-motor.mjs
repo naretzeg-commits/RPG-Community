@@ -381,6 +381,16 @@ assert.ok(KUSATMA_GECELERI[3].beklemeMs < KUSATMA_GECELERI[1].beklemeMs, '3. gec
   const cssKaynak = fs.readFileSync(new URL('../assets/tools/gece-kapisi.css', import.meta.url), 'utf8');
   assert.ok(cssKaynak.includes('#top #gk-pencere-oda { z-index: 24 !important; }'), 'Desktop z-index: Pencere katmanı yüzen diyalog/seçeneklerin üstünde olmalı');
   assert.ok(cssKaynak.includes('#top #gk-vizor-kap   { z-index: 25 !important; }'), 'Desktop z-index: Vizör katmanı yüzen diyalog/seçeneklerin üstünde olmalı');
+
+  // 20. Gerçek CC0 Organik Ses & Dark-Ambient Paketi bütünlük kontrolü
+  const sesManifest = JSON.parse(fs.readFileSync(new URL('../assets/audio/paket/manifest.json', import.meta.url), 'utf8'));
+  assert.ok(Array.isArray(sesManifest.dosyalar) && sesManifest.dosyalar.length >= 14, 'Ses paketinde en az 14 CC0 OGG dosyası olmalı');
+  for (const d of sesManifest.dosyalar) {
+    const p = new URL(`../${d.yol}`, import.meta.url);
+    assert.ok(fs.existsSync(p) && fs.statSync(p).size > 2000, `Eksik veya bozuk ses paketi dosyası: ${d.yol}`);
+  }
+  const sinemaKaynak = fs.readFileSync(new URL('../assets/tools/oyun-sinema.js', import.meta.url), 'utf8');
+  assert.ok(sinemaKaynak.includes('export async function sesPaketiYukle') && sinemaKaynak.includes('export function geceDarkAmbientAyarla'), 'oyun-sinema.js hibrit paket yükleyici ve gece dark-ambient exportları olmalı');
 }
 
 console.log('test-gece-kapisi-motor: OK (d100, 49/50, 1000 bonus/ceza, RNG, idempotent, 3 geçmiş, riskli tekrar, metanet, P3 8 karakter + tanıklık, P4 gerilim + öğrenen + geceler arası, P5 kaynak zinciri, Faz 1–4 interaktif + 3 gece + gizlilik koruması)');

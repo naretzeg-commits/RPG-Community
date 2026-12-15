@@ -1,0 +1,104 @@
+{
+  "surum": 1,
+  "toplamBayt": 4394454,
+  "dosyalar": [
+    {
+      "id": "dark_ambient_1",
+      "yol": "assets/audio/paket/dark_ambient_1.ogg",
+      "grup": "ambient",
+      "bayt": 1194337,
+      "lisans": "CC0 (OpenGameArt / Juhani Junkala)"
+    },
+    {
+      "id": "dark_ambient_2",
+      "yol": "assets/audio/paket/dark_ambient_2.ogg",
+      "grup": "ambient",
+      "bayt": 1335737,
+      "lisans": "CC0 (OpenGameArt / at-the-end-of-hope)"
+    },
+    {
+      "id": "dark_ambient_3",
+      "yol": "assets/audio/paket/dark_ambient_3.ogg",
+      "grup": "ambient",
+      "bayt": 710926,
+      "lisans": "CC0 (OpenGameArt / Searching)"
+    },
+    {
+      "id": "hearth_fire_deep",
+      "yol": "assets/audio/paket/hearth_fire_deep.ogg",
+      "grup": "ambient",
+      "bayt": 503683,
+      "lisans": "CC0 (OpenGameArt / PagDev Fireplace Sound loop)"
+    },
+    {
+      "id": "blizzard_howl",
+      "yol": "assets/audio/paket/blizzard_howl.ogg",
+      "grup": "ambient",
+      "bayt": 431923,
+      "lisans": "CC0 (Wikimedia Commons / Howling wind.ogg)"
+    },
+    {
+      "id": "ritual_copper_boil",
+      "yol": "assets/audio/paket/ritual_copper_boil.ogg",
+      "grup": "ritual",
+      "bayt": 34035,
+      "lisans": "CC0 (OpenGameArt / boiling-water-loops)"
+    },
+    {
+      "id": "ritual_pocket_watch",
+      "yol": "assets/audio/paket/ritual_pocket_watch.ogg",
+      "grup": "ritual",
+      "bayt": 39181,
+      "lisans": "Public Domain (Wikimedia Commons / Clock ticking.ogg)"
+    },
+    {
+      "id": "ritual_eerie_whisper",
+      "yol": "assets/audio/paket/ritual_eerie_whisper.ogg",
+      "grup": "ritual",
+      "bayt": 28336,
+      "lisans": "CC0 (Wikimedia Commons / Whispering-example.ogg)"
+    },
+    {
+      "id": "ritual_abyss",
+      "yol": "assets/audio/paket/ritual_abyss.ogg",
+      "grup": "ritual",
+      "bayt": 35311,
+      "lisans": "Public Domain (Wikimedia Commons / Sperm Whale Creak 2.ogg)"
+    },
+    {
+      "id": "door_knock_heavy",
+      "yol": "assets/audio/paket/door_knock_heavy.ogg",
+      "grup": "foley",
+      "bayt": 24499,
+      "lisans": "Public Domain (Wikimedia Commons / Knocking on wood or door.ogg)"
+    },
+    {
+      "id": "door_knocker",
+      "yol": "assets/audio/paket/door_knocker.ogg",
+      "grup": "foley",
+      "bayt": 17002,
+      "lisans": "CC0 (Wikimedia Commons / Door knocker audio.ogg)"
+    },
+    {
+      "id": "door_handle_creak",
+      "yol": "assets/audio/paket/door_handle_creak.ogg",
+      "grup": "foley",
+      "bayt": 27589,
+      "lisans": "Public Domain (Wikimedia Commons / Door handle creaking.ogg)"
+    },
+    {
+      "id": "heartbeat_slow",
+      "yol": "assets/audio/paket/heartbeat_slow.ogg",
+      "grup": "foley",
+      "bayt": 5939,
+      "lisans": "CC0 (OpenGameArt / heartbeat-sounds)"
+    },
+    {
+      "id": "heartbeat_fast",
+      "yol": "assets/audio/paket/heartbeat_fast.ogg",
+      "grup": "foley",
+      "bayt": 5956,
+      "lisans": "CC0 (OpenGameArt / heartbeat-sounds)"
+    }
+  ]
+}

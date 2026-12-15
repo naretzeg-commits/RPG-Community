@@ -37,7 +37,7 @@ import { pixiSahneKur } from './oyun-pixi.js?v=3';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=4';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=4';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=13';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=14';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -3295,6 +3295,7 @@ async function atmosferYenile(tur) {
   if (sesAcik) {
     ortamAyarla(true, sonAtmosfer);
     gerilimAyarla(sonGerilim, true);
+    geceDarkAmbientAyarla(geceDagilim?.geceNo || 1, true);
   }
   korkuSeviyesiGuncelle();
 }
@@ -4554,11 +4555,39 @@ $('gk-ses').addEventListener('click', () => {
   if (sesAcik) {
     ortamAyarla(true, sonAtmosfer);
     gerilimAyarla(sonGerilim, true);
+    geceDarkAmbientAyarla(geceDagilim?.geceNo || 1, true);
   } else {
     ortamDurdur();
   }
   korkuSeviyesiGuncelle();
 });
+function sesPaketiBaslat() {
+  const btn = $('gk-ses-paket');
+  if (btn) {
+    btn.textContent = sesPaketiHazirMi() ? 'Atmosfer ✓' : 'Atmosfer %0';
+  }
+  sesPaketiYukle({
+    onIlerleme({ yuzde, hazir, onbellekten }) {
+      if (!btn) return;
+      if (hazir) {
+        btn.textContent = 'Atmosfer ✓';
+        btn.title = onbellekten
+          ? 'Gerçek CC0 korku & dark-ambient paketi (4.2 MB) yerel önbellekten yüklendi'
+          : 'Gerçek CC0 korku & dark-ambient paketi (4.2 MB) indirildi ve önbelleğe alındı';
+      } else {
+        btn.textContent = `Atmosfer %${yuzde}`;
+      }
+    },
+  }).then((ok) => {
+    if (ok && sesAcik) {
+      geceDarkAmbientAyarla(geceDagilim?.geceNo || 1, true);
+    } else if (!ok && btn) {
+      btn.textContent = 'Atmosfer (Tekrar)';
+    }
+  });
+}
+$('gk-ses-paket')?.addEventListener('click', () => { sesPaketiBaslat(); });
+sesPaketiBaslat();
 $('gk-bastan').addEventListener('click', () => baslat(false));
 document.addEventListener('keydown', (e) => {
   if (zarKilidi || bekleyenRisk || zamanlayiciDuraklatilmaliMi()) return;

@@ -4,6 +4,12 @@ import { createBabble } from '../vendor/babble.min.mjs';
 let ortamCtx = null;
 let ortamDugum = null;
 let ortamKayit = null;
+let darkAmbientKayit = null;
+let darkAmbientGece = 0;
+let paketHazir = false;
+let paketYukleniyor = null;
+const SES_PAKET_CACHE = 'rpg-gece-kapisi-ses-v1';
+const paketSesHavuz = new Map();
 let gerilimDugum = null;
 let masterFiltre = null;
 let babbleOrnek = null;
@@ -121,6 +127,9 @@ export function klostrofobiAyarla(seviye = 0, acik = true) {
     const baz = (ortamTur === 'mesale' || ortamTur === 'safak') ? 0.22 : 0.18;
     try { ortamKayit.volume = Math.max(0.04, baz * (1 - klostrofobiSeviye * 0.65)); } catch {}
   }
+  if (darkAmbientKayit) {
+    try { darkAmbientKayit.volume = Math.max(0.03, 0.16 * (1 - klostrofobiSeviye * 0.45)); } catch {}
+  }
   if (!ortamCtx || !masterFiltre) return;
   try {
     const t = ortamCtx.currentTime;
@@ -163,6 +172,10 @@ export function ortamDurdur() {
     try { ortamKayit.pause(); ortamKayit.currentTime = 0; } catch {}
     ortamKayit = null;
   }
+  if (darkAmbientKayit) {
+    try { darkAmbientKayit.pause(); darkAmbientKayit.currentTime = 0; } catch {}
+    darkAmbientKayit = null;
+  }
   if (gerilimDugum) {
     const { gain, o1, o2, o3, lfo } = gerilimDugum;
     try {
@@ -193,14 +206,18 @@ export function ortamDurdur() {
 export function ortamSessizlik(ms = 1200) {
   clearTimeout(sessizlikZaman);
   sessizlikZaman = 0;
-  if (ortamKayit) {
+  if (ortamKayit || darkAmbientKayit) {
     try {
-      ortamKayit.volume = 0.001;
+      if (ortamKayit) ortamKayit.volume = 0.001;
+      if (darkAmbientKayit) darkAmbientKayit.volume = 0.001;
       sessizlikZaman = setTimeout(() => {
         sessizlikZaman = 0;
         if (ortamKayit) {
           const baz = (ortamTur === 'mesale' || ortamTur === 'safak') ? 0.22 : 0.18;
           try { ortamKayit.volume = Math.max(0.04, baz * (1 - klostrofobiSeviye * 0.65)); } catch {}
+        }
+        if (darkAmbientKayit) {
+          try { darkAmbientKayit.volume = Math.max(0.03, 0.16 * (1 - klostrofobiSeviye * 0.45)); } catch {}
         }
       }, ms);
     } catch {}
@@ -351,9 +368,131 @@ export function gerilimAyarla(seviye = 0, acik = true) {
   } catch {}
 }
 
+// Gerçek CC0 organik ses paketi yardımcıları (Cache API önbellekli + WebAudio fallback)
+function paketUrlAl(id) {
+  return new URL(`../audio/paket/${id}.ogg`, import.meta.url).href;
+}
+
+function paketSesCal(id, { vol = 0.34, rate = 1 } = {}) {
+  if (!paketHazir || typeof Audio === 'undefined' || document.hidden) return false;
+  try {
+    let a = paketSesHavuz.get(id);
+    if (!a) {
+      a = new Audio(paketUrlAl(id));
+      paketSesHavuz.set(id, a);
+    }
+    a.pause();
+    a.currentTime = 0;
+    a.volume = Math.max(0.02, Math.min(0.85, vol));
+    a.playbackRate = Math.max(0.5, Math.min(1.6, rate));
+    const p = a.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function sesPaketiHazirMi() {
+  return paketHazir;
+}
+
+export function geceDarkAmbientAyarla(geceNo = 1, acik = true) {
+  const g = Number(geceNo) === 3 ? 3 : Number(geceNo) === 2 ? 2 : 1;
+  darkAmbientGece = g;
+  if (!acik || document.hidden || !paketHazir || typeof Audio === 'undefined') {
+    if (darkAmbientKayit) {
+      try { darkAmbientKayit.pause(); } catch {}
+      darkAmbientKayit = null;
+    }
+    return;
+  }
+  const hedefUrl = paketUrlAl(`dark_ambient_${g}`);
+  if (darkAmbientKayit && darkAmbientKayit.src === hedefUrl && !darkAmbientKayit.paused) return;
+  if (darkAmbientKayit) {
+    try { darkAmbientKayit.pause(); darkAmbientKayit.currentTime = 0; } catch {}
+    darkAmbientKayit = null;
+  }
+  try {
+    const a = new Audio(hedefUrl);
+    a.loop = true;
+    a.volume = Math.max(0.03, 0.16 * (1 - klostrofobiSeviye * 0.45));
+    const p = a.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+    darkAmbientKayit = a;
+  } catch {}
+}
+
+export async function sesPaketiYukle({ onIlerleme } = {}) {
+  if (paketHazir) {
+    onIlerleme?.({ yuzde: 100, indirilenBayt: 1, toplamBayt: 1, hazir: true, onbellekten: true });
+    return true;
+  }
+  if (paketYukleniyor) return paketYukleniyor;
+  paketYukleniyor = (async () => {
+    try {
+      const manifestUrl = new URL('../audio/paket/manifest.json', import.meta.url).href;
+      const mRes = await fetch(manifestUrl);
+      if (!mRes.ok) return false;
+      const manifest = await mRes.json();
+      const dosyalar = Array.isArray(manifest?.dosyalar) ? manifest.dosyalar : [];
+      if (!dosyalar.length) return false;
+      const toplamBayt = Number(manifest.toplamBayt) || dosyalar.reduce((t, d) => t + (d.bayt || 0), 0) || 1;
+      let indirilenBayt = 0;
+      let onbellekSayisi = 0;
+      const cache = (typeof caches !== 'undefined') ? await caches.open(SES_PAKET_CACHE).catch(() => null) : null;
+
+      for (const d of dosyalar) {
+        const url = paketUrlAl(d.id);
+        const mevcut = cache ? await cache.match(url).catch(() => null) : null;
+        if (mevcut) {
+          onbellekSayisi += 1;
+        } else {
+          const resp = await fetch(url);
+          if (resp.ok && cache) {
+            await cache.put(url, resp.clone()).catch(() => {});
+          }
+        }
+        indirilenBayt += (d.bayt || 0);
+        onIlerleme?.({
+          yuzde: Math.min(99, Math.round((indirilenBayt / toplamBayt) * 100)),
+          indirilenBayt,
+          toplamBayt,
+          hazir: false,
+          onbellekten: onbellekSayisi === dosyalar.length,
+        });
+      }
+      paketHazir = true;
+      onIlerleme?.({
+        yuzde: 100,
+        indirilenBayt: toplamBayt,
+        toplamBayt,
+        hazir: true,
+        onbellekten: onbellekSayisi === dosyalar.length,
+      });
+      if (ortamIstenen && !document.hidden) {
+        ortamAyarla(true, ortamTur || 'mesale');
+        if (darkAmbientGece) geceDarkAmbientAyarla(darkAmbientGece, true);
+      }
+      return true;
+    } catch {
+      return false;
+    } finally {
+      paketYukleniyor = null;
+    }
+  })();
+  return paketYukleniyor;
+}
+
 // Darkwood esinli: metinden önce kulaktan tanınan karaktere özel kapı vurma / ıslık ritimleri
 export function kapiRitmiCal(karakter = 'selim', taklitMi = false, acik = true) {
   if (!acik || document.hidden) return;
+  if (paketHazir) {
+    if (karakter === 'zubeyde') paketSesCal('door_handle_creak', { vol: 0.34, rate: 0.92 });
+    else if (karakter === 'bekir' || karakter === 'kenan') paketSesCal('door_knock_heavy', { vol: 0.44, rate: 0.88 });
+    else if (karakter === 'hanci') paketSesCal('door_knocker', { vol: 0.42, rate: 0.85 });
+    else if (karakter !== 'yusuf' && karakter !== 'leyla') paketSesCal('door_knock_heavy', { vol: 0.34, rate: 1.06 });
+  }
   const ctx = sesAc();
   if (!ctx) return;
   const t0 = ctx.currentTime + 0.03;
@@ -492,10 +631,12 @@ export function ortamAyarla(acik, tur = 'mesale') {
     return;
   }
   ortamDurdur();
-  // Gerçek CC0 saha kaydı katmanı (ocak veya tipi rüzgârı)
+  // Gerçek CC0 saha kaydı katmanı (paket hazırsa 60 sn organik kayıt, değilse hafif fallback)
   if (typeof Audio !== 'undefined') {
     try {
-      const dosya = (ortamTur === 'mesale' || ortamTur === 'safak') ? '../audio/ambient_fire.ogg' : '../audio/ambient_wind.ogg';
+      const dosya = paketHazir
+        ? ((ortamTur === 'mesale' || ortamTur === 'safak') ? '../audio/paket/hearth_fire_deep.ogg' : '../audio/paket/blizzard_howl.ogg')
+        : ((ortamTur === 'mesale' || ortamTur === 'safak') ? '../audio/ambient_fire.ogg' : '../audio/ambient_wind.ogg');
       const a = new Audio(new URL(dosya, import.meta.url).href);
       a.loop = true;
       a.volume = (ortamTur === 'mesale' || ortamTur === 'safak') ? 0.22 : 0.18;
@@ -503,6 +644,9 @@ export function ortamAyarla(acik, tur = 'mesale') {
       if (p && typeof p.catch === 'function') p.catch(() => {});
       ortamKayit = a;
     } catch {}
+  }
+  if (paketHazir && darkAmbientGece) {
+    geceDarkAmbientAyarla(darkAmbientGece, true);
   }
   const ctx = sesAc();
   if (!ctx) return;
@@ -727,6 +871,9 @@ export function sinemaModuBagla({ cerceve, buton, baslikAl, sesDurumAl, ortamTur
 // Prosedürel korku sesleri: ağır kalp atışı, kapı arkası fısıltı ve kapı kırılma darbesi.
 export function kalpAtisiCal(yogunluk = 0.7, acik = true) {
   if (!acik || document.hidden) return;
+  if (paketHazir && paketSesCal(yogunluk >= 0.85 ? 'heartbeat_fast' : 'heartbeat_slow', { vol: Math.max(0.18, Math.min(0.46, 0.38 * yogunluk)) })) {
+    return;
+  }
   const ctx = sesAc();
   if (!ctx) return;
   const t0 = ctx.currentTime + 0.02;
@@ -1169,6 +1316,7 @@ export function donukSessizlikVurgusuCal(acik = true) {
 // Lovecraftian derin deniz / dağın altındaki monolit borusu (R'lyeh kozmik titreşimi)
 export function kozmikUcurumCal(acik = true) {
   if (!acik || document.hidden) return;
+  paketSesCal('ritual_abyss', { vol: 0.42, rate: 0.96 });
   const ctx = sesAc();
   if (!ctx) return;
   const t0 = ctx.currentTime;
@@ -1198,6 +1346,7 @@ export function kozmikUcurumCal(acik = true) {
 // 1. Kaynar Bakır Tas sesi: sıcak sıvı tıslaması + rezonant bakır tınlaması
 export function bakirTasCal(acik = true) {
   if (!acik || document.hidden) return;
+  paketSesCal('ritual_copper_boil', { vol: 0.36 });
   const ctx = sesAc();
   if (!ctx) return;
   const t0 = ctx.currentTime;
@@ -1231,6 +1380,7 @@ export function bakirTasCal(acik = true) {
 // 2. Kurmalı 1890'lar Pirinç Cep Saati: keskin tık-tak (son vuruş hafif tökezler)
 export function cepSaatiCal(acik = true) {
   if (!acik || document.hidden) return;
+  if (paketSesCal('ritual_pocket_watch', { vol: 0.38 })) return;
   const ctx = sesAc();
   if (!ctx) return;
   const t0 = ctx.currentTime;
@@ -1258,6 +1408,7 @@ export function cepSaatiCal(acik = true) {
 // 3. Yarım Ağıt & İki Oktavlı Yankı: 0.38 sn gecikmeyle alttan gelen tekinsiz çift-ses yankısı
 export function yankiSesCal(acik = true) {
   if (!acik || document.hidden) return;
+  paketSesCal('ritual_eerie_whisper', { vol: 0.38 });
   const ctx = sesAc();
   if (!ctx) return;
   const t0 = ctx.currentTime;
