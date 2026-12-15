@@ -37,7 +37,7 @@ import { pixiSahneKur } from './oyun-pixi.js?v=3';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=4';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=3';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=11';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=12';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -110,6 +110,50 @@ let aktifSekme = 'konus';
 let kapiModuAktif = false;
 const beklemeNotuVakitler = new Set();
 const pencereBakilanVakitler = new Set();
+
+// 4 Özgün Anadolu-Lovecraftian Eşik Sınaması (göz/el/belge yerine tamamen özgün kozmik ritüeller)
+const ESIK_SINAMALARI = {
+  el: {
+    ad: 'Kaynar Bakır Tas',
+    kisa: 'Bakır Tas',
+    replik: '“Al şu kaynar bakır tası, elini ısıt.”',
+    ses: () => bakirTasCal(sesAcik),
+    insan: 'Kaynar bakıra değer değmez parmaklarını geri çekti; sıcak buhar yüzünde ince damlacıklar bıraktı, tuz dibe çöktü.',
+    taklit: 'Kaynar bakırı hiç irkilmeden avuçladı — parmak uçlarının değdiği yerde bakırın üstü bembeyaz kırağı tuttu, tuz yedili bir sarmalda toplandı.',
+    yaniltici: 'Kaynar tası tutarken eli soğuktan uyuşmuş gibi hiç kımıldamadı; ayaz mı yoksa başka bir şey mi, ayırt edilemedi.',
+    basarisiz: 'Buhar bir an gözünü perdeledi; parmaklarının kaynar bakıra nasıl değdiğini net göremedin.',
+  },
+  goz: {
+    ad: 'Kurmalı Cep Saati',
+    kisa: 'Cep Saati',
+    replik: '“Gözünü yum. Şu cep saatine bakmadan on saniye say.”',
+    ses: () => cepSaatiCal(sesAcik),
+    insan: 'Soğuktan sesi titreyerek düzensiz saydı — “beş... altı... sekiz...” dediği yerde nefes alıp ritmi şaşırdı.',
+    taklit: 'İnsan ritminden kopuk, mekanik aralıklarla saydı; “yedi... sekiz... iki...” dediğinde elindeki pirinç saatin yelkovanı bir çentik geriye attı.',
+    yaniltici: 'Sayarken rüzgâr uğultusu saatin tıkırtısını bastırdı; saniyelerin şaşıp şaşmadığı anlaşılmadı.',
+    basarisiz: 'Saatin kadranı kandil ışığında parladı, yelkovanın titremesini kaçırdın.',
+  },
+  nefes: {
+    ad: 'Yarım Ağıt & Yankı',
+    kisa: 'Yarım Ağıt',
+    replik: '“Eski geçit ağıdının yarısını söyleyeceğim — gerisini sen tamamla.”',
+    ses: () => yankiSesCal(sesAcik),
+    insan: 'Bir an duraksadı, sonra kısık ve kırık bir sesle çocukluğundan kalma eski dizeleri hüzünle mırıldandı.',
+    taklit: 'Ağıdı tamamlamak yerine senin kendi ses tonunu yarım saniye gecikmeyle birebir tekrarladı; boğazının derininden aynı anda ikinci, ıslak bir oktav sızdı.',
+    yaniltici: 'Rüzgâr kapı aralığından ıslık çalıp sesini boğdu; yankının ona mı yoksa geçide mi ait olduğu seçilemedi.',
+    basarisiz: 'Sesi tipinin uğultusunda dağıldı, tonundaki kırılmayı yakalayamadın.',
+  },
+  golge: {
+    ad: 'Kandil & Ters Gölge',
+    kisa: 'Ters Gölge',
+    replik: '“Kıpırdama. Kandili sağa sola sallayacağım — gölgene bakayım.”',
+    ses: () => kandilParlamaCal(sesAcik),
+    insan: 'Kandili sağa sola kaydırdıkça taş duvardaki gölgesi alevin tersine doğal biçimde salındı.',
+    taklit: 'Kandili kaydırdın ama gölgesi kımıldamadı — dağ sırtındaki kara kuleye doğru eğilip insan omurgasına sığmayan bir eklemle kırıldı.',
+    yaniltici: 'Kandil alevi rüzgârdan çift titreşti, duvardaki gölge çizgisi birbirine karıştı.',
+    basarisiz: 'Alev bir an söner gibi oldu; gölgenin açısını doğru okuyamadın.',
+  },
+};
 
 const PENCERE_GOZLEMLERI = [
   'Dağ sırtının gerisinde hiçbir haritada olmayan kara, açısız bir kule yükseliyor. Kar tanelerinin bir kısmı göğe doğru süzülüyor.',
@@ -1780,8 +1824,8 @@ function sohbetAlaniCiz(vakit, goster) {
     inceleBtn.type = 'button';
     inceleBtn.className = 'gk-sohbet-btn gk-sohbet-eylem';
     inceleBtn.textContent = kalanDikkat > 0
-      ? `“Dur bir saniye... Yüzüne, ellerine yakından bakayım.” (${kalanDikkat})`
-      : '“Dur bir saniye... Yüzüne, ellerine yakından bakayım.”';
+      ? `“İçeri girmeden önce eşik sınamasından geçeceksin.” (${kalanDikkat})`
+      : '“İçeri girmeden önce eşik sınamasından geçeceksin.”';
     inceleBtn.onclick = (e) => {
       e.stopPropagation();
       if (zarKilidi || bekleyenRisk) return;
@@ -1791,7 +1835,7 @@ function sohbetAlaniCiz(vakit, goster) {
     const belgeBtn = document.createElement('button');
     belgeBtn.type = 'button';
     belgeBtn.className = 'gk-sohbet-btn gk-sohbet-eylem';
-    belgeBtn.textContent = '“Belgelerini çıkar, geçit mührüne bakacağım.”';
+    belgeBtn.textContent = '“Eşik emanetlerinden birini çıkar.”';
     belgeBtn.onclick = (e) => {
       e.stopPropagation();
       if (zarKilidi || bekleyenRisk) return;
@@ -2106,15 +2150,19 @@ function inkIncelemeCalistir(secim) {
 
   // Tek kesinti sahibi: Ink inceleme dalı dikkat'i 1 düşürür ve b_<kanal> = true yapar.
   ilkIncelemeYapildi = true;
-  foleyCal('secim', sesAcik, '../../../');
+  if (ESIK_SINAMALARI[kanal]?.ses) ESIK_SINAMALARI[kanal].ses();
+  else foleyCal('secim', sesAcik, '../../../');
   odakUygula(secim.metin);
   const adim = oyun.sec(secim.index);
   diegeticHudCiz();
 
   const p1SelimMi = Boolean(vakit === 1 && karakter === 'selim');
   const yanilticiEslesiyor = geceDagilim?.yaniltici?.id === kanal;
-  const kisaAd = secim.metin.replace(/\s*\(\d+ Dikkat\)$/, '');
-  const basariInkMetni = adim.satirlar[0] || '';
+  const sinama = ESIK_SINAMALARI[kanal];
+  const kisaAd = sinama ? sinama.ad : secim.metin.replace(/\s*\(\d+ Dikkat\)$/, '');
+  const basariInkMetni = sinama
+    ? (yanilticiEslesiyor ? sinama.yaniltici : (belge?.taklitMi ? sinama.taklit : sinama.insan))
+    : (adim.satirlar[0] || '');
 
   // Animasyondan önce tek kayıt halinde yaz (sayfa yenilemede ikinci bedel kesilmez).
   bekleyenZar = {
@@ -2141,19 +2189,22 @@ function inkIncelemeCalistir(secim) {
     turEl.className = 'gk-tur';
     turEl.append(zarSeridiOlustur(kayit, beceriAd));
 
-    if (p1SelimMi && !yanilticiEslesiyor) {
-      const kanalVeri = SELIM_P1_SAHNE.kanallar[kanal];
-      const dal = belge?.taklitMi ? kanalVeri.taklit : kanalVeri.insan;
+    const sinamaVeri = ESIK_SINAMALARI[kanal];
+    if (sinamaVeri) {
       const metin = z.basarili
-        ? dal[z.seviye]
-        : (z.seviye === 'agir_basarisiz' ? dal.agir_basarisiz : dal.basarisiz);
+        ? (yanilticiEslesiyor ? sinamaVeri.yaniltici : (belge?.taklitMi ? sinamaVeri.taklit : sinamaVeri.insan))
+        : sinamaVeri.basarisiz;
       const p = document.createElement('p');
       turEl.append(p);
       defter.append(turEl);
       ritimliYaz(p, metin, 'anlatici', false);
       if (z.basarili) {
-        cepNotEkle(`1. Vakit (${dal.defter})`);
-        bulguEkle(vakit, dal.defter);
+        cepNotEkle(`${vakit}. Vakit (${sinamaVeri.ad}): ${metin.slice(0, 96)}${metin.length > 96 ? '…' : ''}`);
+        bulguEkle(vakit, `${sinamaVeri.ad}: ${metin}`);
+        if (belge?.taklitMi && !yanilticiEslesiyor) {
+          if (kanal === 'golge') kozmikUcurumCal(sesAcik);
+          if (kanal === 'nefes') gecikmeliYankiCal(sesAcik);
+        }
       }
     } else if (z.basarili) {
       adim.satirlar.forEach((s, idx) => {
@@ -2162,14 +2213,7 @@ function inkIncelemeCalistir(secim) {
         if (idx === adim.satirlar.length - 1) ritimliYaz(p, s, 'anlatici', false);
         else p.replaceWith(metinNode(s));
       });
-      for (const tag of adim.etiketler) {
-        if (tag.startsWith('SES:')) turEl.append(icSesKutusu(tag.slice(4).trim()));
-      }
       defter.append(turEl);
-      if (basariInkMetni) {
-        cepNotEkle(`${vakit}. Vakit (${kisaAd}): ${basariInkMetni.slice(0, 96)}${basariInkMetni.length > 96 ? '…' : ''}`);
-        bulguEkle(vakit, `${kisaAd}: ${basariInkMetni}`);
-      }
     } else {
       const p = document.createElement('p');
       turEl.append(p);
@@ -2237,7 +2281,7 @@ function secimleriListele(adim, vakit, { belgeYenile = true } = {}) {
 function hotspotlariGuncelle(secimler = []) {
   const kutu = $('gk-hotspots');
   if (!kutu) return;
-  const KISA_AD = { 'gözlerine': 'Gözler', 'nefesini': 'Nefes', 'ellerine': 'Eller', 'gölgesine': 'Gölge' };
+  const KISA_AD = { 'gözlerine': 'Cep Saati', 'nefesini': 'Yarım Ağıt', 'ellerine': 'Bakır Tas', 'gölgesine': 'Ters Gölge' };
   for (const btn of kutu.querySelectorAll('.gk-hotspot')) {
     const anahtar = btn.dataset.incele;
     const kisaAd = KISA_AD[anahtar] || btn.textContent.split('·')[0].trim();
@@ -2726,22 +2770,23 @@ function incelemeEtiketi(b, metin) {
     b.lastChild.textContent = ad;
     return;
   }
+  const sinama = ESIK_SINAMALARI[kanal];
   const beceriId = KANAL_BECERI[kanal];
   const beceri = beceriDegeri(beceriId);
   const olasilik = etkinOlasilik(beceri, 'normal', 0);
   const beceriAd = BECERI_ADLARI[beceriId];
-  b.lastChild.textContent = ad;
+  b.lastChild.textContent = sinama ? sinama.replik : ad;
   const kisa = document.createElement('span');
   kisa.className = 'gk-kisa';
-  const kisaAd = kanal === 'goz' ? 'Gözler' : kanal === 'el' ? 'Eller' : kanal === 'nefes' ? 'Nefes' : 'Gölge';
+  const kisaAd = sinama ? sinama.kisa : (kanal === 'goz' ? 'Cep Saati' : kanal === 'el' ? 'Bakır Tas' : kanal === 'nefes' ? 'Yarım Ağıt' : 'Ters Gölge');
   kisa.textContent = `${kisaAd} %${olasilik.yuzde}`;
   b.append(kisa);
   const bedel = document.createElement('span');
   bedel.className = 'gk-bedel';
-  bedel.textContent = `${beceriAd} %${olasilik.yuzde} · −1 dikkat`;
+  bedel.textContent = `${sinama ? sinama.ad : beceriAd} · %${olasilik.yuzde}`;
   b.append(bedel);
-  b.title = `${beceriAd} · Normal · ${beceri} veya altı · 1 dikkat harcar`;
-  b.setAttribute('aria-label', `${ad}, ${beceriAd} yüzde ${olasilik.yuzde}, 1 dikkat harcar`);
+  b.title = `${sinama ? sinama.ad : beceriAd} · %${olasilik.yuzde} · 1 dikkat harcar`;
+  b.setAttribute('aria-label', `${sinama ? sinama.replik : ad}, yüzde ${olasilik.yuzde}`);
 }
 
 function diegeticHudCiz() {

@@ -1166,3 +1166,86 @@ export function kozmikUcurumCal(acik = true) {
     }
   } catch {}
 }
+
+// 1. Kaynar Bakır Tas sesi: sıcak sıvı tıslaması + rezonant bakır tınlaması
+export function bakirTasCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime;
+  try {
+    const osc = ctx.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(640, t0);
+    osc.frequency.exponentialRampToValueAtTime(590, t0 + 0.45);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.032, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + 0.58);
+    // Buhar tıslaması
+    const src = ctx.createBufferSource();
+    src.buffer = kahveGurultuTamponu(ctx, 2);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'highpass';
+    flt.frequency.value = 2600;
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.0001, t0);
+    g2.gain.linearRampToValueAtTime(0.025, t0 + 0.08);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.65);
+    src.connect(flt).connect(g2).connect(ctx.destination);
+    src.start(t0, 0.2, 0.7);
+  } catch {}
+}
+
+// 2. Kurmalı 1890'lar Pirinç Cep Saati: keskin tık-tak (son vuruş hafif tökezler)
+export function cepSaatiCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime;
+  try {
+    const zamanlar = [0, 0.24, 0.48, 0.72, 1.04];
+    zamanlar.forEach((dt, idx) => {
+      const o = ctx.createOscillator();
+      o.type = 'square';
+      o.frequency.setValueAtTime(idx % 2 === 0 ? 1950 : 1580, t0 + dt);
+      const flt = ctx.createBiquadFilter();
+      flt.type = 'bandpass';
+      flt.frequency.value = 2200;
+      flt.Q.value = 6;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0 + dt);
+      g.gain.linearRampToValueAtTime(0.038, t0 + dt + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 0.035);
+      o.connect(flt).connect(g).connect(ctx.destination);
+      o.start(t0 + dt);
+      o.stop(t0 + dt + 0.045);
+    });
+  } catch {}
+}
+
+// 3. Yarım Ağıt & İki Oktavlı Yankı: 0.38 sn gecikmeyle alttan gelen tekinsiz çift-ses yankısı
+export function yankiSesCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime;
+  try {
+    for (const [dt, frek, vol] of [[0, 220, 0.024], [0.38, 220, 0.018], [0.40, 110, 0.026]]) {
+      const o = ctx.createOscillator();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(frek, t0 + dt);
+      o.frequency.exponentialRampToValueAtTime(frek * 0.94, t0 + dt + 0.65);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0 + dt);
+      g.gain.linearRampToValueAtTime(vol, t0 + dt + 0.09);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 0.72);
+      o.connect(g).connect(ctx.destination);
+      o.start(t0 + dt);
+      o.stop(t0 + dt + 0.76);
+    }
+  } catch {}
+}
