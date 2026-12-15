@@ -250,7 +250,7 @@ const sayfa = (v, onceki, sonraki) => `<!doctype html>
         <div class="span-6 stack-4">
           <a class="nav__logo footer-logo" href="${R}index.html" aria-label="RPG Community, ana sayfa"><img src="${R}img/logo-96.png" alt="" width="64" height="64"></a>
         </div>
-        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="${R}index.html#topluluk">Topluluk</a></li><li><a href="${R}bestiyer/">Bestiyer</a></li><li><a href="${R}kulliyat/">Külliyat</a></li><li><a href="${R}kulupler/">Kulüpler</a></li><li><a href="${R}duyurular/">Duyurular</a></li><li><a href="${R}rp-arsivi/">RP Arşivi</a></li><li><a href="${R}araclar/">Araçlar</a></li><li><a href="${R}araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="${R}araclar/ara/">Sitede Ara</a></li><li><a href="${R}site-haritasi/">Site Haritası</a></li><li><a href="${R}hakkinda/">Hakkında</a></li><li><a href="${R}gizlilik/">Gizlilik</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h2>Sayfa</h2><ul><li><a href="${R}index.html#topluluk">Topluluk</a></li><li><a href="${R}bestiyer/">Bestiyer</a></li><li><a href="${R}kulliyat/">Külliyat</a></li><li><a href="${R}kulupler/">Kulüpler</a></li><li><a href="${R}duyurular/">Duyurular</a></li><li><a href="${R}araclar/">Araçlar</a></li><li><a href="${R}araclar/frp-nedir/">FRP Nedir?</a></li><li><a href="${R}araclar/ara/">Sitede Ara</a></li><li><a href="${R}site-haritasi/">Site Haritası</a></li><li><a href="${R}hakkinda/">Hakkında</a></li><li><a href="${R}gizlilik/">Gizlilik</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 RPG Community</span>

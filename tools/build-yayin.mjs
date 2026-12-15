@@ -144,7 +144,7 @@ const hakkindaGovde = `  <section class="section page-top" aria-labelledby="h">
             <li><a class="link" href="../araclar/">Araçlar</a>: karakter, zar, harita, hazine, NPC, inisiyatif ve güvenlik destesi</li>
             <li><a class="link" href="../kulliyat/">Külliyat</a>: masaüstü ve dijital RPG rehberleri</li>
             <li><a class="link" href="../kulupler/">Kulüpler</a>: Türkiye FRP kulüpleri haritası</li>
-            <li><a class="link" href="../duyurular/">Duyurular</a> ve <a class="link" href="../rp-arsivi/">RP Arşivi</a></li>
+            <li><a class="link" href="../duyurular/">Duyurular</a></li>
           </ul>
         </div>
       </div>
@@ -199,7 +199,6 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
           <ul>
             <li><a class="link" href="../index.html">Ana sayfa</a></li>
             <li><a class="link" href="../duyurular/">Canlı Discord Oyun Duyuruları (#oyun-duyurusu)</a></li>
-            <li><a class="link" href="../rp-arsivi/">Text RP Arşivi ve Vitrini (Discord / Telegram / Facebook)</a></li>
             <li><a class="link" href="../homebrew/">Topluluk Homebrew Vitrini (Kategorili)</a></li>
             <li><a class="link" href="../bestiyer/">Dünya ve Türk Mitolojisi Bestiyeri (${bestiyerVeri.length} varlık)</a></li>
             <li><a class="link" href="../kulliyat/">RPG Külliyatı (61 yapım + 4 dal)</a></li>
@@ -252,7 +251,6 @@ const siteHaritasiGovde = `  <section class="section page-top" aria-labelledby="
             <li><a class="link" href="../araclar/paket/">Tek tıkla Hazır Tema Paketi</a></li>
             <li><a class="link" href="../araclar/calisma-masasi/">Tek Ekranda GM Çalışma Masası</a></li>
             <li><a class="link" href="../araclar/gm-cantasi/">İlk Oyun 4 Sayfalık A4 GM Çantası</a></li>
-            <li><a class="link" href="../araclar/rp-masasi/">RP Masası (Ülke &amp; Karakter RP)</a></li>
             <li><a class="link" href="../araclar/karsilasma/">Karşılaşma Zorluğu Hesaplayıcı</a></li>
             <li><a class="link" href="../araclar/buyuler/">144 SRD Büyü Rehberi (0–9. sv)</a></li>
             <li><a class="link" href="../araclar/sozluk/">127 Terimli FRP ve Text RP Sözlüğü</a></li>
@@ -486,103 +484,6 @@ acHedef();
   }).replace('<script type="module" src="../../assets/system.js">', `${betik}<script type="module" src="../../assets/system.js">`));
 }
 
-// 2d. rp-arsivi/index.html (Discord / Telegram / Facebook Text RP Arşivi ve Vitrini)
-mkdirSync('rp-arsivi', { recursive: true });
-const rpArsivGovde = `  <section class="section page-top" aria-labelledby="h">
-    <div class="wrap">
-      <div class="detay-hero" style="margin-bottom: var(--s-4);">
-        <img class="detay-hero__img" src="../img/foto/rp-arsiv.jpg" alt="Tarihi kütüphane, Text RP Arşivi" width="640" height="360" loading="eager">
-        <div class="detay-hero__ic">
-          <p class="t-small"><a class="link" href="../index.html">Ana sayfa</a> · <a class="link" href="../araclar/rp-masasi/">RP Masası</a></p>
-          <h1 id="h">Text RP Arşivi ve Vitrini</h1>
-          <p class="t-lead">Discord, Telegram ve Facebook'ta oynanmış veya süren Türkçe Text RP evrenleri.</p>
-          <div class="btn-row" style="margin-top: var(--s-3);">
-            <a class="btn btn--primary" href="https://github.com/naretzeg-commits/RPG-Community/issues/new?template=rp-arsiv-ekle.yml" rel="noopener">Oynanmış RP'ni Ekle</a>
-            <a class="btn btn--secondary" href="../araclar/rp-masasi/">RP Masası</a>
-            <a class="btn btn--secondary" href="../araclar/evren/">Evren Kitapçığı</a>
-          </div>
-        </div>
-      </div>
-      <div class="btn-row" id="rpa-haplar" role="group" aria-label="Platform filtresi" style="margin-bottom: var(--s-3);">
-        <button type="button" class="btn btn--primary" data-rpa-plat="Tümü" aria-pressed="true">Tümü</button>
-        <button type="button" class="btn btn--secondary" data-rpa-plat="Discord" aria-pressed="false">Discord</button>
-        <button type="button" class="btn btn--secondary" data-rpa-plat="Telegram" aria-pressed="false">Telegram</button>
-        <button type="button" class="btn btn--secondary" data-rpa-plat="Facebook" aria-pressed="false">Facebook</button>
-      </div>
-      <form id="rpa-form" class="form" style="margin-bottom: var(--s-4);" novalidate>
-        <div class="field" hidden><label for="rpa-plat">Platform</label>
-          <select id="rpa-plat"><option value="Tümü">Tümü</option><option value="Discord">Discord</option><option value="Telegram">Telegram</option><option value="Facebook">Facebook</option></select></div>
-        <div class="field"><label for="rpa-ara">Arşivde ara</label>
-          <input id="rpa-ara" type="search" autocomplete="off" placeholder="Örn. Osmanlı, Forgotten Realms, Discord"></div>
-        <div class="field"><label for="rpa-tur">RP Türü</label>
-          <select id="rpa-tur"><option value="Tümü">Tümü</option><option value="Ülke RP">Ülke RP</option><option value="Edebi Karakter RP">Edebi Karakter RP</option><option value="Sandbox &amp; Evren RP">Sandbox &amp; Evren RP</option></select></div>
-      </form>
-      <p class="t-small muted" id="rpa-durum" style="margin-bottom: var(--s-3);" aria-live="polite"></p>
-      <ul class="varlik-grid" id="rpa-liste" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));" aria-live="polite"></ul>
-    </div>
-  </section>`;
-const rpArsivScript = `<script type="module">
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const katla = (s) => String(s ?? '').replace(/[ıİşŞğĞüÜöÖçÇ]/g, (c) => ({ ı:'i', İ:'i', ş:'s', Ş:'s', ğ:'g', Ğ:'g', ü:'u', Ü:'u', ö:'o', Ö:'o', ç:'c', Ç:'c' }[c])).toLowerCase().trim();
-let liste = [];
-
-function ciz() {
-  const plat = $('rpa-plat').value;
-  const tur = $('rpa-tur').value;
-  const q = katla($('rpa-ara').value);
-  const sonuc = liste.filter((x) => {
-    if (plat !== 'Tümü' && x.platform !== plat) return false;
-    if (tur !== 'Tümü' && x.tur !== tur) return false;
-    if (q && !katla([x.ad, x.ozet, x.platform, x.tur, x.yonetici, x.donem].join(' ')).includes(q)) return false;
-    return true;
-  });
-  $('rpa-durum').textContent = sonuc.length + ' arşiv kaydı gösteriliyor.';
-  const ekleKart = '<li><a class="varlik-kart" style="border-style:dashed;opacity:.88;" href="https://github.com/naretzeg-commits/RPG-Community/issues/new?template=rp-arsiv-ekle.yml" rel="noopener"><span class="varlik-kart__ust"><b>+ Kendi Text RP’ni Arşive Ekle</b><span class="varlik-kart__rozet">Açık Çağrı</span></span><span class="t-small muted">Discord · Telegram · Facebook</span><span class="t-small" style="opacity:.85;">Süren ya da tamamlanmış Türkçe Text RP evrenini topluluk arşivine ekle, yeni oyuncular seni bulsun.</span></a></li>';
-  $('rpa-liste').innerHTML = (sonuc.length
-    ? sonuc.map((x) => {
-        const tag = x.url && /^https?:\\/\\//.test(x.url)
-          ? '<a class="varlik-kart" href="' + esc(x.url) + '" rel="noopener">'
-          : '<div class="varlik-kart">';
-        const end = x.url && /^https?:\\/\\//.test(x.url) ? '</a>' : '</div>';
-        const aktif = x.durum === 'Aktif';
-        return '<li>' + tag + '<span class="varlik-kart__ust"><b>' + esc(x.ad) + '</b><span class="varlik-kart__rozet" style="' + (aktif ? 'background:rgba(34,197,94,.2);color:#86efac;' : '') + '">' + esc(x.durum || 'Arşiv') + '</span></span><span class="t-small muted">' + esc(x.platform) + ' · ' + esc(x.tur) + ' · ' + esc(x.donem) + (x.yonetici ? ' · GM: ' + esc(x.yonetici) : '') + '</span><span class="t-small" style="opacity:.88;">' + esc(x.ozet) + '</span>' + end + '</li>';
-      }).join('')
-    : '<li><div class="varlik-kart"><b>Bu filtrede henüz kayıt yok</b><span class="t-small muted">Farklı bir platform seç ya da kendi RP kaydını ekle.</span></div></li>') + (sonuc.length < 3 ? ekleKart : '');
-}
-
-fetch('../data/rp-arsivi.json').then((r) => r.ok ? r.json() : []).then((d) => { liste = Array.isArray(d) ? d : []; ciz(); }).catch(() => ciz());
-function rpaHapGuncelle() {
-  const v = $('rpa-plat').value;
-  for (const b of document.querySelectorAll('#rpa-haplar button[data-rpa-plat]')) {
-    const sec = b.dataset.rpaPlat === v;
-    b.className = 'btn ' + (sec ? 'btn--primary' : 'btn--secondary');
-    b.setAttribute('aria-pressed', sec ? 'true' : 'false');
-  }
-}
-$('rpa-haplar')?.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-rpa-plat]');
-  if (!b) return;
-  $('rpa-plat').value = b.dataset.rpaPlat;
-  rpaHapGuncelle();
-  ciz();
-});
-$('rpa-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); ciz(); });
-$('rpa-plat').addEventListener('change', () => { rpaHapGuncelle(); ciz(); });
-$('rpa-tur').addEventListener('change', ciz);
-$('rpa-ara').addEventListener('input', ciz);
-</script>\n`;
-
-const rpaHtml = kabuk({
-  baslik: 'Text RP Arşivi ve Vitrini (Discord, Telegram, Facebook) | RPG Community',
-  aciklama: 'Discord, Telegram ve Facebook üzerinde oynanmış ve devam eden Türkçe Text RP evrenlerinin sergilenme arşivi.',
-  og: 'Text RP Arşivi ve Vitrini',
-  govde: rpArsivGovde,
-  kok: '../',
-}).replace('<script type="module" src="../assets/system.js">', `${rpArsivScript}<script type="module" src="../assets/system.js">`);
-writeFileSync('rp-arsivi/index.html', rpaHtml);
-
-
 // 2h. profil/index.html (Tam Sayfa RPG Oyuncu Profili & Bulut Paneli)
 mkdirSync('profil', { recursive: true });
 const profilGovde = `  <style>
@@ -785,7 +686,7 @@ writeFileSync('homebrew/index.html', hbHtml);
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 // 4. sitemap.xml
-const KOKLER = ['index.html', 'araclar', 'bestiyer', 'duyurular', 'homebrew', 'rp-arsivi', 'kulliyat', 'kulupler', 'gizlilik', 'hakkinda', 'efsaneler', 'misir-mitleri', 'site-haritasi'];
+const KOKLER = ['index.html', 'araclar', 'bestiyer', 'duyurular', 'homebrew', 'kulliyat', 'kulupler', 'gizlilik', 'hakkinda', 'efsaneler', 'misir-mitleri', 'site-haritasi'];
 function topla(yol, sonuc = []) {
   const st = statSync(yol);
   if (st.isFile() && yol.endsWith('.html')) sonuc.push(yol);

@@ -320,8 +320,8 @@
         "../araclar/takvim/"
       ],
       [
-        "RP Masası (Uzay)",
-        "../araclar/rp-masasi/"
+        "Yazılı RP Şablonları",
+        "../araclar/yazili-rp/"
       ]
     ],
     "kimlerIcin": "Yıldızlararası ticaret, gemi borcu ödeme, keşif ve karakterin geçmişini mini-oyunla yaratma keyfini arayan sert bilimkurgu masaları.",
@@ -896,8 +896,8 @@
     "ozet": "Türkiye'den dünyaya açılan açık uçlu Orta Çağ sandbox RPG'si: klan kurma, feodal diplomasi, kale kuşatmaları ve serbest hikâye.",
     "araclar": [
       [
-        "RP Masası",
-        "../araclar/rp-masasi/"
+        "Yazılı RP Şablonları",
+        "../araclar/yazili-rp/"
       ],
       [
         "Bölge Defteri",
@@ -1190,8 +1190,8 @@
     "ozet": "Discord, Telegram ve Facebook'ta oyuncuların birer devlet veya beylik yönettiği; ekonomi, diplomasi ve turluk stratejiye dayalı yazılı RP.",
     "araclar": [
       [
-        "RP Masası",
-        "../araclar/rp-masasi/"
+        "Yazılı RP Şablonları",
+        "../araclar/yazili-rp/"
       ],
       [
         "Ülke RP Kriz Üretici",

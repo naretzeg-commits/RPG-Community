@@ -58,7 +58,6 @@ const ARAC_BASLIK_ES = [
   ['hazır tema başlangıç paketi', 'paket'],
   ['Han ilan panosu', 'pano'],
   ['Pathfinder 2e', 'pf2e'],
-  ['RP Masası', 'rp-masasi'],
   ['Senaryonu gönder', 'senaryo-gonder'],
   ['Hazır Türkçe macera', 'senaryolar'],
   ['seviye atlama', 'seviye'],
@@ -914,16 +913,6 @@ writeFileSync('araclar/sozluk/index.html', menuDuzelt(kabuk({
   script: `<script type="module">\n${readFileSync('tools/sayfa/sozluk.js', 'utf8')}</script>\n`,
 }), false));
 
-// ---- RP Masası: Text RP (Text RP) kolu (tanıtım: tools/sayfa/rp-masasi.html, uygulama: tools/sayfa/rp-masasi-uygulama.html)
-mkdirSync('araclar/rp-masasi', { recursive: true });
-writeFileSync('araclar/rp-masasi/index.html', menuDuzelt(kabuk({
-  baslik: 'RP Masası: Text RP (Text RP) ve ülke yönetimi aracı | RPG Community',
-  aciklama: 'Discord, Telegram ve Facebook Text RP (ülke yönetimi, simülasyon ve edebi karakter RP) oyunları için ücretsiz tarayıcı tabanlı GM masası. Hazırlayan: Abdullah Zübeyr Akyüz (Tullag).',
-  og: 'RP Masası: Text RP yönetim aracı',
-  govde: readFileSync('tools/sayfa/rp-masasi.html', 'utf8').trimEnd(),
-}), false));
-writeFileSync('araclar/rp-masasi/uygulama.html', readFileSync('tools/sayfa/rp-masasi-uygulama.html', 'utf8'));
-
 // ---- Açık kaynak ve ücretsiz FRP sistemleri rehberi (gövde: tools/sayfa/sistemler.html)
 mkdirSync('araclar/sistemler', { recursive: true });
 writeFileSync('araclar/sistemler/index.html', menuDuzelt(kabuk({
@@ -1328,7 +1317,7 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
         <li><a class="secenek secenek--foto" href="npc/"><img class="dal-foto" src="../img/portre/hanci.jpg" alt="NPC üretici portresi" width="640" height="360" loading="lazy" style="object-position:center 18%;"><b>NPC Üretici</b><span>Portre, statblock, sır &amp; kanca</span></a></li>
         <li><a class="secenek secenek--foto" href="hazine/"><img class="dal-foto" src="../img/hazine-sandik.jpg" alt="Hazine üretici illüstrasyonu" width="640" height="360" loading="lazy"><b>Hazine Üretici</b><span>Sandık ve düşman ganimeti</span></a></li>
         <li><a class="secenek secenek--foto" href="senaryolar/"><img class="dal-foto" src="../img/arac/senaryolar.jpg" alt="Hazır açık lisanslı macera senaryoları" width="800" height="420" loading="lazy"><b>Hazır Senaryolar</b><span>Türkçe açık lisanslı maceralar</span></a></li>
-        <li><a class="secenek secenek--foto" href="rp-masasi/"><img class="dal-foto" src="../img/arac/rp-masasi.jpg" alt="Text RP Masası çalışma ortamı" width="800" height="420" loading="lazy"><b>RP Masası</b><span>Discord / Telegram Text RP</span></a></li>
+        <li><a class="secenek secenek--foto" href="yazili-rp/"><img class="dal-foto" src="../img/arac/rp-masasi.jpg" alt="Text RP çalışma ortamı" width="800" height="420" loading="lazy"><b>Yazılı RP Şablonları</b><span>Discord / Telegram Text RP</span></a></li>
         <li><a class="secenek secenek--foto" href="karsilasma/"><img class="dal-foto" src="../img/arac/karsilasma.jpg" alt="D&amp;D 5e karşılaşma ve zorluk dengeleyici" width="800" height="420" loading="lazy"><b>Karşılaşma Hesaplayıcı</b><span>CR/XP bütçe &amp; aksiyon ekonomisi</span></a></li>
         <li><a class="secenek secenek--foto" href="bes-oda/"><img class="dal-foto" src="../img/arac/bes-oda.jpg" alt="5 Odalı Zindan harita ve düğüm grafı üretici" width="800" height="420" loading="lazy"><b>5 Odalı Zindan Tasarımcısı</b><span>Düğüm grafı &amp; SVG harita</span></a></li>
         <li><a class="secenek secenek--foto" href="solo/"><img class="dal-foto" src="../img/arac/solo.jpg" alt="Solo FRP kâhin ve macera defteri" width="800" height="420" loading="lazy"><b>Solo FRP Kâhini</b><span>Ironsworn kâhin &amp; macera defteri</span></a></li>
@@ -1474,7 +1463,7 @@ const dizinGovde = `  <section class="hero hero--split" data-enter aria-labelled
         <div data-kat-panel="yazili" hidden>
           <h3>Text RP (Discord, Telegram, Facebook)</h3>
           <ul class="rows">
-            <li><span class="rows__name"><a href="rp-masasi/">RP Masası (Ülke &amp; Karakter RP + Kurulum Seti)</a></span><p>GM masası + Kriz Üretici, İlişki Matrisi, Soy Ağacı, Bölge Defteri, Takvim, Evren Kitapçığı ve Discord Şablonu.</p><span class="rows__value">RP Merkezi</span></li>
+            <li><span class="rows__name"><a href="yazili-rp/">Text RP Kurulum Seti ve 5 Şablon</a></span><p>Kriz Üretici, İlişki Matrisi, Soy Ağacı, Bölge Defteri, Takvim, Evren Kitapçığı ve Discord Şablonu.</p><span class="rows__value">Text RP</span></li>
             <li><span class="rows__name"><a href="yazili-rp/">Text RP şablon ve biçimlendirici</a></span><p>Tur hamlesi, karakter kartı, ferman, bölüm özeti ve RP ilanı.</p><span class="rows__value">5 şablon</span></li>
             <li><span class="rows__name"><a href="evren/">Yazılı RP evren ve kural kitapçığı üretici</a></span><p>Ülke RP veya edebi RP için evren tanıtım dosyası ve kural kitapçığı oluştur.</p><span class="rows__value">Kitapçık</span></li>
             <li><span class="rows__name"><a href="bolge-defteri/">Yazılı RP bölge ve harita defteri</a></span><p>Ülke RP ve Text RP oyunları için bölge, sınır, başkent ve kaynak defteri.</p><span class="rows__value">Bölgeler</span></li>
@@ -1592,7 +1581,7 @@ const ONERILER = {
   'oyuncu:baslangic': [['frp-nedir/', 'FRP Nedir?'], ['siniflar/', '12 SRD Sınıf'], ['oyuncu-rehberi/', 'Rol Yapma İpuçları']],
   'oyuncu:cikti': [['gecmis/', 'Karakter Geçmişi (A4)'], ['baslangic/', '4 Hazır Karakter'], ['cairn/', 'Cairn Karakter']],
   'oyuncu:evren': [['gecmis/', '10 Soruluk Röportaj'], ['seviye/', 'Seviye Atlama'], ['solo/', 'Solo FRP Defteri']],
-  'yazili:hizli': [['rp-masasi/', 'RP Masası'], ['kriz/', 'Turluk Kriz Üretici'], ['yazili-rp/', '5 Text RP Şablonu']],
+  'yazili:hizli': [['yazili-rp/', '5 Text RP Şablonu'], ['kriz/', 'Turluk Kriz Üretici'], ['evren/', 'Evren Kitapçığı']],
   'yazili:baslangic': [['evren/', 'Evren & Kural Kitapçığı'], ['discord-sablon/', 'Discord Sunucu Şablonu'], ['sozluk/', '127 Terim Sözlüğü']],
   'yazili:cikti': [['iliski/', 'İlişki Ağı (SVG/PNG)'], ['soyagaci/', 'Soy Ağacı (SVG/PNG)'], ['takvim/', 'Kurgusal Takvim']],
   'yazili:evren': [['bolge-defteri/', 'Bölge & Harita Defteri'], ['takvim/', 'Takvim & Kronoloji'], ['iliski/', 'Fraksiyon Matrisi']],
