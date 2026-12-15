@@ -35,9 +35,9 @@ import {
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=3';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=4';
-import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=2';
+import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=3';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=10';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=11';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -112,11 +112,11 @@ const beklemeNotuVakitler = new Set();
 const pencereBakilanVakitler = new Set();
 
 const PENCERE_GOZLEMLERI = [
-  'Karda iki ayrı ayak izi birleşip kapının önüne kadar uzanıyor. Rüzgâr izleri hızla örtüyor.',
-  'Odunluğun çatısında uzun bir karaltı tipiye rağmen kıpırdamadan duruyor.',
-  'Pencerenin dış camında yuvarlak bir nefes buğusu belirdi, sonra soğukta dağıldı.',
-  'Çamların arasında sönük bir fener ışığı iki kez yanıp söndü. Kervan yolu kapalı.',
-  'Geçit taşının dibinde karın üstüne bırakılmış bir heybe görünüyor, sahibi ortada yok.',
+  'Dağ sırtının gerisinde hiçbir haritada olmayan kara, açısız bir kule yükseliyor. Kar tanelerinin bir kısmı göğe doğru süzülüyor.',
+  '2800 metrede pencere kenarında ıslak deniz tuzu birikmiş. Çamların ardından insan boyunun iki katı bir gölge üç soluk ışıkla süzüldü.',
+  'Gökyüzündeki yıldızlar yanlış sırada — yedi köşeli soluk yeşil bir yarık geçidin üstünde yavaşça nefes alıyor.',
+  'Taş duvarın dış yüzünde karda olması imkânsız ayak izleri dikine çatıya tırmanmış. Odunluktan derin, ıslak bir uğultu geliyor.',
+  'Geçit taşının dibinde karın üstünde bir deniz kabuğu ve kırık cep saati duruyor; yelkovan geriye doğru atıyor.',
 ];
 
 const pencereMotor = pencereMotoruKur({
@@ -131,6 +131,7 @@ const pencereMotor = pencereMotoruKur({
     const metin = PENCERE_GOZLEMLERI[(vakit - 1) % PENCERE_GOZLEMLERI.length];
     if (gor) gor.textContent = metin;
     pencereSiluetiGecir();
+    kozmikUcurumCal(sesAcik);
     cepNotEkle(`${vakit}. Vakit (Pencere): ${metin}`);
   },
 });
@@ -398,17 +399,17 @@ const TALIMAT_BOZUK = {
   2: 'Yardım gelmeyecek. Geçit üç gündür kapalı.',
   3: 'İçerideki sesin sahibini hiç gördün mü?',
 };
-const BILINCALTI_SOZLER = ['KAPIYI AÇ', 'ARKANA BAKMA', 'SENİ DUYUYORUM', 'HİÇBİRİ GERÇEK DEĞİL', 'GÖZLERİNİ AYIRMA'];
+const BILINCALTI_SOZLER = ['YILDIZLAR YANLIŞ SIRADA', 'DAĞIN ALTINDA UYANIYOR', 'KÖR YILDIZ BAKIYOR', 'SUYUN ALTINDA NEFES AL', 'ZAMAN GERİYE AKIYOR'];
 const ARSIV_VAKALARI = [
-  { vakit: 1, no: 'VAKA #04 · KIŞ 1891', metin: 'Aynı gece iki kez kapıya gelen ulak: ikincisinin gölgesi kandil sallanınca yerinden oynamadı.' },
-  { vakit: 2, no: 'VAKA #09 · KIŞ 1893', metin: 'Sabah boş bulunan nöbet defteri: son sayfada yalnız "içerideki kendi adımı fısıldadı" yazılıydı.' },
-  { vakit: 3, no: 'VAKA #12 · GEÇEN KIŞ', metin: 'Yüzü birebir tutan yolcu: kâğıdındaki mühür ıslaktı ama altındaki toz tek damla görmemişti.' },
+  { vakit: 1, no: 'VAKA #04 · KIŞ 1891', metin: '2800 metredeki geçitte kapıya gelen ulak: kuru çizmesinden tuzlu deniz suyu sızıyordu, gölgesi kandile ters oynadı.' },
+  { vakit: 2, no: 'VAKA #09 · KIŞ 1893', metin: 'Boş bulunan eski hancı defteri: son sayfada yalnız "dağın altındaki kara denizde yüzümüzü ezberlemişler" yazılıydı.' },
+  { vakit: 3, no: 'VAKA #12 · GEÇEN KIŞ', metin: 'Yıldızların yer değiştirdiği gece gelen yolcu: kâğıdındaki mühür ıslaktı, cep saati geriye doğru tıkırdıyordu.' },
 ];
 const BEKLEME_MANIPULASYON = [
-  'Kapının dışından ağır bir nefes ve sabırsız iki tıkırtı geldi. "Bekletme artık, ayaz kesiyor..."',
-  'Kapının ardından soğukkanlı bir fısıltı sızdı: "İçeridekiler seni korumayacak. Onlar da korkuyor."',
-  'Dışarıdaki sesi neredeyse sakinleşti: "Kervan gelmeyecek. Geçit üç gündür kapalı... yalnız biz varız."',
-  'Tahtanın ötesinden alçak bir fısıltı yükseldi: "Sadece bir dakika dinle. Senin hakkında bir şey biliyorum."',
+  'Kapının dışından ağır, ıslak bir nefes ve sabırsız iki tıkırtı geldi. "Bekletme artık... yıldızlar yerinden oynadı, ayaz değil bu."',
+  'Kapının ardından insan boğazına dar gelen alçak bir fısıltı sızdı: "Dağın altındaki uğultuyu duymuyor musun? İçeridekiler de duyuyor."',
+  'Dışarıdaki ses neredeyse sakinleşti: "Kervan gelmeyecek. Geçit haritadan silindi... yukarıdaki Kör Yıldız ikimizi de görüyor."',
+  'Tahtanın ötesinden tuzlu rüzgârla karışık bir fısıltı yükseldi: "Sürgü taştan bile eski olanı dışarıda tutamaz bekçi. Aç."',
 ];
 let talimatGosterildi = false;
 const kullanilanUnTepkileri = new Set();
@@ -421,6 +422,7 @@ function bilincaltiFlashOynat() {
   const secim = BILINCALTI_SOZLER[Math.floor(Math.random() * BILINCALTI_SOZLER.length)];
   el.textContent = secim;
   el.classList.add('gorundu');
+  if (mevcutMetanet <= 52) kozmikUcurumCal(sesAcik);
   setTimeout(() => el.classList.remove('gorundu'), 520);
 }
 

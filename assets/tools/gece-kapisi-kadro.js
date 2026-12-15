@@ -707,34 +707,34 @@ export const HAN_KAYIT_DEFTERI = {
   },
 };
 
-// Faz 4: 3 Gecelik Kış Kuşatması kampanya verisi (her gece değişen geçit pusulası kuralı)
+// Faz 4: 3 Gecelik Kış Kuşatması kampanya verisi (Cthulhu Mitosu · Kör Yıldız & Dağın Altındaki Kara Deniz)
 export const KUSATMA_GECELERI = {
   1: {
     no: 1,
-    ad: '1. Gece · İlk Tipi',
+    ad: '1. Gece · Kör Yıldızın Doğuşu',
     kapilar: 4,
-    pusula: 'Geçit yeni kapandı. Kapıya gelenleri tek bir işaretle yargılama; sözü belgeyle tart.',
+    pusula: 'Yıldızlar yanlış sırada dizildi; 2800 metrede karın içinden tuzlu deniz kokusu geliyor. Sözü belgeyle tart.',
     beklemeMs: 18000,
     metanetYorgunluk: 0,
   },
   2: {
     no: 2,
-    ad: '2. Gece · Kayıp Hancı',
+    ad: '2. Gece · Dağın Altındaki Kara Deniz',
     kapilar: 5,
-    pusula: 'Dün gece içeri aldıkların bu gece de geçitte konuşuluyor. Tipi sertleşti; odunluktan haber yok.',
+    pusula: 'Dün gece içeri aldıkların bu gece de geçitte konuşuluyor. Eski hancı odunluğun altındaki taş kapıyı açtığından beri dönmedi.',
     beklemeMs: 17000,
     metanetYorgunluk: 0,
   },
   3: {
     no: 3,
-    ad: '3. Gece · Kış Kuşatması (Final)',
+    ad: '3. Gece · Uyanış (Final)',
     kapilar: 5,
-    pusula: 'Üçüncü gece. Yollar tamamen silindi; dışarıdakiler daha sabırsız, soğuk daha ağır. Şafağa çıkarsan kuşatma kırılır.',
+    pusula: 'Üçüncü gece. Yollar ve yıldızlar silindi; kar taneleri göğe doğru yükseliyor. Şafağa çıkarsan geçit yeniden mühürlenir.',
     beklemeMs: 14000,
     metanetYorgunluk: 5,
     olaylar: {
-      2: 'Çatı kirişi karın ağırlığıyla inledi. Arka odunluk kapısından iki kısa tıkırtı geldi, sonra kesildi.',
-      4: 'Tipi pencere pervazını zorluyor. Hanın dört bir yanında aynı anda ayak sesleri dolaşıyor gibi.',
+      2: 'Dağın derininden insan boğazından çıkamayacak kadar alçak, ıslak bir uğultu yükseldi; çatı kirişi titredi.',
+      4: 'Pencere camında tuz kristalleri belirdi. Dışarıda tek bir gölge, hanın dört duvarında aynı anda dolaşıyor gibi.',
     },
   },
 };

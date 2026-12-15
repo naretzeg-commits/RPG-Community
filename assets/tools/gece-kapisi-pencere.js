@@ -102,26 +102,66 @@ export function pencereMotoruKur({ sahneCanvas, buzCanvas, azHareketFn, temizlen
   }
 
   function sahneCiz(dt) {
-    // 1. Gece gökyüzü + ay sisi
+    // 1. Lovecraftian kozmik gece gökyüzü (Kör Yıldız & hastalıklı derin-yeşil/mor yarık)
     const sky = sCtx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#070c14');
-    sky.addColorStop(0.58, '#122030');
-    sky.addColorStop(1, '#1a2734');
+    sky.addColorStop(0, '#04060c');
+    sky.addColorStop(0.48, '#0c1822');
+    sky.addColorStop(1, '#121d26');
     sCtx.fillStyle = sky;
     sCtx.fillRect(0, 0, W, H);
 
-    // Soluk ay halesi
-    const ayX = W * 0.72 + Math.sin(t * 0.25) * 4;
-    const ayY = H * 0.26;
-    const ayG = sCtx.createRadialGradient(ayX, ayY, 4, ayX, ayY, 68);
-    ayG.addColorStop(0, 'rgba(210, 228, 242, 0.34)');
-    ayG.addColorStop(0.45, 'rgba(130, 166, 194, 0.12)');
-    ayG.addColorStop(1, 'rgba(18, 32, 48, 0)');
-    sCtx.fillStyle = ayG;
+    // Gökyüzünde yavaşça nefes alan kozmik yarık (Colour Out of Space / R'lyeh ışığı)
+    const yarikNefes = 0.14 + Math.sin(t * 0.55) * 0.06;
+    const yarik = sCtx.createRadialGradient(W * 0.56, H * 0.18, 6, W * 0.56, H * 0.24, W * 0.44);
+    yarik.addColorStop(0, `rgba(116, 178, 152, ${(yarikNefes * 1.15).toFixed(3)})`);
+    yarik.addColorStop(0.45, `rgba(74, 58, 108, ${(yarikNefes * 0.85).toFixed(3)})`);
+    yarik.addColorStop(1, 'rgba(6, 10, 18, 0)');
+    sCtx.fillStyle = yarik;
     sCtx.fillRect(0, 0, W, H);
 
+    // İmkânsız 7 köşeli yanlış takımyıldız (yıldızlar yanlış sırada!)
+    const yildizlar = [
+      [0.22, 0.14], [0.34, 0.22], [0.48, 0.11], [0.58, 0.25], [0.71, 0.16], [0.82, 0.28], [0.64, 0.34],
+    ];
+    sCtx.save();
+    sCtx.strokeStyle = `rgba(154, 206, 188, ${(0.12 + Math.sin(t * 0.9) * 0.05).toFixed(3)})`;
+    sCtx.lineWidth = 0.7;
+    sCtx.beginPath();
+    yildizlar.forEach(([yx, yy], idx) => {
+      if (idx === 0) sCtx.moveTo(yx * W, yy * H);
+      else sCtx.lineTo(yx * W, yy * H);
+    });
+    sCtx.stroke();
+    yildizlar.forEach(([yx, yy], idx) => {
+      const p = 0.55 + Math.sin(t * 2.1 + idx * 1.4) * 0.35;
+      sCtx.fillStyle = `rgba(218, 242, 232, ${p.toFixed(3)})`;
+      sCtx.beginPath();
+      sCtx.arc(yx * W, yy * H, idx === 2 ? 2.1 : 1.3, 0, Math.PI * 2);
+      sCtx.fill();
+    });
+    sCtx.restore();
+
+    // Dağ sırtının arkasında yükselen Öklid-dışı devasa kara monolit / siklopean kule
+    sCtx.save();
+    sCtx.fillStyle = 'rgba(4, 7, 11, 0.86)';
+    sCtx.beginPath();
+    sCtx.moveTo(W * 0.50, H * 0.76);
+    sCtx.lineTo(W * 0.535, H * 0.21);
+    sCtx.lineTo(W * 0.585, H * 0.17);
+    sCtx.lineTo(W * 0.615, H * 0.76);
+    sCtx.closePath();
+    sCtx.fill();
+    // Monolit üzerinde belirsiz soluk yarık parıltısı
+    sCtx.strokeStyle = `rgba(138, 202, 174, ${(0.16 + Math.sin(t * 1.3) * 0.08).toFixed(3)})`;
+    sCtx.lineWidth = 1;
+    sCtx.beginPath();
+    sCtx.moveTo(W * 0.565, H * 0.22);
+    sCtx.lineTo(W * 0.558, H * 0.58);
+    sCtx.stroke();
+    sCtx.restore();
+
     // Karlı zemin tepesi
-    sCtx.fillStyle = '#182430';
+    sCtx.fillStyle = '#121c24';
     sCtx.beginPath();
     sCtx.moveTo(0, H);
     sCtx.lineTo(0, H * 0.76);
@@ -133,7 +173,7 @@ export function pencereMotoruKur({ sahneCanvas, buzCanvas, azHareketFn, temizlen
 
     // 2. Rüzgârda sallanan çam ağaçları
     const ruzgar = Math.sin(t * 1.4) * 5.5 + Math.sin(t * 3.1) * 2.2;
-    sCtx.fillStyle = '#091119';
+    sCtx.fillStyle = '#070c12';
     for (const c of camlar) {
       const tepeX = c.x + ruzgar * (c.boy / 120) + Math.sin(t * 2 + c.faz) * 2;
       const tabanY = H * 0.82;
@@ -145,35 +185,51 @@ export function pencereMotoruKur({ sahneCanvas, buzCanvas, azHareketFn, temizlen
       sCtx.fill();
     }
 
-    // 3. Uzaktan geçen uzun karaltı (kimlikten bağımsız atmosferik gerilim)
+    // 3. Çamların ardından süzülen insan-dışı uzun kozmik gölge + üç soluk göz + dalgalanan uzantılar
     if (siluetAktif) {
-      siluetX += dt * 42;
-      const sy = H * 0.78 + Math.sin(t * 5.2) * 1.8;
+      siluetX += dt * 34;
+      const sy = H * 0.78 + Math.sin(t * 3.2) * 2.2;
       sCtx.save();
-      sCtx.fillStyle = 'rgba(4, 6, 10, 0.92)';
-      // Gövde + baş
+      sCtx.fillStyle = 'rgba(3, 5, 9, 0.94)';
+      // İmkânsız uzun ince gövde
       sCtx.beginPath();
-      sCtx.ellipse(siluetX, sy - 42, 10, 28, 0.06, 0, Math.PI * 2);
+      sCtx.ellipse(siluetX, sy - 58, 12, 46, 0.04, 0, Math.PI * 2);
       sCtx.fill();
-      sCtx.beginPath();
-      sCtx.arc(siluetX + 2, sy - 76, 8.5, 0, Math.PI * 2);
-      sCtx.fill();
-      // Çok hafif donuk göz parıltısı (anlık)
-      sCtx.fillStyle = 'rgba(220, 232, 240, 0.35)';
-      sCtx.fillRect(siluetX + 3, sy - 77, 2, 2);
+      // Dalgalanan karanlık dokunaç/gölge şeritleri
+      sCtx.strokeStyle = 'rgba(3, 5, 9, 0.88)';
+      sCtx.lineWidth = 3.2;
+      for (let d = -1; d <= 1; d++) {
+        sCtx.beginPath();
+        sCtx.moveTo(siluetX + d * 7, sy - 30);
+        sCtx.quadraticCurveTo(
+          siluetX + d * 20 + Math.sin(t * 4.5 + d) * 9,
+          sy - 12,
+          siluetX + d * 14 - Math.cos(t * 3.8 + d) * 8,
+          sy + 6
+        );
+        sCtx.stroke();
+      }
+      // Baş üzerinde üç soluk kozmik göz
+      sCtx.fillStyle = 'rgba(182, 232, 212, 0.52)';
+      sCtx.fillRect(siluetX - 4, sy - 92, 2, 2);
+      sCtx.fillRect(siluetX + 3, sy - 92, 2, 2);
+      sCtx.fillRect(siluetX - 0.5, sy - 97, 2, 2);
       sCtx.restore();
-      if (siluetX > W + 60) siluetAktif = false;
+      if (siluetX > W + 70) siluetAktif = false;
     }
 
-    // 4. Tipi kar taneleri
-    sCtx.fillStyle = 'rgba(232, 242, 250, 0.78)';
-    for (const k of karlar) {
+    // 4. Tipi kar taneleri (her 5 taneden biri yerçekimine aykırı YUKARI süzülür!)
+    sCtx.fillStyle = 'rgba(218, 236, 238, 0.76)';
+    karlar.forEach((k, idx) => {
+      const tersMi = idx % 5 === 0;
       k.x = (k.x + (k.vx + Math.sin(t * 1.8 + k.faz) * 16) * dt) % (W + 10);
-      k.y = (k.y + k.vy * dt) % (H + 10);
+      k.y = tersMi
+        ? (k.y - k.vy * 0.55 * dt + H + 10) % (H + 10)
+        : (k.y + k.vy * dt) % (H + 10);
       sCtx.beginPath();
       sCtx.arc(k.x - 5, k.y - 5, k.r, 0, Math.PI * 2);
       sCtx.fill();
-    }
+    });
 
     // 5. Soğukta camın çok yavaş yeniden buzlanması (yalnız silindikten sonra)
     if (silinenPuan > 0 && Math.random() < dt * 0.9) {

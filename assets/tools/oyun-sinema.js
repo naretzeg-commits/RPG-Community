@@ -1137,3 +1137,32 @@ export function donukSessizlikVurgusuCal(acik = true) {
     osc.stop(t0 + 0.62);
   } catch {}
 }
+
+// Lovecraftian derin deniz / dağın altındaki monolit borusu (R'lyeh kozmik titreşimi)
+export function kozmikUcurumCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime;
+  try {
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.frequency.setValueAtTime(165, t0);
+    flt.frequency.exponentialRampToValueAtTime(92, t0 + 2.4);
+    flt.Q.value = 4.2;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.055, t0 + 0.65);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.6);
+    flt.connect(g).connect(ctx.destination);
+    for (const frek of [54.5, 57.2, 81.8]) {
+      const o = ctx.createOscillator();
+      o.type = frek > 70 ? 'sine' : 'sawtooth';
+      o.frequency.setValueAtTime(frek, t0);
+      o.frequency.linearRampToValueAtTime(frek * 0.92, t0 + 2.5);
+      o.connect(flt);
+      o.start(t0);
+      o.stop(t0 + 2.65);
+    }
+  } catch {}
+}
