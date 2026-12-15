@@ -34,7 +34,7 @@ import { pixiSahneKur } from './oyun-pixi.js?v=3';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=3';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=2';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=5';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=6';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -883,15 +883,34 @@ function kandilSondurPlanla(vakit) {
       p.textContent = olay.metin;
       tur.append(p);
       defter.append(tur);
-      defter.scrollTop = defter.scrollHeight;
+      sadeceSonTuruGoster(defter);
     }
     nobetKaydet();
   });
 }
 
+function emanetSahneEfektiOynat(tur, taklitMi = false) {
+  const el = $('gk-emanet-efekt');
+  if (!el || azHareket()) return;
+  el.classList.remove('efekt-tuz', 'efekt-ayna-insan', 'efekt-ayna-taklit', 'efekt-yag');
+  void el.offsetWidth;
+  const sinif = tur === 'tuz'
+    ? 'efekt-tuz'
+    : tur === 'yag'
+      ? 'efekt-yag'
+      : (taklitMi ? 'efekt-ayna-taklit' : 'efekt-ayna-insan');
+  el.classList.add(sinif);
+  setTimeout(() => el.classList.remove(sinif), 1600);
+}
+
 function kibritCak() {
   const k = $('gk-kibrit-katman');
   if (!k || k.hidden) return;
+  const serit = $('gk-kibrit-serit');
+  if (serit) {
+    serit.classList.remove('yandi');
+    serit.style.setProperty('--kibrit-x', '0px');
+  }
   k.hidden = true;
   kibritSesiCal(sesAcik);
   pixiOrnek?.korkuDarbesi(0.5, 160);
@@ -1035,13 +1054,30 @@ function cepDefterCiz() {
                 cepNotEkle(`${aktifVakit}. Vakit (${notM})`);
                 bulguEkle(aktifVakit, notM);
               }
-              defter.scrollTop = defter.scrollHeight;
+              sadeceSonTuruGoster(defter);
               beklemeKur(aktifVakit, aktifBelge);
             });
           };
           eslesmeKutu.append(sBtn);
         }
       }
+    }
+  }
+  const hanciEl = $('gk-cep-hanci');
+  if (hanciEl) {
+    if (hanciSirriBulunan.size > 0) {
+      hanciEl.hidden = false;
+      const maddeler = HANCI_SIRRI_KAYNAKLAR.map((k) => {
+        const acik = hanciSirriBulunan.has(k.id);
+        return `<p class="gk-cep-hanci-madde${acik ? '' : ' kapali'}">${acik ? `✓ ${k.ad}: ${k.metin}` : `· ${k.ad}: Henüz doğrulanmadı.`}</p>`;
+      }).join('');
+      const sonNot = hanciSirriBulunan.size >= 3
+        ? '<p class="gk-cep-hanci-madde" style="color:#f0c47a;font-style:italic;">Tüm izler birleşti: Eski hancı odunluğa kaçmadı; kapıdakilerin dışarıdan değil, önce içeriden isim çaldığını çözünce sürgüyü dışarıdan kilitledi.</p>'
+        : '';
+      hanciEl.innerHTML = `<div class="gk-cep-hanci-bas">Kayıp Hancının İzleri (${hanciSirriBulunan.size} / 3)</div>${maddeler}${sonNot}`;
+    } else {
+      hanciEl.hidden = true;
+      hanciEl.replaceChildren();
     }
   }
   const notEl = $('gk-cep-notlar');
@@ -2225,7 +2261,9 @@ function emanetBarCiz(vakit, goster) {
           const mevcut = Number(oyun.story.variablesState['dikkat'] ?? 0);
           oyun.story.variablesState['dikkat'] = mevcut + 1;
         }
-        foleyCal('secim', sesAcik, '../../../');
+        kandilParlamaCal(sesAcik);
+        emanetSahneEfektiOynat('yag', false);
+        pixiOrnek?.korkuDarbesi(0.42, 220);
         tur.append(icSesKutusu('ESKİ BİLGİ [Kandil Yağı]: Fitile taze yağ döktün — alev yeniden canlandı (+1 Dikkat).'));
         defter.append(tur);
         diegeticHudCiz();
@@ -2233,7 +2271,8 @@ function emanetBarCiz(vakit, goster) {
         if (sonsuzDurum) sonsuzSecimleriCiz();
         else secimleriYenile(vakit);
       } else if (e.id === 'tuz') {
-        foleyCal(belge.taklitMi ? 'darbe' : 'secim', sesAcik, '../../../');
+        tuzSerpmeCal(sesAcik);
+        emanetSahneEfektiOynat('tuz', belge.taklitMi);
         if (belge.taklitMi) {
           if (sesAcik) ortamSessizlik(1200);
           portreMaskeDusur();
@@ -2248,7 +2287,8 @@ function emanetBarCiz(vakit, goster) {
         }
         defter.append(tur);
       } else if (e.id === 'ayna') {
-        foleyCal(belge.taklitMi ? 'darbe' : 'secim', sesAcik, '../../../');
+        aynaCatlamaCal(belge.taklitMi, sesAcik);
+        emanetSahneEfektiOynat('ayna', belge.taklitMi);
         if (belge.taklitMi) {
           if (sesAcik) ortamSessizlik(1100);
           portreMaskeDusur();
@@ -2262,8 +2302,9 @@ function emanetBarCiz(vakit, goster) {
         }
         defter.append(tur);
       }
-      defter.scrollTop = defter.scrollHeight;
+      sadeceSonTuruGoster(defter);
       emanetBarCiz(vakit, true);
+      nobetKaydet();
     };
     bar.append(b);
   }
@@ -3756,6 +3797,42 @@ $('gk-emanet-ac').addEventListener('click', () => {
   $('gk-emanet-sayi').textContent = `${kalan} / 3 ${bar.hidden ? '▾' : '▴'}`;
 });
 $('gk-kibrit-btn').addEventListener('click', kibritCak);
+
+// Sürükleyerek kibrit çakma şeridi (dokunsal; tıklama ve Space yedek olarak korunur)
+(function kibritSurukleKur() {
+  const serit = $('gk-kibrit-serit');
+  if (!serit) return;
+  let surukle = false;
+  let basX = 0;
+  const guncelle = (e) => {
+    if (!surukle) return;
+    const r = serit.getBoundingClientRect();
+    const maxDx = Math.max(40, r.width - 62);
+    const dx = Math.max(0, Math.min(maxDx, e.clientX - basX));
+    serit.style.setProperty('--kibrit-x', `${Math.round(dx)}px`);
+    const oran = dx / maxDx;
+    if (oran > 0.14) kibritSurtmeCal(oran, sesAcik);
+    if (oran >= 0.72) {
+      surukle = false;
+      serit.classList.add('yandi');
+      haptik([18, 24]);
+      setTimeout(kibritCak, 140);
+    }
+  };
+  serit.addEventListener('pointerdown', (e) => {
+    surukle = true;
+    basX = e.clientX;
+    serit.setPointerCapture?.(e.pointerId);
+  });
+  serit.addEventListener('pointermove', guncelle);
+  const bitir = () => {
+    if (!surukle) return;
+    surukle = false;
+    serit.style.setProperty('--kibrit-x', '0px');
+  };
+  serit.addEventListener('pointerup', bitir);
+  serit.addEventListener('pointercancel', bitir);
+})();
 
 const cepAcKapa = (ac) => {
   const p = $('gk-cep-panel');

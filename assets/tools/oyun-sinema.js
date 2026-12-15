@@ -901,3 +901,111 @@ export function kapiKirilmaCal(acik = true) {
     src.stop(t0 + 0.72);
   } catch {}
 }
+
+// Eşik altına kaya tuzu serpilirken ince kristal hışırtısı
+export function tuzSerpmeCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.01;
+  try {
+    const src = ctx.createBufferSource();
+    src.buffer = kahveGurultuTamponu(ctx, 4);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'highpass';
+    flt.frequency.setValueAtTime(3200, t0);
+    flt.frequency.linearRampToValueAtTime(4800, t0 + 0.34);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.055, t0 + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.38);
+    src.connect(flt).connect(g).connect(ctx.destination);
+    src.start(t0, Math.random() * 2, 0.4);
+  } catch {}
+}
+
+// Kırık ayna: normalde ince cam tınlaması, taklitçide keskin sır çatlaması
+export function aynaCatlamaCal(catladiMi = false, acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.01;
+  try {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = catladiMi ? 'triangle' : 'sine';
+    o.frequency.setValueAtTime(catladiMi ? 2480 : 1760, t0);
+    o.frequency.exponentialRampToValueAtTime(catladiMi ? 4120 : 1480, t0 + (catladiMi ? 0.14 : 0.28));
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(catladiMi ? 0.065 : 0.028, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + (catladiMi ? 0.24 : 0.32));
+    o.connect(g).connect(ctx.destination);
+    o.start(t0);
+    o.stop(t0 + 0.34);
+
+    if (catladiMi) {
+      const src = ctx.createBufferSource();
+      src.buffer = kahveGurultuTamponu(ctx, 4);
+      const flt = ctx.createBiquadFilter();
+      flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(3600, t0 + 0.06);
+      flt.Q.value = 4.2;
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.0001, t0 + 0.05);
+      ng.gain.linearRampToValueAtTime(0.09, t0 + 0.065);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+      src.connect(flt).connect(ng).connect(ctx.destination);
+      src.start(t0 + 0.05, Math.random() * 2, 0.2);
+    }
+  } catch {}
+}
+
+// Kandil yağı döküldüğünde sıcak alevin gürleme sesi
+export function kandilParlamaCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.01;
+  try {
+    const src = ctx.createBufferSource();
+    src.buffer = kahveGurultuTamponu(ctx, 4);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(280, t0);
+    flt.frequency.exponentialRampToValueAtTime(640, t0 + 0.22);
+    flt.frequency.exponentialRampToValueAtTime(220, t0 + 0.55);
+    flt.Q.value = 1.4;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.085, t0 + 0.09);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.58);
+    src.connect(flt).connect(g).connect(ctx.destination);
+    src.start(t0, Math.random() * 2, 0.6);
+  } catch {}
+}
+
+let sonKibritSurtMs = 0;
+// Kibrit çöpü şeritte sürüklenirken ince sürtünme hışırtısı
+export function kibritSurtmeCal(ilerleme = 0.5, acik = true) {
+  if (!acik || document.hidden) return;
+  const simdi = performance.now ? performance.now() : Date.now();
+  if (simdi - sonKibritSurtMs < 95) return;
+  sonKibritSurtMs = simdi;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.01;
+  try {
+    const src = ctx.createBufferSource();
+    src.buffer = kahveGurultuTamponu(ctx, 4);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(1400 + ilerleme * 1600, t0);
+    flt.Q.value = 2.4;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.032, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.085);
+    src.connect(flt).connect(g).connect(ctx.destination);
+    src.start(t0, Math.random() * 2, 0.1);
+  } catch {}
+}

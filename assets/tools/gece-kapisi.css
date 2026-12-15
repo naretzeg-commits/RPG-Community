@@ -2328,3 +2328,139 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   color: #e6d7be;
   font: 400 12.5px/1.4 "Newsreader", Georgia, serif;
 }
+
+/* === DOKUNSAL EŞİK EMANETİ SAHNE EFEKTLERİ, SÜRÜKLENEBİLİR KİBRİT VE KAYIP HANCI İZLERİ === */
+.gk-emanet-efekt {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+}
+.gk-emanet-efekt.efekt-tuz {
+  opacity: 1;
+  background:
+    radial-gradient(2px 2px at 18% 86%, rgba(245,248,252,.95) 60%, transparent),
+    radial-gradient(2.5px 2.5px at 31% 90%, rgba(235,244,252,.9) 60%, transparent),
+    radial-gradient(2px 2px at 46% 84%, rgba(250,252,255,.95) 60%, transparent),
+    radial-gradient(3px 2px at 62% 89%, rgba(240,246,252,.88) 60%, transparent),
+    radial-gradient(2px 2px at 78% 85%, rgba(248,250,255,.92) 60%, transparent),
+    linear-gradient(0deg, rgba(232,240,248,.48) 0%, rgba(232,240,248,.12) 18%, transparent 38%);
+  animation: gkTuzSerp 1.45s ease-out forwards;
+}
+@keyframes gkTuzSerp {
+  0% { opacity: 0; transform: translateY(-14px) scaleX(.92); }
+  22% { opacity: 1; transform: translateY(0) scaleX(1); }
+  100% { opacity: 0; transform: translateY(3px) scaleX(1.04); }
+}
+.gk-emanet-efekt.efekt-ayna-insan {
+  opacity: 1;
+  background: linear-gradient(120deg, transparent 22%, rgba(234,244,252,.52) 48%, rgba(255,255,255,.78) 51%, transparent 72%);
+  animation: gkAynaParla 1.1s ease-out forwards;
+}
+@keyframes gkAynaParla {
+  0% { opacity: 0; transform: translateX(-35%); }
+  35% { opacity: .95; }
+  100% { opacity: 0; transform: translateX(35%); }
+}
+.gk-emanet-efekt.efekt-ayna-taklit {
+  opacity: 1;
+  background:
+    linear-gradient(132deg, transparent 48.5%, rgba(248,244,240,.92) 49.5%, rgba(18,12,14,.95) 50.3%, transparent 51.4%),
+    linear-gradient(48deg, transparent 49%, rgba(244,232,226,.82) 49.6%, transparent 50.8%),
+    radial-gradient(circle at 52% 48%, rgba(210,72,62,.36), rgba(14,10,12,.55) 58%, transparent 82%);
+  animation: gkAynaCatla 1.55s ease-out forwards;
+}
+@keyframes gkAynaCatla {
+  0% { opacity: 0; transform: scale(1.04); }
+  16% { opacity: 1; transform: scale(1); }
+  72% { opacity: .88; }
+  100% { opacity: 0; transform: scale(1); }
+}
+.gk-emanet-efekt.efekt-yag {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 62%, rgba(255,214,132,.56), rgba(226,136,48,.24) 45%, transparent 76%);
+  animation: gkYagParla 1.25s ease-out forwards;
+}
+@keyframes gkYagParla {
+  0% { opacity: 0; transform: scale(.86); }
+  28% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+.gk-kibrit-serit {
+  position: relative;
+  width: min(260px, 82vw);
+  height: 44px;
+  border-radius: 6px;
+  border: 1px solid rgba(196,138,88,.45);
+  background: repeating-linear-gradient(90deg, #2d1a14 0 4px, #3b2219 4px 8px);
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+.gk-kibrit-serit:active { cursor: grabbing; }
+.gk-kibrit-iz {
+  color: rgba(235,212,180,.72);
+  font: 600 11px/1 var(--font-mono, monospace);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.gk-kibrit-cop {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 48px;
+  height: 12px;
+  transform: translate(var(--kibrit-x, 0px), -50%);
+  border-radius: 3px 6px 6px 3px;
+  background: linear-gradient(90deg, #d7b282 0 74%, #a83328 74% 100%);
+  box-shadow: 0 2px 6px rgba(0,0,0,.6);
+  pointer-events: none;
+}
+.gk-kibrit-kivilcim {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translateY(-50%) scale(.4);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4, #f59e3d 55%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease;
+}
+.gk-kibrit-serit.yandi .gk-kibrit-kivilcim {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.6);
+}
+
+.gk-cep-hanci {
+  padding: 8px 10px;
+  border-left: 2px solid rgba(200,168,114,.55);
+  background: rgba(22,18,14,.78);
+  display: grid;
+  gap: 5px;
+}
+.gk-cep-hanci-bas {
+  color: #e4cfa8;
+  font: 700 10.5px/1.2 var(--font-mono, monospace);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.gk-cep-hanci-madde {
+  margin: 0;
+  color: #d6cbb8;
+  font: 400 12px/1.38 "Newsreader", Georgia, serif;
+}
+.gk-cep-hanci-madde.kapali {
+  color: #7c7265;
+  font-style: italic;
+}
