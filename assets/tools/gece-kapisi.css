@@ -3160,3 +3160,10 @@ html.az-hareket .gk-bilincalti { display: none !important; }
     margin-top: 4px !important;
   }
 }
+
+/* Önce konuşma aşaması: ilk soru sorulmadan Delikten Bak ve portre hotspotları gizli kalır */
+#top[data-konusma-asama="1"] #gk-delik-btn,
+#top[data-konusma-asama="1"] #gk-hotspots {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

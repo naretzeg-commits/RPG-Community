@@ -229,13 +229,29 @@ function sekmeModuAyarla(kapiAktif, sifirla = false) {
   }
 }
 
-function sorguAcikMi(vakit) {
-  if (sorulmusCapraz.has(vakit) || sorulmusAlamet.has(vakit) || acilmisBelgeler.has(vakit)) return true;
+function ilkKonusmaYapildiMi(vakit) {
+  if (!vakit) return false;
   for (const x of sorulmusSohbetler) {
     if (x.startsWith(`${vakit}:`)) return true;
   }
-  const ifadeler = vakitIfadeleri.get(vakit) || [];
-  return ifadeler.some((i) => i.tur === 'bulgu');
+  return false;
+}
+
+function konusmaAsamaGuncelle(vakit) {
+  const kapsam = document.querySelector('.gk-kapsam');
+  const konustu = ilkKonusmaYapildiMi(vakit);
+  const kilitli = Boolean(kapiModuAktif && vakit > 0 && !konustu);
+  if (kapsam) kapsam.dataset.konusmaAsama = kilitli ? '1' : '0';
+  const bar = $('gk-sekme-bar');
+  if (bar) bar.hidden = !kapiModuAktif || kilitli;
+  if (kilitli && aktifSekme !== 'konus') sekmeAyarla('konus');
+}
+
+function sorguAcikMi(vakit) {
+  // Önce en az bir konuşma sorusu sorulmadan Üstüne Git / Alamet açılmaz
+  if (!ilkKonusmaYapildiMi(vakit)) return false;
+  if (sorulmusCapraz.has(vakit) || sorulmusAlamet.has(vakit) || acilmisBelgeler.has(vakit)) return true;
+  return true;
 }
 
 document.querySelectorAll('#gk-sekme-bar .gk-sekme-btn').forEach((b) => {
@@ -1686,8 +1702,10 @@ function sohbetAlaniCiz(vakit, goster) {
   const sorular = belge ? KARAKTER_SOHBET[belge.karakter] : null;
   if (!sorular || !belge) {
     if (liste) liste.remove();
+    konusmaAsamaGuncelle(0);
     return;
   }
+  konusmaAsamaGuncelle(vakit);
   if (!liste) {
     liste = document.createElement('div');
     liste.className = 'gk-sohbet-liste';
