@@ -218,3 +218,95 @@ export function pencereMotoruKur({ sahneCanvas, buzCanvas, azHareketFn, temizlen
     },
   };
 }
+
+// 60fps Ocak Ateşi + yükselen köz parçacıkları Canvas motoru (Ocak Odası tepesinde)
+export function ocakAtesiKur({ canvasEl, azHareketFn }) {
+  if (!canvasEl) return { baslat() {}, durdur() {}, harla() {} };
+  const ctx = canvasEl.getContext('2d');
+  if (!ctx) return { baslat() {}, durdur() {}, harla() {} };
+  const W = canvasEl.width || 480;
+  const H = canvasEl.height || 68;
+  let rafId = 0;
+  let aktif = false;
+  let t = 0;
+  let guc = 0.65;
+  let hedefGuc = 0.65;
+
+  const kozler = Array.from({ length: 34 }, () => ({
+    x: W * (0.2 + Math.random() * 0.6),
+    y: H * Math.random(),
+    r: 0.9 + Math.random() * 1.9,
+    vy: 14 + Math.random() * 28,
+    faz: Math.random() * Math.PI * 2,
+  }));
+
+  function ciz(dt) {
+    guc += (hedefGuc - guc) * Math.min(1, dt * 2.5);
+    ctx.clearRect(0, 0, W, H);
+    // Kor tabanı parıltısı
+    const bg = ctx.createRadialGradient(W * 0.5, H * 1.05, 10, W * 0.5, H * 0.95, W * 0.52);
+    bg.addColorStop(0, `rgba(255, 152, 54, ${(0.42 * guc).toFixed(3)})`);
+    bg.addColorStop(0.5, `rgba(184, 68, 22, ${(0.22 * guc).toFixed(3)})`);
+    bg.addColorStop(1, 'rgba(12, 8, 8, 0)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 5 organik alev dili
+    for (let i = 0; i < 5; i++) {
+      const fx = W * (0.34 + i * 0.08) + Math.sin(t * (3.1 + i * 0.5) + i) * 6;
+      const boy = (22 + Math.sin(t * (5.2 + i) + i * 1.4) * 7) * guc;
+      const g = ctx.createRadialGradient(fx, H - 6, 2, fx, H - boy * 0.5, boy);
+      g.addColorStop(0, 'rgba(255, 232, 168, 0.85)');
+      g.addColorStop(0.5, 'rgba(232, 118, 36, 0.55)');
+      g.addColorStop(1, 'rgba(140, 32, 12, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(fx, H - boy * 0.42, 14 * guc, boy, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Yükselen köz taneleri
+    for (const k of kozler) {
+      k.y -= k.vy * guc * dt;
+      k.x += Math.sin(t * 2.6 + k.faz) * 14 * dt;
+      if (k.y < -4) {
+        k.y = H + 2;
+        k.x = W * (0.28 + Math.random() * 0.44);
+      }
+      const alfa = Math.max(0, Math.min(0.95, (k.y / H) * guc));
+      ctx.fillStyle = `rgba(255, 198, 108, ${alfa.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(k.x, k.y, k.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  let son = 0;
+  function dongu(ms) {
+    if (!aktif) return;
+    const dt = son ? Math.min(0.05, (ms - son) / 1000) : 0.016;
+    son = ms;
+    t += dt;
+    ciz(dt);
+    if (!azHareketFn?.()) rafId = requestAnimationFrame(dongu);
+  }
+
+  return {
+    baslat() {
+      if (aktif) return;
+      aktif = true;
+      son = 0;
+      ciz(0.016);
+      if (!azHareketFn?.()) rafId = requestAnimationFrame(dongu);
+    },
+    durdur() {
+      aktif = false;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    },
+    harla() {
+      hedefGuc = 1.28;
+    },
+  };
+}
+

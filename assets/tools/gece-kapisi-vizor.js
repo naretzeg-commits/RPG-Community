@@ -97,6 +97,24 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, etiketEl, portreImgEl, az
   let rafId = 0;
   let aktif = false;
   let durum = null;
+  let hedefIx = 0.5;
+  let hedefIy = 0.42;
+  let anlikIx = 0.5;
+  let anlikIy = 0.42;
+  let fareAktif = false;
+
+  if (canvasEl) {
+    const isikGuncelle = (e) => {
+      const r = canvasEl.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      hedefIx = Math.max(0.08, Math.min(0.92, (e.clientX - r.left) / r.width));
+      hedefIy = Math.max(0.08, Math.min(0.92, (e.clientY - r.top) / r.height));
+      fareAktif = true;
+    };
+    canvasEl.addEventListener('pointermove', isikGuncelle, { passive: true });
+    canvasEl.addEventListener('pointerdown', isikGuncelle, { passive: true });
+    canvasEl.addEventListener('pointerleave', () => { fareAktif = false; hedefIx = 0.5; hedefIy = 0.42; }, { passive: true });
+  }
   const parcalar = Array.from({ length: 42 }, (_, i) => ({
     x: (i * 0.173) % 1,
     y: (i * 0.291) % 1,
@@ -463,10 +481,12 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, etiketEl, portreImgEl, az
     ctx.fillStyle = zeminGrad;
     ctx.fillRect(0, zeminY, w, h - zeminY);
 
-    // Sallanan kandil ışığı
-    const alevSalinim = mod === 'belirsiz' ? Math.sin(t * 5.2) * 0.36 : Math.sin(t * 1.45) * 0.24;
+    // Sallanan kandil ışığı (fare/parmak hareketine canlı tepki verir)
+    const alevSalinim = fareAktif
+      ? (anlikIx - 0.5) * 0.72
+      : (mod === 'belirsiz' ? Math.sin(t * 5.2) * 0.36 : Math.sin(t * 1.45) * 0.24);
     const alevX = w * (0.5 + alevSalinim);
-    const alevY = h * 0.22;
+    const alevY = fareAktif ? h * Math.max(0.14, Math.min(0.55, anlikIy)) : h * 0.22;
     const isik = ctx.createRadialGradient(alevX, alevY, 6, alevX, zeminY, w * 0.62);
     isik.addColorStop(0, 'rgba(255,204,124,0.44)');
     isik.addColorStop(0.55, 'rgba(200,136,72,0.14)');
@@ -549,10 +569,28 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, etiketEl, portreImgEl, az
     const t = (simdi - durum.baslangic) / 1000;
     const profil = VIZOR_PROFILLER[durum.karakter] || VIZOR_PROFILLER.selim;
 
+    anlikIx += (hedefIx - anlikIx) * 0.14;
+    anlikIy += (hedefIy - anlikIy) * 0.14;
+
     if (durum.kanal === 'goz') gozSahnesiCiz(ctx, w, h, t, profil, durum.mod);
     else if (durum.kanal === 'el') elSahnesiCiz(ctx, w, h, t, profil, durum.mod);
     else if (durum.kanal === 'nefes') nefesSahnesiCiz(ctx, w, h, t, profil, durum.mod);
     else golgeSahnesiCiz(ctx, w, h, t, profil, durum.mod);
+
+    // Etkileşimli kandil odak parıltısı (tüm yakın çekim kanallarında fare/parmak ışığını taşır)
+    if (fareAktif && durum.kanal !== 'golge') {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      const kx = anlikIx * w;
+      const ky = anlikIy * h;
+      const kg = ctx.createRadialGradient(kx, ky, 4, kx, ky, Math.min(w, h) * 0.36);
+      kg.addColorStop(0, 'rgba(255, 206, 132, 0.24)');
+      kg.addColorStop(0.55, 'rgba(210, 138, 66, 0.08)');
+      kg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = kg;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
 
     if (!azHareketFn?.()) {
       rafId = requestAnimationFrame(cizKare);

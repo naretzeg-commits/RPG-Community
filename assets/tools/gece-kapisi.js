@@ -25,15 +25,16 @@ import {
   OCAK_SOHBET,
   HAN_KAYIT_DEFTERI,
   KUSATMA_GECELERI,
+  OCAK_IKILI_SOHBET,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=9';
+} from './gece-kapisi-kadro.js?v=10';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=3';
-import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=2';
-import { pencereMotoruKur } from './gece-kapisi-pencere.js?v=1';
+import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=3';
+import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=2';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=4';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=5';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -129,6 +130,11 @@ const pencereMotor = pencereMotoruKur({
     pencereSiluetiGecir();
     cepNotEkle(`${vakit}. Vakit (Pencere): ${metin}`);
   },
+});
+
+const ocakAtesi = ocakAtesiKur({
+  canvasEl: $('gk-ocak-ates'),
+  azHareketFn: azHareket,
 });
 
 function hanOdaAyarla(oda = 'kapi') {
@@ -1857,11 +1863,15 @@ function ocakOdasiAcKapa(ac, ozelMesajHtml = '') {
     harlaBtn.textContent = ocakHarlandi ? 'Ocak Harlandı' : 'Ocağı Harla (+4 Metanet)';
   }
   if (!durum) {
+    ocakAtesi.durdur();
     for (const b of document.querySelectorAll('#gk-han-odalar .gk-oda-btn')) {
       b.classList.toggle('aktif', b.dataset.oda === 'kapi');
     }
   }
-  if (durum) ocakOdasiCiz(ozelMesajHtml);
+  if (durum) {
+    ocakOdasiCiz(ozelMesajHtml);
+    ocakAtesi.baslat();
+  }
   zamanlayicilariSenkronla();
 }
 
@@ -1933,6 +1943,14 @@ function ocakOdasiCiz(mesajHtml = '') {
     notP.style.color = '#b8a48c';
     notP.textContent = kaymalar[(vakit + iceridekiler.length) % kaymalar.length];
     grid.append(notP);
+  }
+  const icerideKarSet = new Set(iceridekiler.map((z) => geceDagilim?.vakitKarakter?.[z.vakit] || z.key));
+  const ikili = OCAK_IKILI_SOHBET.find((x) => icerideKarSet.has(x.cift[0]) && icerideKarSet.has(x.cift[1]));
+  if (ikili) {
+    const pIkili = document.createElement('p');
+    pIkili.className = 'gk-ocak-ikili';
+    pIkili.textContent = ikili.metin;
+    grid.append(pIkili);
   }
   const erkenTaklitVar = Boolean((vars['selim_iceride'] && vars['selim_taklit']) || (vars['zubeyde_iceride'] && vars['zubeyde_taklit']));
 
@@ -2508,6 +2526,7 @@ function belgeAlaniCiz(vakit, goster) {
       seciliBelge.el.classList.add('yakalandi', 'eslesti');
       seciliKayit.classList.add('eslesti');
       if (seciliBelge.el !== seciliKayit) tebesirCizgiCiz(seciliBelge.el, seciliKayit);
+      tebesirSesiCal(sesAcik);
       foleyCal('darbe', sesAcik, '../../../');
       not.innerHTML = '<span class="gk-kirmizi-damga">EŞLEŞTİRİLDİ</span> Kâğıt ile Han Defteri arasındaki iz işaretlendi.';
       if (!celiskiBtn) {
@@ -3760,6 +3779,7 @@ $('gk-ocak-harla')?.addEventListener('click', () => {
   const btn = $('gk-ocak-harla');
   if (btn) { btn.disabled = true; btn.textContent = 'Ocak Harlandı'; }
   $('gk-ocak-oda')?.classList.add('ocak-harli');
+  ocakAtesi.harla();
   ocakOdasiCiz('<b>Ocak Başı</b><div>Kuru çam odunlarını korların üstüne attın. Alev yükseldi, soğuk biraz kırıldı (+4 Metanet).</div>');
   cepNotEkle('Ocak Başı: Ateş harlandı (+4 Metanet).');
   nobetKaydet();
@@ -3780,6 +3800,7 @@ $('gk-pencere-don')?.addEventListener('click', () => hanOdaAyarla('kapi'));
     const nx = Math.max(0.04, Math.min(0.96, (e.clientX - r.left) / r.width));
     const ny = Math.max(0.04, Math.min(0.96, (e.clientY - r.top) / r.height));
     pencereMotor.buzSil(nx, ny, 30);
+    buzKazimaCal(sesAcik);
   };
   cam?.addEventListener('pointermove', kazimaYap, { passive: true });
   cam?.addEventListener('pointerdown', (e) => {

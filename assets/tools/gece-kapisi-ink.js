@@ -644,7 +644,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
   ~ b_el = true
   #FOLEY:secim
   {hanci_taklit:
-    Parmaklarında hiç talaş ya da odun kıymığı yok; tırnakları tertemiz ve buz gibi soluk.
+    Parmaklarında hiç talaş ya da odun kıymığı yok; tırnakları tertemiz ve soğuktan bembeyaz.
   - else:
     Avuçları kıymık ve kan içinde, eldiveninin başparmağı odunluk demirine sürtünmekten yırtılmış.
   }
@@ -744,7 +744,7 @@ export const GECE_KAPISI_BELGELER = {
       korku: false,
     },
     taklit: {
-      baslik: 'Donmuş Lonca Tezkeresi', alt: 'Kervan Kâtibi Selim · Kâğıt buz gibi ama mürekkebi dağılmamış',
+      baslik: 'Donmuş Lonca Tezkeresi', alt: 'Kervan Kâtibi Selim · Kâğıt soğuk ama mürekkebi dağılmamış',
       satirlar: [
         { id: 'st1', metin: 'Taşıyıcı: Kervan Kâtibi Selim — Kuzey Geçidi Kolu.', celiski: false },
         { id: 'st2', metin: 'Karakol teslim damgası: "Geçitte donarak ölen Kâtip Selim’in üzerinden alındı — Loncaya iade."', celiski: true },
@@ -856,7 +856,7 @@ export const GECE_KAPISI_BELGELER = {
       satirlar: [
         { id: 'kt1', metin: 'Damga: Kuzey Beyliği — Eski Yaz Postası.', celiski: false },
         { id: 'kt2', metin: 'Kâğıdın ortasında hiçbir yazı yok; yalnızca aynı kelime 20 kez kazınmış: "AÇ AÇ AÇ".', celiski: true },
-        { id: 'kt3', metin: 'Deri kılıf buz gibi ama hiç kar ıslaklığı taşımıyor.', celiski: false },
+        { id: 'kt3', metin: 'Deri kılıf ayaz yemiş ama hiç kar ıslaklığı taşımıyor.', celiski: false },
       ],
       celiskiButon: 'Çelişkiyi Yüzüne Vur: "Bu mektup değil, kâğıt bomboş!"',
       celiskiSonuc: 'Kenan’ın panik ifadesi bir anda silindi. Gülümseyerek zarfı geri çekti: "Yazıyı okuyacağını sanmamıştım..."',
@@ -881,7 +881,7 @@ export const GECE_KAPISI_BELGELER = {
     taklit: {
       baslik: 'Hancının Kiler Anahtarı & Kömür Notu', alt: 'Kapı altından itildi · Hancının el yazısı',
       satirlar: [
-        { id: 'y1', metin: 'Anahtar halkası buz gibi — ama üzerinde hiç parmak izi buğusu yok.', celiski: false },
+        { id: 'y1', metin: 'Anahtar halkası soğuk, üzerinde hiç parmak izi buğusu yok.', celiski: false },
         { id: 'y2', metin: 'Hancının notu: "Yusuf’u iki gün önce kasabaya tuz almaya yolladım. Odunluğa kendim iniyorum."', celiski: true },
         { id: 'y3', metin: 'Kâğıdın altında uzun, tırnak benzeri üç paralel çizik var.', celiski: false },
       ],
@@ -940,7 +940,7 @@ export const GECE_KAPISI_BELGELER = {
         { id: 'ht3', metin: 'Kâğıdın üstünde tek bir kar damlası ya da talaş izi yok.', celiski: false },
       ],
       celiskiButon: 'Çelişkiyi Yüzüne Vur: "Gerçek hancı üç kısa bir uzun vururdu!"',
-      celiskiSonuc: 'Hancının yüzündeki yorgun ifade bir maske gibi düştü. Boğuk bir kahkaha kapı aralığından içeri sızdı: "Parolayı unutmuşum..."',
+      celiskiSonuc: 'Hancının yüzündeki yorgunluk çekildi, gözleri sabitlendi. Boğuk bir kahkaha kapı aralığından içeri sızdı: "Parolayı unutmuşum..."',
       icSes: 'ESKİ BİLGİ [Başarılı]: Kesin kanıt. Kapıdaki şey hancı değil.',
       korku: true,
     },

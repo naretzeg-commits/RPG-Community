@@ -818,6 +818,54 @@ export function kulakCinlamasiCal(yogunluk = 0.6, acik = true) {
   } catch {}
 }
 
+let sonBuzMs = 0;
+// Buzlu pencere kırağısı kazınırken ince kristal sürtünme sesi (rate-limited)
+export function buzKazimaCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const simdi = performance.now ? performance.now() : Date.now();
+  if (simdi - sonBuzMs < 135) return;
+  sonBuzMs = simdi;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.01;
+  try {
+    const src = ctx.createBufferSource();
+    src.buffer = kahveGurultuTamponu(ctx, 4);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'highpass';
+    flt.frequency.setValueAtTime(2400 + Math.random() * 900, t0);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.022, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11);
+    src.connect(flt).connect(g).connect(ctx.destination);
+    src.start(t0, Math.random() * 2.5, 0.13);
+  } catch {}
+}
+
+// Belge masasında kırmızı tebeşir çizgisi çekilirken kâğıt-tebeşir sürtünme sesi
+export function tebesirSesiCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.01;
+  try {
+    const src = ctx.createBufferSource();
+    src.buffer = kahveGurultuTamponu(ctx, 4);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(1650, t0);
+    flt.frequency.linearRampToValueAtTime(2350, t0 + 0.22);
+    flt.Q.value = 3.6;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.042, t0 + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.24);
+    src.connect(flt).connect(g).connect(ctx.destination);
+    src.start(t0, Math.random() * 2, 0.26);
+  } catch {}
+}
+
 export function kapiKirilmaCal(acik = true) {
   if (!acik || document.hidden) return;
   const ctx = sesAc();

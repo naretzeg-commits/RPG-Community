@@ -739,6 +739,35 @@ export const KUSATMA_GECELERI = {
   },
 };
 
+// Ocak Odası ikili diyalogları: belirli iki konuk içeride buluşunca özgün sahne diyaloğu çıkar.
+export const OCAK_IKILI_SOHBET = [
+  {
+    cift: ['selim', 'zubeyde'],
+    metin: 'Zübeyde gözünü Selim’in morarmış parmaklarından ayırmadı: “Kâtip efendi, kervan defterini ateşten niye uzağa koyuyorsun?” Selim omuz silkti: “Kurursa mürekkebi çatlar ebe hanım.”',
+  },
+  {
+    cift: ['selim', 'dervis'],
+    metin: 'Derviş asasını yere vurdu: “Kâtip, kâğıt hışırtın var ama kesende sikke sesi yok.” Selim alçak sesle güldü: “Bu geçitte altını olanı kurtlar değil insanlar soyar derviş.”',
+  },
+  {
+    cift: ['bekir', 'kenan'],
+    metin: 'Bekir tüfeğinin namlusunu yere eğdi: “Ulak, sancaktan ne emir geldiğini hâlâ söylemedin.” Kenan omzunu tuttu: “Karakola varırsam okursun avcı, burada değil.”',
+  },
+  {
+    cift: ['bekir', 'yusuf'],
+    metin: 'Yusuf ocağın dibinden Bekir’e baktı: “Abi, dışarıdakiler kurşunla duruyor mu?” Bekir gözünü kapıdan ayırmadı: “Tek fişekle anlarız çocuk.”',
+  },
+  {
+    cift: ['dervis', 'leyla'],
+    metin: 'Derviş başını Leyla’ya çevirdi: “Kızım, duvağın hâlâ ıslak ama elin titremiyor.” Leyla ateşe baktı: “Korkunun da sonu varmış derviş, alıştım.”',
+  },
+  {
+    cift: ['hanci', 'yusuf'],
+    metin: 'Hancı kırık mandalı masaya koydu: “Yusuf, köprüde tuzun yarısını bıraktın demek.” Yusuf başını eğdi: “Canımı zor kurtardım usta...”',
+  },
+];
+
+
 
 
 
