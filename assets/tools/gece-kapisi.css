@@ -2568,10 +2568,10 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
 /* Şeffaf belden-yukarı cutout figür: kutusuz, perdesiz, doğrudan ahşap eşik tahtalarının önünde sol-altta */
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout {
   position: absolute;
-  left: 7%;
+  left: 3%;
   bottom: 0;
-  width: min(50%, 330px);
-  height: 94%;
+  width: min(64%, 440px);
+  height: 92%;
   margin: 0;
 }
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .gk-fener-maske {
@@ -2586,24 +2586,33 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   filter: drop-shadow(0 12px 24px rgba(0,0,0,.88));
 }
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout.gk-aralik-kapali img {
-  filter: brightness(.92) contrast(1.05) drop-shadow(0 12px 24px rgba(0,0,0,.88));
+  filter: brightness(.95) contrast(1.04) drop-shadow(0 12px 24px rgba(0,0,0,.88));
 }
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .gk-hotspots {
-  opacity: 1;
+  opacity: 0;
   pointer-events: auto;
+  transition: opacity .22s ease;
+}
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout:hover .gk-hotspots,
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout:focus-within .gk-hotspots {
+  opacity: 1;
 }
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .gk-hotspot:not(:disabled) {
-  opacity: .78;
-  border: 1px solid rgba(164,214,186,.45);
-  background: rgba(6,12,10,.82);
-  color: #d6f0de;
+  opacity: .92;
+  border: 1px solid rgba(164,214,186,.55);
+  background: rgba(5,10,9,.9);
+  color: #dff5e6;
   font-size: 10.5px;
   padding: 4px 8px;
 }
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .hs-goz { top: 22%; left: 72%; transform: none; }
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .hs-nefes { top: 44%; left: 72%; transform: none; }
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .hs-el { top: 64%; right: 6%; }
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .hs-golge { bottom: 6%; left: 8%; }
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .gk-hotspot:hover:not(:disabled) {
   opacity: 1;
   border-color: #d8ffe6;
-  background: rgba(14,28,22,.94);
+  background: rgba(14,28,22,.96);
   color: #f4fff7;
 }
 /* Kapı açıkken adamın doğrudan üstünden inceleme noktaları net ve dokunulabilir */
