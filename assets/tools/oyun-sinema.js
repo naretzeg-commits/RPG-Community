@@ -1044,3 +1044,51 @@ export function analogStatikCal(sureMs = 240, acik = true) {
     hum.stop(t0 + sn + 0.02);
   } catch {}
 }
+
+// Kaset durma / bant takılma pitch düşüşü (analog korku vurgu sesi)
+export function bantTakilmaCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.01;
+  try {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(340, t0);
+    o.frequency.exponentialRampToValueAtTime(74, t0 + 0.28);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.036, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.30);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.frequency.setValueAtTime(1100, t0);
+    flt.frequency.exponentialRampToValueAtTime(220, t0 + 0.28);
+    o.connect(flt).connect(g).connect(ctx.destination);
+    o.start(t0);
+    o.stop(t0 + 0.32);
+  } catch {}
+}
+
+// Uzak resmi uyarı / arşiv yayını çift tonlu soğuk sinyal (çok kısık)
+export function yanlisFrekansCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.02;
+  try {
+    for (const freq of [853, 960]) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(0.014, t0 + 0.03);
+      g.gain.setValueAtTime(0.012, t0 + 0.32);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.44);
+      o.connect(g).connect(ctx.destination);
+      o.start(t0);
+      o.stop(t0 + 0.46);
+    }
+  } catch {}
+}

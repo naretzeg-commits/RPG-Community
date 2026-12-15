@@ -2888,3 +2888,45 @@ html.az-hareket .gk-portre-kap.gk-maske-dustu.gk-cutout img {
   color: #b7beb5;
   font: 400 11.5px/1.35 "Newsreader", Georgia, serif;
 }
+.gk-cep-vaka {
+  margin-top: 4px;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(190,196,188,.24);
+  display: grid;
+  gap: 3px;
+}
+.gk-cep-vaka-no {
+  color: #d98276;
+  font: 700 9.5px/1.2 var(--font-mono, monospace);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* Kendi kendini bozan talimatname 3. maddesi (T.H.I.N.K. subversion) */
+.gk-talimat-liste li.bozuldu {
+  color: #e26458;
+  font-family: var(--font-mono, monospace);
+  font-size: 14px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(226, 82, 68, .55);
+}
+
+/* M.A.D. / Metanet kırılması: sahnenin karanlık köşesinde anlık beliren soğuk bilinçaltı metni */
+.gk-bilincalti {
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  z-index: 12;
+  pointer-events: none;
+  font: 700 11px/1.2 var(--font-mono, monospace);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(236, 244, 238, 0);
+  text-shadow: 0 0 10px rgba(0, 0, 0, .95);
+  transition: color .14s steps(2);
+}
+.gk-bilincalti.gorundu {
+  color: rgba(232, 242, 234, .68);
+}
+html.az-hareket .gk-bilincalti { display: none !important; }

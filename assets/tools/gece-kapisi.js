@@ -35,7 +35,7 @@ import { pixiSahneKur } from './oyun-pixi.js?v=3';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=3';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=2';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=7';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=8';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -335,22 +335,72 @@ const GECMIS_MANIPULASYON = {
     4: 'Dışarıdan çok tanıdık bir öksürük ve yumuşak bir çağrı duyuldu: “Beni tanımadın mı? Yıllardır aynı ocağın başındayız.”',
   },
 };
+const TALIMAT_BOZUK = {
+  1: 'İkimiz için bu handa yer yok. Sürgüyü çek.',
+  2: 'Yardım gelmeyecek. Geçit üç gündür kapalı.',
+  3: 'İçerideki sesin sahibini hiç gördün mü?',
+};
+const BILINCALTI_SOZLER = ['KAPIYI AÇ', 'ARKANA BAKMA', 'SENİ DUYUYORUM', 'HİÇBİRİ GERÇEK DEĞİL', 'GÖZLERİNİ AYIRMA'];
+const ARSIV_VAKALARI = [
+  { vakit: 1, no: 'VAKA #04 · KIŞ 1891', metin: 'Aynı gece iki kez kapıya gelen ulak: ikincisinin gölgesi kandil sallanınca yerinden oynamadı.' },
+  { vakit: 2, no: 'VAKA #09 · KIŞ 1893', metin: 'Sabah boş bulunan nöbet defteri: son sayfada yalnız "içerideki kendi adımı fısıldadı" yazılıydı.' },
+  { vakit: 3, no: 'VAKA #12 · GEÇEN KIŞ', metin: 'Yüzü birebir tutan yolcu: kâğıdındaki mühür ıslaktı ama altındaki toz tek damla görmemişti.' },
+];
+const BEKLEME_MANIPULASYON = [
+  'Kapının dışından ağır bir nefes ve sabırsız iki tıkırtı geldi. "Bekletme artık, ayaz kesiyor..."',
+  'Kapının ardından soğukkanlı bir fısıltı sızdı: "İçeridekiler seni korumayacak. Onlar da korkuyor."',
+  'Dışarıdaki sesi neredeyse sakinleşti: "Kervan gelmeyecek. Geçit üç gündür kapalı... yalnız biz varız."',
+  'Tahtanın ötesinden alçak bir fısıltı yükseldi: "Sadece bir dakika dinle. Senin hakkında bir şey biliyorum."',
+];
 let talimatGosterildi = false;
+
+function bilincaltiFlashOynat() {
+  if (azHareket() || !kapiModuAktif) return;
+  const el = $('gk-bilincalti');
+  if (!el) return;
+  const secim = BILINCALTI_SOZLER[Math.floor(Math.random() * BILINCALTI_SOZLER.length)];
+  el.textContent = secim;
+  el.classList.add('gorundu');
+  setTimeout(() => el.classList.remove('gorundu'), 520);
+}
 
 function talimatKartiGoster() {
   if (talimatGosterildi) return;
   talimatGosterildi = true;
   const el = $('gk-talimat-kart');
   if (!el) return;
+  const m3 = $('gk-talimat-madde3');
+  const orijinalM3 = '<b>Ocakta kimse kalmazsa</b> dışarıdaki seni tek bulur.';
+  if (m3) {
+    m3.classList.remove('bozuldu');
+    m3.innerHTML = orijinalM3;
+  }
   el.hidden = false;
-  if (sesAcik) ortamSessizlik(1200);
-  analogStatikCal(380, sesAcik);
+  if (sesAcik) ortamSessizlik(1400);
+  yanlisFrekansCal(sesAcik);
+  analogStatikCal(320, sesAcik);
+  let bozTimer = 0;
+  if (m3 && !azHareket()) {
+    bozTimer = setTimeout(() => {
+      if (el.hidden) return;
+      const geceNo = geceDagilim?.geceNo || 1;
+      m3.classList.add('bozuldu');
+      m3.textContent = TALIMAT_BOZUK[geceNo] || TALIMAT_BOZUK[1];
+      bantTakilmaCal(sesAcik);
+      analogStatikCal(190, sesAcik);
+    }, 1850);
+  }
   const kapat = () => {
     if (el.hidden) return;
     el.hidden = true;
     clearTimeout(t);
+    clearTimeout(bozTimer);
+    if (m3) {
+      m3.classList.remove('bozuldu');
+      m3.innerHTML = orijinalM3;
+    }
   };
-  const t = setTimeout(kapat, azHareket() ? 2200 : 3400);
+  const t = setTimeout(kapat, azHareket() ? 2200 : 3900);
   el.onclick = kapat;
 }
 
@@ -1205,11 +1255,14 @@ function cepDefterCiz() {
   }
   const arsivEl = $('gk-cep-arsiv');
   if (arsivEl) {
+    const aktifVakit = sonsuzDurum ? sonsuzDurum.vakit : (Number(oyun?.story?.variablesState?.['vakit']) || 1);
+    const acikVakalar = ARSIV_VAKALARI.filter((v) => aktifVakit >= v.vakit);
     arsivEl.innerHTML =
-      '<div class="gk-cep-arsiv-bas">Eski Hancı Arşiv Notu · Ayırt Etme Usulü</div>' +
-      '<p class="gk-cep-arsiv-satir">1. <b>Göz &amp; El:</b> Soğukta insan gözü sulanır, eli titrer; taklit edenin bakışı donar, lekesi yüzeyde şaşar.</p>' +
-      '<p class="gk-cep-arsiv-satir">2. <b>Nefes &amp; Gölge:</b> Ayazda nefes buğulanır, gölge kandili izler. Geciken veya ayrılan izden şüphelen.</p>' +
-      '<p class="gk-cep-arsiv-satir">3. <b>Söz &amp; Kâğıt:</b> İnsanın yalanı korkudan çıkar; taklitçinin kâğıdı ile han defteri uyuşmaz.</p>';
+      '<div class="gk-cep-arsiv-bas">Eski Hancı Arşiv Notu · Yüz Çalan Sınıfları</div>' +
+      '<p class="gk-cep-arsiv-satir"><b>Tip I (Kusurlu Benzer):</b> Gözbebeği ışığa daralmaz, nefes buğusu çıkmaz, leke yüzeyde şaşar.</p>' +
+      '<p class="gk-cep-arsiv-satir"><b>Tip II (Gölge Gecikmesi):</b> Kandil sallanınca gölge yarım nefes geç kıpırdar veya eşikten ayrılır.</p>' +
+      '<p class="gk-cep-arsiv-satir"><b>Tip III (Eksiksiz Kopya):</b> Yüzü ve sesi tutar ama kâğıdı, tarihi ya da tanığın sözü çelişir.</p>' +
+      acikVakalar.map((v) => `<div class="gk-cep-vaka"><span class="gk-cep-vaka-no">${v.no}</span><p class="gk-cep-arsiv-satir">${v.metin}</p></div>`).join('');
   }
   const notEl = $('gk-cep-notlar');
   notEl.innerHTML = cepNotlari.length
@@ -1279,8 +1332,8 @@ function beklemeKur(vakit, belgeVeri) {
     tur.append(p);
     if (icSesMetin) tur.append(icSesKutusu(icSesMetin));
     defter.append(tur);
+    sadeceSonTuruGoster(defter);
     ritimliYaz(p, metin, karakterTip || 'anlatici', bozukMu);
-    defter.scrollTop = defter.scrollHeight;
   };
 
   // Aşama 1 (14–18 sn; 3. gecede baskı daha erken başlar — kimliği bedava ele vermez)
@@ -1290,7 +1343,9 @@ function beklemeKur(vakit, belgeVeri) {
     kapiRitmiCal(belgeVeri.karakter, false, sesAcik);
     if (!beklemeNotuVakitler.has(vakit)) {
       beklemeNotuVakitler.add(vakit);
-      deftereEkle('Kapının dışından ağır bir nefes ve sabırsız iki tıkırtı geldi. "Bekletme artık, ayaz kesiyor..."', belgeVeri.karakter, false);
+      const replik = BEKLEME_MANIPULASYON[Math.min(BEKLEME_MANIPULASYON.length - 1, Math.max(0, vakit - 1))];
+      deftereEkle(replik, belgeVeri.karakter, false);
+      if (vakit >= 3 || mevcutMetanet <= 48) bilincaltiFlashOynat();
     }
     kapiBaskiGoster('Kapının ardındaki bekleyiş geriliyor.', false);
 
@@ -1368,12 +1423,15 @@ function metanetTetikle(tetikId, vakit) {
   p.textContent = sonuc.tetik.metin;
   tur.append(serit, p);
   defter.append(tur);
-  defter.scrollTop = defter.scrollHeight;
+  sadeceSonTuruGoster(defter);
   cepNotEkle(`${vakit}. Vakit (Metanet): ${sonuc.tetik.ad} (${sonuc.kayip > 0 ? `−${sonuc.kayip}` : '0'} metanet).`);
   if (sonuc.kayip > 0) {
     pixiOrnek?.korkuDarbesi(0.95, 220);
+    bantTakilmaCal(sesAcik);
     kalpAtisiCal(1.0, sesAcik);
     korkuGlitchOynat();
+    bilincaltiFlashOynat();
+    korkuSekansiOynat('EŞİK SENDROMU · METANET KAYBI', 'HİÇBİR YÜZ RİSKE DEĞMEZ.', false);
     haptik([25, 40, 25]);
   }
   korkuSeviyesiGuncelle();
