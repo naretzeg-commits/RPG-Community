@@ -145,10 +145,15 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, etiketEl, portreImgEl, az
       ctx.arc(px, py, p.r, 0, Math.PI * 2);
       ctx.fill();
     }
-    // Sinematik koyu vinyet + hafif kandil sıcaklığı
-    const g = ctx.createRadialGradient(w * 0.5, h * 0.5, h * 0.16, w * 0.5, h * 0.5, w * 0.68);
+    // Sinematik koyu vinyet + hafif analog 16mm film greni / soğuk scanline
+    ctx.fillStyle = 'rgba(255,244,225,0.032)';
+    const cizgiBas = Math.floor((t * 28) % 4);
+    for (let y = cizgiBas; y < h; y += 4) {
+      ctx.fillRect(0, y, w, 1);
+    }
+    const g = ctx.createRadialGradient(w * 0.5, h * 0.5, h * 0.14, w * 0.5, h * 0.5, w * 0.66);
     g.addColorStop(0, 'rgba(0,0,0,0)');
-    g.addColorStop(1, 'rgba(4,3,6,0.88)');
+    g.addColorStop(1, 'rgba(4,2,5,0.92)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
   }
@@ -212,14 +217,14 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, etiketEl, portreImgEl, az
       ctx.fillStyle = (profil.kor && mod === 'insan') ? '#d8d6ce' : (mod === 'taklit' ? '#232024' : profil.iris);
       ctx.fill();
 
-      // Göz bebeği: insanda ışık yaklaşınca daralır; taklitçide kuyu gibi sabit/büyük
+      // Göz bebeği: insanda ışık yaklaşınca daralır; taklitçide karanlık kuyu gibi ağır ağır büyür
       const alevYakinlik = 1 - Math.min(1, Math.abs(alevX - gx) / (w * 0.45));
       const bebekR = (profil.kor && mod === 'insan')
         ? irisR * 0.25
         : mod === 'insan'
           ? irisR * (0.48 - alevYakinlik * 0.22)
           : mod === 'taklit'
-            ? irisR * (0.72 + Math.sin(t * 1.6) * 0.04)
+            ? irisR * (0.76 + Math.min(0.14, t * 0.03) + Math.sin(t * 1.9) * 0.03)
             : irisR * 0.45;
 
       ctx.beginPath();

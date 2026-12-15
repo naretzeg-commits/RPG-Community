@@ -26,9 +26,9 @@ import {
 } from './gece-kapisi-kadro.js?v=1';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js';
-import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=1';
+import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=2';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars } from './oyun-sinema.js';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -53,6 +53,74 @@ const vizor = vizorDenetleyiciKur({
   azHareketFn: azHareket,
 });
 $('gk-vizor-kapat')?.addEventListener('click', () => vizor.durdur());
+
+function korkuSeviyesiGuncelle() {
+  const kapsam = document.querySelector('.gk-kapsam');
+  if (!kapsam) return;
+  const vakit = sonsuzDurum ? sonsuzDurum.vakit : (Number(oyun?.story?.variablesState?.['vakit']) || 1);
+  // Gizli kimlik bayrağına bağlı değil; yalnızca vakit ilerleyişi ve metanet durumuna göre gerilim artar.
+  const seviye = (mevcutMetanet <= 35 || vakit >= 4) ? '3' : (mevcutMetanet <= 52 || vakit >= 2) ? '2' : '1';
+  kapsam.dataset.korku = seviye;
+}
+
+function korkuGlitchOynat() {
+  if (azHareket()) return;
+  const sol = $('gk-sol');
+  if (!sol) return;
+  sol.classList.add('gk-glitch');
+  setTimeout(() => sol.classList.remove('gk-glitch'), 190);
+}
+
+function korkuSekansiOynat(ustMetin, anaMetin, kirilmaMi = false) {
+  if (kirilmaMi) kapiKirilmaCal(sesAcik);
+  else fisiltiCal(sesAcik);
+  kalpAtisiCal(1, sesAcik);
+  if (azHareket()) return;
+  const k = $('gk-korku-sekans');
+  if (!k) return;
+  $('gk-korku-sekans-ust').textContent = ustMetin;
+  $('gk-korku-sekans-bas').textContent = anaMetin;
+  k.hidden = false;
+  const kapat = () => { k.hidden = true; };
+  k.onclick = kapat;
+  setTimeout(kapat, 1650);
+}
+
+function adimRehberiGuncelle() {
+  const el = $('gk-adim-serit');
+  if (!el) return;
+  el.classList.remove('karar', 'risk');
+  if (nobetBittiBilgi || (!sonsuzDurum && oyun?.story && !oyun.story.canContinue && oyun.story.currentChoices.length === 0)) {
+    el.hidden = true;
+    return;
+  }
+  if (!aktifGecmis && !sonsuzDurum) {
+    el.hidden = false;
+    el.textContent = 'Başlangıç · Aşağıdan geçmişini seç ve ilk kapıya yaklaş.';
+    return;
+  }
+  if (bekleyenRisk) {
+    el.hidden = false;
+    el.classList.add('risk');
+    el.textContent = 'Riskli Tekrar · Karar ver: Yaklaş (0 dikkat) veya Vazgeç.';
+    return;
+  }
+  const dikkat = sonsuzDurum ? sonsuzDurum.dikkat : Number(oyun?.story?.variablesState?.['dikkat'] ?? 2);
+  const kapiAcik = !$('gk-delik-btn')?.hidden;
+  if (!kapiAcik) {
+    el.hidden = true;
+    return;
+  }
+  el.hidden = false;
+  if (dikkat >= 2) {
+    el.textContent = 'Adım 1/3 · Önce inceleme veya belge seç (2 hakkın var) ya da sol alttan ücretsiz Sorgula.';
+  } else if (dikkat === 1) {
+    el.textContent = 'Adım 2/3 · 1 dikkat kaldı — ikinci bir kanıtla doğrula veya sol alttan Sorgula.';
+  } else {
+    el.classList.add('karar');
+    el.textContent = 'Adım 3/3 · Karar zamanı: Alttaki Demir Sürgüyü sola (Kilitle) veya sağa (İçeri Al) çek.';
+  }
+}
 
 function konusmaDurumuAyarla(acik, karakter = 'anlatici') {
   const kap = $('gk-portre-kap');
@@ -579,10 +647,15 @@ function kandilSondurPlanla(vakit) {
       $('gk-kibrit-katman').hidden = false;
       if (sesAcik) ortamSessizlik(1800);
       kapiRitmiCal('zubeyde', false, sesAcik);
+      fisiltiCal(sesAcik);
+      kalpAtisiCal(0.85, sesAcik);
+      korkuGlitchOynat();
       haptik([30, 50, 30]);
       metanetTetikle('oda_ses', vakit);
     } else {
       foleyCal('gicirti', sesAcik, '../../../');
+      fisiltiCal(sesAcik);
+      korkuGlitchOynat();
       const defter = $('gk-defter');
       const tur = document.createElement('div');
       tur.className = 'gk-tur';
@@ -852,8 +925,11 @@ function metanetTetikle(tetikId, vakit) {
   cepNotEkle(`${vakit}. Vakit (Metanet): ${sonuc.tetik.ad} (${sonuc.kayip > 0 ? `−${sonuc.kayip}` : '0'} metanet).`);
   if (sonuc.kayip > 0) {
     pixiOrnek?.korkuDarbesi(0.95, 220);
+    kalpAtisiCal(1.0, sesAcik);
+    korkuGlitchOynat();
     haptik([25, 40, 25]);
   }
+  korkuSeviyesiGuncelle();
   nobetKaydet();
   return sonuc;
 }
@@ -915,6 +991,8 @@ function riskKutusunuCiz() {
     `</div>`;
   kutu.hidden = false;
   riskKilitUygula(true);
+  kalpAtisiCal(0.75, sesAcik);
+  adimRehberiGuncelle();
 
   kutu.querySelector('#gk-risk-vazgec').onclick = () => {
     if (zarKilidi) return;
@@ -1432,7 +1510,15 @@ function ocakIziCiz() {
   if (!alan || !vars) return;
   const vakit = Number(vars['vakit']) || 1;
   const iceridekiler = aktifZiyaretciler().filter((z) => Boolean(vars[`${z.key}_iceride`]));
-  if (!iceridekiler.length) { alan.hidden = true; return; }
+  if (!iceridekiler.length) {
+    if (vakit >= 2 && !$('gk-delik-btn')?.hidden) {
+      alan.hidden = false;
+      alan.innerHTML = '<span class="gk-ocak-tag bos-uyari">Ocak boş · Yalnız kalma!</span>';
+    } else {
+      alan.hidden = true;
+    }
+    return;
+  }
   const erkenTaklitVar = Boolean((vars['selim_iceride'] && vars['selim_taklit']) || (vars['zubeyde_iceride'] && vars['zubeyde_taklit']));
   alan.hidden = false;
   let kayipVar = false;
@@ -1557,6 +1643,9 @@ function delikAc(acik) {
         if (!btn.classList.contains('aktif')) return;
         kap.classList.add('gk-goz-dayadi');
         foleyCal('darbe', sesAcik, '../../../');
+        fisiltiCal(sesAcik);
+        kalpAtisiCal(0.95, sesAcik);
+        korkuGlitchOynat();
         if (sesAcik) ortamSessizlik(1200);
         pixiOrnek?.korkuDarbesi(1.3, 320);
         sinemaSars($('gk-sol'));
@@ -1705,6 +1794,8 @@ function diegeticHudCiz() {
   const hak = sonsuzDurum?.dikkat ?? oyun?.story?.variablesState?.['dikkat'] ?? 2;
   $('gk-kalan').textContent = 'Kalan dikkat ' + hak;
   if ($('gk-metanet')) $('gk-metanet').textContent = 'Metanet ' + mevcutMetanet;
+  korkuSeviyesiGuncelle();
+  adimRehberiGuncelle();
   if (sonsuzDurum) {
     const d = sonsuzDurum.dikkat;
     $('gk-mumlar').innerHTML = `<span style="color:#e4cfa6;font-weight:700;">${sonsuzDurum.vakit}. Vakit</span>`;
@@ -2076,7 +2167,7 @@ function surguKur(alSecim, kilitleSecim) {
 function sahneCiz(adim) {
   if (aktifYazici) { aktifYazici(); aktifYazici = null; }
   retroAkisDurdur();
-  document.querySelectorAll('.gk-gecmis-kart, .gk-kisa-ipucu').forEach((el) => el.remove());
+  document.querySelectorAll('.gk-gecmis-kart, .gk-kisa-ipucu, .gk-amac-kart').forEach((el) => el.remove());
   const defter = $('gk-defter');
   const secEl = $('gk-secimler');
   $('gk-surgu-alan').replaceChildren();
@@ -2281,11 +2372,15 @@ function sahneCiz(adim) {
       gListe.append(btn);
     }
     gecmisKart.append(gListe, hanciNot);
-    const kisaIpucu = document.createElement('p');
-    kisaIpucu.className = 'gk-kisa-ipucu';
-    kisaIpucu.textContent = 'Her kapıda 2 dikkat hakkın var. Delikten bakmak ücretsiz; zar atmadan da sürgüyü çekebilirsin.';
+    const amacKart = document.createElement('div');
+    amacKart.className = 'gk-amac-kart';
+    amacKart.innerHTML =
+      '<div class="gk-amac-bas">Bu Gece Amacın</div>' +
+      '<p class="gk-amac-satir"><b>1. Kimler geliyor:</b> Kapıya 4 yabancı gelecek — 2’si gerçek insan, 2’si insan kılığında taklitçi.</p>' +
+      '<p class="gk-amac-satir"><b>2. Hayatta kal:</b> En az 1 gerçek insanı içeri al (yalnız kalırsan dışarıdaki varlık içeri dalar!), tek bir taklitçiyi bile alma.</p>' +
+      '<p class="gk-amac-satir"><b>3. Nasıl oynanır:</b> Geçmişini seç → Delikten bak, incele/sorgula → Alttaki Demir Sürgü ile karar ver.</p>';
+    secEl.parentElement.insertBefore(amacKart, secEl);
     secEl.parentElement.insertBefore(gecmisKart, secEl);
-    secEl.parentElement.insertBefore(kisaIpucu, secEl);
   }
 
   defter.append(turEl);
@@ -2309,6 +2404,11 @@ function sahneCiz(adim) {
     if (kotuSonMu) {
       pixiOrnek?.korkuDarbesi(1.3, 320);
       sinemaSars($('gk-sol'));
+      if (sonBaslik === 'Boş Ocak') {
+        korkuSekansiOynat('OCAKTA KİMSE KALMADI', 'DIŞARIDAKİ VARLIK KAPIYI PARÇALADI', true);
+      } else if (sonBaslik === 'İçerideki Ses') {
+        korkuSekansiOynat('KAPI İÇERİDEN KİLİTLİ', 'İÇERİDEN SENİN SESİN YÜKSELDİ', false);
+      }
     }
     const kart = document.createElement('div');
     kart.className = 'gk-kimlik-kart';

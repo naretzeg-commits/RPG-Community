@@ -1221,6 +1221,120 @@ html, body {
   font: 400 13px/1.4 "Newsreader", Georgia, serif;
   color: #e4dac8;
 }
+
+/* Canlı adım rehberi & giriş amaç kartı (oyuncu her an ne yapacağını bilir) */
+.gk-adim-serit {
+  margin: 0 0 6px;
+  padding: 6px 9px;
+  border-radius: 3px;
+  border: 1px solid rgba(200,168,114,.38);
+  background: linear-gradient(90deg, rgba(36,27,18,.94), rgba(20,16,14,.92));
+  font: 600 11px/1.35 var(--font-mono, monospace);
+  color: #f4dfba;
+}
+.gk-adim-serit[hidden] { display: none; }
+.gk-adim-serit.karar {
+  border-color: rgba(143,168,139,.62);
+  background: linear-gradient(90deg, rgba(20,34,22,.94), rgba(14,18,16,.92));
+  color: #cde6c9;
+}
+.gk-adim-serit.risk {
+  border-color: rgba(194,85,85,.72);
+  background: linear-gradient(90deg, rgba(52,18,20,.95), rgba(22,12,14,.94));
+  color: #f7c0bb;
+}
+
+.gk-amac-kart {
+  margin-bottom: 8px;
+  padding: 9px 11px;
+  border-radius: 3px;
+  border: 1px solid rgba(194,85,85,.42);
+  background: linear-gradient(180deg, rgba(34,16,18,.88), rgba(16,12,14,.94));
+  display: grid;
+  gap: 5px;
+}
+.gk-amac-bas {
+  font: 700 10.5px/1.2 var(--font-mono, monospace);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #e89b96;
+}
+.gk-amac-satir {
+  margin: 0;
+  font: 400 12.5px/1.38 "Newsreader", Georgia, serif;
+  color: #ece1d2;
+}
+.gk-amac-satir b {
+  color: #f5d8a6;
+  font-weight: 600;
+}
+
+/* Korku atmosferi: vakit ilerledikçe ve metanet düştükçe daralan karanlık nabız + sübliminal glitch */
+.gk-kapsam[data-korku="2"] .gk-sol::after {
+  background: radial-gradient(circle at 50% 48%, transparent 28%, rgba(8,2,4,.84) 100%);
+}
+.gk-kapsam[data-korku="3"] .gk-sol::after {
+  background: radial-gradient(circle at 50% 48%, transparent 18%, rgba(24,3,6,.92) 100%);
+  animation: gk-korku-nabiz 2.2s ease-in-out infinite;
+}
+@keyframes gk-korku-nabiz {
+  0%, 100% { opacity: .88; }
+  45% { opacity: 1; }
+  55% { opacity: .94; }
+  70% { opacity: 1; }
+}
+.gk-sol.gk-glitch .gk-portre-kap img {
+  filter: contrast(1.65) saturate(.35) brightness(.85) !important;
+  transform: scale(1.06) translateX(-3px) !important;
+}
+.gk-sol.gk-glitch::after {
+  background: radial-gradient(circle at 50% 50%, rgba(160,20,24,.18) 0%, rgba(4,2,4,.94) 85%) !important;
+}
+.gk-ocak-tag.bos-uyari {
+  border-color: rgba(194,85,85,.65);
+  color: #f0a49e;
+  background: rgba(48,14,16,.88);
+}
+
+/* Tam ekran korku sekansı (Boş Ocak / İçerideki Ses kötü son darbesi) */
+.gk-korku-sekans {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 50%, rgba(56,10,12,.94) 0%, #050304 75%);
+  animation: gkKarartmaIn .12s ease both;
+  cursor: pointer;
+}
+.gk-korku-sekans[hidden] { display: none; }
+.gk-korku-sekans__ust {
+  font: 700 11px/1.2 var(--font-mono, monospace);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #d87470;
+}
+.gk-korku-sekans__bas {
+  font: 600 clamp(24px, 4.6vw, 40px)/1.18 "Newsreader", Georgia, serif;
+  letter-spacing: .06em;
+  color: #f6e6dc;
+  text-shadow: 0 0 24px rgba(196,42,46,.65);
+  animation: gk-korku-titreme .18s linear infinite;
+}
+@keyframes gk-korku-titreme {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-1.5px, 1px); }
+  50% { transform: translate(1.5px, -1px); }
+  75% { transform: translate(-1px, -1px); }
+  100% { transform: translate(1px, 1px); }
+}
+html.az-hareket .gk-korku-sekans__bas,
+html.az-hareket .gk-kapsam[data-korku="3"] .gk-sol::after { animation: none !important; }
 .gk-tur.retro-gizli { display: none; }
 .gk-diyalog-alt {
   display: flex;

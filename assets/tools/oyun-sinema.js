@@ -599,3 +599,87 @@ export function sinemaModuBagla({ cerceve, buton, baslikAl, sesDurumAl, ortamTur
     kapat() { ayarla(false); },
   };
 }
+
+// Prosedürel korku sesleri: ağır kalp atışı, kapı arkası fısıltı ve kapı kırılma darbesi.
+export function kalpAtisiCal(yogunluk = 0.7, acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.02;
+  const vol = Math.max(0.04, Math.min(0.16, 0.12 * yogunluk));
+  [[0, 62, 34, 0.14], [0.22, 52, 28, 0.16]].forEach(([dt, f1, f2, dur]) => {
+    try {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f1, t0 + dt);
+      o.frequency.exponentialRampToValueAtTime(f2, t0 + dt + dur);
+      g.gain.setValueAtTime(0.0001, t0 + dt);
+      g.gain.linearRampToValueAtTime(vol, t0 + dt + 0.018);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + dur);
+      o.connect(g).connect(ctx.destination);
+      o.start(t0 + dt);
+      o.stop(t0 + dt + dur + 0.02);
+    } catch {}
+  });
+}
+
+export function fisiltiCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.02;
+  try {
+    const src = ctx.createBufferSource();
+    src.buffer = kahveGurultuTamponu(ctx, 1.35);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(640, t0);
+    flt.frequency.linearRampToValueAtTime(1420, t0 + 0.55);
+    flt.frequency.linearRampToValueAtTime(520, t0 + 1.25);
+    flt.Q.value = 6.5;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.06, t0 + 0.25);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.3);
+    src.connect(flt).connect(g).connect(ctx.destination);
+    src.start(t0);
+    src.stop(t0 + 1.34);
+  } catch {}
+}
+
+export function kapiKirilmaCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.02;
+  try {
+    // Derin bas darbesi
+    const o = ctx.createOscillator();
+    const og = ctx.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(95, t0);
+    o.frequency.exponentialRampToValueAtTime(24, t0 + 0.52);
+    og.gain.setValueAtTime(0.0001, t0);
+    og.gain.linearRampToValueAtTime(0.18, t0 + 0.012);
+    og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
+    o.connect(og).connect(ctx.destination);
+    o.start(t0);
+    o.stop(t0 + 0.58);
+    // Ahşap parçalanma çatırtısı
+    const src = ctx.createBufferSource();
+    src.buffer = kahveGurultuTamponu(ctx, 0.72);
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(780, t0);
+    flt.frequency.exponentialRampToValueAtTime(210, t0 + 0.65);
+    flt.Q.value = 1.6;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.16, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.7);
+    src.connect(flt).connect(g).connect(ctx.destination);
+    src.start(t0);
+    src.stop(t0 + 0.72);
+  } catch {}
+}
