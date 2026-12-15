@@ -712,8 +712,9 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
     Doğru gözlemlerle insanları içeri aldın, taklitçileri eşikte tuttun.
   - taklitci_sayisi == 0 and insan_sayisi == 0:
     #SON:Boş Ocak
-    Gün doğdu. Hayattasın. Hanın içinde yalnızca senin nefesin var.
-    Kapıyı açtığında karda donmuş insan izleri görüyorsun — ve onların çok ötesinde, güneşe rağmen erimeyen uzun gölgeler. Hayatta kaldın, ama bedelini dışarıdakiler ödedi.
+    #FOLEY:darbe
+    Hiç kimseye kapıyı açmadın. Ocak başında yalnızca senin nefesin var — ve dışarıdaki uzun gölgeler bunu anladı.
+    Pencere kepenkleri tek bir ağır darbeyle içeri savruldu; demir sürgü menteşesinden koptu. Hanın içinde seni koruyacak, sırtını verecek tek bir insan kalmamıştı. Karanlık eşikten içeri daldığında şafağı göremedin.
   - taklitci_sayisi == 1 and bekir_iceride and not bekir_taklit and not (yusuf_iceride and yusuf_taklit) and not (hanci_iceride and hanci_taklit):
     #SON:Kanlı Eşik
     Geceyarısını az geçe tek bir silah sesi duvarları sarstı. Şafakta {kapi3_kim == "kenan": Ulak Kenan | Avcı Bekir} omzunu tutarak ocağın başında oturuyor; köşedeki masada ise yalnızca ıslak bir kül yığını var.

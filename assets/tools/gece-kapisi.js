@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=7';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=8';
 import {
   GECMISLER,
   BECERI_ADLARI,
@@ -764,7 +764,7 @@ function cepDefterCiz() {
   if (!Array.isArray(acilanlar)) acilanlar = [];
   const tumSonlar = [
     { ad: 'Şafak Tanığı', ipucu: 'Yalnızca insanları içeri al' },
-    { ad: 'Boş Ocak', ipucu: 'Kimseye güvenme' },
+    { ad: 'Boş Ocak', ipucu: 'Yalnız kal — dışarıdaki varlık içeri dalar' },
     { ad: 'Kanlı Eşik', ipucu: 'Bir taklitçi ve gerçek avcı' },
     { ad: 'İçerideki Ses', ipucu: 'Yanlış kapıyı aç' },
     { ad: 'Geçidin Yeni Hancısı', ipucu: '2. Geceyi kusursuz bitir' },
@@ -2294,6 +2294,8 @@ function sahneCiz(adim) {
   ocakIziCiz();
 
   if (adim.bitti) {
+    defter.classList.add('safak-mod');
+    if (sonBaslik) $('gk-baslik').textContent = `Şafak · ${sonBaslik}`;
     if ($('gk-grup-incele')) $('gk-grup-incele').hidden = true;
     if ($('gk-grup-sorgu')) $('gk-grup-sorgu').hidden = true;
     belgeAlaniCiz(vakit, false);
@@ -2303,6 +2305,11 @@ function sahneCiz(adim) {
     const toplamSon = sonKaydet(sonBaslik);
     geceHafizaKaydet();
     const vars = oyun?.story?.variablesState;
+    const kotuSonMu = sonBaslik === 'İçerideki Ses' || sonBaslik === 'Boş Ocak' || sonBaslik === 'Nöbeti devret';
+    if (kotuSonMu) {
+      pixiOrnek?.korkuDarbesi(1.3, 320);
+      sinemaSars($('gk-sol'));
+    }
     const kart = document.createElement('div');
     kart.className = 'gk-kimlik-kart';
     kart.innerHTML = `<div class="gk-kimlik-bas"><span>Bu Gecenin Gerçek Kimlikleri</span><span>Keşfedilen Sonlar: ${toplamSon} / 5</span></div>`;
@@ -2335,7 +2342,25 @@ function sahneCiz(adim) {
     }
     kart.append(liste);
     turEl.append(kart);
-    defter.scrollTop = defter.scrollHeight;
+    defter.scrollTop = 0;
+
+    // Sağ panelin en üstüne net sonuç özeti kartı (asla kesilmez)
+    const ozetKart = document.createElement('div');
+    ozetKart.className = `gk-son-ozet ${kotuSonMu ? 'kotu' : 'iyi'}`;
+    const durumEtiket = sonBaslik === 'Boş Ocak'
+      ? 'YENİLGİ · BOŞ OCAK'
+      : sonBaslik === 'İçerideki Ses'
+        ? 'YENİLGİ · İÇERİDEKİ SES'
+        : `ZAFER · ${sonBaslik || 'ŞAFAK'}`;
+    const ozetMetin = sonBaslik === 'Boş Ocak'
+      ? 'Kimseyi içeri almadığın için evde yalnız kaldın — dışarıdaki varlık bunu fark edip kapıyı parçalayarak içeri daldı.'
+      : sonBaslik === 'İçerideki Ses'
+        ? 'İçeri aldığın bir taklitçi gece boyunca hanı içeriden ele geçirdi.'
+        : sonBaslik === 'Kanlı Eşik'
+          ? 'İçerideki silahlı yolcu taklitçiyi durdurdu, şafağa sağ ulaştın.'
+          : 'Taklitçileri dışarıda tutup insanları kurtararak şafağı gördün.';
+    ozetKart.innerHTML = `<div class="gk-son-ozet-bas">${durumEtiket}</div><p class="gk-son-ozet-alt">${ozetMetin}</p>`;
+    secEl.append(ozetKart);
 
     const aksiyon = document.createElement('div');
     aksiyon.className = 'gk-son-aksiyonlar';
@@ -2367,6 +2392,7 @@ function sahneCiz(adim) {
     aksiyon.append(pngBtn);
     secEl.append(aksiyon);
   } else {
+    defter.classList.remove('safak-mod');
     secimleriListele(adim, vakit);
     if (girisEkraniMi && !aktifGecmis) {
       for (const sb of $('gk-secimler').querySelectorAll('button.gk-sec')) {

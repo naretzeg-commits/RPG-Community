@@ -1176,6 +1176,51 @@ html, body {
   cursor: default;
   border-style: dashed;
 }
+
+/* Şafak ekranı: üstteki SON rozeti ve tüm ziyaretçiler kesilmeden görünür */
+.gk-diyalog-kutu .gk-defter.safak-mod {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200,168,114,.38) transparent;
+}
+.gk-diyalog-kutu .gk-defter.safak-mod::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+}
+.gk-diyalog-kutu .gk-defter.safak-mod::-webkit-scrollbar-thumb {
+  background: rgba(200,168,114,.38);
+  border-radius: 3px;
+}
+.gk-son-ozet {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(200,168,114,.42);
+  background: rgba(24,18,16,.92);
+  display: grid;
+  gap: 4px;
+}
+.gk-son-ozet.kotu {
+  border-color: rgba(194,85,85,.65);
+  background: rgba(46,16,18,.92);
+}
+.gk-son-ozet.iyi {
+  border-color: rgba(143,168,139,.62);
+  background: rgba(18,32,20,.92);
+}
+.gk-son-ozet-bas {
+  font: 700 12px/1.2 var(--font-mono, monospace);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #f3d9a8;
+}
+.gk-son-ozet.kotu .gk-son-ozet-bas { color: #f09c98; }
+.gk-son-ozet.iyi .gk-son-ozet-bas { color: #b7d8b3; }
+.gk-son-ozet-alt {
+  margin: 0;
+  font: 400 13px/1.4 "Newsreader", Georgia, serif;
+  color: #e4dac8;
+}
 .gk-tur.retro-gizli { display: none; }
 .gk-diyalog-alt {
   display: flex;
