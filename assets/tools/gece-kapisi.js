@@ -529,6 +529,7 @@ let donukBakisTimer = 0;
 let desyncSusTimer = 0;
 let subliminalTimer = 0;
 let subliminalGeriTimer = 0;
+let baskiGeriDonTimer = 0;
 
 function retroAkisDurdur() {
   clearTimeout(retroOtoTimer);
@@ -1349,6 +1350,8 @@ function beklemeDurdur() {
   subliminalTimer = 0;
   clearTimeout(subliminalGeriTimer);
   subliminalGeriTimer = 0;
+  clearTimeout(baskiGeriDonTimer);
+  baskiGeriDonTimer = 0;
   $('gk-portre-kap')?.classList.remove('gk-donuk-bakis');
   kapiBaskiGoster('');
 }
@@ -1390,15 +1393,28 @@ function beklemeKur(vakit, belgeVeri) {
   const deftereEkle = (metin, karakterTip, bozukMu = false, icSesMetin = '') => {
     const defter = $('gk-defter');
     if (!defter) return;
+    clearTimeout(baskiGeriDonTimer);
+    baskiGeriDonTimer = 0;
+    const oncekiTur = Array.from(defter.children).filter((el) => !el.hidden && !el.dataset.geciciBaski).at(-1) || null;
     const tur = document.createElement('div');
     tur.className = 'gk-tur';
+    tur.dataset.geciciBaski = '1';
     const p = document.createElement('p');
     if (karakterTip) p.className = `tip-${karakterTip}`;
     tur.append(p);
     if (icSesMetin) tur.append(icSesKutusu(icSesMetin));
     defter.append(tur);
     sadeceSonTuruGoster(defter);
-    ritimliYaz(p, metin, karakterTip || 'anlatici', bozukMu);
+    ritimliYaz(p, metin, karakterTip || 'anlatici', bozukMu, () => {
+      if (!oncekiTur || !oncekiTur.isConnected) return;
+      baskiGeriDonTimer = setTimeout(() => {
+        baskiGeriDonTimer = 0;
+        if (defter.lastElementChild === tur && oncekiTur.isConnected) {
+          tur.remove();
+          oncekiTur.hidden = false;
+        }
+      }, 3200);
+    });
   };
 
   // Aşama 1 (14–18 sn; 3. gecede baskı daha erken başlar — kimliği bedava ele vermez)
@@ -3131,22 +3147,15 @@ function surguKur(alSecim, kilitleSecim) {
   baskiEl.setAttribute('aria-live', 'polite');
   baskiEl.hidden = true;
   const kutu = document.createElement('div');
-  kutu.className = 'gk-surgu-kutu';
+  kutu.className = 'gk-surgu-kutu gk-karar-diyalog';
   kutu.innerHTML = `
-    <div class="gk-surgu-ust">
-      <button type="button" class="gk-surgu-sol">← Kapıyı Kilitle</button>
-      <span style="color:#9d907e;">Demir Sürgüyü Kaydır</span>
-      <button type="button" class="gk-surgu-sag">İçeri Al →</button>
-    </div>
-    <div class="gk-surgu-ray" role="slider" tabindex="0" aria-label="Demir sürgü: sola kilitle, sağa içeri al" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
-      <span class="gk-surgu-kol">⊞ SÜRGÜ</span>
-    </div>`;
+    <button type="button" class="gk-karar-satir gk-karar-al">“İçeri gir. Ocağın başına geç.”</button>
+    <button type="button" class="gk-karar-satir gk-karar-kilitle">“Sana kapıyı açmıyorum. Uzaklaş.”</button>`;
   alan.append(baskiEl, kutu);
 
-  const ray = kutu.querySelector('.gk-surgu-ray');
-  const kol = kutu.querySelector('.gk-surgu-kol');
-  const sec = (secim) => {
+  const sec = (secim, alMi) => {
     if (zarKilidi || bekleyenRisk) return;
+    surguSesiCal(alMi ? 0.85 : -0.85, sesAcik);
     zarKatmaniKapat();
     odakSifirla();
     const sonraki = oyun.sec(secim.index);
@@ -3157,44 +3166,8 @@ function surguKur(alSecim, kilitleSecim) {
     }
     sahneCiz(sonraki);
   };
-  kutu.querySelector('.gk-surgu-sol').onclick = () => sec(kilitleSecim);
-  kutu.querySelector('.gk-surgu-sag').onclick = () => sec(alSecim);
-
-  let tutuldu = false, basX = 0, oran = 0;
-  const guncelle = (o) => {
-    const eski = oran;
-    oran = Math.max(-1, Math.min(1, o));
-    kol.style.left = `${50 + oran * 32}%`;
-    kol.textContent = oran < -0.55 ? '← KİLİTLE' : oran > 0.55 ? 'İÇERİ AL →' : '⊞ SÜRGÜ';
-    kol.classList.toggle('esik-kilit', oran <= -0.65);
-    kol.classList.toggle('esik-ac', oran >= 0.65);
-    if (Math.abs(oran - eski) > 0.04) surguSesiCal(oran, sesAcik);
-  };
-  ray.addEventListener('pointerdown', (e) => {
-    tutuldu = true;
-    basX = e.clientX;
-    kol.classList.add('surukleniyor');
-    ray.setPointerCapture(e.pointerId);
-  });
-  ray.addEventListener('pointermove', (e) => {
-    if (!tutuldu) return;
-    const w = Math.max(120, ray.clientWidth * 0.42);
-    guncelle((e.clientX - basX) / w);
-  });
-  const birak = () => {
-    if (!tutuldu) return;
-    tutuldu = false;
-    kol.classList.remove('surukleniyor');
-    if (oran <= -0.68) sec(kilitleSecim);
-    else if (oran >= 0.68) sec(alSecim);
-    else guncelle(0);
-  };
-  ray.addEventListener('pointerup', birak);
-  ray.addEventListener('pointercancel', birak);
-  ray.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); sec(kilitleSecim); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); sec(alSecim); }
-  });
+  kutu.querySelector('.gk-karar-al').onclick = () => sec(alSecim, true);
+  kutu.querySelector('.gk-karar-kilitle').onclick = () => sec(kilitleSecim, false);
 }
 
 function sahneCiz(adim) {
@@ -4017,36 +3990,13 @@ function sonsuzTurAc() {
   const alan = $('gk-surgu-alan');
   alan.replaceChildren();
   const kutu = document.createElement('div');
-  kutu.className = 'gk-surgu-kutu';
+  kutu.className = 'gk-surgu-kutu gk-karar-diyalog';
   kutu.innerHTML = `
-    <div class="gk-surgu-ust">
-      <button type="button" class="gk-surgu-sol">← Kapıyı Kilitle</button>
-      <span style="color:#9d907e;">Demir Sürgüyü Kaydır</span>
-      <button type="button" class="gk-surgu-sag">İçeri Al →</button>
-    </div>
-    <div class="gk-surgu-ray" role="slider" tabindex="0" aria-label="Demir sürgü">
-      <span class="gk-surgu-kol">⊞ SÜRGÜ</span>
-    </div>`;
+    <button type="button" class="gk-karar-satir gk-karar-al">“İçeri gir. Ocağın başına geç.”</button>
+    <button type="button" class="gk-karar-satir gk-karar-kilitle">“Sana kapıyı açmıyorum. Uzaklaş.”</button>`;
   alan.append(kutu);
-  kutu.querySelector('.gk-surgu-sol').onclick = () => kararVer(false);
-  kutu.querySelector('.gk-surgu-sag').onclick = () => kararVer(true);
-  const ray = kutu.querySelector('.gk-surgu-ray');
-  const kol = kutu.querySelector('.gk-surgu-kol');
-  let tutuldu = false, basX = 0, oran = 0;
-  const guncelle = (o) => {
-    const eski = oran;
-    oran = Math.max(-1, Math.min(1, o));
-    kol.style.left = `${50 + oran * 32}%`;
-    kol.textContent = oran < -0.55 ? '← KİLİTLE' : oran > 0.55 ? 'İÇERİ AL →' : '⊞ SÜRGÜ';
-    kol.classList.toggle('esik-kilit', oran <= -0.65);
-    kol.classList.toggle('esik-ac', oran >= 0.65);
-    if (Math.abs(oran - eski) > 0.04) surguSesiCal(oran, sesAcik);
-  };
-  ray.addEventListener('pointerdown', (e) => { tutuldu = true; basX = e.clientX; kol.classList.add('surukleniyor'); ray.setPointerCapture(e.pointerId); });
-  ray.addEventListener('pointermove', (e) => { if (tutuldu) guncelle((e.clientX - basX) / Math.max(120, ray.clientWidth * 0.42)); });
-  const birak = () => { if (!tutuldu) return; tutuldu = false; kol.classList.remove('surukleniyor'); if (oran <= -0.68) kararVer(false); else if (oran >= 0.68) kararVer(true); else guncelle(0); };
-  ray.addEventListener('pointerup', birak);
-  ray.addEventListener('pointercancel', birak);
+  kutu.querySelector('.gk-karar-al').onclick = () => { surguSesiCal(0.85, sesAcik); kararVer(true); };
+  kutu.querySelector('.gk-karar-kilitle').onclick = () => { surguSesiCal(-0.85, sesAcik); kararVer(false); };
 }
 
 function sonsuzBitir(sebep) {
