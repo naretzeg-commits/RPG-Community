@@ -67,7 +67,7 @@ function korkuSeviyesiGuncelle() {
   // Gizli kimlik bayrağına bağlı değil; yalnızca vakit ilerleyişi ve metanet durumuna göre gerilim artar.
   const seviye = (mevcutMetanet <= 35 || vakit >= 4) ? '3' : (mevcutMetanet <= 52 || vakit >= 2) ? '2' : '1';
   kapsam.dataset.korku = seviye;
-  const basMetanet = seciliGecmis?.beceriler?.metanet || 65;
+  const basMetanet = aktifGecmis?.beceriler?.metanet || 65;
   const kayipMetanet = Math.max(0, basMetanet - mevcutMetanet);
   const vakitBaski = Math.min(0.68, Math.max(0, vakit - 1) * 0.17);
   const metanetBaski = Math.min(0.85, kayipMetanet * 0.045);
