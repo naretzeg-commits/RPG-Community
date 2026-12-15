@@ -1776,6 +1776,13 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   font-size: 13.5px;
   line-height: 1.35;
 }
+.gk-sohbet-bitti {
+  margin: 0;
+  padding: 8px 10px;
+  color: #a99b84;
+  font: italic 12.5px/1.38 "Newsreader", Georgia, serif;
+  border-left: 2px solid rgba(200,168,114,.25);
+}
 #gk-sekme-konus .gk-capraz-btn {
   padding: 9px 12px;
   font-size: 11.5px;
@@ -2734,7 +2741,6 @@ html.az-hareket #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-yaklas
   object-position: 50% 100%;
   -webkit-mask-image: none;
   mask-image: none;
-  image-rendering: pixelated;
   filter: drop-shadow(0 12px 24px rgba(0,0,0,.88));
 }
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout.gk-aralik-kapali img {

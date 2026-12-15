@@ -1650,14 +1650,35 @@ function sohbetAlaniCiz(vakit, goster) {
   }
   liste.replaceChildren();
   const sustu = konusmaKesildi.has(vakit);
-  for (const s of sorular) {
+  if (sustu) {
+    const not = document.createElement('p');
+    not.className = 'gk-sohbet-bitti';
+    not.textContent = 'Karşındaki ağzını kapattı — artık cevap vermiyor.';
+    liste.append(not);
+    return;
+  }
+
+  // Aşamalı RPG diyaloğu: anket listesi yerine önce tek giriş sorusu, sonra cevaba göre dallanan takip seçenekleri
+  const ilkAnahtar = `${vakit}:${sorular[0].id}`;
+  const ilkSoruldu = sorulmusSohbetler.has(ilkAnahtar);
+  const gorunenler = !ilkSoruldu
+    ? [sorular[0]]
+    : sorular.slice(1).filter((s) => !sorulmusSohbetler.has(`${vakit}:${s.id}`));
+
+  if (!gorunenler.length) {
+    const not = document.createElement('p');
+    not.className = 'gk-sohbet-bitti';
+    not.textContent = 'Söyleyeceklerini dinledin — şimdi incele, belgesine bak ya da sürgüyü çek.';
+    liste.append(not);
+    return;
+  }
+
+  for (const s of gorunenler) {
     const anahtar = `${vakit}:${s.id}`;
-    const soruldu = sorulmusSohbetler.has(anahtar);
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'gk-sohbet-btn';
-    b.disabled = soruldu || sustu;
-    b.textContent = soruldu ? `✓ ${s.soru}` : s.soru;
+    b.textContent = s.soru;
     b.onclick = (e) => {
       e.stopPropagation();
       if (zarKilidi || bekleyenRisk || sorulmusSohbetler.has(anahtar) || konusmaKesildi.has(vakit)) return;
