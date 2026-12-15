@@ -177,95 +177,192 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, etiketEl, portreImgEl, az
   }
 
   function gozSahnesiCiz(ctx, w, h, t, profil, mod) {
-    const camX = Math.sin(t * 1.1) * 5;
-    const camY = Math.cos(t * 0.85) * 3.5;
-    arkaPortreCiz(ctx, w, h, 2.05, profil.gozOdakY, camX, camY, mod === 'belirsiz' ? 0.76 : 0.52);
+    const camX = Math.sin(t * 1.1) * 4;
+    const camY = Math.cos(t * 0.85) * 3;
+    // Zifiri karanlık arka plan + hafif portre gölgesi (helder23 / Mandela göz çukuru atmosferi)
+    arkaPortreCiz(ctx, w, h, 2.15, profil.gozOdakY, camX, camY, mod === 'belirsiz' ? 0.90 : 0.78);
 
-    // Kandil alevi soldan sağa yavaşça gezinir
-    const alevX = w * (0.5 + Math.sin(t * 1.15) * 0.34);
-    const alevY = h * (0.46 + Math.cos(t * 0.9) * 0.12);
-    const isik = ctx.createRadialGradient(alevX, alevY, 4, alevX, alevY, w * 0.45);
-    isik.addColorStop(0, 'rgba(255,212,138,0.28)');
-    isik.addColorStop(1, 'rgba(255,160,70,0)');
+    // Oyuncunun kandil ışığı (fare/dokunma varsa onu izler, yoksa yavaşça gezinir)
+    const alevX = w * (fareAktif ? anlikIx : (0.5 + Math.sin(t * 1.05) * 0.32));
+    const alevY = h * (fareAktif ? anlikIy : (0.46 + Math.cos(t * 0.85) * 0.12));
+    const isik = ctx.createRadialGradient(alevX, alevY, 4, alevX, alevY, w * 0.42);
+    isik.addColorStop(0, 'rgba(246,214,158,0.22)');
+    isik.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = isik;
     ctx.fillRect(0, 0, w, h);
 
-    // Makro göz merceği (iki gözün yakın çekimi)
-    const cx = w * 0.5 + camX * 0.4;
-    const cy = h * 0.5 + camY * 0.4;
-    const gozW = Math.min(w * 0.30, 155);
-    const gozH = gozW * 0.46;
-    const ara = gozW * 1.18;
+    const cx = w * 0.5 + camX * 0.35;
+    const cy = h * 0.5 + camY * 0.35;
+    const gozW = Math.min(w * 0.32, 168);
+    const gozH = gozW * 0.48;
+    const ara = gozW * 1.22;
 
-    // İnsan: organik kırpma; taklitçi: hiç kırpmaz
+    // İnsan: organik kırpma; taklitçi: hiç kırpmaz, ara sıra mikro seğirme yapar
     const kirpFaz = (t * 0.34) % 1;
     const kirpma = mod === 'insan' && kirpFaz > 0.91
       ? Math.sin(((kirpFaz - 0.91) / 0.09) * Math.PI)
       : 0;
-    const acikH = gozH * (1 - kirpma * 0.92);
+    const segirme = (mod === 'taklit' && ((t * 1.7) % 4.3) > 4.18) ? (Math.sin(t * 90) * 3.5) : 0;
+    const acikH = gozH * (1 - kirpma * 0.94);
 
     for (const yon of [-1, 1]) {
       const gx = cx + yon * ara * 0.52;
       const gy = cy;
+
+      // Derin göz çukuru gölgesi
+      const cukur = ctx.createRadialGradient(gx, gy, gozW * 0.18, gx, gy, gozW * 0.78);
+      cukur.addColorStop(0, 'rgba(4,3,4,0.88)');
+      cukur.addColorStop(0.65, 'rgba(8,6,7,0.62)');
+      cukur.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = cukur;
+      ctx.beginPath();
+      ctx.ellipse(gx, gy + 4, gozW * 0.76, gozH * 1.45, 0, 0, Math.PI * 2);
+      ctx.fill();
+
       ctx.save();
       ctx.beginPath();
-      ctx.moveTo(gx - gozW * 0.5, gy);
-      ctx.quadraticCurveTo(gx, gy - acikH, gx + gozW * 0.5, gy);
-      ctx.quadraticCurveTo(gx, gy + acikH, gx - gozW * 0.5, gy);
+      ctx.moveTo(gx - gozW * 0.52, gy);
+      ctx.quadraticCurveTo(gx, gy - acikH * 1.06, gx + gozW * 0.52, gy);
+      ctx.quadraticCurveTo(gx, gy + acikH * 0.98, gx - gozW * 0.52, gy);
       ctx.closePath();
       ctx.clip();
 
-      // Göz akı (insanda rüzgârdan hafif kızarık, taklitçide donuk soluk)
-      ctx.fillStyle = mod === 'insan' ? '#dfd0c8' : (mod === 'taklit' ? '#cfd4d8' : '#8a827a');
+      // 3D küre gölgeli sklera (göz akı)
+      const skleraG = ctx.createRadialGradient(gx, gy - gozH * 0.1, gozW * 0.08, gx, gy, gozW * 0.58);
+      if (mod === 'insan') {
+        skleraG.addColorStop(0, '#ebe0d6');
+        skleraG.addColorStop(0.68, '#cbb5aa');
+        skleraG.addColorStop(1, '#583834');
+      } else if (mod === 'taklit') {
+        skleraG.addColorStop(0, '#dfe2e0');
+        skleraG.addColorStop(0.65, '#9ea4a2');
+        skleraG.addColorStop(1, '#262426');
+      } else {
+        skleraG.addColorStop(0, '#968d85');
+        skleraG.addColorStop(1, '#2a2422');
+      }
+      ctx.fillStyle = skleraG;
       ctx.fillRect(gx - gozW, gy - gozH, gozW * 2, gozH * 2);
 
-      // Bakış yönü: insan alevden hafifçe göz kaçırır; derviş taklitçide kandili takip eder
+      // Köşelerden içe doğru organik kılcal damarlar
+      ctx.strokeStyle = mod === 'insan' ? 'rgba(156,42,38,0.34)' : 'rgba(62,36,40,0.42)';
+      ctx.lineWidth = 0.9;
+      for (const kose of [-1, 1]) {
+        for (let d = 0; d < 4; d++) {
+          const sx = gx + kose * gozW * 0.48;
+          const sy = gy + (d - 1.5) * (gozH * 0.24);
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.quadraticCurveTo(
+            sx - kose * gozW * 0.14,
+            sy + Math.sin(d * 2.1 + yon) * 5,
+            sx - kose * gozW * 0.24,
+            sy + (d - 1.5) * 3,
+          );
+          ctx.stroke();
+        }
+      }
+
+      // Bakış yönü: insan alevden hafifçe göz kaçırır; taklitçi buz gibi farenin/kandilin üstüne kilitlenir!
       let bakX = 0;
       let bakY = 0;
       if (mod === 'insan' && !profil.kor) {
-        bakX = -Math.sin(t * 1.15) * 6;
-        bakY = Math.sin(t * 2.1) * 2;
-      } else if (mod === 'taklit' && profil.kor) {
-        bakX = Math.sin(t * 1.15) * 12;
+        bakX = -((alevX - gx) / w) * 14;
+        bakY = Math.sin(t * 2.1) * 1.8;
+      } else if (mod === 'taklit') {
+        bakX = Math.max(-14, Math.min(14, ((alevX - gx) / w) * 28)) + segirme;
+        bakY = Math.max(-6, Math.min(6, ((alevY - gy) / h) * 16));
       }
 
-      const irisR = gozH * 0.62;
+      const ix = gx + bakX;
+      const iy = gy + bakY;
+      const irisR = gozH * 0.64;
+
+      // Dış limbal halka + lifli iris
+      const irisG = ctx.createRadialGradient(ix, iy, irisR * 0.25, ix, iy, irisR);
+      if (profil.kor && mod === 'insan') {
+        irisG.addColorStop(0, '#dcdad2');
+        irisG.addColorStop(0.8, '#b5b2a8');
+        irisG.addColorStop(1, '#585650');
+      } else if (mod === 'taklit') {
+        irisG.addColorStop(0, '#141216');
+        irisG.addColorStop(0.75, '#2b262a');
+        irisG.addColorStop(1, '#080709');
+      } else {
+        irisG.addColorStop(0, profil.iris);
+        irisG.addColorStop(0.78, '#2b1e16');
+        irisG.addColorStop(1, '#0d0908');
+      }
       ctx.beginPath();
-      ctx.arc(gx + bakX, gy + bakY, irisR, 0, Math.PI * 2);
-      ctx.fillStyle = (profil.kor && mod === 'insan') ? '#d8d6ce' : (mod === 'taklit' ? '#232024' : profil.iris);
+      ctx.arc(ix, iy, irisR, 0, Math.PI * 2);
+      ctx.fillStyle = irisG;
       ctx.fill();
 
-      // Göz bebeği: insanda ışık yaklaşınca daralır; taklitçide karanlık kuyu gibi ağır ağır büyür
-      const alevYakinlik = 1 - Math.min(1, Math.abs(alevX - gx) / (w * 0.45));
+      // Radyal iris lifleri
+      ctx.strokeStyle = mod === 'taklit' ? 'rgba(190,198,205,0.14)' : 'rgba(244,218,176,0.22)';
+      ctx.lineWidth = 0.8;
+      for (let f = 0; f < 28; f++) {
+        const a = (f / 28) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(ix + Math.cos(a) * irisR * 0.36, iy + Math.sin(a) * irisR * 0.36);
+        ctx.lineTo(ix + Math.cos(a) * irisR * 0.94, iy + Math.sin(a) * irisR * 0.94);
+        ctx.stroke();
+      }
+
+      // Göz bebeği: insanda ışık yaklaşınca daralır; taklitçide karanlık kuyu gibi büyür
+      const alevYakinlik = 1 - Math.min(1, Math.hypot(alevX - gx, alevY - gy) / (w * 0.48));
       const bebekR = (profil.kor && mod === 'insan')
-        ? irisR * 0.25
+        ? irisR * 0.24
         : mod === 'insan'
-          ? irisR * (0.48 - alevYakinlik * 0.22)
+          ? irisR * (0.48 - alevYakinlik * 0.24)
           : mod === 'taklit'
-            ? irisR * (0.76 + Math.min(0.14, t * 0.03) + Math.sin(t * 1.9) * 0.03)
+            ? irisR * (0.76 + Math.min(0.15, t * 0.032) + Math.sin(t * 1.9) * 0.025)
             : irisR * 0.45;
 
       ctx.beginPath();
-      ctx.arc(gx + bakX, gy + bakY, bebekR, 0, Math.PI * 2);
-      ctx.fillStyle = (profil.kor && mod === 'insan') ? '#b6b4ac' : '#050406';
+      ctx.arc(ix, iy, bebekR, 0, Math.PI * 2);
+      ctx.fillStyle = (profil.kor && mod === 'insan') ? '#b6b4ac' : '#030204';
       ctx.fill();
 
-      // Kandil alevi yansıması (insanda canlı parıltı + yaş; taklitçide donuk mat)
+      // Üst göz kapağı döküm gölgesi (derinlik ve korku hissi verir)
+      const ustGolge = ctx.createLinearGradient(gx, gy - acikH, gx, gy + acikH * 0.2);
+      ustGolge.addColorStop(0, 'rgba(5,3,4,0.82)');
+      ustGolge.addColorStop(0.45, 'rgba(5,3,4,0.28)');
+      ustGolge.addColorStop(1, 'rgba(5,3,4,0)');
+      ctx.fillStyle = ustGolge;
+      ctx.fillRect(gx - gozW, gy - gozH, gozW * 2, gozH * 1.4);
+
+      // Nemli kornea ve kandil alevi yansıması
       if (mod !== 'belirsiz') {
+        const px = ix + Math.max(-irisR * 0.35, Math.min(irisR * 0.35, (alevX - gx) * 0.07));
+        const py = iy - irisR * 0.24;
         ctx.beginPath();
-        ctx.arc(gx + bakX + (alevX - gx) * 0.06, gy + bakY - irisR * 0.22, mod === 'insan' ? 4.2 : 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = mod === 'insan' ? 'rgba(255,232,184,0.92)' : 'rgba(180,196,210,0.35)';
+        ctx.arc(px, py, mod === 'insan' ? 4.4 : 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = mod === 'insan' ? 'rgba(255,236,196,0.92)' : 'rgba(210,222,230,0.42)';
         ctx.fill();
+        if (mod === 'insan') {
+          ctx.beginPath();
+          ctx.arc(px - 5, py + 4, 1.6, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,238,204,0.55)';
+          ctx.fill();
+        }
       }
       ctx.restore();
 
-      // Göz kapağı çevresi
-      ctx.strokeStyle = 'rgba(20,14,12,0.92)';
-      ctx.lineWidth = 3;
+      // Göz kapağı kenarı ve üst kıvrım çizgisi
+      ctx.strokeStyle = 'rgba(14,10,9,0.96)';
+      ctx.lineWidth = 3.2;
       ctx.beginPath();
-      ctx.moveTo(gx - gozW * 0.5, gy);
-      ctx.quadraticCurveTo(gx, gy - acikH, gx + gozW * 0.5, gy);
-      ctx.quadraticCurveTo(gx, gy + acikH, gx - gozW * 0.5, gy);
+      ctx.moveTo(gx - gozW * 0.52, gy);
+      ctx.quadraticCurveTo(gx, gy - acikH * 1.06, gx + gozW * 0.52, gy);
+      ctx.quadraticCurveTo(gx, gy + acikH * 0.98, gx - gozW * 0.52, gy);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(28,20,18,0.65)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(gx - gozW * 0.44, gy - acikH * 0.55);
+      ctx.quadraticCurveTo(gx, gy - acikH * 1.38, gx + gozW * 0.44, gy - acikH * 0.55);
       ctx.stroke();
     }
 

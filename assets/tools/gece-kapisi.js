@@ -34,7 +34,7 @@ import {
 } from './gece-kapisi-kadro.js?v=11';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=3';
-import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=3';
+import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=4';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=2';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
 import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=8';
