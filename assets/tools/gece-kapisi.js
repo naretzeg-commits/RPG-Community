@@ -1436,7 +1436,6 @@ function beklemeKur(vakit, belgeVeri) {
     if (!defter) return;
     clearTimeout(baskiGeriDonTimer);
     baskiGeriDonTimer = 0;
-    const oncekiTur = Array.from(defter.children).filter((el) => !el.hidden && !el.dataset.geciciBaski).at(-1) || null;
     const tur = document.createElement('div');
     tur.className = 'gk-tur';
     tur.dataset.geciciBaski = '1';
@@ -1447,12 +1446,11 @@ function beklemeKur(vakit, belgeVeri) {
     defter.append(tur);
     sadeceSonTuruGoster(defter);
     ritimliYaz(p, metin, karakterTip || 'anlatici', bozukMu, () => {
-      if (!oncekiTur || !oncekiTur.isConnected) return;
       baskiGeriDonTimer = setTimeout(() => {
         baskiGeriDonTimer = 0;
-        if (defter.lastElementChild === tur && oncekiTur.isConnected) {
+        if (defter.lastElementChild === tur && defter.querySelectorAll(':scope > .gk-tur').length > 1) {
           tur.remove();
-          oncekiTur.hidden = false;
+          sadeceSonTuruGoster(defter);
         }
       }, 3200);
     });

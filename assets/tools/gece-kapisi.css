@@ -3163,10 +3163,11 @@ html.az-hareket .gk-bilincalti { display: none !important; }
   }
 }
 
-/* Delikten Bak / kapak sürgüsü ve üst sekme çubuğu kaldırıldı — her şey konuşma akışı içinde */
+/* Delikten Bak / kapak sürgüsü, üst sekme çubuğu ve kırmızı baskı şeridi kaldırıldı */
 #top #gk-delik-btn,
 #top #gk-kapak-surgu,
-#top #gk-sekme-bar {
+#top #gk-sekme-bar,
+#top #gk-kapi-baski {
   display: none !important;
 }
 
