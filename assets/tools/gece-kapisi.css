@@ -999,3 +999,77 @@ html.az-hareket .gk-konusan-etiket::before { animation: none !important; }
     border-bottom: 0;
   }
 }
+
+/* Retro VN diyalog kutusu: çirkin scrollbar yok, sayfa sayfa otomatik akış + CRT dokusu */
+.gk-diyalog-kutu {
+  position: relative;
+  border-top: 2px solid rgba(200,168,114,.42);
+  background:
+    repeating-linear-gradient(0deg, rgba(255,244,220,.018) 0px, rgba(255,244,220,.018) 1px, transparent 1px, transparent 3px),
+    linear-gradient(180deg, #131016, #0a080d);
+  cursor: pointer;
+}
+.gk-diyalog-ust-sag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.gk-sayfa-bilgi {
+  font: 600 10px/1 var(--font-mono, monospace);
+  letter-spacing: .06em;
+  color: rgba(200,168,114,.7);
+}
+.gk-sayfa-bilgi[hidden] { display: none; }
+
+.gk-defter,
+.gk-sag .gk-panel {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.gk-defter::-webkit-scrollbar,
+.gk-sag .gk-panel::-webkit-scrollbar {
+  display: none;
+}
+.gk-diyalog-kutu .gk-defter {
+  overflow-y: auto;
+  justify-content: flex-start;
+  padding-right: 0;
+  gap: 8px;
+}
+.gk-tur.retro-gizli { display: none; }
+.gk-diyalog-alt {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 6px;
+  flex: none;
+}
+.gk-diyalog-alt[hidden] { display: none; }
+.gk-retro-devam {
+  padding: 4px 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(200,168,114,.45);
+  background: rgba(24,19,15,.9);
+  color: #f3d9a8;
+  font: 700 10.5px/1.2 var(--font-mono, monospace);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.gk-retro-devam:hover { background: rgba(42,32,22,.96); border-color: #ffe3a8; }
+.gk-imlec {
+  display: inline-block;
+  margin-left: 3px;
+  animation: gk-imlec-blink .85s steps(2, start) infinite;
+}
+@keyframes gk-imlec-blink {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: .2; transform: translateY(2px); }
+}
+.gk-kisa-ipucu {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-left: 2px solid rgba(200,168,114,.55);
+  background: rgba(200,168,114,.06);
+  font: 400 12.5px/1.4 "Newsreader", Georgia, serif;
+  color: #d8cebe;
+}

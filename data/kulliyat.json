@@ -83,10 +83,6 @@
     "ozet": "Modern şehirlerin gölgesinde vampir klanları, politika, insanlık ve açlık zarları etrafında dönen karanlık dram odaklı sistem.",
     "araclar": [
       [
-        "İlişki Ağı",
-        "../araclar/iliski/"
-      ],
-      [
         "Karakter Geçmişi",
         "../araclar/gecmis/"
       ]
@@ -276,12 +272,8 @@
       [
         "İsim Üretici (Bilimkurgu)",
         "../araclar/isim/"
-      ],
-      [
-        "İlişki Ağı",
-        "../araclar/iliski/"
       ]
-    ],
+      ],
     "kimlerIcin": "Yüksek teknoloji–düşük yaşam, sokak çeteleri, siber donanım bedeli (İnsanlık kaybı) ve stil odaklı aksiyon arayanlar.",
     "ilkOturum": "İlk oturumda tek bir gece işi (kargo çalma veya rehine kurtarma) seç; netrunning kurallarını ikinci oturuma bırak.",
     "ucretsizBaslangic": "R. Talsorian'ın ücretsiz 'Cyberpunk RED Easy Mode' başlangıç kitapçığı temel kuralları ve hazır karakterleri bedava sunar."
@@ -318,12 +310,8 @@
       [
         "Kurgusal Takvim",
         "../araclar/takvim/"
-      ],
-      [
-        "Yazılı RP Şablonları",
-        "../araclar/yazili-rp/"
       ]
-    ],
+      ],
     "kimlerIcin": "Yıldızlararası ticaret, gemi borcu ödeme, keşif ve karakterin geçmişini mini-oyunla yaratma keyfini arayan sert bilimkurgu masaları.",
     "ilkOturum": "İlk oturumu tamamen 'Hayat Yolu' (Lifepath) karakter yaratımına ve gemi borcu belirlemeye ayır; hikâye kendiliğinden doğar.",
     "ucretsizBaslangic": "Cepheus Engine SRD (Traveller açık türevi) ücretsiz erişilebilir; 2d6 temel mekaniği dakikalar içinde öğrenilir."
@@ -525,11 +513,7 @@
     "yil": "1993 / 2015",
     "ozet": "Gerçekliğin inançla şekillendiği modern dünyada özgür büyü sistemi ve felsefi gelenekler çatışması üzerine kurulu kült sistem.",
     "araclar": [
-      [
-        "Evren Kitapçığı",
-        "../araclar/evren/"
-      ]
-    ],
+      ],
     "kimlerIcin": "Gerçekliği iradeyle büken serbest büyü sistemi (9 Küre), felsefi çatışmalar ve Paradoks bedeli seven yaratıcı masalar.",
     "ilkOturum": "İlk oturumda 2–3 temel Küre ile sınırla; oyuncuların büyülerini 'nasıl gerçekçi göstereceklerini' tarif etmelerini iste.",
     "ucretsizBaslangic": "Ticari sistemdir; başlamadan önce Paradoks ve 9 Küre özet kartları hazırlamak ilk masayı büyük ölçüde rahatlatır."
@@ -632,11 +616,7 @@
     "yil": "2010",
     "ozet": "Mojave çölünde fraksiyon siyaseti, beceri kontrolüne dayalı diyaloglar ve oyuncu seçimlerinin dünyaya etkisiyle kült aksiyon RPG.",
     "araclar": [
-      [
-        "İlişki ve Fraksiyon Matrisi",
-        "../araclar/iliski/"
-      ]
-    ],
+      ],
     "kimlerIcin": "Her görevin diplomasi, gizlilik, bilim veya çatışmayla çözülebildiği, fraksiyon seçimlerinin sonu değiştirdiği CRPG severler.",
     "ilkOturum": "Konuşma (Speech) veya Bilim becerisine yatırım yap; Mojave'deki en akılda kalıcı anlar tek kurşun sıkmadan çözülür.",
     "ucretsizBaslangic": "Ticari dijital oyundur; benzer kıyamet sonrası fraksiyon oyununu masaüstünde ücretsiz Fate Condensed ile kurabilirsin."
@@ -739,11 +719,7 @@
     "yil": "2007–2012",
     "ozet": "Üç oyun boyunca taşınan kararlar, galaktik diplomasi ve akılda kalıcı mürettebat hikâyeleriyle bilimkurgu RPG mihenk taşı.",
     "araclar": [
-      [
-        "İlişki Ağı",
-        "../araclar/iliski/"
-      ]
-    ],
+      ],
     "kimlerIcin": "Üç oyun boyunca taşınan kararlar, unutulmaz mürettebat bağları ve uzay operası sinematiği arayan oyuncular.",
     "ilkOturum": "İlk oyunda tüm yan gezegenlere sapmak yerine ana hikâye ve mürettebat görevlerine odaklan; kararların 2. ve 3. oyuna taşınır.",
     "ucretsizBaslangic": "Ticari dijital oyundur; benzer uzay mürettebatı oyununu masaüstünde ücretsiz Cepheus Engine / Fate ile deneyebilirsin."
@@ -758,11 +734,7 @@
     "yil": "2015",
     "ozet": "İzometrik klasik CRPG ruhunu özgün ruh-bilimi (animancy) evreni ve derin metin anlatımıyla canlandıran Obsidian oyunu.",
     "araclar": [
-      [
-        "Evren Kitapçığı",
-        "../araclar/evren/"
-      ]
-    ],
+      ],
     "kimlerIcin": "Baldur's Gate geleneğini derin dünya inşası, ruh felsefesi ve zengin sınıf mekanikleriyle sürdüren klasik CRPG severler.",
     "ilkOturum": "İlk saatlerde sarı isimlikli destekçi NPC'lerin uzun metinlerine takılma; ana görev ve yoldaş diyaloglarına odaklan.",
     "ucretsizBaslangic": "Ticari dijital oyundur; benzer derin masaüstü taktiği için Pathfinder 2e SRD ücretsiz erişilebilir."
@@ -895,14 +867,6 @@
     "yil": "2010 / 2022",
     "ozet": "Türkiye'den dünyaya açılan açık uçlu Orta Çağ sandbox RPG'si: klan kurma, feodal diplomasi, kale kuşatmaları ve serbest hikâye.",
     "araclar": [
-      [
-        "Yazılı RP Şablonları",
-        "../araclar/yazili-rp/"
-      ],
-      [
-        "Bölge Defteri",
-        "../araclar/bolge-defteri/"
-      ],
       [
         "Türk ve Anadolu Bestiyeri",
         "../bestiyer/mitoloji/turk/"
@@ -1048,11 +1012,7 @@
     "yil": "2004",
     "ozet": "Seçilen klanın tüm diyalog ve oynanışı baştan sona değiştirdiği, karanlık atmosferli kült aksiyon RPG.",
     "araclar": [
-      [
-        "İlişki Ağı",
-        "../araclar/iliski/"
-      ]
-    ],
+      ],
     "kimlerIcin": "2000'ler Los Angeles gecelerinde klanına göre tamamen değişen diyaloglar (özellikle Malkavian ve Nosferatu) ve gotik atmosfer arayanlar.",
     "ilkOturum": "İlk oynayışta Toreador, Ventrue veya Brujah seç; Malkavian'ı ikinci tura sakla ve Unofficial Patch ile oyna.",
     "ucretsizBaslangic": "Ticari dijital oyundur; gotik gece entrikasını masaüstüne taşımak için sitedeki İlişki Ağı ve Gizem araçları ücretsizdir."
@@ -1144,10 +1104,6 @@
     "ozet": "16. yüzyıl Bavyera'sında el yazması resimleriyle 25 yıla yayılan cinayet gizemi ve tarihî rol yapma deneyimi.",
     "araclar": [
       [
-        "Soy Ağacı",
-        "../araclar/soyagaci/"
-      ],
-      [
         "Han İlan Panosu",
         "../araclar/pano/"
       ]
@@ -1169,12 +1125,8 @@
       [
         "Kasaba Üretici",
         "../araclar/kasaba/"
-      ],
-      [
-        "Bölge Defteri",
-        "../araclar/bolge-defteri/"
       ]
-    ],
+      ],
     "kimlerIcin": "Seçilmiş kahraman olmadan, dayak yiyerek güçlendiğin, kendi üssünü kurup ticaret veya yağma yaptığın acımasız sandbox severler.",
     "ilkOturum": "İlk savaşlarda yenilip hayatta kalmak Dayanıklılık (Toughness) kazandırır; başlangıçta şehir muhafızlarına yakın kal.",
     "ucretsizBaslangic": "Ticari dijital oyundur; benzer acımasız açık uçlu keşif için masaüstünde ücretsiz Ironsworn veya Cairn önerilir."
@@ -1189,19 +1141,7 @@
     "yil": "Topluluk Türü",
     "ozet": "Discord, Telegram ve Facebook'ta oyuncuların birer devlet veya beylik yönettiği; ekonomi, diplomasi ve turluk stratejiye dayalı yazılı RP.",
     "araclar": [
-      [
-        "Yazılı RP Şablonları",
-        "../araclar/yazili-rp/"
       ],
-      [
-        "Ülke RP Kriz Üretici",
-        "../araclar/kriz/"
-      ],
-      [
-        "Bölge Defteri",
-        "../araclar/bolge-defteri/"
-      ]
-    ],
     "kimlerIcin": "Diplomasi, harita stratejisi, ekonomi ve tarihsel ya da kurgusal devlet yönetimini yazarak oynamak isteyen topluluklar.",
     "ilkOturum": "Başlamadan önce 24–48 saatlik net tur süresi, basit bütçe/ordu kuralları ve hakem (GM) yetkilerini tek sayfada sabitle.",
     "ucretsizBaslangic": "Tamamen ücretsiz bir rol yapma biçimidir; sitedeki Bölge Defteri, Takvim ve İlişki Ağı araçları doğrudan bunun için tasarlandı."
@@ -1216,14 +1156,6 @@
     "yil": "Topluluk Türü",
     "ozet": "Zardan çok edebi betimleme, diyalog ve karakter gelişimine odaklanan ortak öykü yazma biçimindeki rol yapma.",
     "araclar": [
-      [
-        "Text RP Şablonları",
-        "../araclar/yazili-rp/"
-      ],
-      [
-        "Soy Ağacı",
-        "../araclar/soyagaci/"
-      ],
       [
         "Karakter Geçmişi",
         "../araclar/gecmis/"
@@ -1271,10 +1203,6 @@
     "ozet": "Bölüm ve başlıklar altında kalıcı arşiv oluşturarak oynanan, Türkiye'de FRP kültürünün ilk dijital yuvalarından biri.",
     "araclar": [
       [
-        "Evren ve Kural Kitapçığı",
-        "../araclar/evren/"
-      ],
-      [
         "Kurgusal Takvim",
         "../araclar/takvim/"
       ]
@@ -1315,12 +1243,8 @@
       [
         "Güvenlik Araçları (X-Kartı)",
         "../araclar/baslangic/#guvenlik-rehber"
-      ],
-      [
-        "İlişki Ağı",
-        "../araclar/iliski/"
       ]
-    ],
+      ],
     "kimlerIcin": "Büyük kostüm bütçesi olmadan tek bir odada 6–15 kişiyle cinayet gizemi, balo entrikası veya kriz diplomasi oynamak isteyenler.",
     "ilkOturum": "2–3 saatlik kısa bir senaryo seç, her oyuncuya 1 sayfalık karakter brifingi + 2 gizli hedef ver ve güvenlik işaretini baştan anlat.",
     "ucretsizBaslangic": "Açık kaynaklı birçok salon LARP senaryosu ücretsizdir; sitedeki Güvenlik Araçları ve İlişki Ağı hazırlığı kolaylaştırır."
