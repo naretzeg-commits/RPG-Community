@@ -194,6 +194,15 @@ function sekmeModuAyarla(kapiAktif, sifirla = false) {
   kapiModuAktif = Boolean(kapiAktif);
   const kapsam = document.querySelector('.gk-kapsam');
   if (kapsam) kapsam.dataset.kapiAktif = kapiModuAktif ? '1' : '0';
+  const arkaImg = $('gk-arka');
+  if (arkaImg) {
+    const hedefArka = kapiModuAktif
+      ? '../../../img/sahne/gece-kapisi/kapi-dis-esik.webp'
+      : '../../../img/sahne/masa/ocak.webp';
+    if (!arkaImg.getAttribute('src')?.endsWith(hedefArka.replace('../../../', ''))) {
+      arkaImg.src = hedefArka;
+    }
+  }
   const bar = $('gk-sekme-bar');
   if (bar) bar.hidden = !kapiModuAktif;
   const odaNav = $('gk-han-odalar');
@@ -2987,6 +2996,7 @@ function sahneCiz(adim) {
       clearTimeout(ifadeGeriDonTimer);
       ifadeGeriDonTimer = 0;
       $('gk-portre').src = portreYoluBul(aktifPortreKarakter || id, 'normal');
+      $('gk-portre-kap').classList.toggle('gk-cutout', Boolean(aktifPortreKarakter && KARAKTER_META[aktifPortreKarakter]?.ifadeler));
       $('gk-portre-kap').hidden = false;
       odakSifirla();
     } else if (tag.startsWith('ATMOSFER:')) yeniAtmosfer = tag.slice(9).trim();
@@ -3682,6 +3692,7 @@ function sonsuzTurAc() {
   clearTimeout(ifadeGeriDonTimer);
   ifadeGeriDonTimer = 0;
   $('gk-portre').src = portreYoluBul(kar, 'normal');
+  $('gk-portre-kap').classList.toggle('gk-cutout', Boolean(KARAKTER_META[kar]?.ifadeler));
   $('gk-portre-kap').hidden = false;
   $('gk-portre-kap').classList.add('gk-aralik-kapali');
   $('gk-portre-kap').classList.remove('gk-aralik-acik', 'gk-goz-dayadi', 'gk-usume');
@@ -4218,6 +4229,7 @@ async function nobetYukle() {
       clearTimeout(ifadeGeriDonTimer);
       ifadeGeriDonTimer = 0;
       $('gk-portre').src = portreYoluBul(kar, 'normal');
+      $('gk-portre-kap').classList.toggle('gk-cutout', Boolean(KARAKTER_META[kar]?.ifadeler));
       $('gk-portre-kap').hidden = false;
       $('gk-delik-btn').hidden = false;
       diegeticHudCiz();
