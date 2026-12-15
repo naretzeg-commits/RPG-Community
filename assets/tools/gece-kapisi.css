@@ -3228,6 +3228,14 @@ html.az-hareket .gk-bilincalti { display: none !important; }
   text-shadow: 0 1px 6px rgba(0,0,0,.92);
   transition: border-color .16s ease, background .16s ease, padding-left .16s ease, color .16s ease;
 }
+.gk-karar-diyalog[hidden] { display: none !important; }
+.gk-karar-satir[hidden] { display: none !important; }
+.gk-karar-hazir {
+  border-left-color: rgba(200,168,114,.32);
+  color: rgba(232,220,200,.76);
+  font-style: italic;
+}
+.gk-karar-hazir:hover { background: rgba(200,168,114,.10); border-left-color: #d9a76a; padding-left: 16px; color: #fff6e6; }
 .gk-karar-al { border-left-color: rgba(143,178,136,.52); }
 .gk-karar-al:hover { background: rgba(143,178,136,.12); border-left-color: #9ec896; padding-left: 16px; color: #f6fff4; }
 .gk-karar-kilitle { border-left-color: rgba(196,92,80,.55); }

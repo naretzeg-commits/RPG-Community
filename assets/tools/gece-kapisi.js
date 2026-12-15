@@ -255,6 +255,27 @@ function ilkKonusmaYapildiMi(vakit) {
   return false;
 }
 
+function kararAsamaGuncelle(vakit) {
+  const kutu = document.querySelector('#gk-surgu-alan .gk-karar-diyalog');
+  if (!kutu) return;
+  const ilkSoruldu = ilkKonusmaYapildiMi(vakit);
+  if (!kapiModuAktif || !vakit || !ilkSoruldu) {
+    kutu.hidden = true;
+    return;
+  }
+  kutu.hidden = false;
+  const belge = vakitBelgesiAl(vakit);
+  const sorular = belge ? KARAKTER_SOHBET[belge.karakter] : null;
+  const tumSorularBitti = !sorular || sorular.every((s) => sorulmusSohbetler.has(`${vakit}:${s.id}`));
+  const kararGorunur = tumSorularBitti || konusmaKesildi.has(vakit) || kararAcikVakitler.has(vakit);
+  const hazirBtn = kutu.querySelector('.gk-karar-hazir');
+  const alBtn = kutu.querySelector('.gk-karar-al');
+  const kilitleBtn = kutu.querySelector('.gk-karar-kilitle');
+  if (hazirBtn) hazirBtn.hidden = kararGorunur;
+  if (alBtn) alBtn.hidden = !kararGorunur;
+  if (kilitleBtn) kilitleBtn.hidden = !kararGorunur;
+}
+
 function konusmaAsamaGuncelle(vakit) {
   const kapsam = document.querySelector('.gk-kapsam');
   const konustu = ilkKonusmaYapildiMi(vakit);
@@ -263,6 +284,7 @@ function konusmaAsamaGuncelle(vakit) {
   const bar = $('gk-sekme-bar');
   if (bar) bar.hidden = !kapiModuAktif || kilitli;
   if (kilitli && aktifSekme !== 'konus') sekmeAyarla('konus');
+  kararAsamaGuncelle(vakit);
 }
 
 function sorguAcikMi(vakit) {
@@ -671,6 +693,7 @@ const sorulmusSohbetler = new Set();
 const metanetOlaylari = new Set();
 const tekrarKullanildi = new Set();
 const konusmaKesildi = new Set();
+const kararAcikVakitler = new Set();
 const sorulmusAlamet = new Set();
 const belgeZarAtildi = new Set();
 const cozulmusBelgeler = new Set();
@@ -3190,10 +3213,18 @@ function surguKur(alSecim, kilitleSecim) {
   const kutu = document.createElement('div');
   kutu.className = 'gk-surgu-kutu gk-karar-diyalog';
   kutu.innerHTML = `
-    <button type="button" class="gk-karar-satir gk-karar-al">“İçeri gir. Ocağın başına geç.”</button>
-    <button type="button" class="gk-karar-satir gk-karar-kilitle">“Sana kapıyı açmıyorum. Uzaklaş.”</button>`;
+    <button type="button" class="gk-karar-satir gk-karar-hazir">“Yeter, kararımı verdim.”</button>
+    <button type="button" class="gk-karar-satir gk-karar-al" hidden>“İçeri gir. Ocağın başına geç.”</button>
+    <button type="button" class="gk-karar-satir gk-karar-kilitle" hidden>“Sana kapıyı açmıyorum. Uzaklaş.”</button>`;
   alan.append(baskiEl, kutu);
 
+  const vakitAl = () => (sonsuzDurum ? sonsuzDurum.vakit : (Number(oyun?.story?.variablesState?.['vakit']) || 0));
+  kutu.querySelector('.gk-karar-hazir').onclick = () => {
+    const v = vakitAl();
+    if (v) kararAcikVakitler.add(v);
+    foleyCal('secim', sesAcik, '../../../');
+    kararAsamaGuncelle(v);
+  };
   const sec = (secim, alMi) => {
     if (zarKilidi || bekleyenRisk) return;
     surguSesiCal(alMi ? 0.85 : -0.85, sesAcik);
@@ -3209,6 +3240,7 @@ function surguKur(alSecim, kilitleSecim) {
   };
   kutu.querySelector('.gk-karar-al').onclick = () => sec(alSecim, true);
   kutu.querySelector('.gk-karar-kilitle').onclick = () => sec(kilitleSecim, false);
+  kararAsamaGuncelle(vakitAl());
 }
 
 function sahneCiz(adim) {
@@ -3650,6 +3682,7 @@ async function baslat(geceParam = 1) {
   }
   tekrarKullanildi.clear();
   konusmaKesildi.clear();
+  kararAcikVakitler.clear();
   sorulmusAlamet.clear();
   belgeZarAtildi.clear();
   kandilOlayiOldu = false;
@@ -4033,11 +4066,18 @@ function sonsuzTurAc() {
   const kutu = document.createElement('div');
   kutu.className = 'gk-surgu-kutu gk-karar-diyalog';
   kutu.innerHTML = `
-    <button type="button" class="gk-karar-satir gk-karar-al">“İçeri gir. Ocağın başına geç.”</button>
-    <button type="button" class="gk-karar-satir gk-karar-kilitle">“Sana kapıyı açmıyorum. Uzaklaş.”</button>`;
+    <button type="button" class="gk-karar-satir gk-karar-hazir">“Yeter, kararımı verdim.”</button>
+    <button type="button" class="gk-karar-satir gk-karar-al" hidden>“İçeri gir. Ocağın başına geç.”</button>
+    <button type="button" class="gk-karar-satir gk-karar-kilitle" hidden>“Sana kapıyı açmıyorum. Uzaklaş.”</button>`;
   alan.append(kutu);
+  kutu.querySelector('.gk-karar-hazir').onclick = () => {
+    if (sonsuzDurum?.vakit) kararAcikVakitler.add(sonsuzDurum.vakit);
+    foleyCal('secim', sesAcik, '../../../');
+    kararAsamaGuncelle(sonsuzDurum?.vakit || 0);
+  };
   kutu.querySelector('.gk-karar-al').onclick = () => { surguSesiCal(0.85, sesAcik); kararVer(true); };
   kutu.querySelector('.gk-karar-kilitle').onclick = () => { surguSesiCal(-0.85, sesAcik); kararVer(false); };
+  kararAsamaGuncelle(sonsuzDurum?.vakit || 0);
 }
 
 function sonsuzBitir(sebep) {
@@ -4111,6 +4151,7 @@ async function sonsuzModBaslat() {
   }
   tekrarKullanildi.clear();
   konusmaKesildi.clear();
+  kararAcikVakitler.clear();
   zarKilidi = false;
   aktifZarBitir = null;
   zarKatmaniKapat();
@@ -4440,6 +4481,7 @@ async function nobetYukle() {
     tekrarKullanildi.clear();
     for (const x of (veri.tekrarKullanildi || [])) tekrarKullanildi.add(x);
     konusmaKesildi.clear();
+  kararAcikVakitler.clear();
     for (const x of (veri.konusmaKesildi || [])) konusmaKesildi.add(x);
     sorulmusAlamet.clear();
     for (const x of (veri.sorulmusAlamet || [])) sorulmusAlamet.add(x);
