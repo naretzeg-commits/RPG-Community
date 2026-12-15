@@ -9,6 +9,7 @@ import {
   akislariOlustur,
   etkinOlasilik,
   gecmisBul,
+  islemIdUret,
   kayitliIslemCoz,
   seviyeEtiketi,
   genelBasarisizMetni,
@@ -3235,9 +3236,9 @@ function sahneCiz(adim) {
     caprazAlaniCiz(vakit, false);
     alametAlaniCiz(vakit, false);
     const toplamSon = sonKaydet(sonBaslik);
-    geceHafizaKaydet(!kotuSonMu);
     const vars = oyun?.story?.variablesState;
     const kotuSonMu = sonBaslik === 'İçerideki Ses' || sonBaslik === 'Boş Ocak' || sonBaslik === 'Nöbeti devret';
+    geceHafizaKaydet(!kotuSonMu);
     if (kotuSonMu) {
       pixiOrnek?.korkuDarbesi(1.3, 320);
       sinemaSars($('gk-sol'));

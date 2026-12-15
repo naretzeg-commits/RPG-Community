@@ -1872,6 +1872,14 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
     min-height: 0 !important;
     overflow: hidden !important;
   }
+  #top[data-kapi-aktif="1"] > .gk-sahne-grid > .gk-sol-sutun {
+    grid-template-rows: clamp(168px, 28dvh, 226px) clamp(84px, 15dvh, 118px) !important;
+  }
+  #top[data-kapi-aktif="1"] .gk-han-odalar {
+    left: auto;
+    right: 6px;
+    top: 4px;
+  }
   #top .gk-sol-sutun .gk-sol {
     padding: 5px 8px;
     min-height: 0;

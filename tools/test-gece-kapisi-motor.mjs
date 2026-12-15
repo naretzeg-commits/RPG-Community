@@ -354,6 +354,9 @@ assert.ok(KUSATMA_GECELERI[3].beklemeMs < KUSATMA_GECELERI[1].beklemeMs, '3. gec
   for (const id of ['gk-kapak-surgu', 'gk-han-odalar', 'gk-pencere-oda', 'gk-ocak-harla', 'gk-sekme-bar', 'gk-emanet-efekt', 'gk-kibrit-serit', 'gk-cep-hanci']) {
     assert.ok(html.includes(`id="${id}"`), `index.html içinde #${id} bulunamadı`);
   }
+  // Kritik import ve TDZ regresyon koruması
+  assert.ok(/import\s*\{[\s\S]*?islemIdUret[\s\S]*?\}\s*from\s*'\.\/gece-kapisi-motor\.js/.test(kaynak), 'islemIdUret motor importunda olmalı');
+  assert.ok(kaynak.indexOf('const kotuSonMu') < kaynak.indexOf('geceHafizaKaydet(!kotuSonMu)'), 'kotuSonMu geceHafizaKaydet çağrısından önce tanımlanmalı');
 }
 
 console.log('test-gece-kapisi-motor: OK (d100, 49/50, 1000 bonus/ceza, RNG, idempotent, 3 geçmiş, riskli tekrar, metanet, P3 8 karakter + tanıklık, P4 gerilim + öğrenen + geceler arası, P5 kaynak zinciri, Faz 1–4 interaktif + 3 gece + gizlilik koruması)');
