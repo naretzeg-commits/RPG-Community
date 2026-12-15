@@ -5,11 +5,16 @@ let ortamCtx = null;
 let ortamDugum = null;
 let ortamKayit = null;
 let gerilimDugum = null;
+let masterFiltre = null;
 let babbleOrnek = null;
 let citirtiZaman = 0;
+let mikroSesZaman = 0;
 let ortamTur = null;
 let ortamIstenen = false;
 let sonMıriltiMs = 0;
+let sonFisiltiMs = 0;
+let klostrofobiSeviye = 0;
+let onbellekGurultu = null;
 
 const BABBLE_PROFILLERI = {
   selim:    { pitch: 1.08, formant: 1.04, intonation: 1.45, speed: 1.65, volume: 0.24, softness: 0.65 },
@@ -76,12 +81,58 @@ const azHareket = () => document.documentElement.classList.contains('az-hareket'
 function sesAc() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
-  if (!ortamCtx || ortamCtx.state === 'closed') ortamCtx = new AC();
+  if (!ortamCtx || ortamCtx.state === 'closed') {
+    ortamCtx = new AC();
+    masterFiltre = null;
+    onbellekGurultu = null;
+    try {
+      const L = ortamCtx.listener;
+      if (L?.positionX) {
+        L.positionX.value = 0; L.positionY.value = 0; L.positionZ.value = 0;
+        L.forwardX.value = 0; L.forwardY.value = 0; L.forwardZ.value = -1;
+        L.upX.value = 0; L.upY.value = 1; L.upZ.value = 0;
+      }
+    } catch {}
+  }
   if (ortamCtx.state === 'suspended') ortamCtx.resume().catch(() => {});
   return ortamCtx;
 }
 
+// Dinamik klostrofobi/boğulma veriyolu: ortam + gerilim sesleri bu low-pass üzerinden çıkar.
+function masterCikisAl(ctx) {
+  if (!ctx) return null;
+  if (!masterFiltre || masterFiltre.context !== ctx) {
+    masterFiltre = ctx.createBiquadFilter();
+    masterFiltre.type = 'lowpass';
+    masterFiltre.frequency.value = 18000;
+    masterFiltre.Q.value = 0.7;
+    masterFiltre.connect(ctx.destination);
+  }
+  return masterFiltre;
+}
+
+// Metanet düşüşü veya kapı deliğinden uzun bakışta ortamı dinamik olarak boğar (0.0 -> 1.0).
+export function klostrofobiAyarla(seviye = 0, acik = true) {
+  klostrofobiSeviye = acik && !document.hidden ? Math.max(0, Math.min(1, Number(seviye) || 0)) : 0;
+  if (ortamKayit) {
+    const baz = (ortamTur === 'mesale' || ortamTur === 'safak') ? 0.22 : 0.18;
+    try { ortamKayit.volume = Math.max(0.04, baz * (1 - klostrofobiSeviye * 0.65)); } catch {}
+  }
+  if (!ortamCtx || !masterFiltre) return;
+  try {
+    const t = ortamCtx.currentTime;
+    // 0 -> 18000Hz (açık), 1 -> 380Hz (boğuk tünel/kulak çınlaması hissi)
+    const hedefFreq = 380 + Math.pow(1 - klostrofobiSeviye, 2.4) * 17620;
+    const hedefQ = 0.7 + klostrofobiSeviye * 1.9;
+    masterFiltre.frequency.setTargetAtTime(hedefFreq, t, 0.32);
+    masterFiltre.Q.setTargetAtTime(hedefQ, t, 0.32);
+  } catch {}
+}
+
 function kahveGurultuTamponu(ctx, saniye = 4) {
+  if (saniye === 4 && onbellekGurultu && onbellekGurultu.sampleRate === ctx.sampleRate) {
+    return onbellekGurultu;
+  }
   const uzunluk = Math.floor(ctx.sampleRate * saniye);
   const buf = ctx.createBuffer(1, uzunluk, ctx.sampleRate);
   const data = buf.getChannelData(0);
@@ -91,12 +142,15 @@ function kahveGurultuTamponu(ctx, saniye = 4) {
     son = (son + 0.024 * beyaz) / 1.024;
     data[i] = son * 3.1;
   }
+  if (saniye === 4) onbellekGurultu = buf;
   return buf;
 }
 
 export function ortamDurdur() {
   clearTimeout(citirtiZaman);
   citirtiZaman = 0;
+  clearTimeout(mikroSesZaman);
+  mikroSesZaman = 0;
   miriltiDurdur();
   if (ortamKayit) {
     try { ortamKayit.pause(); ortamKayit.currentTime = 0; } catch {}
@@ -238,7 +292,7 @@ export function gerilimAyarla(seviye = 0, acik = true) {
     if (!gerilimDugum) {
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(1, t);
-      gain.connect(ctx.destination);
+      gain.connect(masterCikisAl(ctx));
 
       // Katman 2: Çift detune sub-bass nabız (46Hz + 47.6Hz)
       const subGain = ctx.createGain();
@@ -290,7 +344,7 @@ export function kapiRitmiCal(karakter = 'selim', taklitMi = false, acik = true) 
       g.gain.setValueAtTime(0.0001, t0 + dt);
       g.gain.linearRampToValueAtTime(vol, t0 + dt + 0.008);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + dur + 0.02);
-      o.connect(g).connect(ctx.destination);
+      o.connect(g).connect(masterCikisAl(ctx));
       o.start(t0 + dt);
       o.stop(t0 + dt + dur + 0.03);
     } catch {}
@@ -452,10 +506,52 @@ export function ortamAyarla(acik, tur = 'mesale') {
     gain.gain.setValueAtTime(0.0001, t);
     gain.gain.exponentialRampToValueAtTime(yagmur ? 0.038 : 0.046, t + 0.9);
 
-    src.connect(filtre).connect(gain).connect(ctx.destination);
+    src.connect(filtre).connect(gain).connect(masterCikisAl(ctx));
     src.start(t);
     lfo.start(t);
     ortamDugum = { src, lfo, gain };
+    klostrofobiAyarla(klostrofobiSeviye, true);
+
+    // Sessizlik mimarisi: 15–32 sn aralıkla uzaktan rastgele tahta gıcırtısı / cam tıklaması (stereo panlı)
+    const mikroSesCal = () => {
+      if (!ortamDugum || !ortamCtx || document.hidden) return;
+      try {
+        const ct = ortamCtx.currentTime;
+        const panYon = (Math.random() < 0.5 ? -1 : 1) * (0.45 + Math.random() * 0.45);
+        const cikis = typeof ortamCtx.createStereoPanner === 'function'
+          ? (() => { const p = ortamCtx.createStereoPanner(); p.pan.value = panYon; p.connect(masterCikisAl(ortamCtx)); return p; })()
+          : masterCikisAl(ortamCtx);
+        if (Math.random() < 0.55) {
+          // Uzak döşeme tahtası gıcırtısı
+          const o = ortamCtx.createOscillator();
+          const f = ortamCtx.createBiquadFilter();
+          const g = ortamCtx.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(78 + Math.random() * 34, ct);
+          o.frequency.linearRampToValueAtTime(62 + Math.random() * 18, ct + 0.42);
+          f.type = 'bandpass'; f.frequency.value = 340; f.Q.value = 5.5;
+          g.gain.setValueAtTime(0.0001, ct);
+          g.gain.linearRampToValueAtTime(0.012, ct + 0.14);
+          g.gain.exponentialRampToValueAtTime(0.0001, ct + 0.46);
+          o.connect(f).connect(g).connect(cikis);
+          o.start(ct); o.stop(ct + 0.48);
+        } else {
+          // Uzak pencere / ahşap tıklaması
+          const o = ortamCtx.createOscillator();
+          const g = ortamCtx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(420 + Math.random() * 280, ct);
+          o.frequency.exponentialRampToValueAtTime(110, ct + 0.045);
+          g.gain.setValueAtTime(0.0001, ct);
+          g.gain.linearRampToValueAtTime(0.016, ct + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.0001, ct + 0.055);
+          o.connect(g).connect(cikis);
+          o.start(ct); o.stop(ct + 0.06);
+        }
+      } catch {}
+      mikroSesZaman = setTimeout(mikroSesCal, 15000 + Math.random() * 17000);
+    };
+    mikroSesZaman = setTimeout(mikroSesCal, 12000 + Math.random() * 10000);
 
     // Ocak çıtırtısı (yalnızca mesale/kar sahnelerinde)
     if (ortamTur === 'mesale' || ortamTur === 'kar') {
@@ -624,27 +720,101 @@ export function kalpAtisiCal(yogunluk = 0.7, acik = true) {
   });
 }
 
-export function fisiltiCal(acik = true) {
+// Binaural 3D HRTF fısıltı: dinleyicinin ensesinde soldan sağa (veya sağdan sola) dönen çift katmanlı fısıltı.
+export function fisiltiCal(acik = true, yon = 0) {
+  if (!acik || document.hidden) return;
+  const simdi = performance.now ? performance.now() : Date.now();
+  if (simdi - sonFisiltiMs < 350) return;
+  sonFisiltiMs = simdi;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.02;
+  const basX = yon === 0 ? (Math.random() < 0.5 ? -1.45 : 1.45) : (yon < 0 ? -1.45 : 1.45);
+  const bitX = -basX;
+  try {
+    let uzayDugum = ctx.destination;
+    if (typeof ctx.createPanner === 'function') {
+      const p = ctx.createPanner();
+      p.panningModel = 'HRTF';
+      p.distanceModel = 'inverse';
+      p.refDistance = 1;
+      p.maxDistance = 10;
+      p.rolloffFactor = 1.2;
+      if (p.positionX) {
+        p.positionX.setValueAtTime(basX, t0);
+        p.positionX.linearRampToValueAtTime(bitX, t0 + 1.32);
+        p.positionY.setValueAtTime(0.08, t0);
+        p.positionZ.setValueAtTime(-0.55, t0);
+        p.positionZ.linearRampToValueAtTime(-0.95, t0 + 0.65);
+        p.positionZ.linearRampToValueAtTime(-0.45, t0 + 1.32);
+      } else if (typeof p.setPosition === 'function') {
+        p.setPosition(basX, 0.08, -0.7);
+      }
+      p.connect(ctx.destination);
+      uzayDugum = p;
+    } else if (typeof ctx.createStereoPanner === 'function') {
+      const sp = ctx.createStereoPanner();
+      sp.pan.setValueAtTime(Math.sign(basX) * 0.85, t0);
+      sp.pan.linearRampToValueAtTime(Math.sign(bitX) * 0.85, t0 + 1.32);
+      sp.connect(ctx.destination);
+      uzayDugum = sp;
+    }
+
+    const tampon = kahveGurultuTamponu(ctx, 4);
+    // Katman 1: boğaz fısıltısı
+    const src = ctx.createBufferSource();
+    src.buffer = tampon;
+    const flt = ctx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(640, t0);
+    flt.frequency.linearRampToValueAtTime(1480, t0 + 0.55);
+    flt.frequency.linearRampToValueAtTime(510, t0 + 1.28);
+    flt.Q.value = 6.8;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.068, t0 + 0.24);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.34);
+    src.connect(flt).connect(g).connect(uzayDugum);
+    src.start(t0);
+    src.stop(t0 + 1.38);
+
+    // Katman 2: tiz sibilant nefes ("şşş/hhh")
+    const src2 = ctx.createBufferSource();
+    src2.buffer = tampon;
+    const flt2 = ctx.createBiquadFilter();
+    flt2.type = 'bandpass';
+    flt2.frequency.setValueAtTime(2150, t0);
+    flt2.frequency.linearRampToValueAtTime(1650, t0 + 1.15);
+    flt2.Q.value = 4.2;
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.0001, t0);
+    g2.gain.linearRampToValueAtTime(0.026, t0 + 0.32);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.22);
+    src2.connect(flt2).connect(g2).connect(uzayDugum);
+    src2.start(t0);
+    src2.stop(t0 + 1.26);
+  } catch {}
+}
+
+// Korku darbesi / maske düşüşü sonrası kısa, çok ince kulak çınlaması (tinnitus — 2.4 sn sönümlü)
+export function kulakCinlamasiCal(yogunluk = 0.6, acik = true) {
   if (!acik || document.hidden) return;
   const ctx = sesAc();
   if (!ctx) return;
   const t0 = ctx.currentTime + 0.02;
   try {
-    const src = ctx.createBufferSource();
-    src.buffer = kahveGurultuTamponu(ctx, 1.35);
-    const flt = ctx.createBiquadFilter();
-    flt.type = 'bandpass';
-    flt.frequency.setValueAtTime(640, t0);
-    flt.frequency.linearRampToValueAtTime(1420, t0 + 0.55);
-    flt.frequency.linearRampToValueAtTime(520, t0 + 1.25);
-    flt.Q.value = 6.5;
+    const o = ctx.createOscillator();
     const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(3180, t0);
+    o.frequency.linearRampToValueAtTime(2940, t0 + 2.3);
+    const vol = Math.max(0.002, Math.min(0.009, 0.007 * yogunluk));
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(0.06, t0 + 0.25);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.3);
-    src.connect(flt).connect(g).connect(ctx.destination);
-    src.start(t0);
-    src.stop(t0 + 1.34);
+    g.gain.linearRampToValueAtTime(vol, t0 + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.35);
+    o.connect(g).connect(ctx.destination);
+    o.start(t0);
+    o.stop(t0 + 2.4);
   } catch {}
 }
 

@@ -48,6 +48,7 @@ uniform float uTime;
 uniform float uFlicker;
 uniform float uChromatic;
 uniform float uFogWave;
+uniform float uMetanetKayip;
 
 float luma(vec2 uv) {
   vec3 c = texture(uTexture, uv).rgb;
@@ -84,22 +85,29 @@ void main(void) {
   float cb = texture(uTexture, clamp(uv - ca, 0.001, 0.999)).b;
   vec4 base = vec4(cr, cg, cb, texture(uTexture, uv).a);
 
-  // 4. 2D Lambertian kandil ışığı + mesafe sönümü
+  // 4. 2D Lambertian kandil ışığı + mesafe sönümü (metanet düştükçe ışık çapı daralır)
   vec2 aspect = vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
   vec3 lightVec = vec3((uLightPos - uv) * aspect, 0.28);
   float dist = length(lightVec);
   vec3 L = normalize(lightVec);
   float diff = max(dot(normal, L), 0.0);
-  float atten = 1.0 / (1.0 + 1.55 * dist + 2.4 * dist * dist);
+  float daralma = 1.0 + uMetanetKayip * 1.35;
+  float atten = 1.0 / (1.0 + 1.55 * dist * daralma + 2.4 * dist * dist * daralma);
 
-  vec3 ambient = base.rgb * vec3(0.32, 0.30, 0.34);
+  vec3 ambient = base.rgb * vec3(0.32, 0.30, 0.34) * (1.0 - uMetanetKayip * 0.38);
   vec3 diffuse = base.rgb * uLightColor * (0.45 + 1.35 * diff) * atten * uFlicker;
   vec3 col = ambient + diffuse;
 
-  // Kenar vinyeti (korku anında hafifçe daralır)
+  // Düşük metanette soğuk renk solması (kanıt metni dışındaki arka planda psikolojik daralma)
+  float gri = dot(col, vec3(0.299, 0.587, 0.114));
+  col = mix(col, vec3(gri) * vec3(0.90, 0.93, 1.02), uMetanetKayip * 0.46);
+
+  // Kenar vinyeti (korku darbesi, düşük metanet ve yüksek baskıda nabızla nefes alarak daralır)
+  float nefes = sin(uTime * 1.45) * 0.032 * uMetanetKayip;
+  float nabiz = pow(max(0.0, sin(uTime * 2.85)), 12.0) * 0.055 * smoothstep(0.35, 1.0, uMetanetKayip);
   float edge = length((uv - 0.5) * vec2(1.25, 1.15));
-  float vig = smoothstep(0.95 - uChromatic * 14.0, 0.32, edge);
-  col *= (0.42 + 0.58 * vig);
+  float vig = smoothstep(0.95 - uChromatic * 14.0 - uMetanetKayip * 0.28 + nefes - nabiz, 0.28 - uMetanetKayip * 0.08, edge);
+  col *= (0.34 + 0.66 * vig);
 
   finalColor = vec4(col, base.a);
 }
@@ -188,6 +196,7 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../', shaderBg
                 uFlicker: { value: 1.0, type: 'f32' },
                 uChromatic: { value: 0.0, type: 'f32' },
                 uFogWave: { value: tur === 'sis' ? 0.0038 : 0.0014, type: 'f32' },
+                uMetanetKayip: { value: 0.0, type: 'f32' },
               },
             },
           });
@@ -278,6 +287,8 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../', shaderBg
   // 3. Yumuşak 2.5D fare paralaksı + kandil takibi
   let hx = 0, hy = 0, cx = 0, cy = 0;
   let hedefKorku = 0, anlikKorku = 0;
+  let hedefMetanetKayip = 0, anlikMetanetKayip = 0;
+  const temelFogWave = tur === 'sis' ? 0.0038 : 0.0014;
   const onMove = (e) => {
     if (e.pointerType && e.pointerType !== 'mouse') return;
     const r = alan.getBoundingClientRect();
@@ -298,6 +309,7 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../', shaderBg
     cx += (hx - cx) * Math.min(1, dt * 4.5);
     cy += (hy - cy) * Math.min(1, dt * 4.5);
     anlikKorku += (hedefKorku - anlikKorku) * Math.min(1, dt * 10);
+    anlikMetanetKayip += (hedefMetanetKayip - anlikMetanetKayip) * Math.min(1, dt * 2.2);
     alan.style.setProperty('--px', (cx * -11).toFixed(2) + 'px');
     alan.style.setProperty('--py', (cy * -7).toFixed(2) + 'px');
 
@@ -305,9 +317,9 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../', shaderBg
     const tit = 0.86 + 0.08 * Math.sin(t * 7.1) + 0.06 * Math.sin(t * 16.3 + 1.1);
     isik.x = w * (kor ? 0.52 : 0.46) + Math.sin(t * 0.8) * 14 + cx * w * 0.18;
     isik.y = h * (kor ? 0.62 : 0.38) + Math.cos(t * 0.9) * 9 + cy * h * 0.15;
-    const isikScale = (Math.max(w, h) / 220) * (0.94 + 0.08 * tit);
+    const isikScale = (Math.max(w, h) / 220) * (0.94 + 0.08 * tit) * (1 - anlikMetanetKayip * 0.28);
     isik.scale.set(isikScale);
-    isik.alpha = (shaderAktif ? 0.45 : 0.72) * tit;
+    isik.alpha = (shaderAktif ? 0.45 : 0.72) * tit * (1 - anlikMetanetKayip * 0.32);
 
     if (kandilFiltre && bgSprite) {
       const u = kandilFiltre.resources.kandilUniforms.uniforms;
@@ -315,7 +327,10 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../', shaderBg
       u.uFlicker = 0.88 + 0.22 * tit;
       u.uLightPos[0] = Math.max(0.05, Math.min(0.95, 0.5 + cx * 0.32 + Math.sin(t * 0.9) * 0.03));
       u.uLightPos[1] = Math.max(0.05, Math.min(0.95, 0.48 + cy * 0.28 + Math.cos(t * 0.8) * 0.025));
-      u.uChromatic = anlikKorku * 0.011;
+      const tabanCa = anlikMetanetKayip > 0.35 ? (anlikMetanetKayip - 0.35) * 0.0045 : 0;
+      u.uChromatic = Math.max(tabanCa, anlikKorku * 0.011);
+      u.uFogWave = temelFogWave + anlikMetanetKayip * 0.0034;
+      u.uMetanetKayip = anlikMetanetKayip;
       bgSprite.x = w * 0.5 - cx * 10;
       bgSprite.y = h * 0.5 - cy * 6;
     }
@@ -350,6 +365,11 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../', shaderBg
       hedefKorku = Math.max(0, Math.min(1.5, siddet));
       clearTimeout(korkuTimer);
       korkuTimer = setTimeout(() => { hedefKorku = 0; }, ms);
+    },
+    // Huzur/Metanet oranı: 1.0 (sakin) -> 0.0 (en yüksek baskı). Her kayıp/vakit sahneyi kademeli daraltır.
+    metanetAyarla(oran = 1) {
+      const o = Math.max(0, Math.min(1, Number(oran) || 0));
+      hedefMetanetKayip = Math.max(0, Math.min(1, 1 - o));
     },
     temizle() {
       clearTimeout(korkuTimer);
