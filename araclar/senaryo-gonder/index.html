@@ -71,78 +71,45 @@
   </div>
 </header>
 <main id="top">
-  <style>
-    .sg-turler{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--s-3)}
-    .sg-tur-btn{padding:7px 13px;border-radius:999px;border:1px solid rgba(241,239,236,.18);background:transparent;color:var(--p-muted);font:500 .84rem/1.2 var(--font-text);cursor:pointer;transition:color .15s,border-color .15s,background .15s}
-    .sg-tur-btn:hover{color:var(--p-ink);border-color:rgba(241,239,236,.4)}
-    .sg-tur-btn[aria-pressed="true"]{color:#fff;border-color:var(--p-accent);background:rgba(228,0,43,.18)}
-    .sg-drop{position:relative;display:grid;place-items:center;text-align:center;gap:6px;padding:26px 18px;border:1.5px dashed rgba(241,239,236,.26);border-radius:12px;background:rgba(255,255,255,.025);cursor:pointer;transition:border-color .16s,background .16s}
-    .sg-drop:hover,.sg-drop.is-over{border-color:var(--p-accent);background:rgba(228,0,43,.08)}
-    .sg-drop input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer}
-    .sg-drop__baslik{font-weight:600;font-size:.95rem;color:var(--p-ink)}
-    .sg-drop__alt{font-size:.8rem;color:var(--p-muted)}
-    .sg-dosya-bilgi{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid rgba(74,222,128,.35);background:rgba(74,222,128,.08);margin-top:8px;font-size:.86rem}
-    .sg-dosya-bilgi[hidden]{display:none}
-    .sg-dosya-sil{background:none;border:0;color:var(--p-muted);cursor:pointer;font:600 .8rem/1 var(--font-text);padding:4px 8px;border-radius:6px}
-    .sg-dosya-sil:hover{color:#fff;background:rgba(255,255,255,.1)}
-    html.acik-tema .sg-tur-btn{border-color:rgba(20,20,20,.18);color:#444}
-    html.acik-tema .sg-tur-btn[aria-pressed="true"]{color:#7f1d1d;background:rgba(185,28,28,.12);border-color:#b91c1c}
-    html.acik-tema .sg-drop{border-color:rgba(20,20,20,.24);background:rgba(0,0,0,.02)}
-  </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
+      <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/arac/senaryo-gonder.jpg" alt="Senaryonu gönder: topluluk senaryo rafı | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Charles Timperley. - Engraving by unknown artist (Public domain) · <a class="link" href="https://commons.wikimedia.org/wiki/File:George_E_Clymer%27s_printing_press_advertisment.jpg" target="_blank" rel="noopener">Kaynak</a></figcaption></figure>
       <div class="grid grid--top">
         <div class="span-5 prose">
-          <p class="t-small"><a class="link" href="../">Araçlar</a> · <a class="link" href="../senaryolar/">Hazır senaryolar</a> · <a class="link" href="../../homebrew/">Homebrew</a></p>
-          <h1 id="h">Senaryo ve Homebrew gönder</h1>
-          <p class="t-lead">Kendi yazdığın macerayı, homebrew sınıfı/varlığı ya da efsaneyi PDF'ini tutup bırakarak doğrudan gönder.</p>
+          <p><a class="link" href="../">Tüm araçlar</a> · <a class="link" href="../senaryolar/">Hazır senaryolar</a> · <a class="link" href="../../homebrew/">Homebrew</a></p>
+          <h1 id="h">İçerik ve senaryo gönder</h1>
+          <p class="t-lead">Oynattığın bir senaryoyu, homebrew varlığı, efsaneyi ya da site önerini doğrudan buradan gönder — kopyala-yapıştırla uğraşmadan tek tıkla bize ulaşsın.</p>
           <ul>
-            <li><b>PDF sürükle-bırak:</b> PDF, Markdown, metin veya görsel dosyanı (maks. 5 MB) doğrudan ekleyebilirsin — dosya eklediysen uzun açıklama yazman gerekmez.</li>
+            <li><b>Kısa ve serbest:</b> Kendi özgün metnini doğrudan yapıştırabilir ya da Google Docs bağlantısı bırakabilirsin. <b>Telifli kural kitabı PDF'i veya izinsiz çeviri paylaşımı yasaktır (5846 FSEK).</b></li>
             <li><b>Rumuz yeter:</b> Gerçek adın şart değil; yayınlanırken seçtiğin isimle yer alırsın.</li>
-            <li><b>Telif kuralı:</b> Yalnızca kendi özgün çalışmaların veya açık lisanslı (CC BY) içerikler kabul edilir; telifli kitap PDF'i paylaşılmaz (5846 FSEK).</li>
+            <li><b>İnceleme:</b> Gönderilenler <code>FormSubmit</code> üzerinden doğrudan <code>rpgcommunitytr@gmail.com</code> adresine iletilir; okuyup onayladıktan sonra siteye ekleriz.</li>
           </ul>
         </div>
         <div class="span-7 start-6">
-          <form id="sg-form" class="form" novalidate enctype="multipart/form-data">
+          <form id="sg-form" class="form" novalidate>
             <input type="text" name="_honey" id="sg-honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;" aria-hidden="true">
-            <div class="field field--full">
-              <span style="display:block;font-size:.86rem;font-weight:600;margin-bottom:8px;">Ne gönderiyorsun?</span>
-              <div class="sg-turler" role="group" aria-label="Gönderi türü">
-                <button type="button" class="sg-tur-btn" data-sg-tur="Senaryo / Macera" aria-pressed="true">Senaryo / Macera</button>
-                <button type="button" class="sg-tur-btn" data-sg-tur="Homebrew / Varlık" aria-pressed="false">Homebrew</button>
-                <button type="button" class="sg-tur-btn" data-sg-tur="Anadolu Efsanesi" aria-pressed="false">Anadolu Efsanesi</button>
-                <button type="button" class="sg-tur-btn" data-sg-tur="Kulüp / Öneri" aria-pressed="false">Kulüp / Öneri</button>
-              </div>
-              <input type="hidden" id="sg-tur" value="Senaryo / Macera">
-            </div>
-
-            <div class="field field--full">
-              <label for="sg-dosya" style="margin-bottom:6px;">PDF veya dosya ekle (isteğe bağlı · maks. 5 MB)</label>
-              <div class="sg-drop" id="sg-drop">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:.75;"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-                <span class="sg-drop__baslik">PDF'ini buraya sürükleyip bırak veya tıkla</span>
-                <span class="sg-drop__alt">PDF, MD, TXT, DOCX, PNG, JPG · En fazla 5 MB</span>
-                <input id="sg-dosya" name="attachment" type="file" accept=".pdf,.md,.txt,.docx,.png,.jpg,.jpeg,.webp">
-              </div>
-              <div class="sg-dosya-bilgi" id="sg-dosya-bilgi" hidden>
-                <span id="sg-dosya-ad"></span>
-                <button type="button" class="sg-dosya-sil" id="sg-dosya-sil">Kaldır ✕</button>
-              </div>
-            </div>
-
-            <div class="field field--full"><label for="sg-baslik">Başlık *</label><input id="sg-baslik" type="text" maxlength="120" placeholder="Örn. Sisli Han'ın Sırrı veya Göçebe Ozan Alt Sınıfı" autocomplete="off" required></div>
             <div class="field"><label for="sg-yazar">Adın veya Discord rumuzun *</label><input id="sg-yazar" type="text" maxlength="60" placeholder="Örn. Naretzeg" autocomplete="nickname" required></div>
-            <div class="field"><label for="sg-sistem">Oyun sistemi (isteğe bağlı)</label><input id="sg-sistem" type="text" maxlength="60" placeholder="Örn. D&amp;D 5e, Dehlizler, PF2e, CoC" autocomplete="off"></div>
-            <div class="field field--full"><label for="sg-icerik">Kısa not, içerik veya bağlantı <span class="muted">(dosya eklediysen isteğe bağlı)</span></label><textarea id="sg-icerik" rows="4" maxlength="6000" placeholder="Dosya eklediysen kısa bir özet bırakman yeter; dosya eklemediysen metnini veya Google Docs / itch.io linkini buraya yaz."></textarea></div>
-            <div class="field field--full"><label for="sg-iletisim">Geri dönüş e-postası (isteğe bağlı)</label><input id="sg-iletisim" type="email" maxlength="90" placeholder="Yayınlandığında haber vermemizi istersen" autocomplete="email"></div>
+            <div class="field"><label for="sg-tur">Gönderi türü</label>
+              <select id="sg-tur">
+                <option value="Senaryo / Macera">Senaryo / Macera</option>
+                <option value="Homebrew / Varlık">Homebrew / Varlık</option>
+                <option value="Anadolu Efsanesi">Anadolu Efsanesi</option>
+                <option value="Kulüp / Etkinlik">Kulüp / Etkinlik</option>
+                <option value="Öneri / Hata Bildirimi">Öneri / Hata Bildirimi</option>
+              </select>
+            </div>
+            <div class="field field--full"><label for="sg-baslik">Başlık *</label><input id="sg-baslik" type="text" maxlength="120" placeholder="Örn. Sisli Han'ın Sırrı (Tek Oturumluk)" autocomplete="off" required></div>
+            <div class="field"><label for="sg-sistem">Oyun sistemi (isteğe bağlı)</label><input id="sg-sistem" type="text" maxlength="60" placeholder="Örn. D&amp;D 5e, PF2e, CoC" autocomplete="off"></div>
+            <div class="field"><label for="sg-iletisim">Geri dönüş e-postası (isteğe bağlı)</label><input id="sg-iletisim" type="email" maxlength="90" placeholder="Cevap istersen e-postan" autocomplete="email"></div>
+            <div class="field field--full"><label for="sg-icerik">İçerik, senaryo özeti veya dosya linki *</label><textarea id="sg-icerik" rows="7" maxlength="6000" placeholder="Kendi özgün metnini buraya yazabilir ya da Google Docs bağlantısı bırakabilirsin (telifli kural kitabı PDF'i paylaşmayın)..." required></textarea></div>
             <div class="field field--full">
               <label for="sg-onay" style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:13px;line-height:1.45;">
                 <input type="checkbox" id="sg-onay" style="margin-top:3px;flex:none;" required>
-                <span>İçeriğin özgün/açık lisanslı olduğunu (5846 FSEK) ve <a class="link" href="../../kvkk/" target="_blank" rel="noopener">KVKK</a> kapsamında <code>rpgcommunitytr@gmail.com</code> adresine iletilmesini onaylıyorum. *</span>
+                <span>Gönderdiğim içeriğin telif hakkı ihlali içermediğini (5846 FSEK) ve <a class="link" href="../../kvkk/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında <code>rpgcommunitytr@gmail.com</code> adresine iletilmesini onaylıyorum. *</span>
               </label>
             </div>
             <div class="btn-row">
-              <button class="btn btn--primary" type="submit" id="sg-gonder-btn">Gönder</button>
+              <button class="btn btn--primary" type="submit" id="sg-gonder-btn">Doğrudan Gönder</button>
             </div>
           </form>
           <div id="sg-hata" class="kk-uyari" role="alert" hidden></div>
@@ -184,53 +151,6 @@ import { EPOSTA, yayinlananSenaryolar } from '../../assets/tools/katki.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const MAX_DOSYA = 5 * 1024 * 1024;
-let seciliDosya = null;
-
-// Tür seçici + ?tur=homebrew desteği
-function turSec(deger) {
-  $('sg-tur').value = deger;
-  for (const b of document.querySelectorAll('[data-sg-tur]')) {
-    b.setAttribute('aria-pressed', b.dataset.sgTur === deger ? 'true' : 'false');
-  }
-}
-for (const b of document.querySelectorAll('[data-sg-tur]')) {
-  b.addEventListener('click', () => turSec(b.dataset.sgTur));
-}
-const urlTur = (new URLSearchParams(location.search).get('tur') || '').toLowerCase();
-if (urlTur === 'homebrew') turSec('Homebrew / Varlık');
-else if (urlTur === 'efsane') turSec('Anadolu Efsanesi');
-
-// PDF / Dosya sürükle-bırak
-const dropEl = $('sg-drop');
-const dosyaInput = $('sg-dosya');
-function dosyaAyarla(f) {
-  $('sg-hata').hidden = true;
-  if (!f) {
-    seciliDosya = null;
-    dosyaInput.value = '';
-    $('sg-dosya-bilgi').hidden = true;
-    return;
-  }
-  if (f.size > MAX_DOSYA) {
-    $('sg-hata').hidden = false;
-    $('sg-hata').innerHTML = `<b>Dosya çok büyük:</b> ${(f.size / (1024 * 1024)).toFixed(1)} MB. En fazla 5 MB PDF/dosya ekleyebilirsin (daha büyükse Google Drive / itch.io linkini not alanına bırak).`;
-    dosyaInput.value = '';
-    return;
-  }
-  seciliDosya = f;
-  const boyut = f.size >= 1024 * 1024 ? `${(f.size / (1024 * 1024)).toFixed(2)} MB` : `${Math.max(1, Math.round(f.size / 1024))} KB`;
-  $('sg-dosya-ad').textContent = `✓ ${f.name} (${boyut})`;
-  $('sg-dosya-bilgi').hidden = false;
-}
-dosyaInput.addEventListener('change', () => dosyaAyarla(dosyaInput.files?.[0] || null));
-$('sg-dosya-sil').addEventListener('click', () => dosyaAyarla(null));
-['dragenter', 'dragover'].forEach((ev) => dropEl.addEventListener(ev, (e) => { e.preventDefault(); dropEl.classList.add('is-over'); }));
-['dragleave', 'drop'].forEach((ev) => dropEl.addEventListener(ev, (e) => { e.preventDefault(); dropEl.classList.remove('is-over'); }));
-dropEl.addEventListener('drop', (e) => {
-  const f = e.dataTransfer?.files?.[0];
-  if (f) dosyaAyarla(f);
-});
 
 $('sg-form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -245,9 +165,9 @@ $('sg-form').addEventListener('submit', async (e) => {
   const icerik = $('sg-icerik').value.trim();
 
   const hatalar = [];
-  if (baslik.length < 3) hatalar.push('Kısa bir başlık yaz.');
   if (yazar.length < 2) hatalar.push('Adın veya Discord rumuzun gerekli.');
-  if (!seciliDosya && icerik.length < 10) hatalar.push('Bir PDF/dosya ekle veya en az 10 karakterlik içerik/link yaz.');
+  if (baslik.length < 3) hatalar.push('Kısa bir başlık yaz.');
+  if (icerik.length < 10) hatalar.push('İçerik ya da dosya linkini yaz (en az 10 karakter).');
   if ($('sg-onay') && !$('sg-onay').checked) hatalar.push('Telif hakkı (FSEK) ve KVKK onay kutucuğunu işaretlemelisin.');
 
   $('sg-hata').hidden = !hatalar.length;
@@ -258,51 +178,47 @@ $('sg-form').addEventListener('submit', async (e) => {
 
   const btn = $('sg-gonder-btn');
   btn.disabled = true;
-  btn.textContent = seciliDosya ? 'Dosya yükleniyor...' : 'Gönderiliyor...';
+  btn.textContent = 'Gönderiliyor...';
 
   try {
-    const fd = new FormData();
-    fd.append('_subject', `[RPG Community · ${tur}] ${baslik}`);
-    fd.append('_template', 'table');
-    fd.append('_captcha', 'false');
-    fd.append('Yazar', yazar);
-    fd.append('Tur', tur);
-    fd.append('Baslik', baslik);
-    fd.append('Sistem', sistem || 'Belirtilmedi');
-    fd.append('Iletisim', iletisim || 'Belirtilmedi');
-    fd.append('Icerik', icerik || '(Dosya eki ile gönderildi)');
-    if (seciliDosya) fd.append('attachment', seciliDosya, seciliDosya.name);
-
     const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(EPOSTA)}`, {
       method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: fd,
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: `[RPG Community · ${tur}] ${baslik}`,
+        _template: 'table',
+        _captcha: 'false',
+        Yazar: yazar,
+        Tur: tur,
+        Baslik: baslik,
+        Sistem: sistem || 'Belirtilmedi',
+        Iletisim: iletisim || 'Belirtilmedi',
+        Icerik: icerik,
+      }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || data.success === 'false') throw new Error(data.message || 'Sunucu yanıt vermedi.');
 
     $('sg-form').hidden = true;
     $('sg-hata').hidden = true;
-    const ekNot = seciliDosya ? ` (${seciliDosya.name} ekiyle)` : '';
-    $('sg-durum').textContent = `✓ Gönderildi! "${baslik}"${ekNot} doğrudan ${EPOSTA} adresine iletildi. İnceleyip siteye ekleyeceğiz.`;
+    $('sg-durum').textContent = `✓ Gönderildi! "${baslik}" doğrudan ${EPOSTA} adresine iletildi. İnceleyip en kısa sürede siteye ekleyeceğiz.`;
     $('sg-sonuc').hidden = false;
-    window.rpgYasalLog?.('post_create', { target_type: 'post', metadata: { tur, sistem: sistem || null, dosya: !!seciliDosya } });
+    window.rpgYasalLog?.('post_create', { target_type: 'post', metadata: { tur, sistem: sistem || null } });
   } catch (err) {
     $('sg-hata').hidden = false;
     const yedekGovde = [`Yazar: ${yazar}`, `Tür: ${tur}`, `Başlık: ${baslik}`, `Sistem: ${sistem || 'Belirtilmedi'}`, `İletişim: ${iletisim || 'Belirtilmedi'}`, '', icerik].join('\n').slice(0, 1400);
     $('sg-hata').innerHTML = `<b>Şu an doğrudan gönderilemedi:</b> ${esc(err.message || 'Bağlantı hatası')}. Kısa süre sonra tekrar dene ya da <a class="link" href="mailto:${esc(EPOSTA)}?subject=${encodeURIComponent(`[${tur}] ${baslik}`)}&body=${encodeURIComponent(yedekGovde)}">e-posta ile gönder</a>.`;
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Gönder';
+    btn.textContent = 'Doğrudan Gönder';
   }
 });
 
 $('sg-yeni').addEventListener('click', () => {
   $('sg-form').reset();
-  dosyaAyarla(null);
   $('sg-form').hidden = false;
   $('sg-sonuc').hidden = true;
-  $('sg-baslik').focus();
+  $('sg-yazar').focus();
 });
 
 fetch('../../data/topluluk-senaryolari.json')

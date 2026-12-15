@@ -81,30 +81,11 @@
     .pr-arac-btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.18));background:rgba(255,255,255,.04);color:var(--ink,#f6f4f0);font:600 13px/1 var(--f-sans,sans-serif);cursor:pointer;white-space:nowrap}
     .pr-arac-btn:hover{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.09)}
     html.acik-tema .pr-arac-btn{background:#fff;border-color:rgba(0,0,0,.18);color:#141414}
-    .cr-sayi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;grid-column:1/-1}
-    @media (max-width:560px){.cr-sayi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    .cr-sayi-grid input{text-align:center;font-family:var(--font-mono,monospace);font-weight:700}
-    .cr-tr-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;margin:0 0 var(--s-4);border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;background:var(--p-surface,#1a1a1a)}
-    .cr-tr-band p{margin:4px 0 0;font-size:.9rem;color:var(--p-muted,#a6a29d)}
-    .cr-rehber-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    @media (max-width:780px){.cr-rehber-grid{grid-template-columns:1fr}}
-    .cr-rehber-kart{padding:16px 18px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:12px;background:var(--p-surface,#1a1a1a)}
-    .cr-rehber-kart h3{margin:0 0 8px;font-size:1.05rem}
-    .cr-rehber-kart p,.cr-rehber-kart li{font-size:.92rem;line-height:1.55;color:var(--p-muted,#a6a29d)}
-    .cr-rehber-kart b{color:var(--p-ink,#f1efec)}
-    .cr-rehber-kart ul{margin:6px 0 0;padding-left:1.15em;display:grid;gap:5px}
     @media print{.span-5.prose,.rapor-araclar,#cr-durum{display:none!important}.grid.grid--top{display:block!important}.span-7{width:100%!important;max-width:none!important}.pr-parsomen{background:#fff!important;color:#111!important;border:1.5px solid #222!important;box-shadow:none!important}}
   </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
       <figure class="detay-foto" style="margin:0 0 var(--s-4);"><img src="../../img/arac/cairn.jpg" alt="Cairn 10 saniyelik karakter üretici | RPG Community" width="960" height="200" loading="eager"><figcaption class="t-small muted">Ivan Shishkin (Public domain) · <a class="link" href="https://commons.wikimedia.org/wiki/File:Pine_Forest_(Shishkin).jpg" target="_blank" rel="noopener">Kaynak</a></figcaption></figure>
-      <div class="cr-tr-band rapor-araclar">
-        <div>
-          <strong>Cairn v1.0 Resmî Türkçe Sistem Referans Belgesi (CC BY-SA 4.0)</strong>
-          <p>Yazan: Yochai Gal · Çeviren: Deniz Ege Altınçiçek · Revizyon: Caner Karaca, Melis Demirbaş — tüm kurallar, 100 büyü ve yaratık ansiklopedisi ücretsiz.</p>
-        </div>
-        <a class="btn btn--primary" href="https://cairnrpg.com/localization/first-edition/turkish/" target="_blank" rel="noopener">Türkçe Kuralları Oku (cairnrpg.com) →</a>
-      </div>
       <div class="grid grid--top">
         <div class="span-5 prose">
           <nav class="btn-row sis-gecis" aria-label="Açık lisanslı FRP sistemleri" style="margin-bottom: var(--s-3);">
@@ -114,48 +95,24 @@
             <a class="btn btn--secondary" href="../fate/">Fate Condensed</a>
             <a class="btn btn--secondary" href="../solo/">Solo (Ironsworn)</a>
           </nav>
-          <h1 id="h">Cairn karakter oluşturucu</h1>
-          <p class="t-lead">Sınıfsız ve ücretsiz OSR sistemi Cairn (CC BY-SA 4.0) için tek tıkla rastgele üret veya tüm alanları kendin doldurup resmî PDF indir.</p>
-          <form id="cairn-form" class="form" novalidate style="margin-top:var(--s-3);">
-            <div class="field"><label for="cr-ad">Karakter adı</label><input id="cr-ad" type="text" maxlength="50"></div>
-            <div class="field"><label for="cr-gecmis">Geçmiş</label><input id="cr-gecmis" type="text" maxlength="60"></div>
-            <div class="cr-sayi-grid">
-              <div class="field"><label for="cr-guc">GÜÇ</label><input id="cr-guc" type="number" min="1" max="18"></div>
-              <div class="field"><label for="cr-cev">ÇEV</label><input id="cr-cev" type="number" min="1" max="18"></div>
-              <div class="field"><label for="cr-ira">İRA</label><input id="cr-ira" type="number" min="1" max="18"></div>
-              <div class="field"><label for="cr-kp">KP</label><input id="cr-kp" type="number" min="1" max="12"></div>
-              <div class="field"><label for="cr-altin">Altın</label><input id="cr-altin" type="number" min="0" max="999"></div>
-            </div>
-            <div class="field"><label for="cr-silah">Silah</label><input id="cr-silah" type="text" maxlength="60"></div>
-            <div class="field"><label for="cr-zirh">Zırh</label><input id="cr-zirh" type="text" maxlength="60"></div>
-            <div class="field field--full"><label for="cr-esya">Çanta eşyaları (her satır 1 yuva)</label><textarea id="cr-esya" rows="4" maxlength="400"></textarea></div>
-            <div class="field field--full"><label for="cr-ozellik">Ayırt edici özellik / Not</label><input id="cr-ozellik" type="text" maxlength="140"></div>
-            <div class="pr-eylem-bar" style="grid-column:1/-1;">
-              <button class="btn btn--primary" type="button" id="cr-uret">Rastgele karakter üret</button>
-              <a class="pr-arac-btn" href="../karakter/">← Sistem değiştir</a>
-            </div>
-          </form>
+          <h1 id="h">Cairn 10 saniyelik karakter üretici</h1>
+          <p class="t-lead">Sınıfsız, hızlı ve ücretsiz OSR sistemi Cairn (CC BY-SA 4.0) için anında karakter çıkar: 3 nitelik (GÜÇ, ÇEV, İRA), 1d6 Koruma Puanı ve 10 yuvalık çanta.</p>
+          <div class="pr-eylem-bar">
+            <button class="btn btn--primary" type="button" id="cr-uret">Yeni karakter üret</button>
+          </div>
           <p class="t-small muted" style="margin-top: var(--s-4);">Cairn'de saldırı zarı yoktur; doğrudan silah hasarı atılır. Hasar önce Koruma Puanını (KP), sonra GÜÇ değerini azaltır.</p>
         </div>
         <div class="span-7">
           <div class="pr-parsomen"><div id="cr-kart" aria-live="polite"></div></div>
           <div class="pr-eylem-bar rapor-araclar">
-            <button class="btn btn--primary" type="button" id="cr-yazdir">Resmî Cairn PDF İndir</button>
-            <button class="pr-arac-btn" type="button" id="cr-kopyala">Karakteri kopyala</button>
-            <a class="pr-arac-btn" href="../../assets/pdf/Cairn_Character_Sheet_Fillable.pdf" download>Boş PDF</a>
+            <button class="btn btn--primary" type="button" id="cr-kopyala">Karakteri kopyala</button>
+            <button class="pr-arac-btn" type="button" id="cr-yazdir">A4 yazdır</button>
           </div>
           <p class="form__status" role="status" id="cr-durum"></p>
         </div>
       </div>
     </div>
   </section>
-
-  <div class="wrap rapor-araclar" style="padding:0 0 28px;">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--p-surface,#1a1a1a);font-size:13.5px;">
-      <span class="muted"><b>Cairn (Resmî Türkçe SRD)</b> kurallarını bilmiyor musun?</span>
-      <a class="link" href="./nasil-oynanir/" style="font-weight:600;">Nasıl Oynanır?</a>
-    </div>
-  </div>
 </main>
 <footer class="footer closing footer--dark" id="contact" aria-label="Site alt bilgisi">
   <div class="wrap">
@@ -168,74 +125,24 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 RPG Community · Son güncelleme: 14 Aralık 2026</span>
-        <span class="t-small muted">Cairn (Yochai Gal, CC BY-SA 4.0) · Türkçe SRD çevirisi: Deniz Ege Altınçiçek, revizyon: Caner Karaca &amp; Melis Demirbaş (<a class="link" href="https://cairnrpg.com/localization/first-edition/turkish/" target="_blank" rel="noopener">cairnrpg.com</a>).</span>
+        <span class="t-small muted">Bu sayfa, Wizards of the Coast LLC'nin SRD 5.2 belgesinden (CC BY 4.0) materyal içerir.</span>
       </div>
     </div>
   </div>
 </footer>
 <script type="module">
 import { cairnUret, cairnHtml, cairnMetin } from '../../assets/tools/cairn.js';
-import { resmiCairnPdfIndir } from '../../assets/tools/karakter-pdf.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 let son = null;
 
-function formaYaz(c) {
-  $('cr-ad').value = c.ad;
-  $('cr-gecmis').value = c.gecmis;
-  $('cr-guc').value = c.guc;
-  $('cr-cev').value = c.cev;
-  $('cr-ira').value = c.ira;
-  $('cr-kp').value = c.kp;
-  $('cr-altin').value = c.altin;
-  $('cr-silah').value = c.silah;
-  $('cr-zirh').value = c.zirh;
-  $('cr-esya').value = (c.esya || []).join('\n');
-  $('cr-ozellik').value = c.ozellik;
-}
-
-function formdanOku() {
-  const num = (id, def, min, max) => Math.max(min, Math.min(max, Number($(id).value) || def));
-  son = {
-    ad: $('cr-ad').value.trim() || 'Adsız',
-    gecmis: $('cr-gecmis').value.trim() || 'Gezgin',
-    guc: num('cr-guc', 10, 1, 18),
-    cev: num('cr-cev', 10, 1, 18),
-    ira: num('cr-ira', 10, 1, 18),
-    kp: num('cr-kp', 3, 1, 12),
-    altin: num('cr-altin', 0, 0, 999),
-    silah: $('cr-silah').value.trim() || 'Hançer (d6)',
-    zirh: $('cr-zirh').value.trim() || 'Zırhsız (0 Zırh)',
-    esya: $('cr-esya').value.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 8),
-    ozellik: $('cr-ozellik').value.trim() || '-',
-  };
-  $('cr-kart').innerHTML = cairnHtml(son);
-}
-
 function uret() {
   son = cairnUret();
-  formaYaz(son);
   $('cr-kart').innerHTML = cairnHtml(son);
 }
 
-$('cairn-form').addEventListener('input', formdanOku);
-$('cairn-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
 $('cr-uret').addEventListener('click', uret);
-$('cr-yazdir').addEventListener('click', async () => {
-  if (!son) return;
-  const btn = $('cr-yazdir');
-  btn.disabled = true;
-  $('cr-durum').textContent = 'Resmî Cairn karakter kağıdı PDF hazırlanıyor…';
-  try {
-    const dosya = await resmiCairnPdfIndir(son);
-    $('cr-durum').textContent = `Resmî doldurulabilir Cairn PDF indirildi: ${dosya}`;
-  } catch (err) {
-    $('cr-durum').textContent = 'PDF oluşturulamadı, yazdırma penceresi açılıyor.';
-    window.print();
-  } finally {
-    btn.disabled = false;
-  }
-});
+$('cr-yazdir').addEventListener('click', () => window.print());
 $('cr-kopyala').addEventListener('click', async () => {
   if (!son) return;
   try { await navigator.clipboard.writeText(cairnMetin(son)); $('cr-durum').textContent = 'Cairn karakteri panoya kopyalandı.'; }

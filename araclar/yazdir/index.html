@@ -161,18 +161,7 @@ function sablon(tur) {
   }
   if (tur === 'karakter') {
     return `<article class="rapor" id="baski-alani">
-<h1>Resmî Doldurulabilir Karakter Kağıtları (PDF)</h1>
-<p>Aşağıdaki 4 hazır 1. seviye karakter doğrudan resmî doldurulabilir D&amp;D 5e PDF karakter kağıdına işlenmiştir:</p>
-<div class="btn-row" style="margin:12px 0 16px;">
-  ${HAZIR_KARAKTERLER.map((k) => `<a class="btn btn--primary" href="../../assets/pdf/hazir-${esc(k.id)}.pdf" download>${esc(k.ad)} (5e PDF)</a>`).join('')}
-</div>
-<h2>Boş Resmî Karakter Kağıtları</h2>
-<div class="btn-row" style="margin:8px 0 18px;">
-  <a class="btn btn--secondary" href="../../assets/pdf/5E_CharacterSheet_Fillable.pdf" download>D&amp;D 5e (Boş PDF)</a>
-  <a class="btn btn--secondary" href="../../assets/pdf/Dehlizler_ve_Devler_Karakter_Kagidi_Fillable.pdf" download>Dehlizler &amp; Devler (TR PDF)</a>
-  <a class="btn btn--secondary" href="../../assets/pdf/Cairn_Character_Sheet_Fillable.pdf" download>Cairn OSR (PDF)</a>
-  <a class="btn btn--secondary" href="../../assets/pdf/Fate_Condensed_Character_Sheet_Fillable.pdf" download>Fate Condensed (PDF)</a>
-</div>
+<h1>Hazır 1. Seviye SRD Karakterler (Kes &amp; Dağıt)</h1>
 ${HAZIR_KARAKTERLER.map((k) => `<div style="border-top:1px solid #b9b5aa; padding-top:12px; margin-top:12px;">
 <h2>${esc(k.ad)} — ${esc(k.alt)}</h2>
 <p><b>ZS:</b> ${esc(k.zs)} · <b>CP:</b> ${esc(k.cp)} · <b>Hız:</b> ${esc(k.hiz)} · <b>Uzmanlık:</b> +2</p>

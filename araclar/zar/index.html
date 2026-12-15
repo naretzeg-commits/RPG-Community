@@ -98,20 +98,6 @@
             <div class="btn-row"><button class="btn btn--primary" type="submit">Zar at</button></div>
           </form>
           <div class="zr-hizli" role="group" aria-label="Hızlı zarlar" id="zr-hizli"></div>
-          <details class="rapor-araclar" id="zr-oda-wrap" style="margin-top:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(255,255,255,.025);">
-            <summary style="cursor:pointer;font:600 13px/1.3 var(--f-sans,sans-serif);">Canlı Zar Odası (P2P · Sunucusuz)</summary>
-            <p class="t-small muted" style="margin:8px 0 10px;">Aynı oda kodunu paylaşan oyuncuların attığı zarlar anında masaya düşer (Trystero WebRTC · sunucusuz).</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-              <input id="zr-oda-ad" type="text" maxlength="24" placeholder="Oyuncu adı" style="height:34px;padding:0 10px;border-radius:6px;border:1px solid var(--line,rgba(255,255,255,.18));background:var(--p-bg,#101010);color:inherit;font-size:13px;">
-              <input id="zr-oda-kod" type="text" maxlength="24" placeholder="Oda kodu (ör. masa42)" style="height:34px;padding:0 10px;border-radius:6px;border:1px solid var(--line,rgba(255,255,255,.18));background:var(--p-bg,#101010);color:inherit;font-size:13px;">
-            </div>
-            <div class="btn-row">
-              <button type="button" class="btn btn--primary" id="zr-oda-baglan">Odaya Katıl / Kur</button>
-              <button type="button" class="btn btn--secondary" id="zr-oda-link" hidden>Oda Linkini Kopyala</button>
-              <button type="button" class="btn btn--secondary" id="zr-oda-cik" hidden>Ayrıl</button>
-            </div>
-            <p class="t-small muted" id="zr-oda-durum" role="status" style="margin:8px 0 0;"></p>
-          </details>
         </div>
         <div class="span-7">
           <div class="zr-tepsi" id="zr-tepsi" aria-hidden="true"></div>
@@ -422,71 +408,6 @@ function at(ifade) {
   tepsiCiz(son, true);
   sonuclariCiz();
   olasilikCiz(ifade);
-  if (odaGonder) {
-    const oyuncu = ($('zr-oda-ad')?.value || '').trim() || 'Oyuncu';
-    try { odaGonder({ oyuncu, ifade, toplam: son.toplam, metin: sonucMetni(son) }); } catch {}
-  }
-}
-
-// ---- Sunucusuz P2P Canlı Zar Odası (dmotz/trystero, MIT) ----
-let oda = null;
-let odaGonder = null;
-const odaEsler = new Set();
-
-function odaDurumYaz(m) { if ($('zr-oda-durum')) $('zr-oda-durum').textContent = m; }
-function odaSayacGuncelle() {
-  if (!oda) return;
-  odaDurumYaz(`Oda aktif · Bağlı: ${odaEsler.size + 1} kişi (sen + ${odaEsler.size})`);
-}
-function odaAyril() {
-  try { oda?.leave(); } catch {}
-  oda = null;
-  odaGonder = null;
-  odaEsler.clear();
-  $('zr-oda-baglan').hidden = false;
-  $('zr-oda-link').hidden = true;
-  $('zr-oda-cik').hidden = true;
-  odaDurumYaz('Odadan ayrıldın.');
-}
-async function odaBaglan(kod) {
-  const temizKod = String(kod || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '') || ('masa-' + Math.random().toString(36).slice(2, 6));
-  $('zr-oda-kod').value = temizKod;
-  odaDurumYaz('P2P odaya bağlanılıyor...');
-  try {
-    const { joinRoom } = await import('../../assets/vendor/trystero.min.mjs');
-    if (oda) odaAyril();
-    oda = joinRoom({ appId: 'rpgcommunity-zar-v1' }, temizKod);
-    const [gonder, al] = oda.makeAction('zar');
-    odaGonder = gonder;
-    oda.onPeerJoin((id) => { odaEsler.add(id); odaSayacGuncelle(); });
-    oda.onPeerLeave((id) => { odaEsler.delete(id); odaSayacGuncelle(); });
-    al((veri) => {
-      if (!veri || typeof veri.metin !== 'string') return;
-      const li = document.createElement('li');
-      li.innerHTML = `<span class="t-small" style="color:#facc15;font-weight:700;">[Oda · ${esc(veri.oyuncu || 'Oyuncu')}]</span> <span>${esc(veri.metin)}</span>`;
-      $('zr-gecmis')?.prepend(li);
-      zarSesiCal(false);
-    });
-    $('zr-oda-baglan').hidden = true;
-    $('zr-oda-link').hidden = false;
-    $('zr-oda-cik').hidden = false;
-    odaSayacGuncelle();
-  } catch (err) {
-    odaDurumYaz('Oda bağlantısı kurulamadı: ' + (err?.message || 'ağ hatası'));
-  }
-}
-$('zr-oda-baglan')?.addEventListener('click', () => odaBaglan($('zr-oda-kod')?.value));
-$('zr-oda-cik')?.addEventListener('click', odaAyril);
-$('zr-oda-link')?.addEventListener('click', async () => {
-  const u = new URL(location.href);
-  u.searchParams.set('oda', $('zr-oda-kod').value);
-  try { await navigator.clipboard.writeText(u.toString()); odaDurumYaz('Oda linki kopyalandı — arkadaşlarına gönder!'); }
-  catch { odaDurumYaz(u.toString()); }
-});
-const urlOda = new URLSearchParams(location.search).get('oda');
-if (urlOda) {
-  $('zr-oda-wrap').open = true;
-  odaBaglan(urlOda);
 }
 
 $('zr-form').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); at($('zr-ifade').value); });

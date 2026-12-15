@@ -1,0 +1,350 @@
+// Gece Kapısı — P3 tüm 8 karakterin ortak giriş, ücretsiz ayrıntı, insan sırrı,
+// taklit kusuru, sabah açıklaması, canlı tanıklık kuralları ve defter eşleştirme bağları.
+// DOM kullanmaz; hem tarayıcıda hem Node testlerinde çalışır.
+
+export const KADRO_P3 = {
+  selim: {
+    vakit: 1,
+    key: 'selim',
+    ad: 'Kâtip Selim',
+    ucretsizAyrinti: 'Başparmağının kenarında koyu bir leke var.',
+    iddia: '“Kayalıkta defterimi suya düşürdüm, mührü hâlâ ıslak.”',
+    insanSirri: 'Defterden kendi borcunu sildiği için kervancıdan kaçıyor.',
+    taklitKusuru: 'Aynı koyu leke eldivenin üstünde ve altında birebir duruyor; ıslak mührün altındaki toz kupkuru.',
+    sabahAciklama: {
+      insan: 'Yalanın nedeni borç. Kervancının ifadesi bunu doğruluyor.',
+      taklit: 'Aynı lekenin iki yüzeydeki birebir izi ve kuru toz birlikte taklidi ele veriyor.',
+    },
+    kacirilanIpucu: {
+      insan: 'Tırnağının altındaki kurumuş mürekkep ve suyun dağıttığı hesaplar, sakladığı şeyin borç olduğunu gösteriyordu.',
+      taklit: 'Eldivenin üstünde ve altında birebir duran leke ile ıslak mührün altındaki kuru toz birbirini yalanlıyordu.',
+    },
+    kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
+    eslesme: {
+      bagId: 'selim_muhur_toz',
+      soru: 'Sorgula: “Defter suya düştüyse kenardaki kuru yaprak ve mührün altındaki toz ne iş?”',
+      insanCevap: '“Kuru yaprağı ben ekledim. Borcumu kervancıdan saklıyorum — loncaya varırsam hesabım kesilir.”',
+      taklitCevap: '“Önce defteri kuruttum.” Suya düşen defteri ayazda nasıl kuruttuğunu sorunca aynı cümleyi tekrarladı.',
+      insanDefter: 'Eşleştirme (Selim): Borcunu gizlemek için kuru yaprak eklediğini itiraf etti.',
+      taklitDefter: 'Eşleştirme (Selim): Suya düşen defter çelişkisini açıklayamayıp aynı cümleyi tekrarladı.',
+    },
+  },
+  zubeyde: {
+    vakit: 2,
+    key: 'zubeyde',
+    ad: 'Ebe Zübeyde',
+    ucretsizAyrinti: 'Şalının kenarı donmuş; sağ koltuğunun altında bez bohça taşıyor.',
+    iddia: '“Üst yaylada doğumdan döndüm, iki saattir tipiyle boğuşuyorum.”',
+    insanSirri: 'Doğumda bebeği zor kurtardı, geciktiği için köy muhtarından çekiniyor.',
+    taklitKusuru: 'Aşağı köy iki kış önce boşaltıldı; taşıdığı defter kupkuru ve üç yıl öncesine ait.',
+    sabahAciklama: {
+      insan: 'Yayla muhtarı sabah geçide indi; Zübeyde’nin iki saat tipide yürüdüğünü doğruladı.',
+      taklit: 'Boşaltılmış aşağı köyün üç yıllık kuru defteri ve sabit bakışları taklidi ele veriyor.',
+    },
+    kacirilanIpucu: {
+      insan: 'Üst yayla pusulasındaki taze muhtar imzası ve kar suyundan ıslanmış bohça sözünü doğruluyordu.',
+      taklit: 'Aşağı köy iki kış önce boşaltılmıştı; kâğıtta tek damla kar suyu yoktu.',
+    },
+    kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
+    eslesme: {
+      bagId: 'zubeyde_koy_tarih',
+      soru: 'Sorgula: “Üst yayladan geliyorum diyorsun ama köy ve tarih tutmuyor — hangi evde doğum vardı?”',
+      insanCevap: '“Muhtarın yeğeni! Yolda geç kaldım diye kızar sandım, o yüzden acele ettim. Pusuladaki imza taze.”',
+      taklitCevap: '“Aşağı köyde üç canlı bıraktım.” Köyün iki kış önce boşaltıldığını duyunca sesi bir perde kaydı.',
+      insanDefter: 'Eşleştirme (Zübeyde): Gecikme kaygısıyla acele ettiğini anlattı; üst yayla tarifi tutarlı.',
+      taklitDefter: 'Eşleştirme (Zübeyde): İki kış önce boşaltılan köyde doğum yaptığını iddia etti.',
+    },
+  },
+  dervis: {
+    vakit: 2,
+    key: 'zubeyde',
+    ad: 'Kör Derviş',
+    ucretsizAyrinti: 'Tahta asasının ucu buz tutmuş; yüzünü sese doğru çeviriyor.',
+    iddia: '“Çocukluktan beri gözüm görmez, tipi yolu sildi; ocağın kokusuna geldim.”',
+    insanSirri: 'Tekkeden izinsiz çıktığı için şeyhinin öfkesinden çekiniyor.',
+    taklitKusuru: 'Kör olduğunu söylediği halde kandilin rengini ve hareketini takip ediyor.',
+    sabahAciklama: {
+      insan: 'Kabartma tekke izni ve gerçekten ışığa tepkisiz süt beyazı gözleri gerçekliğini doğruladı.',
+      taklit: 'Kör birinin yazamayacağı ince el yazısı ve kandili izleyen göz bebekleri taklidi ele veriyor.',
+    },
+    kacirilanIpucu: {
+      insan: 'Kabartma çentikli yol izni ve soğuktan buz tutmuş tespih, gerçekten âmâ bir yolcu olduğunu gösteriyordu.',
+      taklit: 'Kör olduğunu söylerken kandil alevini takip etmesi ve kabartmasız el yazısı çelişiyordu.',
+    },
+    kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
+    eslesme: {
+      bagId: 'dervis_korluk_kandil',
+      soru: 'Sorgula: “Çocukluktan âmâyım diyorsun — bu kâğıttaki ince yazıyı ve kandil rengini nereden biliyorsun?”',
+      insanCevap: '“Şeyhime haber vermeden yola çıktım, o yüzden çekindim. Ama kâğıdımdaki çentikleri parmağımla okurum.”',
+      taklitCevap: '“Kandilin sarı alevi gözümü aldı.” Kendi sözünü fark edince asasını sımsıkı kavrayıp sustu.',
+      insanDefter: 'Eşleştirme (Derviş): İzinsiz yolculuk sırrını açtı; kabartma çentikleri sahici.',
+      taklitDefter: 'Eşleştirme (Derviş): Kör olduğunu söylerken kandilin renginden söz ederek kendini ele verdi.',
+    },
+  },
+  bekir: {
+    vakit: 3,
+    key: 'bekir',
+    ad: 'Avcı Bekir',
+    ucretsizAyrinti: 'Omzunda kısa tüfek, kol yeninde koyu bir leke var.',
+    iddia: '“Geçit karakolundan geliyorum; peşimde iki ayaklı şeyler var, tek fişeğim kaldı.”',
+    insanSirri: 'Karakol nöbetini emir gelmeden terk ettiği için ceza almaktan korkuyor.',
+    taklitKusuru: 'Karakol günlerdir terk edilmiş, tüfeği boş ve kolundaki leke kan değil donmuş katran.',
+    sabahAciklama: {
+      insan: 'Taze kan, barut isi ve geçitteki uyarı pusulası Bekir’in nöbetten canını zor kurtardığını doğruladı.',
+      taklit: 'Terk edilmiş karakol künyesi ve parmağa bulaşmayan katran lekesi taklidi ele veriyor.',
+    },
+    kacirilanIpucu: {
+      insan: 'Eldivenindeki sıcak kan ve barut isli pusula gerçekten az önce çatıştığını gösteriyordu.',
+      taklit: 'Künye arkasındaki “tüfek boşaltıldı” kazıması ve katran lekesi sözünü yalanlıyordu.',
+    },
+    kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
+    eslesme: {
+      bagId: 'bekir_karakol_leke',
+      soru: 'Sorgula: “Karakoldan yeni çıktım diyorsun — tüfeğindeki barut ve kolundaki leke neden tutmuyor?”',
+      insanCevap: '“Emirsiz bıraktım karakolu, evet! Ama iki arkadaşım kayboldu, tek fişekle kaldım.”',
+      taklitCevap: '“Karakol sıcaktı, nöbeti devrettim.” Kolundaki donmuş katranı gösterince yüzündeki öfke bir anda silindi.',
+      insanDefter: 'Eşleştirme (Bekir): Nöbeti izinsiz bıraktığını itiraf etti; barut ve yara sahici.',
+      taklitDefter: 'Eşleştirme (Bekir): Terk edilmiş karakol ve katran lekesi çelişkisini kapatamadı.',
+    },
+  },
+  kenan: {
+    vakit: 3,
+    key: 'bekir',
+    ad: 'Ulak Kenan',
+    ucretsizAyrinti: 'Göğsüne bastırdığı deri posta kılıfı var; sol omzunu tutuyor.',
+    iddia: '“Beylik acil kış postasını taşıyorum; atım uçuruma kaydı, yaralıyım.”',
+    insanSirri: 'Mektubun mührünü yolda merakından zorladı ama açmadan vazgeçti.',
+    taklitKusuru: 'Posta kılıfı buz gibi kupkuru; içindeki kâğıtta mektup yok, yalnız “AÇ AÇ AÇ” kazınmış.',
+    sabahAciklama: {
+      insan: 'Sancak çıkış tarihi, at teri kokusu ve sıcak kan yaralı ulağın sözünü doğruladı.',
+      taklit: 'Eski yaz damgalı boş kâğıt ve kar ıslaklığı taşımayan deri kılıf taklidi ele veriyor.',
+    },
+    kacirilanIpucu: {
+      insan: 'Zarfın sağlam balmumu mührü ve 14. kış gecesi tarihi gerçek ulak olduğunu doğruluyordu.',
+      taklit: 'Deri kılıftan çıkan kâğıtta yazı yoktu; yalnız “AÇ” kelimesi tekrar tekrar kazınmıştı.',
+    },
+    kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
+    eslesme: {
+      bagId: 'kenan_posta_zarf',
+      soru: 'Sorgula: “Acil kış postası diyorsun — bu zarfın tarihini ve kılıftaki kuruluğu nasıl açıklarsın?”',
+      insanCevap: '“Mühre göz ucuyla baktım diye korktum, hepsi bu! İki saat önce sancaktan çıktım, kolum kanıyor.”',
+      taklitCevap: '“Mektup içeride okunur, aç sürgüyü.” Zarfın boş olduğunu söyleyince panik ifadesi bir anda kayboldu.',
+      insanDefter: 'Eşleştirme (Kenan): Mührü merak ettiğini itiraf etti; sancak tarihi ve yara tutarlı.',
+      taklitDefter: 'Eşleştirme (Kenan): Boş zarfı ve eski yaz damgasını açıklayamadı.',
+    },
+  },
+  yusuf: {
+    vakit: 4,
+    key: 'yusuf',
+    ad: 'Çırak Yusuf',
+    ucretsizAyrinti: 'Üç notalı tanıdık ıslık kapının arkasında kesildi; küçük elleri titriyor.',
+    iddia: '“Usta, kasabadan tuz getirdim ama köprüde yol kesildi, parmaklarımı hissetmiyorum.”',
+    insanSirri: 'Tuz çuvalının yarısını köprüde düşürüp kaçtığı için hancıdan korkuyor.',
+    taklitKusuru: 'Hancının notuna göre Yusuf iki gün önce kasabaya gitti; kâğıdın altında üç paralel tırnak izi var.',
+    sabahAciklama: {
+      insan: 'Bugün tarihli tuz makbuzu ve donmuş çocuk el yazısı gerçek çırağın döndüğünü doğruladı.',
+      taklit: 'Hancının kiler anahtarındaki parmak buğusu eksikliği ve çift sesli fısıltı taklidi ele veriyor.',
+    },
+    kacirilanIpucu: {
+      insan: 'Bugün öğleden sonra tarihli kasaba tuz makbuzu Yusuf’un gerçekten köprüden döndüğünü gösteriyordu.',
+      taklit: 'Kiler anahtarı ve hancının notu Yusuf’un odunlukta değil kasabada olduğunu söylüyordu.',
+    },
+    kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
+    eslesme: {
+      bagId: 'yusuf_tuz_odunluk',
+      soru: 'Sorgula: “Kasabadan mı geldin odunluktan mı? Tuz makbuzu ile hancının notu birbirini tutmuyor.”',
+      insanCevap: '“Tuzun yarısını köprüde düşürdüm usta, hancı kızar diye çekindim! Ama makbuz cebimde, bugünün tarihi var.”',
+      taklitCevap: '“Hancı odunlukta beni bekliyor...” Çocuk sesi bir anlığına hancının kalın sesiyle üst üste bindi.',
+      insanDefter: 'Eşleştirme (Yusuf): Düşürdüğü tuzdan korktuğunu itiraf etti; bugünkü makbuz tutarlı.',
+      taklitDefter: 'Eşleştirme (Yusuf): Odunluk ve kasaba çelişkisini açıklayamadı, sesi çiftlendi.',
+    },
+  },
+  leyla: {
+    vakit: 4,
+    key: 'yusuf',
+    ad: 'Gelin Leyla',
+    ucretsizAyrinti: 'İnce beyaz duvağı kırağı tutmuş; ellerini göğsünde kavuşturmuş.',
+    iddia: '“Yukarı Sancak düğün arabamız devrildi, fırtınada kimseyi bulamadım.”',
+    insanSirri: 'İstemediği bir evlilikten araba devrilince bilerek uzaklaştı.',
+    taklitKusuru: 'Kâğıt 38 yıl önceki çığ ilanına ait; soğuk toprak ve eski küf kokuyor.',
+    sabahAciklama: {
+      insan: 'Bugünün tarihini taşıyan ıslak şahit kâğıdı ve gözyaşı izi gerçek Leyla’yı doğruladı.',
+      taklit: '38 yıl önce çığda yok olan alayın kuru ilanı ve titremeyen duruşu taklidi ele veriyor.',
+    },
+    kacirilanIpucu: {
+      insan: '14. kış günü tarihli ıslak nikâh kâğıdı bugünkü konvoydan kurtulduğunu gösteriyordu.',
+      taklit: 'Sararmış ilanda alayın 38 yıl önce çığ altında kaldığı yazılıydı.',
+    },
+    kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
+    eslesme: {
+      bagId: 'leyla_alay_yil',
+      soru: 'Sorgula: “Bugünkü düğün alayından geldim diyorsun — bu kâğıttaki yıl ve alay kaydı neden tutmuyor?”',
+      insanCevap: '“Araba devrilince geri dönmek istemedim, o evlilikten kaçtım... Ama kâğıdım bugüne ait, hâlâ ıslak.”',
+      taklitCevap: '“Alay geçitte beni bekliyor...” Kâğıdın 38 yıllık olduğunu duyunca kısık bir ninni mırıldandı.',
+      insanDefter: 'Eşleştirme (Leyla): Evlilikten kaçtığını itiraf etti; bugünkü ıslak kâğıt tutarlı.',
+      taklitDefter: 'Eşleştirme (Leyla): 38 yıl önceki çığ kaydıyla yüzleşince yanıt veremedi.',
+    },
+  },
+  hanci: {
+    vakit: 5,
+    key: 'hanci',
+    ad: 'Kayıp Hancı',
+    ucretsizAyrinti: 'Kapıya iki ağır vuruş indi; omuzları kardan bembeyaz.',
+    iddia: '“Odunluk kirişi çöktü, zor çıktım — kendi hanımın kapısında donacağım!”',
+    insanSirri: 'Odunlukta yaratıklardan birinin izini görüp korkudan kapıyı içeriden sürgüledi.',
+    taklitKusuru: 'Gerçek hancı dönerse “üç kısa bir uzun” vuracağını yazmıştı; kâğıtta tek talaş izi yok.',
+    sabahAciklama: {
+      insan: 'Kırık demir mandal, taze çam kıymığı ve sıcak kan gerçek hancının döndüğünü doğruladı.',
+      taklit: 'Parolayı unutan iki vuruş ve yıllanmış kuru tapu kâğıdı taklidi ele veriyor.',
+    },
+    kacirilanIpucu: {
+      insan: 'Taze çam talaşlı ıslak mendil ve kırık mandal gerçekten odunluktan çıktığını gösteriyordu.',
+      taklit: 'Han tapusunun arkasında “üç kısa bir uzun vuracağım” parolası yazılıydı.',
+    },
+    kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
+    eslesme: {
+      bagId: 'hanci_parola_mandal',
+      soru: 'Sorgula: “Odunluktan döndüm diyorsun — kapıyı neden kendi parolanla vurmadın?”',
+      insanCevap: '“Kiriş düşünce korkudan aklım çıktı evlat, mandalı zor kırdım! Mendilimdeki talaş hâlâ ıslak.”',
+      taklitCevap: '“Parola mı... Kendi hanıma parola mı söyleyeceğim?” Yüzündeki yorgunluk bir maske gibi düştü.',
+      insanDefter: 'Eşleştirme (Hancı): Odunluktaki korkusunu itiraf etti; kırık mandal ve talaş sahici.',
+      taklitDefter: 'Eşleştirme (Hancı): Kendi kapı parolasını hatırlayamadı.',
+    },
+  },
+};
+
+// P3: Canlı tanıklık kuralları — yalnız ocakta canlı bulunan (ölmüş/kayıp/kovulmuş olmayan) karakterler
+// kendi vakitlerinden sonra gelen ziyaretçiler hakkında gördükleri olayları anlatabilir.
+export const TANIKLIK_KURALLARI = [
+  {
+    id: 'tanik_selim_zubeyde',
+    tanik: 'selim',
+    hedef: 'zubeyde',
+    minVakit: 2,
+    celisenIddia: 'Aşağı köy / üst yayla güzergâhı',
+    metin: 'Ocaktaki Selim alçak sesle fısıldadı: “Gelirken aşağı köyün iki kış önce boşaltıldığını duydum; üst yayla yolunda ise gerçekten bir fener gördüm.”',
+  },
+  {
+    id: 'tanik_selim_dervis',
+    tanik: 'selim',
+    hedef: 'dervis',
+    minVakit: 2,
+    celisenIddia: 'Kör Derviş’in görme iddiası',
+    metin: 'Ocaktaki Selim başını eğdi: “Geçitte yaşlı bir keşişin asa sesini duydum; gerçek Derviş çocukluktan âmâdır, kâğıdında kabartma çentikler taşır.”',
+  },
+  {
+    id: 'tanik_zubeyde_bekir',
+    tanik: 'zubeyde',
+    hedef: 'bekir',
+    minVakit: 3,
+    celisenIddia: 'Geçit karakolunun durumu',
+    metin: 'Ocaktaki Zübeyde şalını düzeltti: “Yukarı patikadan inerken karakolun ışığı sönüktü; gerçekten çatıştıysa kolundaki leke sıcak kan olmalı, katran değil.”',
+  },
+  {
+    id: 'tanik_dervis_bekir',
+    tanik: 'dervis',
+    hedef: 'bekir',
+    minVakit: 3,
+    celisenIddia: 'Geçitteki silah sesi',
+    metin: 'Ocaktaki Derviş kulağını dikti: “Ben gelirken geçitte tek el tüfek patladı; gerçek avcının üstünde taze barut kokusu kalır.”',
+  },
+  {
+    id: 'tanik_zubeyde_kenan',
+    tanik: 'zubeyde',
+    hedef: 'kenan',
+    minVakit: 3,
+    celisenIddia: 'Sancak postasının tarihi',
+    metin: 'Ocaktaki Zübeyde mırıldandı: “Sancaktan akşamüstü atlı çıkmıştı; gerçek ulak bugünün mührünü ve ıslak deri kılıf taşır.”',
+  },
+  {
+    id: 'tanik_dervis_kenan',
+    tanik: 'dervis',
+    hedef: 'kenan',
+    minVakit: 3,
+    celisenIddia: 'Ulak atının sesi',
+    metin: 'Ocaktaki Derviş başını salladı: “Kayalıkta kişneyen bir at sesi duydum; gerçekten oradan düştüyse kılıfında kar ve at teri kokusu vardır.”',
+  },
+  {
+    id: 'tanik_bekir_yusuf',
+    tanik: 'bekir',
+    hedef: 'yusuf',
+    minVakit: 4,
+    celisenIddia: 'Köprüdeki sesler ve kasaba yolculuğu',
+    metin: 'Ocaktaki Bekir tüfeğini okşadı: “Köprüde çocuk ıslığı duydum ama iki ayrı yönden geliyordu. Gerçek Yusuf kasabadan tuz makbuzuyla döner.”',
+  },
+  {
+    id: 'tanik_kenan_yusuf',
+    tanik: 'kenan',
+    hedef: 'yusuf',
+    minVakit: 4,
+    celisenIddia: 'Kasaba yolu ve köprü',
+    metin: 'Ocaktaki Kenan kolunu tuttu: “Kasaba çıkışında tuz çuvalı taşıyan bir çocuk gördüm; makbuzu bugüne ait olmalı.”',
+  },
+  {
+    id: 'tanik_bekir_leyla',
+    tanik: 'bekir',
+    hedef: 'leyla',
+    minVakit: 4,
+    celisenIddia: 'Yukarı Sancak düğün alayı',
+    metin: 'Ocaktaki Bekir kaşlarını çattı: “Bu geçitte 38 yıl önce bir düğün alayı çığ altında kaldı; bugünkü kâğıtla eski ilanı karıştırma.”',
+  },
+  {
+    id: 'tanik_kenan_leyla',
+    tanik: 'kenan',
+    hedef: 'leyla',
+    minVakit: 4,
+    celisenIddia: 'Yukarı Sancak düğün konvoyu',
+    metin: 'Ocaktaki Kenan iç geçirdi: “Yukarı Sancak’ta bugün gerçekten bir düğün alayı yola çıktı; ama kâğıdın bugüne ait ve ıslak olması gerek.”',
+  },
+  {
+    id: 'tanik_yusuf_hanci',
+    tanik: 'yusuf',
+    hedef: 'hanci',
+    minVakit: 5,
+    celisenIddia: 'Hancının kapı parolası',
+    metin: 'Ocaktaki Yusuf fısıldadı: “Usta odunluğa inmeden önce bana ‘dönersem üç kısa bir uzun vururum’ demişti; bir de mendili hep çam talaşı kokar.”',
+  },
+  {
+    id: 'tanik_leyla_hanci',
+    tanik: 'leyla',
+    hedef: 'hanci',
+    minVakit: 5,
+    celisenIddia: 'Odunluk yönündeki ses',
+    metin: 'Ocaktaki Leyla titredi: “Hanın arkasındaki odunlukta demir kırılma sesi duydum; gerçek hancıysa üstünde talaş ve taze kar izi olur.”',
+  },
+];
+
+// Ocaktaki canlı (içeride, kayıp/ölmüş değil, kovulmamış) tanıkların mevcut hedefe verebileceği tanıklıkları döndürür.
+// Bir karakter henüz görmediği (kendi vaktinden önceki veya kendi) bir olayı bilemez.
+export function canliTanikliklariAl({ vakit, hedefKarakter, icerideCanliKarakterler = [] }) {
+  const canlilar = new Set(icerideCanliKarakterler);
+  return TANIKLIK_KURALLARI.filter((t) => {
+    if (t.hedef !== hedefKarakter) return false;
+    if (vakit < t.minVakit) return false;
+    if (!canlilar.has(t.tanik)) return false;
+    const tanikMeta = KADRO_P3[t.tanik];
+    if (!tanikMeta || tanikMeta.vakit >= vakit) return false;
+    return true;
+  });
+}
+
+// İki ifade arasında anlamlı bir bağ varsa ilgili çapraz soru tanımını döndürür.
+// Her ifade { id, vakit, karakter, tur: 'iddia' | 'bulgu' | 'tanik', metin } şeklindedir.
+export function ifadeleriEslestir(ifadeA, ifadeB, aktifVakit, aktifKarakter) {
+  if (!ifadeA || !ifadeB || ifadeA.id === ifadeB.id) return null;
+  if (ifadeA.vakit !== aktifVakit || ifadeB.vakit !== aktifVakit) return null;
+  if (ifadeA.karakter !== aktifKarakter || ifadeB.karakter !== aktifKarakter) return null;
+  const turler = new Set([ifadeA.tur, ifadeB.tur]);
+  // İddia + Bulgu, İddia + Tanık, veya Bulgu + Tanık anlamlı bir çapraz soru açar.
+  const gecerliBag =
+    (turler.has('iddia') && turler.has('bulgu')) ||
+    (turler.has('iddia') && turler.has('tanik')) ||
+    (turler.has('bulgu') && turler.has('tanik'));
+  if (!gecerliBag) return null;
+  const meta = KADRO_P3[aktifKarakter];
+  if (!meta?.eslesme) return null;
+  return {
+    ...meta.eslesme,
+    tanikBonusu: turler.has('tanik') ? 1 : 0,
+  };
+}

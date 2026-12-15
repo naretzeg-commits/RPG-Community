@@ -173,7 +173,7 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], kulup
 
   const mansetHtml = manset ? `
     <article class="manset ${manset.gorsel ? '' : 'manset--gorselsiz'}">
-      ${manset.gorsel ? `<div class="manset__medya"><img src="${esc(manset.gorsel)}" alt=""></div>` : ''}
+      ${manset.gorsel ? `<div class="manset__medya"><img src="${esc(manset.gorsel)}" alt="" referrerpolicy="no-referrer"></div>` : ''}
       <div class="manset__metin">
         <div class="kicker">${esc(manset.kaynak)} <span>· ${esc(tarihKisa(manset.tarih))}</span></div>
         <h2 class="manset__h">${esc(kisalt(manset.baslik, 115))}</h2>

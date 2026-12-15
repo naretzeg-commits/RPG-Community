@@ -77,17 +77,6 @@
     .rehber-kartlar > li { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line, rgba(255,255,255,.1)); border-top: 3px solid var(--p-accent, #e4002b); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 88%, transparent); }
     .rehber-kartlar .rows__value { order: -1; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--p-accent, #e4002b) 16%, transparent); color: var(--p-ink, #f1efec); }
     .rehber-kartlar > li > p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--p-muted, #a6a29d); }
-    .gm-masa-kartlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: var(--s-6) 0; }
-    @media (max-width: 780px) { .gm-masa-kartlar { grid-template-columns: 1fr; } }
-    .gm-masa-kart { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line, rgba(255,255,255,.12)); border-top: 3px solid var(--p-accent, #e4002b); background: color-mix(in srgb, var(--p-surface, #1a1a1a) 92%, transparent); }
-    .gm-masa-kart h2 { margin: 0 0 10px; font-size: 17px; line-height: 1.25; }
-    .gm-masa-kart ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.48; color: var(--p-muted, #a6a29d); }
-    .gm-masa-kart li b { color: var(--p-ink, #f1efec); }
-    @media print {
-      header.nav, footer.footer, .detay-foto, .btn-row, .infografik-svg { display: none !important; }
-      .gm-masa-kart, .rehber-kartlar > li { break-inside: avoid; border: 1px solid #333 !important; background: #fff !important; color: #111 !important; }
-      .gm-masa-kart ul, .gm-masa-kart li b, .rehber-kartlar > li > p { color: #111 !important; }
-    }
   </style>
   <section class="section page-top" aria-labelledby="h">
     <div class="wrap">
@@ -124,52 +113,8 @@
         <li><span class="rows__name">6. Üç ipucu kuralı</span><p>Hikâyenin ilerlemesi için kritik olan her bilgiyi tek bir zarın arkasına saklama; farklı yollardan üç ipucu yerleştir.</p><span class="rows__value">Gizem</span></li>
         <li><span class="rows__name">7. Güvenlik araçlarını normalleştir</span><p>Oturum başında 1 dakikada X-Kartı ve Açık Kapı kuralını hatırlat; herkes kendini rahat hissederse rol yapma derinleşir.</p><span class="rows__value">Güvenlik</span></li>
       </ul>
-
-      <h2 class="t-h3" style="margin-top: var(--s-6); margin-bottom: var(--s-2);">Masa başı hızlı başvuru kartları (A4 yazdırılabilir)</h2>
-      <p class="t-small muted" style="margin-top:0;">İlk oturumunu yönetirken ekran arkasında açık tutabileceğin 4 pratik şablon: hazırlık, Oturum 0, anlık zorluk derecesi ve acil masa çözümleri.</p>
-      <div class="gm-masa-kartlar" aria-label="GM masa başı hızlı başvuru kartları">
-        <article class="gm-masa-kart">
-          <h2>1. 15 Dakikalık Oturum Hazırlığı</h2>
-          <ul>
-            <li><b>Güçlü başlangıç:</b> Karakterleri boş bir handa bekletmek yerine acil bir olayla aç (ör. kapı kırılır, bir haberci yere yığılır).</li>
-            <li><b>3 mekân + 3 NPC:</b> Her NPC için tek cümle yeter — <em>Adı, göze çarpan bir özelliği, şu an ne istediği</em>.</li>
-            <li><b>3 sır veya ipucu:</b> Bunları belli bir odaya kilitleme; oyuncular nereye bakarsa oraya yerleştir.</li>
-            <li><b>1 geri sayım saati:</b> Oyuncular hiçbir şey yapmazsa kötü adamın 3 adımda ne başaracağını yaz.</li>
-          </ul>
-        </article>
-        <article class="gm-masa-kart">
-          <h2>2. Oturum 0 (Session Zero) — 10 Dakikalık Akış</h2>
-          <ul>
-            <li><b>Ton ve beklenti:</b> Ciddi karanlık fantezi mi, rahat mizahi macera mı? Savaş / keşif / rol yapma dengesi ne olsun?</li>
-            <li><b>Sınırlar (Çizgiler &amp; Perdeler):</b> Masada kesinlikle yer almayacak temaları (Çizgi) ve perde arkasında geçilecekleri (Perde) netleştir.</li>
-            <li><b>Grup bağı:</b> "Karakterler neden birlikte hareket ediyor?" sorusunu oyun başlamadan oyunculara bağlat.</li>
-            <li><b>Lojistik:</b> Oturum süresi, mola zamanı ve bir oyuncu gelemediğinde karakterine ne olacağı baştan konuşulur.</li>
-          </ul>
-        </article>
-        <article class="gm-masa-kart">
-          <h2>3. Anlık Zorluk Derecesi (DC) &amp; Zar Kuralı</h2>
-          <ul>
-            <li><b>Ne zaman zar attırılır?</b> Yalnızca hem başarının hem başarısızlığın hikâyeyi ilginç yöne taşıdığı riskli anlarda. Zaman baskısı yoksa zar attırma.</li>
-            <li><b>5e / d20 hızlı DC:</b> Kolay <code>10</code> · Orta <code>15</code> · Zor <code>20</code> · Çok Zor <code>25</code>.</li>
-            <li><b>Başarısızlığı ileriye taşı:</b> "Kilit açılmadı, bitti" yerine "Açıldı ama maymuncuk kırıldı ve koridordan ayak sesi geliyor" de.</li>
-            <li><b>Doğaçlama isim &amp; tepki:</b> Beklenmedik NPC için hazır 5 isimlik yedek liste tut; zar atarak tavrını (dostane / temkinli / düşmanca) belirle.</li>
-          </ul>
-        </article>
-        <article class="gm-masa-kart">
-          <h2>4. Sık Karşılaşılan 5 Sorun &amp; Hızlı Çözüm</h2>
-          <ul>
-            <li><b>Oyuncular planladığın yere gitmedi:</b> Hazırladığın zindanı veya NPC'yi onların gittiği yolun önüne taşı (haritada görmedikleri şey henüz sabit değildir).</li>
-            <li><b>Savaş çok uzadı:</b> Son 1–2 düşman morali bozulup kaçsın ya da teslim olsun; kalan CP'yi sonuna kadar kazımaya gerek yok.</li>
-            <li><b>İki oyuncu aralarında tartıştı:</b> Kısa 5 dakikalık mola ver, karakter içi (IC) ile oyuncu dışı (OOC) ayrımını sakinçe kur.</li>
-            <li><b>Grup tıkandı, ne yapacağını bilmiyor:</b> Bir NPC kapıyı çalsın, yeni bir tehdit belirsin ya da bildikleri 2 seçeneği yüksek sesle özetle.</li>
-            <li><b>Kuralı unuttun:</b> "Bu tur böyle oynayalım, oturumdan sonra kontrol edip gelecek hafta kesinleştirelim" de ve tempoyu koru.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="btn-row" style="margin-top: var(--s-4);">
-        <button type="button" class="btn btn--primary" onclick="window.print()">A4 GM Kartını Yazdır</button>
-        <a class="btn btn--secondary" href="../gm-cantasi/">İlk Oyun A4 GM Çantası</a>
+      <div class="btn-row" style="margin-top: var(--s-6);">
+        <a class="btn btn--primary" href="../gm-cantasi/">İlk Oyun A4 GM Çantası</a>
         <a class="btn btn--secondary" href="../oturum/">Oturum hazırlık kâğıdı</a>
         <a class="btn btn--secondary" href="../bes-oda/">5 odalı zindan</a>
       </div>

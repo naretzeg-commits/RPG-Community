@@ -170,7 +170,7 @@ function gazeteCiz() {
     <div class="gz-front">
       <div>
         <a class="gz-manset${manset.gorsel ? '' : ' gz-manset--gorselsiz'}" href="${esc(manset.url)}" target="_blank" rel="noopener">
-          ${manset.gorsel ? `<img class="gz-manset__img" src="${esc(manset.gorsel)}" alt="${esc(manset.baslik)}" loading="eager">` : ''}
+          ${manset.gorsel ? `<img class="gz-manset__img" src="${esc(manset.gorsel)}" alt="${esc(manset.baslik)}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.gz-manset')?.classList.add('gz-manset--gorselsiz');this.remove()">` : ''}
           <div>
             <div class="gz-kicker">MANŞET · ${esc(manset.kaynak)} <span>· ${esc(goreliGun(manset.tarih))}</span></div>
             <h2 class="gz-manset__h">${esc(manset.baslik)}</h2>

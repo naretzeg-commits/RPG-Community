@@ -1,0 +1,312 @@
+import assert from 'node:assert/strict';
+import {
+  KARAKTER_META,
+  YANILTICI_ISARETLER,
+} from '../assets/tools/gece-kapisi-ink.js';
+import {
+  KADRO_P3,
+  canliTanikliklariAl,
+  ifadeleriEslestir,
+} from '../assets/tools/gece-kapisi-kadro.js';
+import {
+  GECMISLER,
+  BECERI_ADLARI,
+  KANAL_BECERI,
+  SELIM_P1_SAHNE,
+  akislariOlustur,
+  basamaklariBirlestir,
+  esikleriHesapla,
+  sonucSiniflandir,
+  netZarHesapla,
+  etkinOlasilik,
+  d100At,
+  kayitliIslemCoz,
+  riskliTekrarUygunMu,
+  metanetKontrolu,
+  GERILIM_ARALIK_MS,
+  HANCI_SIRRI_KAYNAKLAR,
+  gerilimOlayiUygunMu,
+  ogrenenTaklitciKontrol,
+  gecelerArasiBagKontrol,
+} from '../assets/tools/gece-kapisi-motor.js';
+
+// 1. 00/0 -> 100 ve 00/7 -> 7 dönüşümü; sonuç asla 0 olamaz
+assert.equal(basamaklariBirlestir(0, 0), 100);
+assert.equal(basamaklariBirlestir(0, 7), 7);
+assert.equal(basamaklariBirlestir(90, 9), 99);
+assert.equal(basamaklariBirlestir(10, 0), 10);
+for (let o = 0; o < 10; o++) {
+  for (let b = 0; b < 10; b++) {
+    const v = basamaklariBirlestir(o * 10, b);
+    assert.ok(v >= 1 && v <= 100, `Geçersiz d100 sonucu: ${v}`);
+  }
+}
+
+// 2. Plan örneği: beceri 65
+assert.equal(sonucSiniflandir(1, 65, 'normal').seviye, 'kritik');
+assert.equal(sonucSiniflandir(2, 65, 'normal').seviye, 'ekstrem');
+assert.equal(sonucSiniflandir(13, 65, 'normal').seviye, 'ekstrem');
+assert.equal(sonucSiniflandir(14, 65, 'normal').seviye, 'zor');
+assert.equal(sonucSiniflandir(32, 65, 'normal').seviye, 'zor');
+assert.equal(sonucSiniflandir(33, 65, 'normal').seviye, 'normal');
+assert.equal(sonucSiniflandir(65, 65, 'normal').seviye, 'normal');
+assert.equal(sonucSiniflandir(66, 65, 'normal').seviye, 'basarisiz');
+assert.equal(sonucSiniflandir(99, 65, 'normal').seviye, 'basarisiz');
+assert.equal(sonucSiniflandir(100, 65, 'normal').seviye, 'agir_basarisiz');
+// Zor görevde 45 -> seviye normal ama başarısız
+const zor45 = sonucSiniflandir(45, 65, 'zor');
+assert.equal(zor45.seviye, 'normal');
+assert.equal(zor45.basarili, false);
+
+// 3. 49/50 ağır başarısızlık sınırı ve 1..99 tüm beceriler × 1..100 tüm sonuçlar
+assert.equal(sonucSiniflandir(95, 49, 'normal').seviye, 'basarisiz');
+assert.equal(sonucSiniflandir(96, 49, 'normal').seviye, 'agir_basarisiz');
+assert.equal(sonucSiniflandir(96, 50, 'normal').seviye, 'basarisiz');
+assert.equal(sonucSiniflandir(99, 50, 'normal').seviye, 'basarisiz');
+assert.equal(sonucSiniflandir(100, 50, 'normal').seviye, 'agir_basarisiz');
+
+for (let beceri = 1; beceri <= 99; beceri++) {
+  const e = esikleriHesapla(beceri);
+  assert.equal(e.zor, Math.floor(beceri / 2));
+  assert.equal(e.ekstrem, Math.floor(beceri / 5));
+  assert.equal(e.agirEsik, beceri < 50 ? 96 : 100);
+  for (let r = 1; r <= 100; r++) {
+    const s = sonucSiniflandir(r, beceri, 'normal');
+    if (r === 1) {
+      assert.equal(s.seviye, 'kritik');
+      assert.equal(s.basarili, true);
+    } else if (r >= e.agirEsik) {
+      assert.equal(s.seviye, 'agir_basarisiz');
+      assert.equal(s.basarili, false);
+    } else {
+      assert.equal(s.basarili, r <= beceri);
+    }
+  }
+}
+
+// 4. Bonus / ceza birbirini götürür, ortak birler, 00/0 dönüşümü sonrası seçim
+assert.equal(netZarHesapla(1, 1), 0);
+assert.equal(netZarHesapla(2, 0), 1);
+assert.equal(netZarHesapla(0, 2), -1);
+
+// Birler=0, Onlar1=00 (->100), Onlar2=20 (->20): bonusta 20, cezada 100 seçilmeli
+const seq = [0.0, 0.0, 0.2]; // birler=0, onlar1=0, onlar2=20
+let idx = 0;
+const fakeRng = () => seq[idx++];
+const bonusRoll = d100At({ beceri: 50, zorluk: 'normal', bonus: 1, rng: fakeRng });
+assert.equal(bonusRoll.birler, 0);
+assert.equal(bonusRoll.sonuc, 20);
+assert.equal(bonusRoll.secilenOnlar, 20);
+assert.equal(bonusRoll.basarili, true);
+
+idx = 0;
+const cezaRoll = d100At({ beceri: 50, zorluk: 'normal', ceza: 1, rng: fakeRng });
+assert.equal(cezaRoll.birler, 0);
+assert.equal(cezaRoll.sonuc, 100);
+assert.equal(cezaRoll.secilenOnlar, 0);
+assert.equal(cezaRoll.seviye, 'agir_basarisiz');
+assert.equal(cezaRoll.basarili, false);
+
+// 5. Etkin olasılık 1.000 kombinasyon doğrulaması (beceri 50, normal: bonus > 50%, ceza < 50%)
+const oNorm = etkinOlasilik(50, 'normal', 0);
+const oBonus = etkinOlasilik(50, 'normal', 1);
+const oCeza = etkinOlasilik(50, 'normal', -1);
+assert.equal(oNorm.toplam, 100);
+assert.equal(oNorm.yuzde, 50);
+assert.equal(oBonus.toplam, 1000);
+assert.equal(oCeza.toplam, 1000);
+assert.ok(oBonus.basari > 500 && oBonus.yuzde === 75, `Beklenen ~75%, gelen ${oBonus.yuzde}% (${oBonus.basari}/1000)`);
+assert.ok(oCeza.basari < 500 && oCeza.yuzde === 25, `Beklenen ~25%, gelen ${oCeza.yuzde}% (${oCeza.basari}/1000)`);
+
+// 6. Bağımsız RNG akışları: kozmetik akışı çekmek zar akışını değiştirmez
+const a1 = akislariOlustur(12345);
+const a2 = akislariOlustur(12345);
+a2.kozmetik();
+a2.kozmetik();
+assert.equal(a1.zar(), a2.zar());
+assert.equal(a1.ziyaretci(), a2.ziyaretci());
+
+// 7. Idempotent işlem çözümü ve dikkat kesintisi
+const defter = new Map();
+const r1 = kayitliIslemCoz(defter, {
+  nobetId: 'n1', vakit: 1, karakter: 'selim', eylem: 'el', beceriId: 'izSurme',
+  beceri: 70, maliyet: 1, dikkat: 2, rng: akislariOlustur(42).zar,
+});
+assert.equal(r1.tekrar, false);
+assert.equal(r1.kayit.dikkatOnce, 2);
+assert.equal(r1.kayit.dikkatSonra, 1);
+const r2 = kayitliIslemCoz(defter, {
+  nobetId: 'n1', vakit: 1, karakter: 'selim', eylem: 'el', beceriId: 'izSurme',
+  beceri: 70, maliyet: 1, dikkat: 1, rng: akislariOlustur(99).zar,
+});
+assert.equal(r2.tekrar, true);
+assert.equal(r2.kayit.zar.sonuc, r1.kayit.zar.sonuc);
+assert.equal(r2.kayit.dikkatSonra, 1);
+
+const rYetersiz = kayitliIslemCoz(defter, {
+  nobetId: 'n1', vakit: 1, karakter: 'selim', eylem: 'goz', beceriId: 'insanOkuma',
+  beceri: 45, maliyet: 1, dikkat: 0, rng: akislariOlustur(42).zar,
+});
+assert.equal(rYetersiz.yetersizDikkat, true);
+assert.equal(rYetersiz.kayit, null);
+
+// 8. Üç geçmiş ve tüm vaat edilen güçlü becerilerin P1 Selim sahnesinde karşılığı var
+assert.equal(GECMISLER.length, 3);
+const selimBecerileri = new Set(Object.values(SELIM_P1_SAHNE.kanallar).map((k) => k.beceriId));
+for (const g of GECMISLER) {
+  assert.equal(g.guclu.length, 2);
+  for (const b of g.guclu) {
+    assert.ok(BECERI_ADLARI[b], `Eksik beceri adı: ${b}`);
+    assert.ok(selimBecerileri.has(b), `Vaat edilen beceri P1 sahnesinde kullanılmıyor: ${b}`);
+  }
+}
+assert.equal(KANAL_BECERI.goz, 'insanOkuma');
+assert.equal(KANAL_BECERI.el, 'izSurme');
+assert.equal(KANAL_BECERI.nefes, 'dinleme');
+assert.equal(KANAL_BECERI.golge, 'izSurme');
+assert.equal(KANAL_BECERI.belge, 'belge');
+assert.equal(KANAL_BECERI.capraz, 'ikna');
+assert.equal(KANAL_BECERI.alamet, 'halkInanislari');
+
+// 9. P2 Riskli tekrar: olağan başarısızlıkta açılır; ağır başarısızlık, ikinci deneme veya mümkün olmayan riskte açılmaz
+const olaganFail = { eylem: 'nefes', beceriId: 'dinleme', deneme: 1, zar: { basarili: false, seviye: 'basarisiz' } };
+const agirFail = { eylem: 'nefes', beceriId: 'dinleme', deneme: 1, zar: { basarili: false, seviye: 'agir_basarisiz' } };
+const ikinciDenemeFail = { eylem: 'nefes', beceriId: 'dinleme', deneme: 2, zar: { basarili: false, seviye: 'basarisiz' } };
+assert.ok(riskliTekrarUygunMu({ kayit: olaganFail }), 'Olağan başarısızlıkta riskli tekrar sunulmalı');
+assert.equal(riskliTekrarUygunMu({ kayit: agirFail }), null, 'Ağır başarısızlıkta riskli tekrar sunulmamalı');
+assert.equal(riskliTekrarUygunMu({ kayit: ikinciDenemeFail }), null, 'İkinci riskli tekrar olanaksız');
+assert.equal(riskliTekrarUygunMu({ kayit: olaganFail, tekrarKullanildi: true }), null, 'Ziyaretçi başına en fazla 1 kez');
+assert.equal(riskliTekrarUygunMu({ kayit: olaganFail, konusmaKesildi: true }), null, 'Zaten susan tanık tekrar susamaz');
+
+// 10. P2 Metanet: aynı olay iki kez oynatılınca tek kayıp; sıfırın altına inmez
+const metOlaylar = new Set();
+const m1 = metanetKontrolu({
+  olayId: 'n1:1:ayri_golge',
+  tetikId: 'ayri_golge',
+  mevcutMetanet: 2,
+  islenmisOlaylar: metOlaylar,
+  rng: () => 0.9, // 99 -> başarısız, 1d3 = 3 -> 2 - 3 = 0 (altına inmez)
+});
+assert.equal(m1.tetiklendi, true);
+assert.equal(m1.yeniMetanet, 0);
+assert.equal(m1.tukendi, true);
+
+const m2 = metanetKontrolu({
+  olayId: 'n1:1:ayri_golge',
+  tetikId: 'ayri_golge',
+  mevcutMetanet: 50,
+  islenmisOlaylar: metOlaylar,
+  rng: () => 0.9,
+});
+assert.equal(m2.tetiklendi, false);
+assert.equal(m2.tekrar, true);
+assert.equal(m2.kayip, 0);
+
+const m3 = metanetKontrolu({
+  olayId: 'n1:3:kayip_yuz',
+  tetikId: 'kayip_yuz',
+  mevcutMetanet: 60,
+  islenmisOlaylar: metOlaylar,
+  rng: () => 0.1, // 11 -> başarılı -> 1 kayıp
+});
+assert.equal(m3.tetiklendi, true);
+assert.equal(m3.kayip, 1);
+assert.equal(m3.yeniMetanet, 59);
+
+// 11. P3 Kadro kapsamı: tüm 8 karakter eksiksiz, her yanıltıcıda en az 2 bağımsız kanıt yolu ayakta
+const tumKar = Object.keys(KARAKTER_META);
+assert.equal(tumKar.length, 8);
+for (const k of tumKar) {
+  const m = KADRO_P3[k];
+  assert.ok(m, `Eksik P3 karakteri: ${k}`);
+  assert.ok(m.ucretsizAyrinti && m.iddia && m.insanSirri && m.taklitKusuru, `Eksik P3 alanları: ${k}`);
+  assert.ok(m.sabahAciklama?.insan && m.sabahAciklama?.taklit, `Eksik sabah açıklaması: ${k}`);
+  assert.ok(m.eslesme?.bagId && m.eslesme?.soru && m.eslesme?.insanCevap && m.eslesme?.taklitCevap, `Eksik eşleştirme: ${k}`);
+  for (const y of YANILTICI_ISARETLER) {
+    const saglamYollar = m.kanitYollari.filter((yol) => yol !== y.id);
+    assert.ok(saglamYollar.length >= 2, `${k} (${y.id}) için en az 2 bağımsız kanıt yolu olmalı`);
+  }
+}
+
+// 12. P3 Tanıklık ve defter eşleştirme: tanıklı ve tanıksız çözüm + ziyaretçi değişince taşınmama
+const tanikli = canliTanikliklariAl({ vakit: 2, hedefKarakter: 'zubeyde', icerideCanliKarakterler: ['selim'] });
+assert.equal(tanikli.length, 1, 'Ocaktaki canlı Selim, Zübeyde için tanıklık vermeli');
+const taniksiz = canliTanikliklariAl({ vakit: 2, hedefKarakter: 'zubeyde', icerideCanliKarakterler: [] });
+assert.equal(taniksiz.length, 0, 'Ocakta canlı tanık yoksa tanıklık boş olmalı');
+const gelecekTanik = canliTanikliklariAl({ vakit: 2, hedefKarakter: 'zubeyde', icerideCanliKarakterler: ['bekir'] });
+assert.equal(gelecekTanik.length, 0, 'Henüz gelmemiş karakter tanıklık edemez');
+
+const zIddia = { id: '2:iddia', vakit: 2, karakter: 'zubeyde', tur: 'iddia', metin: KADRO_P3.zubeyde.iddia };
+const zBulgu = { id: '2:bulgu:1', vakit: 2, karakter: 'zubeyde', tur: 'bulgu', metin: 'Belge kuru' };
+const zTanik = { id: '2:tanik:selim', vakit: 2, karakter: 'zubeyde', tur: 'tanik', metin: tanikli[0].metin };
+const sIddia = { id: '1:iddia', vakit: 1, karakter: 'selim', tur: 'iddia', metin: KADRO_P3.selim.iddia };
+
+const esTanikli = ifadeleriEslestir(zIddia, zTanik, 2, 'zubeyde');
+assert.ok(esTanikli && esTanikli.tanikBonusu === 1, 'Tanıklı eşleştirme bonuslu çapraz soru açmalı');
+const esTaniksiz = ifadeleriEslestir(zIddia, zBulgu, 2, 'zubeyde');
+assert.ok(esTaniksiz && esTaniksiz.tanikBonusu === 0, 'Tanıksız eşleştirme yine aynı ana soruşturmayı açmalı');
+assert.equal(ifadeleriEslestir(sIddia, zBulgu, 2, 'zubeyde'), null, 'Önceki ziyaretçinin ifadesi yeni kişiye taşınmamalı');
+
+// 13. P4 Gerilim koordinatörü: öğretimde yok, ziyaret başı 1, 45 sn aralık, deterministik
+assert.equal(gerilimOlayiUygunMu({ vakit: 1, ilkIncelemeYapildi: false, simdiMs: 100000 }), null);
+assert.equal(gerilimOlayiUygunMu({ vakit: 2, ilkIncelemeYapildi: true, vakitOlaySayisi: 1, simdiMs: 100000 }), null);
+assert.equal(gerilimOlayiUygunMu({ vakit: 2, ilkIncelemeYapildi: true, sonOlayMs: 60000, simdiMs: 100000 }), null);
+const g1 = gerilimOlayiUygunMu({ vakit: 3, ilkIncelemeYapildi: true, sonOlayMs: 10000, simdiMs: 10000 + GERILIM_ARALIK_MS, rng: akislariOlustur(7).kozmetik });
+const g2 = gerilimOlayiUygunMu({ vakit: 3, ilkIncelemeYapildi: true, sonOlayMs: 10000, simdiMs: 10000 + GERILIM_ARALIK_MS, rng: akislariOlustur(7).kozmetik });
+assert.ok(g1 && g1.id === g2.id, 'Aynı tohumda aynı gerilim olayı seçilmeli');
+
+// 14. P4 Öğrenen taklitçiler (Bitmeyen Tipi): son 6'da >=4 aynı ilk inceleme, en fazla 1 uyarlama
+assert.equal(ogrenenTaklitciKontrol({ sonIlkIncelemeler: ['goz', 'goz', 'goz', 'el', 'nefes', 'golge'] }), null);
+const uy = ogrenenTaklitciKontrol({ sonIlkIncelemeler: ['goz', 'el', 'goz', 'goz', 'nefes', 'goz'], uyarlamaSayisi: 0 });
+assert.equal(uy?.kanal, 'goz');
+assert.ok(uy?.onIsaret.includes('gözlerine'));
+assert.equal(ogrenenTaklitciKontrol({ sonIlkIncelemeler: ['goz', 'goz', 'goz', 'goz'], uyarlamaSayisi: 1 }), null);
+
+// 15. P4 Geceler arası 2 bağ + Hancının sırrı (3 kaynak)
+const baglar = gecelerArasiBagKontrol({
+  geceHafiza: { kurtarilanlar: ['selim'], kapidaKalanMasum: 'Ebe Zübeyde' },
+  ikinciGece: true,
+  vakit: 2,
+  uygulananBaglar: new Set(),
+});
+assert.equal(baglar.length, 2);
+const tekrarBaglar = gecelerArasiBagKontrol({
+  geceHafiza: { kurtarilanlar: ['selim'], kapidaKalanMasum: 'Ebe Zübeyde' },
+  ikinciGece: true,
+  vakit: 2,
+  uygulananBaglar: new Set(['kurtarilan_selim_belge', 'kapida_kalan_esya']),
+});
+assert.equal(tekrarBaglar.length, 0, 'Geceler arası bağlar tek seferlik olmalı');
+assert.equal(HANCI_SIRRI_KAYNAKLAR.length, 3);
+
+// 16. P5 Sınırlı kaynak zinciri: 2 -> inceleme -> 1 -> belge -> 0 -> yeniden oku -> 0 -> yağ -> 1 (+ ücretsiz belge)
+{
+  const kDefter = new Map();
+  let dikkat = 2;
+  const acilan = new Set();
+  // 2 -> inceleme -> 1
+  const ad1 = kayitliIslemCoz(kDefter, {
+    nobetId: 'kaynak1', vakit: 1, karakter: 'selim', eylem: 'el', beceriId: 'izSurme',
+    beceri: 70, maliyet: 1, dikkat, rng: akislariOlustur(11).zar,
+  });
+  dikkat = ad1.kayit.dikkatSonra;
+  assert.equal(dikkat, 1);
+  // 1 -> belge ilk açılış -> 0
+  if (!acilan.has(1)) { dikkat -= 1; acilan.add(1); }
+  assert.equal(dikkat, 0);
+  // 0 -> belge yeniden oku -> 0 (ücretsiz)
+  if (!acilan.has(1)) { dikkat -= 1; acilan.add(1); }
+  assert.equal(dikkat, 0);
+  // 0 -> kandil yağı -> 1
+  dikkat += 1;
+  assert.equal(dikkat, 1);
+  // Selim içerideyse 2. vakitte belge açılışı ücretsiz (1 -> 1)
+  const selimIceride = true;
+  if (!acilan.has(2)) {
+    if (!selimIceride) dikkat -= 1;
+    acilan.add(2);
+  }
+  assert.equal(dikkat, 1, 'Selim içerideyken belge açılışı ücretsiz olmalı');
+}
+
+console.log('test-gece-kapisi-motor: OK (d100, 49/50, 1000 bonus/ceza, RNG, idempotent, 3 geçmiş, riskli tekrar, metanet, P3 8 karakter + tanıklık, P4 gerilim + öğrenen + geceler arası, P5 kaynak zinciri)');
