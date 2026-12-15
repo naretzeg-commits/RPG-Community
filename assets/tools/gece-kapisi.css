@@ -2525,18 +2525,23 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   border-bottom: 1px solid rgba(90,64,42,.25);
 }
 
-/* Kapı modunda dış geçit & ahşap eşik tam netlikte, üstünde yuvarlak gözetleme deliği vinyeti */
+/* Kapı modunda dış geçit & ahşap eşik tam netlikte, PixiJS eski ocak tuvali gizlenir, dikdörtgen kapak kutusu yok */
+#top[data-kapi-aktif="1"] .gk-sol > canvas {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 #top[data-kapi-aktif="1"] .gk-arka {
   filter: none;
   opacity: 1;
   transition: filter .4s ease;
 }
-#top[data-kapi-aktif="1"] .gk-kapi-kanat {
-  display: none;
+#top[data-kapi-aktif="1"] .gk-kapi-kanat,
+#top[data-kapi-aktif="1"] .gk-kapak-surgu {
+  display: none !important;
 }
 #top[data-kapi-aktif="1"] .gk-kapi-cerceve {
   opacity: 1;
-  background: radial-gradient(ellipse 74% 82% at 50% 50%, transparent 48%, rgba(2,4,4,.68) 76%, rgba(0,0,0,.97) 96%);
+  background: radial-gradient(ellipse 76% 84% at 50% 50%, transparent 50%, rgba(2,5,4,.62) 78%, rgba(0,0,0,.96) 97%);
 }
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap {
   width: min(66%, 430px);
@@ -2560,12 +2565,17 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   -webkit-mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 50%, rgba(0,0,0,.62) 74%, transparent 98%);
   mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 50%, rgba(0,0,0,.62) 74%, transparent 98%);
 }
-/* Şeffaf belden-yukarı cutout figür: doğrudan ahşap eşik tahtalarının önünde, sol-orta konumda durur */
+/* Şeffaf belden-yukarı cutout figür: kutusuz, perdesiz, doğrudan ahşap eşik tahtalarının önünde sol-altta */
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout {
-  width: min(58%, 340px);
+  position: absolute;
+  left: 7%;
+  bottom: 0;
+  width: min(50%, 330px);
   height: 94%;
-  align-self: flex-end;
-  margin-right: 18%;
+  margin: 0;
+}
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .gk-fener-maske {
+  display: none !important;
 }
 #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout img {
   object-fit: contain;
@@ -2573,7 +2583,28 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   -webkit-mask-image: none;
   mask-image: none;
   image-rendering: pixelated;
-  filter: drop-shadow(0 12px 24px rgba(0,0,0,.85));
+  filter: drop-shadow(0 12px 24px rgba(0,0,0,.88));
+}
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout.gk-aralik-kapali img {
+  filter: brightness(.92) contrast(1.05) drop-shadow(0 12px 24px rgba(0,0,0,.88));
+}
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .gk-hotspots {
+  opacity: 1;
+  pointer-events: auto;
+}
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .gk-hotspot:not(:disabled) {
+  opacity: .78;
+  border: 1px solid rgba(164,214,186,.45);
+  background: rgba(6,12,10,.82);
+  color: #d6f0de;
+  font-size: 10.5px;
+  padding: 4px 8px;
+}
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-cutout .gk-hotspot:hover:not(:disabled) {
+  opacity: 1;
+  border-color: #d8ffe6;
+  background: rgba(14,28,22,.94);
+  color: #f4fff7;
 }
 /* Kapı açıkken adamın doğrudan üstünden inceleme noktaları net ve dokunulabilir */
 #top[data-kapi-aktif="1"] .gk-portre-kap.gk-aralik-acik .gk-hotspot:not(:disabled) {
