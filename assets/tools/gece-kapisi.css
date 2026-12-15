@@ -2464,3 +2464,125 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
   color: #7c7265;
   font-style: italic;
 }
+
+/* === BÜTÜNLEŞİK KAPI GİRİŞİ SAHNESİ (NO, I'M NOT A HUMAN PERSPEKTİFİ) === */
+.gk-kapi-cerceve {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+#top[data-kapi-aktif="1"] .gk-kapi-cerceve {
+  opacity: 1;
+}
+.gk-kapi-kanat {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(44px, 19%, 155px);
+  background:
+    repeating-linear-gradient(90deg, rgba(255,210,160,.025) 0 2px, transparent 2px 18px),
+    linear-gradient(180deg, #160f0c 0%, #0f0a08 55%, #090605 100%);
+  box-shadow: inset 0 0 28px rgba(0,0,0,.9);
+}
+.gk-kapi-kanat.sol {
+  left: 0;
+  border-right: 3px solid #2b1d14;
+  box-shadow:
+    inset -10px 0 22px rgba(0,0,0,.85),
+    18px 0 42px rgba(0,0,0,.92);
+}
+.gk-kapi-kanat.sag {
+  right: 0;
+  border-left: 3px solid #2b1d14;
+  box-shadow:
+    inset 10px 0 22px rgba(0,0,0,.85),
+    -18px 0 42px rgba(0,0,0,.92);
+}
+.gk-kapi-kanat::before,
+.gk-kapi-kanat::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5a483a, #1a1310 70%);
+  box-shadow: 0 1px 3px rgba(0,0,0,.9);
+}
+.gk-kapi-kanat.sol::before { right: 10px; top: 24%; }
+.gk-kapi-kanat.sol::after  { right: 10px; bottom: 24%; }
+.gk-kapi-kanat.sag::before { left: 10px; top: 24%; }
+.gk-kapi-kanat.sag::after  { left: 10px; bottom: 24%; }
+.gk-kapi-esik-ust {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: linear-gradient(180deg, #130d0a, rgba(10,7,6,.85) 65%, transparent);
+  border-bottom: 1px solid rgba(90,64,42,.25);
+}
+
+/* Kapı modunda arka plan soğuk karanlık dış geçide çekilir, karakter kare çerçeveden kurtulup eşikle bütünleşir */
+#top[data-kapi-aktif="1"] .gk-arka {
+  filter: brightness(.15) contrast(1.28) saturate(.32);
+  transition: filter .4s ease;
+}
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap {
+  width: min(66%, 430px);
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  z-index: 3;
+}
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap::before {
+  display: none;
+}
+#top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  -webkit-mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 50%, rgba(0,0,0,.62) 74%, transparent 98%);
+  mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 50%, rgba(0,0,0,.62) 74%, transparent 98%);
+}
+/* Kapı açıkken adamın doğrudan üstünden inceleme noktaları net ve dokunulabilir */
+#top[data-kapi-aktif="1"] .gk-portre-kap.gk-aralik-acik .gk-hotspot:not(:disabled) {
+  opacity: .74;
+  border: 1px solid rgba(226,194,142,.48);
+  background: rgba(14,10,9,.78);
+  color: #f0dec0;
+  font-size: 10.5px;
+  padding: 4px 8px;
+  letter-spacing: .04em;
+  backdrop-filter: blur(2px);
+}
+#top[data-kapi-aktif="1"] .gk-portre-kap.gk-aralik-acik .gk-hotspot.aydinlik:not(:disabled),
+#top[data-kapi-aktif="1"] .gk-portre-kap.gk-aralik-acik .gk-hotspot:hover:not(:disabled) {
+  opacity: 1;
+  border-color: #ffe2a8;
+  background: rgba(34,24,16,.94);
+  color: #fff8ea;
+}
+#top[data-kapi-aktif="1"] .gk-portre-kap.gk-aralik-acik .gk-hotspot:disabled {
+  opacity: .32;
+  border-style: dashed;
+}
+@media (max-width: 860px) {
+  .gk-kapi-kanat { width: clamp(22px, 12%, 58px); }
+  #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap {
+    width: min(78%, 310px);
+    height: 100%;
+    max-height: 100%;
+  }
+  #top[data-kapi-aktif="1"] .gk-portre-kap.gk-aralik-acik .gk-hotspot:not(:disabled) {
+    font-size: 9.5px;
+    padding: 3px 6px;
+  }
+}

@@ -1929,8 +1929,10 @@ function secimleriListele(adim, vakit, { belgeYenile = true } = {}) {
 function hotspotlariGuncelle(secimler = []) {
   const kutu = $('gk-hotspots');
   if (!kutu) return;
+  const KISA_AD = { 'gözlerine': 'Gözler', 'nefesini': 'Nefes', 'ellerine': 'Eller', 'gölgesine': 'Gölge' };
   for (const btn of kutu.querySelectorAll('.gk-hotspot')) {
     const anahtar = btn.dataset.incele;
+    const kisaAd = KISA_AD[anahtar] || btn.textContent.split('·')[0].trim();
     const eslesen = secimler.find((c) => c.metin.toLowerCase().includes(anahtar));
     btn.disabled = !eslesen;
     if (eslesen) {
@@ -1941,9 +1943,14 @@ function hotspotlariGuncelle(secimler = []) {
       const ad = eslesen.metin.replace(/\s*\(\d+ Dikkat\)$/, '');
       if (yuzde != null) {
         const bilgi = `${ad} · ${BECERI_ADLARI[beceriId]} %${yuzde} · −1 dikkat (Normal · ${beceri} veya altı)`;
+        btn.textContent = `${kisaAd} · %${yuzde}`;
         btn.title = bilgi;
         btn.setAttribute('aria-label', bilgi);
+      } else {
+        btn.textContent = kisaAd;
       }
+    } else {
+      btn.textContent = kisaAd;
     }
     btn.onclick = eslesen ? () => inkIncelemeCalistir(eslesen) : null;
   }
