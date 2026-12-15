@@ -37,7 +37,7 @@ import { pixiSahneKur } from './oyun-pixi.js?v=3';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=4';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=2';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=9';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal } from './oyun-sinema.js?v=10';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -475,6 +475,8 @@ function adimRehberiGuncelle() {
 }
 
 function konusmaDurumuAyarla(acik, karakter = 'anlatici') {
+  clearTimeout(desyncSusTimer);
+  desyncSusTimer = 0;
   const kap = $('gk-portre-kap');
   const etiket = $('gk-konusan-etiket');
   const aktifMi = Boolean(acik && karakter && karakter !== 'anlatici');
@@ -507,6 +509,10 @@ let aktifYazici = null;
 let retroOtoTimer = 0;
 let retroSiradaki = null;
 let aktifKarakter = 'anlatici';
+let donukBakisTimer = 0;
+let desyncSusTimer = 0;
+let subliminalTimer = 0;
+let subliminalGeriTimer = 0;
 
 function retroAkisDurdur() {
   clearTimeout(retroOtoTimer);
@@ -1319,13 +1325,51 @@ function kapiBaskiGoster(metin = '', krizMi = false) {
 
 function beklemeDurdur() {
   beklemeTimer.iptal();
+  clearTimeout(donukBakisTimer);
+  donukBakisTimer = 0;
+  clearTimeout(desyncSusTimer);
+  desyncSusTimer = 0;
+  clearTimeout(subliminalTimer);
+  subliminalTimer = 0;
+  clearTimeout(subliminalGeriTimer);
+  subliminalGeriTimer = 0;
+  $('gk-portre-kap')?.classList.remove('gk-donuk-bakis');
   kapiBaskiGoster('');
+}
+
+// Subliminal 95 ms yüz kayması (kimlikten tamamen bağımsız — oyuncuya "az önce yüzü mü kaydı?" şüphesi verir)
+function subliminalKaymaPlanla(vakit, belgeVeri) {
+  clearTimeout(subliminalTimer);
+  clearTimeout(subliminalGeriTimer);
+  subliminalTimer = 0;
+  subliminalGeriTimer = 0;
+  if (!belgeVeri || vakit < 2 || azHareket()) return;
+  const kar = belgeVeri.karakter;
+  const ifadeler = KARAKTER_META[kar]?.ifadeler;
+  const hedefIfade = ifadeler?.bozuk ? 'bozuk' : (ifadeler?.korku ? 'korku' : null);
+  if (!hedefIfade) return;
+  const bekleMs = 12400 + (vakit % 3) * 1400;
+  subliminalTimer = setTimeout(() => {
+    subliminalTimer = 0;
+    if (zamanlayiciDuraklatilmaliMi() || $('gk-delik-btn')?.hidden) return;
+    if (aktifPortreKarakter !== kar || ifadeGeriDonTimer || konusmaIfadeTimer) return;
+    const img = $('gk-portre');
+    if (!img) return;
+    img.src = portreYoluBul(kar, hedefIfade);
+    subliminalGeriTimer = setTimeout(() => {
+      subliminalGeriTimer = 0;
+      if (aktifPortreKarakter === kar && !ifadeGeriDonTimer && !konusmaIfadeTimer) {
+        img.src = portreYoluBul(kar, 'normal');
+      }
+    }, 95);
+  }, bekleMs);
 }
 
 // 3 Aşamalı Tırmanan Kapı Baskısı (18 sn -> 36 sn -> 56 sn; kimliği bedava ele vermez, duraklatılabilir)
 function beklemeKur(vakit, belgeVeri) {
   beklemeDurdur();
   if (!belgeVeri) return;
+  subliminalKaymaPlanla(vakit, belgeVeri);
 
   const deftereEkle = (metin, karakterTip, bozukMu = false, icSesMetin = '') => {
     const defter = $('gk-defter');
@@ -1702,7 +1746,22 @@ function sohbetAlaniCiz(vakit, goster) {
       tur.append(soruP, cevapP);
       defter.append(tur);
       sadeceSonTuruGoster(defter);
-      ritimliYaz(cevapP, cevapMetin, belge.karakter, false);
+      clearTimeout(donukBakisTimer);
+      donukBakisTimer = 0;
+      const kap = $('gk-portre-kap');
+      const durakMs = azHareket() ? 0 : (vakit >= 2 ? 580 : 280);
+      if (durakMs > 0) {
+        kap?.classList.add('gk-donuk-bakis');
+        ortamSessizlik(vakit >= 2 ? 680 : 360);
+        if (vakit >= 2) donukSessizlikVurgusuCal(sesAcik);
+        donukBakisTimer = setTimeout(() => {
+          donukBakisTimer = 0;
+          kap?.classList.remove('gk-donuk-bakis');
+          ritimliYaz(cevapP, cevapMetin, belge.karakter, false);
+        }, durakMs);
+      } else {
+        ritimliYaz(cevapP, cevapMetin, belge.karakter, false);
+      }
       cepNotEkle(`${vakit}. Vakit (Konuşma): ${cevapMetin.slice(0, 96)}${cevapMetin.length > 96 ? '…' : ''}`);
       nobetKaydet();
     };
@@ -2657,7 +2716,17 @@ function ritimliYaz(p, tamMetin, karakter = 'anlatici', bozuk = false, bittiCb =
     if (i >= tamMetin.length) {
       bitti = true;
       p.textContent = tamMetin;
-      konusmaDurumuAyarla(false);
+      miriltiDurdur();
+      // Ses-ağız desenkronizasyonu (Uncanny Valley prediction error): ses kesilir, ağız 340 ms daha sessiz kıpırdar
+      if (konusuyorMu && !azHareket() && karakter !== 'anlatici') {
+        clearTimeout(desyncSusTimer);
+        desyncSusTimer = setTimeout(() => {
+          desyncSusTimer = 0;
+          konusmaDurumuAyarla(false);
+        }, 340);
+      } else {
+        konusmaDurumuAyarla(false);
+      }
       bittiCb?.();
       return;
     }

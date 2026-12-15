@@ -2871,9 +2871,13 @@ html.az-hareket #top[data-kapi-aktif="1"] .gk-sol-sutun .gk-portre-kap.gk-yaklas
   background: #020203;
   pointer-events: none;
 }
+.gk-portre-kap.gk-donuk-bakis img {
+  transition: filter 110ms linear;
+  filter: contrast(1.18) brightness(1.06) saturate(.72) drop-shadow(0 12px 26px rgba(0,0,0,.92)) !important;
+}
 .gk-portre-kap.gk-maske-dustu.gk-cutout img {
   animation: gkKirikBas 2.4s steps(1) both;
-  filter: contrast(2.05) brightness(.96) drop-shadow(0 12px 28px rgba(0,0,0,.95)) !important;
+  filter: contrast(1.38) brightness(1.10) saturate(.55) drop-shadow(0 12px 28px rgba(0,0,0,.95)) !important;
 }
 @keyframes gkKirikBas {
   0%   { transform: scaleY(1.06) scaleX(.96) rotate(0deg); }

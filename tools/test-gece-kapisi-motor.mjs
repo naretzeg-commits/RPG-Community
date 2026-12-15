@@ -357,7 +357,10 @@ assert.ok(KUSATMA_GECELERI[3].beklemeMs < KUSATMA_GECELERI[1].beklemeMs, '3. gec
   // Kritik import ve TDZ regresyon koruması
   assert.ok(/import\s*\{[\s\S]*?islemIdUret[\s\S]*?\}\s*from\s*'\.\/gece-kapisi-motor\.js/.test(kaynak), 'islemIdUret motor importunda olmalı');
   assert.ok(/import\s*\{[\s\S]*?UN_TEPKILERI[\s\S]*?GECMIS_IZLERI[\s\S]*?\}\s*from\s*'\.\/gece-kapisi-kadro\.js/.test(kaynak), 'UN_TEPKILERI ve GECMIS_IZLERI kadro importunda olmalı');
-  assert.ok(/import\s*\{[\s\S]*?bantTakilmaCal[\s\S]*?yanlisFrekansCal[\s\S]*?\}\s*from\s*'\.\/oyun-sinema\.js/.test(kaynak), 'analog korku ses importları eksik');
+  assert.ok(/import\s*\{[\s\S]*?bantTakilmaCal[\s\S]*?yanlisFrekansCal[\s\S]*?donukSessizlikVurgusuCal[\s\S]*?\}\s*from\s*'\.\/oyun-sinema\.js/.test(kaynak), 'analog korku ve uncanny ses importları eksik');
+  const subBlok = kaynak.match(/function subliminalKaymaPlanla\([\s\S]*?\n\}/)?.[0] || '';
+  assert.ok(subBlok.length > 0, 'subliminalKaymaPlanla bulunamadı');
+  assert.equal(/taklitMi|kapidaTaklitVar/.test(subBlok), false, 'subliminalKaymaPlanla kimliğe göre dallanmamalı');
   assert.ok(kaynak.indexOf('const kotuSonMu') < kaynak.indexOf('geceHafizaKaydet(!kotuSonMu)'), 'kotuSonMu geceHafizaKaydet çağrısından önce tanımlanmalı');
   const kadroMod = await import('../assets/tools/gece-kapisi-kadro.js');
   assert.equal(Object.keys(kadroMod.UN_TEPKILERI).length, 3, 'UN_TEPKILERI 3 ün tepkisi içermeli');

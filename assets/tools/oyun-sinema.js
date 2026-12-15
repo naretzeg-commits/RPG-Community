@@ -1115,3 +1115,25 @@ export function gecikmeliYankiCal(acik = true) {
     src.start(t0, Math.random() * 2, 0.75);
   } catch {}
 }
+
+// Konuşma öncesi donuk bakış gecikmesinde (580 ms) odaya çöken klinik basınç / sessizlik vakumu
+export function donukSessizlikVurgusuCal(acik = true) {
+  if (!acik || document.hidden) return;
+  const ctx = sesAc();
+  if (!ctx) return;
+  const t0 = ctx.currentTime;
+  try {
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(174, t0);
+    osc.frequency.exponentialRampToValueAtTime(162, t0 + 0.58);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.011, t0 + 0.08);
+    g.gain.setValueAtTime(0.010, t0 + 0.44);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.60);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + 0.62);
+  } catch {}
+}
