@@ -33,7 +33,7 @@ import {
   ifadeleriEslestir,
 } from './gece-kapisi-kadro.js?v=12';
 import { inkOykusuBaslat } from './oyun-ink.js';
-import { pixiSahneKur } from './oyun-pixi.js?v=3';
+import { pixiSahneKur } from './oyun-pixi.js?v=4';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=4';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=4';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';

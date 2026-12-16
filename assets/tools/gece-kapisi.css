@@ -2972,7 +2972,7 @@ html.az-hareket .gk-bilincalti { display: none !important; }
   object-position: 50% 100%;
   -webkit-mask-image: none;
   mask-image: none;
-  filter: sepia(.24) contrast(1.06) brightness(.96) drop-shadow(0 14px 28px rgba(0,0,0,.9));
+  filter: sepia(.22) contrast(1.06) brightness(.96);
 }
 
 /* === TAM EKRAN SİNEMATİK SAHNE · SAĞ PANEL YOK · MİNİMUM BUTON POLİTİKASI === */

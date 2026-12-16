@@ -33,9 +33,9 @@ void main(void) {
 }
 `;
 
-// 3x3 Sobel prosedürel normal-map + 2D dinamik kandil ışığı + hafif ısı/sis dalgalanması + korku RGB kırılması
+// Hafif 2D dinamik kandil ışığı + sis dalgalanması + korku RGB kırılması (1–3 texture sample, düşük GPU yükü)
 const KANDIL_FRAG_GLSL = `
-precision highp float;
+precision mediump float;
 
 in vec2 vTextureCoord;
 out vec4 finalColor;
@@ -50,59 +50,33 @@ uniform float uChromatic;
 uniform float uFogWave;
 uniform float uMetanetKayip;
 
-float luma(vec2 uv) {
-  vec3 c = texture(uTexture, uv).rgb;
-  return dot(c, vec3(0.299, 0.587, 0.114));
-}
-
 void main(void) {
-  // 1. Yavaş ısı / sis dalgalanması
   vec2 wave = vec2(
     sin(vTextureCoord.y * 14.0 + uTime * 1.1) * uFogWave,
     cos(vTextureCoord.x * 11.0 + uTime * 0.85) * uFogWave * 0.7
   );
   vec2 uv = clamp(vTextureCoord + wave, 0.002, 0.998);
 
-  // 2. 3x3 Sobel filtresiyle anlık normal-map (ek dosya gerektirmez)
-  vec2 px = 1.5 / max(uResolution, vec2(320.0, 200.0));
-  float tl = luma(uv + vec2(-px.x, -px.y));
-  float t  = luma(uv + vec2( 0.0,  -px.y));
-  float tr = luma(uv + vec2( px.x, -px.y));
-  float l  = luma(uv + vec2(-px.x,  0.0));
-  float r  = luma(uv + vec2( px.x,  0.0));
-  float bl = luma(uv + vec2(-px.x,  px.y));
-  float b  = luma(uv + vec2( 0.0,   px.y));
-  float br = luma(uv + vec2( px.x,  px.y));
+  // Chromatic aberration yalnız aktifken ek 2 örnek alır; normalde tek texture sample
+  vec4 base = texture(uTexture, uv);
+  if (uChromatic > 0.0004) {
+    vec2 ca = vec2(uChromatic, uChromatic * 0.35);
+    base.r = texture(uTexture, clamp(uv + ca, 0.001, 0.999)).r;
+    base.b = texture(uTexture, clamp(uv - ca, 0.001, 0.999)).b;
+  }
 
-  float dX = (tr + 2.0 * r + br) - (tl + 2.0 * l + bl);
-  float dY = (bl + 2.0 * b + br) - (tl + 2.0 * t + tr);
-  vec3 normal = normalize(vec3(-dX * 2.8, -dY * 2.8, 1.0));
-
-  // 3. Yalan / korku anında mikro RGB chromatic aberration
-  vec2 ca = vec2(uChromatic, uChromatic * 0.35);
-  float cr = texture(uTexture, clamp(uv + ca, 0.001, 0.999)).r;
-  float cg = texture(uTexture, uv).g;
-  float cb = texture(uTexture, clamp(uv - ca, 0.001, 0.999)).b;
-  vec4 base = vec4(cr, cg, cb, texture(uTexture, uv).a);
-
-  // 4. 2D Lambertian kandil ışığı + mesafe sönümü (metanet düştükçe ışık çapı daralır)
   vec2 aspect = vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
-  vec3 lightVec = vec3((uLightPos - uv) * aspect, 0.28);
-  float dist = length(lightVec);
-  vec3 L = normalize(lightVec);
-  float diff = max(dot(normal, L), 0.0);
+  float dist = length((uLightPos - uv) * aspect);
   float daralma = 1.0 + uMetanetKayip * 1.35;
   float atten = 1.0 / (1.0 + 1.55 * dist * daralma + 2.4 * dist * dist * daralma);
 
-  vec3 ambient = base.rgb * vec3(0.32, 0.30, 0.34) * (1.0 - uMetanetKayip * 0.38);
-  vec3 diffuse = base.rgb * uLightColor * (0.45 + 1.35 * diff) * atten * uFlicker;
+  vec3 ambient = base.rgb * vec3(0.34, 0.32, 0.36) * (1.0 - uMetanetKayip * 0.38);
+  vec3 diffuse = base.rgb * uLightColor * 1.18 * atten * uFlicker;
   vec3 col = ambient + diffuse;
 
-  // Düşük metanette soğuk renk solması (kanıt metni dışındaki arka planda psikolojik daralma)
   float gri = dot(col, vec3(0.299, 0.587, 0.114));
   col = mix(col, vec3(gri) * vec3(0.90, 0.93, 1.02), uMetanetKayip * 0.46);
 
-  // Kenar vinyeti (korku darbesi, düşük metanet ve yüksek baskıda nabızla nefes alarak daralır)
   float nefes = sin(uTime * 1.45) * 0.032 * uMetanetKayip;
   float nabiz = pow(max(0.0, sin(uTime * 2.85)), 12.0) * 0.055 * smoothstep(0.35, 1.0, uMetanetKayip);
   float edge = length((uv - 0.5) * vec2(1.25, 1.15));
@@ -141,10 +115,13 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../', shaderBg
       width: Math.max(320, alan.clientWidth),
       height: Math.max(200, alan.clientHeight),
       backgroundAlpha: 0,
-      antialias: true,
-      resolution: Math.min(window.devicePixelRatio || 1, 1.5),
+      antialias: false,
+      powerPreference: 'low-power',
+      resolution: 1,
       autoDensity: true,
     });
+    // Laptop GPU ve fanı yormamak için 30 FPS tavanı (kar/kandil akıcılığını korur, 144Hz'de 5x tasarruf)
+    app.ticker.maxFPS = 30;
   } catch {
     try { app.destroy(true); } catch {}
     return null;
@@ -239,7 +216,7 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../', shaderBg
   app.stage.addChild(parcaKatman);
 
   const yagmur = tur === 'yagmur', sis = tur === 'sis', kor = tur === 'mesale', kar = tur === 'kar';
-  const adet = sis ? 10 : Math.min(85, Math.max(32, Math.round(app.screen.width / 14)));
+  const adet = sis ? 8 : Math.min(44, Math.max(20, Math.round(app.screen.width / 28)));
 
   const noktaCanvas = document.createElement('canvas');
   noktaCanvas.width = sis ? 128 : 16; noktaCanvas.height = sis ? 128 : 16;
@@ -302,16 +279,23 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../', shaderBg
   alan.classList.add('atmosfer-canli');
 
   let t = 0;
+  let sonPx = 999, sonPy = 999;
   const tickerFn = (ticker) => {
     if (document.hidden || !canvas.isConnected) return;
-    const dt = Math.min(0.05, ticker.deltaMS / 1000);
+    const dt = Math.min(0.06, ticker.deltaMS / 1000);
     t += dt;
     cx += (hx - cx) * Math.min(1, dt * 4.5);
     cy += (hy - cy) * Math.min(1, dt * 4.5);
     anlikKorku += (hedefKorku - anlikKorku) * Math.min(1, dt * 10);
     anlikMetanetKayip += (hedefMetanetKayip - anlikMetanetKayip) * Math.min(1, dt * 2.2);
-    alan.style.setProperty('--px', (cx * -11).toFixed(2) + 'px');
-    alan.style.setProperty('--py', (cy * -7).toFixed(2) + 'px');
+    const npx = Math.round(cx * -110) / 10;
+    const npy = Math.round(cy * -70) / 10;
+    if (Math.abs(npx - sonPx) >= 0.2 || Math.abs(npy - sonPy) >= 0.2) {
+      sonPx = npx;
+      sonPy = npy;
+      alan.style.setProperty('--px', npx + 'px');
+      alan.style.setProperty('--py', npy + 'px');
+    }
 
     const w = app.screen.width, h = app.screen.height;
     const tit = 0.86 + 0.08 * Math.sin(t * 7.1) + 0.06 * Math.sin(t * 16.3 + 1.1);
@@ -345,6 +329,11 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../', shaderBg
     }
   };
   app.ticker.add(tickerFn);
+  const onVis = () => {
+    if (document.hidden) app.ticker.stop();
+    else if (canvas.isConnected) app.ticker.start();
+  };
+  document.addEventListener('visibilitychange', onVis);
 
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => {
     if (!alan.clientWidth || !alan.clientHeight) return;
@@ -373,6 +362,7 @@ export async function pixiSahneKur(alan, { tur = 'kar', kok = '../../', shaderBg
     },
     temizle() {
       clearTimeout(korkuTimer);
+      document.removeEventListener('visibilitychange', onVis);
       ro?.disconnect();
       alan.removeEventListener('pointermove', onMove);
       alan.removeEventListener('pointerleave', onLeave);
