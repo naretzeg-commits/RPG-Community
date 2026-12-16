@@ -30,9 +30,9 @@ export const ZORLUK_ADLARI = {
 export const GECMISLER = [
   {
     id: 'muhafiz',
-    ad: 'Eski muhafız',
-    soz: '“Bir insanın nereden geldiğini en iyi çizmesi söyler.”',
-    ozet: 'Bakır tas, yol izleri ve yankıları iyi okur.',
+    ad: 'Eski Geçit Bekçisi',
+    soz: '“Bu geçitte eşiği tutan adamın dört ölçüsü vardır: bakır, saat, ağıt ve gölge.”',
+    ozet: 'Bakır tas, cep saati, ağıt yankısı ve kandil gölgesini okur.',
     hanciYorum: 'Hancı ocağın küllerini karıştırıp başını salladı: “Yol izini ve sesi bilen adam bu kapıda kolay aldanmaz.”',
     guclu: ['izSurme', 'dinleme'],
     beceriler: {

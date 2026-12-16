@@ -132,7 +132,7 @@ VAR gece_no = 1
     "İkinci gece... Tipi camları zangırdatıyor. Bu gece kapıya kim gelirse gelsin, sesine kanma."
   - else:
     "Tipi geçidi kapattı. Odunluğa inip biraz çam çıkarmam gerek... Kapıyı sana bırakıyorum."
-    "Her çalan insan değil. Ama bu handa tek başına da sabah olmaz. Eskiden elin neye yatkındı?"
+    "Her çalan insan değil; ama bu handa tek başına da sabah olmaz. Eşikteki dört ölçüye güven: kaynar bakır, cep saati, yarım ağıt ve kandil gölgesi."
 }
 {
   - yaniltici == "goz":

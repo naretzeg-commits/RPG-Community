@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=15';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=16';
 import {
   GECMISLER,
   BECERI_ADLARI,
@@ -19,7 +19,7 @@ import {
   gerilimOlayiUygunMu,
   ogrenenTaklitciKontrol,
   gecelerArasiBagKontrol,
-} from './gece-kapisi-motor.js?v=4';
+} from './gece-kapisi-motor.js?v=5';
 import {
   KADRO_P3,
   KARAKTER_SOHBET,
@@ -1669,7 +1669,7 @@ function sohbetAlaniCiz(vakit, goster) {
     const belgeBtn = document.createElement('button');
     belgeBtn.type = 'button';
     belgeBtn.className = 'gk-sohbet-btn gk-sohbet-eylem';
-    belgeBtn.textContent = '“Belgelerine ve eşik emanetlerine bak.”';
+    belgeBtn.textContent = '“Eşik emanetlerinden birini kullan.”';
     belgeBtn.onclick = (e) => {
       e.stopPropagation();
       if (zarKilidi || bekleyenRisk) return;
@@ -2503,8 +2503,9 @@ function emanetBarCiz(vakit, goster) {
   const belge = goster ? vakitBelgesiAl(vakit) : null;
   if (!belge) { kap.hidden = true; bar.hidden = true; return; }
   kap.hidden = false;
+  bar.hidden = false;
   const kalanAdet = Object.values(emanetler).filter(Boolean).length;
-  $('gk-emanet-sayi').textContent = `${kalanAdet} / 3 ${bar.hidden ? '▾' : '▴'}`;
+  $('gk-emanet-sayi').textContent = `${kalanAdet} / 3`;
 
   const tanimlar = [
     { id: 'tuz', ad: 'Kaya Tuzu', alt: 'Eşiğe serp (1 hak)' },
@@ -2755,14 +2756,14 @@ function icSesKutusu(govde) {
   return p;
 }
 
-function belgeAlaniCiz(vakit, goster) {
+function belgeAlaniCiz() {
+  // Belge masası kaldırıldı; oyun konuşma, 4 eşik sınaması ve 3 eşik emaneti üstünde akar.
   const alan = $('gk-belge-alan');
-  alan.replaceChildren();
-  const belge = goster ? vakitBelgesiAl(vakit) : null;
-  if (!belge || cozulmusBelgeler.has(vakit)) {
+  if (alan) {
+    alan.replaceChildren();
     alan.hidden = true;
-    return;
   }
+  return;
   alan.hidden = false;
   const acildiMi = acilmisBelgeler.has(vakit);
   const bedavaSelim = gercekSelimIceride();
@@ -3294,63 +3295,8 @@ function sahneCiz(adim) {
     retroSatirlariOynat(turEl, gosterilecekSatirlar, { karakter: aktifKarakter, ekBloklar });
   }
 
-  // Giriş ekranında soğuk form değil, hancıya verilen 3 doğal diyalog cevabı (istatistikler Cep Defteri'nde kalır)
-  const girisEkraniMi = !adim.bitti && adim.secimler.some((c) => c.metin.includes('ilk kapıya yaklaş'));
-  if (girisEkraniMi) {
-    const cevapMetinleri = {
-      muhafiz: '“Sınır muhafızıydım. Bir adamın nereden geldiğini çizmesinden, sesinden anlarım.”',
-      medrese: '“Medresede kâğıt okudum. Mühür tutsa bile alttaki tarih ele verir.”',
-      emektar: '“Yıllarca han işlettim. Yalan söyleyen aç da olabilir, katil de.”',
-    };
-    const gecmisKart = document.createElement('div');
-    gecmisKart.className = 'gk-gecmis-kart';
-    gecmisKart.innerHTML = '<div class="gk-gecmis-bas">Hancıya Yanıt Ver</div>';
-    const gListe = document.createElement('div');
-    gListe.className = 'gk-gecmis-liste';
-    const hanciNot = document.createElement('p');
-    hanciNot.className = 'gk-talimat-madde';
-    hanciNot.hidden = !aktifGecmis;
-    if (aktifGecmis) hanciNot.textContent = aktifGecmis.hanciYorum;
-
-    for (const g of GECMISLER) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `gk-gecmis-btn${aktifGecmis?.id === g.id ? ' secili' : ''}`;
-      btn.dataset.gecmis = g.id;
-      btn.innerHTML =
-        `<span class="gk-gecmis-soz">${cevapMetinleri[g.id] || g.soz}</span>` +
-        `<span class="gk-gecmis-guclu">${g.ad}</span>`;
-      btn.onclick = () => {
-        aktifGecmis = g;
-        const yorgunluk = KUSATMA_GECELERI[geceDagilim?.geceNo || 1]?.metanetYorgunluk || 0;
-      mevcutMetanet = Math.max(45, g.beceriler.metanet - yorgunluk);
-        foleyCal('secim', sesAcik, '../../../');
-        for (const el of gListe.querySelectorAll('.gk-gecmis-btn')) {
-          el.classList.toggle('secili', el.dataset.gecmis === g.id);
-        }
-        hanciNot.textContent = g.hanciYorum;
-        hanciNot.hidden = false;
-        // Hancı konuşma animasyonuyla son sözünü söyler
-        const tur = document.createElement('div');
-        tur.className = 'gk-tur';
-        const p = document.createElement('p');
-        p.className = 'tip-hanci';
-        tur.append(p);
-        defter.append(tur);
-        sadeceSonTuruGoster(defter);
-        ritimliYaz(p, g.hanciYorum, 'hanci', false);
-        diegeticHudCiz();
-        cepDefterCiz();
-        for (const sb of $('gk-secimler').querySelectorAll('button.gk-sec')) {
-          sb.disabled = false;
-        }
-        nobetKaydet();
-      };
-      gListe.append(btn);
-    }
-    gecmisKart.append(gListe, hanciNot);
-    secEl.parentElement.insertBefore(gecmisKart, secEl);
-  }
+  // Giriş ekranında rol formu yok — tek sabit Eski Geçit Bekçisi olarak doğrudan ilk kapıya geçilir.
+  if (!aktifGecmis) aktifGecmis = GECMISLER[0];
 
   defter.append(turEl);
   turuGoster(defter);
@@ -3473,11 +3419,6 @@ function sahneCiz(adim) {
   } else {
     defter.classList.remove('safak-mod');
     secimleriListele(adim, vakit);
-    if (girisEkraniMi && !aktifGecmis) {
-      for (const sb of $('gk-secimler').querySelectorAll('button.gk-sec')) {
-        sb.disabled = true;
-      }
-    }
   }
 
   if (yeniAtmosfer && yeniAtmosfer !== sonAtmosfer) atmosferYenile(yeniAtmosfer);
@@ -3496,8 +3437,8 @@ async function baslat(geceParam = 1) {
   beklemeNotuVakitler.clear();
   pencereBakilanVakitler.clear();
   sonsuzDurum = null;
-  aktifGecmis = null;
-  mevcutMetanet = 65;
+  aktifGecmis = GECMISLER[0];
+  mevcutMetanet = aktifGecmis.beceriler.metanet;
   nobetId = 'n' + Date.now().toString(36);
   rngAkis = akislariOlustur(Date.now());
   zarKilidi = false;
