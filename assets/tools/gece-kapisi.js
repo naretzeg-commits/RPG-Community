@@ -206,6 +206,7 @@ function hanOdaAyarla(oda = 'kapi') {
     ocakOdasiAcKapa(true);
   } else if (oda === 'pencere') {
     ocakOdasiAcKapa(false);
+  albumAcKapa(false);
     delikAc(false);
     if (pencereEl) {
       pencereEl.hidden = false;
@@ -225,6 +226,7 @@ function hanOdaAyarla(oda = 'kapi') {
     if (pencereEl) pencereEl.hidden = true;
     pencereMotor.durdur();
     ocakOdasiAcKapa(false);
+  albumAcKapa(false);
   }
 }
 
@@ -770,7 +772,8 @@ function zamanlayiciDuraklatilmaliMi() {
     zarKilidi ||
     bekleyenRisk ||
     ($('gk-cep-panel') && !$('gk-cep-panel').hidden) ||
-    ($('gk-ocak-oda') && !$('gk-ocak-oda').hidden)
+    ($('gk-ocak-oda') && !$('gk-ocak-oda').hidden) ||
+    ($('gk-album-modal') && !$('gk-album-modal').hidden)
   );
 }
 
@@ -1851,7 +1854,7 @@ function sohbetAlaniCiz(vakit, goster) {
         if (leylaSoruSayi >= 2) {
           fisiltiCal(sesAcik);
           setTimeout(() => {
-            for (const btn of document.querySelectorAll('#gk-secimler .gk-sec')) {
+            for (const btn of document.querySelectorAll('.gk-karar-kilitle, #gk-secimler .gk-sec')) {
               if (/açmıyorum|uzaklaş|kilitle/i.test(btn.textContent || '')) {
                 btn.classList.remove('gk-siren-titreme');
                 void btn.offsetWidth;
@@ -3577,7 +3580,7 @@ function sahneCiz(adim) {
   turuGoster(defter);
   diegeticHudCiz();
   // V2 İmza Olay 4 — Kör Derviş Eşik Uyarısı: içeride insansa 3+ vakitte şifreli uyarı fısıldar
-  if (kapiMod && !sonsuzDurum && vakit >= 3 && dervisUyariVakit !== vakit) {
+  if (!adim.bitti && !girisEkraniMi && !sonsuzDurum && vakit >= 3 && dervisUyariVakit !== vakit) {
     const varsD = oyun?.story?.variablesState;
     if (varsD && geceDagilim?.kapi2 === 'dervis' && varsD['zubeyde_iceride'] && !varsD['zubeyde_taklit']) {
       dervisUyariVakit = vakit;
@@ -3774,6 +3777,7 @@ async function baslat(geceParam = 1) {
   zarKatmaniKapat();
   riskKutusunuCiz();
   ocakOdasiAcKapa(false);
+  albumAcKapa(false);
   pencereMotor.durdur();
   if ($('gk-pencere-oda')) $('gk-pencere-oda').hidden = true;
   if ($('gk-ocak-btn')) $('gk-ocak-btn').hidden = true;
@@ -4310,6 +4314,7 @@ async function sonsuzModBaslat() {
   zarKatmaniKapat();
   riskKutusunuCiz();
   ocakOdasiAcKapa(false);
+  albumAcKapa(false);
   pencereMotor.durdur();
   if ($('gk-pencere-oda')) $('gk-pencere-oda').hidden = true;
   if ($('gk-ocak-btn')) $('gk-ocak-btn').hidden = true;
@@ -4538,6 +4543,7 @@ document.addEventListener('keydown', (e) => {
     albumAcKapa(false);
   } else if (e.key === 'Escape' && $('gk-ocak-oda') && !$('gk-ocak-oda').hidden) {
     ocakOdasiAcKapa(false);
+  albumAcKapa(false);
   } else if (e.key === 'Escape' && !$('gk-cep-panel').hidden) {
     cepAcKapa(false);
   }
