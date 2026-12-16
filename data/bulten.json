@@ -1,8 +1,125 @@
 {
-  "guncelleme": "2026-12-16T08:13:31.813Z",
+  "guncelleme": "2026-12-16T20:31:00.909Z",
   "haberler": [
     {
       "id": "kayip-rihtim-1",
+      "baslik": "Çağdaş Korkunun Yükselen İsmi, Kült Bilimkurgu Serisinin Yeni Filmini Yönetebilir",
+      "ozet": "Evil Dead Burn’ün yönetmeni Sébastien Vaniček Alien serisi için yeni bir film geliştiriyor. Deadline’ın haberine göre proje, Obscura çalışma adıyla geliştiriliyor. 20th Century Studios’tan projeye veya Vaniček…",
+      "url": "https://kayiprihtim.com/haber/sebastien-vanicek-alien-yonetmen/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Sebastien-Vanicek-Yeni-Alien-Film-Yonetmeni.jpeg",
+      "tarih": "2026-12-16T14:37:04.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-1",
+      "baslik": "Kathleen Kennedy Diyor Ki, “Lucas, Aslında Star Wars Devam Filmleri Çekmeyecekti!”",
+      "ozet": "Disney’in kanatları altındaki Lucasfilm‘in bir numaralı koltuğundan ayrılan Kathleen Kennedy, katıldığı bir programda George Lucas’ın aslında Star Wars ile işinin bittiğini ve devam filmlerini çekmeyi düşünmed…",
+      "url": "https://frpnet.net/haberler/sinema-haberleri/kathleen-kennedy-diyor-ki-lucas-aslinda-star-wars-devam-filmleri-cekmeyecekti",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2018/09/disney-kathleen-kennedy-ile-yoluna-veda-etti.jpg",
+      "tarih": "2026-12-16T13:50:00.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-2",
+      "baslik": "1,8 Milyon Satan Manga Animeye Uyarlanıyor: İşte İlk Fragman",
+      "ozet": "2027 anime sezonunun dikkat çeken yeni yapımlarından Hirayasumi için beklenen haber geldi. Keigo Shinzo’nun ödüllü manga serisinden uyarlanan anime, yayınlanan yeni fragmanıyla birlikte hem Netflix’teki yayın…",
+      "url": "https://kayiprihtim.com/haber/hirayasumi-animesi-ilk-fragman-netflix/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Hirayasumi-Animesi-Ilk-Fragman-ve-Yayin-Tarihi.jpg",
+      "tarih": "2026-12-16T13:20:53.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-2",
+      "baslik": "Portraits of Delusion Fragmanı Yayınlandı: Disney+’tan Vampirli Kore Dizisi Geliyor",
+      "ozet": "Disney+ ve Hulu'nun vampir temalı Kore dizisi Portraits of Delusion için ilk fragman yayımlandı. Kim Seon-ho ve Suzy'nin dizisi 6 Ocak 2027'de başlıyor. Portraits of Delusion Fragmanı Yayınlandı: Disney+’tan V…",
+      "url": "https://frpnet.net/haberler/dizi-haberleri/portraits-of-delusion-fragman-disney-plus-vampir-kore-dizisi",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/portraits-of-delusion-fragman-sahnesi.jpg",
+      "tarih": "2026-12-16T12:55:00.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "merlinin-kazani-1",
+      "baslik": "Yeni Armored Core Duyurusuyla Amored Core 6 Oyuncu Sayısı Uçtu",
+      "ozet": "The Game Awards şovunda duyurulan Amored Core: Prisoner's Vigil'in etkisiyle Amored Core 6 oyuncu sayısı büyük bir sıçrayış yaşandı. İndirimin de etkisi oldu.",
+      "url": "https://www.merlininkazani.com/yeni-armored-core-duyurusuyla-amored-core-6-oyuncu-sayisi-uctu-haber-265122",
+      "gorsel": "https://www.merlininkazani.com/social-image/article/265122.jpg",
+      "tarih": "2026-12-16T10:42:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-3",
+      "baslik": "Meta’nın Project Vellum Planı Ortaya Çıktı: Yapay Zeka İçin 20 Milyon Kitap Hedefi",
+      "ozet": "Meta'nın Project Vellum belgeleri, yapay zeka eğitimi için 20 milyon kitap tarama hedefini ortaya koydu. Kayıtlarda 1,23 milyon kitabın tarandığı görülüyor. Meta’nın Project Vellum Planı Ortaya Çıktı: Yapay Ze…",
+      "url": "https://frpnet.net/haberler/edebiyat-haberleri/meta-project-vellum-20-milyon-kitap-yapay-zeka-telif",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2019/02/book-kitap-resim-1024x682.jpg",
+      "tarih": "2026-12-16T10:26:32.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "roleplayturk-1",
+      "baslik": "Guide to the Dalelands: Forgotten Realms’in vadilerine yeni bir D&D kaynak kitabı",
+      "ozet": "Mythmakers ve Ed Greenwood’un Guide to the Dalelands kitabı, 12 vadiyi, yeni karakter seçeneklerini ve üç başlangıç macerasını oyun masasına taşıyor.",
+      "url": "https://roleplayturk.net/guide-to-the-dalelands-forgotten-realms-kaynak-kitabi/",
+      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/3.jpg",
+      "tarih": "2026-12-16T10:00:00.000Z",
+      "kaynak": "Roleplay Turk",
+      "kaynakId": "roleplayturk",
+      "kaynakUrl": "https://roleplayturk.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "fantastik-canavarlar-1",
+      "baslik": "Harry Potter’ın Yeni Dumbledore’undan Kalp Kıran Açıklama: “Gerekirse…”",
+      "ozet": "HBO’nun yeni Harry Potter dizisinde Dumbledore’u oynayan 81 yaşındaki John Lithgow, gerekirse rolü başka bir oyuncunun devralabileceğini dile getirdi. The post Harry Potter’ın Yeni Dumbledore’undan Kalp Kıran…",
+      "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizi-dumbledore-aciklama/",
+      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/12/Harry-Potter-Dizi-Dumbledore-John-Lithgow-650x366.jpeg",
+      "tarih": "2026-12-16T09:58:54.000Z",
+      "kaynak": "Fantastik Canavarlar",
+      "kaynakId": "fantastik-canavarlar",
+      "kaynakUrl": "https://fantastikcanavarlar.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-3",
+      "baslik": "91 Puanlı Gerilim Dizisi Listelerde En Büyük Rakibini Geride Bıraktı",
+      "ozet": "Chris Pratt’in başrolünde yer aldığı aksiyon ve gerilim dizisi The Terminal List, 14 Aralık itibarıyla Prime Video’nun ABD dizi sıralamasında beşincilikten dördüncülüğe yükseldi. Önceki dört günü beşinci sırad…",
+      "url": "https://kayiprihtim.com/haber/the-terminal-list-2-sezon-reacher-rekabeti/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/The-Terminal-List-2.-Sezon-Izlenmeler.jpeg",
+      "tarih": "2026-12-16T09:12:40.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-4",
       "baslik": "80’lerin Kült Distopik Bilimkurgu Çizgi Romanı Film Oldu: İşte Yeni Fragman",
       "ozet": "Moon, Source Code ve Warcraft filmlerinin yönetmeni Duncan Jones’un yeni animasyonu Rogue Trooper için fragman yayınlandı. Britanya merkezli 2000 AD’nin aynı adlı çizgi romanından uyarlanan bilimkurgu filmi, b…",
       "url": "https://kayiprihtim.com/haber/rogue-trooper-yeni-fragman/",
@@ -15,7 +132,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-1",
+      "id": "frpnet-4",
       "baslik": "Gundam Manga Çizeri Kazuhisa Kondo 67 Yaşında Hayatını Kaybetti",
       "ozet": "Gundam manga çizeri ve mecha tasarımcısı Kazuhisa Kondo, 11 Aralık 2026'da 67 yaşında hayatını kaybetti. Vefatı 15 Aralık'ta Gundam Ace tarafından duyuruldu. Gundam Manga Çizeri Kazuhisa Kondo 67 Yaşında Hayat…",
       "url": "https://frpnet.net/haberler/cizgi-roman-haberleri/gundam-manga-cizeri-kazuhisa-kondo-hayatini-kaybetti",
@@ -28,7 +145,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-2",
+      "id": "kayip-rihtim-5",
       "baslik": "Marvel’ın Büyük Buluşmasına Eleştirmenlerden Soğuk Duş: Serinin En Düşük Puanını Aldı",
       "ozet": "Avengers: Doomsday, Avengers filmleri arasında şimdiye kadarki en düşük eleştirmen puanıyla başlangıç açılış yaptı. Marvel Studios’un büyük beklentilerle karşılanan yeni filmi Avengers: Doomsday, Rotten Tomato…",
       "url": "https://kayiprihtim.com/haber/avengers-doomsday-puanlari/",
@@ -54,7 +171,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-1",
+      "id": "merlinin-kazani-2",
       "baslik": "Tainted Grail: A King Foretold ile Avalon'a Son Kez Dönüyoruz",
       "ozet": "Tainted Grail: A King Foretold geliyor. Questline, sevilen karanlık fantastik seriye veda etmeden önce oyunculara uzun soluklu bir macera daha yaşatmak istiyor.",
       "url": "https://www.merlininkazani.com/tainted-grail-a-king-foretold-ile-avalon-a-son-kez-donuyoruz-haber-265118",
@@ -67,7 +184,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-2",
+      "id": "merlinin-kazani-3",
       "baslik": "Bazı Eleştirmenlere Göre Avengers Doomsday Marvel'ın En Kötüsü",
       "ozet": "Marvel'ın büyük bütçeli filmi Avengers Doomsday, vizyon öncesinde eleştirmenlerin karşısına çıktı. İlk yorumlar, sinemaseverler arasında tartışmalar başlattı.",
       "url": "https://www.merlininkazani.com/bazi-elestirmenlere-gore-avengers-doomsday-marvel-in-en-kotusu-sinema-265117",
@@ -80,7 +197,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-3",
+      "id": "merlinin-kazani-4",
       "baslik": "The Elder Scrolls Online'ın 2027 Planları Açıklandı",
       "ozet": "The Elder Scrolls Online ekibi, 2027 yılına ilişkin planlarını paylaştı. Bethesda, oyuncuların uzun süredir beklediği değişiklikler hakkında bilgiler verdi.",
       "url": "https://www.merlininkazani.com/the-elder-scrolls-online-in-2027-planlari-aciklandi-haber-265115",
@@ -93,20 +210,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-4",
-      "baslik": "Cyberpunk 2077 Modu Edgerunners 2 Karakterini Oyuna Ekliyor",
-      "ozet": "ethan7648 tarafından hazırlanan Cyberpunk 2077 modu ile sevilen Cyberpunk: Edgerunners 2 karakteri Night City'ye geliyor. Hikayesi, yetenek ağacı ve dahası var.",
-      "url": "https://www.merlininkazani.com/cyberpunk-2077-modu-edgerunners-2-karakterini-oyuna-ekliyor-haber-265110",
-      "gorsel": "https://www.merlininkazani.com/social-image/article/265110.jpg",
-      "tarih": "2026-12-15T23:41:00.000Z",
-      "kaynak": "Merlin'in Kazanı",
-      "kaynakId": "merlinin-kazani",
-      "kaynakUrl": "https://www.merlininkazani.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "roleplayturk-1",
+      "id": "roleplayturk-2",
       "baslik": "D&D Unearthed Arcana Underdark Options 3: dört alt sınıf yeniden testte",
       "ozet": "D&D’nin Underdark Options 3 paketi dört alt sınıfı yeniden test ediyor. Circle of Spores değişiklikleri ve 17 Aralık geri bildirim takvimi öne çıkıyor.",
       "url": "https://roleplayturk.net/dnd-unearthed-arcana-underdark-options-3-alt-siniflar/",
@@ -115,45 +219,6 @@
       "kaynak": "Roleplay Turk",
       "kaynakId": "roleplayturk",
       "kaynakUrl": "https://roleplayturk.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-3",
-      "baslik": "Gundam Evrenine Hayat Veren Efsanevi Manga Sanatçısı Kazuhisa Kondo Yaşamını Yitirdi",
-      "ozet": "Mobile Suit Gundam evreninin en tanınmış manga sanatçılarından Kazuhisa Kondo, 67 yaşında hayatını kaybetti. Yaklaşık 40 yıl boyunca Gundam serisi için eserler üreten sanatçının ölüm haberi, Japonya merkezli G…",
-      "url": "https://kayiprihtim.com/haber/gundam-kazuhisa-kondo-hayatini-kaybetti/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Kazuhisa-Kondo-Hayatini-Kaybetti.jpg",
-      "tarih": "2026-12-15T15:26:35.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-2",
-      "baslik": "Dunesday Yaklaşıyor: Sinema Salonları Avengers ve Dune Yoğunluğuna Hazırlanıyor",
-      "ozet": "Avengers: Doomsday ve Dune: Part Three aynı gün vizyona giriyor. Sinema zincirleri Dunesday için personel, salon ve büfe hazırlıklarını artırıyor. Dunesday Yaklaşıyor: Sinema Salonları Avengers ve Dune Yoğunlu…",
-      "url": "https://frpnet.net/haberler/sinema-haberleri/dunesday-sinema-salonlari-avengers-doomsday-dune-3-yogunluk",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2025/12/dunesday-r.jpg",
-      "tarih": "2026-12-15T14:02:53.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-3",
-      "baslik": "The Terror 4. Sezon, Alma Katsu’nun The Hunger Romanını Uyarlayacak",
-      "ozet": "The Terror 4. sezonun kaynağı belli oldu. AMC, Alma Katsu'nun The Hunger romanındaki Donner kafilesi trajedisini doğaüstü korkuyla uyarlayacak. The Terror 4. Sezon, Alma Katsu’nun The Hunger Romanını Uyarlayac…",
-      "url": "https://frpnet.net/haberler/dizi-haberleri/the-terror-4-sezon-alma-katsu-the-hunger-donner-kafilesi",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/the-terror-sezon-4-the-hunger-alma-katsu.jpg",
-      "tarih": "2026-12-15T11:14:02.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -171,33 +236,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-4",
-      "baslik": "71 Yıllık Fantastik Edebiyat Klasiği Mangaya Uyarlanıyor",
-      "ozet": "HarperCollins, İrlandalı yazar C.S. Lewis’in Narnia Günlükleri serisinde yer alan Büyücünün Yeğeni kitabının manga uyarlamasını okurlarla buluşturacak. Yayınevi daha önce Japon çizer Iori Tamaki’nin imzasını t…",
-      "url": "https://kayiprihtim.com/haber/narnia-gunlukleri-manga-uyarlamasi/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Narnia-Gunlukleri-Manga-Uyarlamasi.jpg",
-      "tarih": "2026-12-15T03:47:02.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-5",
-      "baslik": "92 Puanlı Bilimkurgu Dizisi 2026’ya Damga Vurdu",
-      "ozet": "Prime Video’nun yetişkin izleyiciye yönelik bilimkurgu dizisi The Boys, IMDb’nin 2026’nın en popüler dizileri listesinde birinci sırada yer aldı. 5. sezonuyla ekranlara veda eden yapım, The Pitt ve son sezonuy…",
-      "url": "https://kayiprihtim.com/haber/the-boys-final-sezonu-imdb-verisi/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/The-Boys-5.-Sezon-IMDb.jpeg",
-      "tarih": "2026-12-15T03:32:43.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "fantastik-canavarlar-1",
+      "id": "fantastik-canavarlar-2",
       "baslik": "Harry Potter Dizisinin Görüntü Yönetmeni Setin Ölçeğini Anlattı: “Bu Kadar Büyük Bir Şey Görmedim”",
       "ozet": "Harry Potter dizisinin görüntü yönetmeni Adriano Goldman, Hogwarts’ta gerçek alevlerle kurulan ışığı ve Quidditch sahnelerinin nasıl çekildiğini anlattı. The post Harry Potter Dizisinin Görüntü Yönetmeni Setin…",
       "url": "https://fantastikcanavarlar.com/haberler/harry-potter-hogwarts-isiklari/",
@@ -210,7 +249,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-2",
+      "id": "fantastik-canavarlar-3",
       "baslik": "Harry Potter Dizisinin Yaratıcısı Çapulcular’a Odaklanan Bir Spin-off Dizisine Açık",
       "ozet": "Harry Potter dizisinin başındaki Francesca Gardiner, Harry’nin babası James ve arkadaşlarının Hogwarts yıllarını anlatan bir spin-off çekmek istediğini söyledi. The post Harry Potter Dizisinin Yaratıcısı Çapul…",
       "url": "https://fantastikcanavarlar.com/haberler/francesca-gardiner-capulcular/",
@@ -223,51 +262,12 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-4",
-      "baslik": "The Lord of the Rings: The Hunt for Gollum İlk Fragmanı Yayınlandı",
-      "ozet": "The Lord of the Rings: The Hunt for Gollum'un ilk fragmanı yayımlandı. Andy Serkis, Ian McKellen ve yeni Aragorn ile Orta Dünya'ya dönüş 17 Aralık 2027'de. The Lord of the Rings: The Hunt for Gollum İlk Fragma…",
-      "url": "https://frpnet.net/haberler/sinema-haberleri/the-hunt-for-gollum-ilk-fragman-andy-serkis-gandalf-aragorn",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/the-hunt-for-gollum-gandalf.jpg",
-      "tarih": "2026-12-14T17:48:03.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-5",
-      "baslik": "Larian, Divinity’nin İlk Oynanışını PAX East 2027’de Gösterecek: 90 Dakikalık Canlı Sunum",
-      "ozet": "Larian Studios, Divinity'nin ilk canlı oynanış gösterimini 22 Nisan 2027'de PAX East'te gerçekleştirecek. Swen Vincke 90 dakikalık sunum yapacak. Larian, Divinity’nin İlk Oynanışını PAX East 2027’de Gösterecek…",
-      "url": "https://frpnet.net/haberler/oyun-haberleri/divinity-ilk-oynanis-pax-east-2027-larian",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2025/12/divinity-larian-studios.jpg",
-      "tarih": "2026-12-14T14:46:06.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "fantastik-canavarlar-3",
+      "id": "fantastik-canavarlar-4",
       "baslik": "Yeni Harry Potter Tanıtımında Gözler Hogwarts’ta: İkonik Şatonun Dış Cephesi Göründü",
       "ozet": "Yeni Harry Potter dizisinden yayınlanan tanıtım, serinin merkezindeki büyücülük okuluna ev sahipliği yapan Hogwarts Şatosu’nu geniş açıdan gösteriyor. The post Yeni Harry Potter Tanıtımında Gözler Hogwarts’ta:…",
       "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizisi-hogwarts-sato/",
       "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/12/Harry-Potter-Dizi-Hogwarts-Satosu-Gorunum-650x366.jpeg",
       "tarih": "2026-12-14T01:43:39.000Z",
-      "kaynak": "Fantastik Canavarlar",
-      "kaynakId": "fantastik-canavarlar",
-      "kaynakUrl": "https://fantastikcanavarlar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "fantastik-canavarlar-4",
-      "baslik": "HBO’dan Harry Potter Dizisine Sızıntı Önlemi: Eleştirmenler de Prömiyeri Bekleyecek",
-      "ozet": "HBO, Harry Potter dizisinin bölümlerini sızıntı riski nedeniyle eleştirmenlere önceden göndermeyecek. The post HBO’dan Harry Potter Dizisine Sızıntı Önlemi: Eleştirmenler de Prömiyeri Bekleyecek appeared first…",
-      "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizi-sizinti-onlemi/",
-      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/12/Harry-Potter-Dizisi-Buyuler-Fizik-650x366.jpeg",
-      "tarih": "2026-12-13T20:12:28.000Z",
       "kaynak": "Fantastik Canavarlar",
       "kaynakId": "fantastik-canavarlar",
       "kaynakUrl": "https://fantastikcanavarlar.com/",
@@ -303,15 +303,92 @@
   ],
   "videolar": [
     {
-      "id": "qLRZEl8ukxI",
-      "baslik": "Warhammer Travellers of Mallus 10.Bölüm RPG/FRP",
+      "id": "xFNwXIGa78A",
+      "baslik": "İmparatorluk İçin Savaş: Warhammer 40K Soru-Cevap ve Dawn of War IV",
+      "kanal": "Engizitör Kelemvor",
+      "kanalId": "engizitor-kelemvor",
+      "kanalUrl": "https://www.youtube.com/channel/UCznvaheOfZG29ZcJBNU5Hwg",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=xFNwXIGa78A",
+      "kapak": "https://i.ytimg.com/vi/xFNwXIGa78A/hqdefault.jpg",
+      "tarih": "2026-12-16T17:30:37.000Z"
+    },
+    {
+      "id": "7maPOz3xdXI",
+      "baslik": "Kural Kitapçıkları Nasıl Kaymak Gibi Basılır? Booklet (Kitapçık) Baskı Nasıl Yapılır?",
+      "kanal": "GameSensei",
+      "kanalId": "gamesensei",
+      "kanalUrl": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=7maPOz3xdXI",
+      "kapak": "https://i.ytimg.com/vi/7maPOz3xdXI/hqdefault.jpg",
+      "tarih": "2026-12-16T15:58:06.000Z"
+    },
+    {
+      "id": "F81JuWDli6k",
+      "baslik": "YEM GİBİ | B42 | DIE VECNA DIE",
+      "kanal": "FRP Oynuyoruz",
+      "kanalId": "frp-oynuyoruz",
+      "kanalUrl": "https://www.youtube.com/channel/UCg3ehhLXkW3nFxIMbrqpDyA",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=F81JuWDli6k",
+      "kapak": "https://i.ytimg.com/vi/F81JuWDli6k/hqdefault.jpg",
+      "tarih": "2026-12-16T15:00:13.000Z"
+    },
+    {
+      "id": "pQmjiimg7VU",
+      "baslik": "Warhammer Perished Samsara 4.Bölüm RPG/FRP",
       "kanal": "NeonateRPG",
       "kanalId": "neonaterpg",
       "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
       "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=qLRZEl8ukxI",
-      "kapak": "https://i.ytimg.com/vi/qLRZEl8ukxI/hqdefault.jpg",
-      "tarih": "2026-12-15T22:51:09.000Z"
+      "url": "https://www.youtube.com/watch?v=pQmjiimg7VU",
+      "kapak": "https://i.ytimg.com/vi/pQmjiimg7VU/hqdefault.jpg",
+      "tarih": "2026-12-16T14:31:22.000Z"
+    },
+    {
+      "id": "nT_PSt6qvhA",
+      "baslik": "🩸 Kan ve Kontrat #29: Gümüş Kadeh | D&D 5e Türkçe FRP",
+      "kanal": "Leyami",
+      "kanalId": "leyami",
+      "kanalUrl": "https://www.youtube.com/channel/UCyBOc-aau0_9rMjU75edaAQ",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=nT_PSt6qvhA",
+      "kapak": "https://i.ytimg.com/vi/nT_PSt6qvhA/hqdefault.jpg",
+      "tarih": "2026-12-16T14:13:24.000Z"
+    },
+    {
+      "id": "VDl2xLJ1pHE",
+      "baslik": "Efsane Kutu Oyunu Sanatçıları #2: Kyle Ferrin | Root'u Root Yapan Sanatçı 🦊",
+      "kanal": "Meepled",
+      "kanalId": "meepled",
+      "kanalUrl": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=VDl2xLJ1pHE",
+      "kapak": "https://i.ytimg.com/vi/VDl2xLJ1pHE/hqdefault.jpg",
+      "tarih": "2026-12-16T14:01:47.000Z"
+    },
+    {
+      "id": "YVMzuVhMRUI",
+      "baslik": "DnD RACON TWIST??",
+      "kanal": "Help Action",
+      "kanalId": "help-action",
+      "kanalUrl": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=YVMzuVhMRUI",
+      "kapak": "https://i.ytimg.com/vi/YVMzuVhMRUI/hqdefault.jpg",
+      "tarih": "2026-12-16T13:15:34.000Z"
+    },
+    {
+      "id": "jbTUmWAb1Bo",
+      "baslik": "İnsanlığın İmparatoru: İmparator Olmadan Önce | Warhammer 40K Lore Türkçe | İmparator 1. Bölüm",
+      "kanal": "Titusinyt",
+      "kanalId": "titusinyt",
+      "kanalUrl": "https://www.youtube.com/channel/UC7lInRHM0OV4oXgbWKSdkNQ",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=jbTUmWAb1Bo",
+      "kapak": "https://i.ytimg.com/vi/jbTUmWAb1Bo/hqdefault.jpg",
+      "tarih": "2026-12-16T10:10:07.000Z"
     },
     {
       "id": "eqzAVXtzSEg",
@@ -369,39 +446,6 @@
       "tarih": "2026-12-15T15:00:12.000Z"
     },
     {
-      "id": "l9BEkJ1Pet4",
-      "baslik": "DiceTowerSensei Kendi Zar Kulenizi Tasarlayın!",
-      "kanal": "GameSensei",
-      "kanalId": "gamesensei",
-      "kanalUrl": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=l9BEkJ1Pet4",
-      "kapak": "https://i.ytimg.com/vi/l9BEkJ1Pet4/hqdefault.jpg",
-      "tarih": "2026-12-15T14:48:27.000Z"
-    },
-    {
-      "id": "iBGdLe-YSFs",
-      "baslik": "Scythe ve Drillers Türkçe Geliyor, Civolution Dijitalde! - Meepled: Kutu Oyun Haberleri",
-      "kanal": "Meepled",
-      "kanalId": "meepled",
-      "kanalUrl": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=iBGdLe-YSFs",
-      "kapak": "https://i.ytimg.com/vi/iBGdLe-YSFs/hqdefault.jpg",
-      "tarih": "2026-12-15T14:32:14.000Z"
-    },
-    {
-      "id": "lBMmNl_vHUg",
-      "baslik": "Dorn Neden Kardeşlerini Sildi? #warhammer40k #40klore #shorts",
-      "kanal": "Engizitör Kelemvor",
-      "kanalId": "engizitor-kelemvor",
-      "kanalUrl": "https://www.youtube.com/channel/UCznvaheOfZG29ZcJBNU5Hwg",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=lBMmNl_vHUg",
-      "kapak": "https://i.ytimg.com/vi/lBMmNl_vHUg/hqdefault.jpg",
-      "tarih": "2026-12-15T14:30:36.000Z"
-    },
-    {
       "id": "__6NcBY6Rik",
       "baslik": "D&D 5e 4. Seviye Kehanet Büyüleri: DM'in Tüm Planlarını Bozan 3 Büyü!",
       "kanal": "Mythical Merchant",
@@ -422,17 +466,6 @@
       "url": "https://www.youtube.com/watch?v=eGuj2LdH9VE",
       "kapak": "https://i.ytimg.com/vi/eGuj2LdH9VE/hqdefault.jpg",
       "tarih": "2026-12-15T13:37:45.000Z"
-    },
-    {
-      "id": "vGTofOD_MwM",
-      "baslik": "En iyi NPC, SÜLÜMETTİN! 🕷️ | DnD Anıları",
-      "kanal": "Help Action",
-      "kanalId": "help-action",
-      "kanalUrl": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=vGTofOD_MwM",
-      "kapak": "https://i.ytimg.com/vi/vGTofOD_MwM/hqdefault.jpg",
-      "tarih": "2026-12-15T12:30:50.000Z"
     },
     {
       "id": "Amb3fpZK7fg",
@@ -477,28 +510,6 @@
       "url": "https://www.youtube.com/watch?v=E07hncQnTXQ",
       "kapak": "https://i.ytimg.com/vi/E07hncQnTXQ/hqdefault.jpg",
       "tarih": "2026-12-14T15:00:15.000Z"
-    },
-    {
-      "id": "ELt-nANp_us",
-      "baslik": "KARA PENÇE PUSUSU I TANRILAR ACIKMIŞ OLMALI | B26",
-      "kanal": "FRP Oynuyoruz",
-      "kanalId": "frp-oynuyoruz",
-      "kanalUrl": "https://www.youtube.com/channel/UCg3ehhLXkW3nFxIMbrqpDyA",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=ELt-nANp_us",
-      "kapak": "https://i.ytimg.com/vi/ELt-nANp_us/hqdefault.jpg",
-      "tarih": "2026-12-14T15:00:12.000Z"
-    },
-    {
-      "id": "Uog2wwMFd8o",
-      "baslik": "Salamanders x Lamenters #warhammer40k #shorts #viral #chapter",
-      "kanal": "Titusinyt",
-      "kanalId": "titusinyt",
-      "kanalUrl": "https://www.youtube.com/channel/UC7lInRHM0OV4oXgbWKSdkNQ",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=Uog2wwMFd8o",
-      "kapak": "https://i.ytimg.com/vi/Uog2wwMFd8o/hqdefault.jpg",
-      "tarih": "2026-12-14T13:05:37.000Z"
     },
     {
       "id": "F4DSWG3MOhA",
@@ -609,17 +620,6 @@
       "url": "https://www.youtube.com/watch?v=8w811T28c1s",
       "kapak": "https://i.ytimg.com/vi/8w811T28c1s/hqdefault.jpg",
       "tarih": "2026-12-05T20:58:53.000Z"
-    },
-    {
-      "id": "xW-sh5nk6dw",
-      "baslik": "🩸 Kan ve Kontrat #28: Kan Bağının Sonu | D&D 5e Türkçe FRP| KAN VE KONTRAT 1. YIL",
-      "kanal": "Leyami",
-      "kanalId": "leyami",
-      "kanalUrl": "https://www.youtube.com/channel/UCyBOc-aau0_9rMjU75edaAQ",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=xW-sh5nk6dw",
-      "kapak": "https://i.ytimg.com/vi/xW-sh5nk6dw/hqdefault.jpg",
-      "tarih": "2026-12-05T09:16:12.000Z"
     },
     {
       "id": "DbEODPDbXc4",
