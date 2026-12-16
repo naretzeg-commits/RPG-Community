@@ -3431,3 +3431,17 @@ html.az-hareket #top #gk-sol::before { animation: none !important; }
   color: #ede3d2;
   font-size: 0.82rem;
 }
+
+/* Şafak son ekranında metin ve butonların üst üste binmesini önle */
+.gk-defter.safak-mod {
+  max-height: 34vh;
+  overflow-y: auto;
+  margin-bottom: 8px;
+}
+.gk-son-aksiyonlar {
+  background: rgba(10, 9, 9, 0.92);
+  padding: 8px;
+  border-radius: 4px;
+  position: relative;
+  z-index: 2;
+}

@@ -2557,7 +2557,7 @@ function ocakIziCiz() {
     const kayip = vakit >= 3 && erkenTaklitVar && !vars[`${z.key}_taklit`] && z.vakit <= 2;
     if (kayip) kayipVar = true;
     const koruma = z.key === 'bekir';
-    return `<span class="gk-ocak-tag${kayip ? ' kayip' : ''}${koruma ? ' koruma' : ''}">${z.ad}${koruma ? ' · Silahlı' : ''}</span>`;
+    return `<span class="gk-ocak-tag${kayip ? ' kayip' : ''}${koruma ? ' koruma' : ''}">${z.ad}${koruma ? ' · Tetikte' : ''}</span>`;
   }).join('');
   alan.style.cursor = 'pointer';
   alan.onclick = () => ocakOdasiAcKapa(true);
