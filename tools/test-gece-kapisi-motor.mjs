@@ -412,8 +412,9 @@ assert.ok(KUSATMA_GECELERI[3].beklemeMs < KUSATMA_GECELERI[1].beklemeMs, '3. gec
     assert.ok(fs.existsSync(p) && fs.statSync(p).size > 5000, `Eksik veya bozuk video dosyası: ${d.yol}`);
   }
   const vizorKaynak = fs.readFileSync(new URL('../assets/tools/gece-kapisi-vizor.js', import.meta.url), 'utf8');
-  assert.ok(vizorKaynak.includes("mod === 'insan' || mod === 'taklit'"), 'Vizör videosu yalnız insan/taklit modunda oynatılmalı (belirsiz sızdırmamalı)');
+  assert.ok(vizorKaynak.includes("const videoMod = mod === 'taklit' ? 'taklit' : 'insan';"), 'Vizör videosu belirsiz modda taklit klibi sızdırmamalı (nötr insan + karartma)');
   assert.ok(vizorKaynak.includes('Kaynar Bakır Tas') && vizorKaynak.includes('Kurmalı Cep Saati'), 'Vizör kanal başlıkları yeni eşik sınamalarına güncel olmalı');
+  assert.equal(/neden_yalniz_kalma/.test(kaynak), false, 'Hancı girişinde tek kalınca ölme mekaniğini spoiler veren soru olmamalı');
 }
 
 console.log('test-gece-kapisi-motor: OK (d100, 49/50, 1000 bonus/ceza, RNG, idempotent, 3 geçmiş, riskli tekrar, metanet, P3 8 karakter + tanıklık, P4 gerilim + öğrenen + geceler arası, P5 kaynak zinciri, Faz 1–4 interaktif + 3 gece + gizlilik koruması)');

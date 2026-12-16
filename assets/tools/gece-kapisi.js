@@ -35,7 +35,7 @@ import {
 } from './gece-kapisi-kadro.js?v=15';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=4';
-import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=5';
+import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=6';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=4';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
 import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=14';
@@ -3176,13 +3176,8 @@ const HANCI_GIRIS_SOHBET = [
   },
   {
     id: 'esik_sinamalari',
-    soru: '“Eşikteki şu tas, saat, ağıt işi ne? Ne bakacağım ben bunlara?”',
-    cevap: '“Ne bileyim ben, hoca değilim. Yıllardır burada gördüğümü diyorum. Kimi kaynar bakıra elini vurunca yanmıyor, üstünde buz tutuyor. Kimi saate bakmadan sayarken hiç şaşmıyor, sanki içinde bir şey tıkırdıyor. Eski ağıdı sorunca kendi sesinle geri veren de çıktı. Hepsine bak, zaten tipide biri şaşırtabiliyor.”',
-  },
-  {
-    id: 'neden_yalniz_kalma',
-    soru: '“Hiç kimseyi almasak, sürgüyü çekip beklesek olmuyor mu?”',
-    cevap: '“Olmuyor. Aşağı handaki ihtiyar üç gece kimseyi almadı. Dördüncü sabah kapıyı dışarıdan kırmışlar. Evde tek kişi kalınca anlıyorlar. Nasıl anlıyorlar bilmem, belki ocaktan, belki ses çıkmayınca. İçeride canlı bir adam varsa içeri dalmıyorlar. Ama yanlış birini alırsan o daha kötü.”',
+    soru: '“Eşikteki şu tas, saat, ağıt, kandil işi ne? Ne bakacağım ben bunlara?”',
+    cevap: '“Ne bileyim ben, hoca değilim. Yıllardır burada gördüğümü diyorum. Kimi kaynar bakıra elini vurunca yanmıyor. Kimi saate bakmadan sayarken hiç şaşmıyor. Eski ağıdı sorunca kendi sesinle geri veren de çıktı, kandilde gölgesi ters düşen de. Kendin bakarsın.”',
   },
   {
     id: 'emanetler',

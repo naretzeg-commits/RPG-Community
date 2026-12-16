@@ -939,6 +939,10 @@ html.az-hareket .gk-konusan-etiket::before { animation: none !important; }
   pointer-events: none;
   filter: contrast(1.06) brightness(.94);
 }
+.gk-vizor-video.gk-vizor-belirsiz {
+  filter: blur(2.6px) contrast(1.22) brightness(.44) saturate(.45);
+  opacity: .76;
+}
 .gk-vizor-video[hidden],
 .gk-vizor-kap canvas[hidden] { display: none; }
 .gk-vizor-ust {

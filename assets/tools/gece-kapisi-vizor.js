@@ -133,6 +133,7 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, videoEl, etiketEl, portre
     vEl.onerror = null;
     try { vEl.pause(); } catch {}
     vEl.hidden = true;
+    vEl.classList.remove('gk-vizor-belirsiz');
     if (vEl.getAttribute('src')) {
       vEl.removeAttribute('src');
       try { vEl.load(); } catch {}
@@ -735,18 +736,20 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, videoEl, etiketEl, portre
     const videoUygun = Boolean(
       vEl &&
       VIDEO_KANALLAR.has(kanal) &&
-      (mod === 'insan' || mod === 'taklit') &&
       !azHareketFn?.()
     );
 
     if (videoUygun) {
-      const dosya = `${VIDEO_KOK}${kanal}_${mod}.webm`;
+      // Gizlilik koruması: belirsiz modda taklit/insan ayrımı sızmasın diye her zaman nötr insan klibi + sisli karartma kullanılır.
+      const videoMod = mod === 'taklit' ? 'taklit' : 'insan';
+      const dosya = `${VIDEO_KOK}${kanal}_${videoMod}.webm`;
       const yedekle = () => {
         if (!aktif || acilisSayac !== turNo) return;
         canvasBaslat();
       };
       canvasEl.hidden = true;
       vEl.hidden = false;
+      vEl.classList.toggle('gk-vizor-belirsiz', mod === 'belirsiz');
       vEl.muted = true;
       vEl.loop = true;
       vEl.playsInline = true;
