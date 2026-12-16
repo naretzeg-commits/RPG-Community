@@ -394,7 +394,7 @@ function portreYoluBul(karVeyaId, ifade = 'normal') {
     meta = Object.values(KARAKTER_META).find((m) => String(m.portre) === String(karVeyaId)) || null;
   }
   const ozel = meta?.ifadeler?.[ifade] || meta?.ifadeler?.normal;
-  if (ozel) return `../../../img/sahne/${ozel}.webp?v=15`;
+  if (ozel) return `../../../img/sahne/${ozel}.webp?v=16`;
   const id = meta?.portre || karVeyaId || '85';
   return `../../../img/sahne/konusma/${id}.webp`;
 }
@@ -413,7 +413,7 @@ function ifadeleriOnYukle(karId) {
   onYuklenenIfadeler.add(karId);
   for (const yol of Object.values(ifadeler)) {
     const img = new Image();
-    img.src = `../../../img/sahne/${yol}.webp?v=15`;
+    img.src = `../../../img/sahne/${yol}.webp?v=16`;
   }
 }
 
