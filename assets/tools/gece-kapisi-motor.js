@@ -32,7 +32,7 @@ export const GECMISLER = [
     id: 'muhafiz',
     ad: 'Eski muhafız',
     soz: '“Bir insanın nereden geldiğini en iyi çizmesi söyler.”',
-    ozet: 'Eller, yol izleri ve sesleri iyi okur.',
+    ozet: 'Bakır tas, yol izleri ve yankıları iyi okur.',
     hanciYorum: 'Hancı ocağın küllerini karıştırıp başını salladı: “Yol izini ve sesi bilen adam bu kapıda kolay aldanmaz.”',
     guclu: ['izSurme', 'dinleme'],
     beceriler: {
@@ -294,11 +294,11 @@ export const SELIM_P1_SAHNE = {
   iddia: '“Kayalıkta defterimi suya düşürdüm, mührü hâlâ ıslak.”',
   sabahAciklama: {
     insan: 'Yalanın nedeni borç. Kervancının ifadesi bunu doğruluyor.',
-    taklit: 'Aynı lekenin iki yüzeydeki birebir izi ve kuru toz birlikte taklidi ele veriyor.',
+    taklit: 'Kaynar bakır tasta tutunan kırağı ve ıslak mührün altındaki kuru toz birlikte taklidi ele veriyor.',
   },
   kacirilanIpucu: {
-    insan: 'Tırnağının altındaki kurumuş mürekkep ve suyun dağıttığı hesaplar, sakladığı şeyin borç olduğunu gösteriyordu.',
-    taklit: 'Eldivenin üstünde ve altında birebir duran leke ile ıslak mührün altındaki kuru toz birbirini yalanlıyordu.',
+    insan: 'Kaynar bakır tastaki sıcak irkilmesi ve suyun dağıttığı hesaplar, sakladığı şeyin borç olduğunu gösteriyordu.',
+    taklit: 'Kaynar bakır tastaki kırağı ile ıslak mührün altındaki kuru toz birbirini yalanlıyordu.',
   },
   kanallar: {
     el: {
@@ -393,13 +393,13 @@ export const SELIM_P1_SAHNE = {
       beceriId: 'belge',
       zorluk: 'normal',
       insan: {
-        normal: 'Su, kenardaki hesapları dağıtmış. Mühür sağlam ama üstüne aceleyle yeni balmumu damlatılmış.',
-        zor: 'Kenardaki hesap kalemleri suyla akmış; silinen satırın altında Selim’in kendi borç kaydı seçiliyor.',
-        ekstrem: 'Mühür sağlam, kâğıt gerçekten ıslak. Dağılan mürekkebin altında kervancıya yazılmış bir borç senedi var.',
+        normal: 'Su, kenardaki hesapları dağıtmış. Mühür kırık ama üstüne aceleyle yeni balmumu damlatılmış.',
+        zor: 'Kenardaki hesap kalemleri suyla akmış; koparılan sayfanın dibinde Selim’in kendi borç kaydı seçiliyor.',
+        ekstrem: 'Mühür kırık, kâğıt gerçekten ıslak. Dağılan mürekkebin altında kervancıya yazılmış bir borç senedi var.',
         kritik: 'Kâğıt soğuk suyla ıslanmış, mürekkep liflere yayılmış; sakladığı şey doğaüstü değil, silinmiş bir borç hesabı.',
         basarisiz: 'Islak kâğıt parmaklarının arasında yapıştı; satırlardaki dağılmanın nedenini tam okuyamadın.',
         agir_basarisiz: 'Islak köşe parmağının altında yırtıldı; Selim kâğıdı panikle geri çekti.',
-        defter: 'Belge: Su kenardaki hesapları dağıtmış, mühür sağlam.',
+        defter: 'Belge: Su kenardaki hesapları dağıtmış, kırık mührün üstüne taze balmumu damlatılmış.',
       },
       taklit: {
         normal: 'Mühür ıslak. Hemen altındaki ince toz tabakasında tek damla izi yok.',
@@ -414,15 +414,15 @@ export const SELIM_P1_SAHNE = {
     capraz: {
       beceriId: 'ikna',
       zorluk: 'normal',
-      soru: 'Sorgula: “Defter gerçekten suya düştüyse bu kuru yaprak ve mühür ne iş?”',
+      soru: 'Sorgula: “Defter gerçekten suya düştüyse bu koparılmış sayfalar ve mührün altındaki toz nedir?”',
       insan: {
-        normal: '“Kuru yaprağı ben ekledim. Borcumu kervancıdan saklıyorum.”',
-        zor: '“Kuru yaprağı ben ekledim. Borcumu kervancıdan saklıyorum — loncaya varırsam hesabım kesilir, o yüzden geçitte kaldım.”',
-        ekstrem: '“Kuru yaprağı ben ekledim, defteri de bilerek suya tuttum! Borcumu kervancıdan saklıyorum ama yemin ederim canımdan başka bir derdim yok.”',
-        kritik: 'Omuzları çöktü: “Kuru yaprağı ben ekledim. Borcumu kervancıdan saklıyorum. Kervancı yarın sabah bunu doğrulayacak zaten — ama bu ayazda ölmek istemiyorum.”',
+        normal: '“O sayfaları ben kopardım. Borcumu kervancıdan saklıyorum.”',
+        zor: '“O sayfaları ben kopardım. Borcumu kervancıdan saklıyorum — loncaya varırsam hesabım kesilir, o yüzden geçitte kaldım.”',
+        ekstrem: '“O sayfaları ben kopardım, defteri de bilerek suya tuttum! Borcumu kervancıdan saklıyorum ama yemin ederim canımdan başka bir derdim yok.”',
+        kritik: 'Omuzları çöktü: “O sayfaları ben kopardım. Borcumu kervancıdan saklıyorum. Kervancı yarın sabah bunu doğrulayacak zaten — ama bu ayazda ölmek istemiyorum.”',
         basarisiz: '“Şimdi bunların sırası mı? Donuyorum diyorum!” dedi, soruyu geçiştirdi.',
         agir_basarisiz: '“Beni sorgulayacağına sürgüyü aç!” diye bağırıp sustu; bir daha bu konuda ağzını açmıyor.',
-        defter: 'Çapraz soru: “Kuru yaprağı ben ekledim. Borcumu kervancıdan saklıyorum.”',
+        defter: 'Çapraz soru: “O sayfaları ben kopardım. Borcumu kervancıdan saklıyorum.”',
       },
       taklit: {
         normal: '“Önce defteri kuruttum.” Neyi sakladığını sorunca aynı cümleyi tekrarlıyor.',
@@ -462,18 +462,18 @@ export const SELIM_P1_SAHNE = {
 
 export function genelBasarisizMetni(kanal, agir = false) {
   const normal = {
-    goz: 'Loş kandil ışığında bakışlarını net seçemedin.',
-    el: 'Aralık dar; ellerindeki ayrıntıyı seçmeden geri çekti.',
-    nefes: 'Tipinin uğultusu kapı aralığını bastırdı; soluğunu ayırt edemedin.',
-    golge: 'Rüzgâr kandili savurdu; eşikteki gölgeyi okuyamadın.',
+    goz: 'Saatin kadranı kandil ışığında parladı; sayarken ritmin şaşıp şaşmadığını kaçırdın.',
+    el: 'Kaynar buhar bir an gözünü perdeledi; bakır tası nasıl tuttuğunu net seçemedin.',
+    nefes: 'Tipinin uğultusu kapı aralığını bastırdı; ağıt yankısını ayırt edemedin.',
+    golge: 'Rüzgâr kandili savurdu; eşikteki gölgenin yönünü okuyamadın.',
     belge: 'Loş ışıkta belgenin ince ayrıntısını seçemedin.',
     capraz: 'Sözü geçiştirdi; açık bir tutarsızlık yakalayamadın.',
     alamet: 'Eski anlatıları bu izle net biçimde eşleştiremedin.',
   };
   const agirMetin = {
-    goz: 'Kandili fazla yaklaştırınca yüzünü gölgeye çekti; bir süre göz göze gelmekten kaçınıyor.',
-    el: 'Aceleyle eğilince elini sertçe geri çekti; artık ellerini göstermiyor.',
-    nefes: 'Aralığa fazla yaklaştın, buz gibi tipi yüzüne vurup seni öksürttü.',
+    goz: 'Cep saatini fazla uzatınca yüzünü gölgeye çekti; bir süre sınamaya yanaşmıyor.',
+    el: 'Kaynar tasın buharı yüzüne vurunca geri sıçradı; tası bir daha tutmak istemiyor.',
+    nefes: 'Aralığa fazla yaklaştın, buz gibi tipi yüzüne vurup sesi boğdu.',
     golge: 'Kandili eğdiğinde alev neredeyse sönüyordu; eşik yeniden karardı.',
     belge: 'Kâğıt elinden kaydı; karşındaki belgeyi hızla geri çekti.',
     capraz: 'Sorun karşındakini iyice kapattı; artık bu konuda konuşmuyor.',
@@ -485,17 +485,17 @@ export function genelBasarisizMetni(kanal, agir = false) {
 // P2: Riskli tekrar (zorlanmış atış) — yalnız olağan başarısızlıktan sonra, ziyaretçi başına en fazla 1 kez, ek dikkat istemez.
 export const RISKLI_TEKRAR_TANIM = {
   nefes: {
-    teklif: 'Kulağını tahtaya daya. Seni duyarsa konuşmayı kesecek.',
+    teklif: 'Ağıdı daha yüksek sesle baştan al. Şüphelenirse susup kapanacak.',
     bedelTipi: 'sustur',
-    bedelMetni: 'Tahtadaki gıcırtıyı duydu. Bir anda sustu ve bir daha soruya yanıt vermiyor.',
+    bedelMetni: 'Sınamayı fark etti. Bir anda sustu ve bir daha soruya yanıt vermiyor.',
   },
   goz: {
-    teklif: 'Kandili aralığa iyice yaklaştır. Ürkütürsen yüzünü gölgeye saklayacak.',
+    teklif: 'Cep saatini eşiğe dayayıp baştan saydır. Ürkütürsen yüzünü gölgeye saklayacak.',
     bedelTipi: 'sustur',
-    bedelMetni: 'Alev yüzüne fazla yaklaşınca geri çekilip sustu; artık konuşmaya yanaşmıyor.',
+    bedelMetni: 'Saat tıkırtısı sinirini bozdu; geri çekilip sustu, artık konuşmaya yanaşmıyor.',
   },
   el: {
-    teklif: 'Aralıktan elini uzatmasını iste. Şüphelenirse geri çekilip kapanacak.',
+    teklif: 'Kaynar bakır tası bir kez daha uzat. Şüphelenirse geri çekilip kapanacak.',
     bedelTipi: 'sustur',
     bedelMetni: 'Şüpheyle elini geri çekti ve ağzını sıkıca kapattı; bir daha konuşmuyor.',
   },
@@ -659,10 +659,10 @@ export function gerilimOlayiUygunMu({
 // P4: Öğrenen taklitçiler (Bitmeyen Tipi) — son 6 ziyaretin ≥4'ünde aynı ilk inceleme kullanıldıysa
 // sonraki ziyarette o belirtiyi taklit eden varyantı kilitle (koşu/gece başına en fazla 1 uyarlama).
 const KANAL_AD_UYARLAMA = {
-  goz: 'gözlerine',
-  el: 'ellerine',
-  nefes: 'nefesine',
-  golge: 'gölgesine',
+  goz: 'Kurmalı Cep Saati',
+  el: 'Kaynar Bakır Tas',
+  nefes: 'Yarım Ağıt & Yankı',
+  golge: 'Kandil & Ters Gölge',
 };
 
 export function ogrenenTaklitciKontrol({ sonIlkIncelemeler = [], uyarlamaSayisi = 0 } = {}) {
@@ -678,7 +678,7 @@ export function ogrenenTaklitciKontrol({ sonIlkIncelemeler = [], uyarlamaSayisi 
     if (adet >= 4 && KANAL_AD_UYARLAMA[kanal]) {
       return {
         kanal,
-        onIsaret: `Ön işaret: Dışarıdakiler son vakitlerde senin hep önce ${KANAL_AD_UYARLAMA[kanal]} baktığını öğrenmiş gibi — bu ziyarette o işaret tek başına güvenilir olmayabilir.`,
+        onIsaret: `Ön işaret: Dışarıdakiler son vakitlerde senin hep önce ${KANAL_AD_UYARLAMA[kanal]} sınamasını yaptığını öğrenmiş gibi — bu ziyarette o sınama tek başına güvenilir olmayabilir.`,
       };
     }
   }
@@ -735,7 +735,7 @@ export function gecelerArasiBagKontrol({ geceHafiza, ikinciGece = false, vakit =
   ) {
     acilanlar.push({
       ...GECELER_ARASI_BAGLAR.kapida_kalan_esya,
-      metin: `Kapıdaki yolcunun eteğine takılmış bir eşya gözüne çarptı — geçen gece ayazda bıraktığın ${geceHafiza.kapidaKalanMasum}’a ait.`,
+      metin: `Kapıdaki yolcunun eteğine takılmış bir eşya gözüne çarptı — geçen gece ayazda bıraktığın yolcudan (${geceHafiza.kapidaKalanMasum}) kalma.`,
     });
   }
   return acilanlar;

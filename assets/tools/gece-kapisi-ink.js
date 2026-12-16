@@ -116,6 +116,7 @@ VAR b_goz = false
 VAR b_el = false
 VAR b_nefes = false
 VAR b_golge = false
+VAR gece_no = 1
 
 -> baslangic
 
@@ -124,19 +125,22 @@ VAR b_golge = false
 #PORTRE:85
 #ATMOSFER:mesale
 #FOLEY:gicirti
-{ikinci_gece:
-  "İkinci gece... Tipi camları zangırdatıyor. Bu gece kapıya kim gelirse gelsin, sesine kanma."
-- else:
-  "Tipi geçidi kapattı. Odunluğa inip biraz çam çıkarmam gerek... Kapıyı sana bırakıyorum."
-  "Her çalan insan değil. Ama bu handa tek başına da sabah olmaz. Eskiden elin neye yatkındı?"
+{
+  - gece_no >= 3:
+    "Üçüncü gece... Yıldızlar yerinden oynadı, kar göğe yağıyor. Bu gece kapıya kim gelirse gelsin, sesine kanma."
+  - ikinci_gece:
+    "İkinci gece... Tipi camları zangırdatıyor. Bu gece kapıya kim gelirse gelsin, sesine kanma."
+  - else:
+    "Tipi geçidi kapattı. Odunluğa inip biraz çam çıkarmam gerek... Kapıyı sana bırakıyorum."
+    "Her çalan insan değil. Ama bu handa tek başına da sabah olmaz. Eskiden elin neye yatkındı?"
 }
 {
   - yaniltici == "goz":
-    #SES:ESKİ BİLGİ [Uyarı]: Bu ayazda insanların da gözü kurur — tek başına GÖZ belirtisine güvenme, başka bir kanıtla çapraz doğrula.
+    #SES:ESKİ BİLGİ [Uyarı]: Bu ayazda zemberek donuyor — tek başına KURMALI CEP SAATİ sınamasına güvenme, başka bir kanıtla doğrula.
   - yaniltici == "nefes":
-    #SES:ESKİ BİLGİ [Uyarı]: Taklitçiler bu gece soğuk buharı taklit edebiliyor — tek başına NEFES belirtisine güvenme.
+    #SES:ESKİ BİLGİ [Uyarı]: Tipi geçitte sesi boğup yankılıyor — tek başına YARIM AĞIT sınamasına güvenme.
   - else:
-    #SES:ESKİ BİLGİ [Uyarı]: Rüzgâr kandili savuruyor — tek başına GÖLGE belirtisine güvenme.
+    #SES:ESKİ BİLGİ [Uyarı]: Rüzgâr kandili savuruyor — tek başına TERS GÖLGE sınamasına güvenme.
 }
 #SES:İÇGÜDÜ [Başarısız]: Kapıya gelenleri geri çevirirsen sabaha donarak ölürler. Biraz merhamet göster.
 
@@ -253,10 +257,10 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
 #FOLEY:gicirti
 {kapi2_kim == "dervis":
   #PORTRE:116
-  #BASLIK:2. Vakit · Ayaz — Kör Keşiş Derviş
-  Tahta asanın ucu kapıya üç kez ağır ağır vurdu. Aralıktaki yaşlı keşişin gözleri çocukluktan beri ak basmış; yüzünü sese doğru çevirdi.
+  #BASLIK:2. Vakit · Ayaz — Kör Derviş
+  Tahta asanın ucu kapıya üç kez ağır ağır vurdu. Aralıktaki yaşlı dervişin gözleri çocukluktan beri ak basmış; yüzünü sese doğru çevirdi.
   "Selam olsun bekçi... Gözüm görmez, tipi yolu sildi. Bir köşede soluklanabilir miyim?"
-  #SES:VİCDAN [Başarılı]: Kör bir yolcuyu tipide bırakmak ağır. Ama göz belirtisi kör birinde seni yanıltabilir — dikkatli incele.
+  #SES:VİCDAN [Başarılı]: Kör bir yolcuyu tipide bırakmak ağır. Ama merhamet bu geçitte tek başına ölçü değil — sözünü ve sınamasını tart.
 - else:
   #PORTRE:15
   #BASLIK:2. Vakit · Ayaz — Ebe Zübeyde
@@ -307,7 +311,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
     {zubeyde_taklit:
       Eldivensiz. Dışarısı kemik donduran ayaz ama parmak uçları ne kızarmış ne morarmış — balmumu gibi pürüzsüz ve hareketsiz.
     - else:
-      Eklemleri soğuktan şişmiş, avucunda kurumuş doğum bezi ve sıcak su çantası izi var. Elleri istemsizce titriyor.
+      Eklemleri soğuktan şişmiş, avucunda kurumuş doğum bezi ve sıcak su ibriği izi var. Elleri istemsizce titriyor.
     }
   }
   -> kapi_2_secim
@@ -520,7 +524,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
     ~ insan_sayisi = insan_sayisi + 1
     #FOLEY:kapiAc
     İçeri dalıp omuzunu kapıya yasladı, tek kurşununu kontrol etti.
-    {taklitci_sayisi >= 1: Gözleri köşedeki sessiz gölgeye kilitlendi. Namlu ağır ağır ona döndü. "Bu adam... bu soğukta hiç titremiyor," diye hırladı.}
+    {taklitci_sayisi >= 1: Gözleri köşedeki sessiz gölgeye kilitlendi. Namlu ağır ağır ona döndü. "Şu köşedeki... bu soğukta hiç titremiyor," diye hırladı.}
   }
   -> kapi_4
 * [Sürgüyü it — Kapıyı yüzüne kilitle]
@@ -656,7 +660,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
 #ATMOSFER:sis
 #FOLEY:darbe
 #BASLIK:5. Vakit · Son Eşik — Kayıp Hancı
-Şafak çizgisi dağların arkasından ağarırken kapıya ağır, tanıdık iki vuruş indi. Aralıktaki yüz, akşamüstü odunluğa inip bir daha dönmeyen hancının ta kendisi.
+Şafak çizgisi dağların arkasından ağarırken kapıya ağır, tanıdık iki vuruş indi. Aralıktaki yüz, odunluğa inip bir daha dönmeyen hancının ta kendisi.
 "Evlat! Odunlukta mahsur kaldım, zor çıktım! Kendi hanımın kapısında donacağım, aç sürgüyü!"
 #SES:VİCDAN [Başarılı]: Gerçekten hancı olabilir — ya da bu gecenin en ustaca tuzağı.
 -> kapi_5_secim
@@ -732,10 +736,10 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
 {
   - ikinci_gece and taklitci_sayisi == 0 and insan_sayisi >= 2:
     #SON:Geçidin Yeni Hancısı
-    İkinci gecenin şafağı dağları kızıla boyadı. Ocak harlı, kapının sürgüsü sağlam.
+    {gece_no >= 3: Üçüncü gecenin şafağı dağları kızıla boyadı. Kuşatma dağıldı, ocak harlı, kapının sürgüsü sağlam. | İkinci gecenin şafağı dağları kızıla boyadı. Ocak harlı, kapının sürgüsü sağlam.}
     {hanci_iceride and not hanci_taklit: Hancı demir anahtarı avucuna bıraktı: "Bu geçit artık senin gözlerine emanet."}
     {not hanci_iceride and hanci_taklit: Gerçek hancı dönmedi — ama onun yüzünü çalan şeyi eşikte tuttuğun için han ayakta kaldı.}
-    İki gece boyunca tek bir taklitçiyi bile içeri almadan şafağı gördün.
+    {gece_no >= 3: Kış kuşatmasının son gecesini tek bir taklitçiyi bile içeri almadan şafağa çıkardın. | Bu gece tek bir taklitçiyi bile içeri almadan şafağı gördün.}
   - taklitci_sayisi == 0 and insan_sayisi >= 1:
     #SON:Şafak Tanığı
     Pencereden gri bir gün ışığı sızdı. Ocak hâlâ tütüyor.
@@ -751,7 +755,7 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
     Pencere kepenkleri tek bir ağır darbeyle içeri savruldu; demir sürgü menteşesinden koptu. Hanın içinde seni koruyacak, sırtını verecek tek bir insan kalmamıştı. Karanlık eşikten içeri daldığında şafağı göremedin.
   - taklitci_sayisi == 1 and bekir_iceride and not bekir_taklit and not (yusuf_iceride and yusuf_taklit) and not (hanci_iceride and hanci_taklit):
     #SON:Kanlı Eşik
-    Geceyarısını az geçe tek bir silah sesi duvarları sarstı. Şafakta {kapi3_kim == "kenan": Ulak Kenan | Avcı Bekir} omzunu tutarak ocağın başında oturuyor; köşedeki masada ise yalnızca ıslak bir kül yığını var.
+    Sehere doğru tek bir silah sesi duvarları sarstı. Şafakta {kapi3_kim == "kenan": Ulak Kenan | Avcı Bekir} omzunu tutarak ocağın başında oturuyor; köşedeki masada ise yalnızca ıslak bir kül yığını var.
     Yanlış bir kapıyı açtın, ama doğru yolcuyu içeri aldığın için sabahı gördün.
   - else:
     #SON:İçerideki Ses
@@ -795,7 +799,7 @@ export const GECE_KAPISI_BELGELER = {
     insan: {
       baslik: 'Üst Yayla Ebelik Pusulası', alt: 'Ebe Zübeyde · Kar suyundan ıslanmış, kenarı isli',
       satirlar: [
-        { id: 'zi1', metin: 'Kayıt: Üst Yayla Kış Doğumu — 14. Gece.', celiski: false },
+        { id: 'zi1', metin: 'Kayıt: Üst Yayla Kış Doğumu — Bu Gece.', celiski: false },
         { id: 'zi2', metin: 'Mühür: Yayla Muhtarı imzası taze; kâğıt kar suyu ve sıcak çay kokuyor.', celiski: true },
         { id: 'zi3', metin: 'Not: "Dönüşte han geçidinde konakla, tipi bastırdı."', celiski: false },
       ],
@@ -813,16 +817,16 @@ export const GECE_KAPISI_BELGELER = {
       ],
       celiskiButon: 'Çelişkiyi Yüzüne Vur: "Aşağı köyde iki yıldır kimse yaşamıyor!"',
       celiskiSonuc: 'Zübeyde’nin gülümsemesi bir an bile titremese de göz bebekleri büyüdü. Sesi bir oktav kaydı: "Öyle mi... Demek kâğıdı yanlış yıldan ödünç almışım."',
-      icSes: 'ESKİ BİLGİ [Başarılı]: Çelişkiyi yakaladın. Karşındaki şey insan değil — bir kopya.',
+      icSes: 'ESKİ BİLGİ [Başarılı]: Çelişkiyi yakaladın. Karşındaki şey insan değil — bir suret çalan.',
       korku: true,
     },
   },
   dervis: {
-    karakter: 'dervis', ad: 'Kör Keşiş Derviş', gerilim: { insan: 0.36, taklit: 0.78 },
+    karakter: 'dervis', ad: 'Kör Derviş', gerilim: { insan: 0.36, taklit: 0.78 },
     insan: {
       baslik: 'Tekke Yol İzni & Tespih', alt: 'Kör Derviş · Balmumu kabartma harflerle işlenmiş',
       satirlar: [
-        { id: 'di1', metin: 'Hamili: Tekke Şeyhi Derviş — Çocukluktan âmâdır, kılavuzsuz yürür.', celiski: false },
+        { id: 'di1', metin: 'Hamili: Tekke Dervişi — Çocukluktan âmâdır, kılavuzsuz yürür.', celiski: false },
         { id: 'di2', metin: 'Kâğıdın üstünde parmakla okunması için taze kabartma çentikler var.', celiski: true },
         { id: 'di3', metin: 'Tespih taneleri soğuktan buz tutmuş, ipi ıslak.', celiski: false },
       ],
@@ -835,7 +839,7 @@ export const GECE_KAPISI_BELGELER = {
       baslik: 'İnce El Yazılı Tekke Kâğıdı', alt: 'Kör Derviş · Kâğıt kupkuru, kabartma yok',
       satirlar: [
         { id: 'dt1', metin: 'Hamili: Derviş — Dağ Tekkesi.', celiski: false },
-        { id: 'dt2', metin: 'Kenarda taze mürekkeple: "Kandilin rengini gördüm, kapı güneye bakıyor." (Kör biri bunu yazamaz!)', celiski: true },
+        { id: 'dt2', metin: 'Kenarda taze, ince divit yazısıyla düşülmüş bir not: "Güney kapısında sarı kandil yanıyor." — kabartma çentik yok.', celiski: true },
         { id: 'dt3', metin: 'Tekke mührü ters basılmış; kâğıt hiç ıslanmamış.', celiski: false },
       ],
       celiskiButon: 'Çelişkiyi Yüzüne Vur: "Kör biri kandilin rengini yazamaz!"',
@@ -849,7 +853,7 @@ export const GECE_KAPISI_BELGELER = {
     insan: {
       baslik: 'Yırtık Karakol Nöbet Pusulası', alt: 'Avcı Bekir · Kan lekeli, kenarı barut isli',
       satirlar: [
-        { id: 'b1', metin: 'Nöbetçi: Avcı Bekir — Geçit Karakolu, 14. Kış Gecesi.', celiski: false },
+        { id: 'b1', metin: 'Nöbetçi: Avcı Bekir — Geçit Karakolu, Bu Gece.', celiski: false },
         { id: 'b2', metin: 'Uyarı: Geçitteki izler kurt değil, iki ayaklı. Ateş etmeden yaklaştırmayın.', celiski: true },
         { id: 'b3', metin: 'Kâğıdın köşesinde eldiveninden yeni bulaşmış koyu kırmızı kan lekesi var.', celiski: false },
       ],
@@ -878,7 +882,7 @@ export const GECE_KAPISI_BELGELER = {
       satirlar: [
         { id: 'ki1', metin: 'Taşıyıcı: Ulak Kenan — Kuzey Beyliği Acil Kış Postası.', celiski: false },
         { id: 'ki2', metin: 'Zarfın balmumu mührü sağlam, kenarında taze ılık kan ve at teri kokusu var.', celiski: true },
-        { id: 'ki3', metin: 'Tarih: 14. Kış Gecesi — İki saat önce sancaktan çıkış.', celiski: false },
+        { id: 'ki3', metin: 'Tarih: Bu Gece — İki saat önce sancaktan çıkış.', celiski: false },
       ],
       celiskiButon: 'Kanıtı Deftere İşle: "Mühür sağlam ve taze, gerçekten ulak"',
       celiskiSonuc: 'Kenan acıyla soludu: "Mektup elimden düşmeden içeri girmem gerek, kolum dondu!"',
@@ -931,7 +935,7 @@ export const GECE_KAPISI_BELGELER = {
       baslik: 'Islak Nikâh Şahit Kâğıdı', alt: 'Gelin Leyla · Gözyaşı ve kardan mürekkebi dağılmış',
       satirlar: [
         { id: 'li1', metin: 'Gelin: Leyla — Yukarı Sancak Düğün Alayı.', celiski: false },
-        { id: 'li2', metin: 'Tarih: Bugün, 14. Kış Günü · Kâğıt kenarı eriyen kardan yırtılmış, hâlâ ılık.', celiski: true },
+        { id: 'li2', metin: 'Tarih: Bugün · Kâğıt kenarı eriyen kardan yırtılmış, hâlâ ılık.', celiski: true },
         { id: 'li3', metin: 'İçinde kırık bir sedef saç tokası sarılı.', celiski: false },
       ],
       celiskiButon: 'Kanıtı Deftere İşle: "Kâğıt bugüne ait, gerçekten konvoydan kurtulmuş"',
@@ -992,20 +996,20 @@ export const GECE_KAPISI_CAPRAZ = {
   dervis: {
     soru: 'Sor: "Az önce Kâtip Selim geldi — geçitte sesini duydun mu?"',
     insan: '"Telaşlı adımlarla yanımdan koştu, kese şıngırtısını duydum. Nefesi kesilmişti garibin."',
-    taklit: '"Kırmızı keseli kâtip mi? Şu an ocağın dibinde oturmuş defterini okuyor."',
-    taklitIpucu: 'Hem kör hem dışarıda — kesenin rengini ve içeriyi görmesi imkânsız!',
+    taklit: '"Kırmızı keseli kâtip mi? Birazdan silahlı yolcu da gelecek, hepimiz birlikte otururuz."',
+    taklitIpucu: 'Hem kör hem dışarıda — kesenin rengini ve henüz gelmemiş yolcuyu bilmesi imkânsız.',
   },
   bekir: {
     soru: 'Sor: "Bir saat önce yaşlı bir yolcu kapıya geldi — onu yolda gördün mü?"',
     insan: '"Üst patikadan tipide zar zor inen yaşlı bir yolcu gördüm, adımları karı yarıyordu."',
-    taklit: '"O yaşlı yolcu sıcak ocağın başında ısınıyor ya. Kapıyı aç da ben de geçeyim."',
-    taklitIpucu: 'İçeride kimin olduğunu dışarıdan görmesi imkânsız.',
+    taklit: '"Yaşlı yolcuyu boş ver, birazdan seherde çırak çocuk da kapıya gelecek. Aç da bekleyelim."',
+    taklitIpucu: 'Henüz gelmemiş olan sonraki yolcuyu dışarıdan bilmesi imkânsız.',
   },
   kenan: {
     soru: 'Sor: "Bir saat önce yaşlı bir yolcu geldi — geçitte rastladın mı?"',
     insan: '"Atım devrilmeden az önce patikada gördüm, tipide zar zor yürüyordu."',
-    taklit: '"O içeride oturuyor ya... Az sonra seher vaktinde son yolcu da gelecek, sürgüyü çek artık."',
-    taklitIpucu: 'İçeriyi görmesi ve sıradaki kapıyı bilmesi imkânsız.',
+    taklit: '"Onu boş ver... Az sonra seher vaktinde son yolcu da gelecek, sürgüyü çek artık."',
+    taklitIpucu: 'Henüz kapıya gelmemiş sonraki yolcuyu bilmesi imkânsız.',
   },
   yusuf: {
     soru: 'Sor: "Az önce yaralı biri kapıya geldi — onu dışarıda gördün mü?"',
@@ -1016,11 +1020,11 @@ export const GECE_KAPISI_CAPRAZ = {
   leyla: {
     soru: 'Sor: "Az önce yaralı biri kapıya geldi — yolda gördün mü?"',
     insan: '"Silah sesini duydum, o tarafa koşmak istedim ama tipi göz gözü göstermedi..."',
-    taklit: '"Yaralı yolcu da, hancı da hep buradalar. Sürgüyü çek de düğün başlasın."',
-    taklitIpucu: 'Hancının kaybolduğunu ve içeriyi dışarıdan bilmesi imkânsız.',
+    taklit: '"Hancı odunluğa indiğinden beri kapıyı sen tutuyorsun değil mi? Sürgüyü çek de düğün başlasın."',
+    taklitIpucu: 'Hancının odunluğa inip dönmediğini dışarıdan bilmesi imkânsız.',
   },
   hanci: {
-    soru: 'Sor: "Az önce 4. vakitte biri kapıya geldi — geçitte kimseyi gördün mü?"',
+    soru: 'Sor: "Az önce seherde biri kapıya geldi — geçitte kimseyi gördün mü?"',
     insan: '"Odunluktan çıkınca dışarıda insan seslerini taklit eden iki karaltı duydum — ama gerçek yolcular da tipide mahsur kalmış."',
     taklit: '"Hepsi odunluğun arkasında seni bekliyor. Kâtip Selim de onların yanında."',
     taklitIpucu: 'Gerçek hancı dışarıda Kâtip Selim’le hiç karşılaşmadı.',

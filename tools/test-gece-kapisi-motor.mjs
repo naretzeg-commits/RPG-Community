@@ -270,7 +270,7 @@ assert.ok(g1 && g1.id === g2.id, 'Aynı tohumda aynı gerilim olayı seçilmeli'
 assert.equal(ogrenenTaklitciKontrol({ sonIlkIncelemeler: ['goz', 'goz', 'goz', 'el', 'nefes', 'golge'] }), null);
 const uy = ogrenenTaklitciKontrol({ sonIlkIncelemeler: ['goz', 'el', 'goz', 'goz', 'nefes', 'goz'], uyarlamaSayisi: 0 });
 assert.equal(uy?.kanal, 'goz');
-assert.ok(uy?.onIsaret.includes('gözlerine'));
+assert.ok(uy?.onIsaret.includes('Kurmalı Cep Saati'));
 assert.equal(ogrenenTaklitciKontrol({ sonIlkIncelemeler: ['goz', 'goz', 'goz', 'goz'], uyarlamaSayisi: 1 }), null);
 
 // 15. P4 Geceler arası 2 bağ + Hancının sırrı (3 kaynak)
@@ -391,6 +391,12 @@ assert.ok(KUSATMA_GECELERI[3].beklemeMs < KUSATMA_GECELERI[1].beklemeMs, '3. gec
   }
   const sinemaKaynak = fs.readFileSync(new URL('../assets/tools/oyun-sinema.js', import.meta.url), 'utf8');
   assert.ok(sinemaKaynak.includes('export async function sesPaketiYukle') && sinemaKaynak.includes('export function geceDarkAmbientAyarla'), 'oyun-sinema.js hibrit paket yükleyici ve gece dark-ambient exportları olmalı');
+
+  // 21. Anti-saçmalık & kesinti regresyon koruması
+  assert.equal(/document\.title\s*=\s*['"]KAPIYI AÇ['"]/.test(kaynak), false, 'Sekme başlığı gimmick (KAPIYI AÇ) olmamalı');
+  assert.equal(/bilincaltiFlashOynat|talimatKartiGoster|EŞİK SENDROMU/.test(kaynak), false, 'Ucuz korku gimmickleri (bilinçaltı flash, bozulan talimatname, Eşik Sendromu banner) olmamalı');
+  assert.equal(/kuru yaprak/i.test(fs.readFileSync(new URL('../assets/tools/gece-kapisi-kadro.js', import.meta.url), 'utf8')), false, 'Var olmayan kuru yaprak ipucu olmamalı');
+  assert.equal(/Kör biri bunu yazamaz!/.test(fs.readFileSync(new URL('../assets/tools/gece-kapisi-ink.js', import.meta.url), 'utf8')), false, 'Dördüncü duvar parantez notu olmamalı');
 }
 
 console.log('test-gece-kapisi-motor: OK (d100, 49/50, 1000 bonus/ceza, RNG, idempotent, 3 geçmiş, riskli tekrar, metanet, P3 8 karakter + tanıklık, P4 gerilim + öğrenen + geceler arası, P5 kaynak zinciri, Faz 1–4 interaktif + 3 gece + gizlilik koruması)');

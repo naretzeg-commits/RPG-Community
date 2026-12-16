@@ -10,22 +10,22 @@ export const KADRO_P3 = {
     ucretsizAyrinti: 'Başparmağının kenarında koyu bir leke var.',
     iddia: '“Kayalıkta defterimi suya düşürdüm, mührü hâlâ ıslak.”',
     insanSirri: 'Defterden kendi borcunu sildiği için kervancıdan kaçıyor.',
-    taklitKusuru: 'Aynı koyu leke eldivenin üstünde ve altında birebir duruyor; ıslak mührün altındaki toz kupkuru.',
+    taklitKusuru: 'Kaynar bakır tasta kırağı tutuyor; ıslak mührün altındaki toz kupkuru.',
     sabahAciklama: {
       insan: 'Yalanın nedeni borç. Kervancının ifadesi bunu doğruluyor.',
-      taklit: 'Aynı lekenin iki yüzeydeki birebir izi ve kuru toz birlikte taklidi ele veriyor.',
+      taklit: 'Kaynar bakır tasta tutunan kırağı ve ıslak mührün altındaki kuru toz birlikte taklidi ele veriyor.',
     },
     kacirilanIpucu: {
       insan: 'Kaynar bakır tastaki sıcaktan irkilmesi ve suyun dağıttığı hesaplar, sakladığı şeyin borç olduğunu gösteriyordu.',
-      taklit: 'Eldivenin üstünde ve altında birebir duran leke ile ıslak mührün altındaki kuru toz birbirini yalanlıyordu.',
+      taklit: 'Kaynar bakır tastaki kırağı ile ıslak mührün altındaki kuru toz birbirini yalanlıyordu.',
     },
     kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
     eslesme: {
       bagId: 'selim_muhur_toz',
-      soru: 'Sorgula: “Defter suya düştüyse kenardaki kuru yaprak ve mührün altındaki toz ne iş?”',
-      insanCevap: '“Kuru yaprağı ben koydum. Borcumu kervancıdan saklıyorum, loncaya varırsam hesabım kesilir.”',
+      soru: 'Sorgula: “Defter suya düştüyse koparılmış sayfalar ve mührün altındaki kuru toz nedir?”',
+      insanCevap: '“O sayfaları ben kopardım. Borcumu kervancıdan saklıyorum, loncaya varırsam hesabım kesilir.”',
       taklitCevap: '“Önce defteri kuruttum.” Suya düşen defteri ayazda nasıl kuruttuğunu sorunca aynı cümleyi tekrarladı.',
-      insanDefter: 'Eşleştirme (Selim): Borcunu gizlemek için kuru yaprak eklediğini itiraf etti.',
+      insanDefter: 'Eşleştirme (Selim): Borcunu gizlemek için defterden sayfa kopardığını itiraf etti.',
       taklitDefter: 'Eşleştirme (Selim): Suya düşen defter çelişkisini açıklayamayıp aynı cümleyi tekrarladı.',
     },
   },
@@ -62,7 +62,7 @@ export const KADRO_P3 = {
     ucretsizAyrinti: 'Tahta asasının ucu buz tutmuş; yüzünü sese doğru çeviriyor.',
     iddia: '“Çocukluktan beri gözüm görmez, tipi yolu sildi; ocağın kokusuna geldim.”',
     insanSirri: 'Tekkeden izinsiz çıktığı için şeyhinin öfkesinden çekiniyor.',
-    taklitKusuru: 'Kör olduğunu söylediği halde kandilin rengini ve hareketini takip ediyor.',
+    taklitKusuru: 'Kör olduğunu söylediği halde kabartmasız ince divit yazısı taşıyor ve ağıt yankısı iki oktava bölünüyor.',
     sabahAciklama: {
       insan: 'Kabartma tekke izni ve bakır tastaki sıcak tepkisi gerçekten âmâ bir yolcu olduğunu doğruladı.',
       taklit: 'Kör birinin yazamayacağı ince el yazısı ve iki oktavlı ağıt yankısı taklidi ele veriyor.',
@@ -120,7 +120,7 @@ export const KADRO_P3 = {
       taklit: 'Eski yaz damgalı boş kâğıt ve kar ıslaklığı taşımayan deri kılıf taklidi ele veriyor.',
     },
     kacirilanIpucu: {
-      insan: 'Zarfın sağlam balmumu mührü ve 14. kış gecesi tarihi gerçek ulak olduğunu doğruluyordu.',
+      insan: 'Zarfın sağlam balmumu mührü ve bugünün kış tarihi gerçek ulak olduğunu doğruluyordu.',
       taklit: 'Deri kılıftan çıkan kâğıtta yazı yoktu; yalnız “AÇ” kelimesi tekrar tekrar kazınmıştı.',
     },
     kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
@@ -152,7 +152,7 @@ export const KADRO_P3 = {
     kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
     eslesme: {
       bagId: 'yusuf_tuz_odunluk',
-      soru: 'Sorgula: “Kasabadan mı geldin odunluktan mı? Tuz makbuzu ile hancının notu birbirini tutmuyor.”',
+      soru: 'Sorgula: “İki gündür neredeydin? Kasaba yolunda ne oldu, hancının notuyla sözün neden ayrılıyor?”',
       insanCevap: '“Tuzun yarısını köprüde düşürdüm usta, hancı kızar diye çekindim! Ama makbuz cebimde, bugünün tarihi var.”',
       taklitCevap: '“Hancı odunlukta beni bekliyor...” Çocuk sesi hancının kalın sesiyle üst üste bindi.',
       insanDefter: 'Eşleştirme (Yusuf): Düşürdüğü tuzdan korktuğunu itiraf etti; bugünkü makbuz tutarlı.',
@@ -172,7 +172,7 @@ export const KADRO_P3 = {
       taklit: '38 yıl önce çığda yok olan alayın kuru ilanı ve titremeyen duruşu taklidi ele veriyor.',
     },
     kacirilanIpucu: {
-      insan: '14. kış günü tarihli ıslak nikâh kâğıdı bugünkü konvoydan kurtulduğunu gösteriyordu.',
+      insan: 'Bugün tarihli ıslak nikâh kâğıdı son konvoydan kurtulduğunu gösteriyordu.',
       taklit: 'Sararmış ilanda alayın 38 yıl önce çığ altında kaldığı yazılıydı.',
     },
     kanitYollari: ['el', 'goz', 'nefes', 'golge', 'belge'],
@@ -230,7 +230,7 @@ export const TANIKLIK_KURALLARI = [
     hedef: 'dervis',
     minVakit: 2,
     celisenIddia: 'Kör Derviş’in görme iddiası',
-    metin: 'Ocaktaki Selim başını eğdi: “Geçitte yaşlı bir keşişin asa sesini duydum; gerçek Derviş çocukluktan âmâdır, kâğıdında kabartma çentikler taşır.”',
+    metin: 'Ocaktaki Selim başını eğdi: “Geçitte yaşlı bir dervişin asa sesini duydum; gerçek Derviş çocukluktan âmâdır, kâğıdında kabartma çentikler taşır.”',
   },
   {
     id: 'tanik_zubeyde_bekir',
@@ -422,7 +422,7 @@ export const KARAKTER_SOHBET = {
     {
       id: 'bekir_yara',
       soru: '“Kolundaki yara nasıl oldu?”',
-      insan: '“Ne bileyim ne ısırdı?! Karanlıkta kapıyı tutarken bir şey yenimden kaptı, tırnakları etimi yarıp geçti — üstüm başım kan, yüzüm gözüm donuk yanığı! Çirkin duruyorum diye mi açmıyorsun ulan?!”',
+      insan: '“Ne bileyim ne ısırdı?! Karanlıkta kapıyı tutarken bir şey yenimden kaptı, tırnakları etimi yarıp geçti — üstüm başım kan, yüzüm gözüm donuk yanığı! Hâlâ neyi bekliyorsun?!”',
       taklit: '“Kayalıkta dengemi kaybettim, tüfeğin kayışı sürttü. Temiz bezle sardım, içeriyi kirletmem. İstersen tüfeği eşikte bırakırım, yeter ki bu soğukta kalmayayım.”',
     },
     {
@@ -482,7 +482,7 @@ export const KARAKTER_SOHBET = {
     {
       id: 'leyla_soguk',
       soru: '“İnce duvakla bu ayazda nasıl sağ kaldın?”',
-      insan: '“K-kalmıyorum ki... Ayak parmaklarım mosmor, yüzüm gerilip çatladı, ağzım yamuldu soğuktan! Çığlık atamıyorum bile, boğazım yırtıldı... Ne olur korkma benden, aç kapıyı...”',
+      insan: '“Kalamıyorum ki... Ayak parmaklarım mosmor, yüzüm gerilip çatladı, ağzım uyuştu soğuktan! Çığlık bile atamıyorum, boğazım yırtıldı... Ne olur aç kapıyı...”',
       taklit: '“Şalımın altı kalın yün, merak etme. Sadece geceyi geçirecek güvenli bir köşe arıyorum. Sabah olunca kimseye yük olmadan yoluma giderim.”',
     },
     {
@@ -495,7 +495,7 @@ export const KARAKTER_SOHBET = {
   hanci: [
     {
       id: 'hanci_odunluk',
-      soru: '“Saatlerdir neredeydin? Odunluğa inip neden dönmedin?”',
+      soru: '“Gecedir neredeydin? Odunluğa inip neden dönmedin?”',
       insan: '“Kiriş başıma çöktü evlat, kapı da dışarıdan donup sıkıştı. Saatlerce mandalı taşla dövdüm. Dışarı çıktığımda senin sesinle bana ‘gelme’ diyen bir şey duydum... Kendi hanıma korkarak yürüdüm.”',
       taklit: '“Odunluğun kapısı üstüme kilitlendi evlat. Zor açtım, hemen koştum. Kendi hanımın kapısında beni sorguya mı çekiyorsun?”',
     },
@@ -528,7 +528,7 @@ export const OCAK_SOHBET = {
     oturus: 'Şalını omuzlarına çekmiş, sıcak su tasını iki eliyle kavramış.',
     insanSoz: '“Allah razı olsun evladım, kemiklerim ısındı. Ama rüzgâr her estiğinde içim ürperiyor.”',
     taklitSoz: '“Ne güzel, hepimiz bir aradayız. Kapı çalarsa çekinme, bu ayazda kimse dışarıda kalmasın.”',
-    suclama: '“Evladım, yanımızdaki şu adam ocağa hiç yaklaşmıyor, tek bir kez bile titremiyor... İçim hiç rahat değil.”',
+    suclama: '“Evladım, yanımızdaki şu yolcu ocağa hiç yaklaşmıyor, tek bir kez bile titremiyor... İçim hiç rahat değil.”',
     insanKov: '“Evladım yapma, dizlerim tutmuyor, iki adımda donarım!” Fırtına yaşlı kadının hıçkırığını anında yuttu.',
     taklitKov: 'Şalı omzundan kaydı; sesi bir oktav kalınlaşıp ikiye bölündü: “Daha yeni ısınıyorduk evladım...”',
   },
@@ -588,7 +588,7 @@ export const HAN_KAYIT_DEFTERI = {
   selim: {
     baslik: 'Han Defteri · Kervan & Lonca',
     kayitlar: [
-      'Bugün: 14. Kış Gecesi. Son kervan geçitten akşamüstü geçti.',
+      'Bu gece: Son kervan geçitten akşamüstü geçti.',
       'Lonca mührü: Suya düşen kâğıtta mürekkep kenara yayılır, altındaki toz ıslanır.',
     ],
     kandilIz: {
@@ -648,11 +648,11 @@ export const HAN_KAYIT_DEFTERI = {
   kenan: {
     baslik: 'Han Defteri · Sancak Postası',
     kayitlar: [
-      'Bugün: 14. Kış Gecesi. Acil kış postası kırmızı balmumu ve gün tarihi taşır.',
+      'Bu gece: Acil kış postası kırmızı balmumu ve bugünün tarihini taşır.',
       'Geçen yazdan kalma damgalı zarflar geçersiz sayılır.',
     ],
     kandilIz: {
-      insan: 'Kandil eğik vurunca: Balmumu mührün kenarında tırnak çiziği var ama 14. Kış damgası sahici.',
+      insan: 'Kandil eğik vurunca: Balmumu mührün kenarında tırnak çiziği var ama bugünün kış damgası sahici.',
       taklit: 'Kandil eğik vurunca: Zarfın içindeki kâğıtta mürekkep yok — tırnakla tekrar tekrar “AÇ” kazınmış.',
     },
     arkaYuz: {
@@ -664,7 +664,7 @@ export const HAN_KAYIT_DEFTERI = {
     baslik: 'Han Defteri · Hancı Notu',
     kayitlar: [
       'Hancı kaydı: “Çırak Yusuf iki gün önce kasabaya tuz almaya gitti.”',
-      'Kasaba tuz makbuzu bugünün (14. Kış) damgasını taşır.',
+      'Kasaba tuz makbuzu bugünün damgasını taşır.',
     ],
     kandilIz: {
       insan: 'Kandil eğik vurunca: Bugün öğleden sonra tarihli kasaba tuz damgası ve küçük çocuk imzası net.',
@@ -679,10 +679,10 @@ export const HAN_KAYIT_DEFTERI = {
     baslik: 'Han Defteri · Geçit Arşivi',
     kayitlar: [
       'Eski kayıt: 38 yıl önce Yukarı Sancak düğün alayı geçitte çığ altında kaldı.',
-      'Bugünkü konvoyun nikâh kâğıdı 14. Kış tarihini ve ıslak mührü taşır.',
+      'Bugünkü konvoyun nikâh kâğıdı bugünün tarihini ve ıslak mührü taşır.',
     ],
     kandilIz: {
-      insan: 'Kandil eğik vurunca: 14. Kış mürekkebi gözyaşı ve kar suyuyla hafifçe dağılmış.',
+      insan: 'Kandil eğik vurunca: Taze mürekkep gözyaşı ve kar suyuyla hafifçe dağılmış.',
       taklit: 'Kandil eğik vurunca: Kâğıdın dokusunda 38 yıllık küf benekleri ve soluk eski tarih görünüyor.',
     },
     arkaYuz: {
@@ -750,12 +750,12 @@ export const OCAK_IKILI_SOHBET = [
     metin: 'Derviş asasını yere vurdu: “Kâtip, kâğıt hışırtın var ama kesende sikke sesi yok.” Selim alçak sesle güldü: “Bu geçitte altını olanı kurtlar değil insanlar soyar derviş.”',
   },
   {
-    cift: ['bekir', 'kenan'],
-    metin: 'Bekir tüfeğinin namlusunu yere eğdi: “Ulak, sancaktan ne emir geldiğini hâlâ söylemedin.” Kenan omzunu tuttu: “Karakola varırsam okursun avcı, burada değil.”',
+    cift: ['selim', 'bekir'],
+    metin: 'Bekir tüfeğinin namlusunu yere eğdi: “Kâtip, o defteri ateşe fazla yaklaştırma, kervancıyla hesabın bitmemiş belli.” Selim omuz silkti: “Canımız sağ çıksın da hesabı yarın görürüz avcı.”',
   },
   {
     cift: ['bekir', 'yusuf'],
-    metin: 'Yusuf ocağın dibinden Bekir’e baktı: “Abi, dışarıdakiler kurşunla duruyor mu?” Bekir gözünü kapıdan ayırmadı: “Tek fişekle anlarız çocuk.”',
+    metin: 'Yusuf ocağın dibinden Bekir’e baktı: “Ağabey, dışarıdakiler kurşunla duruyor mu?” Bekir gözünü kapıdan ayırmadı: “Tek fişekle anlarız çocuk.”',
   },
   {
     cift: ['dervis', 'leyla'],
