@@ -35,7 +35,7 @@ export const KARAKTER_META = {
     ifadeler: { normal: 'gece-kapisi/dervis/normal', bozuk: 'gece-kapisi/dervis/bozuk' },
   },
   bekir: {
-    vakit: 3, key: 'bekir', ad: 'Avcı Bekir', portre: '130',
+    vakit: 3, key: 'bekir', ad: 'Deli Bekir', portre: '130',
     ifadeler: { normal: 'gece-kapisi/bekir/normal', bozuk: 'gece-kapisi/bekir/bozuk' },
   },
   kenan: {
@@ -452,9 +452,9 @@ Kapıya üç kez sertçe vuruldu. Aralıkta nefesi kesilmiş, kaşları buz tutm
 - else:
   #PORTRE:130
   #BASLIK:3. Vakit · Karanlık Orta — Kapıdaki Yabancı
-  Kapı neredeyse sökülecek gibi vuruldu. İri yarı bir adam, kolu yırtık, eldiveninde koyu bir leke var.
-  "Aç! Kurt değil bunlar, iki ayak üstünde yürüyorlar. Tüfeğimde tek fişek kaldı!"
-  #SES:İÇGÜDÜ [Başarısız]: Üstü başı kan içinde ve silahlı. İçeri alırsan ilk seni vurur.
+  Kapı hızlı hızlı, ritimsiz tıkırdatıldı. Aralıktaki adam başına kâğıttan sivri bir külah geçirmiş, gözleri fal taşı gibi.
+  "Aç! Külahım ıslanmadan aç! Az önce gökyüzü katlandı, buzun altından yedi köşeli bir şey nefes aldı!"
+  #SES:İÇGÜDÜ [Başarısız]: Aklı başında değil. Böyle bir deliyi içeri almak başımıza bela açar.
 }
 -> kapi_3_secim
 
@@ -849,29 +849,29 @@ export const GECE_KAPISI_BELGELER = {
     },
   },
   bekir: {
-    karakter: 'bekir', ad: 'Avcı Bekir', gerilim: { insan: 0.52, taklit: 0.82 },
+    karakter: 'bekir', ad: 'Deli Bekir', gerilim: { insan: 0.52, taklit: 0.82 },
     insan: {
-      baslik: 'Yırtık Karakol Nöbet Pusulası', alt: 'Avcı Bekir · Kan lekeli, kenarı barut isli',
+      baslik: 'Kâğıt Külahın İçindeki Karalama', alt: 'Deli Bekir · Kurşun kalemle titrekçe çizilmiş',
       satirlar: [
-        { id: 'b1', metin: 'Nöbetçi: Avcı Bekir — Geçit Karakolu, Bu Gece.', celiski: false },
-        { id: 'b2', metin: 'Uyarı: Geçitteki izler kurt değil, iki ayaklı. Ateş etmeden yaklaştırmayın.', celiski: true },
-        { id: 'b3', metin: 'Kâğıdın köşesinde eldiveninden yeni bulaşmış koyu kırmızı kan lekesi var.', celiski: false },
+        { id: 'b1', metin: 'Köy kaydı: Deli Bekir — Donmuş gölün kıyısında bulunmuş, zararsız.', celiski: false },
+        { id: 'b2', metin: 'Kenara titrek elle "köşeleri tutmayan taş kuleler, suya bakma" yazılmış.', celiski: true },
+        { id: 'b3', metin: 'Kâğıt terden ve kardan yumuşamış, kenarları tırnakla kıvrılmış.', celiski: false },
       ],
-      celiskiButon: 'Kanıtı Deftere İşle: "Pusula sözünü doğruluyor"',
-      celiskiSonuc: 'Bekir başını salladı, nefesi buhar oldu: "Ben sana yalan söylemiyorum! Arkamdakiler az sonra bu kapıya da gelecek!"',
-      icSes: 'İÇGÜDÜ [Başarılı]: Belgeyle sözü birebir tutuyor. Silahlı ama gerçekten insan.',
+      celiskiButon: 'Kanıtı Deftere İşle: "Deli ama gerçekten insan"',
+      celiskiSonuc: 'Bekir başını salladı, nefesi buhar oldu: "Ben sana diyorum, gölün altındaki uyandı! Külahı çıkarırsam kafamın içi doluyor!"',
+      icSes: 'İÇGÜDÜ [Başarılı]: Aklı dağınık ama gerçekten insan.',
       korku: false,
     },
     taklit: {
-      baslik: 'Eski Karakol Künyesi', alt: 'Avcı Bekir · Metal soğuk, leke kan değil katran',
+      baslik: 'Kusursuz Katlanmış Kâğıt Külah', alt: 'Deli Bekir · Kâğıt kupkuru, içi boş',
       satirlar: [
-        { id: 'bt1', metin: 'İsim: Avcı Bekir — Kuzey Geçidi Devriyesi.', celiski: false },
-        { id: 'bt2', metin: 'Künye arkası kazıma: "12. Kış — Tüfek boşaltıldı, karakol terk edildi."', celiski: true },
-        { id: 'bt3', metin: 'Üzerindeki koyu leke parmağına bulaşmıyor; donmuş katran gibi sert.', celiski: false },
+        { id: 'bt1', metin: 'Kâğıt cetvelle ölçülmüş gibi düzgün katlanmış, tek bir titrek kıvrım yok.', celiski: false },
+        { id: 'bt2', metin: 'İç yüzde tek bir satır, aynı el yazısıyla on kez tekrarlanmış: "DELİ GİBİ GÜL."', celiski: true },
+        { id: 'bt3', metin: 'Kâğıt bu ayazda ne nemlenmiş ne kırışmış.', celiski: false },
       ],
-      celiskiButon: 'Çelişkiyi Yüzüne Vur: "Karakol günlerdir boş, tüfeğin de boş!"',
-      celiskiSonuc: 'Bekir’in öfkeli yüzü bir anda dümdüz oldu. Boş tüfeği indirip kapı pervazına uzun tırnaklarını bastırdı: "İyi baktın..."',
-      icSes: 'ŞÜPHE [Başarılı]: Kesin kanıt. Gerçek Bekir değil — taklitçi.',
+      celiskiButon: 'Çelişkiyi Yüzüne Vur: "Sen deli değilsin, rol yapıyorsun!"',
+      celiskiSonuc: 'Bekir’in çılgın sırıtışı bir anda donup düzeldi. Külahı indirip soğukça baktı: "İyi yakaladın..."',
+      icSes: 'ŞÜPHE [Başarılı]: Kesin kanıt. Deli rolü yapan bir taklitçi.',
       korku: true,
     },
   },
@@ -1035,7 +1035,7 @@ export const GECE_KAPISI_BEKLEME = {
   selim:   { insan: 'Selim soğuktan kesik kesik öksürdü, avucuyla tahtayı tekrar dövdü: "Donuyorum, parmaklarım koptu! Aç artık!"', taklit: 'On sekiz saniyedir tek kelime etmedi. Bu ayazda ne titredi, ne öksürdü — sadece aralığa sabitçe bakıyor.' },
   zubeyde: { insan: 'Zübeyde şalına daha sıkı sarınıp titreyerek öksürdü: "Evladım, dizlerim tutmuyor artık..."', taklit: 'Fırtına yüzüne vuruyor ama şalının ucu bile kıpırdamadı. Sabırsızlanmıyor — sanki soğuğu hiç hissetmiyor.' },
   dervis:  { insan: 'Derviş soğuktan titreyerek asasını tahtaya vurdu: "Bekçi, elim dondu, duyuyor musun?"', taklit: 'Saniyelerdir kıpırdamadan duruyor; kar omuzlarında birikiyor ama tek bir kez bile ürpermedi.' },
-  bekir:   { insan: 'Bekir arkasındaki karanlığa dönüp küfretti, çizmesini eşiğe vurdu: "Geldiler diyorum, aç şu lanet sürgüyü!"', taklit: 'Peşinde canavar olduğunu söyledi ama saniyelerdir arkasına tek bir kez bile dönmedi. Taş gibi sessiz.' },
+  bekir:   { insan: 'Bekir külahını iki eliyle kafasına bastırıp kıkırdadı, sonra aniden titredi: "Gölün altında çan çalıyor, aç artık!"', taklit: 'Az önce çılgınca bağırıyordu ama saniyelerdir taş gibi suskun, tek bir kası bile kıpırdamadan aralığa bakıyor.' },
   kenan:   { insan: 'Kenan yaralı kolunu tutup inledi: "Kanım akıyor, aç artık şu kapıyı!"', taklit: 'Yaralı olduğunu söyledi ama tek bir kez bile inlemedi ya da kolunu tutmadı.' },
   yusuf:   { insan: 'Yusuf burnunu çekip hıçkırdı, küçük yumruklarıyla kapıya vurdu: "Usta çok üşüyorum, lütfen..."', taklit: 'Hiç ağlamadı, hiç üşümedi. Sadece soğuk bir fısıltı duyuldu: "Vaktin bol..."' },
   leyla:   { insan: 'Leyla dişleri birbirine vurarak ağladı: "Ne olur aç, ayaklarımı hissetmiyorum!"', taklit: 'İnce duvakla ayazda bekliyor ama tek bir titreme yok. Sadece kısık bir ninni mırıldanıyor.' },

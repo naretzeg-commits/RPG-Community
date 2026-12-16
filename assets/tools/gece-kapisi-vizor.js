@@ -35,7 +35,7 @@ export const VIZOR_PROFILLER = {
     gozOdakY: 0.29,
   },
   bekir: {
-    ad: 'Avcı Bekir',
+    ad: 'Deli Bekir',
     iris: '#6c7c85',
     ten: '#c5a288',
     tenSoguk: '#a8848c',
