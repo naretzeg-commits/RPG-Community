@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=17';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=18';
 import {
   GECMISLER,
   BECERI_ADLARI,
@@ -19,7 +19,7 @@ import {
   gerilimOlayiUygunMu,
   ogrenenTaklitciKontrol,
   gecelerArasiBagKontrol,
-} from './gece-kapisi-motor.js?v=5';
+} from './gece-kapisi-motor.js?v=6';
 import {
   KADRO_P3,
   KARAKTER_SOHBET,
@@ -31,7 +31,7 @@ import {
   GECMIS_IZLERI,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=13';
+} from './gece-kapisi-kadro.js?v=14';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=4';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=4';
@@ -96,47 +96,47 @@ let kapiModuAktif = false;
 const beklemeNotuVakitler = new Set();
 const pencereBakilanVakitler = new Set();
 
-// 4 Özgün Anadolu-Lovecraftian Eşik Sınaması (göz/el/belge yerine tamamen özgün kozmik ritüeller)
+// 4 Özgün Anadolu-Lovecraftian Eşik Sınaması
 const ESIK_SINAMALARI = {
   el: {
     ad: 'Kaynar Bakır Tas',
     kisa: 'Bakır Tas',
-    replik: '“Al şu kaynar bakır tası, elini ısıt.”',
+    replik: '“Al şu kaynar tası, elini biraz ısıt.”',
     ses: () => bakirTasCal(sesAcik),
-    insan: 'Kaynar bakıra değer değmez parmaklarını geri çekti; sıcak buhar yüzünde ince damlacıklar bıraktı, tuz dibe çöktü.',
-    taklit: 'Kaynar bakırı hiç irkilmeden avuçladı — parmak uçlarının değdiği yerde bakırın üstü bembeyaz kırağı tuttu, tuz yedili bir sarmalda toplandı.',
-    yaniltici: 'Kaynar tası tutarken eli soğuktan uyuşmuş gibi hiç kımıldamadı; ayaz mı yoksa başka bir şey mi, ayırt edilemedi.',
-    basarisiz: 'Buhar bir an gözünü perdeledi; parmaklarının kaynar bakıra nasıl değdiğini net göremedin.',
+    insan: 'Tası tutar tutmaz elini çekti. Parmağı kızarmış, sıcak buhar yüzünü ıslattı. İçindeki tuz dibe çöktü.',
+    taklit: 'Kaynar bakırı avuçladı. Hiç kıpırdamadı. Parmaklarının değdiği yerde ince bir kırağı yürüdü, tuz yüzeyde burkulup toplandı.',
+    yaniltici: 'Eli donmuş gibi kımıldamadı. Ayazdan mı hissizleşti yoksa başka bir şey mi, belli olmuyor.',
+    basarisiz: 'Buhar bir an önünü kapattı. Parmakları tasa nasıl değdi göremedin.',
   },
   goz: {
     ad: 'Kurmalı Cep Saati',
     kisa: 'Cep Saati',
-    replik: '“Gözünü yum. Şu cep saatine bakmadan on saniye say.”',
+    replik: '“Gözünü kapa. Saate bakmadan on saniye say.”',
     ses: () => cepSaatiCal(sesAcik),
-    insan: 'Soğuktan sesi titreyerek düzensiz saydı — “beş... altı... sekiz...” dediği yerde nefes alıp ritmi şaşırdı.',
-    taklit: 'İnsan ritminden kopuk, mekanik aralıklarla saydı; “yedi... sekiz... iki...” dediğinde elindeki pirinç saatin yelkovanı bir çentik geriye attı.',
-    yaniltici: 'Sayarken rüzgâr uğultusu saatin tıkırtısını bastırdı; saniyelerin şaşıp şaşmadığı anlaşılmadı.',
-    basarisiz: 'Saatin kadranı kandil ışığında parladı, yelkovanın titremesini kaçırdın.',
+    insan: 'Sesi titriyor. Altıda nefes aldı, yediyle sekizi karıştırdı. Çabuk sayıp bitirdi.',
+    taklit: 'Aralıklar hiç şaşmadı, sanki bir çark dönüyor. Yedi, sekiz, iki dedi. O an elindeki saatin yelkovanı bir diş geri attı.',
+    yaniltici: 'Rüzgâr uğultusu saatin sesini yuttu. Doğru mu saydı şaştı mı anlayamadın.',
+    basarisiz: 'Kandil kadrana vurdu, yelkovanı kaçırdın.',
   },
   nefes: {
     ad: 'Yarım Ağıt & Yankı',
     kisa: 'Yarım Ağıt',
-    replik: '“Eski geçit ağıdının yarısını söyleyeceğim — gerisini sen tamamla.”',
+    replik: '“Geçit ağıdının yarısını okuyacağım, gerisini sen getir.”',
     ses: () => yankiSesCal(sesAcik),
-    insan: 'Bir an duraksadı, sonra kısık ve kırık bir sesle çocukluğundan kalma eski dizeleri hüzünle mırıldandı.',
-    taklit: 'Ağıdı tamamlamak yerine senin kendi ses tonunu yarım saniye gecikmeyle birebir tekrarladı; boğazının derininden aynı anda ikinci, ıslak bir oktav sızdı.',
-    yaniltici: 'Rüzgâr kapı aralığından ıslık çalıp sesini boğdu; yankının ona mı yoksa geçide mi ait olduğu seçilemedi.',
-    basarisiz: 'Sesi tipinin uğultusunda dağıldı, tonundaki kırılmayı yakalayamadın.',
+    insan: 'Bir duraksadı. Sonra kısık, kırık bir sesle mırıldandı, son mısrada sesi çatladı.',
+    taklit: 'Gerisini getirmedi. Senin okuduğun satırı yarım saniye sonra birebir senin sesinle tekrarladı. Boğazının dibinden daha kalın ikinci bir ses karıştı.',
+    yaniltici: 'Kapı aralığından rüzgâr ıslık çaldı. Ses ona mı ait, geçitten mi dönüyor seçemedin.',
+    basarisiz: 'Tipi sesi dağıttı, tonu yakalayamadın.',
   },
   golge: {
     ad: 'Kandil & Ters Gölge',
     kisa: 'Ters Gölge',
-    replik: '“Kıpırdama. Kandili sağa sola sallayacağım — gölgene bakayım.”',
+    replik: '“Kıpırdama. Kandili sola alıyorum.”',
     ses: () => kandilParlamaCal(sesAcik),
-    insan: 'Kandili sağa sola kaydırdıkça taş duvardaki gölgesi alevin tersine doğal biçimde salındı.',
-    taklit: 'Kandili kaydırdın ama gölgesi kımıldamadı — dağ sırtındaki kara kuleye doğru eğilip insan omurgasına sığmayan bir eklemle kırıldı.',
-    yaniltici: 'Kandil alevi rüzgârdan çift titreşti, duvardaki gölge çizgisi birbirine karıştı.',
-    basarisiz: 'Alev bir an söner gibi oldu; gölgenin açısını doğru okuyamadın.',
+    insan: 'Kandili çevirince gölgesi de karşı duvara doğru döndü. Çizmelerinin dibinde erimiş kar var.',
+    taklit: 'Kandil sola gitti ama gölgesi sağa yatmaya devam etti. Omzunun arkasında fazla bir eklem kıvrıldı, sonra düzeldi.',
+    yaniltici: 'Alev rüzgârda iki yana yattı, gölgesi duvarda dağıldı. Net bir şey görünmüyor.',
+    basarisiz: 'Rüzgâr fitili az daha söndürüyordu, gölgeyi seçemedin.',
   },
 };
 
@@ -518,7 +518,9 @@ function konusmaDurumuAyarla(acik, karakter = 'anlatici') {
   if (etiket) {
     etiket.hidden = !aktifMi;
     if (aktifMi) {
-      const ad = KARAKTER_META[karakter]?.ad || 'Yolcu';
+      const aktifV = sonsuzDurum ? sonsuzDurum.vakit : (Number(oyun?.story?.variablesState?.['vakit']) || 0);
+      const tanindi = karakter === 'hanci' || (aktifV > 0 && ilkKonusmaYapildiMi(aktifV));
+      const ad = tanindi ? (KARAKTER_META[karakter]?.ad || 'Yolcu') : 'Yabancı';
       etiket.textContent = `${ad} konuşuyor`;
     }
   }
@@ -1707,6 +1709,11 @@ function sohbetAlaniCiz(vakit, goster) {
         const kMeta = KADRO_P3[belge.karakter];
         const iddiaMetin = (vakit === 1 && belge.karakter === 'selim' && !sonsuzDurum) ? SELIM_P1_SAHNE.iddia : kMeta?.iddia;
         if (iddiaMetin) ifadeEkle(vakit, belge.karakter, 'iddia', iddiaMetin);
+      }
+      // İlk soruyla birlikte yabancı kendini tanıttığı için başlıkta gerçek adı açılır
+      const basEl = $('gk-baslik');
+      if (basEl && basEl.textContent.includes('Kapıdaki Yabancı')) {
+        basEl.textContent = basEl.textContent.replace('Kapıdaki Yabancı', belge.ad);
       }
       sohbetAlaniCiz(vakit, true);
       caprazAlaniCiz(vakit, true);
@@ -3147,23 +3154,23 @@ function surguKur(alSecim, kilitleSecim) {
 const HANCI_GIRIS_SOHBET = [
   {
     id: 'neden_gidiyor',
-    soru: '“Bu tipide odunluğa neden sen iniyorsun? Beni burada tek bırakıp nereye gidiyorsun?”',
-    cevap: '“Odun bitti, ocak sönerse sabaha ikimiz de donarız. Çırak Yusuf iki gündür kasabadan dönmedi, başkasını yollayamam. Sen eski geçit bekçisisin; sürgünün ağırlığını benden iyi bilirsin. İki kucak çam alıp döneceğim... dönmezsem de kapıyı bana bile sınamadan açma.”',
+    soru: '“Bu havada odunluğa niye sen iniyorsun? Beni burada niye bırakıyorsun?”',
+    cevap: '“Odun bitti. Ocak sönerse sabaha kalmayız. Yusuf iki gündür kasabadan gelmedi, başka kimi yollayayım? Sen geçidi bilirsin. İki kucak çam alıp geleceğim. Gelmezsem de kapıya ben diye biri vurursa bakmadan açma.”',
   },
   {
     id: 'esik_sinamalari',
-    soru: '“Eşikteki o dört şey ne işe yarıyor — bakır tas, cep saati, ağıt, kandil?”',
-    cevap: '“Ben kitap ehli değilim evlat, nedenini bilmem. Yalnız otuz kıştır şunu gördüm: karda yürüyen her suret sıcaktan, zamandan ve eski sesten aynı kaçmaz. Kaynar bakıra elini değdirince kimisi yanar, kimisinin parmağında kırağı tutar; saat sayarken şaşmayan, ağıdı kendi sesinle geri veren, gölgesi kandile uymayan... öylelerine sürgüyü çekme. Ama tipi azdığında bir tanesi şaşırabilir — tek ölçüye güvenip günaha girme.”',
+    soru: '“Eşikteki şu tas, saat, ağıt işi ne? Ne bakacağım ben bunlara?”',
+    cevap: '“Ne bileyim ben, hoca değilim. Yıllardır burada gördüğümü diyorum. Kimi kaynar bakıra elini vurunca yanmıyor, üstünde buz tutuyor. Kimi saate bakmadan sayarken hiç şaşmıyor, sanki içinde bir şey tıkırdıyor. Eski ağıdı sorunca kendi sesinle geri veren de çıktı. Hepsine bak, zaten tipide biri şaşırtabiliyor.”',
   },
   {
     id: 'neden_yalniz_kalma',
-    soru: '“Kimseyi içeri almadan kapıyı kilitli tutsak daha güvenli değil mi?”',
-    cevap: '“İlk kış ben de öyle sanmıştım. Aşağı geçitteki ihtiyar sürgüyü hiç açmadı, üç gün tek başına oturdu... Dördüncü sabah kapıyı içeriden değil, dışarıdan sökmüşler. Tek nefesin olduğu evi anlıyorlar — nasıl anlıyorlar bilmem, belki bacadan, belki sessizlikten. İçeride gerçek bir can olursa eşiği zorlayamıyorlar. Ama yanlış birini alırsan, o daha beter.”',
+    soru: '“Hiç kimseyi almasak, sürgüyü çekip beklesek olmuyor mu?”',
+    cevap: '“Olmuyor. Aşağı handaki ihtiyar üç gece kimseyi almadı. Dördüncü sabah kapıyı dışarıdan kırmışlar. Evde tek kişi kalınca anlıyorlar. Nasıl anlıyorlar bilmem, belki ocaktan, belki ses çıkmayınca. İçeride canlı bir adam varsa içeri dalmıyorlar. Ama yanlış birini alırsan o daha kötü.”',
   },
   {
     id: 'emanetler',
-    soru: '“Raftaki kaya tuzu, kırık ayna ve yağ şişesi ne için?”',
-    cevap: '“Eski hancıdan kalma birer tutam emanet. İki gözün şaşırdığı yerde tuzu eşiğe serpersen ya da kırık aynayı uzatırsan... ne olduğunu kendin görürsün. Ama hepsi birer kez yeter, yağ da son şişe. Boşa harcama.”',
+    soru: '“Raftaki tuzla kırık ayna ne işe yarıyor?”',
+    cevap: '“Eski hancıdan kalma. İyice arada kalırsan tuzu eşiğe dök, aynayı da yüzüne tut. Ne olduğunu görürsün zaten. Ama birer kez kullanılır, yağ da son şişe.”',
   },
 ];
 const sorulmusHanciGiris = new Set();
@@ -3904,7 +3911,7 @@ function sonsuzTurAc() {
   $('gk-uyari-serit').textContent = geceDagilim.yaniltici.not;
   $('gk-uyari-serit').hidden = false;
 
-  const baslik = `${s.vakit}. Vakit · Bitmeyen Tipi — ${meta.ad}`;
+  const baslik = `${s.vakit}. Vakit · Bitmeyen Tipi — Kapıdaki Yabancı`;
   $('gk-baslik').textContent = baslik;
   vakitKarartmaGoster(baslik);
   aktifPortreKarakter = kar;
@@ -4410,7 +4417,7 @@ async function nobetYukle() {
       sonsuzDurum = { ...veri.sonsuzDurum, bakilan: new Set(veri.sonsuzDurum.bakilan || []) };
       const kar = sonsuzDurum.sonKar || 'selim';
       const meta = KARAKTER_META[kar] || KARAKTER_META.selim;
-      $('gk-baslik').textContent = `${sonsuzDurum.vakit}. Vakit · Bitmeyen Tipi — ${meta.ad}`;
+      $('gk-baslik').textContent = `${sonsuzDurum.vakit}. Vakit · Bitmeyen Tipi — ${ilkKonusmaYapildiMi(sonsuzDurum.vakit) ? meta.ad : 'Kapıdaki Yabancı'}`;
       aktifPortreKarakter = kar;
       ifadeleriOnYukle(kar);
       clearTimeout(ifadeGeriDonTimer);
@@ -4488,7 +4495,7 @@ async function nobetYukle() {
     };
     $('gk-baslik').textContent = bitti
       ? `Şafak Söküyor`
-      : (aktifGecmis && belge ? `${vakit}. Vakit — ${belge.ad}` : 'Gece Kapısı · Giriş');
+      : (aktifGecmis && belge ? `${vakit}. Vakit — ${ilkKonusmaYapildiMi(vakit) ? belge.ad : 'Kapıdaki Yabancı'}` : 'Gece Kapısı · Giriş');
     const kapiSahnesiMi = Boolean(!bitti && adim.secimler.find((c) => c.metin.includes('Sürgüyü çek')));
     if (kapiSahnesiMi && belge) {
       kapidaTaklitVar = Boolean(belge.taklitMi);

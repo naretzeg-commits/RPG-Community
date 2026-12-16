@@ -131,8 +131,8 @@ VAR gece_no = 1
   - ikinci_gece:
     "İkinci gece... Tipi camları zangırdatıyor. Bu gece kapıya kim gelirse gelsin, sesine kanma."
   - else:
-    "Tipi geçidi kapattı. Odunluğa inip biraz çam çıkarmam gerek... Kapıyı sana bırakıyorum."
-    "Sormak istediğin varsa çabuk sor — fırtına daha da bastırmadan inip dönmeliyim."
+    "Tipi yolu kesti. Odunluğa inip biraz çam getirmem lazım, kapı sende."
+    "Soracağın varsa şimdi sor. Hava daha da bozmadan gidip geleyim."
 }
 {
   - yaniltici == "goz":
@@ -157,9 +157,9 @@ VAR gece_no = 1
 #PORTRE:68
 #ATMOSFER:kar
 #FOLEY:kapiKapat
-#BASLIK:1. Vakit · Geceyarısı — Kervan Kâtibi Selim
-Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı tutmuş bir adam duruyor. Boynunda lonca kesesi sallanıyor.
-"Aç kurban olayım! Kervan geçitte dağıldı. Defterim donmadan içeri girmem gerek!"
+#BASLIK:1. Vakit · Geceyarısı — Kapıdaki Yabancı
+Kapıya üç kez sertçe vuruldu. Aralıkta nefesi kesilmiş, kaşları buz tutmuş genç bir adam duruyor.
+"Aç kurban olayım! Kervan dağıldı, donuyorum burada!"
 #SES:ŞÜPHE [Başarılı]: Telaşlı ve yalvarıyor — ama bu gecede kimseye bakmadan sürgü çekilmez.
 -> kapi_1_secim
 
@@ -257,15 +257,15 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
 #FOLEY:gicirti
 {kapi2_kim == "dervis":
   #PORTRE:116
-  #BASLIK:2. Vakit · Ayaz — Kör Derviş
-  Tahta asanın ucu kapıya üç kez ağır ağır vurdu. Aralıktaki yaşlı dervişin gözleri çocukluktan beri ak basmış; yüzünü sese doğru çevirdi.
-  "Selam olsun bekçi... Gözüm görmez, tipi yolu sildi. Bir köşede soluklanabilir miyim?"
-  #SES:VİCDAN [Başarılı]: Kör bir yolcuyu tipide bırakmak ağır. Ama merhamet bu geçitte tek başına ölçü değil — sözünü ve sınamasını tart.
+  #BASLIK:2. Vakit · Ayaz — Kapıdaki Yabancı
+  Tahta bir asa kapıya üç kez vurdu. Aralıktaki yaşlı adamın gözleri ak basmış, başını sese doğru çeviriyor.
+  "Selam olsun... Gözüm görmez, tipi yolu sildi. Bir köşede soluklanabilir miyim?"
+  #SES:VİCDAN [Başarılı]: Kör bir yolcuyu ayazda bırakmak zor. Yine de acele etme.
 - else:
   #PORTRE:15
-  #BASLIK:2. Vakit · Ayaz — Ebe Zübeyde
-  Bir saat sonra kapı vurulmadı — yavaşça tırmalandı. Aralıktan şalına sarınmış yaşlıca bir kadın yüzü belirdi.
-  "Evladım, geçidin ötesinde doğum vardı, iki saat tipiyle boğuştum. Dizlerim tutmuyor, bir tas sıcak suyun var mı?"
+  #BASLIK:2. Vakit · Ayaz — Kapıdaki Yabancı
+  Bir saat kadar sonra kapı vurulmadı, yavaşça tırmalandı. Şalına sarınmış yaşlıca bir kadın.
+  "Evladım, üst yaylada doğum vardı, iki saattir karda yürüyorum. Dizlerim tutmuyor artık, bir tas sıcak suyun var mı?"
   #SES:İÇGÜDÜ [Başarısız]: Ne kadar sakin ve anaç bir ses. Böyle bir gecede bir ebeyi dışarıda bırakmak delilik olur.
 }
 -> kapi_2_secim
@@ -445,15 +445,15 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
 {selim_iceride and selim_taklit and zubeyde_iceride and not zubeyde_taklit: Ocağın başında {kapi2_kim == "dervis": Derviş'in asası yere düşmüş, kendisi yok | Zübeyde'nin şalı yere düşmüş, kendisi yok}. Köşedeki Selim başını çevirmeden sana bakıyor.}
 {kapi3_kim == "kenan":
   #PORTRE:134
-  #BASLIK:3. Vakit · Karanlık Orta — Yaralı Ulak Kenan
-  Kapıya omuz darbesi indi. Aralıktaki genç ulağın sırtında deri posta çantası, sol kolunda koyu kırmızı bir leke var.
-  "Beylik postası! Atım geçitte devrildi, peşimde iki ayaklı şeyler var! Tabancamda tek kurşun kaldı, aç!"
+  #BASLIK:3. Vakit · Karanlık Orta — Kapıdaki Yabancı
+  Kapıya sert bir omuz indi. Genç bir adam, sırtında deri çanta var, sol kolu koyu lekeli.
+  "Beylik postası! Atım devrildi, peşimde iki ayaklı şeyler var. Tek kurşunum kaldı, aç!"
   #SES:İÇGÜDÜ [Başarısız]: Panik halinde ve silahlı. İçeri alırsan başın derde girer.
 - else:
   #PORTRE:130
-  #BASLIK:3. Vakit · Karanlık Orta — Avcı Bekir
-  Kapı neredeyse menteşesinden sökülecek gibi vuruldu. Aralıktaki iri yarı adamın kolunda yırtık, eldiveninde koyu bir leke var.
-  "Aç! Kurt değil bunlar, iki ayak üstünde yürüyorlar! Tüfeğimde tek fişek kaldı!"
+  #BASLIK:3. Vakit · Karanlık Orta — Kapıdaki Yabancı
+  Kapı neredeyse sökülecek gibi vuruldu. İri yarı bir adam, kolu yırtık, eldiveninde koyu bir leke var.
+  "Aç! Kurt değil bunlar, iki ayak üstünde yürüyorlar. Tüfeğimde tek fişek kaldı!"
   #SES:İÇGÜDÜ [Başarısız]: Üstü başı kan içinde ve silahlı. İçeri alırsan ilk seni vurur.
 }
 -> kapi_3_secim
@@ -549,15 +549,15 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
 #FOLEY:gicirti
 {kapi4_kim == "leyla":
   #PORTRE:41
-  #BASLIK:4. Vakit · Seher — Donmuş Gelin Leyla
-  Şafağa dakikalar kala kapıdan ince, kırık bir ninni mırıltısı yükseldi. Aralıktaki genç kadının beyaz duvağı kırağı tutmuş.
-  "Düğün arabamız geçitte devrildi, herkes dağıldı! Parmaklarımı hissetmiyorum, ne olur sürgüyü aç!"
-  #SES:VİCDAN [Başarılı]: Seher ayazında ince duvakla donuyor olabilir — ama şafaktan önceki son kapı hep en tehlikelisidir.
+  #BASLIK:4. Vakit · Seher — Kapıdaki Yabancı
+  Şafağa az kala kapının önünden kısık bir mırıltı geldi. İnce beyaz duvaklı genç bir kadın, üstü başı kar içinde.
+  "Arabamız devrildi, kimseyi bulamadım. Parmaklarımı hissetmiyorum, ne olur aç!"
+  #SES:VİCDAN [Başarılı]: Bu incecik örtüyle sabaha çıkmaz. Ama şafağa yakın gelen kapı hep ters çıkar.
 - else:
   #PORTRE:99
-  #BASLIK:4. Vakit · Seher — Kayıp Çırak Yusuf
-  Şafağa dakikalar kala kapıdan tanıdık bir ıslık yükseldi — hancının çırağı Yusuf'un üç notalı ıslığı.
-  "Usta! Dışarıda çok üşüdüm, parmaklarımı hissetmiyorum! Sürgüyü açar mısın?"
+  #BASLIK:4. Vakit · Seher — Kapıdaki Yabancı
+  Kapının dışından üç notalı bir ıslık geldi. Sonra kesildi. Aralıkta titreyen genç bir çocuk duruyor.
+  "Usta! Çok üşüdüm, parmaklarımı hissetmiyorum. Açsana!"
   #SES:ŞÜPHE [Başarılı]: Şafağa ramak kala gelen kapı... Gerçekten çırak mı, yoksa son tuzak mı?
 }
 -> kapi_4_secim
@@ -659,8 +659,8 @@ Kapıya üç sert yumruk indi. Aralıkta nefesi kesilmiş, kaşları kırağı t
 #PORTRE:85
 #ATMOSFER:sis
 #FOLEY:darbe
-#BASLIK:5. Vakit · Son Eşik — Kayıp Hancı
-Şafak çizgisi dağların arkasından ağarırken kapıya ağır, tanıdık iki vuruş indi. Aralıktaki yüz, odunluğa inip bir daha dönmeyen hancının ta kendisi.
+#BASLIK:5. Vakit · Son Eşik — Tanıdık Bir Yüz
+Hava hafiften ağarırken kapıya ağır iki vuruş indi. Aralıktaki yüz, akşam odunluğa inip dönmeyen hancınınki.
 "Evlat! Odunlukta mahsur kaldım, zor çıktım! Kendi hanımın kapısında donacağım, aç sürgüyü!"
 #SES:VİCDAN [Başarılı]: Gerçekten hancı olabilir — ya da bu gecenin en ustaca tuzağı.
 -> kapi_5_secim

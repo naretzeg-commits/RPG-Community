@@ -355,29 +355,29 @@ export const KARAKTER_SOHBET = {
   selim: [
     {
       id: 'selim_kervan',
-      soru: '“Kervana ne oldu, diğerleri nerede?”',
-      insan: '“Üç katır kayalıkta ürktü, yük uçuruma gitti. Kervancıbaşının sesi sisin içinde bir an iki yerden birden geldi... Arkama bakmadan koştum, belki hâlâ hayattalar ama dönemedim.”',
-      taklit: '“Üç katır kayalıkta ürktü, yük uçuruma gitti. Herkes dağıldı, ben de sıcak ışığı görünce buraya kadar yürüdüm. Ne kadar sessiz bir gece, değil mi?”',
+      soru: '“Kimsin sen? Kervana ne oldu?”',
+      insan: '“Selim benim, kuzey kervanının kâtibi. Üç katır kayalıkta ürktü, yük aşağı gitti. Kervancıbaşının sesi sisin içinde iki yerden birden geldi, duramadım koştum. Hâlâ sağlar mı bilmiyorum.”',
+      taklit: '“Kâtip Selim. Üç katır kayalıkta ürktü, herkes dağıldı. Işığı görünce buraya kadar yürüdüm. Ne sessiz bir gece.”',
     },
     {
       id: 'selim_disari',
-      soru: '“Dışarıda ne gördün? Neden bu kadar telaşlısın?”',
-      insan: '“Gülme... gülmüyorum, çenem kilitlendi! Karda biri benim sesimle bana sövdü, sonra feneri yüzüne tuttum — yüzü yoktu, sadece iki uzun gölge vardı! Kapa şu kapıyı, arkamda mı?!”',
-      taklit: '“Dışarıda yalnızca tipi ve yorgunluk var bekçi. Soğuk insanın aklına oyun eder; sakin olalım. Sürgüyü çekersen ocağın başında sana kervan kayıtlarını da gösteririm.”',
+      soru: '“Dışarıda ne gördün, niye bu kadar paniksin?”',
+      insan: '“Gülmüyorum, çenem kilitlendi! Karda biri benim sesimle sövdü bana. Feneri tuttum, yüzü yoktu, iki uzun gölge duruyordu sadece. Kapa şu kapıyı, arkamda mı?”',
+      taklit: '“Dışarıda tipi var, başka bir şey yok. Soğuk insanın aklını karıştırır. Aç sürgüyü, biraz ısınalım.”',
     },
     {
       id: 'selim_sir',
       soru: '“Doğruyu söyle, benden ne saklıyorsun?”',
-      insan: '“Bak... defterde benim de borcum yazılıydı. Suya düştü dedim ama iki sayfayı kendi elimle kopardım. Hırsız de, korkak de, ama dışarıda bırakma beni.”',
-      taklit: '“Saklayacak neyim olsun? Kâtip adamım, canımdan başka malım yok. Sürgüyü çek, ellerimi ısıtayım, defteri sana da veririm.”',
+      insan: '“Defterde benim de borcum vardı. Suya düştü dedim ama iki sayfayı ben kopardım. Hırsız de, ne dersen de ama dışarıda bırakma.”',
+      taklit: '“Ne saklayayım? Kâtip adamım, canımdan başka şeyim yok. Aç da ellerimi ısıtayım.”',
     },
   ],
   zubeyde: [
     {
       id: 'zubeyde_dogum',
-      soru: '“Bu tipide hangi köyden geliyorsun, bebek sağ mı?”',
-      insan: '“Baksana ellerime, doğum kanı donup kabuk bağladı — yıkamaya vakit bulamadım! Çocuk mor doğdu, yarım saat sırtına vurdum da ağladı. Korkma benden evladım, bu kan taze insan kanı...”',
-      taklit: '“Şükür ikisi de sağ salim kurtuldu evladım. Ellerimi karda iyice ovup temizledim, bohçamı topladım. Seni rahatsız etmek istemem ama bu ayazda yaşlı bir kadına bir tas sıcak su yeter.”',
+      soru: '“Kimsin teyze? Bu tipide nereden geliyorsun?”',
+      insan: '“Zübeyde ebe benim evladım. Üst yaylada doğum vardı, bak ellerime kan donup kaldı, yıkayamadım bile. Çocuk mor doğdu, zor ağlattık. Korkma benden.”',
+      taklit: '“Ebe Zübeyde. Doğum bitti, ikisi de iyi. Ellerimi karda ovdum, bohçamı topladım. Yaşlı bir kadına bir tas sıcak su yeter.”',
     },
     {
       id: 'zubeyde_disari',

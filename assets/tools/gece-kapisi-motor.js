@@ -288,8 +288,8 @@ export function kayitliIslemCoz(defter, params) {
 // Mevcut Ink/belge verilerini ezmez; 1. vakit etkileşiminde zar katmanını besler.
 export const SELIM_P1_SAHNE = {
   karakter: 'selim',
-  girisAnlati: 'Üç vuruş. İkisi hızlı, sonuncusu sanki kapının gerisinden. Selim sağ elini kapının aralığına yaklaştırıyor.',
-  girisSoz: '“Kervandan ayrı düştüm. Kayalıkta defterimi suya düşürdüm. Mührüne dokun, hâlâ ıslak.”',
+  girisAnlati: 'Kapıya üç kez vuruldu. İkisi peş peşe. Üçüncüsü biraz geç kaldı. Aralıkta solgun, genç bir adam duruyor, eli kapı tahtasında.',
+  girisSoz: '“Aç kurban olayım, kervandan ayrı düştüm. Kayalıkta defterimi suya düşürdüm, elim ayağım tutmuyor artık.”',
   ucretsizAyrinti: 'Başparmağının kenarında koyu bir leke var.',
   iddia: '“Kayalıkta defterimi suya düşürdüm, mührü hâlâ ıslak.”',
   sabahAciklama: {
