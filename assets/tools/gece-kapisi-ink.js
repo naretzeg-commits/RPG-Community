@@ -554,9 +554,9 @@ Kapıya üç kez sertçe vuruldu. Aralıkta nefesi kesilmiş, kaşları buz tutm
 {kapi4_kim == "leyla":
   #PORTRE:41
   #BASLIK:4. Vakit · Seher — Kapıdaki Yabancı
-  Şafağa az kala kapının önünden kısık bir mırıltı geldi. İnce beyaz duvaklı genç bir kadın, üstü başı kar içinde.
-  "Arabamız devrildi, kimseyi bulamadım. Parmaklarımı hissetmiyorum, ne olur aç!"
-  #SES:VİCDAN [Başarılı]: Bu incecik örtüyle sabaha çıkmaz. Ama şafağa yakın gelen kapı hep ters çıkar.
+  Şafağa az kala kapının önünden yumuşak, alçak bir fısıltı geldi. Başında yaban meyveli gelin tacı, uzun dalgalı saçlı genç bir kadın doğrudan gözlerinin içine bakıyor.
+  "Bu dağda tek başına üşümüyor musun bekçi? Düğün alayından kaçtım... Aç sürgüyü, sabaha kadar yanından ayrılmam."
+  #SES:İÇGÜDÜ [Başarısız]: Gözlerini alamıyorsun. Bu kadar güzel bir yüzün kapıda durması başlı başına bir tuzak olmalı — ama yine de sürgüyü çekmek istiyorsun.
 - else:
   #PORTRE:99
   #BASLIK:4. Vakit · Seher — Kapıdaki Yabancı

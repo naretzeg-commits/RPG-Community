@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=20';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=21';
 import {
   GECMISLER,
   BECERI_ADLARI,
@@ -32,7 +32,7 @@ import {
   GECMIS_IZLERI,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=17';
+} from './gece-kapisi-kadro.js?v=18';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=4';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=8';
@@ -394,7 +394,7 @@ function portreYoluBul(karVeyaId, ifade = 'normal') {
     meta = Object.values(KARAKTER_META).find((m) => String(m.portre) === String(karVeyaId)) || null;
   }
   const ozel = meta?.ifadeler?.[ifade] || meta?.ifadeler?.normal;
-  if (ozel) return `../../../img/sahne/${ozel}.webp?v=19`;
+  if (ozel) return `../../../img/sahne/${ozel}.webp?v=20`;
   const id = meta?.portre || karVeyaId || '85';
   return `../../../img/sahne/konusma/${id}.webp`;
 }
@@ -413,7 +413,7 @@ function ifadeleriOnYukle(karId) {
   onYuklenenIfadeler.add(karId);
   for (const yol of Object.values(ifadeler)) {
     const img = new Image();
-    img.src = `../../../img/sahne/${yol}.webp?v=19`;
+    img.src = `../../../img/sahne/${yol}.webp?v=20`;
   }
 }
 
@@ -3630,7 +3630,7 @@ const SONSUZ_GIRISLER = {
   bekir:   ['"Aç! Külahım ıslanmadan aç, gökyüzü yine katlandı!"', '"Gölün altındaki nefes aldı duymadın mı?! Tuzun var mı, tuz?"', '"Bana deli diyorlar ama suratları çamurdan! Sürgüyü çek!"', '"Yedi köşeli bir şey karın altından baktı! İçeri al da kulağımı tıkayayım!"'],
   kenan:   ['"Beylik postası! Atım uçuruma kaydı, donuyorum!"', '"Mektup elimden düşmeden içeri almazsan işimiz biter!"', '"Yaralıyım, kolumu hissetmiyorum — sürgüyü aç!"', '"İki saattir tipide koşuyorum, sadece bir ateş başı yeter."'],
   yusuf:   ['"Usta! Tuz çuvalıyla köprüde mahsur kaldım, parmaklarım morardı!"', '"Usta, üşüdüm... Sürgüyü açar mısın?"', '"Dışarıda tuhaf sesler var, ne olur içeri al!"', '"Üç notalı ıslığımı duydun, değil mi? İçeri girip ısınayım..."'],
-  leyla:   ['"Düğün arabamız devrildi, duvağım buz tuttu — donuyorum!"', '"Kimseyi bulamadım, ayaklarımı hissetmiyorum, ne olur aç!"', '"Fırtınada herkes dağıldı, tek başıma kaldım — sürgüyü aç..."', '"İçerisi sıcak mı? Ayazda daha fazla duramayacağım..."'],
+  leyla:   ['"Bu dağda tek başına üşümüyor musun bekçi? Aç sürgüyü, sabaha kadar yanından ayrılmam..."', '"Düğün alayından kaçtım, incecik elbiseyle donuyorum — yüzüme bak, beni dışarıda bırakma."', '"Gözlerime bak bekçi, kimseye zararım yok... Sadece bir gece yanında ısınayım."', '"Fırtınada herkes dağıldı, tek başıma kaldım — sürgüyü aç, sana eski şarkılar söylerim..."'],
   hanci:   ['"Evlat, odunluk kirişi çöktü! Zor çıktım, aç da ocağa varayım!"', '"Kendi hanımın kapısında donacağım, sürgüyü çek evlat!"', '"Odunluğun kapısı üstüme kapandı, saatlerdir dışarıdayım!"', '"Beni tanıyamadın mı? Aç kapıyı, fırtına dinmiyor."'],
 };
 
