@@ -38,7 +38,7 @@ import { pixiSahneKur } from './oyun-pixi.js?v=4';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=8';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=5';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=14';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=15';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -260,8 +260,8 @@ function sekmeModuAyarla(kapiAktif, sifirla = false) {
   const arkaImg = $('gk-arka');
   if (arkaImg) {
     const hedefArka = kapiModuAktif
-      ? '../../../img/sahne/gece-kapisi/kapi-dis-esik.webp'
-      : '../../../img/sahne/gece-kapisi/han-giris.webp';
+      ? '../../../img/sahne/gece-kapisi/kapi-dis-esik.webp?v=2'
+      : '../../../img/sahne/gece-kapisi/han-giris.webp?v=2';
     if (!arkaImg.getAttribute('src')?.endsWith(hedefArka.replace('../../../', ''))) {
       arkaImg.src = hedefArka;
     }
@@ -2190,11 +2190,19 @@ function ocakOdasiAcKapa(ac, ozelMesajHtml = '') {
   }
   if (!durum) {
     ocakAtesi.durdur();
+    const arkaImg = $('gk-arka');
+    if (arkaImg) {
+      arkaImg.src = kapiModuAktif
+        ? '../../../img/sahne/gece-kapisi/kapi-dis-esik.webp?v=2'
+        : '../../../img/sahne/gece-kapisi/han-giris.webp?v=2';
+    }
     for (const b of document.querySelectorAll('#gk-han-odalar .gk-oda-btn')) {
       b.classList.toggle('aktif', b.dataset.oda === 'kapi');
     }
   }
   if (durum) {
+    const arkaImg = $('gk-arka');
+    if (arkaImg) arkaImg.src = '../../../img/sahne/gece-kapisi/ocak-odasi.webp?v=2';
     ocakOdasiCiz(ozelMesajHtml);
     ocakAtesi.baslat();
   }

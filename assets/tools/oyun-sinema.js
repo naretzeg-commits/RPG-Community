@@ -49,9 +49,31 @@ export function miriltiDurdur() {
   try { babbleOrnek?.stop(); } catch {}
 }
 
-// Açık kaynak @gitchad/babble (MIT) ile organik formant karakter mırıldanması
+let sonVokalMs = 0;
+const KARAKTER_VOKAL = {
+  dervis:  { id: 'vocal_male_deep', vol: 0.24, rate: 0.92 },
+  hanci:   { id: 'vocal_male_deep', vol: 0.24, rate: 0.96 },
+  kenan:   { id: 'vocal_male_deep', vol: 0.22, rate: 1.04 },
+  selim:   { id: 'vocal_male_std',  vol: 0.22, rate: 1.02 },
+  yusuf:   { id: 'vocal_male_std',  vol: 0.22, rate: 1.18 },
+  zubeyde: { id: 'vocal_female_old', vol: 0.24, rate: 0.94 },
+  leyla:   { id: 'vocal_female_soft', vol: 0.22, rate: 0.98 },
+  bekir:   { id: 'vocal_giggle',    vol: 0.20, rate: 1.02 },
+};
+
+// Açık kaynak @gitchad/babble (MIT) + CC0 organik insan vokal tınısı
 export function miriltiKonus(karakter = 'anlatici', metin = '', acik = true, bozuk = false) {
   if (!acik || document.hidden || !metin) return;
+  const simdi = performance.now ? performance.now() : Date.now();
+  if (paketHazir && (simdi - sonVokalMs > 2200)) {
+    const prof = bozuk
+      ? { id: 'vocal_mimic_whisper', vol: 0.28, rate: 0.92 }
+      : KARAKTER_VOKAL[karakter];
+    if (prof && paketSesCal(prof.id, { vol: prof.vol, rate: prof.rate })) {
+      sonVokalMs = simdi;
+      return;
+    }
+  }
   const b = babbleAl();
   if (!b) return;
   const temel = BABBLE_PROFILLERI[karakter] || BABBLE_PROFILLERI.anlatici;
@@ -576,8 +598,9 @@ let sonSurguSesMs = 0;
 export function surguSesiCal(oran = 0, acik = true) {
   if (!acik || document.hidden) return;
   const simdi = performance.now ? performance.now() : Date.now();
-  if (simdi - sonSurguSesMs < 95) return;
+  if (simdi - sonSurguSesMs < 160) return;
   sonSurguSesMs = simdi;
+  if (paketSesCal('foley_bolt_slide', { vol: 0.30, rate: 0.88 + Math.abs(oran) * 0.25 })) return;
   const ctx = sesAc();
   if (!ctx) return;
   try {
@@ -602,6 +625,7 @@ export function surguSesiCal(oran = 0, acik = true) {
 // Darkwood ani karartma sonrası kibrit çakma sesi (saf WebAudio)
 export function kibritSesiCal(acik = true) {
   if (!acik || document.hidden) return;
+  if (paketSesCal('foley_match_strike', { vol: 0.36, rate: 1 })) return;
   const ctx = sesAc();
   if (!ctx) return;
   try {
@@ -1043,6 +1067,7 @@ export function tebesirSesiCal(acik = true) {
 
 export function kapiKirilmaCal(acik = true) {
   if (!acik || document.hidden) return;
+  if (paketSesCal('foley_door_break', { vol: 0.56, rate: 0.92 })) return;
   const ctx = sesAc();
   if (!ctx) return;
   const t0 = ctx.currentTime + 0.02;
@@ -1080,6 +1105,7 @@ export function kapiKirilmaCal(acik = true) {
 // Eşik altına kaya tuzu serpilirken ince kristal hışırtısı
 export function tuzSerpmeCal(acik = true) {
   if (!acik || document.hidden) return;
+  if (paketSesCal('foley_salt_pour', { vol: 0.34, rate: 1.05 })) return;
   const ctx = sesAc();
   if (!ctx) return;
   const t0 = ctx.currentTime + 0.01;
@@ -1102,6 +1128,7 @@ export function tuzSerpmeCal(acik = true) {
 // Kırık ayna: normalde ince cam tınlaması, taklitçide keskin sır çatlaması
 export function aynaCatlamaCal(catladiMi = false, acik = true) {
   if (!acik || document.hidden) return;
+  if (catladiMi && paketSesCal('foley_glass_crack', { vol: 0.42, rate: 1 })) return;
   const ctx = sesAc();
   if (!ctx) return;
   const t0 = ctx.currentTime + 0.01;
