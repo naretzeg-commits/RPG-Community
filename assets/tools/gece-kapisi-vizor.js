@@ -92,6 +92,8 @@ const KANAL_BASLIK = {
   nefes: 'Eşik Sınaması · Yarım Ağıt & Yankı',
   golge: 'Eşik Sınaması · Kandil & Ters Gölge',
   ayna: 'Eşik Emaneti · Kırık Ayna',
+  tuz: 'Eşik Emaneti · Kaya Tuzu Çizgisi',
+  yag: 'Eşik Emaneti · Kandil Yağı',
 };
 
 const VIDEO_KOK = '../../../assets/video/gece-kapisi/';

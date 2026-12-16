@@ -35,7 +35,7 @@ import {
 } from './gece-kapisi-kadro.js?v=18';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=4';
-import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=8';
+import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=9';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=5';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
 import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=15';
@@ -636,6 +636,10 @@ let sonGerilim = 0.15;
 let sonGeceIdx = -1;
 let geceDagilim = null;
 let sonBaslik = '';
+let kozmikIz = 0;
+let bekirVizyonOldu = false;
+let zubeydeKrizOldu = false;
+let dervisUyariVakit = 0;
 let delikZamanlayici = 0;
 let beklemeZamanlayici = 0;
 let karartmaZamanlayici = 0;
@@ -1728,6 +1732,24 @@ function sohbetAlaniCiz(vakit, goster) {
       if (basEl && basEl.textContent.includes('Kapıdaki Yabancı')) {
         basEl.textContent = basEl.textContent.replace('Kapıdaki Yabancı', belge.ad);
       }
+      // V2: Derin lore soruları kozmik iz biriktirir (6. Gizli Son: Kör Yıldızın Uyanışı)
+      if (s.derin && !belge.taklitMi) kozmikIz += 1;
+      // V2 İmza Olay 1 — Gelin Leyla Siren UI Manipülasyonu: 2+ soruda reddetme butonu titrer
+      if (belge.karakter === 'leyla') {
+        const leylaSoruSayi = [...sorulmusSohbetler].filter((x) => x.startsWith(`${vakit}:`)).length;
+        if (leylaSoruSayi >= 2) {
+          fisiltiCal(sesAcik);
+          setTimeout(() => {
+            for (const btn of document.querySelectorAll('#gk-secimler .gk-sec')) {
+              if (/açmıyorum|uzaklaş|kilitle/i.test(btn.textContent || '')) {
+                btn.classList.remove('gk-siren-titreme');
+                void btn.offsetWidth;
+                btn.classList.add('gk-siren-titreme');
+              }
+            }
+          }, 180);
+        }
+      }
       sohbetAlaniCiz(vakit, true);
       caprazAlaniCiz(vakit, true);
       alametAlaniCiz(vakit, true);
@@ -2286,6 +2308,55 @@ function ocakOdasiCiz(mesajHtml = '') {
     pIkili.textContent = ikili.metin;
     grid.append(pIkili);
   }
+  // V2 İmza Olay 2 — Ebe Zübeyde Ocak Başı Ahlaki Ültimatomu
+  if (icerideKarSet.has('zubeyde') && iceridekiler.length >= 2 && !zubeydeKrizOldu) {
+    const diger = iceridekiler.find((x) => (geceDagilim?.vakitKarakter?.[x.vakit] || x.key) !== 'zubeyde');
+    if (diger) {
+      const krizKutu = document.createElement('div');
+      krizKutu.className = 'gk-ocak-ikili';
+      krizKutu.innerHTML = `<strong>${diger.ad}:</strong> “Şu kadının yüzüne bak, miskin illeti var! Bize de bulaşacak, ya onu dışarı at ya ben giderim.”`;
+      const savunBtn = document.createElement('button');
+      savunBtn.type = 'button';
+      savunBtn.className = 'gk-ocak-ozel-btn';
+      savunBtn.textContent = '“Ebe Zübeyde kalacak. Korkundan masum bir kadını ayaza atmam.” (+4 Metanet)';
+      savunBtn.onclick = () => {
+        zubeydeKrizOldu = true;
+        mevcutMetanet = Math.min(95, mevcutMetanet + 4);
+        diegeticHudCiz();
+        foleyCal('secim', sesAcik, '../../../');
+        cepNotEkle('Ocak (Ahlaki Karar): Önyargıya karşı Ebe Zübeyde’yi savundun (+4 Metanet).');
+        ocakOdasiCiz('<b>Ebe Zübeyde</b><div>Gözleri doldu, başını eğdi: “Allah senden razı olsun evladım... Yıllardır ilk kez biri kapıda arkamda durdu.”</div>');
+      };
+      krizKutu.append(savunBtn);
+      grid.append(krizKutu);
+    }
+  }
+  // V2 İmza Olay 3 — Deli Bekir Külahı Çıkarma & Kozmik Göl Vizyonu
+  if (icerideKarSet.has('bekir') && !bekirVizyonOldu && !vars['bekir_taklit']) {
+    const bekirBtn = document.createElement('button');
+    bekirBtn.type = 'button';
+    bekirBtn.className = 'gk-ocak-ozel-btn';
+    bekirBtn.style.gridColumn = '1 / -1';
+    bekirBtn.textContent = 'Deli Bekir fısıldıyor: “Külahı çıkarayım mı bekçi? Buzun altındakini sana da göstereyim...” (−6 Metanet · Kozmik İz)';
+    bekirBtn.onclick = () => {
+      bekirVizyonOldu = true;
+      kozmikIz += 1;
+      mevcutMetanet = Math.max(10, mevcutMetanet - 6);
+      diegeticHudCiz();
+      kozmikUcurumCal(sesAcik);
+      pixiOrnek?.korkuDarbesi(1.1, 340);
+      sinemaSars($('gk-sol'));
+      const arkaImg = $('gk-arka');
+      if (arkaImg) {
+        const onceki = arkaImg.src;
+        arkaImg.src = '../../../img/sahne/gece-kapisi/son-kozmik.webp';
+        setTimeout(() => { if (!$('gk-ocak-oda')?.hidden) arkaImg.src = onceki; }, 2600);
+      }
+      cepNotEkle('Ocak (Deli Bekir Vizyonu): Külahı çıkardı — bir anlığına donmuş gölün altındaki köşesiz kuleleri gördün.');
+      ocakOdasiCiz('<b>Deli Bekir · Kozmik Vizyon</b><div>Kâğıt külahı kaldırdığı an odanın sesi kesildi. İki saniyeliğine donmuş bir gölün altında yatan devasa taş kuleler ve soluk bir yıldız gözünün önünden geçti. Bekir külahı hızla geri taktı: “Gördün mü? Artık sen de biliyorsun...”</div>');
+    };
+    grid.append(bekirBtn);
+  }
   const erkenTaklitVar = Boolean((vars['selim_iceride'] && vars['selim_taklit']) || (vars['zubeyde_iceride'] && vars['zubeyde_taklit']));
 
   for (const z of iceridekiler) {
@@ -2569,6 +2640,7 @@ function emanetBarCiz(vakit, goster) {
         }
         kandilParlamaCal(sesAcik);
         emanetSahneEfektiOynat('yag', false);
+        vizor.ac({ karakter: belge.karakter, kanal: 'yag', mod: belge.taklitMi ? 'taklit' : 'insan' });
         pixiOrnek?.korkuDarbesi(0.42, 220);
         tur.append(icSesKutusu('ESKİ BİLGİ [Kandil Yağı]: Fitile taze yağ döktün — alev yeniden canlandı (+1 Dikkat).'));
         defter.append(tur);
@@ -2581,6 +2653,7 @@ function emanetBarCiz(vakit, goster) {
       } else if (e.id === 'tuz') {
         tuzSerpmeCal(sesAcik);
         emanetSahneEfektiOynat('tuz', belge.taklitMi);
+        vizor.ac({ karakter: belge.karakter, kanal: 'tuz', mod: belge.taklitMi ? 'taklit' : 'insan' });
         if (belge.taklitMi) {
           if (sesAcik) ortamSessizlik(1200);
           portreMaskeDusur();
@@ -3392,11 +3465,39 @@ function sahneCiz(adim) {
   defter.append(turEl);
   turuGoster(defter);
   diegeticHudCiz();
+  // V2 İmza Olay 4 — Kör Derviş Eşik Uyarısı: içeride insansa 3+ vakitte şifreli uyarı fısıldar
+  if (kapiMod && !sonsuzDurum && vakit >= 3 && dervisUyariVakit !== vakit) {
+    const varsD = oyun?.story?.variablesState;
+    if (varsD && geceDagilim?.kapi2 === 'dervis' && varsD['zubeyde_iceride'] && !varsD['zubeyde_taklit']) {
+      dervisUyariVakit = vakit;
+      const bMevcut = vakitBelgesiAl(vakit);
+      if (bMevcut) {
+        const uyariMetin = bMevcut.taklitMi
+          ? 'ESKİ BİLGİ [Kör Derviş’in Asası]: İçeriden tahta asa yere iki kez vurdu. Derviş alçak sesle: “Bekçi... dışarıdakinin adımı tek değil, sesi boşluktan geliyor.”'
+          : 'ESKİ BİLGİ [Kör Derviş’in Asası]: İçeriden tahta asa usulca yere değdi. Derviş: “Bu yolcunun nefesi ayazda kırılıyor bekçi, can taşıyor.”';
+        turEl.append(icSesKutusu(uyariMetin));
+      }
+    }
+  }
   ocakIziCiz();
 
   if (adim.bitti) {
     defter.classList.add('safak-mod');
+    const vars = oyun?.story?.variablesState;
+    const kotuSonHam = sonBaslik === 'İçerideki Ses' || sonBaslik === 'Boş Ocak' || sonBaslik === 'Nöbeti devret';
+    // V2: 6. Gizli Kozmik Son — 2+ kozmik iz toplayıp şafağa sağ ulaşan oyuncu Kör Yıldızın Uyanışı sonunu açar!
+    if (!kotuSonHam && kozmikIz >= 2) {
+      sonBaslik = 'Kör Yıldızın Uyanışı';
+    }
     if (sonBaslik) $('gk-baslik').textContent = `Şafak · ${sonBaslik}`;
+    const arkaImg = $('gk-arka');
+    if (arkaImg) {
+      arkaImg.src = sonBaslik === 'Kör Yıldızın Uyanışı'
+        ? '../../../img/sahne/gece-kapisi/son-kozmik.webp'
+        : kotuSonHam
+          ? '../../../img/sahne/gece-kapisi/son-olum.webp'
+          : '../../../img/sahne/gece-kapisi/son-safak.webp';
+    }
     if ($('gk-grup-incele')) $('gk-grup-incele').hidden = true;
     if ($('gk-grup-sorgu')) $('gk-grup-sorgu').hidden = true;
     belgeAlaniCiz(vakit, false);
@@ -3405,8 +3506,7 @@ function sahneCiz(adim) {
     caprazAlaniCiz(vakit, false);
     alametAlaniCiz(vakit, false);
     const toplamSon = sonKaydet(sonBaslik);
-    const vars = oyun?.story?.variablesState;
-    const kotuSonMu = sonBaslik === 'İçerideki Ses' || sonBaslik === 'Boş Ocak' || sonBaslik === 'Nöbeti devret';
+    const kotuSonMu = kotuSonHam;
     geceHafizaKaydet(!kotuSonMu);
     if (kotuSonMu) {
       pixiOrnek?.korkuDarbesi(1.3, 320);
@@ -3419,7 +3519,7 @@ function sahneCiz(adim) {
     }
     const kart = document.createElement('div');
     kart.className = 'gk-kimlik-kart';
-    kart.innerHTML = `<div class="gk-kimlik-bas"><span>Bu Gecenin Gerçek Kimlikleri</span><span>Keşfedilen Sonlar: ${toplamSon} / 5</span></div>`;
+    kart.innerHTML = `<div class="gk-kimlik-bas"><span>Bu Gecenin Gerçek Kimlikleri</span><span>Keşfedilen Sonlar: ${toplamSon} / 6</span></div>`;
     const liste = document.createElement('div');
     liste.className = 'gk-kimlik-liste';
     for (const z of aktifZiyaretciler()) {
@@ -3463,9 +3563,11 @@ function sahneCiz(adim) {
       ? 'Kimseyi içeri almadığın için evde yalnız kaldın — dışarıdaki varlık bunu fark edip kapıyı parçalayarak içeri daldı.'
       : sonBaslik === 'İçerideki Ses'
         ? 'İçeri aldığın bir taklitçi gece boyunca hanı içeriden ele geçirdi.'
-        : sonBaslik === 'Kanlı Eşik'
-          ? 'İçerideki silahlı yolcu taklitçiyi durdurdu, şafağa sağ ulaştın.'
-          : 'Taklitçileri dışarıda tutup insanları kurtararak şafağı gördün.';
+        : sonBaslik === 'Kör Yıldızın Uyanışı'
+          ? 'Şafağa sağ ulaştın ama artık geçidin sırrını biliyorsun: gökyüzündeki yeşil yarık kapanırken donmuş gölün altındaki kadim şehir bir kez daha nefes aldı. (Gizli Kozmik Son)'
+          : sonBaslik === 'Kanlı Eşik'
+            ? 'İçerideki silahlı yolcu taklitçiyi durdurdu, şafağa sağ ulaştın.'
+            : 'Taklitçileri dışarıda tutup insanları kurtararak şafağı gördün.';
     const kayitMetin = gecitKaydiOlustur(sonBaslik, vars);
     ozetKart.innerHTML = `<div class="gk-son-ozet-bas">${durumEtiket}</div><p class="gk-son-ozet-alt">${ozetMetin}</p><p class="gk-son-ozet-alt" style="margin-top:6px;font-style:italic;color:#c8b89f;">${kayitMetin}</p>`;
     secEl.append(ozetKart);
@@ -3584,6 +3686,10 @@ async function baslat(geceParam = 1) {
   aktifKarakter = 'anlatici';
   sonGerilim = geceNo === 3 ? 0.34 : geceNo === 2 ? 0.22 : 0.15;
   sonBaslik = '';
+  kozmikIz = 0;
+  bekirVizyonOldu = false;
+  zubeydeKrizOldu = false;
+  dervisUyariVakit = 0;
   let aday = rastgeleGeceSec(undefined, Boolean(ikinciGece));
   if (aday.indeks === sonGeceIdx) aday = rastgeleGeceSec(sonGeceIdx + 1, Boolean(ikinciGece));
   geceDagilim = { ...aday, geceNo };
