@@ -685,12 +685,9 @@ function retroSatirlariOynat(turEl, satirlar, { karakter = 'anlatici', ekBloklar
         if (altEl) altEl.hidden = true;
         return;
       }
+      // Oyuncu okumadan konuşma kendiliğinden kaybolmaz; yalnız Devam / tıklama ile ilerler
       retroSiradaki = () => gosterSayfa(idx + 1);
-      if (!azHareket()) {
-        retroOtoTimer = setTimeout(() => {
-          if (retroSiradaki) retroSiradaki();
-        }, 2800);
-      }
+      if (altEl) altEl.hidden = false;
     };
 
     if (sayfa.tip === 'metin') {
@@ -2935,7 +2932,7 @@ function ritimliYaz(p, tamMetin, karakter = 'anlatici', bozuk = false, bittiCb =
       kap.style.setProperty('--konus-s', (1.012 + (i % 4) * 0.005).toFixed(3));
     }
     const sonKarakter = tamMetin[i - 1];
-    const gecikme = (sonKarakter === '.' || sonKarakter === '—' || sonKarakter === '…') ? 160 : 20;
+    const gecikme = (sonKarakter === '.' || sonKarakter === '—' || sonKarakter === '…') ? 190 : 28;
     yaziciTimerId = setTimeout(adim, gecikme);
   };
   adim();
@@ -3524,16 +3521,6 @@ function sahneCiz(adim) {
   }
 
   // Sahne girişindeki SES: etiketleri konuşmayı ezmez; karakterin kendi sözü ekranda kalır.
-
-  // Meta-korku: geçen gece "İçerideki Ses" ile yenildiysen ilk kapıda bekçinin zihninde yankılanır (kimlikten bağımsız)
-  if (yeniKapi && kapiSahnesiMi && !oncekiYenilgiHatirlandi) {
-    let sonGece = '';
-    try { sonGece = localStorage.getItem(SON_GECE_DEPO) || ''; } catch {}
-    if (sonGece === 'İçerideki Ses') {
-      oncekiYenilgiHatirlandi = true;
-      ekBloklar.push(icSesKutusu('FISILTI: Geçen gece de sürgüyü çekmiştin... Bu kez kimi içeri alıyorsun?'));
-    }
-  }
 
   // Şafak ekranında tüm satırlar + kimlik kartı doğrudan gösterilir; oyun içinde retro otomatik akış oynar.
   if (adim.bitti) {
