@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=16';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=17';
 import {
   GECMISLER,
   BECERI_ADLARI,
@@ -3144,10 +3144,71 @@ function surguKur(alSecim, kilitleSecim) {
   kararAsamaGuncelle(vakitAl());
 }
 
+const HANCI_GIRIS_SOHBET = [
+  {
+    id: 'neden_gidiyor',
+    soru: '“Bu tipide odunluğa neden sen iniyorsun? Beni burada tek bırakıp nereye gidiyorsun?”',
+    cevap: '“Odun bitti, ocak sönerse sabaha ikimiz de donarız. Çırak Yusuf iki gündür kasabadan dönmedi, başkasını yollayamam. Sen eski geçit bekçisisin; sürgünün ağırlığını benden iyi bilirsin. İki kucak çam alıp döneceğim... dönmezsem de kapıyı bana bile sınamadan açma.”',
+  },
+  {
+    id: 'esik_sinamalari',
+    soru: '“Eşikteki o dört şey ne işe yarıyor — bakır tas, cep saati, ağıt, kandil?”',
+    cevap: '“Ben kitap ehli değilim evlat, nedenini bilmem. Yalnız otuz kıştır şunu gördüm: karda yürüyen her suret sıcaktan, zamandan ve eski sesten aynı kaçmaz. Kaynar bakıra elini değdirince kimisi yanar, kimisinin parmağında kırağı tutar; saat sayarken şaşmayan, ağıdı kendi sesinle geri veren, gölgesi kandile uymayan... öylelerine sürgüyü çekme. Ama tipi azdığında bir tanesi şaşırabilir — tek ölçüye güvenip günaha girme.”',
+  },
+  {
+    id: 'neden_yalniz_kalma',
+    soru: '“Kimseyi içeri almadan kapıyı kilitli tutsak daha güvenli değil mi?”',
+    cevap: '“İlk kış ben de öyle sanmıştım. Aşağı geçitteki ihtiyar sürgüyü hiç açmadı, üç gün tek başına oturdu... Dördüncü sabah kapıyı içeriden değil, dışarıdan sökmüşler. Tek nefesin olduğu evi anlıyorlar — nasıl anlıyorlar bilmem, belki bacadan, belki sessizlikten. İçeride gerçek bir can olursa eşiği zorlayamıyorlar. Ama yanlış birini alırsan, o daha beter.”',
+  },
+  {
+    id: 'emanetler',
+    soru: '“Raftaki kaya tuzu, kırık ayna ve yağ şişesi ne için?”',
+    cevap: '“Eski hancıdan kalma birer tutam emanet. İki gözün şaşırdığı yerde tuzu eşiğe serpersen ya da kırık aynayı uzatırsan... ne olduğunu kendin görürsün. Ama hepsi birer kez yeter, yağ da son şişe. Boşa harcama.”',
+  },
+];
+const sorulmusHanciGiris = new Set();
+
+function hanciGirisSohbetCiz(secEl) {
+  const onceki = secEl.parentElement?.querySelector('.gk-hanci-giris-liste');
+  if (onceki) onceki.remove();
+  const kalan = HANCI_GIRIS_SOHBET.filter((s) => !sorulmusHanciGiris.has(s.id));
+  if (!kalan.length) return;
+  const liste = document.createElement('div');
+  liste.className = 'gk-sohbet-liste gk-hanci-giris-liste';
+  for (const s of kalan) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gk-sohbet-btn';
+    b.textContent = s.soru;
+    b.onclick = () => {
+      sorulmusHanciGiris.add(s.id);
+      foleyCal('secim', sesAcik, '../../../');
+      if (aktifYazici) { aktifYazici(); aktifYazici = null; }
+      retroAkisDurdur();
+      const defter = $('gk-defter');
+      const tur = document.createElement('div');
+      tur.className = 'gk-tur';
+      const soruP = document.createElement('p');
+      soruP.className = 'gk-soru-etiket';
+      soruP.textContent = `Sen: ${s.soru}`;
+      const cevapP = document.createElement('p');
+      cevapP.className = 'tip-hanci';
+      tur.append(soruP, cevapP);
+      defter.append(tur);
+      sadeceSonTuruGoster(defter);
+      ritimliYaz(cevapP, s.cevap, 'hanci', false);
+      cepNotEkle(`Hancı: ${s.cevap.slice(0, 96)}…`);
+      hanciGirisSohbetCiz(secEl);
+    };
+    liste.append(b);
+  }
+  secEl.parentElement.insertBefore(liste, secEl);
+}
+
 function sahneCiz(adim) {
   if (aktifYazici) { aktifYazici(); aktifYazici = null; }
   retroAkisDurdur();
-  document.querySelectorAll('.gk-gecmis-kart, .gk-kisa-ipucu, .gk-amac-kart').forEach((el) => el.remove());
+  document.querySelectorAll('.gk-gecmis-kart, .gk-hanci-giris-liste, .gk-kisa-ipucu, .gk-amac-kart').forEach((el) => el.remove());
   const defter = $('gk-defter');
   const secEl = $('gk-secimler');
   $('gk-surgu-alan').replaceChildren();
@@ -3295,8 +3356,10 @@ function sahneCiz(adim) {
     retroSatirlariOynat(turEl, gosterilecekSatirlar, { karakter: aktifKarakter, ekBloklar });
   }
 
-  // Giriş ekranında rol formu yok — tek sabit Eski Geçit Bekçisi olarak doğrudan ilk kapıya geçilir.
+  // Giriş ekranında rol formu yok — tek sabit Eski Geçit Bekçisi olarak Hancı'yla konuşup ilk kapıya geçilir.
   if (!aktifGecmis) aktifGecmis = GECMISLER[0];
+  const girisEkraniMi = !adim.bitti && adim.secimler.some((c) => c.metin.includes('ilk kapıya yaklaş'));
+  if (girisEkraniMi) hanciGirisSohbetCiz(secEl);
 
   defter.append(turEl);
   turuGoster(defter);
@@ -3458,6 +3521,7 @@ async function baslat(geceParam = 1) {
   seciliIfadeIdler.clear();
   sorulmusEslesmeler.clear();
   sorulmusSohbetler.clear();
+  sorulmusHanciGiris.clear();
   metanetOlaylari.clear();
   uygulananBaglar.clear();
   hanciSirriBulunan.clear();
@@ -3956,6 +4020,7 @@ async function sonsuzModBaslat() {
   seciliIfadeIdler.clear();
   sorulmusEslesmeler.clear();
   sorulmusSohbetler.clear();
+  sorulmusHanciGiris.clear();
   metanetOlaylari.clear();
   uygulananBaglar.clear();
   hanciSirriBulunan.clear();
@@ -4302,6 +4367,7 @@ async function nobetYukle() {
     sorulmusEslesmeler.clear();
     for (const x of (veri.sorulmusEslesmeler || [])) sorulmusEslesmeler.add(x);
     sorulmusSohbetler.clear();
+  sorulmusHanciGiris.clear();
     for (const x of (veri.sorulmusSohbetler || [])) sorulmusSohbetler.add(x);
     metanetOlaylari.clear();
     for (const x of (veri.metanetOlaylari || [])) metanetOlaylari.add(x);
