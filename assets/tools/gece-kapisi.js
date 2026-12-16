@@ -35,7 +35,7 @@ import {
 } from './gece-kapisi-kadro.js?v=15';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=4';
-import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=4';
+import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=5';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=4';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
 import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=14';
@@ -83,6 +83,7 @@ let pixiOrnek = null;
 const vizor = vizorDenetleyiciKur({
   kapEl: $('gk-vizor-kap'),
   canvasEl: $('gk-vizor-canvas'),
+  videoEl: $('gk-vizor-video'),
   etiketEl: $('gk-vizor-etiket'),
   portreImgEl: $('gk-portre'),
   azHareketFn: azHareket,

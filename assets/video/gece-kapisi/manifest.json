@@ -1,0 +1,70 @@
+{
+  "surum": 1,
+  "toplamBayt": 1956110,
+  "dosyalar": [
+    {
+      "kanal": "el",
+      "mod": "insan",
+      "ad": "Kaynar Bakır Tas",
+      "yol": "assets/video/gece-kapisi/el_insan.webm",
+      "bayt": 232453,
+      "lisans": "CC BY 3.0 (Wikimedia Commons / Water Boiling in a Vacuum Chamber)"
+    },
+    {
+      "kanal": "el",
+      "mod": "taklit",
+      "ad": "Kaynar Bakır Tas",
+      "yol": "assets/video/gece-kapisi/el_taklit.webm",
+      "bayt": 392239,
+      "lisans": "CC BY 3.0 (Wikimedia Commons / Water Boiling in a Vacuum Chamber)"
+    },
+    {
+      "kanal": "goz",
+      "mod": "insan",
+      "ad": "Kurmalı Cep Saati",
+      "yol": "assets/video/gece-kapisi/goz_insan.webm",
+      "bayt": 339521,
+      "lisans": "CC BY-SA 4.0 (Wikimedia Commons / Wien Museum Uhrenmuseum Andreas Huber Clock)"
+    },
+    {
+      "kanal": "goz",
+      "mod": "taklit",
+      "ad": "Kurmalı Cep Saati",
+      "yol": "assets/video/gece-kapisi/goz_taklit.webm",
+      "bayt": 442328,
+      "lisans": "CC BY-SA 4.0 (Wikimedia Commons / Wien Museum Uhrenmuseum Andreas Huber Clock)"
+    },
+    {
+      "kanal": "nefes",
+      "mod": "insan",
+      "ad": "Yarım Ağıt & Yankı",
+      "yol": "assets/video/gece-kapisi/nefes_insan.webm",
+      "bayt": 77375,
+      "lisans": "CC BY-SA 4.0 (Wikimedia Commons / Smoke 009)"
+    },
+    {
+      "kanal": "nefes",
+      "mod": "taklit",
+      "ad": "Yarım Ağıt & Yankı",
+      "yol": "assets/video/gece-kapisi/nefes_taklit.webm",
+      "bayt": 67220,
+      "lisans": "CC BY-SA 4.0 (Wikimedia Commons / Smoke 009)"
+    },
+    {
+      "kanal": "golge",
+      "mod": "insan",
+      "ad": "Kandil & Ters Gölge",
+      "yol": "assets/video/gece-kapisi/golge_insan.webm",
+      "bayt": 157473,
+      "lisans": "CC0 (Wikimedia Commons / White candle video)"
+    },
+    {
+      "kanal": "golge",
+      "mod": "taklit",
+      "ad": "Kandil & Ters Gölge",
+      "yol": "assets/video/gece-kapisi/golge_taklit.webm",
+      "bayt": 247501,
+      "lisans": "CC0 (Wikimedia Commons / White candle video)"
+    }
+  ]
+}

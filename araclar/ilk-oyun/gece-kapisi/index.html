@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Martian+Mono:wght@400..500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/system.css">
 <link rel="stylesheet" href="../../../assets/tools/oyun-sinema.css?v=2">
-<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=59">
+<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=60">
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/">
 <link rel="manifest" href="../../../manifest.webmanifest">
@@ -89,9 +89,10 @@
           </div>
         </div>
         <div class="gk-vizor-kap" id="gk-vizor-kap" hidden aria-label="Yakın çekim inceleme sahnesi">
+          <video id="gk-vizor-video" class="gk-vizor-video" autoplay loop muted playsinline preload="none" hidden aria-hidden="true"></video>
           <canvas id="gk-vizor-canvas" width="640" height="360"></canvas>
           <div class="gk-vizor-ust">
-            <span class="gk-vizor-etiket" id="gk-vizor-etiket">Gözetleme</span>
+            <span class="gk-vizor-etiket" id="gk-vizor-etiket">Eşik Sınaması</span>
             <button type="button" class="gk-vizor-kapat" id="gk-vizor-kapat" aria-label="Yakın çekimi kapat">Portreye Dön ×</button>
           </div>
         </div>
@@ -207,6 +208,6 @@
     <div class="gk-cep-notlar" id="gk-cep-notlar"></div>
   </aside>
 </main>
-<script type="module" src="../../../assets/tools/gece-kapisi.js?v=83&amp;mobil=1"></script>
+<script type="module" src="../../../assets/tools/gece-kapisi.js?v=84&amp;mobil=1"></script>
 </body>
 </html>

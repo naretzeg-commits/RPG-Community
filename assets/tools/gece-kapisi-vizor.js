@@ -87,16 +87,21 @@ export const VIZOR_PROFILLER = {
 };
 
 const KANAL_BASLIK = {
-  goz: 'Yakın Çekim · Gözler',
-  el: 'Yakın Çekim · Eller',
-  nefes: 'Yakın Çekim · Nefes',
-  golge: 'Yakın Çekim · Eşik & Gölge',
+  goz: 'Eşik Sınaması · Kurmalı Cep Saati',
+  el: 'Eşik Sınaması · Kaynar Bakır Tas',
+  nefes: 'Eşik Sınaması · Yarım Ağıt & Yankı',
+  golge: 'Eşik Sınaması · Kandil & Ters Gölge',
 };
 
-export function vizorDenetleyiciKur({ kapEl, canvasEl, etiketEl, portreImgEl, azHareketFn }) {
+const VIDEO_KOK = '../../../assets/video/gece-kapisi/';
+const VIDEO_KANALLAR = new Set(['el', 'goz', 'nefes', 'golge']);
+
+export function vizorDenetleyiciKur({ kapEl, canvasEl, videoEl, etiketEl, portreImgEl, azHareketFn }) {
+  const vEl = videoEl || kapEl?.querySelector?.('#gk-vizor-video') || null;
   let rafId = 0;
   let aktif = false;
   let durum = null;
+  let acilisSayac = 0;
   let hedefIx = 0.5;
   let hedefIy = 0.42;
   let anlikIx = 0.5;
@@ -123,12 +128,26 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, etiketEl, portreImgEl, az
     faz: i * 0.7,
   }));
 
+  function videoTemizle() {
+    if (!vEl) return;
+    vEl.onerror = null;
+    try { vEl.pause(); } catch {}
+    vEl.hidden = true;
+    if (vEl.getAttribute('src')) {
+      vEl.removeAttribute('src');
+      try { vEl.load(); } catch {}
+    }
+  }
+
   function durdur() {
     aktif = false;
+    acilisSayac += 1;
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = 0;
     }
+    videoTemizle();
+    if (canvasEl) canvasEl.hidden = false;
     if (kapEl) kapEl.hidden = true;
   }
 
@@ -694,17 +713,54 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, etiketEl, portreImgEl, az
     }
   }
 
+  function canvasBaslat() {
+    videoTemizle();
+    if (canvasEl) canvasEl.hidden = false;
+    if (!aktif) return;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(cizKare);
+  }
+
   function ac({ karakter, kanal, mod = 'belirsiz' }) {
     if (!kapEl || !canvasEl) return;
     durdur();
-    const profil = VIZOR_PROFILLER[karakter] || VIZOR_PROFILLER.selim;
+    const turNo = acilisSayac;
     durum = { karakter, kanal, mod, baslangic: performance.now() };
     if (etiketEl) {
-      etiketEl.textContent = `${KANAL_BASLIK[kanal] || 'Yakın Çekim'} · ${profil.ad}`;
+      etiketEl.textContent = KANAL_BASLIK[kanal] || 'Eşik Sınaması';
     }
     kapEl.hidden = false;
     aktif = true;
-    rafId = requestAnimationFrame(cizKare);
+
+    const videoUygun = Boolean(
+      vEl &&
+      VIDEO_KANALLAR.has(kanal) &&
+      (mod === 'insan' || mod === 'taklit') &&
+      !azHareketFn?.()
+    );
+
+    if (videoUygun) {
+      const dosya = `${VIDEO_KOK}${kanal}_${mod}.webm`;
+      const yedekle = () => {
+        if (!aktif || acilisSayac !== turNo) return;
+        canvasBaslat();
+      };
+      canvasEl.hidden = true;
+      vEl.hidden = false;
+      vEl.muted = true;
+      vEl.loop = true;
+      vEl.playsInline = true;
+      vEl.onerror = yedekle;
+      vEl.src = dosya;
+      try { vEl.currentTime = 0; } catch {}
+      const p = vEl.play?.();
+      if (p && typeof p.catch === 'function') {
+        p.catch(yedekle);
+      }
+      return;
+    }
+
+    canvasBaslat();
   }
 
   return { ac, durdur, aktifMi: () => aktif };

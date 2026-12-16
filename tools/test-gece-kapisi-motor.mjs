@@ -403,6 +403,17 @@ assert.ok(KUSATMA_GECELERI[3].beklemeMs < KUSATMA_GECELERI[1].beklemeMs, '3. gec
       assert.ok(t?.insan && t?.taklit, `Eksik karaktere özel sınama tepkisi: ${kar}/${ch}`);
     }
   }
+
+  // 22. Gerçek Eşik Sınaması Video Paketi (8 WebM döngüsü) + belirsiz gizlilik koruması
+  const videoManifest = JSON.parse(fs.readFileSync(new URL('../assets/video/gece-kapisi/manifest.json', import.meta.url), 'utf8'));
+  assert.equal(videoManifest.dosyalar?.length, 8, 'Video paketinde 4 eşik × 2 mod = 8 WebM dosyası olmalı');
+  for (const d of videoManifest.dosyalar) {
+    const p = new URL(`../${d.yol}`, import.meta.url);
+    assert.ok(fs.existsSync(p) && fs.statSync(p).size > 5000, `Eksik veya bozuk video dosyası: ${d.yol}`);
+  }
+  const vizorKaynak = fs.readFileSync(new URL('../assets/tools/gece-kapisi-vizor.js', import.meta.url), 'utf8');
+  assert.ok(vizorKaynak.includes("mod === 'insan' || mod === 'taklit'"), 'Vizör videosu yalnız insan/taklit modunda oynatılmalı (belirsiz sızdırmamalı)');
+  assert.ok(vizorKaynak.includes('Kaynar Bakır Tas') && vizorKaynak.includes('Kurmalı Cep Saati'), 'Vizör kanal başlıkları yeni eşik sınamalarına güncel olmalı');
 }
 
 console.log('test-gece-kapisi-motor: OK (d100, 49/50, 1000 bonus/ceza, RNG, idempotent, 3 geçmiş, riskli tekrar, metanet, P3 8 karakter + tanıklık, P4 gerilim + öğrenen + geceler arası, P5 kaynak zinciri, Faz 1–4 interaktif + 3 gece + gizlilik koruması)');

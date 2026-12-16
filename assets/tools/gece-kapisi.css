@@ -915,14 +915,35 @@ html.az-hareket .gk-konusan-etiket::before { animation: none !important; }
   animation: gkKarartmaIn .22s ease both;
 }
 .gk-vizor-kap[hidden] { display: none; }
-.gk-vizor-kap canvas {
+.gk-vizor-kap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 46%, rgba(4,3,6,.82) 100%);
+  box-shadow: inset 0 0 28px rgba(0,0,0,.85);
+}
+.gk-vizor-kap canvas,
+.gk-vizor-video {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
+  background: #050507;
 }
+.gk-vizor-video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  filter: contrast(1.06) brightness(.94);
+}
+.gk-vizor-video[hidden],
+.gk-vizor-kap canvas[hidden] { display: none; }
 .gk-vizor-ust {
   position: absolute;
+  z-index: 3;
   top: 10px;
   left: 12px;
   right: 12px;
