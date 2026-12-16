@@ -91,10 +91,11 @@ const KANAL_BASLIK = {
   el: 'Eşik Sınaması · Kaynar Bakır Tas',
   nefes: 'Eşik Sınaması · Yarım Ağıt & Yankı',
   golge: 'Eşik Sınaması · Kandil & Ters Gölge',
+  ayna: 'Eşik Emaneti · Kırık Ayna',
 };
 
 const VIDEO_KOK = '../../../assets/video/gece-kapisi/';
-const VIDEO_KANALLAR = new Set(['el', 'goz', 'nefes', 'golge']);
+const VIDEO_KANALLAR = new Set(['el', 'goz', 'nefes', 'golge', 'ayna']);
 
 export function vizorDenetleyiciKur({ kapEl, canvasEl, videoEl, etiketEl, portreImgEl, azHareketFn }) {
   const vEl = videoEl || kapEl?.querySelector?.('#gk-vizor-video') || null;

@@ -404,16 +404,20 @@ assert.ok(KUSATMA_GECELERI[3].beklemeMs < KUSATMA_GECELERI[1].beklemeMs, '3. gec
     }
   }
 
-  // 22. Gerçek Eşik Sınaması Video Paketi (8 WebM döngüsü) + belirsiz gizlilik koruması
+  // 22. Gerçek Eşik Sınaması & Kırık Ayna Video Paketi (10 WebM döngüsü) + uncanny göz sprite bütünlüğü
   const videoManifest = JSON.parse(fs.readFileSync(new URL('../assets/video/gece-kapisi/manifest.json', import.meta.url), 'utf8'));
-  assert.equal(videoManifest.dosyalar?.length, 8, 'Video paketinde 4 eşik × 2 mod = 8 WebM dosyası olmalı');
+  assert.equal(videoManifest.dosyalar?.length, 10, 'Video paketinde 4 eşik + 1 kırık ayna × 2 mod = 10 WebM dosyası olmalı');
   for (const d of videoManifest.dosyalar) {
     const p = new URL(`../${d.yol}`, import.meta.url);
     assert.ok(fs.existsSync(p) && fs.statSync(p).size > 5000, `Eksik veya bozuk video dosyası: ${d.yol}`);
   }
+  for (const imgYol of ['img/sahne/gece-kapisi/goz-pencere.webp', 'img/sahne/gece-kapisi/goz-ifsa.webp']) {
+    const p = new URL(`../${imgYol}`, import.meta.url);
+    assert.ok(fs.existsSync(p) && fs.statSync(p).size > 500, `Eksik uncanny göz görseli: ${imgYol}`);
+  }
   const vizorKaynak = fs.readFileSync(new URL('../assets/tools/gece-kapisi-vizor.js', import.meta.url), 'utf8');
   assert.ok(vizorKaynak.includes("const videoMod = mod === 'taklit' ? 'taklit' : 'insan';"), 'Vizör videosu belirsiz modda taklit klibi sızdırmamalı (nötr insan + karartma)');
-  assert.ok(vizorKaynak.includes('Kaynar Bakır Tas') && vizorKaynak.includes('Kurmalı Cep Saati'), 'Vizör kanal başlıkları yeni eşik sınamalarına güncel olmalı');
+  assert.ok(vizorKaynak.includes('Kaynar Bakır Tas') && vizorKaynak.includes('Kurmalı Cep Saati') && vizorKaynak.includes('Kırık Ayna'), 'Vizör kanal başlıkları yeni eşik sınamalarına ve Kırık Ayna emanetine güncel olmalı');
   assert.equal(/neden_yalniz_kalma/.test(kaynak), false, 'Hancı girişinde tek kalınca ölme mekaniğini spoiler veren soru olmamalı');
 }
 

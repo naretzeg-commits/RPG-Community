@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "toplamBayt": 1956110,
+  "toplamBayt": 1981096,
   "dosyalar": [
     {
       "kanal": "el",
@@ -65,6 +65,22 @@
       "yol": "assets/video/gece-kapisi/golge_taklit.webm",
       "bayt": 247501,
       "lisans": "CC0 (Wikimedia Commons / White candle video)"
+    },
+    {
+      "kanal": "ayna",
+      "mod": "insan",
+      "ad": "Kırık Ayna",
+      "yol": "assets/video/gece-kapisi/ayna_insan.webm",
+      "bayt": 12624,
+      "lisans": "Custom rendered from licensed eye PBR texture (Demo_16_eye)"
+    },
+    {
+      "kanal": "ayna",
+      "mod": "taklit",
+      "ad": "Kırık Ayna",
+      "yol": "assets/video/gece-kapisi/ayna_taklit.webm",
+      "bayt": 12362,
+      "lisans": "Custom rendered from licensed eye PBR texture (Demo_16_eye)"
     }
   ]
 }

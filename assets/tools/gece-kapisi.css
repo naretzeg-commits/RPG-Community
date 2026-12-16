@@ -1410,18 +1410,20 @@ html.az-hareket .gk-kapsam[data-korku="3"] .gk-sol::after { animation: none !imp
   z-index: 5;
   pointer-events: none;
   opacity: 0;
-  transition: opacity .18s ease;
+  transition: opacity .24s ease;
   background:
-    radial-gradient(circle 6px at 41% 31%, rgba(246,250,255,.95) 0%, rgba(190,218,238,.42) 45%, transparent 72%),
-    radial-gradient(circle 6px at 59% 31%, rgba(246,250,255,.95) 0%, rgba(190,218,238,.42) 45%, transparent 72%);
+    url('../../img/sahne/gece-kapisi/goz-ifsa.webp') center 28% / 62% auto no-repeat;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 36% 22% at 50% 30%, #000 32%, transparent 78%);
+  mask-image: radial-gradient(ellipse 36% 22% at 50% 30%, #000 32%, transparent 78%);
 }
 .gk-portre-kap.gk-maske-dustu .gk-goz-parilti {
-  opacity: 1;
-  animation: gk-goz-titreme .28s ease-in-out infinite alternate;
+  opacity: .72;
+  animation: gk-goz-titreme .42s ease-in-out infinite alternate;
 }
 @keyframes gk-goz-titreme {
-  from { opacity: .78; transform: scale(1); }
-  to { opacity: 1; transform: scale(1.03); }
+  from { opacity: .48; transform: scale(1); }
+  to { opacity: .82; transform: scale(1.025); }
 }
 
 /* Pencereden geçen uzun ürpertici siluet */

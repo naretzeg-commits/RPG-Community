@@ -31,6 +31,25 @@ export function pencereMotoruKur({ sahneCanvas, buzCanvas, azHareketFn, temizlen
   let temizBildirildi = false;
   let siluetX = -120;
   let siluetAktif = false;
+  let hedefBakX = 0;
+  let hedefBakY = 0;
+  let anlikBakX = 0;
+  let anlikBakY = 0;
+  let gozAlfa = 0;
+
+  // Gerçek PBR göz dokusundan üretilmiş uncanny pencere gözü (sıfır WebGL, yalnız pencere açıkken)
+  const gozImg = typeof Image !== 'undefined' ? new Image() : null;
+  if (gozImg) {
+    gozImg.decoding = 'async';
+    gozImg.src = '../../../img/sahne/gece-kapisi/goz-pencere.webp';
+  }
+  const bakisGuncelle = (e) => {
+    const r = buzCanvas.getBoundingClientRect?.();
+    if (!r || !r.width || !r.height) return;
+    hedefBakX = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.54) * 2.2));
+    hedefBakY = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.44) * 2.2));
+  };
+  buzCanvas.addEventListener?.('pointermove', bakisGuncelle, { passive: true });
 
   // Kar taneleri
   const karlar = Array.from({ length: 78 }, () => ({
@@ -102,6 +121,8 @@ export function pencereMotoruKur({ sahneCanvas, buzCanvas, azHareketFn, temizlen
     bCtx.restore();
 
     silinenPuan += 1;
+    hedefBakX = Math.max(-1, Math.min(1, (normX - 0.54) * 2.2));
+    hedefBakY = Math.max(-1, Math.min(1, (normY - 0.44) * 2.2));
     if (!temizBildirildi && silinenPuan >= 10) {
       temizBildirildi = true;
       siluetAktif = true;
@@ -227,6 +248,42 @@ export function pencereMotoruKur({ sahneCanvas, buzCanvas, azHareketFn, temizlen
       if (siluetX > W + 70) siluetAktif = false;
     }
 
+    // 3b. Buz kazındığında karanlıktan fareyi/parmağı takip eden gerçekçi uncanny göz
+    const hedefGozAlfa = silinenPuan >= 6 ? Math.min(0.82, (silinenPuan - 5) * 0.11) : 0;
+    gozAlfa += (hedefGozAlfa - gozAlfa) * Math.min(1, dt * 2.4);
+    anlikBakX += (hedefBakX - anlikBakX) * Math.min(1, dt * 5.2);
+    anlikBakY += (hedefBakY - anlikBakY) * Math.min(1, dt * 5.2);
+    if (gozAlfa > 0.02 && gozImg?.complete && gozImg.naturalWidth > 0) {
+      const gx = W * 0.54;
+      const gy = H * 0.44;
+      const gw = 92;
+      // Seyrek, huzursuz edici göz kırpma (~7.5 sn'de bir)
+      const kirpFaz = t % 7.5;
+      const kirp = kirpFaz < 0.22 ? Math.sin((kirpFaz / 0.22) * Math.PI) : 0;
+      const gh = Math.max(1.5, 38 * (1 - kirp * 0.94));
+      sCtx.save();
+      sCtx.globalAlpha = gozAlfa * (0.86 + Math.sin(t * 1.1) * 0.1);
+      // Badem göz kapağı kesimi
+      sCtx.beginPath();
+      sCtx.moveTo(gx - gw * 0.5, gy);
+      sCtx.quadraticCurveTo(gx, gy - gh, gx + gw * 0.5, gy);
+      sCtx.quadraticCurveTo(gx, gy + gh, gx - gw * 0.5, gy);
+      sCtx.closePath();
+      sCtx.clip();
+      const cap = 104;
+      const ox = anlikBakX * 10;
+      const oy = anlikBakY * 6;
+      sCtx.drawImage(gozImg, gx - cap * 0.5 + ox, gy - cap * 0.5 + oy, cap, cap);
+      // Üst kapak ve kenar gölgesi (gece karanlığına yedir)
+      const lidG = sCtx.createRadialGradient(gx, gy, 10, gx, gy, gw * 0.55);
+      lidG.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      lidG.addColorStop(0.7, 'rgba(3, 5, 9, 0.48)');
+      lidG.addColorStop(1, 'rgba(3, 5, 9, 0.94)');
+      sCtx.fillStyle = lidG;
+      sCtx.fillRect(gx - gw * 0.6, gy - gh * 1.2, gw * 1.2, gh * 2.4);
+      sCtx.restore();
+    }
+
     // 4. Tipi kar taneleri (her 5 taneden biri yerçekimine aykırı YUKARI süzülür!)
     sCtx.fillStyle = 'rgba(218, 236, 238, 0.76)';
     karlar.forEach((k, idx) => {
@@ -275,6 +332,9 @@ export function pencereMotoruKur({ sahneCanvas, buzCanvas, azHareketFn, temizlen
       temizBildirildi = Boolean(zatenTemiz);
       siluetAktif = false;
       siluetX = -120;
+      gozAlfa = zatenTemiz ? 0.55 : 0;
+      hedefBakX = 0;
+      hedefBakY = 0;
       buzKatmaniCiz(zatenTemiz ? 0.25 : 1);
       sahneCiz(0.016);
     },

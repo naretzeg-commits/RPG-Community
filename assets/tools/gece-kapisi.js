@@ -35,8 +35,8 @@ import {
 } from './gece-kapisi-kadro.js?v=15';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=4';
-import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=6';
-import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=4';
+import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=7';
+import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=5';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
 import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=14';
 
@@ -2589,6 +2589,7 @@ function emanetBarCiz(vakit, goster) {
       } else if (e.id === 'ayna') {
         aynaCatlamaCal(belge.taklitMi, sesAcik);
         emanetSahneEfektiOynat('ayna', belge.taklitMi);
+        vizor.ac({ karakter: belge.karakter, kanal: 'ayna', mod: belge.taklitMi ? 'taklit' : 'insan' });
         if (belge.taklitMi) {
           if (sesAcik) ortamSessizlik(1100);
           portreMaskeDusur();
