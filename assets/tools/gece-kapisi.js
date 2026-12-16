@@ -4503,19 +4503,24 @@ async function nobetYukle() {
     }
 
     const bitti = !oyun.story.canContinue && oyun.story.currentChoices.length === 0;
+    const secimler = oyun.story.currentChoices.map((c) => ({ index: c.index, metin: c.text }));
+    const kapiSahnesiMi = Boolean(!bitti && secimler.find((c) => c.metin.includes('Sürgüyü çek')));
     const adim = {
-      satirlar: bitti ? [`Kayıtlı şafak sonucu yüklendi (${sonBaslik || 'Şafak'}).`] : ['Kaldığın nöbet kayıttan geri yüklendi.'],
+      satirlar: bitti
+        ? [`Kayıtlı şafak sonucu yüklendi (${sonBaslik || 'Şafak'}).`]
+        : (kapiSahnesiMi
+          ? ['Kaldığın kapıdan devam ediyorsun.']
+          : ['“Tipi yolu kesti. Odunluğa inip biraz çam getirmem lazım, kapı sende.”', '“Soracağın varsa şimdi sor. Hava daha da bozmadan gidip geleyim.”']),
       etiketler: [
         ...(bitti && sonBaslik ? [`SON:${sonBaslik}`] : []),
-        ...(belge && !bitti && aktifGecmis ? [`PORTRE:${KARAKTER_META[belge.karakter]?.portre || '68'}`] : ['PORTRE:85']),
+        ...(kapiSahnesiMi && belge ? [`PORTRE:${KARAKTER_META[belge.karakter]?.portre || '68'}`] : ['PORTRE:85']),
       ],
-      secimler: oyun.story.currentChoices.map((c) => ({ index: c.index, metin: c.text })),
+      secimler,
       bitti,
     };
     $('gk-baslik').textContent = bitti
       ? `Şafak Söküyor`
-      : (aktifGecmis && belge ? `${vakit}. Vakit — ${ilkKonusmaYapildiMi(vakit) ? belge.ad : 'Kapıdaki Yabancı'}` : 'Gece Kapısı · Giriş');
-    const kapiSahnesiMi = Boolean(!bitti && adim.secimler.find((c) => c.metin.includes('Sürgüyü çek')));
+      : (kapiSahnesiMi && belge ? `${vakit}. Vakit — ${ilkKonusmaYapildiMi(vakit) ? belge.ad : 'Kapıdaki Yabancı'}` : 'Gece Kapısı · Giriş');
     if (kapiSahnesiMi && belge) {
       kapidaTaklitVar = Boolean(belge.taklitMi);
       $('gk-delik-btn').hidden = false;
@@ -4565,7 +4570,7 @@ async function nobetYukle() {
     }
 
     cepDefterCiz();
-    await atmosferYenile(bitti ? 'safak' : (aktifGecmis ? 'kar' : 'mesale'));
+    await atmosferYenile(bitti ? 'safak' : (kapiSahnesiMi ? 'kar' : 'mesale'));
     return true;
   } catch {
     nobetTemizle();
