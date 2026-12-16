@@ -45,6 +45,15 @@ const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
 const SES_RENK = { 'ŞÜPHE': '#8aa4b8', 'İÇGÜDÜ': '#c26b5c', 'VİCDAN': '#8fa88b', 'ESKİ BİLGİ': '#c8a872' };
 const SES_PAN = { 'ŞÜPHE': -0.55, 'İÇGÜDÜ': 0.55, 'VİCDAN': -0.35, 'ESKİ BİLGİ': 0.35 };
 const SONLAR_DEPO = 'rpgcommunity-gece-kapisi-sonlar-v1';
+const ALBUM_DEPO = 'rpgcommunity-gece-kapisi-album-v1';
+const TUM_SONLAR_META = [
+  { ad: 'Geçidin Yeni Hancısı', ipucu: '2. veya 3. gecede gerçek hancıyı içeri alıp şafağa ulaş.' },
+  { ad: 'Şafak Tanığı', ipucu: 'İnsanları kurtarıp taklitçileri dışarıda tutarak şafağı gör.' },
+  { ad: 'Kanlı Eşik', ipucu: 'Silahlı bir yolcunun içerideki taklitçiyi durdurduğu geceyi yaşa.' },
+  { ad: 'Kör Yıldızın Uyanışı', ipucu: 'En az 2 derin kozmik iz (lore veya Deli Bekir vizyonu) toplayıp şafağa ulaş.' },
+  { ad: 'Boş Ocak', ipucu: 'Gece boyunca hiç kimseyi içeri almadan yalnız kalmayı dene.' },
+  { ad: 'İçerideki Ses', ipucu: 'Bir taklitçiyi içeri alıp sabaha kadar durduramadan nöbeti bitir.' },
+];
 const SON_GECE_DEPO = 'rpgcommunity-gece-kapisi-son-gece-v1';
 const REKOR_DEPO = 'rpgcommunity-gece-kapisi-rekor-v1';
 const NOBET_DEPO = 'rpgcommunity-gece-kapisi-nobet-v1';
@@ -462,6 +471,12 @@ function portreMaskeDusur(sureMs = 2600) {
   const kap = $('gk-portre-kap');
   if (!kap) return;
   kap.classList.add('gk-maske-dustu');
+  if (sol) {
+    sol.classList.remove('gk-film-yanik');
+    void sol.offsetWidth;
+    sol.classList.add('gk-film-yanik');
+    setTimeout(() => sol.classList.remove('gk-film-yanik'), 450);
+  }
   setTimeout(() => kap.classList.remove('gk-maske-dustu'), sureMs);
 }
 
@@ -1012,17 +1027,85 @@ function geceHafizaOku() {
   } catch { return null; }
 }
 
+function albumOku() {
+  try {
+    return JSON.parse(localStorage.getItem(ALBUM_DEPO) || '{}') || {};
+  } catch { return {}; }
+}
+
+function albumGuncelle(vars, basariliMi) {
+  if (!vars) return;
+  const alb = albumOku();
+  for (const z of aktifZiyaretciler()) {
+    const karId = geceDagilim?.vakitKarakter?.[z.vakit] || z.key;
+    const iceride = Boolean(vars[`${z.key}_iceride`]);
+    const taklit = Boolean(vars[`${z.key}_taklit`]);
+    const k = alb[karId] || { goruldu: 0, kurtarildi: 0, kandirdi: 0 };
+    k.goruldu += 1;
+    if (iceride && !taklit && basariliMi) k.kurtarildi += 1;
+    if (iceride && taklit) k.kandirdi += 1;
+    alb[karId] = k;
+  }
+  try { localStorage.setItem(ALBUM_DEPO, JSON.stringify(alb)); } catch {}
+}
+
+function albumCiz() {
+  const icerik = $('gk-album-icerik');
+  if (!icerik) return;
+  let acikSonlar = [];
+  try { acikSonlar = JSON.parse(localStorage.getItem(SONLAR_DEPO) || '[]'); } catch {}
+  const sonSet = new Set(acikSonlar);
+  const alb = albumOku();
+  const gorulenKar = Object.keys(KARAKTER_META).filter((k) => (alb[k]?.goruldu || 0) > 0).length;
+
+  const sonHtml = TUM_SONLAR_META.map((s) => {
+    const acik = sonSet.has(s.ad);
+    return `<div class="gk-album-son${acik ? '' : ' kilitli'}"><strong>${acik ? s.ad : '??? · Kilitli Son'}</strong><small>${acik ? 'Keşfedildi ✓' : s.ipucu}</small></div>`;
+  }).join('');
+
+  const karHtml = Object.entries(KARAKTER_META).map(([id, meta]) => {
+    const st = alb[id] || { goruldu: 0, kurtarildi: 0, kandirdi: 0 };
+    const acik = st.goruldu > 0;
+    const yol = portreYoluBul(id, 'normal');
+    return `<div class="gk-album-kar${acik ? '' : ' kilitli'}"><img src="${yol}" alt="${acik ? meta.ad : 'Bilinmeyen yolcu'}" loading="lazy"><div class="gk-album-kar-bilgi"><b>${acik ? meta.ad : '???'}</b>${acik ? `Görüldü: ${st.goruldu} · Kurtarıldı: ${st.kurtarildi}${st.kandirdi ? ` · Kandırdı: ${st.kandirdi}` : ''}` : 'Henüz kapına gelmedi.'}</div></div>`;
+  }).join('');
+
+  icerik.innerHTML =
+    `<div class="gk-album-bolum"><div class="gk-album-bas">Keşfedilen Sonlar (${sonSet.size} / ${TUM_SONLAR_META.length})</div><div class="gk-album-sonlar">${sonHtml}</div></div>` +
+    `<div class="gk-album-bolum"><div class="gk-album-bas">Karşılaşılan Yolcular (${gorulenKar} / ${Object.keys(KARAKTER_META).length})</div><div class="gk-album-kar-grid">${karHtml}</div></div>`;
+}
+
+function albumAcKapa(ac) {
+  const modal = $('gk-album-modal');
+  if (!modal) return;
+  const durum = typeof ac === 'boolean' ? ac : modal.hidden;
+  modal.hidden = !durum;
+  $('gk-album-btn')?.setAttribute('aria-expanded', durum ? 'true' : 'false');
+  if (durum) albumCiz();
+  zamanlayicilariSenkronla();
+}
+
 function geceHafizaKaydet(basariliMi = false) {
   const vars = oyun?.story?.variablesState;
   if (!vars || sonsuzDurum) return;
+  albumGuncelle(vars, basariliMi);
   const onceki = geceHafizaOku() || {};
   const kurtarilanlar = [];
+  const kurtarilanIdler = [];
+  const kovulanMasumIdler = [];
   let kapidaKalanMasum = null;
   for (const z of aktifZiyaretciler()) {
+    const karId = geceDagilim?.vakitKarakter?.[z.vakit] || z.key;
     const iceride = Boolean(vars[`${z.key}_iceride`]);
     const taklit = Boolean(vars[`${z.key}_taklit`]);
-    if (iceride && !taklit) kurtarilanlar.push(z.key);
-    if (!iceride && !taklit && !kapidaKalanMasum) kapidaKalanMasum = z.ad;
+    if (iceride && !taklit) {
+      kurtarilanlar.push(z.key);
+      kurtarilanIdler.push(karId);
+    }
+    if (!iceride && !taklit) {
+      kovulanMasumIdler.push(karId);
+      if (!kapidaKalanMasum) kapidaKalanMasum = z.ad;
+    }
   }
   const geceNo = geceDagilim?.geceNo || (geceDagilim?.ikinciGece ? 2 : 1);
   const tamamlananGeceler = basariliMi
@@ -1035,8 +1118,11 @@ function geceHafizaKaydet(basariliMi = false) {
   const toplamKurtarilan = Object.values(geceKurtarilan).reduce((t, n) => t + Number(n || 0), 0);
   try {
     localStorage.setItem(GECELER_DEPO, JSON.stringify({
-      surum: 2,
+      surum: 3,
       kurtarilanlar,
+      kurtarilanIdler,
+      kovulanMasumIdler,
+      sonYenilgi: !basariliMi,
       geceKurtarilan,
       kapidaKalanMasum,
       tamamlananGeceler,
@@ -1044,6 +1130,31 @@ function geceHafizaKaydet(basariliMi = false) {
       hanciSirriBulunan: [...hanciSirriBulunan],
     }));
   } catch {}
+}
+
+function geceYankisiUygula() {
+  const haf = geceHafizaOku();
+  if (!haf) return;
+  const kurt = new Set(haf.kurtarilanIdler || []);
+  const kov = new Set(haf.kovulanMasumIdler || []);
+  const yankilar = [];
+  if (kov.has('zubeyde')) {
+    yankilar.push('Önceki Geceden İz: Kapının eşiğine sıkışmış kırağılı bir şal parçası duruyor. Ebe Zübeyde sabaha çıkamamış.');
+  } else if (kurt.has('zubeyde')) {
+    mevcutMetanet = Math.min(95, mevcutMetanet + 3);
+    yankilar.push('Önceki Geceden İz: Ebe Zübeyde ocağın kenarına kuru adaçayı bırakmış (+3 Metanet).');
+  }
+  if (kurt.has('bekir')) {
+    kozmikIz += 1;
+    yankilar.push('Önceki Geceden İz: Deli Bekir masaya köşesiz, akla sığmayan bir şekil çizip bırakmış (+1 Kozmik İz).');
+  }
+  if (kurt.has('leyla')) {
+    yankilar.push('Önceki Geceden İz: Pencere pervazında kuru bir kızılcık dalı duruyor.');
+  }
+  if (haf.sonYenilgi) {
+    yankilar.push('Önceki Geceden İz: Kapının iç yüzünde tırnakla kazınmış taze bir çizik var: "YİNE AÇACAKSIN."');
+  }
+  for (const y of yankilar.slice(0, 2)) cepNotEkle(y);
 }
 
 function hanciSirriEkle(id) {
@@ -3337,11 +3448,11 @@ function sahneCiz(adim) {
         : `../../../img/sahne/konusma/${id}.webp`;
       const pKap = $('gk-portre-kap');
       pKap.classList.toggle('gk-cutout', cutoutVar);
-      pKap.classList.remove('gk-hotspots-acik', 'gk-yaklasma');
+      pKap.classList.remove('gk-hotspots-acik', 'gk-yaklasma', 'gk-portre-belir');
       pKap.hidden = false;
       void pKap.offsetWidth;
-      pKap.classList.add('gk-yaklasma');
-      setTimeout(() => pKap.classList.remove('gk-yaklasma'), 450);
+      pKap.classList.add('gk-yaklasma', 'gk-portre-belir');
+      setTimeout(() => pKap.classList.remove('gk-yaklasma', 'gk-portre-belir'), 580);
       odakSifirla();
     } else if (tag.startsWith('ATMOSFER:')) yeniAtmosfer = tag.slice(9).trim();
     else if (tag.startsWith('FOLEY:')) {
@@ -3608,6 +3719,27 @@ function sahneCiz(adim) {
     pngBtn.innerHTML = '<span>⤓</span><span>Şafak Mührünü İndir (PNG)</span>';
     pngBtn.onclick = () => sonMuhruIndir(sonBaslik);
     aksiyon.append(pngBtn);
+
+    const kopyaBtn = document.createElement('button');
+    kopyaBtn.type = 'button';
+    kopyaBtn.className = 'gk-sec';
+    kopyaBtn.innerHTML = '<span>⧉</span><span>Nöbet Raporunu Kopyala (Paylaş)</span>';
+    kopyaBtn.onclick = () => {
+      const geceNo = geceDagilim?.geceNo || 1;
+      const rapor = `GECE KAPISI · ${geceNo}. Gece Raporu\nSon: ${sonBaslik || 'Şafak'} (${kotuSonMu ? 'Yenilgi' : 'Zafer'})\nMetanet: ${mevcutMetanet} · Keşfedilen Sonlar: ${toplamSon} / 6\nhttps://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/`;
+      navigator.clipboard?.writeText(rapor).then(() => {
+        kopyaBtn.innerHTML = '<span>✓</span><span>Nöbet Raporu Panoya Kopyalandı</span>';
+        setTimeout(() => { kopyaBtn.innerHTML = '<span>⧉</span><span>Nöbet Raporunu Kopyala (Paylaş)</span>'; }, 2200);
+      }).catch(() => {});
+    };
+    aksiyon.append(kopyaBtn);
+
+    const albBtn = document.createElement('button');
+    albBtn.type = 'button';
+    albBtn.className = 'gk-sec';
+    albBtn.innerHTML = `<span>◈</span><span>Han Kayıt Albümü (${toplamSon} / 6 Son)</span>`;
+    albBtn.onclick = () => albumAcKapa(true);
+    aksiyon.append(albBtn);
     secEl.append(aksiyon);
   } else {
     defter.classList.remove('safak-mod');
@@ -3698,6 +3830,7 @@ async function baslat(geceParam = 1) {
     mevcutMetanet = Math.max(50, mevcutMetanet - kusatma.metanetYorgunluk);
   }
   cepNotEkle(`${kusatma.ad}: ${kusatma.pusula}`);
+  geceYankisiUygula();
   if (geceNo >= 2 && oncekiHafiza?.kurtarilanlar?.length) {
     cepNotEkle(`Önceki geceden sağ çıkanlar: ${oncekiHafiza.kurtarilanlar.length} yolcu.`);
   }
@@ -4255,6 +4388,8 @@ $('gk-cep-btn').addEventListener('click', () => cepAcKapa());
 $('gk-cep-kapat').addEventListener('click', () => cepAcKapa(false));
 $('gk-ocak-btn')?.addEventListener('click', () => ocakOdasiAcKapa());
 $('gk-ocak-kapat')?.addEventListener('click', () => ocakOdasiAcKapa(false));
+$('gk-album-btn')?.addEventListener('click', () => albumAcKapa());
+$('gk-album-kapat')?.addEventListener('click', () => albumAcKapa(false));
 $('gk-ocak-harla')?.addEventListener('click', () => {
   if (ocakHarlandi) return;
   ocakHarlandi = true;
@@ -4399,6 +4534,8 @@ document.addEventListener('keydown', (e) => {
     kibritCak();
   } else if (e.code === 'KeyD' && !e.ctrlKey && !e.metaKey && !e.altKey) {
     cepAcKapa();
+  } else if (e.key === 'Escape' && $('gk-album-modal') && !$('gk-album-modal').hidden) {
+    albumAcKapa(false);
   } else if (e.key === 'Escape' && $('gk-ocak-oda') && !$('gk-ocak-oda').hidden) {
     ocakOdasiAcKapa(false);
   } else if (e.key === 'Escape' && !$('gk-cep-panel').hidden) {

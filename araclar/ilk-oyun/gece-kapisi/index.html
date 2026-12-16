@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Martian+Mono:wght@400..500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/system.css">
 <link rel="stylesheet" href="../../../assets/tools/oyun-sinema.css?v=2">
-<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=63">
+<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=64">
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/">
 <link rel="manifest" href="../../../manifest.webmanifest">
@@ -41,6 +41,7 @@
       <span class="gk-diegetic" title="Metanet" aria-live="polite"><span id="gk-metanet">Metanet 65</span></span>
       <button type="button" class="gk-btn" id="gk-ocak-btn" hidden>Ocak Odası (0)</button>
       <button type="button" class="gk-btn" id="gk-cep-btn" aria-expanded="false">Defter<span class="gk-hud-etiket"> (D)</span></button>
+      <button type="button" class="gk-btn" id="gk-album-btn" aria-expanded="false" title="Keşfedilen sonlar ve karşılaşılan yolcular">Albüm</button>
       <button type="button" class="gk-btn" id="gk-ses" aria-pressed="true">Ses: Açık</button>
       <button type="button" class="gk-btn" id="gk-ses-paket" title="Gerçek CC0 korku ve dark-ambient ses paketi (4.2 MB, tarayıcı önbelleğine iner)">Atmosfer …</button>
       <button type="button" class="gk-btn" id="gk-bastan" title="Baştan başlat">Baştan</button>
@@ -194,6 +195,18 @@
       <div class="gk-ocak-diyalog" id="gk-ocak-diyalog" hidden aria-live="polite"></div>
     </div>
   </div>
+  <div class="gk-ocak-oda" id="gk-album-modal" hidden role="dialog" aria-label="Han Kayıt Albümü">
+    <div class="gk-ocak-oda-ic">
+      <div class="gk-ocak-oda-ust">
+        <div>
+          <span class="gk-ocak-oda-etiket">DAĞ GEÇİDİ HANI · KALICI ARŞİV</span>
+          <h2 class="gk-ocak-oda-bas">Han Kayıt Albümü</h2>
+        </div>
+        <button type="button" class="gk-btn" id="gk-album-kapat">Kapat ×</button>
+      </div>
+      <div id="gk-album-icerik"></div>
+    </div>
+  </div>
   <aside class="gk-cep-panel" id="gk-cep-panel" hidden aria-label="Hancı Cep Defteri">
     <div class="gk-cep-ust">
       <b>Hancı Cep Defteri</b>
@@ -208,6 +221,6 @@
     <div class="gk-cep-notlar" id="gk-cep-notlar"></div>
   </aside>
 </main>
-<script type="module" src="../../../assets/tools/gece-kapisi.js?v=95&amp;mobil=1"></script>
+<script type="module" src="../../../assets/tools/gece-kapisi.js?v=96&amp;mobil=1"></script>
 </body>
 </html>
