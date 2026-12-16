@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=19';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=20';
 import {
   GECMISLER,
   BECERI_ADLARI,
@@ -32,7 +32,7 @@ import {
   GECMIS_IZLERI,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=16';
+} from './gece-kapisi-kadro.js?v=17';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=4';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=8';
@@ -394,7 +394,7 @@ function portreYoluBul(karVeyaId, ifade = 'normal') {
     meta = Object.values(KARAKTER_META).find((m) => String(m.portre) === String(karVeyaId)) || null;
   }
   const ozel = meta?.ifadeler?.[ifade] || meta?.ifadeler?.normal;
-  if (ozel) return `../../../img/sahne/${ozel}.webp?v=18`;
+  if (ozel) return `../../../img/sahne/${ozel}.webp?v=19`;
   const id = meta?.portre || karVeyaId || '85';
   return `../../../img/sahne/konusma/${id}.webp`;
 }
@@ -413,7 +413,7 @@ function ifadeleriOnYukle(karId) {
   onYuklenenIfadeler.add(karId);
   for (const yol of Object.values(ifadeler)) {
     const img = new Image();
-    img.src = `../../../img/sahne/${yol}.webp?v=18`;
+    img.src = `../../../img/sahne/${yol}.webp?v=19`;
   }
 }
 
@@ -3625,7 +3625,7 @@ function havuzdanSec(anahtar, liste) {
 // Giriş replikleri insan ve taklitçi arasında ORTAKTIR — oyuncu giriş cümlesinden kimliği çözemez!
 const SONSUZ_GIRISLER = {
   selim:   ['"Kervan geçitte dağıldı, defter donmadan içeri girmem gerek!"', '"Ellerim tutmuyor, lonca kesem buz kesti — aç şu sürgüyü!"', '"Beni tanımadın mı? Kâtip Selim... Ayaz dinmiyor, içeri al!"', '"Kapının önünde dondum, bir köşede soluklanayım yeter."'],
-  zubeyde: ['"Evladım, üst yaylada doğumdan döndüm, dizlerim tutmuyor..."', '"Bir tas sıcak su yeter, karın içinde iki saat yürüdüm..."', '"Evladım, fırtınada yolumu şaşırdım, sürgüyü açar mısın?"', '"Kapının arkasında ışık gördüm, ne olur bu ayazda bırakma."'],
+  zubeyde: ['"Evladım, benden ürkme, miskin illeti bulaşmaz dokunmazsan — köşede otururum..."', '"İki kapıdan yüzüme bakıp kovdular, dizlerim tutmuyor artık..."', '"Sadece hastayım evladım, yaratık değilim... Bir köşede soluklanayım yeter."', '"Üst yayladan geldim, ayazda donacağım — sürgüyü açar mısın?"'],
   dervis:  ['"Gözüm görmez bekçi, tipi yolu sildi — bir köşede ısınayım."', '"Asam buza saplandı, elimi hissetmiyorum. Allah rızası için aç."', '"Ocağın kokusunu duydum bekçi, sabaha kadar eşikte bile otururum."', '"Fırtına dağı kapattı, tek sığınak bu han kaldı..."'],
   bekir:   ['"Aç! Külahım ıslanmadan aç, gökyüzü yine katlandı!"', '"Gölün altındaki nefes aldı duymadın mı?! Tuzun var mı, tuz?"', '"Bana deli diyorlar ama suratları çamurdan! Sürgüyü çek!"', '"Yedi köşeli bir şey karın altından baktı! İçeri al da kulağımı tıkayayım!"'],
   kenan:   ['"Beylik postası! Atım uçuruma kaydı, donuyorum!"', '"Mektup elimden düşmeden içeri almazsan işimiz biter!"', '"Yaralıyım, kolumu hissetmiyorum — sürgüyü aç!"', '"İki saattir tipide koşuyorum, sadece bir ateş başı yeter."'],
@@ -3911,7 +3911,8 @@ function sonsuzTurAc() {
   let kar = havuz[Math.floor(rngAkis.ziyaretci() * havuz.length)];
   if (kar === s.sonKar) kar = havuz[(havuz.indexOf(kar) + 1) % havuz.length];
   s.sonKar = kar;
-  s.taklit = rngAkis.ziyaretci() < 0.5;
+  // Ebe Zübeyde cüzzam (miskin illeti) yüzünden şüphe uyandırır ama HER ZAMAN masum insandır
+  s.taklit = kar === 'zubeyde' ? false : (rngAkis.ziyaretci() < 0.5);
   const meta = KARAKTER_META[kar];
   const belge = GECE_KAPISI_BELGELER[kar];
 

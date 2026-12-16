@@ -65,7 +65,7 @@ export function rastgeleGeceSec(indeks, ikinciGece = false, yanilticiIdx = null,
   const i = typeof indeks === 'number'
     ? ((indeks % GECE_KOMBINASYONLARI.length) + GECE_KOMBINASYONLARI.length) % GECE_KOMBINASYONLARI.length
     : Math.floor(Math.random() * GECE_KOMBINASYONLARI.length);
-  const [selim, zubeyde, bekir, yusuf] = GECE_KOMBINASYONLARI[i];
+  const [selimHam, zubeydeHam, bekir, yusuf] = GECE_KOMBINASYONLARI[i];
   const yi = typeof yanilticiIdx === 'number'
     ? ((yanilticiIdx % YANILTICI_ISARETLER.length) + YANILTICI_ISARETLER.length) % YANILTICI_ISARETLER.length
     : Math.floor(Math.random() * YANILTICI_ISARETLER.length);
@@ -75,6 +75,10 @@ export function rastgeleGeceSec(indeks, ikinciGece = false, yanilticiIdx = null,
   const kapi2 = sec('zubeyde', 'dervis', kadro?.kapi2);
   const kapi3 = sec('bekir', 'kenan', kadro?.kapi3);
   const kapi4 = sec('yusuf', 'leyla', kadro?.kapi4);
+
+  // Ebe Zübeyde cüzzam (miskin illeti) hastasıdır; görünüşü oyuncuyu şüphelendirir ama HER ZAMAN masum insandır.
+  const zubeyde = kapi2 === 'zubeyde' ? false : zubeydeHam;
+  const selim = (!selimHam && !zubeyde && !bekir && !yusuf) ? true : selimHam;
 
   return {
     indeks: i,
@@ -264,9 +268,9 @@ Kapıya üç kez sertçe vuruldu. Aralıkta nefesi kesilmiş, kaşları buz tutm
 - else:
   #PORTRE:15
   #BASLIK:2. Vakit · Ayaz — Kapıdaki Yabancı
-  Bir saat kadar sonra kapı vurulmadı, yavaşça tırmalandı. Şalına sarınmış yaşlıca bir kadın.
-  "Evladım, üst yaylada doğum vardı, iki saattir karda yürüyorum. Dizlerim tutmuyor artık, bir tas sıcak suyun var mı?"
-  #SES:İÇGÜDÜ [Başarısız]: Ne kadar sakin ve anaç bir ses. Böyle bir gecede bir ebeyi dışarıda bırakmak delilik olur.
+  Bir saat kadar sonra kapı yavaşça tırmalandı. Şalına sarınmış yaşlıca bir kadın; burnunun üstünde koyu lekeler, parmaklarında kirli bez sargılar var.
+  "Evladım... Benden ürkme, miskin illeti bulaşmaz bana dokunmazsan. İki saattir karda yürüyorum, hiçbir kapı açmadı. Bir köşede soluklanabilir miyim?"
+  #SES:İÇGÜDÜ [Başarısız]: Yüzü bozulmuş, elleri sarılı. Bu gecede böyle birini içeri almak delilik olur.
 }
 -> kapi_2_secim
 
@@ -1033,7 +1037,7 @@ export const GECE_KAPISI_CAPRAZ = {
 
 export const GECE_KAPISI_BEKLEME = {
   selim:   { insan: 'Selim soğuktan kesik kesik öksürdü, avucuyla tahtayı tekrar dövdü: "Donuyorum, parmaklarım koptu! Aç artık!"', taklit: 'On sekiz saniyedir tek kelime etmedi. Bu ayazda ne titredi, ne öksürdü — sadece aralığa sabitçe bakıyor.' },
-  zubeyde: { insan: 'Zübeyde şalına daha sıkı sarınıp titreyerek öksürdü: "Evladım, dizlerim tutmuyor artık..."', taklit: 'Fırtına yüzüne vuruyor ama şalının ucu bile kıpırdamadı. Sabırsızlanmıyor — sanki soğuğu hiç hissetmiyor.' },
+  zubeyde: { insan: 'Zübeyde şalını yüzüne çekip titreyerek öksürdü: "Evladım, köşede tek başıma otururum, kimseye yaklaşmam..."', taklit: 'Zübeyde şalını yüzüne çekip titreyerek öksürdü: "Evladım, köşede tek başıma otururum, kimseye yaklaşmam..."' },
   dervis:  { insan: 'Derviş soğuktan titreyerek asasını tahtaya vurdu: "Bekçi, elim dondu, duyuyor musun?"', taklit: 'Saniyelerdir kıpırdamadan duruyor; kar omuzlarında birikiyor ama tek bir kez bile ürpermedi.' },
   bekir:   { insan: 'Bekir külahını iki eliyle kafasına bastırıp kıkırdadı, sonra aniden titredi: "Gölün altında çan çalıyor, aç artık!"', taklit: 'Az önce çılgınca bağırıyordu ama saniyelerdir taş gibi suskun, tek bir kası bile kıpırdamadan aralığa bakıyor.' },
   kenan:   { insan: 'Kenan yaralı kolunu tutup inledi: "Kanım akıyor, aç artık şu kapıyı!"', taklit: 'Yaralı olduğunu söyledi ama tek bir kez bile inlemedi ya da kolunu tutmadı.' },
