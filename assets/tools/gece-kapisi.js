@@ -23,6 +23,7 @@ import {
 import {
   KADRO_P3,
   KARAKTER_SOHBET,
+  KARAKTER_SINAMA_TEPKI,
   OCAK_SOHBET,
   HAN_KAYIT_DEFTERI,
   KUSATMA_GECELERI,
@@ -31,7 +32,7 @@ import {
   GECMIS_IZLERI,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=14';
+} from './gece-kapisi-kadro.js?v=15';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=4';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=4';
@@ -139,6 +140,16 @@ const ESIK_SINAMALARI = {
     basarisiz: 'Rüzgâr fitili az daha söndürüyordu, gölgeyi seçemedin.',
   },
 };
+
+function sinamaMetniAl(karakter, kanal, { taklitMi = false, yanilticiMi = false } = {}) {
+  const sinama = ESIK_SINAMALARI[kanal];
+  if (!sinama) return '';
+  if (yanilticiMi) return sinama.yaniltici;
+  const ozel = KARAKTER_SINAMA_TEPKI[karakter]?.[kanal];
+  if (ozel) return taklitMi ? ozel.taklit : ozel.insan;
+  return taklitMi ? sinama.taklit : sinama.insan;
+}
+const ocakKonusulanlar = new Set();
 
 const PENCERE_GOZLEMLERI = [
   'Dağ sırtının gerisinde hiçbir haritada olmayan kara, açısız bir kule yükseliyor. Kar tanelerinin bir kısmı göğe doğru süzülüyor.',
@@ -1561,7 +1572,7 @@ function riskSonucunuUygula(kayit, secilen) {
     const yanilticiMi = Boolean(secilen.yanilticiMi);
     if (!metin && ESIK_SINAMALARI[secilen.eylem]) {
       const s = ESIK_SINAMALARI[secilen.eylem];
-      metin = yanilticiMi ? s.yaniltici : (secilen.taklitMi ? s.taklit : s.insan);
+      metin = sinamaMetniAl(secilen.karakter, secilen.eylem, { taklitMi: secilen.taklitMi, yanilticiMi });
       notMetin = `${s.ad}: ${metin.slice(0, 90)}`;
     } else if (!metin && secilen.vakit === 1 && secilen.karakter === 'selim' && SELIM_P1_SAHNE.kanallar[secilen.eylem]) {
       const dal = secilen.taklitMi ? SELIM_P1_SAHNE.kanallar[secilen.eylem].taklit : SELIM_P1_SAHNE.kanallar[secilen.eylem].insan;
@@ -1690,10 +1701,11 @@ function sohbetAlaniCiz(vakit, goster) {
     return;
   }
 
-  // Aşamalı RPG diyaloğu: anket listesi yerine önce tek giriş sorusu, sonra cevaba göre dallanan takip seçenekleri
+  // Dallanan 2 katmanlı RPG diyaloğu: önce tanışma (Q1), sonra takip soruları (Q2-Q3), ardından derin insani/lore sorusu (derin: true)
+  const takipSoruldu = sorular.slice(1).some((s) => !s.derin && sorulmusSohbetler.has(`${vakit}:${s.id}`));
   const gorunenler = !ilkSoruldu
     ? [sorular[0]]
-    : sorular.slice(1).filter((s) => !sorulmusSohbetler.has(`${vakit}:${s.id}`));
+    : sorular.slice(1).filter((s) => !sorulmusSohbetler.has(`${vakit}:${s.id}`) && (!s.derin || takipSoruldu));
 
   for (const s of gorunenler) {
     const anahtar = `${vakit}:${s.id}`;
@@ -2006,7 +2018,7 @@ function inkIncelemeCalistir(secim) {
   const sinama = ESIK_SINAMALARI[kanal];
   const kisaAd = sinama ? sinama.ad : secim.metin.replace(/\s*\(\d+ Dikkat\)$/, '');
   const basariInkMetni = sinama
-    ? (yanilticiEslesiyor ? sinama.yaniltici : (belge?.taklitMi ? sinama.taklit : sinama.insan))
+    ? sinamaMetniAl(karakter, kanal, { taklitMi: Boolean(belge?.taklitMi), yanilticiMi: yanilticiEslesiyor })
     : (adim.satirlar[0] || '');
 
   // Animasyondan önce tek kayıt halinde yaz (sayfa yenilemede ikinci bedel kesilmez).
@@ -2037,7 +2049,7 @@ function inkIncelemeCalistir(secim) {
     const sinamaVeri = ESIK_SINAMALARI[kanal];
     if (sinamaVeri) {
       const metin = z.basarili
-        ? (yanilticiEslesiyor ? sinamaVeri.yaniltici : (belge?.taklitMi ? sinamaVeri.taklit : sinamaVeri.insan))
+        ? sinamaMetniAl(karakter, kanal, { taklitMi: Boolean(belge?.taklitMi), yanilticiMi: yanilticiEslesiyor })
         : sinamaVeri.basarisiz;
       const p = document.createElement('p');
       turEl.append(p);
@@ -2287,10 +2299,14 @@ function ocakOdasiCiz(mesajHtml = '') {
       const konusBtn = document.createElement('button');
       konusBtn.type = 'button';
       konusBtn.className = 'gk-ocak-konus-btn';
-      konusBtn.textContent = 'Konuş';
+      konusBtn.textContent = ocakKonusulanlar.has(karId) ? 'Tekrar Konuş' : 'Konuş';
       konusBtn.onclick = () => {
         foleyCal('secim', sesAcik, '../../../');
-        const anaSoz = taklit ? sohbet.taklitSoz : sohbet.insanSoz;
+        const ikinciMi = ocakKonusulanlar.has(karId);
+        ocakKonusulanlar.add(karId);
+        const anaSoz = ikinciMi
+          ? (taklit ? (sohbet.taklitSoz2 || sohbet.taklitSoz) : (sohbet.insanSoz2 || sohbet.insanSoz))
+          : (taklit ? sohbet.taklitSoz : sohbet.insanSoz);
         const paranoya = iceridekiler.length >= 2 ? `<p style="margin:0;color:#e6c9b8;font-style:italic;">${sohbet.suclama}</p>` : '';
         miriltiKonus(karId, anaSoz, sesAcik, false);
         ocakOdasiCiz(`<b>${z.ad}</b><div>${anaSoz}</div>${paranoya}`);
@@ -3529,6 +3545,7 @@ async function baslat(geceParam = 1) {
   sorulmusEslesmeler.clear();
   sorulmusSohbetler.clear();
   sorulmusHanciGiris.clear();
+  ocakKonusulanlar.clear();
   metanetOlaylari.clear();
   uygulananBaglar.clear();
   hanciSirriBulunan.clear();
@@ -3760,7 +3777,7 @@ function sonsuzIncele(id, metin) {
   const kisaAd = sinama ? sinama.ad : metin.replace(/\s*\(\d+ Dikkat\)$/, '');
   const uyarlamaYaniltici = Boolean(s.uyarlananKanal && s.uyarlananKanal === id);
   const basariAday = sinama
-    ? (uyarlamaYaniltici ? sinama.yaniltici : (s.taklit ? sinama.taklit : sinama.insan))
+    ? sinamaMetniAl(s.sonKar || 'selim', id, { taklitMi: s.taklit, yanilticiMi: uyarlamaYaniltici })
     : (uyarlamaYaniltici
       ? 'Karşındaki bu belirtiyi şaşırtıcı biçimde iyi gizliyor — tek başına bu işaretten emin olamıyorsun, başka bir kanıtla doğrula.'
       : havuzdanSec(
@@ -4028,6 +4045,7 @@ async function sonsuzModBaslat() {
   sorulmusEslesmeler.clear();
   sorulmusSohbetler.clear();
   sorulmusHanciGiris.clear();
+  ocakKonusulanlar.clear();
   metanetOlaylari.clear();
   uygulananBaglar.clear();
   hanciSirriBulunan.clear();
@@ -4375,6 +4393,7 @@ async function nobetYukle() {
     for (const x of (veri.sorulmusEslesmeler || [])) sorulmusEslesmeler.add(x);
     sorulmusSohbetler.clear();
   sorulmusHanciGiris.clear();
+  ocakKonusulanlar.clear();
     for (const x of (veri.sorulmusSohbetler || [])) sorulmusSohbetler.add(x);
     metanetOlaylari.clear();
     for (const x of (veri.metanetOlaylari || [])) metanetOlaylari.add(x);
@@ -4528,7 +4547,7 @@ async function nobetYukle() {
         const sinama = bz.kanal ? ESIK_SINAMALARI[bz.kanal] : null;
         const yaniltici = Boolean(bz.yanilticiEslesiyor || bz.yanilticiMi);
         const basariMetni = sinama
-          ? (yaniltici ? sinama.yaniltici : (bz.taklitMi ? sinama.taklit : sinama.insan))
+          ? sinamaMetniAl(bz.karakter, bz.kanal, { taklitMi: Boolean(bz.taklitMi), yanilticiMi: yaniltici })
           : (bz.inkSatirlar?.[0] || '');
         riskTeklifiKontrolEt({
           kayit: bz.kayit,

@@ -227,12 +227,12 @@ for (const k of tumKar) {
   assert.ok(m.ucretsizAyrinti && m.iddia && m.insanSirri && m.taklitKusuru, `Eksik P3 alanları: ${k}`);
   assert.ok(m.sabahAciklama?.insan && m.sabahAciklama?.taklit, `Eksik sabah açıklaması: ${k}`);
   assert.ok(m.eslesme?.bagId && m.eslesme?.soru && m.eslesme?.insanCevap && m.eslesme?.taklitCevap, `Eksik eşleştirme: ${k}`);
-  assert.equal(KARAKTER_SOHBET[k]?.length, 3, `Eksik sohbet soruları: ${k}`);
+  assert.ok(KARAKTER_SOHBET[k]?.length >= 4, `Eksik dallanan sohbet soruları: ${k}`);
   for (const s of KARAKTER_SOHBET[k]) {
     assert.ok(s.id && s.soru && s.insan && s.taklit, `Eksik sohbet içeriği: ${k}/${s.id}`);
   }
   const oc = OCAK_SOHBET[k];
-  assert.ok(oc && oc.oturus && oc.insanSoz && oc.taklitSoz && oc.suclama && oc.insanKov && oc.taklitKov, `Eksik Ocak Odası verisi: ${k}`);
+  assert.ok(oc && oc.oturus && oc.insanSoz && oc.insanSoz2 && oc.taklitSoz && oc.taklitSoz2 && oc.suclama && oc.insanKov && oc.taklitKov, `Eksik Ocak Odası verisi: ${k}`);
   for (const y of YANILTICI_ISARETLER) {
     const saglamYollar = m.kanitYollari.filter((yol) => yol !== y.id);
     assert.ok(saglamYollar.length >= 2, `${k} (${y.id}) için en az 2 bağımsız kanıt yolu olmalı`);
@@ -397,6 +397,12 @@ assert.ok(KUSATMA_GECELERI[3].beklemeMs < KUSATMA_GECELERI[1].beklemeMs, '3. gec
   assert.equal(/bilincaltiFlashOynat|talimatKartiGoster|EŞİK SENDROMU/.test(kaynak), false, 'Ucuz korku gimmickleri (bilinçaltı flash, bozulan talimatname, Eşik Sendromu banner) olmamalı');
   assert.equal(/kuru yaprak/i.test(fs.readFileSync(new URL('../assets/tools/gece-kapisi-kadro.js', import.meta.url), 'utf8')), false, 'Var olmayan kuru yaprak ipucu olmamalı');
   assert.equal(/Kör biri bunu yazamaz!/.test(fs.readFileSync(new URL('../assets/tools/gece-kapisi-ink.js', import.meta.url), 'utf8')), false, 'Dördüncü duvar parantez notu olmamalı');
+  for (const kar of Object.keys(KADRO_P3)) {
+    for (const ch of ['el', 'goz', 'nefes', 'golge']) {
+      const t = kadroMod.KARAKTER_SINAMA_TEPKI[kar]?.[ch];
+      assert.ok(t?.insan && t?.taklit, `Eksik karaktere özel sınama tepkisi: ${kar}/${ch}`);
+    }
+  }
 }
 
 console.log('test-gece-kapisi-motor: OK (d100, 49/50, 1000 bonus/ceza, RNG, idempotent, 3 geçmiş, riskli tekrar, metanet, P3 8 karakter + tanıklık, P4 gerilim + öğrenen + geceler arası, P5 kaynak zinciri, Faz 1–4 interaktif + 3 gece + gizlilik koruması)');
