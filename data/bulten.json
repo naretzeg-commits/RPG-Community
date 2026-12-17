@@ -1,8 +1,47 @@
 {
-  "guncelleme": "2026-12-16T20:31:00.909Z",
+  "guncelleme": "2026-12-17T03:44:31.324Z",
   "haberler": [
     {
+      "id": "merlinin-kazani-1",
+      "baslik": "The Game Awards 2026 Exodus'a Yaradı",
+      "ozet": "Exodus'un Game Awards 2026 fragmanı, Mass Effect sevenlerin ilgisini çekmeyi başardı. Geliştirici ekip de oyunla ilgili merak edilen yeni bilgileri paylaştı.",
+      "url": "https://www.merlininkazani.com/the-game-awards-2026-exodus-a-yaradi-haber-265136",
+      "gorsel": "https://www.merlininkazani.com/social-image/article/265136.jpg",
+      "tarih": "2026-12-17T03:32:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "fantastik-canavarlar-1",
+      "baslik": "Harry Potter Hayranlarından Dikkat Çeken Teori: Ron Weasley Aslında Görücü Olabilir mi?",
+      "ozet": "Harry Potter kitaplarını yeniden okuyan hayranlar, Ron Weasley'nin geleceği tahmin edebildiğini düşündüren ve yıllardır gözden kaçan ayrıntıları ortaya çıkardı. The post Harry Potter Hayranlarından Dikkat Çeke…",
+      "url": "https://fantastikcanavarlar.com/teoriler/ron-weasley-gorucu-olabilir-mi/",
+      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2025/11/Shirley-Henderson-Mizmiz-Myrtle-Rol-650x366.jpeg",
+      "tarih": "2026-12-17T02:33:04.000Z",
+      "kaynak": "Fantastik Canavarlar",
+      "kaynakId": "fantastik-canavarlar",
+      "kaynakUrl": "https://fantastikcanavarlar.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
       "id": "kayip-rihtim-1",
+      "baslik": "Kayıp Balık Nemo Aslında Çok Daha Trajik Bir Hikâye Anlatıyor Olabilir",
+      "ozet": "Pixar’ın 2003 yılında izleyiciyle buluşturduğu Kayıp Balık Nemo (Finding Nemo), küçük bir palyaço balığı olan Nemo’nun ve onu bulmak için okyanuslara açılan babası Marlin’in hikâyesini anlatıyor. Büyük Set Res…",
+      "url": "https://kayiprihtim.com/haber/kayip-balik-nemo-teorisi/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Kayip-Balik-Nemo-Teorisi-Nemo-Aslinda-Hic-Var-Olmadi.jpg",
+      "tarih": "2026-12-16T22:06:18.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-2",
       "baslik": "Çağdaş Korkunun Yükselen İsmi, Kült Bilimkurgu Serisinin Yeni Filmini Yönetebilir",
       "ozet": "Evil Dead Burn’ün yönetmeni Sébastien Vaniček Alien serisi için yeni bir film geliştiriyor. Deadline’ın haberine göre proje, Obscura çalışma adıyla geliştiriliyor. 20th Century Studios’tan projeye veya Vaniček…",
       "url": "https://kayiprihtim.com/haber/sebastien-vanicek-alien-yonetmen/",
@@ -28,7 +67,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-2",
+      "id": "kayip-rihtim-3",
       "baslik": "1,8 Milyon Satan Manga Animeye Uyarlanıyor: İşte İlk Fragman",
       "ozet": "2027 anime sezonunun dikkat çeken yeni yapımlarından Hirayasumi için beklenen haber geldi. Keigo Shinzo’nun ödüllü manga serisinden uyarlanan anime, yayınlanan yeni fragmanıyla birlikte hem Netflix’teki yayın…",
       "url": "https://kayiprihtim.com/haber/hirayasumi-animesi-ilk-fragman-netflix/",
@@ -54,7 +93,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-1",
+      "id": "merlinin-kazani-2",
       "baslik": "Yeni Armored Core Duyurusuyla Amored Core 6 Oyuncu Sayısı Uçtu",
       "ozet": "The Game Awards şovunda duyurulan Amored Core: Prisoner's Vigil'in etkisiyle Amored Core 6 oyuncu sayısı büyük bir sıçrayış yaşandı. İndirimin de etkisi oldu.",
       "url": "https://www.merlininkazani.com/yeni-armored-core-duyurusuyla-amored-core-6-oyuncu-sayisi-uctu-haber-265122",
@@ -93,7 +132,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-1",
+      "id": "fantastik-canavarlar-2",
       "baslik": "Harry Potter’ın Yeni Dumbledore’undan Kalp Kıran Açıklama: “Gerekirse…”",
       "ozet": "HBO’nun yeni Harry Potter dizisinde Dumbledore’u oynayan 81 yaşındaki John Lithgow, gerekirse rolü başka bir oyuncunun devralabileceğini dile getirdi. The post Harry Potter’ın Yeni Dumbledore’undan Kalp Kıran…",
       "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizi-dumbledore-aciklama/",
@@ -106,7 +145,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-3",
+      "id": "kayip-rihtim-4",
       "baslik": "91 Puanlı Gerilim Dizisi Listelerde En Büyük Rakibini Geride Bıraktı",
       "ozet": "Chris Pratt’in başrolünde yer aldığı aksiyon ve gerilim dizisi The Terminal List, 14 Aralık itibarıyla Prime Video’nun ABD dizi sıralamasında beşincilikten dördüncülüğe yükseldi. Önceki dört günü beşinci sırad…",
       "url": "https://kayiprihtim.com/haber/the-terminal-list-2-sezon-reacher-rekabeti/",
@@ -119,7 +158,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-4",
+      "id": "kayip-rihtim-5",
       "baslik": "80’lerin Kült Distopik Bilimkurgu Çizgi Romanı Film Oldu: İşte Yeni Fragman",
       "ozet": "Moon, Source Code ve Warcraft filmlerinin yönetmeni Duncan Jones’un yeni animasyonu Rogue Trooper için fragman yayınlandı. Britanya merkezli 2000 AD’nin aynı adlı çizgi romanından uyarlanan bilimkurgu filmi, b…",
       "url": "https://kayiprihtim.com/haber/rogue-trooper-yeni-fragman/",
@@ -145,19 +184,6 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-5",
-      "baslik": "Marvel’ın Büyük Buluşmasına Eleştirmenlerden Soğuk Duş: Serinin En Düşük Puanını Aldı",
-      "ozet": "Avengers: Doomsday, Avengers filmleri arasında şimdiye kadarki en düşük eleştirmen puanıyla başlangıç açılış yaptı. Marvel Studios’un büyük beklentilerle karşılanan yeni filmi Avengers: Doomsday, Rotten Tomato…",
-      "url": "https://kayiprihtim.com/haber/avengers-doomsday-puanlari/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Avengers-Doomsday-Film-Puanlari.jpeg",
-      "tarih": "2026-12-16T06:42:12.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
       "id": "geekyapar-1",
       "baslik": "The Walking Dead: Dead City 4. sezonla dönmeyecek: AMC, Tokyo’da geçen iki sezonluk bir Walking Dead animesi sipariş etti",
       "ozet": "AMC Studios Başkanı Dan McDermott, The Walking Dead: Dead City'nin dördüncü sezonla dönmeyeceğini, Tokyo'da geçen iki sezonluk bir animenin ise Japonya'da yapıldığını söyledi. Yazının tamamı Geekyapar! sitesin…",
@@ -171,7 +197,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-2",
+      "id": "merlinin-kazani-3",
       "baslik": "Tainted Grail: A King Foretold ile Avalon'a Son Kez Dönüyoruz",
       "ozet": "Tainted Grail: A King Foretold geliyor. Questline, sevilen karanlık fantastik seriye veda etmeden önce oyunculara uzun soluklu bir macera daha yaşatmak istiyor.",
       "url": "https://www.merlininkazani.com/tainted-grail-a-king-foretold-ile-avalon-a-son-kez-donuyoruz-haber-265118",
@@ -184,25 +210,12 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-3",
+      "id": "merlinin-kazani-4",
       "baslik": "Bazı Eleştirmenlere Göre Avengers Doomsday Marvel'ın En Kötüsü",
       "ozet": "Marvel'ın büyük bütçeli filmi Avengers Doomsday, vizyon öncesinde eleştirmenlerin karşısına çıktı. İlk yorumlar, sinemaseverler arasında tartışmalar başlattı.",
       "url": "https://www.merlininkazani.com/bazi-elestirmenlere-gore-avengers-doomsday-marvel-in-en-kotusu-sinema-265117",
       "gorsel": "https://www.merlininkazani.com/social-image/article/265117.jpg",
       "tarih": "2026-12-16T04:49:00.000Z",
-      "kaynak": "Merlin'in Kazanı",
-      "kaynakId": "merlinin-kazani",
-      "kaynakUrl": "https://www.merlininkazani.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "merlinin-kazani-4",
-      "baslik": "The Elder Scrolls Online'ın 2027 Planları Açıklandı",
-      "ozet": "The Elder Scrolls Online ekibi, 2027 yılına ilişkin planlarını paylaştı. Bethesda, oyuncuların uzun süredir beklediği değişiklikler hakkında bilgiler verdi.",
-      "url": "https://www.merlininkazani.com/the-elder-scrolls-online-in-2027-planlari-aciklandi-haber-265115",
-      "gorsel": "https://www.merlininkazani.com/social-image/article/265115.jpg",
-      "tarih": "2026-12-16T04:07:00.000Z",
       "kaynak": "Merlin'in Kazanı",
       "kaynakId": "merlinin-kazani",
       "kaynakUrl": "https://www.merlininkazani.com/",
@@ -236,7 +249,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-2",
+      "id": "fantastik-canavarlar-3",
       "baslik": "Harry Potter Dizisinin Görüntü Yönetmeni Setin Ölçeğini Anlattı: “Bu Kadar Büyük Bir Şey Görmedim”",
       "ozet": "Harry Potter dizisinin görüntü yönetmeni Adriano Goldman, Hogwarts’ta gerçek alevlerle kurulan ışığı ve Quidditch sahnelerinin nasıl çekildiğini anlattı. The post Harry Potter Dizisinin Görüntü Yönetmeni Setin…",
       "url": "https://fantastikcanavarlar.com/haberler/harry-potter-hogwarts-isiklari/",
@@ -249,25 +262,12 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-3",
+      "id": "fantastik-canavarlar-4",
       "baslik": "Harry Potter Dizisinin Yaratıcısı Çapulcular’a Odaklanan Bir Spin-off Dizisine Açık",
       "ozet": "Harry Potter dizisinin başındaki Francesca Gardiner, Harry’nin babası James ve arkadaşlarının Hogwarts yıllarını anlatan bir spin-off çekmek istediğini söyledi. The post Harry Potter Dizisinin Yaratıcısı Çapul…",
       "url": "https://fantastikcanavarlar.com/haberler/francesca-gardiner-capulcular/",
       "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/12/Capulcular-Dizisi-Francesca-Gardiner-Aciklama-650x366.jpeg",
       "tarih": "2026-12-14T22:23:34.000Z",
-      "kaynak": "Fantastik Canavarlar",
-      "kaynakId": "fantastik-canavarlar",
-      "kaynakUrl": "https://fantastikcanavarlar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "fantastik-canavarlar-4",
-      "baslik": "Yeni Harry Potter Tanıtımında Gözler Hogwarts’ta: İkonik Şatonun Dış Cephesi Göründü",
-      "ozet": "Yeni Harry Potter dizisinden yayınlanan tanıtım, serinin merkezindeki büyücülük okuluna ev sahipliği yapan Hogwarts Şatosu’nu geniş açıdan gösteriyor. The post Yeni Harry Potter Tanıtımında Gözler Hogwarts’ta:…",
-      "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizisi-hogwarts-sato/",
-      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/12/Harry-Potter-Dizi-Hogwarts-Satosu-Gorunum-650x366.jpeg",
-      "tarih": "2026-12-14T01:43:39.000Z",
       "kaynak": "Fantastik Canavarlar",
       "kaynakId": "fantastik-canavarlar",
       "kaynakUrl": "https://fantastikcanavarlar.com/",
@@ -303,6 +303,28 @@
   ],
   "videolar": [
     {
+      "id": "PcKgygg8DVo",
+      "baslik": "Warhammer Tales of the Border Princes 9.Bölüm RPG/FRP",
+      "kanal": "NeonateRPG",
+      "kanalId": "neonaterpg",
+      "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=PcKgygg8DVo",
+      "kapak": "https://i.ytimg.com/vi/PcKgygg8DVo/hqdefault.jpg",
+      "tarih": "2026-12-17T01:56:37.000Z"
+    },
+    {
+      "id": "ZHUY8_yUi08",
+      "baslik": "Seviye 9 Monk Kapıyı Yumrukla Kırınca 😂 | D&D Komik Anlar #shorts",
+      "kanal": "Leyami",
+      "kanalId": "leyami",
+      "kanalUrl": "https://www.youtube.com/channel/UCyBOc-aau0_9rMjU75edaAQ",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=ZHUY8_yUi08",
+      "kapak": "https://i.ytimg.com/vi/ZHUY8_yUi08/hqdefault.jpg",
+      "tarih": "2026-12-16T20:40:18.000Z"
+    },
+    {
       "id": "xFNwXIGa78A",
       "baslik": "İmparatorluk İçin Savaş: Warhammer 40K Soru-Cevap ve Dawn of War IV",
       "kanal": "Engizitör Kelemvor",
@@ -334,28 +356,6 @@
       "url": "https://www.youtube.com/watch?v=F81JuWDli6k",
       "kapak": "https://i.ytimg.com/vi/F81JuWDli6k/hqdefault.jpg",
       "tarih": "2026-12-16T15:00:13.000Z"
-    },
-    {
-      "id": "pQmjiimg7VU",
-      "baslik": "Warhammer Perished Samsara 4.Bölüm RPG/FRP",
-      "kanal": "NeonateRPG",
-      "kanalId": "neonaterpg",
-      "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=pQmjiimg7VU",
-      "kapak": "https://i.ytimg.com/vi/pQmjiimg7VU/hqdefault.jpg",
-      "tarih": "2026-12-16T14:31:22.000Z"
-    },
-    {
-      "id": "nT_PSt6qvhA",
-      "baslik": "🩸 Kan ve Kontrat #29: Gümüş Kadeh | D&D 5e Türkçe FRP",
-      "kanal": "Leyami",
-      "kanalId": "leyami",
-      "kanalUrl": "https://www.youtube.com/channel/UCyBOc-aau0_9rMjU75edaAQ",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=nT_PSt6qvhA",
-      "kapak": "https://i.ytimg.com/vi/nT_PSt6qvhA/hqdefault.jpg",
-      "tarih": "2026-12-16T14:13:24.000Z"
     },
     {
       "id": "VDl2xLJ1pHE",
