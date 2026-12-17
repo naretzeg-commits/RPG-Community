@@ -1,9 +1,48 @@
 {
-  "guncelleme": "2026-12-17T03:44:31.324Z",
+  "guncelleme": "2026-12-17T12:00:10.974Z",
   "haberler": [
     {
       "id": "merlinin-kazani-1",
-      "baslik": "The Game Awards 2026 Exodus'a Yaradı",
+      "baslik": "Yeni Vampire Survivors Güncellemesi ile Son Nokta Koyulmayacak",
+      "ozet": "poncle, yaptığı duyuruyla hem yeni Vampire Survivors güncellemesi için tarih aralığını ve hem de yeni yol haritasını detaylandırdı. Terraria iş birliği geliyor.",
+      "url": "https://www.merlininkazani.com/yeni-vampire-survivors-guncellemesi-ile-son-nokta-koyulmayacak-haber-265153",
+      "gorsel": "https://www.merlininkazani.com/social-image/article/265153.jpg",
+      "tarih": "2026-12-17T10:53:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-1",
+      "baslik": "Yeni Alien Filminin Yönetmeni Sébastien Vaniček Oldu",
+      "ozet": "Yeni Alien filminin yönetmeni Sébastien Vaniček oldu. Ridley Scott'ın yapımcılığını üstleneceği bilimkurgu korku filmi hakkında ilk detaylar belli oldu. Yeni Alien Filminin Yönetmeni Sébastien Vaniček Oldu ilk…",
+      "url": "https://frpnet.net/haberler/sinema-haberleri/yeni-alien-filmi-sebastien-vanicek",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2024/06/alien-romulus-r2.jpg",
+      "tarih": "2026-12-17T09:57:50.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "geekyapar-1",
+      "baslik": "Squadron 42 çıkış tarihi belli oldu: Star Citizen evrenindeki tek oyunculu oyun 30 Haziran 2027’de PC’ye geliyor",
+      "ozet": "Cloud Imperium Games, Star Citizen evreninde geçen tek oyunculu bilim kurgu oyunu Squadron 42'nin 30 Haziran 2027'de Steam ve RSI platformu üzerinden PC'ye geleceğini açıkladı. Yazının tamamı Geekyapar! sitesi…",
+      "url": "https://geekyapar.com/squadron-42-cikis-tarihi-30-haziran-2027/",
+      "gorsel": "https://geekyapar.com/wp-content/uploads/2026/12/squadron-42-cikis-tarihi.jpg",
+      "tarih": "2026-12-17T06:00:00.000Z",
+      "kaynak": "Geekyapar",
+      "kaynakId": "geekyapar",
+      "kaynakUrl": "https://geekyapar.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "merlinin-kazani-2",
+      "baslik": "Exodus The Game Awards 2026 Rüzgarıyla Uçuşa Geçti",
       "ozet": "Exodus'un Game Awards 2026 fragmanı, Mass Effect sevenlerin ilgisini çekmeyi başardı. Geliştirici ekip de oyunla ilgili merak edilen yeni bilgileri paylaştı.",
       "url": "https://www.merlininkazani.com/the-game-awards-2026-exodus-a-yaradi-haber-265136",
       "gorsel": "https://www.merlininkazani.com/social-image/article/265136.jpg",
@@ -54,7 +93,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-1",
+      "id": "frpnet-2",
       "baslik": "Kathleen Kennedy Diyor Ki, “Lucas, Aslında Star Wars Devam Filmleri Çekmeyecekti!”",
       "ozet": "Disney’in kanatları altındaki Lucasfilm‘in bir numaralı koltuğundan ayrılan Kathleen Kennedy, katıldığı bir programda George Lucas’ın aslında Star Wars ile işinin bittiğini ve devam filmlerini çekmeyi düşünmed…",
       "url": "https://frpnet.net/haberler/sinema-haberleri/kathleen-kennedy-diyor-ki-lucas-aslinda-star-wars-devam-filmleri-cekmeyecekti",
@@ -80,7 +119,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-2",
+      "id": "frpnet-3",
       "baslik": "Portraits of Delusion Fragmanı Yayınlandı: Disney+’tan Vampirli Kore Dizisi Geliyor",
       "ozet": "Disney+ ve Hulu'nun vampir temalı Kore dizisi Portraits of Delusion için ilk fragman yayımlandı. Kim Seon-ho ve Suzy'nin dizisi 6 Ocak 2027'de başlıyor. Portraits of Delusion Fragmanı Yayınlandı: Disney+’tan V…",
       "url": "https://frpnet.net/haberler/dizi-haberleri/portraits-of-delusion-fragman-disney-plus-vampir-kore-dizisi",
@@ -93,7 +132,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-2",
+      "id": "merlinin-kazani-3",
       "baslik": "Yeni Armored Core Duyurusuyla Amored Core 6 Oyuncu Sayısı Uçtu",
       "ozet": "The Game Awards şovunda duyurulan Amored Core: Prisoner's Vigil'in etkisiyle Amored Core 6 oyuncu sayısı büyük bir sıçrayış yaşandı. İndirimin de etkisi oldu.",
       "url": "https://www.merlininkazani.com/yeni-armored-core-duyurusuyla-amored-core-6-oyuncu-sayisi-uctu-haber-265122",
@@ -106,7 +145,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-3",
+      "id": "frpnet-4",
       "baslik": "Meta’nın Project Vellum Planı Ortaya Çıktı: Yapay Zeka İçin 20 Milyon Kitap Hedefi",
       "ozet": "Meta'nın Project Vellum belgeleri, yapay zeka eğitimi için 20 milyon kitap tarama hedefini ortaya koydu. Kayıtlarda 1,23 milyon kitabın tarandığı görülüyor. Meta’nın Project Vellum Planı Ortaya Çıktı: Yapay Ze…",
       "url": "https://frpnet.net/haberler/edebiyat-haberleri/meta-project-vellum-20-milyon-kitap-yapay-zeka-telif",
@@ -171,7 +210,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-4",
+      "id": "frpnet-5",
       "baslik": "Gundam Manga Çizeri Kazuhisa Kondo 67 Yaşında Hayatını Kaybetti",
       "ozet": "Gundam manga çizeri ve mecha tasarımcısı Kazuhisa Kondo, 11 Aralık 2026'da 67 yaşında hayatını kaybetti. Vefatı 15 Aralık'ta Gundam Ace tarafından duyuruldu. Gundam Manga Çizeri Kazuhisa Kondo 67 Yaşında Hayat…",
       "url": "https://frpnet.net/haberler/cizgi-roman-haberleri/gundam-manga-cizeri-kazuhisa-kondo-hayatini-kaybetti",
@@ -184,7 +223,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "geekyapar-1",
+      "id": "geekyapar-2",
       "baslik": "The Walking Dead: Dead City 4. sezonla dönmeyecek: AMC, Tokyo’da geçen iki sezonluk bir Walking Dead animesi sipariş etti",
       "ozet": "AMC Studios Başkanı Dan McDermott, The Walking Dead: Dead City'nin dördüncü sezonla dönmeyeceğini, Tokyo'da geçen iki sezonluk bir animenin ise Japonya'da yapıldığını söyledi. Yazının tamamı Geekyapar! sitesin…",
       "url": "https://geekyapar.com/the-walking-dead-dead-city-sona-erdi-anime-geliyor/",
@@ -197,25 +236,12 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-3",
+      "id": "merlinin-kazani-4",
       "baslik": "Tainted Grail: A King Foretold ile Avalon'a Son Kez Dönüyoruz",
       "ozet": "Tainted Grail: A King Foretold geliyor. Questline, sevilen karanlık fantastik seriye veda etmeden önce oyunculara uzun soluklu bir macera daha yaşatmak istiyor.",
       "url": "https://www.merlininkazani.com/tainted-grail-a-king-foretold-ile-avalon-a-son-kez-donuyoruz-haber-265118",
       "gorsel": "https://www.merlininkazani.com/social-image/article/265118.jpg",
       "tarih": "2026-12-16T04:56:00.000Z",
-      "kaynak": "Merlin'in Kazanı",
-      "kaynakId": "merlinin-kazani",
-      "kaynakUrl": "https://www.merlininkazani.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "merlinin-kazani-4",
-      "baslik": "Bazı Eleştirmenlere Göre Avengers Doomsday Marvel'ın En Kötüsü",
-      "ozet": "Marvel'ın büyük bütçeli filmi Avengers Doomsday, vizyon öncesinde eleştirmenlerin karşısına çıktı. İlk yorumlar, sinemaseverler arasında tartışmalar başlattı.",
-      "url": "https://www.merlininkazani.com/bazi-elestirmenlere-gore-avengers-doomsday-marvel-in-en-kotusu-sinema-265117",
-      "gorsel": "https://www.merlininkazani.com/social-image/article/265117.jpg",
-      "tarih": "2026-12-16T04:49:00.000Z",
       "kaynak": "Merlin'in Kazanı",
       "kaynakId": "merlinin-kazani",
       "kaynakUrl": "https://www.merlininkazani.com/",
@@ -232,19 +258,6 @@
       "kaynak": "Roleplay Turk",
       "kaynakId": "roleplayturk",
       "kaynakUrl": "https://roleplayturk.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "geekyapar-2",
-      "baslik": "Divinity oynanış gösterimi 22 Nisan 2027’de: Larian, PAX East’te 90 dakikalık canlı oynanış gösterecek",
-      "ozet": "Larian Studios, Divinity'nin ilk oynanış görüntülerini 22 Nisan 2027'de Boston'daki PAX East'te 90 dakikalık canlı bir gösterimle tanıtacağını ve gösterimin internetten de yayımlanacağını duyurdu. Yazının tama…",
-      "url": "https://geekyapar.com/divinity-oynanis-gosterimi-22-nisanda-pax-eastte/",
-      "gorsel": "https://geekyapar.com/wp-content/uploads/2026/12/divinity-oynanis-gosterimi.jpg",
-      "tarih": "2026-12-15T06:00:00.000Z",
-      "kaynak": "Geekyapar",
-      "kaynakId": "geekyapar",
-      "kaynakUrl": "https://geekyapar.com/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -302,6 +315,17 @@
     }
   ],
   "videolar": [
+    {
+      "id": "z1TeSJqb2sE",
+      "baslik": "Kill maim burn blood for the blood god # #warhammer40k #shorts #girl",
+      "kanal": "Titusinyt",
+      "kanalId": "titusinyt",
+      "kanalUrl": "https://www.youtube.com/channel/UC7lInRHM0OV4oXgbWKSdkNQ",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=z1TeSJqb2sE",
+      "kapak": "https://i.ytimg.com/vi/z1TeSJqb2sE/hqdefault.jpg",
+      "tarih": "2026-12-17T06:55:36.000Z"
+    },
     {
       "id": "PcKgygg8DVo",
       "baslik": "Warhammer Tales of the Border Princes 9.Bölüm RPG/FRP",
@@ -378,17 +402,6 @@
       "url": "https://www.youtube.com/watch?v=YVMzuVhMRUI",
       "kapak": "https://i.ytimg.com/vi/YVMzuVhMRUI/hqdefault.jpg",
       "tarih": "2026-12-16T13:15:34.000Z"
-    },
-    {
-      "id": "jbTUmWAb1Bo",
-      "baslik": "İnsanlığın İmparatoru: İmparator Olmadan Önce | Warhammer 40K Lore Türkçe | İmparator 1. Bölüm",
-      "kanal": "Titusinyt",
-      "kanalId": "titusinyt",
-      "kanalUrl": "https://www.youtube.com/channel/UC7lInRHM0OV4oXgbWKSdkNQ",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=jbTUmWAb1Bo",
-      "kapak": "https://i.ytimg.com/vi/jbTUmWAb1Bo/hqdefault.jpg",
-      "tarih": "2026-12-16T10:10:07.000Z"
     },
     {
       "id": "eqzAVXtzSEg",
@@ -642,17 +655,6 @@
       "url": "https://www.youtube.com/watch?v=GvjAW3mTGFU",
       "kapak": "https://i.ytimg.com/vi/GvjAW3mTGFU/hqdefault.jpg",
       "tarih": "2026-12-04T17:00:35.000Z"
-    },
-    {
-      "id": "gQsvdIT1RcM",
-      "baslik": "Eversundered Aurenia: The Exodus of Stars - Part 3 | Türkçe D&D One-Shot",
-      "kanal": "Pembroll Adventures",
-      "kanalId": "pembroll-adventures",
-      "kanalUrl": "https://www.youtube.com/channel/UCPt_pYmYI-C4qhxGQn3Vl4g",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=gQsvdIT1RcM",
-      "kapak": "https://i.ytimg.com/vi/gQsvdIT1RcM/hqdefault.jpg",
-      "tarih": "2026-12-03T09:00:08.000Z"
     }
   ],
   "kaynakSayisi": {
