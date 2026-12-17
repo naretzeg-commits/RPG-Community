@@ -38,7 +38,7 @@ import { pixiSahneKur } from './oyun-pixi.js?v=4';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=11';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=5';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=16';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=17';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -2471,6 +2471,19 @@ function ocakOdasiCiz(mesajHtml = '') {
     grid.append(bekirBtn);
   }
   const erkenTaklitVar = Boolean((vars['selim_iceride'] && vars['selim_taklit']) || (vars['zubeyde_iceride'] && vars['zubeyde_taklit']));
+  /* V4 Paket C: Canlı Ocak Isısı (içeride taklitçi varsa ateş maviye çalıp soğur — diegetic alarm) */
+  const icerideTaklitSayisi = iceridekiler.filter((z) => Boolean(vars[`${z.key}_taklit`])).length;
+  const ocakModalEl = $('gk-ocak-oda');
+  if (ocakModalEl) {
+    ocakModalEl.classList.toggle('gk-ocak-soguk', icerideTaklitSayisi > 0);
+    ocakModalEl.classList.toggle('gk-ocak-sicak', icerideTaklitSayisi === 0 && iceridekiler.length > 0);
+  }
+  const isiSerit = document.createElement('div');
+  isiSerit.className = `gk-ocak-isi-serit ${icerideTaklitSayisi > 0 ? 'soguk' : 'sicak'}`;
+  isiSerit.textContent = icerideTaklitSayisi > 0
+    ? 'Ocak Ateşi · Soğuk ve Soluk — Odun yanmasına rağmen alev maviye çalıyor; odada ters bir serinlik var.'
+    : 'Ocak Ateşi · Harlı ve Sıcak — İçerideki nefesler ocağı canlı tutuyor.';
+  grid.prepend(isiSerit);
 
   for (const z of iceridekiler) {
     const karId = geceDagilim?.vakitKarakter?.[z.vakit] || z.key;
@@ -2512,22 +2525,29 @@ function ocakOdasiCiz(mesajHtml = '') {
       kovBtn.textContent = 'Kapı Dışarı Et';
       kovBtn.onclick = () => {
         vars[`${z.key}_iceride`] = false;
+        let catismaNot = '';
         if (taklit) {
           vars['taklitci_sayisi'] = Math.max(0, Number(vars['taklitci_sayisi'] || 0) - 1);
+          mevcutMetanet = Math.max(5, mevcutMetanet - 8);
+          if (sesAcik) ortamSessizlik(1400);
           kapiKirilmaCal(sesAcik);
           fisiltiCal(sesAcik);
           kalpAtisiCal(1.0, sesAcik);
-          pixiOrnek?.korkuDarbesi(1.3, 300);
           sinemaSars($('gk-sol'));
+          catismaNot = ' <em style="color:#d98a7c;">(Kapı eşiğinde direndi; kandil bir an sönüp parladı, sürgüyü güçlükle bastırdın · −8 Metanet)</em>';
         } else {
           vars['insan_sayisi'] = Math.max(0, Number(vars['insan_sayisi'] || 0) - 1);
+          mevcutMetanet = Math.max(5, mevcutMetanet - 12);
           foleyCal('kapiKapat', sesAcik, '../../../');
           kalpAtisiCal(0.8, sesAcik);
+          catismaNot = ' <em style="color:#d9a67c;">(İçeridekiler birbirine baktı; gözlerinde korku ve güvensizlik belirdi · −12 Metanet)</em>';
         }
+        diegeticHudCiz();
+        korkuSeviyesiGuncelle();
         const tepki = taklit ? sohbet.taklitKov : sohbet.insanKov;
         cepNotEkle(`Ocak (Kovuldu · ${z.ad}): ${tepki.slice(0, 90)}…`);
         ocakIziCiz();
-        ocakOdasiCiz(`<b>${z.ad} · Kapı Dışarı Edildi</b><div>${tepki}</div>`);
+        ocakOdasiCiz(`<b>${z.ad} · Kapı Dışarı Edildi</b><div>${tepki}${catismaNot}</div>`);
         nobetKaydet();
       };
       aks.append(konusBtn, kovBtn);

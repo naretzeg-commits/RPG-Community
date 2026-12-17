@@ -61,18 +61,22 @@ const KARAKTER_VOKAL = {
   bekir:   { id: 'vocal_giggle',    vol: 0.20, rate: 1.02 },
 };
 
-// Açık kaynak @gitchad/babble (MIT) + CC0 organik insan vokal tınısı
+// V4 Paket C: CC0 organik vokal öncelikli (paket hazırsa asla robotik babble'a düşmez)
 export function miriltiKonus(karakter = 'anlatici', metin = '', acik = true, bozuk = false) {
   if (!acik || document.hidden || !metin) return;
   const simdi = performance.now ? performance.now() : Date.now();
-  if (paketHazir && (simdi - sonVokalMs > 2200)) {
+  if (paketHazir) {
+    if (simdi - sonVokalMs < 900) return;
     const prof = bozuk
-      ? { id: 'vocal_mimic_whisper', vol: 0.28, rate: 0.92 }
+      ? { id: 'vocal_mimic_whisper', vol: 0.28, rate: 0.90 }
       : KARAKTER_VOKAL[karakter];
-    if (prof && paketSesCal(prof.id, { vol: prof.vol, rate: prof.rate })) {
-      sonVokalMs = simdi;
-      return;
+    if (prof) {
+      const pitchSapma = 0.95 + Math.random() * 0.10;
+      if (paketSesCal(prof.id, { vol: prof.vol, rate: Number((prof.rate * pitchSapma).toFixed(2)) })) {
+        sonVokalMs = simdi;
+      }
     }
+    return;
   }
   const b = babbleAl();
   if (!b) return;
@@ -395,14 +399,28 @@ function paketUrlAl(id) {
   return new URL(`../audio/paket/${id}.ogg`, import.meta.url).href;
 }
 
+const dspBagliElemanlar = new WeakSet();
+function audioDspBagla(a) {
+  if (!a || dspBagliElemanlar.has(a)) return;
+  const ctx = sesAc();
+  if (!ctx || typeof ctx.createMediaElementSource !== 'function') return;
+  try {
+    const src = ctx.createMediaElementSource(a);
+    src.connect(masterCikisAl(ctx));
+    dspBagliElemanlar.add(a);
+  } catch {}
+}
+
 function paketSesCal(id, { vol = 0.34, rate = 1 } = {}) {
   if (!paketHazir || typeof Audio === 'undefined' || document.hidden) return false;
   try {
     let a = paketSesHavuz.get(id);
     if (!a) {
       a = new Audio(paketUrlAl(id));
+      a.crossOrigin = 'anonymous';
       paketSesHavuz.set(id, a);
     }
+    audioDspBagla(a);
     a.pause();
     a.currentTime = 0;
     a.volume = Math.max(0.02, Math.min(0.85, vol));
@@ -437,8 +455,10 @@ export function geceDarkAmbientAyarla(geceNo = 1, acik = true) {
   }
   try {
     const a = new Audio(hedefUrl);
+    a.crossOrigin = 'anonymous';
     a.loop = true;
     a.volume = Math.max(0.03, 0.16 * (1 - klostrofobiSeviye * 0.45));
+    audioDspBagla(a);
     const p = a.play();
     if (p && typeof p.catch === 'function') p.catch(() => {});
     darkAmbientKayit = a;
@@ -605,20 +625,19 @@ export function surguSesiCal(oran = 0, acik = true) {
   if (!ctx) return;
   try {
     const t = ctx.currentTime;
-    const o = ctx.createOscillator();
+    const src = ctx.createBufferSource();
+    src.buffer = kahveGurultuTamponu(ctx, 0.25);
     const flt = ctx.createBiquadFilter();
-    const g = ctx.createGain();
-    o.type = 'sawtooth';
-    o.frequency.setValueAtTime(140 + Math.abs(oran) * 180, t);
     flt.type = 'bandpass';
-    flt.frequency.value = 680 + Math.abs(oran) * 520;
-    flt.Q.value = 4.5;
+    flt.frequency.value = 540 + Math.abs(oran) * 380;
+    flt.Q.value = 3.2;
+    const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.024, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.065);
-    o.connect(flt).connect(g).connect(ctx.destination);
-    o.start(t);
-    o.stop(t + 0.07);
+    g.gain.linearRampToValueAtTime(0.08, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    src.connect(flt).connect(g).connect(masterCikisAl(ctx));
+    src.start(t);
+    src.stop(t + 0.2);
   } catch {}
 }
 
@@ -782,12 +801,20 @@ const KENNEY_FOLEY = {
   gicirti: 'assets/audio/creak_1.ogg',
 };
 
+const foleyHavuz = new Map();
 export function foleyCal(tip, acik = true, kok = '../../') {
   if (!acik || document.hidden) return;
   const ogg = KENNEY_FOLEY[tip];
   if (ogg && typeof Audio !== 'undefined') {
     try {
-      const a = new Audio(kok + ogg);
+      const anahtar = kok + ogg;
+      let a = foleyHavuz.get(anahtar);
+      if (!a) {
+        a = new Audio(anahtar);
+        foleyHavuz.set(anahtar, a);
+      }
+      a.pause();
+      a.currentTime = 0;
       a.volume = tip === 'secim' ? 0.36 : 0.48;
       const p = a.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
@@ -1420,20 +1447,19 @@ export function cepSaatiCal(acik = true) {
   try {
     const zamanlar = [0, 0.24, 0.48, 0.72, 1.04];
     zamanlar.forEach((dt, idx) => {
-      const o = ctx.createOscillator();
-      o.type = 'square';
-      o.frequency.setValueAtTime(idx % 2 === 0 ? 1950 : 1580, t0 + dt);
+      const src = ctx.createBufferSource();
+      src.buffer = kahveGurultuTamponu(ctx, 0.08);
       const flt = ctx.createBiquadFilter();
       flt.type = 'bandpass';
-      flt.frequency.value = 2200;
-      flt.Q.value = 6;
+      flt.frequency.value = idx % 2 === 0 ? 2400 : 1850;
+      flt.Q.value = 8;
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.0001, t0 + dt);
-      g.gain.linearRampToValueAtTime(0.038, t0 + dt + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 0.035);
-      o.connect(flt).connect(g).connect(ctx.destination);
-      o.start(t0 + dt);
-      o.stop(t0 + dt + 0.045);
+      g.gain.linearRampToValueAtTime(0.11, t0 + dt + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 0.028);
+      src.connect(flt).connect(g).connect(masterCikisAl(ctx));
+      src.start(t0 + dt);
+      src.stop(t0 + dt + 0.035);
     });
   } catch {}
 }
