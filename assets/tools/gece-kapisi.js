@@ -1901,6 +1901,7 @@ function sohbetAlaniCiz(vakit, goster) {
         basarimAc('tekrar_yakaladin');
         cepNotEkle(`${vakit}. Vakit (Tekrar Sorma): Aynı cümleyi neredeyse kelime kelime ezberden tekrarladı.`);
       } else if (s.sikistir && !belge.taklitMi) {
+        portreIfadeAyarla(belge.karakter, 'korku', 2600);
         cepNotEkle(`${vakit}. Vakit (Tekrar Sorma): Sıkıştırılınca sinirlenip yeni insani ayrıntı verdi.`);
       }
       // V2 İmza Olay 1 — Gelin Leyla Siren UI Manipülasyonu: 2+ soruda reddetme butonu titrer
@@ -4646,6 +4647,10 @@ document.addEventListener('keydown', (e) => {
     kibritCak();
   } else if (e.code === 'KeyD' && !e.ctrlKey && !e.metaKey && !e.altKey) {
     cepAcKapa();
+  } else if (e.key === 'Escape' && $('gk-menu-kutu') && !$('gk-menu-kutu').hidden) {
+    menuAcKapa(false);
+  } else if (e.key === 'Escape' && $('gk-talimat-kart') && !$('gk-talimat-kart').hidden) {
+    talimatAcKapa(false);
   } else if (e.key === 'Escape' && $('gk-album-modal') && !$('gk-album-modal').hidden) {
     albumAcKapa(false);
   } else if (e.key === 'Escape' && $('gk-ocak-oda') && !$('gk-ocak-oda').hidden) {

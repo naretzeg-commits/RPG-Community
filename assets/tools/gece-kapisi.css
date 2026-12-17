@@ -3629,3 +3629,8 @@ html.az-hareket #top #gk-sol::before { animation: none !important; }
   text-transform: uppercase;
   margin-bottom: 2px;
 }
+
+/* V2.3 Bugfix: Albüm & Elçi modalı Başlık Ekranı (z-index: 60) üstünde açılsın + mobil taşma koruması */
+#gk-album-modal { z-index: 65; }
+#gk-elci-modal { z-index: 62; }
+.gk-baslik-ekran { overflow-y: auto; }
