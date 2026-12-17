@@ -483,11 +483,11 @@ Kapıya üç kez sertçe vuruldu. Aralıkta nefesi kesilmiş, kaşları buz tutm
   ~ b_el = true
   #FOLEY:secim
   {bekir_taklit:
-    Kolundaki yırtığın kenarı koyu ve kurumuş — ama kan değil, soğuk katran gibi hareketsiz ve hiç tütmüyor.
-    #SES:ESKİ BİLGİ [Başarılı]: Taze yara soğukta tüter. Bu yara boyanmış bir taklit.
+    Kâğıt külahının altındaki alnı terden değil, kurumuş siyah bir çamur çizgisinden koyulaşmış; parmakları soğukta taş gibi hareketsiz.
+    #SES:ESKİ BİLGİ: Donmuş gölden dönen insanın derisi kızarır, titrer — bu el fazla sakin.
   - else:
-    Kolundaki yara taze; kanı sıcak ve koyu kırmızı, soğukta hafifçe tütüyor.
-    #SES:ESKİ BİLGİ [Başarılı]: Taze kanı tüten şey taklitçi olamaz. Gerçekten yaralı bir insan.
+    Kâğıt külahını iki eliyle bastırıyor; tırnakları soğuktan morarmış, parmakları titreyip duruyor.
+    #SES:ESKİ BİLGİ: Soğuktan morarmış, durmayan bir titreme. Gerçek korku mu, yoksa ayaz mı?
   }
   -> kapi_3_secim
 + {dikkat > 0 and not b_nefes} [Nefesini dinle ({dikkat} Dikkat)]
@@ -523,21 +523,20 @@ Kapıya üç kez sertçe vuruldu. Aralıkta nefesi kesilmiş, kaşları buz tutm
   {bekir_taklit:
     ~ taklitci_sayisi = taklitci_sayisi + 1
     #FOLEY:kapiAc
-    İçeri girdi, silahını kapının arkasına bıraktı. Horozun boş olduğunu fark ettin — ama onun yüzü hâlâ taş gibi sakindi.
+    İçeri girdi, kâğıt külahını çıkarmadan ocağın en karanlık köşesine oturdu. Gülüşü bir anda kesildi; yüzü taş gibi sakinleşti.
   - else:
     ~ insan_sayisi = insan_sayisi + 1
     #FOLEY:kapiAc
-    İçeri dalıp omuzunu kapıya yasladı, tek kurşununu kontrol etti.
-    {taklitci_sayisi >= 1: Gözleri köşedeki sessiz gölgeye kilitlendi. Namlu ağır ağır ona döndü. "Şu köşedeki... bu soğukta hiç titremiyor," diye hırladı.}
+    İçeri dalıp sırtını kapıya yasladı, kâğıt külahını iki eliyle kulaklarına bastırdı.
+    {taklitci_sayisi >= 1: Gözleri köşedeki sessiz gölgeye kilitlendi. "Şu köşedeki..." diye fısıldadı, "gölün altındaki gibi hiç titremiyor."}
   }
   -> kapi_4
 * [Sürgüyü it — Kapıyı yüzüne kilitle]
   #FOLEY:kapiKapat
   {bekir_taklit:
-    Kapıya tekme atmadı. Sadece soğuk namluyla tahtaya üç kez vurdu, sonra karanlığın içine yürüyüp kayboldu.
-    #SES:ESKİ BİLGİ [Başarılı]: Gerçek bir insan değildi.
+    Kapıya vurmadı. Sadece kâğıt külahı tahtaya sürtüp karanlığın içine doğru düz bir çizgide yürüyüp kayboldu.
   - else:
-    Kapıya tekme attı, küfretti, sonra karanlıkta tek bir el silah sesi patladı. Ardından derin bir sessizlik çöktü.
+    Kapıya iki yumruk indirdi, kâğıt külahı rüzgârda uçup gitti. "Göl yine çağırıyor!" diye haykırdı; sesi tipinin içinde boğuldu.
   }
   -> kapi_4
 
@@ -749,7 +748,7 @@ Hava hafiften ağarırken kapıya ağır iki vuruş indi. Aralıktaki yüz, akş
     Pencereden gri bir gün ışığı sızdı. Ocak hâlâ tütüyor.
     {selim_iceride and not selim_taklit: Selim utana sıkıla lonca kesesini masaya bıraktı; "Hayatımı kurtardın."}
     {zubeyde_iceride and not zubeyde_taklit: {kapi2_kim == "dervis": Derviş asasını yere vurup dua etti: "Gözlerin daim açık olsun." | Zübeyde sıcak su tasını iki eliyle kavrayıp sana başıyla selam verdi.}}
-    {bekir_iceride and not bekir_taklit: {kapi3_kim == "kenan": Ulak Kenan mektup çantasını sırtlandı: "Beyliğe senin adını yazacağım." | Bekir tüfeğini omzuna astı: "İyi gözlerin var. Bir dahaki kış bu geçidi yalnız tutma."}}
+    {bekir_iceride and not bekir_taklit: {kapi3_kim == "kenan": Ulak Kenan mektup çantasını sırtlandı: "Beyliğe senin adını yazacağım." | Deli Bekir kâğıt külahını katlayıp cebine soktu: "Sabah olunca göl sustu. İyi gözlerin var, bu geçidi yalnız tutma."}}
     {yusuf_iceride and not yusuf_taklit: {kapi4_kim == "leyla": Leyla ocağın başında ısınmış, sabah ışığında yaşlı gözlerle sana minnetle baktı. | Yusuf ocağın başında uyuyakalmış; nefes alıp verişi sakin ve gerçek.}}
     Doğru gözlemlerle insanları içeri aldın, taklitçileri eşikte tuttun.
   - taklitci_sayisi == 0 and insan_sayisi == 0:
@@ -759,8 +758,8 @@ Hava hafiften ağarırken kapıya ağır iki vuruş indi. Aralıktaki yüz, akş
     Pencere kepenkleri tek bir ağır darbeyle içeri savruldu; demir sürgü menteşesinden koptu. Hanın içinde seni koruyacak, sırtını verecek tek bir insan kalmamıştı. Karanlık eşikten içeri daldığında şafağı göremedin.
   - taklitci_sayisi == 1 and bekir_iceride and not bekir_taklit and not (yusuf_iceride and yusuf_taklit) and not (hanci_iceride and hanci_taklit):
     #SON:Kanlı Eşik
-    Sehere doğru tek bir silah sesi duvarları sarstı. Şafakta {kapi3_kim == "kenan": Ulak Kenan | Avcı Bekir} omzunu tutarak ocağın başında oturuyor; köşedeki masada ise yalnızca ıslak bir kül yığını var.
-    Yanlış bir kapıyı açtın, ama doğru yolcuyu içeri aldığın için sabahı gördün.
+    Sehere doğru ocak odasından bir feryat ve kırılan bir bakır maşanın sesi duvarları sarstı. Şafakta {kapi3_kim == "kenan": Ulak Kenan | Deli Bekir} omzunu tutarak ocağın başında soluklanıyor; köşedeki masada ise yalnızca soğuk, ıslak bir kül yığını kalmış.
+    Yanlış bir kapıyı açtın, ama içerideki uyanık bir yolcu son anda eşiği kurtardı.
   - else:
     #SON:İçerideki Ses
     Şafak söktü. Ocağın başındaki ateş soğumuş. Kapı içeriden kilitli.

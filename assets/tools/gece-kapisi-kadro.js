@@ -237,16 +237,16 @@ export const TANIKLIK_KURALLARI = [
     tanik: 'zubeyde',
     hedef: 'bekir',
     minVakit: 3,
-    celisenIddia: 'Geçit karakolunun durumu',
-    metin: 'Ocaktaki Zübeyde şalını düzeltti: “Yukarı patikadan inerken karakolun ışığı sönüktü; gerçekten çatıştıysa kolundaki leke sıcak kan olmalı, katran değil.”',
+    celisenIddia: 'Donmuş göl kıyısındaki fısıltılar',
+    metin: 'Ocaktaki Zübeyde şalını düzeltti: “Deli Bekir’i bilirim, kış boyu başında o kâğıt külahla gezer. Külahını çıkar dersen elleri titrer ama gözünü kaçırmaz.”',
   },
   {
     id: 'tanik_dervis_bekir',
     tanik: 'dervis',
     hedef: 'bekir',
     minVakit: 3,
-    celisenIddia: 'Geçitteki silah sesi',
-    metin: 'Ocaktaki Derviş kulağını dikti: “Ben gelirken geçitte tek el tüfek patladı; gerçek avcının üstünde taze barut kokusu kalır.”',
+    celisenIddia: 'Gölün altındaki ses',
+    metin: 'Ocaktaki Derviş kulağını dikti: “Ben gelirken göl kıyısından deli gülüşü değil, boğuk bir hıçkırık duydum; gerçek Bekir deliliğini gösteriş için oynamaz.”',
   },
   {
     id: 'tanik_zubeyde_kenan',
@@ -270,7 +270,7 @@ export const TANIKLIK_KURALLARI = [
     hedef: 'yusuf',
     minVakit: 4,
     celisenIddia: 'Köprüdeki sesler ve kasaba yolculuğu',
-    metin: 'Ocaktaki Bekir tüfeğini okşadı: “Köprüde çocuk ıslığı duydum ama iki ayrı yönden geliyordu. Gerçek Yusuf kasabadan tuz makbuzuyla döner.”',
+    metin: 'Ocaktaki Bekir külahının ucunu sıktı: “Köprüde çocuk ıslığı duydum ama iki ayrı yönden geliyordu. Gerçek Yusuf kasabadan tuz çuvalıyla döner, eli tuz kokar.”',
   },
   {
     id: 'tanik_kenan_yusuf',
@@ -384,7 +384,7 @@ export const KARAKTER_SOHBET = {
       sikistir: true,
       soru: '“Dur bir dakika. Az önce anlattığın hikâyeyi baştan, tek tek tekrar anlat.”',
       insan: '“Ne baştan anlatacağım be! Kayalıkta üçüncü katır kaydı, arkadaki ip koptu, kervancı bağırırken ben defteri kapıp kaçtım. Yemin ederim bu soğukta aklımı oynatacağım!”',
-      taklit: '“Üç katır kayalıkta ürktü, herkes dağıldı. Işığı görünce buraya kadar yürüdüm. Ne sessiz bir gece.”',
+      taklit: '“Üç katır kayalıkta ürktü, yükle beraber uçurumdan yukarı düştüler. Kervancı gülüyordu. Işığı görünce buraya kadar yürüdüm.”',
     },
   ],
   zubeyde: [
@@ -452,7 +452,7 @@ export const KARAKTER_SOHBET = {
       sikistir: true,
       soru: '“Dediğini bir daha söyle. Tekkeden çıkarken tam olarak ne oldu?”',
       insan: '“Şeyh avlu kapısını sürgülemişti, ben arka duvardan atladım. Dizim taşa vurdu, hâlâ sızlıyor. İhtiyar ölmeden yetişeyim dedim, yetişemedim.”',
-      taklit: '“Tekke boşaldı bekçi. Herkes sustu, ben de yürümeye devam ettim. Sıcak bir köşe yeter, kimseye yük olmam.”',
+      taklit: '“Tekke boşaldı bekçi. Herkes sustu, ben de gözlerimi açıp yürümeye devam ettim. Sıcak bir köşe yeter.”',
     },
   ],
   bekir: [
@@ -486,7 +486,7 @@ export const KARAKTER_SOHBET = {
       sikistir: true,
       soru: '“Bekir, dur. Az önce gördüğünü baştan anlat, bu sefer saçmalamadan.”',
       insan: '“Saçmalamıyorum ki! Kendi gözümle gördüm, gölün ortasında buz yarılınca su aşağı değil yukarı aktı. Yukarı! İnanmıyorsan git kendin bak, külahı da alma benden!”',
-      taklit: '“Gökyüzü katlandı, yıldızlar düştü, çok korkuyorum. Şimdi kapıyı açar mısın, içeride sessizce otururum.”',
+      taklit: '“Gökyüzü katlandı, buzun altındaki gözler kapandı, ben de güldüm. Bak, hiç titremiyorum bile. Sürgüyü çek artık.”',
     },
   ],
   kenan: [
@@ -520,7 +520,7 @@ export const KARAKTER_SOHBET = {
       sikistir: true,
       soru: '“Yavaş ol. Atın tam nerede devrildi, baştan anlat.”',
       insan: '“Kırık köprünün iki yüz adım yukarısında, çam köküne takıldı. Eyerin kayışı koptu, sol omzum taşın üstüne geldi. Bana sorgu mu çekiyorsun, içeride donmadan sarayım şu kolu!”',
-      taklit: '“Atım buzda kaydı ama yaram yüzeysel. Kılıfım temiz, ocağın bir köşesinde sessizce kurunup ilk ışıkta giderim.”',
+      taklit: '“Atım kırık köprüde kaydı ama hiç ses çıkarmadı. Zaten iki gündür nefes almıyordu. Kılıfım kuru, merak etme.”',
     },
   ],
   yusuf: [
@@ -554,7 +554,7 @@ export const KARAKTER_SOHBET = {
       sikistir: true,
       soru: '“Yusuf, dur. Kasabadan dönerken tam olarak ne oldu, baştan söyle.”',
       insan: '“Bakkalda para üstünü eksik verdi sandım, geri döndüm, o yüzden akşama kaldım usta. Köprüye geldiğimde hava kararmıştı, çuval elimden kaydı. Kızma ne olur...”',
-      taklit: '“Kasabadan geldim usta, sonra odunluğa baktım ama kimse yoktu. Çok üşüdüm, ellerimi hissetmiyorum.”',
+      taklit: '“Kasabadan geldim usta, bakkal bana iki tuz çuvalı verdi. Sonra odunluğa baktım, sen oradaydın ama hiç konuşmadın.”',
     },
   ],
   leyla: [
@@ -588,7 +588,7 @@ export const KARAKTER_SOHBET = {
       sikistir: true,
       soru: '“Bana öyle bakmayı kes. Alaydan nasıl kaçtığını baştan, doğru düzgün anlat.”',
       insan: '“Tamam, oyun oynamayayım... Arabayı durdurup mola verdiler, herkes ateşe bakarken karanlığa yürüyüp gittim. Ayakkabımın biri çamura saplandı, tek çorapla yürüdüm buraya kadar. Şimdi inandın mı?”',
-      taklit: '“Gözlerime bak bekçi, soğuk beni hiç tutmaz. Sürgüyü çek, ocağın başında saçlarımı kuruturken sana eski şarkılar söylerim.”',
+      taklit: '“Arabayı durdurdular, herkes ateşe bakarken karanlığa yürüyüp gittim. Ayakkabılarım hiç ıslanmadı, çünkü yere basmadım.”',
     },
   ],
   hanci: [
@@ -622,7 +622,7 @@ export const KARAKTER_SOHBET = {
       sikistir: true,
       soru: '“Dur bakalım. Odunlukta tam olarak ne oldu, baştan anlat.”',
       insan: '“Be hey evlat! Kiriş sol omzuma indi, çam yığınının altında kaldım. Senin beline taktığın şu pirinç anahtarın yedeğini ocağın üst rafına koymuştum, inanmıyorsan uzan bak!”',
-      taklit: '“Odunluğun kapısı üstüme kilitlendi evlat. Zor açtım, hemen koştum. Kendi hanımın kapısında beni sorguya mı çekiyorsun?”',
+      taklit: '“Odunluğun kapısı üstüme kilitlendi evlat. Zor açtım, hemen koştum. Sen de içeride hep aynı yerde duruyordun, pencereden gördüm.”',
     },
   ],
 };
@@ -909,18 +909,18 @@ export const HAN_KAYIT_DEFTERI = {
     },
   },
   bekir: {
-    baslik: 'Han Defteri · Geçit Karakolu',
+    baslik: 'Han Defteri · Donmuş Göl Kıyısı',
     kayitlar: [
-      'Karakol nöbeti: İki gün önce iki devriye kayboldu; tek fişekli uyarı pusulası dağıtıldı.',
-      'Taze barut isi ve kan ıslak parlar; katran soğukta mat donar.',
+      'Köylü kaydı: Deli Bekir üç kış önce buz tutan gölde sabahladı; o günden beri kâğıt külahını başından çıkarmaz.',
+      'Gerçek Bekir korkudan saçı başı dağınık gezer; taklidi ise deliliği ezberden oynar.',
     ],
     kandilIz: {
-      insan: 'Kandil eğik vurunca: Pusulanın köşesinde gri barut isi ve kurumamış pas rengi damla parlıyor.',
-      taklit: 'Kandil eğik vurunca: Künyenin arkasına incecik “tüfek boşaltıldı” kazınmış; leke mat katran.',
+      insan: 'Kandil eğik vurunca: Kâğıdın katında donmuş göl haritasına benzer titrek kurşun kalem çizgileri seçiliyor.',
+      taklit: 'Kandil eğik vurunca: Kâğıt kupkuru ve cetvelle çizilmiş gibi düzgün; kenarında soğuk kara su lekesi var.',
     },
     arkaYuz: {
-      insan: 'Arka yüz: Barut isi kâğıdın kat yerine sinmiş; aceleyle yazılmış "tek fişek kaldı" notu seçiliyor.',
-      taklit: 'Arka yüz: Paslı bir çiviyle incecik "tüfek boşaltıldı · karakol kapalı" kazınmış; köşedeki siyah leke katran.',
+      insan: 'Arka yüz: Kâğıt kıvrımında aceleyle karalanmış “buzun altı uyandı, dinleme” notu seçiliyor.',
+      taklit: 'Arka yüz: Kâğıt pürüzsüz ve bomboş; ne bir titreme izi ne de kar nemi var.',
     },
   },
   kenan: {
@@ -1029,11 +1029,11 @@ export const OCAK_IKILI_SOHBET = [
   },
   {
     cift: ['selim', 'bekir'],
-    metin: 'Bekir tüfeğinin namlusunu yere eğdi: “Kâtip, o defteri ateşe fazla yaklaştırma, kervancıyla hesabın bitmemiş belli.” Selim omuz silkti: “Canımız sağ çıksın da hesabı yarın görürüz avcı.”',
+    metin: 'Bekir kâğıt külahının ucunu büküp fısıldadı: “Kâtip, o deftere gölün adını yazma, kâğıt ıslanır.” Selim omuz silkti: “Canımız sağ çıksın da ne yazdığımıza sabah bakarız Bekir.”',
   },
   {
     cift: ['bekir', 'yusuf'],
-    metin: 'Yusuf ocağın dibinden Bekir’e baktı: “Ağabey, dışarıdakiler kurşunla duruyor mu?” Bekir gözünü kapıdan ayırmadı: “Tek fişekle anlarız çocuk.”',
+    metin: 'Yusuf ocağın dibinden Bekir’e baktı: “Ağabey, o kâğıt külah gerçekten sesleri kesiyor mu?” Bekir gözünü pencereden ayırmadı: “Kesmiyor çocuk, sadece içerdekiyle dışardakini ayırıyor.”',
   },
   {
     cift: ['dervis', 'leyla'],

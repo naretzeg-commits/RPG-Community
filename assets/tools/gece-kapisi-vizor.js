@@ -97,7 +97,7 @@ const KANAL_BASLIK = {
 };
 
 const VIDEO_KOK = '../../../assets/video/gece-kapisi/';
-const VIDEO_KANALLAR = new Set(['el', 'goz', 'nefes', 'golge', 'ayna']);
+const VIDEO_KANALLAR = new Set(['el', 'goz', 'nefes', 'golge', 'ayna', 'tuz', 'yag']);
 
 export function vizorDenetleyiciKur({ kapEl, canvasEl, videoEl, etiketEl, portreImgEl, azHareketFn }) {
   const vEl = videoEl || kapEl?.querySelector?.('#gk-vizor-video') || null;

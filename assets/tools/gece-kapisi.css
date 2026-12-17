@@ -2068,7 +2068,7 @@ html.az-hareket .gk-surgu-zorla { animation: none !important; }
     -webkit-overflow-scrolling: touch;
     padding: 5px 7px;
   }
-  #top .gk-uyari-serit {
+  #top .gk-uyari-serit[hidden] {
     display: none !important;
   }
   #top .gk-sekme-bar {
@@ -3123,13 +3123,25 @@ html.az-hareket .gk-bilincalti { display: none !important; }
   #top #gk-vizor-kap   { z-index: 25 !important; }
   #top #gk-zar-katman  { z-index: 26 !important; }
 
-  /* Kafa karıştıran duvar notu / pano kutularını kaldır */
+  /* Kafa karıştıran duvar notu / pano kutularını kaldır (talimat ve gece uyarısı korunur) */
   #top .gk-pusula-not,
-  #top #gk-uyari-serit,
   #top .gk-gecmis-bas,
-  #top .gk-gecmis-baslik,
-  #top #gk-talimat-kart {
+  #top .gk-gecmis-baslik {
     display: none !important;
+  }
+  #top #gk-talimat-kart[hidden],
+  #top #gk-uyari-serit[hidden] {
+    display: none !important;
+  }
+  #top #gk-uyari-serit {
+    display: block;
+    margin: 0 0 6px;
+    padding: 5px 10px;
+    border-left: 2px solid #c96862;
+    background: rgba(156, 43, 46, .16);
+    color: #f0d0c8;
+    font: 600 11px/1.35 var(--font-mono, monospace);
+    letter-spacing: .03em;
   }
 
   /* Geçmiş seçimi ve sohbet butonları: ağır kutu yok, sade RPG cevap satırları */

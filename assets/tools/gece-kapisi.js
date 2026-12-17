@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=22';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=23';
 import {
   GECMISLER,
   BECERI_ADLARI,
@@ -32,10 +32,10 @@ import {
   GECMIS_IZLERI,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=19';
+} from './gece-kapisi-kadro.js?v=20';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=4';
-import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=9';
+import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=10';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=5';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
 import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=16';
@@ -2186,27 +2186,11 @@ function inkIncelemeCalistir(secim) {
   }
   const vakit = Number(oyun.story.variablesState['vakit']) || 1;
   const dikkat = Number(oyun.story.variablesState['dikkat'] ?? 0);
+  if (dikkat <= 0) return;
   const belge = vakitBelgesiAl(vakit);
   const karakter = belge?.karakter || 'selim';
-  const beceriId = KANAL_BECERI[kanal];
-  const beceri = beceriDegeri(beceriId);
-  const beceriAd = BECERI_ADLARI[beceriId];
 
-  const { yetersizDikkat, kayit } = kayitliIslemCoz(islemDefteri, {
-    nobetId,
-    vakit,
-    karakter,
-    eylem: kanal,
-    beceriId,
-    beceri,
-    zorluk: 'normal',
-    maliyet: 1,
-    dikkat,
-    rng: rngAkis.zar,
-  });
-  if (yetersizDikkat || !kayit) return;
-
-  // Tek kesinti sahibi: Ink inceleme dalı dikkat'i 1 düşürür ve b_<kanal> = true yapar.
+  // V3.1: d100 RNG zar duvarı kaldırıldı — 1 Dikkat harcayan oyuncu sınama sonucunu net görür (yalnız gecenin yanıltıcı kanalı belirsizdir).
   ilkIncelemeYapildi = true;
   if (ESIK_SINAMALARI[kanal]?.ses) ESIK_SINAMALARI[kanal].ses();
   else foleyCal('secim', sesAcik, '../../../');
@@ -2214,99 +2198,52 @@ function inkIncelemeCalistir(secim) {
   const adim = oyun.sec(secim.index);
   diegeticHudCiz();
 
-  const p1SelimMi = Boolean(vakit === 1 && karakter === 'selim');
   const yanilticiEslesiyor = geceDagilim?.yaniltici?.id === kanal;
-  const sinama = ESIK_SINAMALARI[kanal];
-  const kisaAd = sinama ? sinama.ad : secim.metin.replace(/\s*\(\d+ Dikkat\)$/, '');
-  const basariInkMetni = sinama
-    ? sinamaMetniAl(karakter, kanal, { taklitMi: Boolean(belge?.taklitMi), yanilticiMi: yanilticiEslesiyor })
-    : (adim.satirlar[0] || '');
+  const sinamaVeri = ESIK_SINAMALARI[kanal];
+  const defter = $('gk-defter');
+  for (const el of defter.querySelectorAll('.gk-tur')) el.classList.add('eski');
+  const turEl = document.createElement('div');
+  turEl.className = 'gk-tur';
 
-  // Animasyondan önce tek kayıt halinde yaz (sayfa yenilemede ikinci bedel kesilmez).
-  bekleyenZar = {
-    tip: 'inceleme',
-    kayit,
-    vakit,
+  if (sinamaVeri) {
+    const metin = sinamaMetniAl(karakter, kanal, { taklitMi: Boolean(belge?.taklitMi), yanilticiMi: yanilticiEslesiyor });
+    const p = document.createElement('p');
+    turEl.append(p);
+    defter.append(turEl);
+    ritimliYaz(p, metin, 'anlatici', false);
+    cepNotEkle(`${vakit}. Vakit (${sinamaVeri.ad}): ${metin.slice(0, 96)}${metin.length > 96 ? '…' : ''}`);
+    bulguEkle(vakit, `${sinamaVeri.ad}: ${metin}`);
+    if (belge?.taklitMi && !yanilticiEslesiyor) {
+      if (kanal === 'golge') kozmikUcurumCal(sesAcik);
+      if (kanal === 'nefes') gecikmeliYankiCal(sesAcik);
+    }
+  } else {
+    adim.satirlar.forEach((s, idx) => {
+      const p = document.createElement('p');
+      turEl.append(p);
+      if (idx === adim.satirlar.length - 1) ritimliYaz(p, s, 'anlatici', false);
+      else p.replaceWith(metinNode(s));
+    });
+    defter.append(turEl);
+  }
+
+  if (kanal === 'golge' && belge?.taklitMi && !yanilticiEslesiyor) {
+    metanetTetikle('ayri_golge', vakit);
+  }
+
+  vizor.ac({
     karakter,
     kanal,
-    kisaAd,
-    beceriAd,
-    p1SelimMi,
-    yanilticiEslesiyor,
-    taklitMi: Boolean(belge?.taklitMi),
-    inkSatirlar: adim.satirlar,
-    inkEtiketler: adim.etiketler,
-  };
-  nobetKaydet();
-
-  zarAnimasyonuOynat(kayit, `${kisaAd} · ${beceriAd}`, () => {
-    const z = kayit.zar;
-    const defter = $('gk-defter');
-    for (const el of defter.querySelectorAll('.gk-tur')) el.classList.add('eski');
-    const turEl = document.createElement('div');
-    turEl.className = 'gk-tur';
-    turEl.append(zarSeridiOlustur(kayit, beceriAd));
-
-    const sinamaVeri = ESIK_SINAMALARI[kanal];
-    if (sinamaVeri) {
-      const metin = z.basarili
-        ? sinamaMetniAl(karakter, kanal, { taklitMi: Boolean(belge?.taklitMi), yanilticiMi: yanilticiEslesiyor })
-        : sinamaVeri.basarisiz;
-      const p = document.createElement('p');
-      turEl.append(p);
-      defter.append(turEl);
-      ritimliYaz(p, metin, 'anlatici', false);
-      if (z.basarili) {
-        cepNotEkle(`${vakit}. Vakit (${sinamaVeri.ad}): ${metin.slice(0, 96)}${metin.length > 96 ? '…' : ''}`);
-        bulguEkle(vakit, `${sinamaVeri.ad}: ${metin}`);
-        if (belge?.taklitMi && !yanilticiEslesiyor) {
-          if (kanal === 'golge') kozmikUcurumCal(sesAcik);
-          if (kanal === 'nefes') gecikmeliYankiCal(sesAcik);
-        }
-      }
-    } else if (z.basarili) {
-      adim.satirlar.forEach((s, idx) => {
-        const p = document.createElement('p');
-        turEl.append(p);
-        if (idx === adim.satirlar.length - 1) ritimliYaz(p, s, 'anlatici', false);
-        else p.replaceWith(metinNode(s));
-      });
-      defter.append(turEl);
-    } else {
-      const p = document.createElement('p');
-      turEl.append(p);
-      defter.append(turEl);
-      ritimliYaz(p, genelBasarisizMetni(kanal, z.seviye === 'agir_basarisiz'), 'anlatici', false);
-    }
-
-    if (z.basarili && kanal === 'golge' && belge?.taklitMi && !yanilticiEslesiyor) {
-      metanetTetikle('ayri_golge', vakit);
-    }
-
-    vizor.ac({
-      karakter,
-      kanal,
-      mod: (z.basarili && !yanilticiEslesiyor) ? (belge?.taklitMi ? 'taklit' : 'insan') : 'belirsiz',
-    });
-
-    turuGoster(defter);
-    diegeticHudCiz();
-    ocakIziCiz();
-    adimIpucuGuncelle(vakit);
-    secimleriListele(adim, vakit);
-    if (!z.basarili && z.seviye === 'basarisiz') {
-      riskTeklifiKontrolEt({
-        kayit,
-        vakit,
-        karakter,
-        basariMetni: sinamaVeri ? basariInkMetni : ((!p1SelimMi || yanilticiEslesiyor) ? basariInkMetni : ''),
-        basariDefter: sinamaVeri ? `${kisaAd}: ${basariInkMetni.slice(0, 90)}` : ((!p1SelimMi || yanilticiEslesiyor) ? `${kisaAd}: ${basariInkMetni.slice(0, 90)}` : ''),
-        taklitMi: Boolean(belge?.taklitMi),
-        yanilticiMi: yanilticiEslesiyor,
-      });
-    }
-    beklemeKur(vakit, belge);
+    mod: !yanilticiEslesiyor ? (belge?.taklitMi ? 'taklit' : 'insan') : 'belirsiz',
   });
+
+  turuGoster(defter);
+  diegeticHudCiz();
+  ocakIziCiz();
+  adimIpucuGuncelle(vakit);
+  secimleriListele(adim, vakit);
+  beklemeKur(vakit, belge);
+  nobetKaydet();
 }
 
 function secimleriListele(adim, vakit, { belgeYenile = true } = {}) {
@@ -2835,34 +2772,39 @@ function emanetBarCiz(vakit, goster) {
         tuzSerpmeCal(sesAcik);
         emanetSahneEfektiOynat('tuz', belge.taklitMi);
         vizor.ac({ karakter: belge.karakter, kanal: 'tuz', mod: belge.taklitMi ? 'taklit' : 'insan' });
+        mevcutMetanet = Math.max(5, mevcutMetanet - 6);
         if (belge.taklitMi) {
           if (sesAcik) ortamSessizlik(1200);
           portreMaskeDusur();
           sinemaSars($('gk-sol'));
-          tur.append(metinNode('Eşiğin altına bir avuç kaya tuzu serptin. Karşındaki ateş görmüş gibi bir adım geri sıçradı.'));
-          tur.append(icSesKutusu('ESKİ BİLGİ [Kaya Tuzu]: Tuz çizgisinden bu kadar ürken yolcu hayra alamet değil.'));
+          tur.append(metinNode('Eşiğin altına bir avuç kaya tuzu serptin. Karşındaki ateş görmüş gibi bir adım geri sıçradı, ağzından kuru bir hırıltı döküldü.'));
           cepNotEkle(`${vakit}. Vakit (Kaya Tuzu): Tuz çizgisinden geri sıçradı.`);
         } else {
-          tur.append(metinNode('Eşiğin altına kaya tuzu serptin. "Tuz mu serptin? Bu soğukta aklını mı kaçırdın!" diye bağırdı ama ayağını geri çekmedi.'));
-          tur.append(icSesKutusu('VİCDAN [Kaya Tuzu]: Tuz çizgisine aldırmadı, olduğu yerde kaldı.'));
-          cepNotEkle(`${vakit}. Vakit (Kaya Tuzu): Tuz çizgisinden etkilenmedi.`);
+          mevcutMetanet = Math.max(5, mevcutMetanet - 6);
+          portreIfadeAyarla(belge.karakter, 'korku', 1600);
+          tur.append(metinNode('Eşiğin altına kaya tuzu serptin. Yüzü kireç gibi oldu: "Beni o şeylerden mi sandın?! Bu ayazda bana tuz mu serpiyorsun?" diye çıkıştı ama ayağını eşikten çekmedi.'));
+          cepNotEkle(`${vakit}. Vakit (Kaya Tuzu): Öfkelendi ama yerinden kıpırdamadı.`);
         }
+        diegeticHudCiz();
+        korkuSeviyesiGuncelle();
         defter.append(tur);
       } else if (e.id === 'ayna') {
         aynaCatlamaCal(belge.taklitMi, sesAcik);
         emanetSahneEfektiOynat('ayna', belge.taklitMi);
         vizor.ac({ karakter: belge.karakter, kanal: 'ayna', mod: belge.taklitMi ? 'taklit' : 'insan' });
+        mevcutMetanet = Math.max(5, mevcutMetanet - 8);
         if (belge.taklitMi) {
           if (sesAcik) ortamSessizlik(1100);
           portreMaskeDusur();
-          tur.append(metinNode('Kırık aynayı kapı aralığından uzattın. Yüzü camda bir nefes geç belirdi, ardından sır ince bir çıtırtıyla çatladı.'));
-          tur.append(icSesKutusu('ŞÜPHE [Kırık Ayna]: Geciken yansıma ve çatlayan cam... Bir terslik var.'));
+          tur.append(metinNode('Kırık aynayı kapı aralığından uzattın. Yüzü camda bir nefes geç belirdi, gözleri kırpmadan aynaya baktı; ardından sır ince bir çıtırtıyla çatladı.'));
           cepNotEkle(`${vakit}. Vakit (Kırık Ayna): Yansıması bir nefes geç geldi, cam çatladı.`);
         } else {
-          tur.append(metinNode('Kırık aynayı aralığa tuttun. Donmuş yüzü ve ağzından çıkan buğu aynada anında, eksiksiz yansıdı.'));
-          tur.append(icSesKutusu('ESKİ BİLGİ [Kırık Ayna]: Yansıması temiz ve gecikmesiz.'));
-          cepNotEkle(`${vakit}. Vakit (Kırık Ayna): Yansıma gecikmesiz ve net.`);
+          portreIfadeAyarla(belge.karakter, 'korku', 1400);
+          tur.append(metinNode('Kırık aynayı aralığa tuttun. Donmuş yüzü buğunun arkasında titreyerek belirdi; nefesinin buharı soğuk camı anında kapladı, yüzünü kaçırdı.'));
+          cepNotEkle(`${vakit}. Vakit (Kırık Ayna): Buğu camı kapladı, yansıma gecikmeden geldi.`);
         }
+        diegeticHudCiz();
+        korkuSeviyesiGuncelle();
         defter.append(tur);
       }
       sadeceSonTuruGoster(defter);
@@ -3382,11 +3324,10 @@ function belgeAlaniCiz() {
 
 async function atmosferYenile(tur) {
   sonAtmosfer = tur || 'kar';
+  /* V3.1: Ölü/görünmez PixiJS WebGL katmanı GPU/fan yükü üretmemesi için kapatıldı; saf CSS/rAF atmosfer aktif */
   pixiOrnek?.temizle();
-  pixiOrnek = await pixiSahneKur($('gk-sol'), { tur: sonAtmosfer, kok: '../../../', shaderBg: true });
-  $('gk-motor').textContent = pixiOrnek?.durum === 'webgl-shader'
-    ? 'inkjs · PixiJS GLSL Kandil · Kenney CC0'
-    : pixiOrnek ? 'inkjs · PixiJS WebGL · Kenney CC0' : 'inkjs · Canvas 2D';
+  pixiOrnek = null;
+  $('gk-motor').textContent = 'inkjs · Saf CSS Atmosfer · CC0';
   if (sesAcik) {
     ortamAyarla(true, sonAtmosfer);
     gerilimAyarla(sonGerilim, true);
@@ -3651,7 +3592,7 @@ function sahneCiz(adim) {
   defter.append(turEl);
   turuGoster(defter);
   diegeticHudCiz();
-  // V2 İmza Olay 4 — Kör Derviş Eşik Uyarısı: içeride insansa 3+ vakitte şifreli uyarı fısıldar
+  // V3.1 — Kör Derviş Eşik Fısıltısı: bedava kesin ifşa yerine yalnız duyduğu tekinsiz ayrıntıyı fısıldar
   if (!adim.bitti && !girisEkraniMi && !sonsuzDurum && vakit >= 3 && dervisUyariVakit !== vakit) {
     const varsD = oyun?.story?.variablesState;
     if (varsD && geceDagilim?.kapi2 === 'dervis' && varsD['zubeyde_iceride'] && !varsD['zubeyde_taklit']) {
@@ -3659,8 +3600,8 @@ function sahneCiz(adim) {
       const bMevcut = vakitBelgesiAl(vakit);
       if (bMevcut) {
         const uyariMetin = bMevcut.taklitMi
-          ? 'ESKİ BİLGİ [Kör Derviş’in Asası]: İçeriden tahta asa yere iki kez vurdu. Derviş alçak sesle: “Bekçi... dışarıdakinin adımı tek değil, sesi boşluktan geliyor.”'
-          : 'ESKİ BİLGİ [Kör Derviş’in Asası]: İçeriden tahta asa usulca yere değdi. Derviş: “Bu yolcunun nefesi ayazda kırılıyor bekçi, can taşıyor.”';
+          ? 'Kör Derviş’in asası içeriden tahtaya iki kez vurdu. Alçak sesle: “Bekçi... kapı aralığından soğuk bir hava giriyor ama dışarıdakinin adımı tek sıra gelmiyor gibi.”'
+          : 'Kör Derviş’in asası usulca yere değdi. Alçak sesle: “Soluk soluğa biri var dışarıda bekçi; ya uzun yol tepmiş ya da peşinden gelen bir şeyden kaçmış.”';
         turEl.append(icSesKutusu(uyariMetin));
         basarimAc('dervis_dostu');
       }
