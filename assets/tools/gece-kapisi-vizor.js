@@ -674,6 +674,106 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, videoEl, etiketEl, portre
     vinyetVeKarCiz(ctx, w, h, t, mod === 'belirsiz' ? 2.5 : 1.1);
   }
 
+  let videoOverlayMod = false;
+
+  function interaktifOverlayCiz(ctx, w, h, t, kanal, mod) {
+    ctx.clearRect(0, 0, w, h);
+    if (kanal === 'golge') {
+      /* V4 Paket B: Fareyle gezdirilen Kandil & Ters Gölge mikro-etkileşimi */
+      const kx = anlikIx * w;
+      const ky = anlikIy * h;
+      const dx = anlikIx - 0.5;
+      // Dinamik gölge silüeti: insanda ışığın tersine, taklitçide ışıkla aynı yöne + çift gölge
+      const golgeX = mod === 'taklit' ? w * (0.5 + dx * 0.48) : (mod === 'insan' ? w * (0.5 - dx * 0.48) : w * 0.5);
+      ctx.save();
+      ctx.fillStyle = 'rgba(4, 3, 6, 0.52)';
+      ctx.beginPath();
+      ctx.ellipse(golgeX, h * 0.56, w * 0.13, h * 0.34, dx * (mod === 'taklit' ? 0.16 : -0.14), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(golgeX, h * 0.27, Math.min(w, h) * 0.11, 0, Math.PI * 2);
+      ctx.fill();
+      if (mod === 'taklit') {
+        ctx.fillStyle = 'rgba(2, 4, 8, 0.38)';
+        ctx.beginPath();
+        ctx.ellipse(golgeX + (dx >= 0 ? -34 : 34), h * 0.54, w * 0.09, h * 0.31, -dx * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Sıcak kandil ışık halesi (fareyi takip eder)
+      ctx.globalCompositeOperation = 'screen';
+      const kg = ctx.createRadialGradient(kx, ky, 6, kx, ky, Math.min(w, h) * 0.42);
+      kg.addColorStop(0, 'rgba(255, 206, 126, 0.36)');
+      kg.addColorStop(0.5, 'rgba(210, 134, 56, 0.12)');
+      kg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = kg;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+      // İnce alt ipucu
+      ctx.save();
+      ctx.font = '600 11px monospace';
+      ctx.fillStyle = 'rgba(236, 212, 168, 0.78)';
+      ctx.textAlign = 'center';
+      ctx.fillText('Kandili sağa sola gezdir — gölgenin yönüne bak', w * 0.5, h - 14);
+      ctx.restore();
+    } else if (kanal === 'goz') {
+      /* V4 Paket B: Canlı 1890'lar Pirinç Cep Saati Kadranı (taklitçide yelkovan 1 diş geri seker) */
+      const r = Math.min(w, h) * 0.16;
+      const cx = w - r - 24;
+      const cy = h - r - 22;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(18, 14, 10, 0.84)';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#c8a872';
+      ctx.stroke();
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * (r - 6), cy + Math.sin(a) * (r - 6));
+        ctx.lineTo(cx + Math.cos(a) * (r - 1), cy + Math.sin(a) * (r - 1));
+        ctx.strokeStyle = 'rgba(232, 206, 158, 0.72)';
+        ctx.lineWidth = i % 3 === 0 ? 2 : 1;
+        ctx.stroke();
+      }
+      let saniye = Math.floor(t);
+      if (mod === 'taklit') {
+        const faz = t % 2.4;
+        if (faz > 1.5 && faz < 2.05) saniye = Math.floor(t) - 1;
+      }
+      const sa = ((saniye % 60) / 60) * Math.PI * 2 - Math.PI / 2;
+      const ya = ((t / 60) % 1) * Math.PI * 2 - Math.PI / 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(ya) * (r * 0.56), cy + Math.sin(ya) * (r * 0.56));
+      ctx.strokeStyle = '#f0dec0';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(sa) * (r * 0.78), cy + Math.sin(sa) * (r * 0.78));
+      ctx.strokeStyle = mod === 'taklit' ? '#d96b62' : '#e6c07b';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = '#c8a872';
+      ctx.fill();
+      ctx.restore();
+    } else if (kanal === 'el' && mod === 'taklit') {
+      /* V4 Paket B: Bakır Tas taklitçi kırağı çerçevesi */
+      const ilerle = Math.min(1, t / 3.5);
+      ctx.save();
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * (0.48 - ilerle * 0.14), w * 0.5, h * 0.5, Math.max(w, h) * 0.62);
+      grad.addColorStop(0, 'rgba(180, 218, 240, 0)');
+      grad.addColorStop(1, `rgba(190, 224, 245, ${(0.28 * ilerle).toFixed(3)})`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
+  }
+
   function cizKare(simdi) {
     if (!aktif || !durum || !canvasEl) return;
     const ctx = canvasEl.getContext('2d');
@@ -687,11 +787,16 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, videoEl, etiketEl, portre
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const t = (simdi - durum.baslangic) / 1000;
-    const profil = VIZOR_PROFILLER[durum.karakter] || VIZOR_PROFILLER.selim;
-
     anlikIx += (hedefIx - anlikIx) * 0.14;
     anlikIy += (hedefIy - anlikIy) * 0.14;
 
+    if (videoOverlayMod) {
+      interaktifOverlayCiz(ctx, w, h, t, durum.kanal, durum.mod);
+      if (!azHareketFn?.()) rafId = requestAnimationFrame(cizKare);
+      return;
+    }
+
+    const profil = VIZOR_PROFILLER[durum.karakter] || VIZOR_PROFILLER.selim;
     if (durum.kanal === 'goz') gozSahnesiCiz(ctx, w, h, t, profil, durum.mod);
     else if (durum.kanal === 'el') elSahnesiCiz(ctx, w, h, t, profil, durum.mod);
     else if (durum.kanal === 'nefes') nefesSahnesiCiz(ctx, w, h, t, profil, durum.mod);
@@ -718,6 +823,7 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, videoEl, etiketEl, portre
   }
 
   function canvasBaslat() {
+    videoOverlayMod = false;
     videoTemizle();
     if (canvasEl) canvasEl.hidden = false;
     if (!aktif) return;
@@ -750,7 +856,9 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, videoEl, etiketEl, portre
         if (!aktif || acilisSayac !== turNo) return;
         canvasBaslat();
       };
-      canvasEl.hidden = true;
+      const interaktifMi = kanal === 'golge' || kanal === 'goz' || kanal === 'el';
+      videoOverlayMod = interaktifMi;
+      canvasEl.hidden = !interaktifMi;
       vEl.hidden = false;
       vEl.classList.toggle('gk-vizor-belirsiz', mod === 'belirsiz');
       vEl.muted = true;
@@ -762,6 +870,10 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, videoEl, etiketEl, portre
       const p = vEl.play?.();
       if (p && typeof p.catch === 'function') {
         p.catch(yedekle);
+      }
+      if (interaktifMi) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(cizKare);
       }
       return;
     }

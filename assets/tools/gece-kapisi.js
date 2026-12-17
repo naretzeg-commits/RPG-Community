@@ -35,7 +35,7 @@ import {
 } from './gece-kapisi-kadro.js?v=20';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=4';
-import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=10';
+import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=11';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=5';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
 import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=16';
@@ -2249,6 +2249,7 @@ function secimleriListele(adim, vakit, { belgeYenile = true } = {}) {
   if ($('gk-grup-incele')) $('gk-grup-incele').hidden = !kapiMod;
   if ($('gk-grup-sorgu')) $('gk-grup-sorgu').hidden = !kapiMod;
   if (belgeYenile) belgeAlaniCiz(vakit, kapiMod);
+  aletTepsisiCiz(adim, vakit, kapiMod);
   emanetBarCiz(vakit, kapiMod);
   sohbetAlaniCiz(vakit, kapiMod);
   caprazAlaniCiz(vakit, kapiMod);
@@ -2809,6 +2810,58 @@ function emanetBarCiz(vakit, goster) {
   }
 }
 
+function aletTepsisiCiz(adim, vakit, kapiMod) {
+  const tepsi = $('gk-alet-tepsi');
+  if (!tepsi) return;
+  if (!kapiMod || adim?.bitti || sonsuzDurum || !vakit) {
+    tepsi.hidden = true;
+    tepsi.replaceChildren();
+    return;
+  }
+  const dikkat = Number(oyun?.story?.variablesState?.['dikkat'] ?? 0);
+  tepsi.replaceChildren();
+  const sinamaMap = [
+    { anahtar: 'gözlerine', etiket: '⏱ Saat', ipucu: 'Kurmalı Cep Saati (1 Dikkat)' },
+    { anahtar: 'ellerine', etiket: '🔥 Bakır Tas', ipucu: 'Kaynar Bakır Tas (1 Dikkat)' },
+    { anahtar: 'nefesini', etiket: '♪ Ağıt', ipucu: 'Yarım Ağıt & Yankı (1 Dikkat)' },
+    { anahtar: 'gölgesine', etiket: '🕯 Kandil', ipucu: 'Kandil & Ters Gölge (1 Dikkat)' },
+  ];
+  for (const s of sinamaMap) {
+    const secim = (adim?.secimler || []).find((c) => c.metin.toLowerCase().includes(s.anahtar));
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gk-alet-btn';
+    b.textContent = s.etiket;
+    b.title = s.ipucu;
+    b.disabled = !secim || dikkat <= 0;
+    if (secim) b.onclick = () => incelemeSecimYap(secim);
+    tepsi.append(b);
+  }
+  const ayir = document.createElement('span');
+  ayir.className = 'gk-alet-ayir';
+  ayir.setAttribute('aria-hidden', 'true');
+  tepsi.append(ayir);
+  const emanetMap = [
+    { id: 'tuz', etiket: '🧂 Tuz', ipucu: 'Kaya Tuzu (−6 Metanet)' },
+    { id: 'ayna', etiket: '🪞 Ayna', ipucu: 'Kırık Ayna (−8 Metanet)' },
+    { id: 'yag', etiket: '🛢 Yağ', ipucu: 'Kandil Yağı (+1 Dikkat)' },
+  ];
+  for (const e of emanetMap) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gk-alet-btn emanet';
+    b.textContent = e.etiket;
+    b.title = e.ipucu;
+    b.disabled = !emanetler[e.id];
+    b.onclick = () => {
+      const gercekBtn = [...document.querySelectorAll('#gk-emanet-bar button')].find((el) => el.dataset.emanet === e.id || el.textContent.toLowerCase().includes(e.id === 'yag' ? 'yağ' : e.id));
+      if (gercekBtn && !gercekBtn.disabled) gercekBtn.click();
+    };
+    tepsi.append(b);
+  }
+  tepsi.hidden = false;
+}
+
 function odakUygula(metin) {
   const m = metin.toLowerCase();
   odakSifirla();
@@ -3353,18 +3406,38 @@ function surguKur(alSecim, kilitleSecim) {
     foleyCal('secim', sesAcik, '../../../');
     kararAsamaGuncelle(v);
   };
+  let surguKilidi = false;
   const sec = (secim, alMi) => {
-    if (zarKilidi || bekleyenRisk) return;
+    if (zarKilidi || bekleyenRisk || surguKilidi) return;
+    surguKilidi = true;
     surguSesiCal(alMi ? 0.85 : -0.85, sesAcik);
-    zarKatmaniKapat();
-    odakSifirla();
-    const sonraki = oyun.sec(secim.index);
-    nobetKaydet();
-    if (mevcutMetanet <= 0 && !sonraki.bitti) {
-      nobetiDevret();
+    sinemaSars($('gk-sol'));
+    const ov = $('gk-surgu-overlay');
+    const yazi = $('gk-surgu-yazi');
+    const bitir = () => {
+      if (ov) { ov.hidden = true; ov.classList.remove('ac', 'kilitle', 'kaydi'); }
+      surguKilidi = false;
+      zarKatmaniKapat();
+      odakSifirla();
+      const sonraki = oyun.sec(secim.index);
+      nobetKaydet();
+      if (mevcutMetanet <= 0 && !sonraki.bitti) {
+        nobetiDevret();
+        return;
+      }
+      sahneCiz(sonraki);
+    };
+    if (!ov || azHareket()) {
+      setTimeout(bitir, 140);
       return;
     }
-    sahneCiz(sonraki);
+    ov.classList.remove('ac', 'kilitle', 'kaydi');
+    ov.classList.add(alMi ? 'ac' : 'kilitle');
+    if (yazi) yazi.textContent = alMi ? 'Demir sürgü çekiliyor…' : 'Kapı sürgüleniyor…';
+    ov.hidden = false;
+    void ov.offsetWidth;
+    ov.classList.add('kaydi');
+    setTimeout(bitir, 650);
   };
   kutu.querySelector('.gk-karar-al').onclick = () => sec(alSecim, true);
   kutu.querySelector('.gk-karar-kilitle').onclick = () => sec(kilitleSecim, false);
