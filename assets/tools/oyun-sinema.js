@@ -61,39 +61,30 @@ const KARAKTER_VOKAL = {
   bekir:   { id: 'vocal_giggle',    vol: 0.20, rate: 1.02 },
 };
 
-// V4 Paket C: CC0 organik vokal öncelikli (paket hazırsa asla robotik babble'a düşmez)
+// V5 Karar 5: Yabancı/İngilizce stok mırıltılar kaldırıldı — Türkçe fısıltı kayıtları gelene kadar yalnız organik nefes/kâğıt/foley kullanılır.
 export function miriltiKonus(karakter = 'anlatici', metin = '', acik = true, bozuk = false) {
   if (!acik || document.hidden || !metin) return;
   const simdi = performance.now ? performance.now() : Date.now();
-  if (paketHazir) {
-    if (simdi - sonVokalMs < 900) return;
-    const prof = bozuk
-      ? { id: 'vocal_mimic_whisper', vol: 0.28, rate: 0.90 }
-      : KARAKTER_VOKAL[karakter];
-    if (prof) {
-      const pitchSapma = 0.95 + Math.random() * 0.10;
-      if (paketSesCal(prof.id, { vol: prof.vol, rate: Number((prof.rate * pitchSapma).toFixed(2)) })) {
-        sonVokalMs = simdi;
-      }
+  if (paketHazir && bozuk && (simdi - sonVokalMs > 1800)) {
+    if (paketSesCal('vocal_mimic_whisper', { vol: 0.22, rate: 0.90 })) {
+      sonVokalMs = simdi;
     }
-    return;
   }
-  const b = babbleAl();
-  if (!b) return;
-  const temel = BABBLE_PROFILLERI[karakter] || BABBLE_PROFILLERI.anlatici;
-  const temiz = String(metin)
-    .replace(/~~[^~]+~~/g, '')
-    .replace(/[""«»]/g, '')
-    .trim()
-    .slice(0, 140);
-  if (!temiz) return;
+}
+
+// V5 Karar 3 & 5: Kapı kapalıyken 450 Hz boğuk dış ses, aralandığında 18.000 Hz açık fırtına basıncı
+export function kapiBasinciAyarla(aralikAcik = true, acik = true) {
+  if (!acik || document.hidden) return;
+  if (ortamKayit) {
+    try { ortamKayit.volume = aralikAcik ? 0.24 : 0.09; } catch {}
+  }
+  if (!ortamCtx || !masterFiltre) return;
   try {
-    b.stop();
-    b.speak(temiz, {
-      ...temel,
-      formant: bozuk ? Number((temel.formant * 0.88).toFixed(2)) : temel.formant,
-      intonation: bozuk ? 0.12 : temel.intonation,
-    });
+    const t = ortamCtx.currentTime;
+    const hedef = aralikAcik
+      ? (380 + Math.pow(1 - klostrofobiSeviye, 2.4) * 17620)
+      : 460;
+    masterFiltre.frequency.setTargetAtTime(hedef, t, 0.22);
   } catch {}
 }
 

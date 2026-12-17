@@ -35,10 +35,10 @@ import {
 } from './gece-kapisi-kadro.js?v=21';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=4';
-import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=11';
+import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=12';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=5';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=17';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla, kapiBasinciAyarla } from './oyun-sinema.js?v=18';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -63,7 +63,7 @@ const BASARIMLAR = [
 const TUM_SONLAR_META = [
   { ad: 'Geçidin Yeni Hancısı', ipucu: '2. veya 3. gecede gerçek hancıyı içeri alıp şafağa ulaş.' },
   { ad: 'Şafak Tanığı', ipucu: 'İnsanları kurtarıp taklitçileri dışarıda tutarak şafağı gör.' },
-  { ad: 'Kanlı Eşik', ipucu: 'Silahlı bir yolcunun içerideki taklitçiyi durdurduğu geceyi yaşa.' },
+  { ad: 'Kanlı Eşik', ipucu: 'Uyanık bir yolcunun içerideki taklitçiyi durdurduğu geceyi yaşa.' },
   { ad: 'Kör Yıldızın Uyanışı', ipucu: 'En az 2 derin kozmik iz (lore veya Deli Bekir vizyonu) toplayıp şafağa ulaş.' },
   { ad: 'Boş Ocak', ipucu: 'Gece boyunca hiç kimseyi içeri almadan yalnız kalmayı dene.' },
   { ad: 'İçerideki Ses', ipucu: 'Bir taklitçiyi içeri alıp sabaha kadar durduramadan nöbeti bitir.' },
@@ -2874,20 +2874,22 @@ function aletTepsisiCiz(adim, vakit, kapiMod) {
   }
   const dikkat = Number(oyun?.story?.variablesState?.['dikkat'] ?? 0);
   tepsi.replaceChildren();
+  const ESYA_KOK = '../../../img/sahne/gece-kapisi/esya/';
+  /* V5: Sıfır emoji — tüm nesneler Cleveland Museum CC0 gerçek 1890'lar müze fotoğrafları */
   const sinamaMap = [
-    { anahtar: 'gözlerine', etiket: '⏱ Saat', ipucu: 'Kurmalı Cep Saati (1 Dikkat)' },
-    { anahtar: 'ellerine', etiket: '🔥 Bakır Tas', ipucu: 'Kaynar Bakır Tas (1 Dikkat)' },
-    { anahtar: 'nefesini', etiket: '♪ Ağıt', ipucu: 'Yarım Ağıt & Yankı (1 Dikkat)' },
-    { anahtar: 'gölgesine', etiket: '🕯 Kandil', ipucu: 'Kandil & Ters Gölge (1 Dikkat)' },
+    { anahtar: 'gözlerine', foto: 'saat.webp', etiket: 'Saat', ipucu: 'Kurmalı Cep Saati (1 Dikkat)' },
+    { anahtar: 'ellerine', foto: 'tas.webp', etiket: 'Bakır Tas', ipucu: 'Kaynar Bakır Tas (1 Dikkat)' },
+    { anahtar: 'nefesini', foto: 'defter.webp', etiket: 'Ağıt', ipucu: 'Yarım Ağıt & Yankı (1 Dikkat)' },
+    { anahtar: 'gölgesine', foto: 'kandil.webp', etiket: 'Kandil', ipucu: 'Kandil & Gerçek Silüet Gölgesi (1 Dikkat)' },
   ];
   for (const s of sinamaMap) {
     const secim = (adim?.secimler || []).find((c) => c.metin.toLowerCase().includes(s.anahtar));
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'gk-alet-btn';
-    b.textContent = s.etiket;
     b.title = s.ipucu;
     b.disabled = !secim || dikkat <= 0;
+    b.innerHTML = `<img class="gk-alet-foto" src="${ESYA_KOK}${s.foto}" alt="" draggable="false"><span class="gk-alet-ad">${s.etiket}</span>`;
     if (secim) b.onclick = () => incelemeSecimYap(secim);
     tepsi.append(b);
   }
@@ -2896,17 +2898,17 @@ function aletTepsisiCiz(adim, vakit, kapiMod) {
   ayir.setAttribute('aria-hidden', 'true');
   tepsi.append(ayir);
   const emanetMap = [
-    { id: 'tuz', etiket: '🧂 Tuz', ipucu: 'Kaya Tuzu (−6 Metanet)' },
-    { id: 'ayna', etiket: '🪞 Ayna', ipucu: 'Kırık Ayna (−8 Metanet)' },
-    { id: 'yag', etiket: '🛢 Yağ', ipucu: 'Kandil Yağı (+1 Dikkat)' },
+    { id: 'tuz', foto: 'tuz.webp', etiket: 'Tuz', ipucu: 'Kaya Tuzu (−6 Metanet)' },
+    { id: 'ayna', foto: 'ayna.webp', etiket: 'Ayna', ipucu: 'Kırık Ayna (−8 Metanet)' },
+    { id: 'yag', foto: 'yag.webp', etiket: 'Yağ', ipucu: 'Kandil Yağı (+1 Dikkat)' },
   ];
   for (const e of emanetMap) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'gk-alet-btn emanet';
-    b.textContent = e.etiket;
     b.title = e.ipucu;
     b.disabled = !emanetler[e.id];
+    b.innerHTML = `<img class="gk-alet-foto" src="${ESYA_KOK}${e.foto}" alt="" draggable="false"><span class="gk-alet-ad">${e.etiket}</span>`;
     b.onclick = () => {
       const gercekBtn = [...document.querySelectorAll('#gk-emanet-bar button')].find((el) => el.dataset.emanet === e.id || el.textContent.toLowerCase().includes(e.id === 'yag' ? 'yağ' : e.id));
       if (gercekBtn && !gercekBtn.disabled) gercekBtn.click();
@@ -3710,6 +3712,24 @@ function sahneCiz(adim) {
   const girisEkraniMi = !adim.bitti && adim.secimler.some((c) => c.metin.includes('ilk kapıya yaklaş'));
   if (girisEkraniMi) hanciGirisSohbetCiz(secEl);
 
+  // V5: Kapalı Kapı Ritüeli — her yeni yolcu önce kapalı ahşap kapı + 450 Hz boğuk dış sesle başlar
+  const kapaliEl = $('gk-kapali-kapi');
+  if (kapaliEl) {
+    if (yeniKapi && !adim.bitti && !girisEkraniMi && !sonsuzDurum && vakit >= 1) {
+      kapaliEl.classList.remove('aciliyor');
+      kapaliEl.hidden = false;
+      const kEtiket = $('gk-kapali-etiket');
+      const kSes = $('gk-kapali-ses');
+      if (kEtiket) kEtiket.textContent = `${vakit}. VAKİT · KAPI ÇALINIYOR`;
+      if (kSes) kSes.textContent = vakit === 1
+        ? 'Kapıya üç kez ağır, boğuk bir vuruş indi. Rüzgâr ahşabın aralığından ıslık çalıyor.'
+        : 'Dışarıdan yeniden ayak sesleri ve donmuş bir elin tahtaya sürtünüşü duyuldu.';
+      kapiBasinciAyarla(false, sesAcik);
+    } else if (adim.bitti || girisEkraniMi) {
+      kapaliEl.hidden = true;
+      kapiBasinciAyarla(true, sesAcik);
+    }
+  }
   // V4 Paket A: Tam ekran sinematik final sınıfı + Imperceptible Creep & 75ms mikro-bozukluk
   const sahneGridEl = document.querySelector('.gk-sahne-grid');
   if (sahneGridEl) sahneGridEl.classList.toggle('gk-son-aktif', Boolean(adim.bitti));
@@ -5251,6 +5271,43 @@ $('gk-ikiz-kapat')?.addEventListener('click', () => {
   if (m) m.hidden = true;
   zamanlayicilariSenkronla();
 });
+
+// V5: Kapalı Kapı Ritüeli butonları & Fare Kandil Feneri (--gk-mx / --gk-my)
+$('gk-aralik-ac-btn')?.addEventListener('click', () => {
+  const k = $('gk-kapali-kapi');
+  if (!k || k.hidden) return;
+  surguSesiCal(0.65, sesAcik);
+  kapiBasinciAyarla(true, sesAcik);
+  k.classList.add('aciliyor');
+  setTimeout(() => { k.hidden = true; k.classList.remove('aciliyor'); }, 420);
+});
+$('gk-kapali-pencere-btn')?.addEventListener('click', () => {
+  const k = $('gk-kapali-kapi');
+  if (k) k.hidden = true;
+  kapiBasinciAyarla(true, sesAcik);
+  const pBtn = document.querySelector('#gk-han-odalar [data-oda="pencere"]');
+  if (pBtn) pBtn.click();
+});
+(() => {
+  const sol = $('gk-sol');
+  if (!sol) return;
+  let bekleyen = false;
+  let sx = '28%', sy = '46%';
+  sol.addEventListener('pointermove', (e) => {
+    if (azHareket()) return;
+    const r = sol.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    sx = `${Math.max(4, Math.min(96, ((e.clientX - r.left) / r.width) * 100)).toFixed(1)}%`;
+    sy = `${Math.max(4, Math.min(96, ((e.clientY - r.top) / r.height) * 100)).toFixed(1)}%`;
+    if (bekleyen) return;
+    bekleyen = true;
+    requestAnimationFrame(() => {
+      sol.style.setProperty('--gk-mx', sx);
+      sol.style.setProperty('--gk-my', sy);
+      bekleyen = false;
+    });
+  }, { passive: true });
+})();
 
 // V2.3 Sprint 2: Dinamik Kandil Paralaksı (rAF-throttled, 0% GPU/fan yükü)
 (function paralaksKur() {

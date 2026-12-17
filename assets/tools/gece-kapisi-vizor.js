@@ -679,39 +679,49 @@ export function vizorDenetleyiciKur({ kapEl, canvasEl, videoEl, etiketEl, portre
   function interaktifOverlayCiz(ctx, w, h, t, kanal, mod) {
     ctx.clearRect(0, 0, w, h);
     if (kanal === 'golge') {
-      /* V4 Paket B: Fareyle gezdirilen Kandil & Ters Gölge mikro-etkileşimi */
+      /* V5.2: Çöp-adam oval yerine karakterin GERÇEK BRIA cutout silüeti kandile göre duvara düşer! */
       const kx = anlikIx * w;
       const ky = anlikIy * h;
       const dx = anlikIx - 0.5;
-      // Dinamik gölge silüeti: insanda ışığın tersine, taklitçide ışıkla aynı yöne + çift gölge
-      const golgeX = mod === 'taklit' ? w * (0.5 + dx * 0.48) : (mod === 'insan' ? w * (0.5 - dx * 0.48) : w * 0.5);
-      ctx.save();
-      ctx.fillStyle = 'rgba(4, 3, 6, 0.52)';
-      ctx.beginPath();
-      ctx.ellipse(golgeX, h * 0.56, w * 0.13, h * 0.34, dx * (mod === 'taklit' ? 0.16 : -0.14), 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(golgeX, h * 0.27, Math.min(w, h) * 0.11, 0, Math.PI * 2);
-      ctx.fill();
+      const pImg = portreImgEl;
+      const pHazir = Boolean(pImg && pImg.complete && pImg.naturalWidth > 0);
+      const golgeOfsetX = mod === 'taklit' ? (dx * w * 0.34) : (mod === 'insan' ? (-dx * w * 0.34) : 0);
+      const egim = mod === 'taklit' ? (dx * 0.24) : (mod === 'insan' ? (-dx * 0.24) : 0);
+
+      const siluetCiz = (ofsetX, skew, op) => {
+        ctx.save();
+        ctx.translate(w * 0.5 + ofsetX, h * 0.98);
+        ctx.transform(1, 0, skew, 1, 0, 0);
+        if (pHazir) {
+          const oran = pImg.naturalWidth / pImg.naturalHeight;
+          const sh = h * 0.92;
+          const sw = sh * oran;
+          ctx.globalAlpha = op;
+          ctx.filter = 'brightness(0) blur(2.5px)';
+          ctx.drawImage(pImg, -sw * 0.5, -sh, sw, sh);
+        }
+        ctx.restore();
+      };
+
+      siluetCiz(golgeOfsetX, egim, 0.72);
       if (mod === 'taklit') {
-        ctx.fillStyle = 'rgba(2, 4, 8, 0.38)';
-        ctx.beginPath();
-        ctx.ellipse(golgeX + (dx >= 0 ? -34 : 34), h * 0.54, w * 0.09, h * 0.31, -dx * 0.22, 0, Math.PI * 2);
-        ctx.fill();
+        siluetCiz(golgeOfsetX + (dx >= 0 ? -42 : 42), -egim * 0.7, 0.42);
       }
+
       // Sıcak kandil ışık halesi (fareyi takip eder)
+      ctx.save();
       ctx.globalCompositeOperation = 'screen';
-      const kg = ctx.createRadialGradient(kx, ky, 6, kx, ky, Math.min(w, h) * 0.42);
-      kg.addColorStop(0, 'rgba(255, 206, 126, 0.36)');
-      kg.addColorStop(0.5, 'rgba(210, 134, 56, 0.12)');
+      const kg = ctx.createRadialGradient(kx, ky, 6, kx, ky, Math.min(w, h) * 0.46);
+      kg.addColorStop(0, 'rgba(255, 206, 126, 0.38)');
+      kg.addColorStop(0.5, 'rgba(210, 134, 56, 0.14)');
       kg.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = kg;
       ctx.fillRect(0, 0, w, h);
       ctx.restore();
-      // İnce alt ipucu
+
       ctx.save();
       ctx.font = '600 11px monospace';
-      ctx.fillStyle = 'rgba(236, 212, 168, 0.78)';
+      ctx.fillStyle = 'rgba(236, 212, 168, 0.82)';
       ctx.textAlign = 'center';
       ctx.fillText('Kandili sağa sola gezdir — gölgenin yönüne bak', w * 0.5, h - 14);
       ctx.restore();

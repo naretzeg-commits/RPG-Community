@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Martian+Mono:wght@400..500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/system.css">
 <link rel="stylesheet" href="../../../assets/tools/oyun-sinema.css?v=2">
-<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=73">
+<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=74">
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/">
 <link rel="manifest" href="../../../manifest.webmanifest">
@@ -65,7 +65,19 @@
           <span class="gk-kapi-esik-ust"></span>
         </div>
         <span class="gk-kandil-hale" aria-hidden="true"></span>
+        <span class="gk-kandil-fener" id="gk-kandil-fener" aria-hidden="true"></span>
         <span class="gk-film-gren" aria-hidden="true"></span>
+        <div class="gk-kapali-kapi" id="gk-kapali-kapi" hidden aria-label="Kapalı han kapısı">
+          <img class="gk-kapali-kapi__img" src="../../../img/sahne/gece-kapisi/esya/kapi-kapali.webp" alt="Kapalı ahşap han kapısı" draggable="false">
+          <div class="gk-kapali-kapi__icerik">
+            <span class="gk-kapali-kapi__etiket" id="gk-kapali-etiket">KAPI ÇALINIYOR</span>
+            <p class="gk-kapali-kapi__ses" id="gk-kapali-ses">Dışarıdan ağır, boğuk bir vuruş geldi. Rüzgâr ahşabın aralığından ıslık çalıyor.</p>
+            <div class="gk-kapali-kapi__aks">
+              <button type="button" class="gk-kapali-btn ana" id="gk-aralik-ac-btn">Gözetleme Aralığını Sürgüle</button>
+              <button type="button" class="gk-kapali-btn" id="gk-kapali-pencere-btn">Önce Buzlu Pencereden Bak</button>
+            </div>
+          </div>
+        </div>
         <span class="gk-pencere-siluet" id="gk-pencere-siluet" aria-hidden="true"></span>
         <span class="gk-bilincalti" id="gk-bilincalti" aria-hidden="true"></span>
         <nav class="gk-han-odalar" id="gk-han-odalar" aria-label="Han içi noktalar" hidden>
@@ -282,6 +294,6 @@
     <div class="gk-cep-notlar" id="gk-cep-notlar"></div>
   </aside>
 </main>
-<script type="module" src="../../../assets/tools/gece-kapisi.js?v=107&amp;mobil=1"></script>
+<script type="module" src="../../../assets/tools/gece-kapisi.js?v=108&amp;mobil=1"></script>
 </body>
 </html>

@@ -4090,3 +4090,144 @@ html.az-hareket .gk-kandil-hale { animation: none; opacity: .85; }
   background: rgba(44, 112, 88, .36) !important;
   border-left-color: #9ce6c2 !important;
 }
+
+
+/* ==========================================================================
+   V5 — SIFIR EMOJİ GERÇEK MÜZE FOTOĞRAFLARI, KAPALI KAPI RİTÜELİ & KANDİL FENERİ
+   ========================================================================== */
+
+/* 1. Fareyi takip eden gerçek Kandil Feneri ışık halesi (0% GPU/fan yükü) */
+.gk-kandil-fener {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 210px at var(--gk-mx, 28%) var(--gk-my, 46%),
+    rgba(245, 184, 96, .16) 0%,
+    rgba(210, 128, 48, .06) 44%,
+    rgba(4, 3, 5, .28) 100%
+  );
+  transition: opacity .35s ease;
+}
+html.az-hareket .gk-kandil-fener { display: none; }
+
+/* 2. Kapalı Kapı Ritüeli (Her yolcu önce kapalı ahşap kapının arkasında, 450 Hz boğuk sesle başlar) */
+.gk-kapali-kapi {
+  position: absolute;
+  inset: 0;
+  z-index: 23;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #060507;
+  overflow: hidden;
+  transition: opacity .42s ease, transform .48s cubic-bezier(.22, .85, .32, 1);
+}
+.gk-kapali-kapi[hidden] { display: none !important; }
+.gk-kapali-kapi.aciliyor {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+.gk-kapali-kapi__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.62) contrast(1.16) sepia(.18);
+  pointer-events: none;
+}
+.gk-kapali-kapi::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(6, 5, 7, .24) 0%, rgba(4, 3, 5, .86) 100%);
+  pointer-events: none;
+}
+.gk-kapali-kapi__icerik {
+  position: relative;
+  z-index: 2;
+  max-width: 440px;
+  padding: 26px 28px;
+  text-align: center;
+  background: rgba(10, 8, 7, .76);
+  border: 1px solid rgba(200, 168, 114, .34);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .92);
+  backdrop-filter: blur(4px);
+}
+.gk-kapali-kapi__etiket {
+  display: block;
+  margin-bottom: 10px;
+  font: 700 11px/1.2 var(--font-mono, monospace);
+  letter-spacing: .22em;
+  color: #c8a872;
+}
+.gk-kapali-kapi__ses {
+  margin: 0 0 20px;
+  font-size: 1.06rem;
+  line-height: 1.58;
+  color: #efe2cc;
+}
+.gk-kapali-kapi__aks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gk-kapali-btn {
+  padding: 11px 16px;
+  border: 1px solid rgba(200, 168, 114, .32);
+  background: rgba(18, 14, 12, .88);
+  color: #e6d7be;
+  font: 600 12px/1.2 var(--font-mono, monospace);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, transform .12s ease;
+}
+.gk-kapali-btn:hover {
+  background: rgba(44, 32, 22, .94);
+  border-color: #e6c07b;
+  color: #fff6e6;
+}
+.gk-kapali-btn.ana {
+  background: rgba(154, 114, 62, .28);
+  border-color: #c8a872;
+  color: #f8edd8;
+}
+
+/* 3. Sıfır Emoji Gerçek Müze Fotoğraflı Fiziksel Masa Nesneleri */
+.gk-alet-tepsi {
+  gap: 8px !important;
+  padding: 8px 12px !important;
+}
+.gk-alet-btn {
+  flex-direction: column !important;
+  gap: 4px !important;
+  padding: 6px 8px !important;
+  min-width: 58px;
+  background: rgba(18, 13, 10, .82) !important;
+}
+.gk-alet-foto {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .85));
+  pointer-events: none;
+  transition: transform .16s ease, filter .16s ease;
+}
+.gk-alet-btn:hover:not(:disabled) .gk-alet-foto {
+  transform: scale(1.12);
+  filter: drop-shadow(0 4px 10px rgba(226, 168, 86, .48));
+}
+.gk-alet-ad {
+  font-size: 9.5px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+@media (max-width: 860px) {
+  .gk-alet-btn { min-width: 46px; padding: 4px 5px !important; }
+  .gk-alet-foto { width: 24px; height: 24px; }
+  .gk-alet-ad { font-size: 8.5px; }
+}
