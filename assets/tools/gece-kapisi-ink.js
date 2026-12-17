@@ -28,19 +28,19 @@ export const KARAKTER_META = {
   },
   zubeyde: {
     vakit: 2, key: 'zubeyde', ad: 'Ebe Zübeyde', portre: '15',
-    ifadeler: { normal: 'gece-kapisi/zubeyde/normal', bozuk: 'gece-kapisi/zubeyde/bozuk' },
+    ifadeler: { normal: 'gece-kapisi/zubeyde/normal', korku: 'gece-kapisi/zubeyde/korku', bozuk: 'gece-kapisi/zubeyde/bozuk' },
   },
   dervis: {
     vakit: 2, key: 'zubeyde', ad: 'Kör Derviş', portre: '116',
-    ifadeler: { normal: 'gece-kapisi/dervis/normal', bozuk: 'gece-kapisi/dervis/bozuk' },
+    ifadeler: { normal: 'gece-kapisi/dervis/normal', korku: 'gece-kapisi/dervis/korku', bozuk: 'gece-kapisi/dervis/bozuk' },
   },
   bekir: {
     vakit: 3, key: 'bekir', ad: 'Deli Bekir', portre: '130',
-    ifadeler: { normal: 'gece-kapisi/bekir/normal', bozuk: 'gece-kapisi/bekir/bozuk' },
+    ifadeler: { normal: 'gece-kapisi/bekir/normal', korku: 'gece-kapisi/bekir/korku', bozuk: 'gece-kapisi/bekir/bozuk' },
   },
   kenan: {
     vakit: 3, key: 'bekir', ad: 'Ulak Kenan', portre: '134',
-    ifadeler: { normal: 'gece-kapisi/kenan/normal', bozuk: 'gece-kapisi/kenan/bozuk' },
+    ifadeler: { normal: 'gece-kapisi/kenan/normal', korku: 'gece-kapisi/kenan/korku', bozuk: 'gece-kapisi/kenan/bozuk' },
   },
   yusuf: {
     vakit: 4, key: 'yusuf', ad: 'Çırak Yusuf', portre: '99',
@@ -53,11 +53,11 @@ export const KARAKTER_META = {
   },
   leyla: {
     vakit: 4, key: 'yusuf', ad: 'Gelin Leyla', portre: '41',
-    ifadeler: { normal: 'gece-kapisi/leyla/normal', bozuk: 'gece-kapisi/leyla/bozuk' },
+    ifadeler: { normal: 'gece-kapisi/leyla/normal', korku: 'gece-kapisi/leyla/korku', bozuk: 'gece-kapisi/leyla/bozuk' },
   },
   hanci: {
     vakit: 5, key: 'hanci', ad: 'Kayıp Hancı', portre: '85',
-    ifadeler: { normal: 'gece-kapisi/hanci/normal', bozuk: 'gece-kapisi/hanci/bozuk' },
+    ifadeler: { normal: 'gece-kapisi/hanci/normal', korku: 'gece-kapisi/hanci/korku', bozuk: 'gece-kapisi/hanci/bozuk' },
   },
 };
 

@@ -1,5 +1,5 @@
 // Gece Kapısı — ayrıştırılmış oyun istemcisi
-import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=21';
+import { GECE_KAPISI_INK, GECE_KAPISI_BELGELER, GECE_KAPISI_CAPRAZ, GECE_KAPISI_BEKLEME, KARAKTER_META, rastgeleGeceSec } from './gece-kapisi-ink.js?v=22';
 import {
   GECMISLER,
   BECERI_ADLARI,
@@ -47,6 +47,19 @@ const SES_PAN = { 'ŞÜPHE': -0.55, 'İÇGÜDÜ': 0.55, 'VİCDAN': -0.35, 'ESKİ
 const SONLAR_DEPO = 'rpgcommunity-gece-kapisi-sonlar-v1';
 const ALBUM_DEPO = 'rpgcommunity-gece-kapisi-album-v1';
 const TALIMAT_DEPO = 'rpgcommunity-gece-kapisi-talimat-v1';
+const BASARIM_DEPO = 'rpgcommunity-gece-kapisi-basarim-v1';
+const BASARIMLAR = [
+  { id: 'ilk_safak', ad: 'İlk Şafak', aciklama: 'İlk kez şafağa sağ ulaş.' },
+  { id: 'kusursuz_nobet', ad: 'Kusursuz Nöbet', aciklama: 'Hiç masum kovmadan ve taklitçi almadan geceyi bitir.' },
+  { id: 'onyargiyi_kirdin', ad: 'Önyargıyı Kırdın', aciklama: 'Ocak Başı’nda Ebe Zübeyde’yi savun.' },
+  { id: 'buzun_altina_baktin', ad: 'Buzun Altına Baktın', aciklama: 'Deli Bekir’in külahını çıkarmasına izin ver.' },
+  { id: 'sirene_direndin', ad: 'Sirene Direndin', aciklama: 'Gelin Leyla taklitçiyken onu kapıda kilitle.' },
+  { id: 'kor_yildiz', ad: 'Kör Yıldızın Uyanışı', aciklama: '6. Gizli Kozmik Son’u keşfet.' },
+  { id: 'bos_ocak', ad: 'Yalnızlık Öldürür', aciklama: 'Kimseyi içeri almadan geceyi bitirmeyi dene.' },
+  { id: 'tekrar_yakaladin', ad: 'Ezber Bozuldu', aciklama: 'Doğal sıkıştırmayla bir taklitçinin ezberini yakala.' },
+  { id: 'dervis_dostu', ad: 'Asanın Sesi', aciklama: 'Kör Derviş’i içeri alıp eşik uyarısını duy.' },
+  { id: 'uc_gece', ad: 'Geçidin Efendisi', aciklama: '3. Gece Kış Kuşatması’nı zaferle bitir.' },
+];
 const TUM_SONLAR_META = [
   { ad: 'Geçidin Yeni Hancısı', ipucu: '2. veya 3. gecede gerçek hancıyı içeri alıp şafağa ulaş.' },
   { ad: 'Şafak Tanığı', ipucu: 'İnsanları kurtarıp taklitçileri dışarıda tutarak şafağı gör.' },
@@ -406,7 +419,7 @@ function portreYoluBul(karVeyaId, ifade = 'normal') {
     meta = Object.values(KARAKTER_META).find((m) => String(m.portre) === String(karVeyaId)) || null;
   }
   const ozel = meta?.ifadeler?.[ifade] || meta?.ifadeler?.normal;
-  if (ozel) return `../../../img/sahne/${ozel}.webp?v=21`;
+  if (ozel) return `../../../img/sahne/${ozel}.webp?v=22`;
   const id = meta?.portre || karVeyaId || '85';
   return `../../../img/sahne/konusma/${id}.webp`;
 }
@@ -425,7 +438,7 @@ function ifadeleriOnYukle(karId) {
   onYuklenenIfadeler.add(karId);
   for (const yol of Object.values(ifadeler)) {
     const img = new Image();
-    img.src = `../../../img/sahne/${yol}.webp?v=21`;
+    img.src = `../../../img/sahne/${yol}.webp?v=22`;
   }
 }
 
@@ -658,6 +671,8 @@ let kozmikIz = 0;
 let bekirVizyonOldu = false;
 let zubeydeKrizOldu = false;
 let dervisUyariVakit = 0;
+let elciOlayOldu = false;
+let basarimToastTimer = 0;
 let delikZamanlayici = 0;
 let beklemeZamanlayici = 0;
 let karartmaZamanlayici = 0;
@@ -776,7 +791,8 @@ function zamanlayiciDuraklatilmaliMi() {
     ($('gk-ocak-oda') && !$('gk-ocak-oda').hidden) ||
     ($('gk-album-modal') && !$('gk-album-modal').hidden) ||
     ($('gk-baslik-ekran') && !$('gk-baslik-ekran').hidden) ||
-    ($('gk-talimat-kart') && !$('gk-talimat-kart').hidden)
+    ($('gk-talimat-kart') && !$('gk-talimat-kart').hidden) ||
+    ($('gk-elci-modal') && !$('gk-elci-modal').hidden)
   );
 }
 
@@ -1055,6 +1071,26 @@ function albumGuncelle(vars, basariliMi) {
   try { localStorage.setItem(ALBUM_DEPO, JSON.stringify(alb)); } catch {}
 }
 
+function basarimOku() {
+  try { return new Set(JSON.parse(localStorage.getItem(BASARIM_DEPO) || '[]')); } catch { return new Set(); }
+}
+
+function basarimAc(id) {
+  const b = BASARIMLAR.find((x) => x.id === id);
+  if (!b) return;
+  const kume = basarimOku();
+  if (kume.has(id)) return;
+  kume.add(id);
+  try { localStorage.setItem(BASARIM_DEPO, JSON.stringify([...kume])); } catch {}
+  const toast = $('gk-basarim-toast');
+  if (toast) {
+    clearTimeout(basarimToastTimer);
+    toast.innerHTML = `<b>Başarım Açıldı · ${kume.size}/${BASARIMLAR.length}</b><strong>${b.ad}</strong><br><span style="opacity:.82;">${b.aciklama}</span>`;
+    toast.hidden = false;
+    basarimToastTimer = setTimeout(() => { toast.hidden = true; }, 3800);
+  }
+}
+
 function albumCiz() {
   const icerik = $('gk-album-icerik');
   if (!icerik) return;
@@ -1076,8 +1112,15 @@ function albumCiz() {
     return `<div class="gk-album-kar${acik ? '' : ' kilitli'}"><img src="${yol}" alt="${acik ? meta.ad : 'Bilinmeyen yolcu'}" loading="lazy"><div class="gk-album-kar-bilgi"><b>${acik ? meta.ad : '???'}</b>${acik ? `Görüldü: ${st.goruldu} · Kurtarıldı: ${st.kurtarildi}${st.kandirdi ? ` · Kandırdı: ${st.kandirdi}` : ''}` : 'Henüz kapına gelmedi.'}</div></div>`;
   }).join('');
 
+  const basSet = basarimOku();
+  const basHtml = BASARIMLAR.map((b) => {
+    const acik = basSet.has(b.id);
+    return `<div class="gk-album-son${acik ? '' : ' kilitli'}"><strong>${acik ? '✦ ' + b.ad : '??? · Kilitli'}</strong><small>${b.aciklama}</small></div>`;
+  }).join('');
+
   icerik.innerHTML =
     `<div class="gk-album-bolum"><div class="gk-album-bas">Keşfedilen Sonlar (${sonSet.size} / ${TUM_SONLAR_META.length})</div><div class="gk-album-sonlar">${sonHtml}</div></div>` +
+    `<div class="gk-album-bolum"><div class="gk-album-bas">Başarımlar (${basSet.size} / ${BASARIMLAR.length})</div><div class="gk-album-sonlar">${basHtml}</div></div>` +
     `<div class="gk-album-bolum"><div class="gk-album-bas">Karşılaşılan Yolcular (${gorulenKar} / ${Object.keys(KARAKTER_META).length})</div><div class="gk-album-kar-grid">${karHtml}</div></div>`;
 }
 
@@ -1855,6 +1898,7 @@ function sohbetAlaniCiz(vakit, goster) {
       if (s.sikistir && belge.taklitMi) {
         if (sesAcik) ortamSessizlik(1600);
         fisiltiCal(sesAcik, 0.55);
+        basarimAc('tekrar_yakaladin');
         cepNotEkle(`${vakit}. Vakit (Tekrar Sorma): Aynı cümleyi neredeyse kelime kelime ezberden tekrarladı.`);
       } else if (s.sikistir && !belge.taklitMi) {
         cepNotEkle(`${vakit}. Vakit (Tekrar Sorma): Sıkıştırılınca sinirlenip yeni insani ayrıntı verdi.`);
@@ -2455,6 +2499,7 @@ function ocakOdasiCiz(mesajHtml = '') {
       savunBtn.textContent = '“Ebe Zübeyde kalacak. Korkundan masum bir kadını ayaza atmam.” (+4 Metanet)';
       savunBtn.onclick = () => {
         zubeydeKrizOldu = true;
+        basarimAc('onyargiyi_kirdin');
         mevcutMetanet = Math.min(95, mevcutMetanet + 4);
         diegeticHudCiz();
         foleyCal('secim', sesAcik, '../../../');
@@ -2474,6 +2519,7 @@ function ocakOdasiCiz(mesajHtml = '') {
     bekirBtn.textContent = 'Deli Bekir fısıldıyor: “Külahı çıkarayım mı bekçi? Buzun altındakini sana da göstereyim...” (−6 Metanet · Kozmik İz)';
     bekirBtn.onclick = () => {
       bekirVizyonOldu = true;
+      basarimAc('buzun_altina_baktin');
       kozmikIz += 1;
       mevcutMetanet = Math.max(10, mevcutMetanet - 6);
       diegeticHudCiz();
@@ -2880,6 +2926,11 @@ function diegeticHudCiz() {
   $('gk-kalan').textContent = 'Kalan dikkat ' + hak;
   if ($('gk-sekme-dikkat')) $('gk-sekme-dikkat').textContent = String(hak);
   if ($('gk-metanet')) $('gk-metanet').textContent = 'Metanet ' + mevcutMetanet;
+  const solVinyet = $('gk-sol');
+  if (solVinyet) {
+    solVinyet.classList.toggle('gk-metanet-dusuk', mevcutMetanet < 45 && mevcutMetanet >= 25);
+    solVinyet.classList.toggle('gk-metanet-kritik', mevcutMetanet < 25);
+  }
   korkuSeviyesiGuncelle();
   adimRehberiGuncelle();
   if (sonsuzDurum) {
@@ -3610,8 +3661,25 @@ function sahneCiz(adim) {
           ? 'ESKİ BİLGİ [Kör Derviş’in Asası]: İçeriden tahta asa yere iki kez vurdu. Derviş alçak sesle: “Bekçi... dışarıdakinin adımı tek değil, sesi boşluktan geliyor.”'
           : 'ESKİ BİLGİ [Kör Derviş’in Asası]: İçeriden tahta asa usulca yere değdi. Derviş: “Bu yolcunun nefesi ayazda kırılıyor bekçi, can taşıyor.”';
         turEl.append(icSesKutusu(uyariMetin));
+        basarimAc('dervis_dostu');
       }
     }
+  }
+  // V2.3 Sprint 2 — Gece Ortası Varlığı (Kör Yıldız Elçisi · Pale Man tarzı yüksek gerilim olayı)
+  if (!adim.bitti && !girisEkraniMi && !sonsuzDurum && (geceDagilim?.geceNo || 1) >= 2 && vakit === 3 && !elciOlayOldu) {
+    elciOlayOldu = true;
+    setTimeout(() => {
+      const m = $('gk-elci-modal');
+      if (!m || !m.hidden) return;
+      if (sesAcik) ortamSessizlik(1800);
+      buzKazimaCal(sesAcik);
+      kozmikUcurumCal(sesAcik);
+      $('gk-elci-secimler').hidden = false;
+      $('gk-elci-sonuc').hidden = true;
+      $('gk-elci-kapat').hidden = true;
+      m.hidden = false;
+      zamanlayicilariSenkronla();
+    }, 900);
   }
   ocakIziCiz();
   adimIpucuGuncelle(adim.bitti || girisEkraniMi ? 0 : vakit);
@@ -3643,6 +3711,23 @@ function sahneCiz(adim) {
     const toplamSon = sonKaydet(sonBaslik);
     const kotuSonMu = kotuSonHam;
     geceHafizaKaydet(!kotuSonMu);
+    // Sprint 2 Başarım Tetikleri
+    if (sonBaslik === 'Boş Ocak') basarimAc('bos_ocak');
+    if (sonBaslik === 'Kör Yıldızın Uyanışı') basarimAc('kor_yildiz');
+    if (!kotuSonMu) {
+      basarimAc('ilk_safak');
+      if ((geceDagilim?.geceNo || 1) >= 3) basarimAc('uc_gece');
+      const tumAktif = aktifZiyaretciler();
+      const hataVar = tumAktif.some((z) => {
+        const ic = Boolean(vars?.[`${z.key}_iceride`]);
+        const tk = Boolean(vars?.[`${z.key}_taklit`]);
+        return (ic && tk) || (!ic && !tk);
+      });
+      if (!hataVar) basarimAc('kusursuz_nobet');
+    }
+    if (geceDagilim?.kapi4 === 'leyla' && vars?.['yusuf_taklit'] && !vars?.['yusuf_iceride']) {
+      basarimAc('sirene_direndin');
+    }
     if (kotuSonMu) {
       pixiOrnek?.korkuDarbesi(1.3, 320);
       sinemaSars($('gk-sol'));
@@ -3847,6 +3932,7 @@ async function baslat(geceParam = 1) {
   bekirVizyonOldu = false;
   zubeydeKrizOldu = false;
   dervisUyariVakit = 0;
+  elciOlayOldu = false;
   let aday = rastgeleGeceSec(undefined, Boolean(ikinciGece));
   if (aday.indeks === sonGeceIdx) aday = rastgeleGeceSec(sonGeceIdx + 1, Boolean(ikinciGece));
   geceDagilim = { ...aday, geceNo };
@@ -4927,6 +5013,69 @@ $('gk-devam-btn')?.addEventListener('click', () => {
 $('gk-baslik-album-btn')?.addEventListener('click', () => {
   albumAcKapa(true);
 });
+
+// V2.3 Sprint 2: Gece Ortası Varlığı (Kör Yıldız Elçisi) cevapları
+function elciCevapla(kalabalikDediMi) {
+  const vars = oyun?.story?.variablesState;
+  const icerideInsan = Number(vars?.['insan_sayisi'] || 0);
+  const sonucEl = $('gk-elci-sonuc');
+  $('gk-elci-secimler').hidden = true;
+  if (kalabalikDediMi) {
+    if (icerideInsan > 0) {
+      mevcutMetanet = Math.min(95, mevcutMetanet + 3);
+      sonucEl.textContent = 'Camın ardında uzun, ıslak bir nefes duraksadı. “Doğru... içeride sıcak kan kokuyor.” Tırnak sesi karanlıkta uzaklaştı (+3 Metanet).';
+      cepNotEkle('Gece Ortası Varlığı: İçeride insanlar olduğunu anlayıp geri çekildi (+3 Metanet).');
+    } else {
+      mevcutMetanet = Math.max(10, mevcutMetanet - 10);
+      kapiKirilmaCal(sesAcik);
+      sinemaSars($('gk-sol'));
+      sonucEl.textContent = '“Yalan söylüyorsun...” Kapıya ağır bir darbe indi, sürgü zangırdadı! “Ocak boş. Sabaha kadar buradayım.” (−10 Metanet).';
+      cepNotEkle('Gece Ortası Varlığı: Yalnız olduğunu anladı, kapıyı sarstı (−10 Metanet).');
+    }
+  } else {
+    mevcutMetanet = Math.max(10, mevcutMetanet - 4);
+    kozmikIz += 1;
+    sonucEl.textContent = 'Camın üstünde ince, yedi köşeli bir kırağı izi belirdi. “İyi... gözlerini açık tut.” Ses rüzgârla eridi (−4 Metanet · +1 Kozmik İz).';
+    cepNotEkle('Gece Ortası Varlığı: Cama yedi köşeli kırağı izi bırakıp uzaklaştı (+1 Kozmik İz).');
+  }
+  diegeticHudCiz();
+  sonucEl.hidden = false;
+  $('gk-elci-kapat').hidden = false;
+}
+$('gk-elci-kalabalik')?.addEventListener('click', () => elciCevapla(true));
+$('gk-elci-sus')?.addEventListener('click', () => elciCevapla(false));
+$('gk-elci-kapat')?.addEventListener('click', () => {
+  const m = $('gk-elci-modal');
+  if (m) m.hidden = true;
+  zamanlayicilariSenkronla();
+});
+
+// V2.3 Sprint 2: Dinamik Kandil Paralaksı (rAF-throttled, 0% GPU/fan yükü)
+(function paralaksKur() {
+  const sol = $('gk-sol');
+  if (!sol) return;
+  let bekleyen = false;
+  let sonX = 0;
+  let sonY = 0;
+  sol.addEventListener('pointermove', (e) => {
+    if (azHareket() || e.pointerType === 'touch') return;
+    const r = sol.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    sonX = ((e.clientX - r.left) / r.width) * 2 - 1;
+    sonY = ((e.clientY - r.top) / r.height) * 2 - 1;
+    if (bekleyen) return;
+    bekleyen = true;
+    requestAnimationFrame(() => {
+      bekleyen = false;
+      sol.style.setProperty('--gk-px', sonX.toFixed(3));
+      sol.style.setProperty('--gk-py', sonY.toFixed(3));
+    });
+  }, { passive: true });
+  sol.addEventListener('pointerleave', () => {
+    sol.style.setProperty('--gk-px', '0');
+    sol.style.setProperty('--gk-py', '0');
+  });
+})();
 
 nobetYukle().then((yuklendi) => {
   if (yuklendi) {

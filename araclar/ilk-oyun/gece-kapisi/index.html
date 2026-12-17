@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Martian+Mono:wght@400..500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/system.css">
 <link rel="stylesheet" href="../../../assets/tools/oyun-sinema.css?v=2">
-<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=66">
+<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=67">
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/">
 <link rel="manifest" href="../../../manifest.webmanifest">
@@ -213,6 +213,24 @@
       <div class="gk-ocak-diyalog" id="gk-ocak-diyalog" hidden aria-live="polite"></div>
     </div>
   </div>
+  <div class="gk-basarim-toast" id="gk-basarim-toast" hidden role="status" aria-live="polite"></div>
+  <div class="gk-ocak-oda" id="gk-elci-modal" hidden role="dialog" aria-label="Gece Ortası Varlığı">
+    <div class="gk-ocak-oda-ic" style="max-width:460px;">
+      <div class="gk-ocak-oda-ust">
+        <div>
+          <span class="gk-ocak-oda-etiket">BUZLU CAMIN ARDINDA · SOĞUK SES</span>
+          <h2 class="gk-ocak-oda-bas">Kör Yıldız Elçisi</h2>
+        </div>
+      </div>
+      <p id="gk-elci-metin" style="color:#dfd1bc;line-height:1.55;margin:10px 0 14px;">Buzlu cama üç kez uzun bir tırnak sürttü. Dışarıdaki ses ne insan ne rüzgâr — doğrudan odanın ortasından konuşuyor gibi: <em>“İçeride yalnız mısın bekçi? Ocağın kokusu zayıf...”</em></p>
+      <div class="gk-baslik-ekran__aks" id="gk-elci-secimler">
+        <button type="button" class="gk-baslik-ekran__btn" id="gk-elci-kalabalik">“Yalnız değilim. Ocak başında insanlar var, uzaklaş.”</button>
+        <button type="button" class="gk-baslik-ekran__btn" id="gk-elci-sus">“Kapıyı açmıyorum. Kim olduğumu sorma.”</button>
+      </div>
+      <p id="gk-elci-sonuc" hidden style="color:#e4caa0;margin:12px 0 10px;line-height:1.5;"></p>
+      <button type="button" class="gk-baslik-ekran__btn ana" id="gk-elci-kapat" hidden style="width:100%;">Kapıya Dön</button>
+    </div>
+  </div>
   <div class="gk-ocak-oda" id="gk-album-modal" hidden role="dialog" aria-label="Han Kayıt Albümü">
     <div class="gk-ocak-oda-ic">
       <div class="gk-ocak-oda-ust">
@@ -239,6 +257,6 @@
     <div class="gk-cep-notlar" id="gk-cep-notlar"></div>
   </aside>
 </main>
-<script type="module" src="../../../assets/tools/gece-kapisi.js?v=100&amp;mobil=1"></script>
+<script type="module" src="../../../assets/tools/gece-kapisi.js?v=101&amp;mobil=1"></script>
 </body>
 </html>
