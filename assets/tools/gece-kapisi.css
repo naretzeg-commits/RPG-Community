@@ -4077,3 +4077,16 @@ html.az-hareket .gk-kandil-hale { animation: none; opacity: .85; }
   background: rgba(72, 128, 178, .16);
   color: #cde3f5;
 }
+
+
+/* V4 Paket D: İkiz Kapı Paradoksu & Gizli Kozmik Final Butonu */
+#gk-ikiz-modal { z-index: 63 !important; }
+.gk-sec-kozmik {
+  border-left: 3px solid #72c49e !important;
+  background: rgba(34, 86, 68, .22) !important;
+  color: #d6f5e6 !important;
+}
+.gk-sec-kozmik:hover {
+  background: rgba(44, 112, 88, .36) !important;
+  border-left-color: #9ce6c2 !important;
+}

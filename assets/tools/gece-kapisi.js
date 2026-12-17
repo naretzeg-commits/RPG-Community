@@ -32,7 +32,7 @@ import {
   GECMIS_IZLERI,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=20';
+} from './gece-kapisi-kadro.js?v=21';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=4';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=11';
@@ -165,10 +165,41 @@ const ESIK_SINAMALARI = {
   },
 };
 
-function sinamaMetniAl(karakter, kanal, { taklitMi = false, yanilticiMi = false } = {}) {
+const SINAMA_TERCIH_DEPO = 'gk_en_cok_sinama_v1';
+function sinamaTercihKaydet(kanal) {
+  if (!kanal) return;
+  try {
+    const ham = JSON.parse(localStorage.getItem(SINAMA_TERCIH_DEPO) || '{}');
+    ham[kanal] = (Number(ham[kanal]) || 0) + 1;
+    localStorage.setItem(SINAMA_TERCIH_DEPO, JSON.stringify(ham));
+  } catch {}
+}
+function ogrenilenSinamaAl() {
+  try {
+    const ham = JSON.parse(localStorage.getItem(SINAMA_TERCIH_DEPO) || '{}');
+    let en = '', max = 0;
+    for (const [k, v] of Object.entries(ham)) {
+      if (Number(v) > max) { max = Number(v); en = k; }
+    }
+    return max >= 2 ? en : '';
+  } catch { return ''; }
+}
+const OGRENEN_TAKLIT_METIN = {
+  el: 'Kaynar bakır tasa parmağını uzattı, ilk an yanmış gibi elini geri çekti — ama acı sesi yarım saniye geç çıktı. Sanki bu sınamayı geçen geceden ezberlemiş gibi.',
+  goz: 'Cep saatine bakıp saniyeleri düzgün saymaya başladı; tam üçüncü tikte dudakları kıpırdamadan bir diş geriden tekrar etti. Taklit ediyor ama ritmi kaçırıyor.',
+  nefes: 'Ağıdın ikinci yarısını ezbere, neredeyse kusursuz okudu — ama son kelimede boğazının altından senin sesin sızdı.',
+  golge: 'Kandili çevirince gölgesi ilk an doğru yöne düştü; yarım saniye sonra omuz çizgisi duvarda kıpırdamadan kaldı. Işığa uymaya çalışıyor.',
+};
+
+function sinamaMetniAl(karakter, kanal, { taklitMi = false, yanilticiMi = false, vakit = 0 } = {}) {
   const sinama = ESIK_SINAMALARI[kanal];
   if (!sinama) return '';
   if (yanilticiMi) return sinama.yaniltici;
+  /* V4 Paket D: 2. ve 3. Gecede "Öğrenen Taklitçi" — oyuncunun 1. gecede en çok güvendiği sınamayı taklit etmeye çalışır */
+  const gNo = geceDagilim?.geceNo || 1;
+  if (gNo >= 2 && taklitMi && vakit === 3 && kanal === ogrenilenSinamaAl() && OGRENEN_TAKLIT_METIN[kanal]) {
+    return OGRENEN_TAKLIT_METIN[kanal];
+  }
   const ozel = KARAKTER_SINAMA_TEPKI[karakter]?.[kanal];
   if (ozel) return taklitMi ? ozel.taklit : ozel.insan;
   return taklitMi ? sinama.taklit : sinama.insan;
@@ -668,6 +699,8 @@ let bekirVizyonOldu = false;
 let zubeydeKrizOldu = false;
 let dervisUyariVakit = 0;
 let elciOlayOldu = false;
+let ikizOlayOldu = false;
+let aktifIkizHedef = null;
 let basarimToastTimer = 0;
 let delikZamanlayici = 0;
 let beklemeZamanlayici = 0;
@@ -2200,7 +2233,8 @@ function inkIncelemeCalistir(secim) {
   turEl.className = 'gk-tur';
 
   if (sinamaVeri) {
-    const metin = sinamaMetniAl(karakter, kanal, { taklitMi: Boolean(belge?.taklitMi), yanilticiMi: yanilticiEslesiyor });
+    sinamaTercihKaydet(kanal);
+    const metin = sinamaMetniAl(karakter, kanal, { taklitMi: Boolean(belge?.taklitMi), yanilticiMi: yanilticiEslesiyor, vakit });
     const p = document.createElement('p');
     turEl.append(p);
     defter.append(turEl);
@@ -3738,6 +3772,29 @@ function sahneCiz(adim) {
       zamanlayicilariSenkronla();
     }, 900);
   }
+  // V4 Paket D — 3. Gece Kural Kırma Doruğu: İkiz Kapı Paradoksu (içerideki konuğun aynısı kapıyı çalar!)
+  if (!adim.bitti && !girisEkraniMi && !sonsuzDurum && (geceDagilim?.geceNo || 1) >= 3 && vakit === 4 && !ikizOlayOldu) {
+    const varsI = oyun?.story?.variablesState;
+    const adaylar = varsI ? aktifZiyaretciler().filter((z) => z.vakit < 4 && Boolean(varsI[`${z.key}_iceride`])) : [];
+    if (adaylar.length) {
+      ikizOlayOldu = true;
+      aktifIkizHedef = adaylar[0];
+      setTimeout(() => {
+        const m = $('gk-ikiz-modal');
+        if (!m || !m.hidden || !aktifIkizHedef) return;
+        if (sesAcik) ortamSessizlik(1800);
+        kapiKirilmaCal(sesAcik);
+        kozmikUcurumCal(sesAcik);
+        $('gk-ikiz-bas').textContent = `Kapıdaki İkinci ${aktifIkizHedef.ad}`;
+        $('gk-ikiz-metin').innerHTML = `Kapıya panikle yumruk indi. Aralıktan baktığında kanın dondu: <b>şu an Ocak Odası’nda oturan ${aktifIkizHedef.ad}</b> dışarıda, karın içinde duruyor! <em>“Bekçi! Kapıyı aç, donuyorum! İçeride benim yerime oturan şey ben değilim — az önce geçitte yüzümü çaldı!”</em>`;
+        $('gk-ikiz-secimler').hidden = false;
+        $('gk-ikiz-sonuc').hidden = true;
+        $('gk-ikiz-kapat').hidden = true;
+        m.hidden = false;
+        zamanlayicilariSenkronla();
+      }, 950);
+    }
+  }
   ocakIziCiz();
   adimIpucuGuncelle(adim.bitti || girisEkraniMi ? 0 : vakit);
 
@@ -3745,10 +3802,7 @@ function sahneCiz(adim) {
     defter.classList.add('safak-mod');
     const vars = oyun?.story?.variablesState;
     const kotuSonHam = sonBaslik === 'İçerideki Ses' || sonBaslik === 'Boş Ocak' || sonBaslik === 'Nöbeti devret';
-    // V2: 6. Gizli Kozmik Son — 2+ kozmik iz toplayıp şafağa sağ ulaşan oyuncu Kör Yıldızın Uyanışı sonunu açar!
-    if (!kotuSonHam && kozmikIz >= 2) {
-      sonBaslik = 'Kör Yıldızın Uyanışı';
-    }
+    // V4 Paket D: 6. Gizli Kozmik Son artık iyi sonu istemsizce ezmez; 2+ kozmik iz toplayan oyuncu finalde bilinçli olarak mührü seçer.
     if (sonBaslik) $('gk-baslik').textContent = `Şafak · ${sonBaslik}`;
     const arkaImg = $('gk-arka');
     if (arkaImg) {
@@ -3851,6 +3905,34 @@ function sahneCiz(adim) {
 
     const aksiyon = document.createElement('div');
     aksiyon.className = 'gk-son-aksiyonlar';
+    if (!kotuSonMu && kozmikIz >= 2) {
+      const bKozmik = document.createElement('button');
+      bKozmik.type = 'button';
+      bKozmik.className = 'gk-sec gk-sec-kozmik';
+      bKozmik.innerHTML = '<span>✦</span><span>Kör Yıldızın Mührüne Bak (Gizli Kozmik Son)</span>';
+      bKozmik.onclick = () => {
+        bKozmik.remove();
+        sonBaslik = 'Kör Yıldızın Uyanışı';
+        $('gk-baslik').textContent = 'Şafak · Kör Yıldızın Uyanışı';
+        const arkaImgK = $('gk-arka');
+        if (arkaImgK) arkaImgK.src = '../../../img/sahne/gece-kapisi/son-kozmik.webp';
+        kozmikUcurumCal(sesAcik);
+        sinemaSars($('gk-sol'));
+        sonKaydet('Kör Yıldızın Uyanışı');
+        basarimAc('kor_yildiz');
+        const kTur = document.createElement('div');
+        kTur.className = 'gk-tur';
+        kTur.innerHTML =
+          '<span class="gk-son-rozet">GİZLİ KOZMİK SON · KÖR YILDIZIN UYANIŞI</span>' +
+          '<p>Şafak söktü ama gökyüzü kızıla değil, donmuş gölün dibindeki o soluk yeşil renge boyandı. Topladığın izler zihninde birleşti: dağın altındaki kara deniz otuz yıllık uykusundan bir nefes daha aldı.</p>' +
+          '<p>İçeridekiler sıcak çaylarını yudumlarken sen odunluğun altındaki taş kapağa kulağını dayadın. Aşağıdan ne rüzgâr ne su sesi geliyordu — yalnızca geçitte adını bilmediğin binlerce sesin tek bir ağızdan mırıldandığı eski bir ağıt.</p>' +
+          '<p>Kapının sürgüsünü iki kez çevirdin. Bu gece hanı kurtardın; ama artık biliyorsun ki Kör Yıldız bir sonraki kış tekrar doğduğunda, eşikte bekleyecek olan yalnız taklitçiler değil.</p>';
+        defter.prepend(kTur);
+        defter.scrollTop = 0;
+        ozetKart.innerHTML = '<div class="gk-son-ozet-bas">GİZLİ SON · KÖR YILDIZIN UYANIŞI</div><p class="gk-son-ozet-alt">Geçidin kadim sırrını çözdün ve 6. Gizli Kozmik Sonu Han Kayıt Albümü’ne mühürledin.</p>';
+      };
+      aksiyon.append(bKozmik);
+    }
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'gk-sec';
@@ -3990,6 +4072,8 @@ async function baslat(geceParam = 1) {
   zubeydeKrizOldu = false;
   dervisUyariVakit = 0;
   elciOlayOldu = false;
+  ikizOlayOldu = false;
+  aktifIkizHedef = null;
   let aday = rastgeleGeceSec(undefined, Boolean(ikinciGece));
   if (aday.indeks === sonGeceIdx) aday = rastgeleGeceSec(sonGeceIdx + 1, Boolean(ikinciGece));
   geceDagilim = { ...aday, geceNo };
@@ -5108,6 +5192,62 @@ $('gk-elci-kalabalik')?.addEventListener('click', () => elciCevapla(true));
 $('gk-elci-sus')?.addEventListener('click', () => elciCevapla(false));
 $('gk-elci-kapat')?.addEventListener('click', () => {
   const m = $('gk-elci-modal');
+  if (m) m.hidden = true;
+  zamanlayicilariSenkronla();
+});
+
+// V4 Paket D: 3. Gece İkiz Kapı Paradoksu kararları
+function ikizCevapla(iceridekineGuven) {
+  const vars = oyun?.story?.variablesState;
+  const h = aktifIkizHedef;
+  const sonucEl = $('gk-ikiz-sonuc');
+  $('gk-ikiz-secimler').hidden = true;
+  if (!vars || !h) {
+    $('gk-ikiz-kapat').hidden = false;
+    return;
+  }
+  const iceridekiTaklit = Boolean(vars[`${h.key}_taklit`]);
+  if (iceridekineGuven) {
+    if (!iceridekiTaklit) {
+      mevcutMetanet = Math.min(95, mevcutMetanet + 5);
+      sonucEl.textContent = `Sürgüyü bastırdın. Dışarıdaki ikinci ${h.ad} bir an sustu, sonra tek bir kıkırtıyla karanlığa karıştı. İçerideki gerçekti (+5 Metanet).`;
+      cepNotEkle(`İkiz Paradoksu: Dışarıdaki taklit ${h.ad} geri çevrildi (+5 Metanet).`);
+    } else {
+      mevcutMetanet = Math.max(5, mevcutMetanet - 10);
+      sinemaSars($('gk-sol'));
+      sonucEl.textContent = `Dışarıdaki ${h.ad} kapıya vurup feryat ederek tipide kayboldu. Arkana döndüğünde ocak başındaki ${h.ad} sana bakıp usulca gülümsedi — yanlış olanı içeride tuttun (−10 Metanet).`;
+      cepNotEkle(`İkiz Paradoksu: Gerçek ${h.ad} dışarıda bırakıldı, taklit içeride kaldı (−10 Metanet).`);
+    }
+  } else {
+    if (iceridekiTaklit) {
+      vars[`${h.key}_taklit`] = false;
+      vars['taklitci_sayisi'] = Math.max(0, Number(vars['taklitci_sayisi'] || 0) - 1);
+      vars['insan_sayisi'] = Number(vars['insan_sayisi'] || 0) + 1;
+      mevcutMetanet = Math.min(95, mevcutMetanet + 6);
+      kapiKirilmaCal(sesAcik);
+      sonucEl.textContent = `Ocaktaki ${h.ad} direnerek eşikten dışarı atıldı, karanlıkta şekli bozulup eridi! Dışarıdaki donmuş gerçek ${h.ad} titreyerek içeri sığındı (+6 Metanet · Han kurtarıldı!).`;
+      cepNotEkle(`İkiz Paradoksu: İçerideki taklit ${h.ad} kovulup gerçek olan içeri alındı (+6 Metanet).`);
+    } else {
+      vars[`${h.key}_taklit`] = true;
+      vars['insan_sayisi'] = Math.max(0, Number(vars['insan_sayisi'] || 0) - 1);
+      vars['taklitci_sayisi'] = Number(vars['taklitci_sayisi'] || 0) + 1;
+      mevcutMetanet = Math.max(5, mevcutMetanet - 12);
+      sinemaSars($('gk-sol'));
+      sonucEl.textContent = `İçerideki gerçek ${h.ad} yalvararak karların içine atıldı. İçeri aldığın ikiz ise ocağın başına geçer geçmez ateşi soğuttu (−12 Metanet).`;
+      cepNotEkle(`İkiz Paradoksu: Gerçek ${h.ad} kovuldu, taklit içeri alındı (−12 Metanet).`);
+    }
+  }
+  diegeticHudCiz();
+  korkuSeviyesiGuncelle();
+  ocakIziCiz();
+  sonucEl.hidden = false;
+  $('gk-ikiz-kapat').hidden = false;
+  nobetKaydet();
+}
+$('gk-ikiz-iceride')?.addEventListener('click', () => ikizCevapla(true));
+$('gk-ikiz-degistir')?.addEventListener('click', () => ikizCevapla(false));
+$('gk-ikiz-kapat')?.addEventListener('click', () => {
+  const m = $('gk-ikiz-modal');
   if (m) m.hidden = true;
   zamanlayicilariSenkronla();
 });
