@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Martian+Mono:wght@400..500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/system.css">
 <link rel="stylesheet" href="../../../assets/tools/oyun-sinema.css?v=2">
-<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=65">
+<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=66">
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/">
 <link rel="manifest" href="../../../manifest.webmanifest">
@@ -41,10 +41,16 @@
       <span class="gk-diegetic" title="Metanet" aria-live="polite"><span id="gk-metanet">Metanet 65</span></span>
       <button type="button" class="gk-btn" id="gk-ocak-btn" hidden>Ocak Odası (0)</button>
       <button type="button" class="gk-btn" id="gk-cep-btn" aria-expanded="false">Defter<span class="gk-hud-etiket"> (D)</span></button>
-      <button type="button" class="gk-btn" id="gk-album-btn" aria-expanded="false" title="Keşfedilen sonlar ve karşılaşılan yolcular">Albüm</button>
       <button type="button" class="gk-btn" id="gk-ses" aria-pressed="true">Ses: Açık</button>
-      <button type="button" class="gk-btn" id="gk-ses-paket" title="Gerçek CC0 korku ve dark-ambient ses paketi (4.2 MB, tarayıcı önbelleğine iner)">Atmosfer …</button>
-      <button type="button" class="gk-btn" id="gk-bastan" title="Baştan başlat">Baştan</button>
+      <div class="gk-menu-kap">
+        <button type="button" class="gk-btn" id="gk-menu-btn" aria-expanded="false" aria-haspopup="true">Menü ☰</button>
+        <div class="gk-menu-kutu" id="gk-menu-kutu" hidden role="menu">
+          <button type="button" class="gk-menu-oge" id="gk-album-btn" role="menuitem">Han Kayıt Albümü</button>
+          <button type="button" class="gk-menu-oge" id="gk-kurallar-btn" role="menuitem">Nasıl Oynanır?</button>
+          <button type="button" class="gk-menu-oge" id="gk-ses-paket" role="menuitem" title="Gerçek CC0 korku ve dark-ambient ses paketi (4.3 MB)">Atmosfer …</button>
+          <button type="button" class="gk-menu-oge" id="gk-bastan" role="menuitem">Baştan Başlat</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -167,15 +173,27 @@
     <span class="gk-korku-sekans__ust" id="gk-korku-sekans-ust"></span>
     <strong class="gk-korku-sekans__bas" id="gk-korku-sekans-bas"></strong>
   </div>
-  <div class="gk-talimat-kart" id="gk-talimat-kart" hidden role="dialog" aria-label="Geçit Talimatnamesi">
+  <div class="gk-baslik-ekran" id="gk-baslik-ekran" role="dialog" aria-label="Gece Kapısı Başlangıç Ekranı">
+    <div class="gk-baslik-ekran__ic">
+      <span class="gk-baslik-ekran__ust">DAĞ GEÇİDİ HANI · 1894 KIŞI</span>
+      <h2 class="gk-baslik-ekran__ad">GECE KAPISI</h2>
+      <p class="gk-baslik-ekran__alt">Tipi yolu kesti. Kapıyı çalan her yüz insan değil. Şafağa kadar kimin içeri gireceğine yalnız sen karar vereceksin.</p>
+      <div class="gk-baslik-ekran__aks">
+        <button type="button" class="gk-baslik-ekran__btn ana" id="gk-basla-btn">Nöbete Başla</button>
+        <button type="button" class="gk-baslik-ekran__btn" id="gk-devam-btn" hidden>Kaldığın Nöbetten Devam Et</button>
+        <button type="button" class="gk-baslik-ekran__btn" id="gk-baslik-album-btn">Han Kayıt Albümü</button>
+      </div>
+    </div>
+  </div>
+  <div class="gk-talimat-kart" id="gk-talimat-kart" hidden role="dialog" aria-label="Nöbet Özeti">
     <div class="gk-talimat-ic">
-      <div class="gk-talimat-ust">DAĞ GEÇİDİ HANI · NÖBET TALİMATNAMESİ</div>
+      <div class="gk-talimat-ust">DAĞ GEÇİDİ HANI · NÖBET ÖZETİ</div>
       <ol class="gk-talimat-liste">
-        <li><b>Yüzünü tanıyor olsan bile</b> önce eşik sınamasından geçir.</li>
-        <li><b>Kapının ardından kendi sesini duyarsan</b> cevap verme, sürgüyü çekme.</li>
-        <li id="gk-talimat-madde3"><b>Ocakta kimse kalmazsa</b> dışarıdaki seni tek bulur.</li>
+        <li><b>Olay:</b> 1894 kışında dağ hanında yalnız kaldın. Hancı odunluğa indi; şafağa kadar kapı sende.</li>
+        <li><b>Tehlike:</b> Tipide insan kılığına girip kapıyı çalan <b>taklitçiler</b> var. Birini bile içeri alırsan sabaha çıkamazsın.</li>
+        <li id="gk-talimat-madde3"><b>Görevin:</b> Gelen her yolcuyla <b>konuş</b>, şüphelenirsen <b>eşik sınaması</b> yap (Bakır Tas, Cep Saati, Yarım Ağıt, Ters Gölge) ve <b>içeri al</b> ya da <b>kapıyı kilitle</b>.</li>
       </ol>
-      <div class="gk-talimat-alt">Devam etmek için dokun</div>
+      <button type="button" class="gk-baslik-ekran__btn ana" id="gk-talimat-kapat" style="width:100%;margin-top:14px;">Anladım, Kapıya Geç</button>
     </div>
   </div>
   <div class="gk-ocak-oda" id="gk-ocak-oda" hidden role="dialog" aria-label="Ocak Odası">
@@ -221,6 +239,6 @@
     <div class="gk-cep-notlar" id="gk-cep-notlar"></div>
   </aside>
 </main>
-<script type="module" src="../../../assets/tools/gece-kapisi.js?v=99&amp;mobil=1"></script>
+<script type="module" src="../../../assets/tools/gece-kapisi.js?v=100&amp;mobil=1"></script>
 </body>
 </html>

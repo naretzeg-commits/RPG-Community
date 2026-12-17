@@ -3445,3 +3445,118 @@ html.az-hareket #top #gk-sol::before { animation: none !important; }
   position: relative;
   z-index: 2;
 }
+
+/* V2.2 Indie Standartları: Tam Ekran Başlık Ekranı, Menü Çekmecesi, 1. Kapı Adım Şeridi */
+.gk-baslik-ekran {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(16, 13, 12, 0.58) 0%, rgba(7, 6, 6, 0.96) 78%),
+    url('../../../img/sahne/gece-kapisi/han-giris.webp?v=2') center/cover no-repeat;
+}
+.gk-baslik-ekran[hidden] { display: none !important; }
+.gk-baslik-ekran__ic {
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  padding: 28px 24px;
+  border: 1px solid rgba(200, 168, 114, 0.28);
+  background: rgba(10, 9, 9, 0.84);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+.gk-baslik-ekran__ust {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: #c8a872;
+  margin-bottom: 10px;
+}
+.gk-baslik-ekran__ad {
+  margin: 0 0 12px;
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  letter-spacing: 0.12em;
+  color: #f0e6d6;
+  font-weight: 700;
+}
+.gk-baslik-ekran__alt {
+  margin: 0 0 22px;
+  color: #c7b79e;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.gk-baslik-ekran__aks {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.gk-baslik-ekran__btn {
+  padding: 11px 16px;
+  border: 1px solid rgba(200, 168, 114, 0.34);
+  background: rgba(20, 17, 15, 0.86);
+  color: #e6dac6;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.gk-baslik-ekran__btn:hover {
+  background: rgba(44, 34, 26, 0.92);
+  border-color: rgba(232, 206, 162, 0.68);
+}
+.gk-baslik-ekran__btn.ana {
+  background: rgba(154, 118, 68, 0.26);
+  border-color: #c8a872;
+  color: #f5ecdc;
+  font-weight: 600;
+}
+.gk-menu-kap {
+  position: relative;
+  display: inline-block;
+}
+.gk-menu-kutu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 178px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid rgba(200, 168, 114, 0.32);
+  background: rgba(12, 10, 10, 0.96);
+  border-radius: 5px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+}
+.gk-menu-kutu[hidden] { display: none !important; }
+.gk-menu-oge {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: #e2d5c1;
+  font-size: 0.84rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.gk-menu-oge:hover {
+  background: rgba(200, 168, 114, 0.16);
+  color: #fff6e6;
+}
+.gk-adim-serit {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border-left: 2px solid #c8a872;
+  background: rgba(24, 19, 15, 0.84);
+  color: #e4d4b7;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}

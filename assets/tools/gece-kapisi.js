@@ -32,13 +32,13 @@ import {
   GECMIS_IZLERI,
   canliTanikliklariAl,
   ifadeleriEslestir,
-} from './gece-kapisi-kadro.js?v=18';
+} from './gece-kapisi-kadro.js?v=19';
 import { inkOykusuBaslat } from './oyun-ink.js';
 import { pixiSahneKur } from './oyun-pixi.js?v=4';
 import { vizorDenetleyiciKur } from './gece-kapisi-vizor.js?v=9';
 import { pencereMotoruKur, ocakAtesiKur } from './gece-kapisi-pencere.js?v=5';
 import { zarlar, zarAlani, zarCizici, zarYuvarla } from './oyun-zari.js';
-import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=15';
+import { ortamAyarla, ortamDurdur, ortamSessizlik, icSesStereoTon, miriltiKonus, miriltiDurdur, gerilimAyarla, klostrofobiAyarla, kulakCinlamasiCal, buzKazimaCal, tebesirSesiCal, tuzSerpmeCal, aynaCatlamaCal, kandilParlamaCal, kibritSurtmeCal, analogStatikCal, bantTakilmaCal, yanlisFrekansCal, gecikmeliYankiCal, donukSessizlikVurgusuCal, kozmikUcurumCal, bakirTasCal, cepSaatiCal, yankiSesCal, kapiRitmiCal, surguSesiCal, kibritSesiCal, foleyCal, sinemaSars, kalpAtisiCal, fisiltiCal, kapiKirilmaCal, sesPaketiYukle, sesPaketiHazirMi, geceDarkAmbientAyarla } from './oyun-sinema.js?v=16';
 
 const $ = (id) => document.getElementById(id);
 const haptik = (p) => { try { navigator.vibrate?.(p); } catch {} };
@@ -46,6 +46,7 @@ const SES_RENK = { 'ŞÜPHE': '#8aa4b8', 'İÇGÜDÜ': '#c26b5c', 'VİCDAN': '#8
 const SES_PAN = { 'ŞÜPHE': -0.55, 'İÇGÜDÜ': 0.55, 'VİCDAN': -0.35, 'ESKİ BİLGİ': 0.35 };
 const SONLAR_DEPO = 'rpgcommunity-gece-kapisi-sonlar-v1';
 const ALBUM_DEPO = 'rpgcommunity-gece-kapisi-album-v1';
+const TALIMAT_DEPO = 'rpgcommunity-gece-kapisi-talimat-v1';
 const TUM_SONLAR_META = [
   { ad: 'Geçidin Yeni Hancısı', ipucu: '2. veya 3. gecede gerçek hancıyı içeri alıp şafağa ulaş.' },
   { ad: 'Şafak Tanığı', ipucu: 'İnsanları kurtarıp taklitçileri dışarıda tutarak şafağı gör.' },
@@ -773,7 +774,9 @@ function zamanlayiciDuraklatilmaliMi() {
     bekleyenRisk ||
     ($('gk-cep-panel') && !$('gk-cep-panel').hidden) ||
     ($('gk-ocak-oda') && !$('gk-ocak-oda').hidden) ||
-    ($('gk-album-modal') && !$('gk-album-modal').hidden)
+    ($('gk-album-modal') && !$('gk-album-modal').hidden) ||
+    ($('gk-baslik-ekran') && !$('gk-baslik-ekran').hidden) ||
+    ($('gk-talimat-kart') && !$('gk-talimat-kart').hidden)
   );
 }
 
@@ -1820,11 +1823,11 @@ function sohbetAlaniCiz(vakit, goster) {
     return;
   }
 
-  // Dallanan 2 katmanlı RPG diyaloğu: önce tanışma (Q1), sonra takip soruları (Q2-Q3), ardından derin insani/lore sorusu (derin: true)
-  const takipSoruldu = sorular.slice(1).some((s) => !s.derin && sorulmusSohbetler.has(`${vakit}:${s.id}`));
+  // Dallanan 2 katmanlı RPG diyaloğu: önce tanışma (Q1), sonra takip soruları, ardından derin lore & doğal sıkıştırma (sikistir: true)
+  const takipSoruldu = sorular.slice(1).some((s) => !s.derin && !s.sikistir && sorulmusSohbetler.has(`${vakit}:${s.id}`));
   const gorunenler = !ilkSoruldu
     ? [sorular[0]]
-    : sorular.slice(1).filter((s) => !sorulmusSohbetler.has(`${vakit}:${s.id}`) && (!s.derin || takipSoruldu));
+    : sorular.slice(1).filter((s) => !sorulmusSohbetler.has(`${vakit}:${s.id}`) && ((!s.derin && !s.sikistir) || takipSoruldu));
 
   for (const s of gorunenler) {
     const anahtar = `${vakit}:${s.id}`;
@@ -1848,6 +1851,14 @@ function sohbetAlaniCiz(vakit, goster) {
       }
       // V2: Derin lore soruları kozmik iz biriktirir (6. Gizli Son: Kör Yıldızın Uyanışı)
       if (s.derin && !belge.taklitMi) kozmikIz += 1;
+      // V2.2: Doğal konuşma içi "Tekrar anlat" sıkıştırması — taklitçi ezberden tekrarlar + 1.6s stratejik sessizlik!
+      if (s.sikistir && belge.taklitMi) {
+        if (sesAcik) ortamSessizlik(1600);
+        fisiltiCal(sesAcik, 0.55);
+        cepNotEkle(`${vakit}. Vakit (Tekrar Sorma): Aynı cümleyi neredeyse kelime kelime ezberden tekrarladı.`);
+      } else if (s.sikistir && !belge.taklitMi) {
+        cepNotEkle(`${vakit}. Vakit (Tekrar Sorma): Sıkıştırılınca sinirlenip yeni insani ayrıntı verdi.`);
+      }
       // V2 İmza Olay 1 — Gelin Leyla Siren UI Manipülasyonu: 2+ soruda reddetme butonu titrer
       if (belge.karakter === 'leyla') {
         const leylaSoruSayi = [...sorulmusSohbetler].filter((x) => x.startsWith(`${vakit}:`)).length;
@@ -1865,6 +1876,7 @@ function sohbetAlaniCiz(vakit, goster) {
         }
       }
       sohbetAlaniCiz(vakit, true);
+      adimIpucuGuncelle(vakit);
       caprazAlaniCiz(vakit, true);
       alametAlaniCiz(vakit, true);
       foleyCal('secim', sesAcik, '../../../');
@@ -2235,6 +2247,7 @@ function inkIncelemeCalistir(secim) {
     turuGoster(defter);
     diegeticHudCiz();
     ocakIziCiz();
+    adimIpucuGuncelle(vakit);
     secimleriListele(adim, vakit);
     if (!z.basarili && z.seviye === 'basarisiz') {
       riskTeklifiKontrolEt({
@@ -3601,6 +3614,7 @@ function sahneCiz(adim) {
     }
   }
   ocakIziCiz();
+  adimIpucuGuncelle(adim.bitti || girisEkraniMi ? 0 : vakit);
 
   if (adim.bitti) {
     defter.classList.add('safak-mod');
@@ -4840,4 +4854,86 @@ async function nobetYukle() {
   }
 }
 
-nobetYukle().then((yuklendi) => { if (!yuklendi) baslat(); });
+function menuAcKapa(ac) {
+  const kutu = $('gk-menu-kutu');
+  if (!kutu) return;
+  const durum = typeof ac === 'boolean' ? ac : kutu.hidden;
+  kutu.hidden = !durum;
+  $('gk-menu-btn')?.setAttribute('aria-expanded', durum ? 'true' : 'false');
+}
+
+function talimatAcKapa(ac) {
+  const kart = $('gk-talimat-kart');
+  if (!kart) return;
+  const durum = typeof ac === 'boolean' ? ac : kart.hidden;
+  kart.hidden = !durum;
+  if (!durum) {
+    try { localStorage.setItem(TALIMAT_DEPO, '1'); } catch {}
+  }
+  zamanlayicilariSenkronla();
+}
+
+function adimIpucuGuncelle(vakit) {
+  const el = $('gk-adim-serit');
+  if (!el) return;
+  if (sonsuzDurum || vakit !== 1 || !kapiModuAktif) {
+    el.hidden = true;
+    return;
+  }
+  const konustu = [...sorulmusSohbetler].some((x) => x.startsWith('1:'));
+  const sinadi = Boolean(ilkIncelemeYapildi);
+  el.hidden = false;
+  if (!konustu) {
+    el.textContent = 'Adım 1/3 · Önce kapıdakiyle konuş ve kim olduğunu öğren.';
+  } else if (!sinadi) {
+    el.textContent = 'Adım 2/3 · Şüphelenirsen bir eşik sınaması yap (her sınama 1 Dikkat harcar).';
+  } else {
+    el.textContent = 'Adım 3/3 · “Yeter, kararımı verdim” diyerek içeri al ya da kapıyı kilitle.';
+  }
+}
+
+$('gk-menu-btn')?.addEventListener('click', (e) => { e.stopPropagation(); menuAcKapa(); });
+$('gk-kurallar-btn')?.addEventListener('click', () => { menuAcKapa(false); talimatAcKapa(true); });
+$('gk-talimat-kapat')?.addEventListener('click', () => talimatAcKapa(false));
+document.addEventListener('click', (e) => {
+  const kap = $('gk-menu-btn')?.parentElement;
+  if (kap && !kap.contains(e.target)) menuAcKapa(false);
+});
+$('gk-album-btn')?.addEventListener('click', () => menuAcKapa(false));
+$('gk-bastan')?.addEventListener('click', () => menuAcKapa(false));
+$('gk-ses-paket')?.addEventListener('click', () => menuAcKapa(false));
+
+function baslikEkranKapat(yeniOyun = false) {
+  const b = $('gk-baslik-ekran');
+  if (b) b.hidden = true;
+  if (sesAcik && !sesPaketiHazirMi()) {
+    sesPaketiYukle().then(() => { if (sesAcik) geceDarkAmbientAyarla(geceDagilim?.geceNo || 1, true); }).catch(() => {});
+  }
+  if (yeniOyun) {
+    let gordu = false;
+    try { gordu = localStorage.getItem(TALIMAT_DEPO) === '1'; } catch {}
+    if (!gordu) talimatAcKapa(true);
+  }
+  zamanlayicilariSenkronla();
+}
+
+$('gk-basla-btn')?.addEventListener('click', () => {
+  baslat(false);
+  baslikEkranKapat(true);
+});
+$('gk-devam-btn')?.addEventListener('click', () => {
+  baslikEkranKapat(false);
+});
+$('gk-baslik-album-btn')?.addEventListener('click', () => {
+  albumAcKapa(true);
+});
+
+nobetYukle().then((yuklendi) => {
+  if (yuklendi) {
+    const dBtn = $('gk-devam-btn');
+    if (dBtn) dBtn.hidden = false;
+  } else {
+    baslat();
+  }
+  zamanlayicilariSenkronla();
+});

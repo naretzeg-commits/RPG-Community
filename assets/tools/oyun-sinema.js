@@ -1037,7 +1037,13 @@ export function buzKazimaCal(acik = true) {
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.linearRampToValueAtTime(0.022, t0 + 0.02);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11);
-    src.connect(flt).connect(g).connect(ctx.destination);
+    if (typeof ctx.createStereoPanner === 'function') {
+      const pan = ctx.createStereoPanner();
+      pan.pan.value = 0.72; // Pencere sağ kulakta
+      src.connect(flt).connect(g).connect(pan).connect(ctx.destination);
+    } else {
+      src.connect(flt).connect(g).connect(ctx.destination);
+    }
     src.start(t0, Math.random() * 2.5, 0.13);
   } catch {}
 }

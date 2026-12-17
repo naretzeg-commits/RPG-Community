@@ -379,6 +379,13 @@ export const KARAKTER_SOHBET = {
       insan: '“Vardı. Geçen kış eski hancının loncaya yazdığı bir mektup kalmış son sayfada, hiç gitmemiş. ‘Dağın altındaki tuzlu su yükseliyor, bu kış kimseyi geçirmeyin’ yazmış. Saçma geldiydi o gün. Şimdi pek saçma gelmiyor.”',
       taklit: '“Eski kâğıtlar işte, hepsi aynı rakamlar. Ocağın başında okuruz, aç artık şu kapıyı.”',
     },
+    {
+      id: 'selim_tekrar',
+      sikistir: true,
+      soru: '“Dur bir dakika. Az önce anlattığın hikâyeyi baştan, tek tek tekrar anlat.”',
+      insan: '“Ne baştan anlatacağım be! Kayalıkta üçüncü katır kaydı, arkadaki ip koptu, kervancı bağırırken ben defteri kapıp kaçtım. Yemin ederim bu soğukta aklımı oynatacağım!”',
+      taklit: '“Üç katır kayalıkta ürktü, herkes dağıldı. Işığı görünce buraya kadar yürüdüm. Ne sessiz bir gece.”',
+    },
   ],
   zubeyde: [
     {
@@ -405,6 +412,13 @@ export const KARAKTER_SOHBET = {
       soru: '“Köylüler neden bu kadar korkuyor? Dışarıdakilerle hastalığın ne ilgisi var?”',
       insan: '“İnsan korkunca kendine benzemeyeni yakar evladım. Geçen hafta aşağı köyde yüzü yanık bir çobanı taklitçi diye ahıra kilitlemişler. Dışarıdaki o şeyler kadar içerideki korku da öldürüyor.”',
       taklit: '“İnsan korkunca kendine benzemeyeni yakar evladım.”',
+    },
+    {
+      id: 'zubeyde_tekrar',
+      sikistir: true,
+      soru: '“Teyze, az önce söylediklerini bir daha tekrarla. Emin olmam gerek.”',
+      insan: '“Yüzüme bakıp inanmıyorsun değil mi evladım... Üst yaylada Fatma gelinin doğumuna gittim. İki gündür doğru dürüst uyumadım. İstersen kapının önünde ayakta durayım, yeter ki bana yaratık gibi bakma.”',
+      taklit: '“Yüzüme bakıp inanmıyorsun değil mi evladım... Üst yaylada Fatma gelinin doğumuna gittim.”',
     },
   ],
   dervis: [
@@ -433,6 +447,13 @@ export const KARAKTER_SOHBET = {
       insan: '“Üç gündür rüzgârda deniz tuzu kokusu var dedi. İki bin sekiz yüz metrede deniz ne arar? Ama haklıymış, az önce yüzüme vuran karın tadı tuzluydu.”',
       taklit: '“İhtiyar adam işte, her kış aynı şeyi söyler. Kapıyı aç da biraz ısınayım.”',
     },
+    {
+      id: 'dervis_tekrar',
+      sikistir: true,
+      soru: '“Dediğini bir daha söyle. Tekkeden çıkarken tam olarak ne oldu?”',
+      insan: '“Şeyh avlu kapısını sürgülemişti, ben arka duvardan atladım. Dizim taşa vurdu, hâlâ sızlıyor. İhtiyar ölmeden yetişeyim dedim, yetişemedim.”',
+      taklit: '“Tekke boşaldı bekçi. Herkes sustu, ben de yürümeye devam ettim. Sıcak bir köşe yeter, kimseye yük olmam.”',
+    },
   ],
   bekir: [
     {
@@ -459,6 +480,13 @@ export const KARAKTER_SOHBET = {
       soru: '“Gölün altında gördüğün şeyle bu kapıya gelenlerin ne ilgisi var?”',
       insan: '“Gölün dibindeki uyandı mı ne yaptı, bilmem... Ama uykusunda sayıklıyor. Dışarıda gezen bu suratlar onun sayıklaması, anladın mı? Kendi suratları yok, bizimkini çamurdan yoğuruyorlar. O yüzden külahı çıkarma diyorum ya!”',
       taklit: '“Göl mü? Ha, evet, soğuk göl. Hepsi oradan çıktı. Bunları içeride anlatırım, sürgüyü çek.”',
+    },
+    {
+      id: 'bekir_tekrar',
+      sikistir: true,
+      soru: '“Bekir, dur. Az önce gördüğünü baştan anlat, bu sefer saçmalamadan.”',
+      insan: '“Saçmalamıyorum ki! Kendi gözümle gördüm, gölün ortasında buz yarılınca su aşağı değil yukarı aktı. Yukarı! İnanmıyorsan git kendin bak, külahı da alma benden!”',
+      taklit: '“Gökyüzü katlandı, yıldızlar düştü, çok korkuyorum. Şimdi kapıyı açar mısın, içeride sessizce otururum.”',
     },
   ],
   kenan: [
@@ -487,6 +515,13 @@ export const KARAKTER_SOHBET = {
       insan: '“İki haftadır kimseden haber yokmuş. Beyin adamları ‘geçidi kapatın, hana da kimseyi yaklaştırmayın’ diye fısıldaşıyordu. Sanki burada bir şeyin uyanmasını bekliyorlar.”',
       taklit: '“Kış yolu kapandı diyorlar, hepsi bu. Beni içeri al da sabah yola çıkayım.”',
     },
+    {
+      id: 'kenan_tekrar',
+      sikistir: true,
+      soru: '“Yavaş ol. Atın tam nerede devrildi, baştan anlat.”',
+      insan: '“Kırık köprünün iki yüz adım yukarısında, çam köküne takıldı. Eyerin kayışı koptu, sol omzum taşın üstüne geldi. Bana sorgu mu çekiyorsun, içeride donmadan sarayım şu kolu!”',
+      taklit: '“Atım buzda kaydı ama yaram yüzeysel. Kılıfım temiz, ocağın bir köşesinde sessizce kurunup ilk ışıkta giderim.”',
+    },
   ],
   yusuf: [
     {
@@ -513,6 +548,13 @@ export const KARAKTER_SOHBET = {
       soru: '“Köprüde başka bir şey gördün mü?”',
       insan: '“Hancının pirinç feneri karın üstünde duruyordu. Dokundum, hâlâ ılıktı. Ama etrafında tek bir ayak izi bile yoktu, sanki biri gökten bırakmış.”',
       taklit: '“Kar her şeyi örtmüş usta, bir şey görünmüyor. Aç artık şu kapıyı.”',
+    },
+    {
+      id: 'yusuf_tekrar',
+      sikistir: true,
+      soru: '“Yusuf, dur. Kasabadan dönerken tam olarak ne oldu, baştan söyle.”',
+      insan: '“Bakkalda para üstünü eksik verdi sandım, geri döndüm, o yüzden akşama kaldım usta. Köprüye geldiğimde hava kararmıştı, çuval elimden kaydı. Kızma ne olur...”',
+      taklit: '“Kasabadan geldim usta, sonra odunluğa baktım ama kimse yoktu. Çok üşüdüm, ellerimi hissetmiyorum.”',
     },
   ],
   leyla: [
@@ -541,6 +583,13 @@ export const KARAKTER_SOHBET = {
       insan: '“Yukarı köyde kış düğünlerinde kuru kızılcıkla dağ mersini örerler, alkarısı gelini almasın diye. Komik değil mi? Alkarısından kaçayım derken tipide kaldım; atlar gökteki o yeşil yarığı görünce arabayı devirdi.”',
       taklit: '“Dağın gelini böyle takar bekçi. Sen de beğendin, gözünü alamıyorsun. Hadi, fazla bekletme beni.”',
     },
+    {
+      id: 'leyla_tekrar',
+      sikistir: true,
+      soru: '“Bana öyle bakmayı kes. Alaydan nasıl kaçtığını baştan, doğru düzgün anlat.”',
+      insan: '“Tamam, oyun oynamayayım... Arabayı durdurup mola verdiler, herkes ateşe bakarken karanlığa yürüyüp gittim. Ayakkabımın biri çamura saplandı, tek çorapla yürüdüm buraya kadar. Şimdi inandın mı?”',
+      taklit: '“Gözlerime bak bekçi, soğuk beni hiç tutmaz. Sürgüyü çek, ocağın başında saçlarımı kuruturken sana eski şarkılar söylerim.”',
+    },
   ],
   hanci: [
     {
@@ -567,6 +616,13 @@ export const KARAKTER_SOHBET = {
       soru: '“Taş kapağın altında ne var?”',
       insan: '“Babam hiç adını anmadı. Sadece ‘dağ her otuz yılda bir aşağıdakini kusar, o yıl rüzgâr tuz kokar’ derdi. Kapak bu gece dayandıysa sabaha kapanır. Dayanmadıysa zaten halimiz duman.”',
       taklit: '“Eski kiler işte, boş laflar. Aç kapıyı evlat, üşüdüm.”',
+    },
+    {
+      id: 'hanci_tekrar',
+      sikistir: true,
+      soru: '“Dur bakalım. Odunlukta tam olarak ne oldu, baştan anlat.”',
+      insan: '“Be hey evlat! Kiriş sol omzuma indi, çam yığınının altında kaldım. Senin beline taktığın şu pirinç anahtarın yedeğini ocağın üst rafına koymuştum, inanmıyorsan uzan bak!”',
+      taklit: '“Odunluğun kapısı üstüme kilitlendi evlat. Zor açtım, hemen koştum. Kendi hanımın kapısında beni sorguya mı çekiyorsun?”',
     },
   ],
 };
