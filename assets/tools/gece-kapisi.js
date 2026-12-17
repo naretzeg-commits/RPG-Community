@@ -1906,7 +1906,14 @@ function sohbetAlaniCiz(vakit, goster) {
   eylemSatirlariEkle();
 }
 
-function caprazAlaniCiz(vakit, goster) {
+function caprazAlaniCiz() {
+  // Tasarım kararı: "Üstüne git" çapraz sorgu butonu kaldırıldı (sade doğal konuşma akışı).
+  const btn = $('gk-capraz-btn');
+  if (btn) btn.hidden = true;
+  return;
+}
+
+function _eskiCaprazAlaniCiz(vakit, goster) {
   const btn = $('gk-capraz-btn');
   if (sonsuzDurum) {
     btn.hidden = true;
