@@ -546,14 +546,10 @@ function konusmaDurumuAyarla(acik, karakter = 'anlatici') {
   if (kap) kap.classList.toggle('gk-konusuyor', aktifMi);
   clearInterval(konusmaIfadeTimer);
   konusmaIfadeTimer = 0;
-  if (aktifMi && KARAKTER_META[karakter]?.ifadeler?.konus && !azHareket()) {
-    let agizAcik = false;
-    konusmaIfadeTimer = setInterval(() => {
-      if (aktifPortreKarakter !== karakter || ifadeGeriDonTimer) return;
-      agizAcik = !agizAcik;
-      const img = $('gk-portre');
-      if (img) img.src = portreYoluBul(karakter, agizAcik ? 'konus' : 'normal');
-    }, 155);
+  /* V4 Paket A: 155ms mekanik aç-kapa animasyonu kaldırıldı; konuşma vurgusunda organik ifade geçişi */
+  if (aktifMi && KARAKTER_META[karakter]?.ifadeler?.konus && !ifadeGeriDonTimer) {
+    const img = $('gk-portre');
+    if (img) img.src = portreYoluBul(karakter, 'konus');
   } else if (aktifPortreKarakter && KARAKTER_META[aktifPortreKarakter]?.ifadeler && !ifadeGeriDonTimer) {
     const img = $('gk-portre');
     if (img) img.src = portreYoluBul(aktifPortreKarakter, 'normal');
@@ -604,9 +600,9 @@ function sadeceSonTuruGoster(defter) {
 function retroSatirlariOynat(turEl, satirlar, { karakter = 'anlatici', ekBloklar = [] } = {}) {
   retroAkisDurdur();
   const sayfalar = [];
-  // En fazla 2 kısa satırı tek sayfada topla ki hiç taşma/scrollbar olmasın
-  for (let i = 0; i < satirlar.length; i += 2) {
-    sayfalar.push({ tip: 'metin', satirlar: satirlar.slice(i, i + 2) });
+  // V4 Paket A: Gereksiz Devam kesintilerini bitirmek için 4 satıra kadar akıcı tek sayfa
+  for (let i = 0; i < satirlar.length; i += 4) {
+    sayfalar.push({ tip: 'metin', satirlar: satirlar.slice(i, i + 4) });
   }
   if (ekBloklar.length) {
     sayfalar.push({ tip: 'ek', bloklar: ekBloklar });
@@ -1942,11 +1938,9 @@ function sohbetAlaniCiz(vakit, goster) {
       clearTimeout(donukBakisTimer);
       donukBakisTimer = 0;
       const kap = $('gk-portre-kap');
-      const durakMs = azHareket() ? 0 : (vakit >= 2 ? 580 : 280);
+      const durakMs = azHareket() ? 0 : (vakit >= 2 ? 110 : 70);
       if (durakMs > 0) {
         kap?.classList.add('gk-donuk-bakis');
-        ortamSessizlik(vakit >= 2 ? 680 : 360);
-        if (vakit >= 2) donukSessizlikVurgusuCal(sesAcik);
         donukBakisTimer = setTimeout(() => {
           donukBakisTimer = 0;
           kap?.classList.remove('gk-donuk-bakis');
@@ -3589,6 +3583,34 @@ function sahneCiz(adim) {
   const girisEkraniMi = !adim.bitti && adim.secimler.some((c) => c.metin.includes('ilk kapıya yaklaş'));
   if (girisEkraniMi) hanciGirisSohbetCiz(secEl);
 
+  // V4 Paket A: Tam ekran sinematik final sınıfı + Imperceptible Creep & 75ms mikro-bozukluk
+  const sahneGridEl = document.querySelector('.gk-sahne-grid');
+  if (sahneGridEl) sahneGridEl.classList.toggle('gk-son-aktif', Boolean(adim.bitti));
+  const portreKapEl = $('gk-portre-kap');
+  if (portreKapEl) {
+    portreKapEl.classList.remove('gk-insan-nefes', 'gk-taklit-yaklas');
+    if (!adim.bitti && !girisEkraniMi && vakit >= 1) {
+      const bCreep = vakitBelgesiAl(vakit);
+      if (bCreep) {
+        void portreKapEl.offsetWidth;
+        portreKapEl.classList.add(bCreep.taklitMi ? 'gk-taklit-yaklas' : 'gk-insan-nefes');
+        clearTimeout(subliminalTimer);
+        if (bCreep.taklitMi && !azHareket()) {
+          const gecikme = 9500 + Math.floor(Math.random() * 4500);
+          subliminalTimer = setTimeout(() => {
+            if (aktifPortreKarakter !== bCreep.karakter || ifadeGeriDonTimer) return;
+            const img = $('gk-portre');
+            if (!img) return;
+            const oncekiSrc = img.src;
+            img.src = portreYoluBul(bCreep.karakter, 'bozuk');
+            subliminalGeriTimer = setTimeout(() => {
+              if (aktifPortreKarakter === bCreep.karakter && !ifadeGeriDonTimer) img.src = oncekiSrc;
+            }, 75);
+          }, gecikme);
+        }
+      }
+    }
+  }
   defter.append(turEl);
   turuGoster(defter);
   diegeticHudCiz();
@@ -3728,7 +3750,7 @@ function sahneCiz(adim) {
         : sonBaslik === 'Kör Yıldızın Uyanışı'
           ? 'Şafağa sağ ulaştın ama artık geçidin sırrını biliyorsun: gökyüzündeki yeşil yarık kapanırken donmuş gölün altındaki kadim şehir bir kez daha nefes aldı. (Gizli Kozmik Son)'
           : sonBaslik === 'Kanlı Eşik'
-            ? 'İçerideki silahlı yolcu taklitçiyi durdurdu, şafağa sağ ulaştın.'
+            ? 'İçerideki uyanık yolcu son anda taklitçiyi durdurdu, şafağa sağ ulaştın.'
             : 'Taklitçileri dışarıda tutup insanları kurtararak şafağı gördün.';
     const kayitMetin = gecitKaydiOlustur(sonBaslik, vars);
     ozetKart.innerHTML = `<div class="gk-son-ozet-bas">${durumEtiket}</div><p class="gk-son-ozet-alt">${ozetMetin}</p><p class="gk-son-ozet-alt" style="margin-top:6px;font-style:italic;color:#c8b89f;">${kayitMetin}</p>`;
@@ -4938,6 +4960,7 @@ $('gk-ses-paket')?.addEventListener('click', () => menuAcKapa(false));
 function baslikEkranKapat(yeniOyun = false) {
   const b = $('gk-baslik-ekran');
   if (b) b.hidden = true;
+  document.body.classList.add('gk-oyunda');
   if (sesAcik && !sesPaketiHazirMi()) {
     sesPaketiYukle().then(() => { if (sesAcik) geceDarkAmbientAyarla(geceDagilim?.geceNo || 1, true); }).catch(() => {});
   }

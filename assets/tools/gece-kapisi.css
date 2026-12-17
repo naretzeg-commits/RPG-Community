@@ -3646,3 +3646,244 @@ html.az-hareket #top #gk-sol::before { animation: none !important; }
 #gk-album-modal { z-index: 65; }
 #gk-elci-modal { z-index: 62; }
 .gk-baslik-ekran { overflow-y: auto; }
+
+
+/* ==========================================================================
+   V4 PAKET A — 1894 HAN KAPISI SİNEMATOGRAFİ, 3 KATMANLI OÜKLÜZYON & DIEGETIC HUD
+   ========================================================================== */
+
+/* 1. Web Dashboard Üst Barının İmhası -> Şeffaf Diegetic Üst Şerit */
+#top > .gk-ust {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 36;
+  padding: 10px 20px 18px;
+  background: linear-gradient(180deg, rgba(5, 4, 6, .88) 0%, rgba(5, 4, 6, .42) 62%, rgba(5, 4, 6, 0) 100%);
+  border-bottom: 0;
+  pointer-events: none;
+}
+#top > .gk-ust > * {
+  pointer-events: auto;
+}
+body.gk-oyunda #top > .gk-ust .gk-ust__sol a {
+  display: none;
+}
+#top > .gk-ust .gk-btn {
+  background: rgba(12, 10, 9, .52);
+  border-color: rgba(200, 168, 114, .22);
+  backdrop-filter: blur(4px);
+  color: #e4d6be;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+#top > .gk-ust .gk-btn:hover {
+  background: rgba(34, 26, 18, .82);
+  border-color: rgba(228, 198, 146, .62);
+  color: #fff6e6;
+}
+#top > .gk-ust .gk-btn[aria-pressed="true"] {
+  background: rgba(200, 168, 114, .18);
+  color: #f3dfb8;
+  border-color: rgba(200, 168, 114, .46);
+}
+#top > .gk-sahne-grid {
+  height: 100dvh !important;
+}
+
+/* 2. 3 Katmanlı Gerçek 1894 Han Kapısı Sahnesi (Ön Plan Pervaz Oklüzyonu + Sıcak/Soğuk Kontrast) */
+#top #gk-sol .gk-arka {
+  filter: brightness(.46) contrast(1.18) saturate(.68) sepia(.12);
+}
+#top #gk-kapi-cerceve {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 10 !important;
+  pointer-events: none !important;
+}
+#top #gk-kapi-cerceve .gk-kapi-kanat.sol {
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: clamp(44px, 7.5vw, 118px) !important;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,215,160,.02) 0 2px, transparent 2px 14px),
+    linear-gradient(90deg, #070504 0%, #17110c 74%, #261b12 94%, rgba(212,152,78,.28) 99%, rgba(0,0,0,0) 100%) !important;
+  box-shadow: 18px 0 42px rgba(0,0,0,.92) !important;
+  border-right: 1px solid rgba(200,168,114,.16) !important;
+}
+#top #gk-kapi-cerceve .gk-kapi-kanat.sag {
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 46.5% !important;
+  width: clamp(22px, 3vw, 44px) !important;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(212,152,78,.22) 10%, #20160f 24%, #100c09 78%, rgba(4,4,6,.92) 100%) !important;
+  box-shadow: -16px 0 38px rgba(0,0,0,.85), 24px 0 56px rgba(4,4,6,.94) !important;
+  border-left: 1px solid rgba(200,168,114,.14) !important;
+}
+#top #gk-kapi-cerceve .gk-kapi-esik-ust {
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: clamp(38px, 6.2dvh, 66px) !important;
+  background: linear-gradient(180deg, #070504 0%, rgba(16,12,9,.82) 55%, rgba(0,0,0,0) 100%) !important;
+}
+
+/* 3. Organik Kandil Işığı Halesi & 1894 Dagerotip Film Greni (0% GPU/Fan Yükü) */
+.gk-kandil-hale {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 48% at 44% 72%, rgba(226, 152, 66, .13) 0%, rgba(180, 102, 38, .04) 48%, transparent 76%),
+    radial-gradient(ellipse 56% 52% at 24% 28%, rgba(88, 128, 168, .08) 0%, transparent 70%);
+  animation: gk-kandil-titreme 5.4s ease-in-out infinite alternate;
+}
+@keyframes gk-kandil-titreme {
+  0%   { opacity: .78; }
+  35%  { opacity: .98; }
+  62%  { opacity: .84; }
+  100% { opacity: 1; }
+}
+.gk-film-gren {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  opacity: .055;
+  background-image: radial-gradient(rgba(240, 224, 198, .55) 0.55px, transparent 0.55px);
+  background-size: 3px 3px;
+  mix-blend-mode: overlay;
+}
+html.az-hareket .gk-kandil-hale { animation: none; opacity: .85; }
+
+/* 4. Sticker Portreye Son: Kapı Aralığına Oturan Rim-Light + Alt Temas Gölgesi + Imperceptible Creep */
+@media (min-width: 861px) {
+  #top #gk-portre-kap.gk-cutout {
+    left: 6.5% !important;
+    width: min(41.5%, 520px) !important;
+    height: 89% !important;
+    z-index: 8 !important;
+  }
+  #top #gk-portre-kap.gk-cutout img {
+    filter:
+      sepia(.24) contrast(1.09) brightness(.94)
+      drop-shadow(12px -4px 22px rgba(220, 148, 66, .24))
+      drop-shadow(-10px 8px 26px rgba(0, 0, 0, .92)) !important;
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.92) 13%, #000 26%, #000 100%) !important;
+    mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.92) 13%, #000 26%, #000 100%) !important;
+    animation: none !important;
+  }
+  #top #gk-portre-kap.gk-insan-nefes img {
+    animation: gk-insan-nefes-anim 5.8s ease-in-out infinite !important;
+  }
+  #top #gk-portre-kap.gk-taklit-yaklas img {
+    animation: gk-taklit-creep 20s linear forwards !important;
+  }
+  @keyframes gk-insan-nefes-anim {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-2.5px) scale(1.012); }
+  }
+  @keyframes gk-taklit-creep {
+    0%   { transform: translateY(0) scale(1); }
+    100% { transform: translateY(4px) scale(1.055); }
+  }
+
+  /* Sağ taraf karanlık iç han gradyanı: diyalog alanı pürüzsüz okunur */
+  #top #gk-sol::after {
+    background: linear-gradient(90deg, rgba(4,4,6,.08) 0%, rgba(4,4,6,0) 36%, rgba(6,5,7,.78) 51%, rgba(6,5,7,.94) 100%) !important;
+  }
+
+  /* Oda geçişleri: sol üstte belirgin, temiz diegetic sekmeler */
+  #top #gk-han-odalar {
+    top: 52px !important;
+    left: 20px !important;
+    z-index: 22 !important;
+    opacity: .84 !important;
+    gap: 10px !important;
+  }
+  #top #gk-han-odalar button {
+    font-size: 11px !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+    color: #bfb097 !important;
+    border-bottom: 1px solid transparent !important;
+    padding: 4px 6px !important;
+  }
+  #top #gk-han-odalar button.aktif,
+  #top #gk-han-odalar button:hover {
+    color: #f4e2be !important;
+    border-bottom-color: #c8a872 !important;
+  }
+
+  /* Diyalog & Seçenekler: sıfır boşluk dağınıklığı, sinematik hizalama */
+  #top #gk-diyalog-kutu {
+    top: 11% !important;
+    right: 4% !important;
+    width: min(44%, 560px) !important;
+    max-height: 41dvh !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+  }
+  #top > .gk-sahne-grid > .gk-sag {
+    right: 4% !important;
+    bottom: 4.5% !important;
+    width: min(44%, 560px) !important;
+    max-height: 41dvh !important;
+  }
+
+  /* 5. Tam Ekran Sinematik Final Sahnesi: Sıfır Metin/Buton Çakışması */
+  #top > .gk-sahne-grid.gk-son-aktif #gk-portre-kap,
+  #top > .gk-sahne-grid.gk-son-aktif #gk-kapi-cerceve,
+  #top > .gk-sahne-grid.gk-son-aktif #gk-han-odalar {
+    display: none !important;
+  }
+  #top > .gk-sahne-grid.gk-son-aktif #gk-sol .gk-arka {
+    filter: brightness(.54) contrast(1.12) saturate(.88) !important;
+  }
+  #top > .gk-sahne-grid.gk-son-aktif #gk-sol::after {
+    background: radial-gradient(circle at 50% 42%, rgba(6,5,7,.42) 0%, rgba(4,4,6,.88) 100%) !important;
+  }
+  #top > .gk-sahne-grid.gk-son-aktif #gk-diyalog-kutu {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    top: 9% !important;
+    width: min(680px, 88vw) !important;
+    max-height: 42dvh !important;
+    padding: 18px 22px !important;
+    background: rgba(8, 7, 9, .72) !important;
+    border: 1px solid rgba(200, 168, 114, .26) !important;
+    border-radius: 6px !important;
+    backdrop-filter: blur(6px);
+  }
+  #top > .gk-sahne-grid.gk-son-aktif > .gk-sag {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    bottom: 4% !important;
+    width: min(680px, 88vw) !important;
+    max-height: 42dvh !important;
+    padding: 14px 18px !important;
+    background: rgba(8, 7, 9, .78) !important;
+    border: 1px solid rgba(200, 168, 114, .22) !important;
+    border-radius: 6px !important;
+    backdrop-filter: blur(6px);
+  }
+}
+
+/* Mobil: kapı pervazı ince çerçeve olarak sade kalsın */
+@media (max-width: 860px) {
+  #top #gk-kapi-cerceve .gk-kapi-kanat.sol { width: 16px !important; }
+  #top #gk-kapi-cerceve .gk-kapi-kanat.sag { display: none !important; }
+  #top > .gk-ust { position: sticky; background: rgba(8, 7, 9, .92); }
+}
