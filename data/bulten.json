@@ -1,6 +1,45 @@
 {
-  "guncelleme": "2026-12-18T02:58:08.510Z",
+  "guncelleme": "2026-12-18T11:43:21.423Z",
   "haberler": [
+    {
+      "id": "roleplayturk-1",
+      "baslik": "Astartes II, 18 Aralık’ta Warhammer+’ta: Sırada Deathwatch var",
+      "ozet": "Astartes II’nin yayın saati belli oldu. Warhammer+ için duyurulan 18 Aralık prömiyerini ve yeni fragmanın Deathwatch odağını derledik.",
+      "url": "https://roleplayturk.net/astartes-ii-warhammer-plus/",
+      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/astartes-ii-warhammer-plus.jpg",
+      "tarih": "2026-12-18T10:00:00.000Z",
+      "kaynak": "Roleplay Turk",
+      "kaynakId": "roleplayturk",
+      "kaynakUrl": "https://roleplayturk.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-1",
+      "baslik": "Flip City: Car Dealership Simulator Türkçe Dil Desteğiyle Ocak Ayında Geliyor",
+      "ozet": "Flip City: Car Dealership Simulator, 28 Ocak 2027'de Türkçe dil desteğiyle Steam'e geliyor. İkinci el otomobil alıp satın, tamir edin ve galerinizi büyütün. Flip City: Car Dealership Simulator Türkçe Dil Deste…",
+      "url": "https://frpnet.net/haberler/oyun-haberleri/flip-city-car-dealership-simulator-turkce-cikis-tarihi",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/flip-city-ikinci-el-arac.jpg",
+      "tarih": "2026-12-18T09:53:51.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "geekyapar-1",
+      "baslik": "Harry Potter dizisi için ilk tepkiler geldi: İlk iki bölümü izleyenlerin çoğu övdü, dizi 25 Aralık’ta HBO Max’te başlıyor",
+      "ozet": "HBO'nun Harry Potter dizisinin ilk iki bölümünü izleyen eleştirmen ve gazetecilerin ilk tepkileri çoğunlukla olumlu; resmî incelemeler için ambargo sürüyor. Yazının tamamı Geekyapar! sitesinde",
+      "url": "https://geekyapar.com/harry-potter-dizisi-icin-ilk-tepkiler-geldi/",
+      "gorsel": "https://geekyapar.com/wp-content/uploads/2026/12/harry-potter-dizisi-1.jpg",
+      "tarih": "2026-12-18T06:00:00.000Z",
+      "kaynak": "Geekyapar",
+      "kaynakId": "geekyapar",
+      "kaynakUrl": "https://geekyapar.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
     {
       "id": "kayip-rihtim-1",
       "baslik": "Vikipedi, İçinde Dolaşılabilen Fantastik Bir Kütüphaneye Dönüştürüldü",
@@ -93,7 +132,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "roleplayturk-1",
+      "id": "roleplayturk-2",
       "baslik": "The Hunt for Gollum: Yeni Yüzüklerin Efendisi filminin ilk fragmanı",
       "ozet": "Warner Bros. ilk The Hunt for Gollum fragmanını yayımladı. Andy Serkis’in Orta Dünya’ya dönüşü, kadro ve 2027 vizyon bilgilerini derledik.",
       "url": "https://roleplayturk.net/the-hunt-for-gollum-ilk-fragman/",
@@ -106,7 +145,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-1",
+      "id": "frpnet-2",
       "baslik": "Neuromancer Dizisinden Yeni Tanıtım: Bridge Teknolojisi ve Matrix Ortaya Çıktı",
       "ozet": "Apple TV, Neuromancer dizisi için Introducing Bridge adlı yeni tanıtımı yayımladı. Kurmaca beyin-bilgisayar arayüzü Bridge, Matrix ağına erişim vaat ediyor. Neuromancer Dizisinden Yeni Tanıtım: Bridge Teknoloj…",
       "url": "https://frpnet.net/haberler/dizi-haberleri/neuromancer-introducing-bridge-yeni-tanitim-apple-tv",
@@ -158,7 +197,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-2",
+      "id": "frpnet-3",
       "baslik": "Yeni Alien Filminin Yönetmeni Sébastien Vaniček Oldu",
       "ozet": "Yeni Alien filminin yönetmeni Sébastien Vaniček oldu. Ridley Scott'ın yapımcılığını üstleneceği bilimkurgu korku filmi hakkında ilk detaylar belli oldu. Yeni Alien Filminin Yönetmeni Sébastien Vaniček Oldu ilk…",
       "url": "https://frpnet.net/haberler/sinema-haberleri/yeni-alien-filmi-sebastien-vanicek",
@@ -171,7 +210,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "geekyapar-1",
+      "id": "geekyapar-2",
       "baslik": "Squadron 42 çıkış tarihi belli oldu: Star Citizen evrenindeki tek oyunculu oyun 30 Haziran 2027’de PC’ye geliyor",
       "ozet": "Cloud Imperium Games, Star Citizen evreninde geçen tek oyunculu bilim kurgu oyunu Squadron 42'nin 30 Haziran 2027'de Steam ve RSI platformu üzerinden PC'ye geleceğini açıkladı. Yazının tamamı Geekyapar! sitesi…",
       "url": "https://geekyapar.com/squadron-42-cikis-tarihi-30-haziran-2027/",
@@ -197,7 +236,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-3",
+      "id": "frpnet-4",
       "baslik": "Kathleen Kennedy Diyor Ki, “Lucas, Aslında Star Wars Devam Filmleri Çekmeyecekti!”",
       "ozet": "Disney’in kanatları altındaki Lucasfilm‘in bir numaralı koltuğundan ayrılan Kathleen Kennedy, katıldığı bir programda George Lucas’ın aslında Star Wars ile işinin bittiğini ve devam filmlerini çekmeyi düşünmed…",
       "url": "https://frpnet.net/haberler/sinema-haberleri/kathleen-kennedy-diyor-ki-lucas-aslinda-star-wars-devam-filmleri-cekmeyecekti",
@@ -210,33 +249,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-4",
-      "baslik": "Portraits of Delusion Fragmanı Yayınlandı: Disney+’tan Vampirli Kore Dizisi Geliyor",
-      "ozet": "Disney+ ve Hulu'nun vampir temalı Kore dizisi Portraits of Delusion için ilk fragman yayımlandı. Kim Seon-ho ve Suzy'nin dizisi 6 Ocak 2027'de başlıyor. Portraits of Delusion Fragmanı Yayınlandı: Disney+’tan V…",
-      "url": "https://frpnet.net/haberler/dizi-haberleri/portraits-of-delusion-fragman-disney-plus-vampir-kore-dizisi",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/portraits-of-delusion-fragman-sahnesi.jpg",
-      "tarih": "2026-12-16T12:55:00.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-5",
-      "baslik": "Meta’nın Project Vellum Planı Ortaya Çıktı: Yapay Zeka İçin 20 Milyon Kitap Hedefi",
-      "ozet": "Meta'nın Project Vellum belgeleri, yapay zeka eğitimi için 20 milyon kitap tarama hedefini ortaya koydu. Kayıtlarda 1,23 milyon kitabın tarandığı görülüyor. Meta’nın Project Vellum Planı Ortaya Çıktı: Yapay Ze…",
-      "url": "https://frpnet.net/haberler/edebiyat-haberleri/meta-project-vellum-20-milyon-kitap-yapay-zeka-telif",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2019/02/book-kitap-resim-1024x682.jpg",
-      "tarih": "2026-12-16T10:26:32.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "roleplayturk-2",
+      "id": "roleplayturk-3",
       "baslik": "Guide to the Dalelands: Forgotten Realms’in vadilerine yeni bir D&D kaynak kitabı",
       "ozet": "Mythmakers ve Ed Greenwood’un Guide to the Dalelands kitabı, 12 vadiyi, yeni karakter seçeneklerini ve üç başlangıç macerasını oyun masasına taşıyor.",
       "url": "https://roleplayturk.net/guide-to-the-dalelands-forgotten-realms-kaynak-kitabi/",
@@ -249,7 +262,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "geekyapar-2",
+      "id": "geekyapar-3",
       "baslik": "The Walking Dead: Dead City 4. sezonla dönmeyecek: AMC, Tokyo’da geçen iki sezonluk bir Walking Dead animesi sipariş etti",
       "ozet": "AMC Studios Başkanı Dan McDermott, The Walking Dead: Dead City'nin dördüncü sezonla dönmeyeceğini, Tokyo'da geçen iki sezonluk bir animenin ise Japonya'da yapıldığını söyledi. Yazının tamamı Geekyapar! sitesin…",
       "url": "https://geekyapar.com/the-walking-dead-dead-city-sona-erdi-anime-geliyor/",
@@ -262,7 +275,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "roleplayturk-3",
+      "id": "roleplayturk-4",
       "baslik": "D&D Unearthed Arcana Underdark Options 3: dört alt sınıf yeniden testte",
       "ozet": "D&D’nin Underdark Options 3 paketi dört alt sınıfı yeniden test ediyor. Circle of Spores değişiklikleri ve 17 Aralık geri bildirim takvimi öne çıkıyor.",
       "url": "https://roleplayturk.net/dnd-unearthed-arcana-underdark-options-3-alt-siniflar/",
@@ -302,6 +315,28 @@
     }
   ],
   "videolar": [
+    {
+      "id": "5eCE0RVGnYk",
+      "baslik": "Zindan ve Zindanlar Bölüm 83 | Sahte Umut",
+      "kanal": "PurpleGob",
+      "kanalId": "purplegob",
+      "kanalUrl": "https://www.youtube.com/channel/UCVh50vH1XuIMG5Ob8Ps8QCA",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=5eCE0RVGnYk",
+      "kapak": "https://i.ytimg.com/vi/5eCE0RVGnYk/hqdefault.jpg",
+      "tarih": "2026-12-18T10:46:04.000Z"
+    },
+    {
+      "id": "9dCs6EmpuXM",
+      "baslik": "Yeni üye robotun ayaklarını gördü - #dnd #dungeonsanddragons #türkçednd #ttrpg #komik #shorts",
+      "kanal": "Roll 101",
+      "kanalId": "roll-101",
+      "kanalUrl": "https://www.youtube.com/channel/UCSNlV2pVWLk7CdIay-khwgw",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=9dCs6EmpuXM",
+      "kapak": "https://i.ytimg.com/vi/9dCs6EmpuXM/hqdefault.jpg",
+      "tarih": "2026-12-18T09:00:14.000Z"
+    },
     {
       "id": "GXs6zYWvQ5c",
       "baslik": "Warhammer Decaying Dharma 4.Bölüm RPG/FRP",
@@ -345,17 +380,6 @@
       "url": "https://www.youtube.com/watch?v=yAXt9MVBYNk",
       "kapak": "https://i.ytimg.com/vi/yAXt9MVBYNk/hqdefault.jpg",
       "tarih": "2026-12-17T17:45:24.000Z"
-    },
-    {
-      "id": "6IpwsPqm3Zc",
-      "baslik": "Kış Yaklaşıyor | Ejderha Kışı: Kışgörmez'in Külleri | B1",
-      "kanal": "Roll 101",
-      "kanalId": "roll-101",
-      "kanalUrl": "https://www.youtube.com/channel/UCSNlV2pVWLk7CdIay-khwgw",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=6IpwsPqm3Zc",
-      "kapak": "https://i.ytimg.com/vi/6IpwsPqm3Zc/hqdefault.jpg",
-      "tarih": "2026-12-17T17:00:17.000Z"
     },
     {
       "id": "XeX6ZYm_k-4",
@@ -598,17 +622,6 @@
       "url": "https://www.youtube.com/watch?v=fPISlwBp5UA",
       "kapak": "https://i.ytimg.com/vi/fPISlwBp5UA/hqdefault.jpg",
       "tarih": "2026-12-09T19:21:47.000Z"
-    },
-    {
-      "id": "QuM1ah0Xmyw",
-      "baslik": "Zindan ve Zindanlar Bölüm 83 | Sahte Umut",
-      "kanal": "PurpleGob",
-      "kanalId": "purplegob",
-      "kanalUrl": "https://www.youtube.com/channel/UCVh50vH1XuIMG5Ob8Ps8QCA",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=QuM1ah0Xmyw",
-      "kapak": "https://i.ytimg.com/vi/QuM1ah0Xmyw/hqdefault.jpg",
-      "tarih": "2026-12-07T23:04:16.000Z"
     },
     {
       "id": "HwxVqJr3T9Y",
