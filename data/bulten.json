@@ -1,6 +1,45 @@
 {
-  "guncelleme": "2026-12-18T17:00:22.306Z",
+  "guncelleme": "2026-12-18T21:23:48.626Z",
   "haberler": [
+    {
+      "id": "fantastik-canavarlar-1",
+      "baslik": "Profesör Pomona Sprout Öneriyor: Köklerin Uyuduğu Gece",
+      "ozet": "Profesör Sprout’un serasından Kayıp Rıhtım’ın yeni antolojisine uzanan bir yolculuk. Köklerin Uyuduğu Gece, botanik temalı 20 özgün öyküyle okurlarını bekliyor. The post Profesör Pomona Sprout Öneriyor: Kökler…",
+      "url": "https://fantastikcanavarlar.com/haberler/koklerin-uyudugu-gece/",
+      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/12/Koklerin-Uyudugu-Gece-650x366.jpg",
+      "tarih": "2026-12-18T17:55:51.000Z",
+      "kaynak": "Fantastik Canavarlar",
+      "kaynakId": "fantastik-canavarlar",
+      "kaynakUrl": "https://fantastikcanavarlar.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-1",
+      "baslik": "The Witcher IV Türkçe Geliyor: Yerelleştirmeyi 23 Studios Üstlendi",
+      "ozet": "The Witcher IV Türkçe arayüz ve altyazı desteğiyle gelecek. CD Projekt RED'in yeni rol yapma oyununun metin yerelleştirmesini 23 Studios üstlendi. The Witcher IV Türkçe Geliyor: Yerelleştirmeyi 23 Studios Üstl…",
+      "url": "https://frpnet.net/haberler/oyun-haberleri/the-witcher-4-turkce-23-studios",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2025/02/the-witcher-4-ciri.jpg",
+      "tarih": "2026-12-18T16:03:58.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "roleplayturk-1",
+      "baslik": "Black Library Live: 2027’ye uzanan Warhammer kitapları",
+      "ozet": "Black Library Live, Warhammer 40K, Age of Sigmar ve The Old World için yeni kitapları ve geri dönen baskıları tanıttı.",
+      "url": "https://roleplayturk.net/black-library-live-2027-romanlar/",
+      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/black-library-live-2027-romanlar.jpg",
+      "tarih": "2026-12-18T16:00:00.000Z",
+      "kaynak": "Roleplay Turk",
+      "kaynakId": "roleplayturk",
+      "kaynakUrl": "https://roleplayturk.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
     {
       "id": "kayip-rihtim-1",
       "baslik": "Lanetli Kaset Temalı Korku Filmi İlk Fragmanıyla Büyük Ses Getirdi",
@@ -37,6 +76,45 @@
       "kaynak": "Merlin'in Kazanı",
       "kaynakId": "merlinin-kazani",
       "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-2",
+      "baslik": "Attack on Titan Filminin Yönetmeni J.A. Bayona Oldu",
+      "ozet": "Attack on Titan filmi yeniden gündemde. Warner Bros. uyarlamasını Jurassic World: Fallen Kingdom yönetmeni J.A. Bayona yönetecek. Attack on Titan Filminin Yönetmeni J.A. Bayona Oldu ilk olarak FRPNET 'te yayın…",
+      "url": "https://frpnet.net/haberler/sinema-haberleri/attack-on-titan-filmi-ja-bayona",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2026/01/attack-on-titan-1024x576.jpg",
+      "tarih": "2026-12-18T12:41:04.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "roleplayturk-2",
+      "baslik": "Astartes II, 18 Aralık’ta Warhammer+’ta: Sırada Deathwatch var",
+      "ozet": "Astartes II’nin yayın saati belli oldu. Warhammer+ için duyurulan 18 Aralık prömiyerini ve yeni fragmanın Deathwatch odağını derledik.",
+      "url": "https://roleplayturk.net/astartes-ii-warhammer-plus/",
+      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/astartes-ii-warhammer-plus.jpg",
+      "tarih": "2026-12-18T10:00:00.000Z",
+      "kaynak": "Roleplay Turk",
+      "kaynakId": "roleplayturk",
+      "kaynakUrl": "https://roleplayturk.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-3",
+      "baslik": "Flip City: Car Dealership Simulator Türkçe Dil Desteğiyle Ocak Ayında Geliyor",
+      "ozet": "Flip City: Car Dealership Simulator, 28 Ocak 2027'de Türkçe dil desteğiyle Steam'e geliyor. İkinci el otomobil alıp satın, tamir edin ve galerinizi büyütün. Flip City: Car Dealership Simulator Türkçe Dil Deste…",
+      "url": "https://frpnet.net/haberler/oyun-haberleri/flip-city-car-dealership-simulator-turkce-cikis-tarihi",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/flip-city-ikinci-el-arac.jpg",
+      "tarih": "2026-12-18T09:53:51.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -80,7 +158,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-1",
+      "id": "fantastik-canavarlar-2",
       "baslik": "Yeni Harry Potter Kitaplardaki Harry’ye Ne Kadar Yakın? İlk Gösterimden Yorumlar Geldi",
       "ozet": "HBO’nun Harry Potter dizisinin Londra galasından ilk tepkiler geldi. Katılımcıların ilk yorumlarında Dominic McLaughlin’in Harry Potter performansı öne çıkıyor. The post Yeni Harry Potter Kitaplardaki Harry’ye…",
       "url": "https://fantastikcanavarlar.com/haberler/harry-potter-mclaughlin-yorumlar/",
@@ -93,7 +171,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-2",
+      "id": "fantastik-canavarlar-3",
       "baslik": "Eski ve Yeni Draco Malfoy Bir Araya Geldi: Lox Pratt, Tom Felton’la Görüşmesini Anlattı",
       "ozet": "HBO’nun yeni Draco Malfoy’u Lox Pratt, Tom Felton’la yaptığı görüşmeyi ve Harry Potter dizisinde karakterin babasıyla ilişkisini nasıl yorumladığını anlattı. The post Eski ve Yeni Draco Malfoy Bir Araya Geldi:…",
       "url": "https://fantastikcanavarlar.com/haberler/yeni-draco-harry-potter-dizi/",
@@ -106,7 +184,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-3",
+      "id": "fantastik-canavarlar-4",
       "baslik": "Harry Potter Galasında En Büyük Alkış Paapa Essiedu’nun Snape’ine",
       "ozet": "Harry Potter dizisinin Londra’daki dünya prömiyerinde ilk iki bölüm gösterildi. Gecenin en büyük alkışını Paapa Essiedu’nun oynadığı Severus Snape aldı. The post Harry Potter Galasında En Büyük Alkış Paapa Ess…",
       "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizi-gala-snape/",
@@ -119,15 +197,28 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-4",
-      "baslik": "David Bowie Harry Potter Dünyasına Adım Atıyor",
-      "ozet": "HBO’nun Harry Potter dizisi, David Bowie, Dolly Parton ve Prince’i Büyücülük Dünyası'na dahil ediyor. The post David Bowie Harry Potter Dünyasına Adım Atıyor appeared first on Fantastik Canavarlar .",
-      "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizisi-david-bowie/",
-      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/12/Harry-Potter-Dizisinden-Ilk-Tepkiler-Geldi-650x366.jpg",
-      "tarih": "2026-12-17T20:32:56.000Z",
-      "kaynak": "Fantastik Canavarlar",
-      "kaynakId": "fantastik-canavarlar",
-      "kaynakUrl": "https://fantastikcanavarlar.com/",
+      "id": "roleplayturk-3",
+      "baslik": "The Hunt for Gollum: Yeni Yüzüklerin Efendisi filminin ilk fragmanı",
+      "ozet": "Warner Bros. ilk The Hunt for Gollum fragmanını yayımladı. Andy Serkis’in Orta Dünya’ya dönüşü, kadro ve 2027 vizyon bilgilerini derledik.",
+      "url": "https://roleplayturk.net/the-hunt-for-gollum-ilk-fragman/",
+      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/the-hunt-for-gollum-ilk-fragman.jpg",
+      "tarih": "2026-12-17T16:00:00.000Z",
+      "kaynak": "Roleplay Turk",
+      "kaynakId": "roleplayturk",
+      "kaynakUrl": "https://roleplayturk.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-4",
+      "baslik": "Neuromancer Dizisinden Yeni Tanıtım: Bridge Teknolojisi ve Matrix Ortaya Çıktı",
+      "ozet": "Apple TV, Neuromancer dizisi için Introducing Bridge adlı yeni tanıtımı yayımladı. Kurmaca beyin-bilgisayar arayüzü Bridge, Matrix ağına erişim vaat ediyor. Neuromancer Dizisinden Yeni Tanıtım: Bridge Teknoloj…",
+      "url": "https://frpnet.net/haberler/dizi-haberleri/neuromancer-introducing-bridge-yeni-tanitim-apple-tv",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2026/07/neuromancer.jpg",
+      "tarih": "2026-12-17T15:18:36.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -171,6 +262,19 @@
       "sehir": "Ulusal"
     },
     {
+      "id": "frpnet-5",
+      "baslik": "Yeni Alien Filminin Yönetmeni Sébastien Vaniček Oldu",
+      "ozet": "Yeni Alien filminin yönetmeni Sébastien Vaniček oldu. Ridley Scott'ın yapımcılığını üstleneceği bilimkurgu korku filmi hakkında ilk detaylar belli oldu. Yeni Alien Filminin Yönetmeni Sébastien Vaniček Oldu ilk…",
+      "url": "https://frpnet.net/haberler/sinema-haberleri/yeni-alien-filmi-sebastien-vanicek",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2024/06/alien-romulus-r2.jpg",
+      "tarih": "2026-12-17T09:57:50.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
       "id": "geekyapar-2",
       "baslik": "Squadron 42 çıkış tarihi belli oldu: Star Citizen evrenindeki tek oyunculu oyun 30 Haziran 2027’de PC’ye geliyor",
       "ozet": "Cloud Imperium Games, Star Citizen evreninde geçen tek oyunculu bilim kurgu oyunu Squadron 42'nin 30 Haziran 2027'de Steam ve RSI platformu üzerinden PC'ye geleceğini açıkladı. Yazının tamamı Geekyapar! sitesi…",
@@ -180,6 +284,19 @@
       "kaynak": "Geekyapar",
       "kaynakId": "geekyapar",
       "kaynakUrl": "https://geekyapar.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "roleplayturk-4",
+      "baslik": "Guide to the Dalelands: Forgotten Realms’in vadilerine yeni bir D&D kaynak kitabı",
+      "ozet": "Mythmakers ve Ed Greenwood’un Guide to the Dalelands kitabı, 12 vadiyi, yeni karakter seçeneklerini ve üç başlangıç macerasını oyun masasına taşıyor.",
+      "url": "https://roleplayturk.net/guide-to-the-dalelands-forgotten-realms-kaynak-kitabi/",
+      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/3.jpg",
+      "tarih": "2026-12-16T10:00:00.000Z",
+      "kaynak": "Roleplay Turk",
+      "kaynakId": "roleplayturk",
+      "kaynakUrl": "https://roleplayturk.net/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -194,6 +311,32 @@
       "kaynakId": "geekyapar",
       "kaynakUrl": "https://geekyapar.com/",
       "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "mahzen-dergi-1",
+      "baslik": "Boş Şarjör",
+      "ozet": "(Art: Sarah Mason) Bir maske, yalnızca ifadene sinmiş korkuyu gizlemez. Katilin kimliğini, dostun intikamını çalar. Uğruna yeminler edilen ölümü üzerinde taşır. Göğüste gururla sergilenen madalyalara benzer. K…",
+      "url": "https://www.mahzendergi.com/2026/12/13/bos-sarjor/",
+      "gorsel": "https://www.mahzendergi.com/wp-content/uploads/2026/12/c67fb7f211cddb1e9f833a58f37655af.jpg",
+      "tarih": "2026-12-13T14:53:43.000Z",
+      "kaynak": "Mahzen Dergi",
+      "kaynakId": "mahzen-dergi",
+      "kaynakUrl": "https://mahzendergi.com/",
+      "tur": "Dergi",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "mahzen-dergi-2",
+      "baslik": "YATIRIM TAVSİYESİ DEĞİLDİR: Suat Derviş | Kara Kitap",
+      "ozet": "Bu sefer elimdeki kitap Suat Derviş’in Kara Kitap‘ı, yazarın henüz 17 yaşındayken yazdığı, 1921’de yayımlanan ilk kitabı. İthaki’nin bastığı bu ciltte, o dönem yazdığı dört kısa romanı bir arada buluyoruz: “Ne…",
+      "url": "https://www.mahzendergi.com/2026/12/10/yatirim-tavsiyesi-degildir-suat-dervis-kara-kitap/",
+      "gorsel": "https://www.mahzendergi.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-3-2026-10_04_20-PM.png",
+      "tarih": "2026-12-10T14:55:20.000Z",
+      "kaynak": "Mahzen Dergi",
+      "kaynakId": "mahzen-dergi",
+      "kaynakUrl": "https://mahzendergi.com/",
+      "tur": "Dergi",
       "sehir": "Ulusal"
     }
   ],
@@ -527,17 +670,6 @@
       "url": "https://www.youtube.com/watch?v=8w811T28c1s",
       "kapak": "https://i.ytimg.com/vi/8w811T28c1s/hqdefault.jpg",
       "tarih": "2026-12-05T20:58:53.000Z"
-    },
-    {
-      "id": "DbEODPDbXc4",
-      "baslik": "FRP - Trama - Fantastiko - 1. Bölüm",
-      "kanal": "Seyirci Notları",
-      "kanalId": "seyirci-notlari",
-      "kanalUrl": "https://www.youtube.com/channel/UC4aAZtEHwUENxB8yW35zrDQ",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=DbEODPDbXc4",
-      "kapak": "https://i.ytimg.com/vi/DbEODPDbXc4/hqdefault.jpg",
-      "tarih": "2026-12-05T08:27:47.000Z"
     }
   ],
   "kaynakSayisi": {
