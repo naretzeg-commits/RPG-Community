@@ -1,29 +1,42 @@
 {
-  "guncelleme": "2026-12-18T11:43:21.423Z",
+  "guncelleme": "2026-12-18T17:00:22.306Z",
   "haberler": [
     {
-      "id": "roleplayturk-1",
-      "baslik": "Astartes II, 18 Aralık’ta Warhammer+’ta: Sırada Deathwatch var",
-      "ozet": "Astartes II’nin yayın saati belli oldu. Warhammer+ için duyurulan 18 Aralık prömiyerini ve yeni fragmanın Deathwatch odağını derledik.",
-      "url": "https://roleplayturk.net/astartes-ii-warhammer-plus/",
-      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/astartes-ii-warhammer-plus.jpg",
-      "tarih": "2026-12-18T10:00:00.000Z",
-      "kaynak": "Roleplay Turk",
-      "kaynakId": "roleplayturk",
-      "kaynakUrl": "https://roleplayturk.net/",
+      "id": "kayip-rihtim-1",
+      "baslik": "Lanetli Kaset Temalı Korku Filmi İlk Fragmanıyla Büyük Ses Getirdi",
+      "ozet": "Focus Features, düşük bütçeli korku filmi Play House’un ilk fragmanını yayınladı. Nicolas Curcio’nun ilk uzun metrajı olan yapım, unutulmuş bir çocuk programını arşivleyen VHS kasetleri üzerinden ilerliyor. Fi…",
+      "url": "https://kayiprihtim.com/haber/play-house-film-fragman/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Play-House-Korku-Filmi-Fragmani-2026.jpeg",
+      "tarih": "2026-12-18T14:42:29.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-1",
-      "baslik": "Flip City: Car Dealership Simulator Türkçe Dil Desteğiyle Ocak Ayında Geliyor",
-      "ozet": "Flip City: Car Dealership Simulator, 28 Ocak 2027'de Türkçe dil desteğiyle Steam'e geliyor. İkinci el otomobil alıp satın, tamir edin ve galerinizi büyütün. Flip City: Car Dealership Simulator Türkçe Dil Deste…",
-      "url": "https://frpnet.net/haberler/oyun-haberleri/flip-city-car-dealership-simulator-turkce-cikis-tarihi",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/flip-city-ikinci-el-arac.jpg",
-      "tarih": "2026-12-18T09:53:51.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
+      "id": "kayip-rihtim-2",
+      "baslik": "Kült Bilimkurgu Dizisi Finalinden 28 Yıl Sonra Dijitalde Tekrar Yükselişe Geçti",
+      "ozet": "1990’ların kült bilimkurgu dizilerinden Babylon 5, final bölümünün üzerinden 28 yıl geçtikten sonra Apple TV Store’un küresel dizi listesinde ilk 10’a girmeyi başardı. Dijital platformların listelerini takip e…",
+      "url": "https://kayiprihtim.com/haber/babylon-5-dizi-izlenmeleri/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Babylon-5-Dizi-Izlenmeleri.jpeg",
+      "tarih": "2026-12-18T13:05:55.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "merlinin-kazani-1",
+      "baslik": "2001 Model Xbox'ı Modernleştirdi, Hem Küçüldü Hem Sessizleşti",
+      "ozet": "2001 yılında piyasaya sürülen Xbox, kapsamlı bir modifikasyon projesiyle günümüze uyarlandı. Ortaya çıkan konsolun orijinal modelle arasında büyük farklar var.",
+      "url": "https://www.merlininkazani.com/2001-model-xbox-i-modernlestirdi-hem-kuculdu-hem-sessizlesti-teknoloji-265172",
+      "gorsel": "https://www.merlininkazani.com/social-image/article/265172.jpg",
+      "tarih": "2026-12-18T12:45:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -41,7 +54,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-1",
+      "id": "kayip-rihtim-3",
       "baslik": "Vikipedi, İçinde Dolaşılabilen Fantastik Bir Kütüphaneye Dönüştürüldü",
       "ozet": "The Great Library adıyla da anılan Wikilib, Vikipedi maddelerini web tarayıcısında gezilebilen üç boyutlu bir kütüphanenin raflarına taşıyor. Kullanıcılar, fantastik rol yapma oyunlarının mekânlarını andıran k…",
       "url": "https://kayiprihtim.com/haber/vikipedi-fantastik-kutuphane/",
@@ -54,7 +67,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-2",
+      "id": "kayip-rihtim-4",
       "baslik": "Warner Bros., Dünyayı Kasıp Kavuran Manga ve Anime Efsanesini Sinema Filmine Uyarlıyor",
       "ozet": "Warner Bros.’un yaklaşık on yıldır gündemde olan live-action Attack on Titan filmi için hareketli saatler başladı. Deadline’ın haberine göre stüdyo, projeyi Jurassic World: Fallen Kingdom’ın yönetmeni J. A. Ba…",
       "url": "https://kayiprihtim.com/haber/live-action-attack-on-titan-filmi/",
@@ -119,46 +132,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-3",
-      "baslik": "David Bowie’den Jeanne d’Arc’a… Harry Potter Dizisi Tarihî Kişilikleri Ekrana Taşıyacak",
-      "ozet": "HBO’nun yeni Harry Potter dizisi, J.K. Rowling’in ilk romanını uyarlarken Büyücülük Dünyası’na gerçek hayattan sanatçıları ve tarihî kişilikleri de dahil edecek. Variety’nin haberine göre dizinin yürütücüsü Fr…",
-      "url": "https://kayiprihtim.com/haber/harry-potter-david-bowie-jeanne-darc/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Harry-Potter-Dizisi-David-Bowieden-Jeanne-dArc.jpeg",
-      "tarih": "2026-12-17T17:59:59.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "roleplayturk-2",
-      "baslik": "The Hunt for Gollum: Yeni Yüzüklerin Efendisi filminin ilk fragmanı",
-      "ozet": "Warner Bros. ilk The Hunt for Gollum fragmanını yayımladı. Andy Serkis’in Orta Dünya’ya dönüşü, kadro ve 2027 vizyon bilgilerini derledik.",
-      "url": "https://roleplayturk.net/the-hunt-for-gollum-ilk-fragman/",
-      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/the-hunt-for-gollum-ilk-fragman.jpg",
-      "tarih": "2026-12-17T16:00:00.000Z",
-      "kaynak": "Roleplay Turk",
-      "kaynakId": "roleplayturk",
-      "kaynakUrl": "https://roleplayturk.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-2",
-      "baslik": "Neuromancer Dizisinden Yeni Tanıtım: Bridge Teknolojisi ve Matrix Ortaya Çıktı",
-      "ozet": "Apple TV, Neuromancer dizisi için Introducing Bridge adlı yeni tanıtımı yayımladı. Kurmaca beyin-bilgisayar arayüzü Bridge, Matrix ağına erişim vaat ediyor. Neuromancer Dizisinden Yeni Tanıtım: Bridge Teknoloj…",
-      "url": "https://frpnet.net/haberler/dizi-haberleri/neuromancer-introducing-bridge-yeni-tanitim-apple-tv",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/07/neuromancer.jpg",
-      "tarih": "2026-12-17T15:18:36.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "merlinin-kazani-1",
+      "id": "merlinin-kazani-2",
       "baslik": "Harry Potter Dizisinde Gerçek Ünlüleri Büyücü Olarak Göreceğiz",
       "ozet": "Harry Potter dizisinin setinden gelen yeni bilgiler, yapım ekibinin büyücülük dünyasına gerçek hayattan ilginç göndermeler yerleştirdiğini ortaya çıkardı.",
       "url": "https://www.merlininkazani.com/harry-potter-dizisinde-gercek-unluleri-buyucu-olarak-gorecegiz-sinema-265158",
@@ -171,7 +145,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-2",
+      "id": "merlinin-kazani-3",
       "baslik": "Scarlett Johansson The Batman: Part II Rolü Hakkında Sessizliğini Bozdu",
       "ozet": "Scarlett Johansson, Marvel Sinematik Evreni'nde Black Widow olarak geçirdiği yılların ardından şimdi Gotham'ın karanlık dünyasına adım atmaya hazırlanıyor.",
       "url": "https://www.merlininkazani.com/scarlett-johansson-the-batman-part-ii-rolu-hakkinda-sessizligini-bozdu-sinema-265156",
@@ -184,7 +158,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-3",
+      "id": "merlinin-kazani-4",
       "baslik": "Yeni Vampire Survivors Güncellemesi ile Son Nokta Koyulmayacak",
       "ozet": "poncle, yaptığı duyuruyla hem yeni Vampire Survivors güncellemesi için tarih aralığını ve hem de yeni yol haritasını detaylandırdı. Terraria iş birliği geliyor.",
       "url": "https://www.merlininkazani.com/yeni-vampire-survivors-guncellemesi-ile-son-nokta-koyulmayacak-haber-265153",
@@ -193,19 +167,6 @@
       "kaynak": "Merlin'in Kazanı",
       "kaynakId": "merlinin-kazani",
       "kaynakUrl": "https://www.merlininkazani.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-3",
-      "baslik": "Yeni Alien Filminin Yönetmeni Sébastien Vaniček Oldu",
-      "ozet": "Yeni Alien filminin yönetmeni Sébastien Vaniček oldu. Ridley Scott'ın yapımcılığını üstleneceği bilimkurgu korku filmi hakkında ilk detaylar belli oldu. Yeni Alien Filminin Yönetmeni Sébastien Vaniček Oldu ilk…",
-      "url": "https://frpnet.net/haberler/sinema-haberleri/yeni-alien-filmi-sebastien-vanicek",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2024/06/alien-romulus-r2.jpg",
-      "tarih": "2026-12-17T09:57:50.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -223,45 +184,6 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-4",
-      "baslik": "Exodus The Game Awards 2026 Rüzgarıyla Uçuşa Geçti",
-      "ozet": "Exodus'un Game Awards 2026 fragmanı, Mass Effect sevenlerin ilgisini çekmeyi başardı. Geliştirici ekip de oyunla ilgili merak edilen yeni bilgileri paylaştı.",
-      "url": "https://www.merlininkazani.com/the-game-awards-2026-exodus-a-yaradi-haber-265136",
-      "gorsel": "https://www.merlininkazani.com/social-image/article/265136.jpg",
-      "tarih": "2026-12-17T03:32:00.000Z",
-      "kaynak": "Merlin'in Kazanı",
-      "kaynakId": "merlinin-kazani",
-      "kaynakUrl": "https://www.merlininkazani.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-4",
-      "baslik": "Kathleen Kennedy Diyor Ki, “Lucas, Aslında Star Wars Devam Filmleri Çekmeyecekti!”",
-      "ozet": "Disney’in kanatları altındaki Lucasfilm‘in bir numaralı koltuğundan ayrılan Kathleen Kennedy, katıldığı bir programda George Lucas’ın aslında Star Wars ile işinin bittiğini ve devam filmlerini çekmeyi düşünmed…",
-      "url": "https://frpnet.net/haberler/sinema-haberleri/kathleen-kennedy-diyor-ki-lucas-aslinda-star-wars-devam-filmleri-cekmeyecekti",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2018/09/disney-kathleen-kennedy-ile-yoluna-veda-etti.jpg",
-      "tarih": "2026-12-16T13:50:00.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "roleplayturk-3",
-      "baslik": "Guide to the Dalelands: Forgotten Realms’in vadilerine yeni bir D&D kaynak kitabı",
-      "ozet": "Mythmakers ve Ed Greenwood’un Guide to the Dalelands kitabı, 12 vadiyi, yeni karakter seçeneklerini ve üç başlangıç macerasını oyun masasına taşıyor.",
-      "url": "https://roleplayturk.net/guide-to-the-dalelands-forgotten-realms-kaynak-kitabi/",
-      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/3.jpg",
-      "tarih": "2026-12-16T10:00:00.000Z",
-      "kaynak": "Roleplay Turk",
-      "kaynakId": "roleplayturk",
-      "kaynakUrl": "https://roleplayturk.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
       "id": "geekyapar-3",
       "baslik": "The Walking Dead: Dead City 4. sezonla dönmeyecek: AMC, Tokyo’da geçen iki sezonluk bir Walking Dead animesi sipariş etti",
       "ozet": "AMC Studios Başkanı Dan McDermott, The Walking Dead: Dead City'nin dördüncü sezonla dönmeyeceğini, Tokyo'da geçen iki sezonluk bir animenin ise Japonya'da yapıldığını söyledi. Yazının tamamı Geekyapar! sitesin…",
@@ -273,48 +195,97 @@
       "kaynakUrl": "https://geekyapar.com/",
       "tur": "Portal",
       "sehir": "Ulusal"
-    },
-    {
-      "id": "roleplayturk-4",
-      "baslik": "D&D Unearthed Arcana Underdark Options 3: dört alt sınıf yeniden testte",
-      "ozet": "D&D’nin Underdark Options 3 paketi dört alt sınıfı yeniden test ediyor. Circle of Spores değişiklikleri ve 17 Aralık geri bildirim takvimi öne çıkıyor.",
-      "url": "https://roleplayturk.net/dnd-unearthed-arcana-underdark-options-3-alt-siniflar/",
-      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/2.jpg",
-      "tarih": "2026-12-15T16:00:00.000Z",
-      "kaynak": "Roleplay Turk",
-      "kaynakId": "roleplayturk",
-      "kaynakUrl": "https://roleplayturk.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "mahzen-dergi-1",
-      "baslik": "Boş Şarjör",
-      "ozet": "(Art: Sarah Mason) Bir maske, yalnızca ifadene sinmiş korkuyu gizlemez. Katilin kimliğini, dostun intikamını çalar. Uğruna yeminler edilen ölümü üzerinde taşır. Göğüste gururla sergilenen madalyalara benzer. K…",
-      "url": "https://www.mahzendergi.com/2026/12/13/bos-sarjor/",
-      "gorsel": "https://www.mahzendergi.com/wp-content/uploads/2026/12/c67fb7f211cddb1e9f833a58f37655af.jpg",
-      "tarih": "2026-12-13T14:53:43.000Z",
-      "kaynak": "Mahzen Dergi",
-      "kaynakId": "mahzen-dergi",
-      "kaynakUrl": "https://mahzendergi.com/",
-      "tur": "Dergi",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "mahzen-dergi-2",
-      "baslik": "YATIRIM TAVSİYESİ DEĞİLDİR: Suat Derviş | Kara Kitap",
-      "ozet": "Bu sefer elimdeki kitap Suat Derviş’in Kara Kitap‘ı, yazarın henüz 17 yaşındayken yazdığı, 1921’de yayımlanan ilk kitabı. İthaki’nin bastığı bu ciltte, o dönem yazdığı dört kısa romanı bir arada buluyoruz: “Ne…",
-      "url": "https://www.mahzendergi.com/2026/12/10/yatirim-tavsiyesi-degildir-suat-dervis-kara-kitap/",
-      "gorsel": "https://www.mahzendergi.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-3-2026-10_04_20-PM.png",
-      "tarih": "2026-12-10T14:55:20.000Z",
-      "kaynak": "Mahzen Dergi",
-      "kaynakId": "mahzen-dergi",
-      "kaynakUrl": "https://mahzendergi.com/",
-      "tur": "Dergi",
-      "sehir": "Ulusal"
     }
   ],
   "videolar": [
+    {
+      "id": "23ymf6aP9Dk",
+      "baslik": "Anti-AI Ninja",
+      "kanal": "GameSensei",
+      "kanalId": "gamesensei",
+      "kanalUrl": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=23ymf6aP9Dk",
+      "kapak": "https://i.ytimg.com/vi/23ymf6aP9Dk/hqdefault.jpg",
+      "tarih": "2026-12-18T16:09:26.000Z"
+    },
+    {
+      "id": "0ueGhmv9xew",
+      "baslik": "Hadi \"Yüzük Kardeşliği: Kart Oyunu\" Oynayalım! Bölüm 1: Çok Beklenen Davet 💍",
+      "kanal": "Meepled",
+      "kanalId": "meepled",
+      "kanalUrl": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=0ueGhmv9xew",
+      "kapak": "https://i.ytimg.com/vi/0ueGhmv9xew/hqdefault.jpg",
+      "tarih": "2026-12-18T15:42:45.000Z"
+    },
+    {
+      "id": "96SLf5ULUX0",
+      "baslik": "Bilbo'nun Gollum'a Acıması Her Şeyi Nasıl Değiştirdi? #lotr #bilbo #gollum",
+      "kanal": "Engizitör Kelemvor",
+      "kanalId": "engizitor-kelemvor",
+      "kanalUrl": "https://www.youtube.com/channel/UCznvaheOfZG29ZcJBNU5Hwg",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=96SLf5ULUX0",
+      "kapak": "https://i.ytimg.com/vi/96SLf5ULUX0/hqdefault.jpg",
+      "tarih": "2026-12-18T14:30:19.000Z"
+    },
+    {
+      "id": "3HFYOwFaoC0",
+      "baslik": "Everdell Nasıl Oynanır? | Türkçe Kural Anlatımı",
+      "kanal": "Masadaki Kutu",
+      "kanalId": "masadaki-kutu",
+      "kanalUrl": "https://www.youtube.com/channel/UCMUDpKoMqRdZRlpzg2mUBDA",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=3HFYOwFaoC0",
+      "kapak": "https://i.ytimg.com/vi/3HFYOwFaoC0/hqdefault.jpg",
+      "tarih": "2026-12-18T14:00:36.000Z"
+    },
+    {
+      "id": "KsrY2qETcFo",
+      "baslik": "Aşevinde Herkes Bayıldı… 🍲 | Kızıl Ay 6. Bölüm | Hibernia · Daggerheart Türkçe FRP",
+      "kanal": "Hibernia",
+      "kanalId": "hibernia",
+      "kanalUrl": "https://www.youtube.com/channel/UCBulGxjbj08hfbKJHuo8AoA",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=KsrY2qETcFo",
+      "kapak": "https://i.ytimg.com/vi/KsrY2qETcFo/hqdefault.jpg",
+      "tarih": "2026-12-18T14:00:02.000Z"
+    },
+    {
+      "id": "2XOycEMfRVA",
+      "baslik": "DnD Class'ları ATEŞLİ SİLAHLARA KARŞI!",
+      "kanal": "Help Action",
+      "kanalId": "help-action",
+      "kanalUrl": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=2XOycEMfRVA",
+      "kapak": "https://i.ytimg.com/vi/2XOycEMfRVA/hqdefault.jpg",
+      "tarih": "2026-12-18T13:46:50.000Z"
+    },
+    {
+      "id": "8Nr-ibJ1ZaA",
+      "baslik": "Bir Kâbusta Hapsoldular! - Zifirikaranlık Paradoks Bölüm 3",
+      "kanal": "Zifirikaranlık Hikayeler",
+      "kanalId": "zifirikaranlik",
+      "kanalUrl": "https://www.youtube.com/@zifirikaranlikhikayeler",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=8Nr-ibJ1ZaA",
+      "kapak": "https://i.ytimg.com/vi/8Nr-ibJ1ZaA/hqdefault.jpg",
+      "tarih": "2026-12-18T13:00:25.000Z"
+    },
+    {
+      "id": "H_ic14pTNw0",
+      "baslik": "Vampire: The Masquerade (Dark Ages) - Hedeby Geceleri - S1B7- Hólmganga – Onur ve Kan (FRP Türkçe)",
+      "kanal": "Takım Elbiseli St",
+      "kanalId": "takim-elbiseli-st",
+      "kanalUrl": "https://www.youtube.com/channel/UCruuaPBu4Vbz-fRM2_Kkofg",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=H_ic14pTNw0",
+      "kapak": "https://i.ytimg.com/vi/H_ic14pTNw0/hqdefault.jpg",
+      "tarih": "2026-12-18T12:53:30.000Z"
+    },
     {
       "id": "5eCE0RVGnYk",
       "baslik": "Zindan ve Zindanlar Bölüm 83 | Sahte Umut",
@@ -369,61 +340,6 @@
       "url": "https://www.youtube.com/watch?v=Bzi5MEOydzo",
       "kapak": "https://i.ytimg.com/vi/Bzi5MEOydzo/hqdefault.jpg",
       "tarih": "2026-12-17T18:13:18.000Z"
-    },
-    {
-      "id": "yAXt9MVBYNk",
-      "baslik": "The Hunt for Gollum: Orta Dünya'nın Karanlıkta Kalan 17 Yılı",
-      "kanal": "Engizitör Kelemvor",
-      "kanalId": "engizitor-kelemvor",
-      "kanalUrl": "https://www.youtube.com/channel/UCznvaheOfZG29ZcJBNU5Hwg",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=yAXt9MVBYNk",
-      "kapak": "https://i.ytimg.com/vi/yAXt9MVBYNk/hqdefault.jpg",
-      "tarih": "2026-12-17T17:45:24.000Z"
-    },
-    {
-      "id": "XeX6ZYm_k-4",
-      "baslik": "A.S.H.E.S.: Blackout Protocol İnceleme | Beyin Eriten kombo dünyası 🤯",
-      "kanal": "Meepled",
-      "kanalId": "meepled",
-      "kanalUrl": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=XeX6ZYm_k-4",
-      "kapak": "https://i.ytimg.com/vi/XeX6ZYm_k-4/hqdefault.jpg",
-      "tarih": "2026-12-17T15:29:47.000Z"
-    },
-    {
-      "id": "PxoOY9TbsrM",
-      "baslik": "Bu Kitapçık Nasıl Dümdüz?",
-      "kanal": "GameSensei",
-      "kanalId": "gamesensei",
-      "kanalUrl": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=PxoOY9TbsrM",
-      "kapak": "https://i.ytimg.com/vi/PxoOY9TbsrM/hqdefault.jpg",
-      "tarih": "2026-12-17T15:09:36.000Z"
-    },
-    {
-      "id": "AnQD1I4EW38",
-      "baslik": "Yatağın Altındaki Kafa Sluagh Oldu 💀 | Küllerin Altında 3. Bölüm | Hibernia · Daggerheart Türkçe FRP",
-      "kanal": "Hibernia",
-      "kanalId": "hibernia",
-      "kanalUrl": "https://www.youtube.com/channel/UCBulGxjbj08hfbKJHuo8AoA",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=AnQD1I4EW38",
-      "kapak": "https://i.ytimg.com/vi/AnQD1I4EW38/hqdefault.jpg",
-      "tarih": "2026-12-17T14:00:01.000Z"
-    },
-    {
-      "id": "riPN_FWjr30",
-      "baslik": "Arkadaşsız kalma SPEEDRUN! Any% no glitch",
-      "kanal": "Help Action",
-      "kanalId": "help-action",
-      "kanalUrl": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=riPN_FWjr30",
-      "kapak": "https://i.ytimg.com/vi/riPN_FWjr30/hqdefault.jpg",
-      "tarih": "2026-12-17T13:02:22.000Z"
     },
     {
       "id": "z1TeSJqb2sE",
@@ -514,17 +430,6 @@
       "tarih": "2026-12-15T14:00:02.000Z"
     },
     {
-      "id": "eGuj2LdH9VE",
-      "baslik": "Kyoto'da Studio Ghibli Mağazasını Geziyoruz! 🇯🇵",
-      "kanal": "Masadaki Kutu",
-      "kanalId": "masadaki-kutu",
-      "kanalUrl": "https://www.youtube.com/channel/UCMUDpKoMqRdZRlpzg2mUBDA",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=eGuj2LdH9VE",
-      "kapak": "https://i.ytimg.com/vi/eGuj2LdH9VE/hqdefault.jpg",
-      "tarih": "2026-12-15T13:37:45.000Z"
-    },
-    {
       "id": "Amb3fpZK7fg",
       "baslik": "Yerel İşler | Grayhaven #12 D&D 5.5e",
       "kanal": "Blazedyr",
@@ -569,17 +474,6 @@
       "tarih": "2026-12-13T22:09:46.000Z"
     },
     {
-      "id": "ILX_jfsoWYQ",
-      "baslik": "Görünenden Ötesi - Taha ile Vampire: The Masquerade: V6 Alpha 2.0 İncelemesi",
-      "kanal": "Takım Elbiseli St",
-      "kanalId": "takim-elbiseli-st",
-      "kanalUrl": "https://www.youtube.com/channel/UCruuaPBu4Vbz-fRM2_Kkofg",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=ILX_jfsoWYQ",
-      "kapak": "https://i.ytimg.com/vi/ILX_jfsoWYQ/hqdefault.jpg",
-      "tarih": "2026-12-13T20:51:24.000Z"
-    },
-    {
       "id": "e-anaZ2lAwI",
       "baslik": "Frekans Oyununda Diktatörlük İpuçları! 😱 #frekans #wavelength #shorts #boardgames",
       "kanal": "Keepers of Fun",
@@ -589,17 +483,6 @@
       "url": "https://www.youtube.com/watch?v=e-anaZ2lAwI",
       "kapak": "https://i.ytimg.com/vi/e-anaZ2lAwI/hqdefault.jpg",
       "tarih": "2026-12-13T12:00:35.000Z"
-    },
-    {
-      "id": "h7AXri_sO4E",
-      "baslik": "Yenilmek Güzeldir... Power Gaming - Gece Vardiyası #4",
-      "kanal": "Zifirikaranlık Hikayeler",
-      "kanalId": "zifirikaranlik",
-      "kanalUrl": "https://www.youtube.com/@zifirikaranlikhikayeler",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=h7AXri_sO4E",
-      "kapak": "https://i.ytimg.com/vi/h7AXri_sO4E/hqdefault.jpg",
-      "tarih": "2026-12-13T09:00:28.000Z"
     },
     {
       "id": "e4dQj_Qdoec",
