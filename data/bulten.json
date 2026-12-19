@@ -1,6 +1,84 @@
 {
-  "guncelleme": "2026-12-19T02:54:39.741Z",
+  "guncelleme": "2026-12-19T11:10:40.240Z",
   "haberler": [
+    {
+      "id": "frpnet-1",
+      "baslik": "Xbox ve Skydance, Halo Filmi ve Warcraft Dizisi Geliştiriyor",
+      "ozet": "Xbox ve Skydance, Halo filmi ve Warcraft dizisi geliştiriyor. Fallout ekibinden Jonathan Nolan, Lisa Joy ve Athena Wickham dizinin yapımcıları arasında. Xbox ve Skydance, Halo Filmi ve Warcraft Dizisi Geliştir…",
+      "url": "https://frpnet.net/haberler/sinema-haberleri/halo-filmi-warcraft-dizisi-xbox-skydance",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2025/10/halo-campaign-evolved-r1.jpg",
+      "tarih": "2026-12-19T10:34:08.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "roleplayturk-1",
+      "baslik": "ReBoot masaüstüne geliyor: Grit System ile bölüm bölüm oyun",
+      "ozet": "Stillfleet Studio’nun lisanslı ReBoot RPG’si TV dizisinin bölüm ve sezon yapısını masaya taşıyor. Quickstart planı ve bilinmeyenleri derledik.",
+      "url": "https://roleplayturk.net/reboot-masaustu-rol-yapma-oyunu/",
+      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/reboot-masaustu-rol-yapma-oyunu.jpg",
+      "tarih": "2026-12-19T10:00:00.000Z",
+      "kaynak": "Roleplay Turk",
+      "kaynakId": "roleplayturk",
+      "kaynakUrl": "https://roleplayturk.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "merlinin-kazani-1",
+      "baslik": "XBOX ve Skydance, Halo ve Warcraft Uyarlamaları Hazırlıyorlar",
+      "ozet": "Halihazırdaki XBOX ve Skydance ortaklığının genişletilmesi ile Halo ve Warcraft uyarlamaları gündeme geldi. Ancak şimdilik detaylar tam olarak netleşmiş değil.",
+      "url": "https://www.merlininkazani.com/xbox-ve-skydance-halo-ve-warcraft-uyarlamalari-hazirliyorlar-sinema-265196",
+      "gorsel": "https://www.merlininkazani.com/social-image/article/265196.jpg",
+      "tarih": "2026-12-19T09:38:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "merlinin-kazani-2",
+      "baslik": "Dune: Part Three Çin'de Krize Takıldı! Filmin Galası İptal Edildi",
+      "ozet": "Dune: Part Three için Çin'de hazırlanan kapsamlı tanıtım programı beklenmedik bir kararla iptal edildi. Filmin ülkedeki vizyon tarihi belirsizliğe sürüklendi.",
+      "url": "https://www.merlininkazani.com/dune-part-three-cin-de-krize-takildi-filmin-galasi-iptal-edildi-sinema-265194",
+      "gorsel": "https://www.merlininkazani.com/social-image/article/265194.jpg",
+      "tarih": "2026-12-19T09:04:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "merlinin-kazani-3",
+      "baslik": "Hafızasını Kaybeden Bir Adamın Ölüm Kalım Mücadelesi! Kill Switch Fragmanı Yayınlandı",
+      "ozet": "Kill Switch, hafızasını kaybeden bir adamın gizemli bir teknolojiyle başlayan kaçış hikayesini anlatıyor. Bilim kurgu filminin yeni resmi fragmanı yayınlandı.",
+      "url": "https://www.merlininkazani.com/kill-switch-fragmani-sinema-265193",
+      "gorsel": "https://www.merlininkazani.com/social-image/article/265193.jpg",
+      "tarih": "2026-12-19T08:46:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "merlinin-kazani-4",
+      "baslik": "34 Yıllık Efsane Dune II, Hayranları Sayesinde Yeniden Hayat Buldu",
+      "ozet": "Dune II, yıllar sonra hayranların hazırladığı kapsamlı bir projeyle oyuncuların karşısına çıkıyor. Üstelik klasik oyunun ruhunu koruyan pek çok ayrıntı var.",
+      "url": "https://www.merlininkazani.com/34-yillik-efsane-dune-ii-hayranlari-sayesinde-yeniden-hayat-buldu-haber-265190",
+      "gorsel": "https://www.merlininkazani.com/social-image/article/265190.jpg",
+      "tarih": "2026-12-19T08:34:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
     {
       "id": "fantastik-canavarlar-1",
       "baslik": "Harry Potter Dizisi Daha Yayınlanmadan Hayranlarına Yeni Bir Sürpriz Hazırlıyor",
@@ -11,45 +89,6 @@
       "kaynak": "Fantastik Canavarlar",
       "kaynakId": "fantastik-canavarlar",
       "kaynakUrl": "https://fantastikcanavarlar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-1",
-      "baslik": "The Batman Yıldızı ve Yönetmeni 1980’lerin Kült Bilimkurgu Korku Filmini Yeniden Hayata Geçiriyor",
-      "ozet": "The Batman filminde birlikte çalışan Robert Pattinson ve Matt Reeves, yeni bir projeyle yeniden ortaklık kuruyor. İkilinin yapımcılığını üstleneceği The Hidden, 1987 tarihli aynı adlı bilimkurgu ve korku filmi…",
-      "url": "https://kayiprihtim.com/haber/the-hidden-robert-pattinson-ve-matt-reeves/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Robert-Pattinson-ve-Matt-Reeves-The-Hidden-Yeniden-Cevrim.jpg",
-      "tarih": "2026-12-18T22:07:27.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "merlinin-kazani-1",
-      "baslik": "Bu Fallout 3 Modu Oyunu Klasik Fallout'lara Benzer Hale Getiriyor",
-      "ozet": "Arzachiel'in ürettiği Fallout 3 modu, klasik oyunların havasını özleyen oyuncular için tam bir ilaç olacak. Üçüncü oyunu izometrik kamera açısına geçiriyor.",
-      "url": "https://www.merlininkazani.com/bu-fallout-3-modu-oyunu-klasik-fallout-lara-benzer-hale-getiriyor-haber-265179",
-      "gorsel": "https://www.merlininkazani.com/social-image/article/265179.jpg",
-      "tarih": "2026-12-18T21:45:00.000Z",
-      "kaynak": "Merlin'in Kazanı",
-      "kaynakId": "merlinin-kazani",
-      "kaynakUrl": "https://www.merlininkazani.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-2",
-      "baslik": "425 Yıllık Klasiğe Korku Dokunuşu: Castlevania Yapımcısının Yeni Filminden İlk Fragman",
-      "ozet": "Netflix’in sevilen animasyon dizisi Castlevania ile tanınan Powerhouse Animation, bu kez edebiyat tarihinin en önemli trajedilerinden birini beyaz perdeye taşımaya hazırlanıyor. Stüdyonun geliştirdiği Hamlet u…",
-      "url": "https://kayiprihtim.com/haber/hamlet-animasyon-filmi-uyarlama-ilk-fragman/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Hamlet-Animasyon-Uyarlamasi-Ilk-Fragman.jpg",
-      "tarih": "2026-12-18T21:29:57.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -67,7 +106,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-1",
+      "id": "frpnet-2",
       "baslik": "The Witcher IV Türkçe Geliyor: Yerelleştirmeyi 23 Studios Üstlendi",
       "ozet": "The Witcher IV Türkçe arayüz ve altyazı desteğiyle gelecek. CD Projekt RED'in yeni rol yapma oyununun metin yerelleştirmesini 23 Studios üstlendi. The Witcher IV Türkçe Geliyor: Yerelleştirmeyi 23 Studios Üstl…",
       "url": "https://frpnet.net/haberler/oyun-haberleri/the-witcher-4-turkce-23-studios",
@@ -80,7 +119,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "roleplayturk-1",
+      "id": "roleplayturk-2",
       "baslik": "Black Library Live: 2027’ye uzanan Warhammer kitapları",
       "ozet": "Black Library Live, Warhammer 40K, Age of Sigmar ve The Old World için yeni kitapları ve geri dönen baskıları tanıttı.",
       "url": "https://roleplayturk.net/black-library-live-2027-romanlar/",
@@ -93,46 +132,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-3",
-      "baslik": "Lanetli Kaset Temalı Korku Filmi İlk Fragmanıyla Büyük Ses Getirdi",
-      "ozet": "Focus Features, düşük bütçeli korku filmi Play House’un ilk fragmanını yayınladı. Nicolas Curcio’nun ilk uzun metrajı olan yapım, unutulmuş bir çocuk programını arşivleyen VHS kasetleri üzerinden ilerliyor. Fi…",
-      "url": "https://kayiprihtim.com/haber/play-house-film-fragman/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Play-House-Korku-Filmi-Fragmani-2026.jpeg",
-      "tarih": "2026-12-18T14:42:29.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-4",
-      "baslik": "Kült Bilimkurgu Dizisi Finalinden 28 Yıl Sonra Dijitalde Tekrar Yükselişe Geçti",
-      "ozet": "1990’ların kült bilimkurgu dizilerinden Babylon 5, final bölümünün üzerinden 28 yıl geçtikten sonra Apple TV Store’un küresel dizi listesinde ilk 10’a girmeyi başardı. Dijital platformların listelerini takip e…",
-      "url": "https://kayiprihtim.com/haber/babylon-5-dizi-izlenmeleri/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Babylon-5-Dizi-Izlenmeleri.jpeg",
-      "tarih": "2026-12-18T13:05:55.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "merlinin-kazani-2",
-      "baslik": "2001 Model Xbox'ı Modernleştirdi, Hem Küçüldü Hem Sessizleşti",
-      "ozet": "2001 yılında piyasaya sürülen Xbox, kapsamlı bir modifikasyon projesiyle günümüze uyarlandı. Ortaya çıkan konsolun orijinal modelle arasında büyük farklar var.",
-      "url": "https://www.merlininkazani.com/2001-model-xbox-i-modernlestirdi-hem-kuculdu-hem-sessizlesti-teknoloji-265172",
-      "gorsel": "https://www.merlininkazani.com/social-image/article/265172.jpg",
-      "tarih": "2026-12-18T12:45:00.000Z",
-      "kaynak": "Merlin'in Kazanı",
-      "kaynakId": "merlinin-kazani",
-      "kaynakUrl": "https://www.merlininkazani.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-2",
+      "id": "frpnet-3",
       "baslik": "Attack on Titan Filminin Yönetmeni J.A. Bayona Oldu",
       "ozet": "Attack on Titan filmi yeniden gündemde. Warner Bros. uyarlamasını Jurassic World: Fallen Kingdom yönetmeni J.A. Bayona yönetecek. Attack on Titan Filminin Yönetmeni J.A. Bayona Oldu ilk olarak FRPNET 'te yayın…",
       "url": "https://frpnet.net/haberler/sinema-haberleri/attack-on-titan-filmi-ja-bayona",
@@ -145,7 +145,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "roleplayturk-2",
+      "id": "roleplayturk-3",
       "baslik": "Astartes II, 18 Aralık’ta Warhammer+’ta: Sırada Deathwatch var",
       "ozet": "Astartes II’nin yayın saati belli oldu. Warhammer+ için duyurulan 18 Aralık prömiyerini ve yeni fragmanın Deathwatch odağını derledik.",
       "url": "https://roleplayturk.net/astartes-ii-warhammer-plus/",
@@ -158,7 +158,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-3",
+      "id": "frpnet-4",
       "baslik": "Flip City: Car Dealership Simulator Türkçe Dil Desteğiyle Ocak Ayında Geliyor",
       "ozet": "Flip City: Car Dealership Simulator, 28 Ocak 2027'de Türkçe dil desteğiyle Steam'e geliyor. İkinci el otomobil alıp satın, tamir edin ve galerinizi büyütün. Flip City: Car Dealership Simulator Türkçe Dil Deste…",
       "url": "https://frpnet.net/haberler/oyun-haberleri/flip-city-car-dealership-simulator-turkce-cikis-tarihi",
@@ -180,19 +180,6 @@
       "kaynak": "Geekyapar",
       "kaynakId": "geekyapar",
       "kaynakUrl": "https://geekyapar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-5",
-      "baslik": "Vikipedi, İçinde Dolaşılabilen Fantastik Bir Kütüphaneye Dönüştürüldü",
-      "ozet": "The Great Library adıyla da anılan Wikilib, Vikipedi maddelerini web tarayıcısında gezilebilen üç boyutlu bir kütüphanenin raflarına taşıyor. Kullanıcılar, fantastik rol yapma oyunlarının mekânlarını andıran k…",
-      "url": "https://kayiprihtim.com/haber/vikipedi-fantastik-kutuphane/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Wikilib-Vikipedi-Fantastik-Kutuphane.jpg",
-      "tarih": "2026-12-18T00:10:18.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -223,7 +210,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "roleplayturk-3",
+      "id": "roleplayturk-4",
       "baslik": "The Hunt for Gollum: Yeni Yüzüklerin Efendisi filminin ilk fragmanı",
       "ozet": "Warner Bros. ilk The Hunt for Gollum fragmanını yayımladı. Andy Serkis’in Orta Dünya’ya dönüşü, kadro ve 2027 vizyon bilgilerini derledik.",
       "url": "https://roleplayturk.net/the-hunt-for-gollum-ilk-fragman/",
@@ -236,51 +223,12 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-4",
+      "id": "frpnet-5",
       "baslik": "Neuromancer Dizisinden Yeni Tanıtım: Bridge Teknolojisi ve Matrix Ortaya Çıktı",
       "ozet": "Apple TV, Neuromancer dizisi için Introducing Bridge adlı yeni tanıtımı yayımladı. Kurmaca beyin-bilgisayar arayüzü Bridge, Matrix ağına erişim vaat ediyor. Neuromancer Dizisinden Yeni Tanıtım: Bridge Teknoloj…",
       "url": "https://frpnet.net/haberler/dizi-haberleri/neuromancer-introducing-bridge-yeni-tanitim-apple-tv",
       "gorsel": "https://frpnet.net/wp-content/uploads/2026/07/neuromancer.jpg",
       "tarih": "2026-12-17T15:18:36.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "merlinin-kazani-3",
-      "baslik": "Harry Potter Dizisinde Gerçek Ünlüleri Büyücü Olarak Göreceğiz",
-      "ozet": "Harry Potter dizisinin setinden gelen yeni bilgiler, yapım ekibinin büyücülük dünyasına gerçek hayattan ilginç göndermeler yerleştirdiğini ortaya çıkardı.",
-      "url": "https://www.merlininkazani.com/harry-potter-dizisinde-gercek-unluleri-buyucu-olarak-gorecegiz-sinema-265158",
-      "gorsel": "https://www.merlininkazani.com/social-image/article/265158.jpg",
-      "tarih": "2026-12-17T12:27:00.000Z",
-      "kaynak": "Merlin'in Kazanı",
-      "kaynakId": "merlinin-kazani",
-      "kaynakUrl": "https://www.merlininkazani.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "merlinin-kazani-4",
-      "baslik": "Scarlett Johansson The Batman: Part II Rolü Hakkında Sessizliğini Bozdu",
-      "ozet": "Scarlett Johansson, Marvel Sinematik Evreni'nde Black Widow olarak geçirdiği yılların ardından şimdi Gotham'ın karanlık dünyasına adım atmaya hazırlanıyor.",
-      "url": "https://www.merlininkazani.com/scarlett-johansson-the-batman-part-ii-rolu-hakkinda-sessizligini-bozdu-sinema-265156",
-      "gorsel": "https://www.merlininkazani.com/social-image/article/265156.jpg",
-      "tarih": "2026-12-17T12:18:00.000Z",
-      "kaynak": "Merlin'in Kazanı",
-      "kaynakId": "merlinin-kazani",
-      "kaynakUrl": "https://www.merlininkazani.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-5",
-      "baslik": "Yeni Alien Filminin Yönetmeni Sébastien Vaniček Oldu",
-      "ozet": "Yeni Alien filminin yönetmeni Sébastien Vaniček oldu. Ridley Scott'ın yapımcılığını üstleneceği bilimkurgu korku filmi hakkında ilk detaylar belli oldu. Yeni Alien Filminin Yönetmeni Sébastien Vaniček Oldu ilk…",
-      "url": "https://frpnet.net/haberler/sinema-haberleri/yeni-alien-filmi-sebastien-vanicek",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2024/06/alien-romulus-r2.jpg",
-      "tarih": "2026-12-17T09:57:50.000Z",
       "kaynak": "FRPNET",
       "kaynakId": "frpnet",
       "kaynakUrl": "https://frpnet.net/",
@@ -297,19 +245,6 @@
       "kaynak": "Geekyapar",
       "kaynakId": "geekyapar",
       "kaynakUrl": "https://geekyapar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "roleplayturk-4",
-      "baslik": "Guide to the Dalelands: Forgotten Realms’in vadilerine yeni bir D&D kaynak kitabı",
-      "ozet": "Mythmakers ve Ed Greenwood’un Guide to the Dalelands kitabı, 12 vadiyi, yeni karakter seçeneklerini ve üç başlangıç macerasını oyun masasına taşıyor.",
-      "url": "https://roleplayturk.net/guide-to-the-dalelands-forgotten-realms-kaynak-kitabi/",
-      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/3.jpg",
-      "tarih": "2026-12-16T10:00:00.000Z",
-      "kaynak": "Roleplay Turk",
-      "kaynakId": "roleplayturk",
-      "kaynakUrl": "https://roleplayturk.net/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -354,6 +289,17 @@
     }
   ],
   "videolar": [
+    {
+      "id": "TuCDFTFHLv8",
+      "baslik": "Konuk: Tolga Şenel (Sinema, Video Oyunlar ve Kutu Oyunları)",
+      "kanal": "Seyirci Notları",
+      "kanalId": "seyirci-notlari",
+      "kanalUrl": "https://www.youtube.com/channel/UC4aAZtEHwUENxB8yW35zrDQ",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=TuCDFTFHLv8",
+      "kapak": "https://i.ytimg.com/vi/TuCDFTFHLv8/hqdefault.jpg",
+      "tarih": "2026-12-19T10:34:54.000Z"
+    },
     {
       "id": "23ymf6aP9Dk",
       "baslik": "Anti-AI Ninja",
