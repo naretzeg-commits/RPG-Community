@@ -1,8 +1,86 @@
 {
-  "guncelleme": "2026-12-21T02:55:37.137Z",
+  "guncelleme": "2026-12-21T13:42:49.864Z",
   "haberler": [
     {
+      "id": "fantastik-canavarlar-1",
+      "baslik": "Harry Potter’ın YKY’deki 25. Yılına Özel Kutulu Set Çıktı",
+      "ozet": "Yapı Kredi Yayınları, Harry Potter serisinin yayınevindeki 25. yılını Kazu Kibuishi tasarımlı 7 kitaplık yeni kutulu özel setiyle kutluyor. İşte setin detayları. The post Harry Potter’ın YKY’deki 25. Yılına Öz…",
+      "url": "https://fantastikcanavarlar.com/haberler/harry-potter-yky-25-yil-ozel-set/",
+      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/12/Harry-Potter-25.-Yil-Ozel-Kapaklar-650x366.jpg",
+      "tarih": "2026-12-21T12:40:51.000Z",
+      "kaynak": "Fantastik Canavarlar",
+      "kaynakId": "fantastik-canavarlar",
+      "kaynakUrl": "https://fantastikcanavarlar.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
       "id": "kayip-rihtim-1",
+      "baslik": "NASA’nın Titan’a Göndereceği Uzay Aracı Yeni Cihazına Kavuştu",
+      "ozet": "NASA’nın Satürn’ün en büyük uydusu Titan’ı keşfetmek üzere geliştirdiği Dragonfly uzay aracı, yeni bilimsel cihazına kavuştu. Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS) adı verilen sistem uzay aracı…",
+      "url": "https://kayiprihtim.com/haber/dragonfly-uzay-araci-titan-yeni-cihaz-nasa/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Titan-Dragonfly-Uzay-Araci-Yeni-Cihaz-Duyuru.jpg",
+      "tarih": "2026-12-21T11:11:41.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-2",
+      "baslik": "Marvel’ın Uzun Süredir Beklenen Filmi Sinema Tarihinin En Büyük Açılışlarından Birine İmza Attı",
+      "ozet": "Marvel Sinematik Evreni’nin merakla beklenen yeni filmi Avengers: Doomsday, gişedeki açılışıyla sinema tarihine geçti. Anthony ve Joe Russo kardeşlerin yönettiği yapım, vizyona girdiği ilk hafta sonunda dünya…",
+      "url": "https://kayiprihtim.com/haber/avengers-doomsday-gise-ikinci-rekor-acilis/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Avengers-Doomsday-Filmi-Gise-975-Milyon-Dolar.jpg",
+      "tarih": "2026-12-21T08:54:11.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-3",
+      "baslik": "Fenomen Anime Serisinin Yeni Filmi Finalde Yarım Kalan Hikâyeyi Tamamlayacak",
+      "ozet": "My Hero Academia, televizyon animesinin finalinden sonra yeni bir sinema filmiyle geri dönmeye hazırlanıyor. Serinin beşinci uzun metrajlı anime filmi Jump Festa 2027 etkinliğinde duyuruldu. Manga yaratıcısı K…",
+      "url": "https://kayiprihtim.com/haber/my-hero-academia-besinci-anime-filmi-geliyor/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Yeni-My-Hero-Academia-FilmI-Geliyor.jpg",
+      "tarih": "2026-12-21T08:27:53.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-4",
+      "baslik": "Aliens ve Terminatör Filmlerinin Unutulmaz Yıldızı Lance Henriksen Hayatını Kaybetti",
+      "ozet": "Aliens filminde android Bishop, Terminatör’de ise Dedektif Hal Vukovich karakterine hayat veren usta oyuncu Lance Henriksen, 86 yaşında hayatını kaybetti. Bilimkurgu, korku ve dram türlerinde 50 yılı aşkın kar…",
+      "url": "https://kayiprihtim.com/haber/lance-henriksen-86-yasinda-hayatini-kaybetti/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Lance-Henriksen-86-Yasinda-Hayatini-Kaybetti.jpg",
+      "tarih": "2026-12-21T07:40:10.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "geekyapar-1",
+      "baslik": "Chainsaw Man Assassins Arc TV animesi 2027 yazında başlıyor: MAPPA’nın yeni sezonundan ilk fragman ve beş yeni seslendirme sanatçısı geldi",
+      "ozet": "Chainsaw Man Assassins Arc'ın TV animesi olarak 2027 yazında Japonya'da başlayacağı açıklandı; MAPPA'nın yeni sezonundan fragman ve beş yeni seslendirme sanatçısı duyuruldu. Yazının tamamı Geekyapar! sitesinde",
+      "url": "https://geekyapar.com/chainsaw-man-assassins-arc-2027-yazinda-basliyor/",
+      "gorsel": "https://geekyapar.com/wp-content/uploads/2026/12/chainsaw-man-assassins-arc.jpg",
+      "tarih": "2026-12-21T06:00:00.000Z",
+      "kaynak": "Geekyapar",
+      "kaynakId": "geekyapar",
+      "kaynakUrl": "https://geekyapar.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-5",
       "baslik": "97 Puanlı Karanlık Fantazi Animesi 5 Yıl Sonra Ekranlara Dönüyor: İşte Yeni Fragman",
       "ozet": "Chainsaw Man’in Assassins Arc adlı 2. sezonu, 2027 yazında Japonya’da izleyiciyle buluşacak. Duyuru, 20 Aralık’ta Jump Festa 2027’de düzenlenen ve Denji’nin Japonca seslendirmesini üstlenen Kikunosuke Toya’nın…",
       "url": "https://kayiprihtim.com/haber/chainsaw-man-2-sezon-assassins-arc-fragman/",
@@ -15,46 +93,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-2",
-      "baslik": "Lovecraft Country Yaratıcısından Erotik Gerilim Türünde Yeni Sinema Filmi Geliyor",
-      "ozet": "Amazon MGM Studios, Lovecraft Country’nin yaratıcısı Misha Green’in kaleme aldığı Paramour adlı uzun metraj film senaryosunu satın aldı. Deadline’ın haberine göre geliştirme aşamasındaki filmin yapımcılığını G…",
-      "url": "https://kayiprihtim.com/haber/paramour-yeni-erotik-gerilim-filmi/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Lovecraft-Country-Paramour-Film.jpeg",
-      "tarih": "2026-12-21T01:02:43.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-3",
-      "baslik": "HBO’nun Viktorya Londra’sında Geçen Bilimkurgu Dizisi 5 Yıl Sonra Yeniden Gündemde",
-      "ozet": "HBO’nun 2021’de yayınlamaya başladığı The Nevers, George Chrysostomou’nun CBR’da yayınlanan değerlendirmesiyle yeniden gündeme geldi. Chrysostomou, 12 bölüm süren bilimkurgu dizisini Viktorya dönemine getirdiğ…",
-      "url": "https://kayiprihtim.com/haber/the-nevers-dizisi-gundemde/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/The-Nevers-Dizisi.jpeg",
-      "tarih": "2026-12-21T00:47:57.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-4",
-      "baslik": "Cormac McCarthy’nin 41 Yıllık Gotik Western Klasiğine Nosferatu Yönetmeni de Kayıtsız Kalamadı",
-      "ozet": "The Witch, The Lighthouse ve Nosferatu filmlerinin yönetmeni Robert Eggers, 16 Aralık’ta Reddit’te düzenlenen soru-cevap etkinliğinde Cormac McCarthy’nin Kan Meridyeni (Blood Meridian) romanını sinemaya uyarla…",
-      "url": "https://kayiprihtim.com/haber/robert-eggers-kan-meridyeni-uyarlamasi/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Robert-Eggers-Kan-Meridyeni-Uyarlama-Fikri.jpeg",
-      "tarih": "2026-12-21T00:29:53.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "fantastik-canavarlar-1",
+      "id": "fantastik-canavarlar-2",
       "baslik": "HBO’nun Harry Potter Dizisinde Lucius Malfoy’a İlk Bakış",
       "ozet": "HBO’nun Harry Potter dizisinin resmî Instagram hesabı, 20 Aralık Pazar günü Hogwarts Ekspresi’nden dört yeni kare paylaştı. Görsellerden birinde Johnny Flynn’in canlandırdığı Lucius Malfoy, trenin yanında elin…",
       "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizisi-lucius-malfoy/",
@@ -63,32 +102,6 @@
       "kaynak": "Fantastik Canavarlar",
       "kaynakId": "fantastik-canavarlar",
       "kaynakUrl": "https://fantastikcanavarlar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "roleplayturk-1",
-      "baslik": "Cosmere RPG’nin 2027 planı: Tidebreakers ve beş yeni macera",
-      "ozet": "Brotherwise Games, Dragonsteel Nexus’ta 2027 Cosmere RPG takvimini anlattı. Tidebreakers ve sonraki yıllara ait planları ayırdık.",
-      "url": "https://roleplayturk.net/cosmere-rpg-2027-yol-haritasi/",
-      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/cosmere-rpg-2027-yol-haritasi.jpg",
-      "tarih": "2026-12-20T16:00:00.000Z",
-      "kaynak": "Roleplay Turk",
-      "kaynakId": "roleplayturk",
-      "kaynakUrl": "https://roleplayturk.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-5",
-      "baslik": "Reacher Yıldızının Yeni Fantastik Soygun Filmi Zirvede: 1,15 Milyar Dakika İzlendi",
-      "ozet": "Prime Video’nun Noel temalı aksiyon komedi ve fantazi filmi The Man with the Bag (Sihirli Torba), yayınlandığı hafta ABD’de dijital platformların en çok izlenen filmi oldu. 2 Aralık’ta yayınlanan film Nielsen’…",
-      "url": "https://kayiprihtim.com/haber/the-man-with-the-bag-izlenmeler/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/The-Man-with-the-Bag-Film-Izlenmeler-Alan-Ritchson.jpeg",
-      "tarih": "2026-12-20T15:11:25.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -119,33 +132,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-1",
-      "baslik": "FRPNET Yaratık Rehberi ile FRP Karşılaşmalarınızı Kolayca Hazırlayın",
-      "ozet": "FRPNET Yaratık Rehberi ile D&D 2024 için 330 yaratığı CR ve yaşam alanına göre filtreleyin, partiye uygun karşılaşmalar kurun ve oynatma notlarına göz atın. FRPNET Yaratık Rehberi ile FRP Karşılaşmalarınızı Ko…",
-      "url": "https://frpnet.net/haberler/oyun-haberleri/frpnet-yaratik-rehberi-frp-karsilasma-hazirlama",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/frpnet-rehber-baykus-ayisi.jpg",
-      "tarih": "2026-12-20T13:04:59.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-2",
-      "baslik": "Ray Gunn Netflix’te Yayında, Olumlu İzleyici Oranı Yüzde 96",
-      "ozet": "Brad Bird’ün bilimkurgu animasyonu Ray Gunn Netflix’te yayımlandı. Film, Rotten Tomatoes’ta yüzde 96 olumlu izleyici oranına ulaştı. Ray Gunn Netflix’te Yayında, Olumlu İzleyici Oranı Yüzde 96 ilk olarak FRPNE…",
-      "url": "https://frpnet.net/haberler/sinema-haberleri/ray-gunn-netflix-izleyici-puani",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/ray-gunn-dedektif-ofisi.jpg",
-      "tarih": "2026-12-20T11:34:44.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "geekyapar-1",
+      "id": "geekyapar-2",
       "baslik": "Naruto: Shadow Rising 2027’de Weekly Shonen Jump’ta başlıyor: Masashi Kishimoto’nun yeni Naruto mangasından fragman geldi",
       "ozet": "Masashi Kishimoto'nun yeni Naruto mangası Naruto: Shadow Rising'in 2027'de Weekly Shonen Jump'ta başlayacağı Jump Festa 2027'de yayımlanan bir fragmanla açıklandı; kesin tarih henüz belli değil. Yazının tamamı…",
       "url": "https://geekyapar.com/naruto-shadow-rising-2027de-weekly-shonen-jumpta/",
@@ -158,7 +145,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "geekyapar-2",
+      "id": "geekyapar-3",
       "baslik": "Halo filmi ve Warcraft dizisi geliyor: Xbox, Skydance ile ortaklığını genişletti",
       "ozet": "Xbox, Skydance ile ortaklığını genişleterek serinin ilk sinema filmi olacak bir Halo filmi ve yürütücü yapımcılığını Jonathan Nolan ile Lisa Joy'un da üstleneceği bir Warcraft dizisi geliştireceğini… Yazının t…",
       "url": "https://geekyapar.com/halo-filmi-ve-warcraft-dizisi-skydance-ile-gelistiriliyor/",
@@ -197,59 +184,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-3",
-      "baslik": "Avengers: Doomsday İncelemesi",
-      "ozet": "Endgame sonrası çıkan dizi ve filmlerin yarısı gerçekten boştu. Karakterlere aşina olmamız yeterli ara işlerin çoğunu izlemeyip doğrudan ana hikâyeye atlamak da mümkün; ama işin gerçeği şu ki biz bu evreni tak…",
-      "url": "https://frpnet.net/incelemeler/avengers-doomsday-incelemesi",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/images-42.jpeg",
-      "tarih": "2026-12-19T18:53:26.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-4",
-      "baslik": "007 First Light Devam Oyunu Resmen Duyuruldu",
-      "ozet": "007 First Light devam oyunu resmen duyuruldu. IO Interactive, Amazon MGM Studios iş birliğiyle James Bond’un yeni macerasını geliştiriyor. 007 First Light Devam Oyunu Resmen Duyuruldu ilk olarak FRPNET 'te yay…",
-      "url": "https://frpnet.net/haberler/oyun-haberleri/007-first-light-devam-oyunu",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/06/firstlightmain-1024x576.webp",
-      "tarih": "2026-12-19T16:51:18.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-5",
-      "baslik": "The Mummy: Raise the Dead Çizgi Romanı, Rick ve Evy’nin Kayıp Maceralarını Anlatacak",
-      "ozet": "The Mummy: Raise the Dead adlı beş sayılık çizgi roman, ilk iki Mumya filmi arasında Rick ve Evy'nin yaşadığı maceraları anlatacak. İlk sayı 3 Mart 2027'de. The Mummy: Raise the Dead Çizgi Romanı, Rick ve Evy’…",
-      "url": "https://frpnet.net/haberler/cizgi-roman-haberleri/the-mummy-raise-the-dead-cizgi-romani-rick-evy",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/the-mummy-raise-the-dead-2027-kapak.jpg",
-      "tarih": "2026-12-19T15:29:49.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "roleplayturk-2",
-      "baslik": "ReBoot masaüstüne geliyor: Grit System ile bölüm bölüm oyun",
-      "ozet": "Stillfleet Studio’nun lisanslı ReBoot RPG’si TV dizisinin bölüm ve sezon yapısını masaya taşıyor. Quickstart planı ve bilinmeyenleri derledik.",
-      "url": "https://roleplayturk.net/reboot-masaustu-rol-yapma-oyunu/",
-      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/reboot-masaustu-rol-yapma-oyunu.jpg",
-      "tarih": "2026-12-19T10:00:00.000Z",
-      "kaynak": "Roleplay Turk",
-      "kaynakId": "roleplayturk",
-      "kaynakUrl": "https://roleplayturk.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "fantastik-canavarlar-2",
+      "id": "fantastik-canavarlar-3",
       "baslik": "Harry Potter Dizisi Daha Yayınlanmadan Hayranlarına Yeni Bir Sürpriz Hazırlıyor",
       "ozet": "HBO, Harry Potter dizisine eşlik edecek haftalık podcast serisinin fragmanını yayınladı. Yapımda oyuncular ve kamera arkası ekibi de yer alacak. The post Harry Potter Dizisi Daha Yayınlanmadan Hayranlarına Yen…",
       "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizisi-podcast/",
@@ -262,7 +197,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-3",
+      "id": "fantastik-canavarlar-4",
       "baslik": "Profesör Pomona Sprout Öneriyor: Köklerin Uyuduğu Gece",
       "ozet": "Profesör Sprout’un serasından Kayıp Rıhtım’ın yeni antolojisine uzanan bir yolculuk. Köklerin Uyuduğu Gece, botanik temalı 20 özgün öyküyle okurlarını bekliyor. The post Profesör Pomona Sprout Öneriyor: Kökler…",
       "url": "https://fantastikcanavarlar.com/haberler/koklerin-uyudugu-gece/",
@@ -273,100 +208,31 @@
       "kaynakUrl": "https://fantastikcanavarlar.com/",
       "tur": "Portal",
       "sehir": "Ulusal"
-    },
-    {
-      "id": "roleplayturk-3",
-      "baslik": "Black Library Live: 2027’ye uzanan Warhammer kitapları",
-      "ozet": "Black Library Live, Warhammer 40K, Age of Sigmar ve The Old World için yeni kitapları ve geri dönen baskıları tanıttı.",
-      "url": "https://roleplayturk.net/black-library-live-2027-romanlar/",
-      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/black-library-live-2027-romanlar.jpg",
-      "tarih": "2026-12-18T16:00:00.000Z",
-      "kaynak": "Roleplay Turk",
-      "kaynakId": "roleplayturk",
-      "kaynakUrl": "https://roleplayturk.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "roleplayturk-4",
-      "baslik": "Astartes II, 18 Aralık’ta Warhammer+’ta: Sırada Deathwatch var",
-      "ozet": "Astartes II’nin yayın saati belli oldu. Warhammer+ için duyurulan 18 Aralık prömiyerini ve yeni fragmanın Deathwatch odağını derledik.",
-      "url": "https://roleplayturk.net/astartes-ii-warhammer-plus/",
-      "gorsel": "https://roleplayturk.net/media/roleplayturk/2026/12/astartes-ii-warhammer-plus.jpg",
-      "tarih": "2026-12-18T10:00:00.000Z",
-      "kaynak": "Roleplay Turk",
-      "kaynakId": "roleplayturk",
-      "kaynakUrl": "https://roleplayturk.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "geekyapar-3",
-      "baslik": "Harry Potter dizisi için ilk tepkiler geldi: İlk iki bölümü izleyenlerin çoğu övdü, dizi 25 Aralık’ta HBO Max’te başlıyor",
-      "ozet": "HBO'nun Harry Potter dizisinin ilk iki bölümünü izleyen eleştirmen ve gazetecilerin ilk tepkileri çoğunlukla olumlu; resmî incelemeler için ambargo sürüyor. Yazının tamamı Geekyapar! sitesinde",
-      "url": "https://geekyapar.com/harry-potter-dizisi-icin-ilk-tepkiler-geldi/",
-      "gorsel": "https://geekyapar.com/wp-content/uploads/2026/12/harry-potter-dizisi-1.jpg",
-      "tarih": "2026-12-18T06:00:00.000Z",
-      "kaynak": "Geekyapar",
-      "kaynakId": "geekyapar",
-      "kaynakUrl": "https://geekyapar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "fantastik-canavarlar-4",
-      "baslik": "Yeni Harry Potter Kitaplardaki Harry’ye Ne Kadar Yakın? İlk Gösterimden Yorumlar Geldi",
-      "ozet": "HBO’nun Harry Potter dizisinin Londra galasından ilk tepkiler geldi. Katılımcıların ilk yorumlarında Dominic McLaughlin’in Harry Potter performansı öne çıkıyor. The post Yeni Harry Potter Kitaplardaki Harry’ye…",
-      "url": "https://fantastikcanavarlar.com/haberler/harry-potter-mclaughlin-yorumlar/",
-      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/12/Harry-Potter-Dizisi-Buyuler-Fizik-650x366.jpeg",
-      "tarih": "2026-12-17T21:21:06.000Z",
-      "kaynak": "Fantastik Canavarlar",
-      "kaynakId": "fantastik-canavarlar",
-      "kaynakUrl": "https://fantastikcanavarlar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "geekyapar-4",
-      "baslik": "Squadron 42 çıkış tarihi belli oldu: Star Citizen evrenindeki tek oyunculu oyun 30 Haziran 2027’de PC’ye geliyor",
-      "ozet": "Cloud Imperium Games, Star Citizen evreninde geçen tek oyunculu bilim kurgu oyunu Squadron 42'nin 30 Haziran 2027'de Steam ve RSI platformu üzerinden PC'ye geleceğini açıkladı. Yazının tamamı Geekyapar! sitesi…",
-      "url": "https://geekyapar.com/squadron-42-cikis-tarihi-30-haziran-2027/",
-      "gorsel": "https://geekyapar.com/wp-content/uploads/2026/12/squadron-42-cikis-tarihi.jpg",
-      "tarih": "2026-12-17T06:00:00.000Z",
-      "kaynak": "Geekyapar",
-      "kaynakId": "geekyapar",
-      "kaynakUrl": "https://geekyapar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "mahzen-dergi-1",
-      "baslik": "Boş Şarjör",
-      "ozet": "(Art: Sarah Mason) Bir maske, yalnızca ifadene sinmiş korkuyu gizlemez. Katilin kimliğini, dostun intikamını çalar. Uğruna yeminler edilen ölümü üzerinde taşır. Göğüste gururla sergilenen madalyalara benzer. K…",
-      "url": "https://www.mahzendergi.com/2026/12/13/bos-sarjor/",
-      "gorsel": "https://www.mahzendergi.com/wp-content/uploads/2026/12/c67fb7f211cddb1e9f833a58f37655af.jpg",
-      "tarih": "2026-12-13T14:53:43.000Z",
-      "kaynak": "Mahzen Dergi",
-      "kaynakId": "mahzen-dergi",
-      "kaynakUrl": "https://mahzendergi.com/",
-      "tur": "Dergi",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "mahzen-dergi-2",
-      "baslik": "YATIRIM TAVSİYESİ DEĞİLDİR: Suat Derviş | Kara Kitap",
-      "ozet": "Bu sefer elimdeki kitap Suat Derviş’in Kara Kitap‘ı, yazarın henüz 17 yaşındayken yazdığı, 1921’de yayımlanan ilk kitabı. İthaki’nin bastığı bu ciltte, o dönem yazdığı dört kısa romanı bir arada buluyoruz: “Ne…",
-      "url": "https://www.mahzendergi.com/2026/12/10/yatirim-tavsiyesi-degildir-suat-dervis-kara-kitap/",
-      "gorsel": "https://www.mahzendergi.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-3-2026-10_04_20-PM.png",
-      "tarih": "2026-12-10T14:55:20.000Z",
-      "kaynak": "Mahzen Dergi",
-      "kaynakId": "mahzen-dergi",
-      "kaynakUrl": "https://mahzendergi.com/",
-      "tur": "Dergi",
-      "sehir": "Ulusal"
     }
   ],
   "videolar": [
+    {
+      "id": "BIas0Po_E18",
+      "baslik": "DM'e sadakatim VS mükafatım",
+      "kanal": "Help Action",
+      "kanalId": "help-action",
+      "kanalUrl": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=BIas0Po_E18",
+      "kapak": "https://i.ytimg.com/vi/BIas0Po_E18/hqdefault.jpg",
+      "tarih": "2026-12-21T13:36:42.000Z"
+    },
+    {
+      "id": "Y72dJQGTWRA",
+      "baslik": "Gülsenize 👉👈 - #dnd #dungeonsanddragons #ejderhakışı #roll101 #komik #shorts",
+      "kanal": "Roll 101",
+      "kanalId": "roll-101",
+      "kanalUrl": "https://www.youtube.com/channel/UCSNlV2pVWLk7CdIay-khwgw",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=Y72dJQGTWRA",
+      "kapak": "https://i.ytimg.com/vi/Y72dJQGTWRA/hqdefault.jpg",
+      "tarih": "2026-12-21T09:00:06.000Z"
+    },
     {
       "id": "9gvuNhn2EHk",
       "baslik": "Warhammer Silver Cross 5.Bölüm RPG/FRP",
@@ -423,17 +289,6 @@
       "tarih": "2026-12-20T12:25:37.000Z"
     },
     {
-      "id": "NjrnaBVwdr0",
-      "baslik": "İblis tehditler savururken bizim literal tepki",
-      "kanal": "Help Action",
-      "kanalId": "help-action",
-      "kanalUrl": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=NjrnaBVwdr0",
-      "kapak": "https://i.ytimg.com/vi/NjrnaBVwdr0/hqdefault.jpg",
-      "tarih": "2026-12-20T12:00:36.000Z"
-    },
-    {
       "id": "muAeyAJSANk",
       "baslik": "Zattir-i Zart Zurt Zort Büyücüleri - Epik Büyü Savaşları Oynadık!",
       "kanal": "Zifirikaranlık Hikayeler",
@@ -454,17 +309,6 @@
       "url": "https://www.youtube.com/watch?v=_OPJ35psF4s",
       "kapak": "https://i.ytimg.com/vi/_OPJ35psF4s/hqdefault.jpg",
       "tarih": "2026-12-20T10:49:39.000Z"
-    },
-    {
-      "id": "81wYXCzdCGE",
-      "baslik": "Ölü asker gözlerini açtı - #dnd #dungeonsanddragons #ejderhakışı #roll101 #korku #shorts",
-      "kanal": "Roll 101",
-      "kanalId": "roll-101",
-      "kanalUrl": "https://www.youtube.com/channel/UCSNlV2pVWLk7CdIay-khwgw",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=81wYXCzdCGE",
-      "kapak": "https://i.ytimg.com/vi/81wYXCzdCGE/hqdefault.jpg",
-      "tarih": "2026-12-20T10:00:25.000Z"
     },
     {
       "id": "PbkubzDKbPE",
