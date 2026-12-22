@@ -1,17 +1,5 @@
 # CHANGELOG — Gece Kapısı
 
-## v35.0 (Draft) — Non-AI High-Res Item & Reveal Assets
-- **Eşya & Eşik Tezgâhı Varlıkları (Sıfır AI):** `tas.webp` (`220×114 → 640×297` RGBA, CMA `#1957.33` CC0 1.0 bakır-patina tonlaması), `tuz.webp` (`220×124 → 580×382` RGBA, CMA `#1948.206` CC0 1.0 kâse + Wikimedia Commons `File:Halite_crystal.jpg` PD kaya tuzu kristalleri), `tezgah_wood.webp` (`1280×112 → 1280×160` RGBA `q=92`, `kapi-kapali.webp` meşe damarından 1894 mum ışığı tezgâhı).
-- **Pencere İfşa & Shader:** `goz-ifsa.webp` (`320×180 RGB → 640×360 RGBA` gümüş-jelatin ıslak plaka göz detayı, 1880s `rahip/normal.webp` kaynağı); WebGL2/GL Compatibility uyumlu `shaders/prop_1894.gdshader` (ince 1894 mum ışığı speküler parıltısı ve kabartma derinliği).
-- **Lisans & Kaynak İzlenebilirliği:** `LICENSES.txt` tüm yeni/yükseltilmiş varlıkların tam kaynak URL ve CC0/PD/CC BY-SA lisans bilgileriyle güncellendi.
-
-## v34.6.0 — Tüm Dalgalar: Performans, Tema, Ses & Görsel Bütünlük
-- **Görsel & Sahne:** `Buzlu Pencere` düz siyah `+` çerçevesi kaldırıldı; yerine katmanlı **1894 meşe pencere kasası, pervaz, dövme demir köşebentler, orta mandal + perçinler ve buz sarkıtları** eklendi. `Hancı Girişi` arka planına loş sıcak han içi dokusu kondu ve üst HUD hayalet sızıntısı kesildi.
-- **UI & Modal:** `pause_panel` altına tam ekran tıklama engelleyen `pause_scrim` eklendi; ortak **`themes/gece_1894.tres`** Godot teması projeye bağlandı.
-- **Normal Map & Shader:** 11/11 karakter normal mapleri `GaussianBlur(4.5)` + Sobel `1.05` ile pürüzsüzleştirildi; `candle_25d_portrait.gdshader` içine açık renk elbise/yüz patlamasını önleyen yumuşak roll-off eklendi.
-- **Ses & Boyut:** `default_bus_layout.tres` içinde `Master` bus `AudioEffectLimiter` ve ayrı `Voice` bus eklendi. `shotgun/pump_00..13.png` → **WebP** dönüştürüldü, `dark_ambient_1..3.ogg` `3.24 MB → 1.44 MB` küçültüldü (`−1.80 MB`).
-- **Paket & Web:** `export_presets.cfg` içinde test/audit scriptleri ve geliştirme klasörleri dışlandı, Web HTML açılış arka planı `#090708` ve meta açıklaması eklendi.
-
 ## v5.0.0 — Director's Cut
 - **1894 Visuals & Atmosphere:** Dual-layer foreground/background snow parallax, per-character `eye_y` candle-glint calibration in `candle_25d_portrait.gdshader`, door-open wind gust lantern sway, smooth `SceneFadeLayer` crossfade transitions.
 - **Replayability & Depth:** **Custom Night Sandbox** with deterministic shareable `SEED` codes, **Dawn Watchman Grade (`S / A / B / C / F`) & Score Breakdown**, **Warm Haven Synergy** (Wood + Tea → `+1 Attention`), rare **"Letter Slid Under the Door"** event, 1-click **Next Night** & **Retry Night** buttons.
