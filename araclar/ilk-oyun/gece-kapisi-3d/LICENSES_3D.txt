@@ -1,0 +1,8 @@
+GECE KAPISI · 3D PROTOTYPE CC0 TEXTURES
+=======================================
+All textures downloaded from Poly Haven (CC0 1.0 Public Domain):
+- stone_diff.webp / stone_nor.webp: https://polyhaven.com/a/stone_wall (CC0 1.0)
+- planks_diff.webp / planks_nor.webp: https://polyhaven.com/a/dark_wooden_planks (CC0 1.0)
+- oak_diff.webp / oak_nor.webp: https://polyhaven.com/a/worn_planks (CC0 1.0)
+- Exterior winter night photo (reused from main project):
+  Dreamy Pixel, "Winter night at Pokljuka forest" — Wikimedia Commons (CC BY 4.0)
