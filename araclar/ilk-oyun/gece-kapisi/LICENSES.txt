@@ -3,8 +3,16 @@ GECE KAPISI · LICENSES & CREDITS
 - Engine: Godot Engine 4.8-stable (MIT License) — https://godotengine.org
 - Museum Props (saat, tas, kandil, tuz, ayna, defter, yag, kapi-kapali):
   Cleveland Museum of Art Open Access API (CC0 1.0 Public Domain)
+  - tas.webp (v35.0 high-res upgrade, 640x297 RGBA): Cleveland Museum of Art #1957.33 "Bulb Bowl" — https://clevelandart.org/art/1957.33 (CC0 1.0 Public Domain, copper-patina graded)
+  - tuz.webp (v35.0 high-res upgrade, 580x382 RGBA): Composite of Cleveland Museum of Art #1948.206 "Tea Bowl" — https://clevelandart.org/art/1948.206 (CC0 1.0 Public Domain) and Wikimedia Commons "File:Halite crystal.jpg" — https://commons.wikimedia.org/wiki/File:Halite_crystal.jpg (Public Domain)
+  - tezgah_wood.webp (v35.0 upgrade, 1280x160 RGBA): Deterministic wood-plank composite derived from licensed project asset assets/img/esya/kapi-kapali.webp (CMA CC0 1.0 Public Domain)
 - Sound Effects & Ambience: CC0 1.0 Public Domain Audio Library
 - Character Voice Acting (Kâtip Selim): Original recordings for Gece Kapısı
 - Typography:
   - EB Garamond (SIL Open Font License 1.1)
   - Special Elite (Apache License 2.0)
+- Historical Portrait Photographs (agop, elif, rahip — v34.0.5):
+  - agop (Fotoğrafçı Agop): Sébah & Joaillier, Istanbul, 1895 (Wikimedia Commons, Public Domain)
+  - elif (Küçük Elif): Giacomo Arena, 1880 cabinet card (Wikimedia Commons, Public Domain)
+  - rahip (Kör Yıldız Rahibi): Portrait of Isaac I of Optina, 1880s, Optina Monastery (Wikimedia Commons, CC BY-SA 4.0)
+  - goz-ifsa.webp (v35.0 wet-plate eye detail, 640x360 RGBA): Silver-gelatin detail composite derived from rahip/normal.webp (Isaac I of Optina, 1880s, Wikimedia Commons, CC BY-SA 4.0)
