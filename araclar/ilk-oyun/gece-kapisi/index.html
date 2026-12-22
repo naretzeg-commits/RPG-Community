@@ -1,299 +1,228 @@
-<!doctype html>
-<html lang="tr" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gece Kapısı — İnteraktif Korku &amp; Şüphe Oyunu | RPG Community</title>
-<meta name="description" content="No, I'm Not a Human ve Disco Elysium çizgisinde inkjs + PixiJS WebGL + CC0 foley ile oynanan 4 kapılık Türkçe interaktif gerilim oyunu.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Gece Kapısı — İnteraktif Korku &amp; Şüphe Oyunu">
-<meta property="og:description" content="Şafağa 4 vakit, kapıda 4 yabancı, her biri için yalnız 2 Dikkat hakkı. Kimi içeri alacaksın?">
-<meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../../../img/favicon.png" type="image/png">
-<meta name="theme-color" content="#0a090c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Martian+Mono:wght@400..500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/system.css">
-<link rel="stylesheet" href="../../../assets/tools/oyun-sinema.css?v=2">
-<link rel="stylesheet" href="../../../assets/tools/gece-kapisi.css?v=74">
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Gece Kapısı</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <!-- seo:start -->
 <link rel="canonical" href="https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <meta property="og:url" content="https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/">
 <meta property="og:image" content="https://rpgcommunity.live/img/og/araclar.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Gece Kapısı · Giriş","description":"No, I'm Not a Human ve Disco Elysium çizgisinde inkjs + PixiJS WebGL + CC0 foley ile oynanan 4 kapılık Türkçe interaktif gerilim oyunu.","url":"https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Gece Kapısı · Giriş","item":"https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Gece Kapısı","description":"","url":"https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/","inLanguage":"tr","applicationCategory":"GameApplication","operatingSystem":"Web","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://rpgcommunity.live/"},{"@type":"ListItem","position":2,"name":"Araçlar","item":"https://rpgcommunity.live/araclar/"},{"@type":"ListItem","position":3,"name":"Gece Kapısı","item":"https://rpgcommunity.live/araclar/ilk-oyun/gece-kapisi/"}]}]}</script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../../../sw.js').catch(()=>{});</script>
 <script type="module" src="../../../assets/tools/hizli-ara.js" data-hizli-ara data-kok="../../../"></script>
 <!-- seo:end -->
 </head>
-<body>
-<main id="top" class="gk-kapsam">
-  <header class="gk-ust">
-    <div class="gk-ust__sol">
-      <a href="../" aria-label="FRP Dene sayfasına dön">← <span class="gk-hud-etiket">FRP Dene</span></a>
-      <span style="color:#ede3d2;font-weight:700;">GECE KAPISI</span>
-    </div>
-    <div class="gk-hud">
-      <span class="gk-diegetic" title="Şafağa kalan vakit"><span class="gk-hud-etiket">Vakit</span> <span class="gk-mumlar" id="gk-mumlar"></span></span>
-      <span class="gk-diegetic" title="Kalan dikkat" aria-live="polite"><span id="gk-kalan">Kalan dikkat 2</span> <span class="gk-alevler" id="gk-alevler" aria-hidden="true"></span></span>
-      <span class="gk-diegetic" title="Metanet" aria-live="polite"><span id="gk-metanet">Metanet 65</span></span>
-      <button type="button" class="gk-btn" id="gk-ocak-btn" hidden>Ocak Odası (0)</button>
-      <button type="button" class="gk-btn" id="gk-cep-btn" aria-expanded="false">Defter<span class="gk-hud-etiket"> (D)</span></button>
-      <button type="button" class="gk-btn" id="gk-ses" aria-pressed="true">Ses: Açık</button>
-      <div class="gk-menu-kap">
-        <button type="button" class="gk-btn" id="gk-menu-btn" aria-expanded="false" aria-haspopup="true">Menü ☰</button>
-        <div class="gk-menu-kutu" id="gk-menu-kutu" hidden role="menu">
-          <button type="button" class="gk-menu-oge" id="gk-album-btn" role="menuitem">Han Kayıt Albümü</button>
-          <button type="button" class="gk-menu-oge" id="gk-kurallar-btn" role="menuitem">Nasıl Oynanır?</button>
-          <button type="button" class="gk-menu-oge" id="gk-ses-paket" role="menuitem" title="Gerçek CC0 korku ve dark-ambient ses paketi (4.3 MB)">Atmosfer …</button>
-          <button type="button" class="gk-menu-oge" id="gk-bastan" role="menuitem">Baştan Başlat</button>
-          <a class="gk-menu-oge" href="../" role="menuitem" style="display:block;text-decoration:none;border-top:1px solid rgba(200,168,114,.18);margin-top:4px;padding-top:8px;">← FRP Dene</a>
-        </div>
-      </div>
-    </div>
-  </header>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
 
-  <section class="gk-sahne-grid" aria-label="Gece Kapısı oyun sahnesi">
-    <div class="gk-sol-sutun">
-      <div class="gk-sol" id="gk-sol">
-        <img class="gk-arka" id="gk-arka" src="../../../img/sahne/gece-kapisi/han-giris.webp" alt="Kış gecesi dağ hanı" draggable="false">
-        <div class="gk-kapi-cerceve" id="gk-kapi-cerceve" aria-hidden="true">
-          <span class="gk-kapi-kanat sol"></span>
-          <span class="gk-kapi-kanat sag"></span>
-          <span class="gk-kapi-esik-ust"></span>
-        </div>
-        <span class="gk-kandil-hale" aria-hidden="true"></span>
-        <span class="gk-kandil-fener" id="gk-kandil-fener" aria-hidden="true"></span>
-        <span class="gk-film-gren" aria-hidden="true"></span>
-        <div class="gk-kapali-kapi" id="gk-kapali-kapi" hidden aria-label="Kapalı han kapısı">
-          <img class="gk-kapali-kapi__img" src="../../../img/sahne/gece-kapisi/esya/kapi-kapali.webp" alt="Kapalı ahşap han kapısı" draggable="false">
-          <div class="gk-kapali-kapi__icerik">
-            <span class="gk-kapali-kapi__etiket" id="gk-kapali-etiket">KAPI ÇALINIYOR</span>
-            <p class="gk-kapali-kapi__ses" id="gk-kapali-ses">Dışarıdan ağır, boğuk bir vuruş geldi. Rüzgâr ahşabın aralığından ıslık çalıyor.</p>
-            <div class="gk-kapali-kapi__aks">
-              <button type="button" class="gk-kapali-btn ana" id="gk-aralik-ac-btn">Gözetleme Aralığını Sürgüle</button>
-              <button type="button" class="gk-kapali-btn" id="gk-kapali-pencere-btn">Önce Buzlu Pencereden Bak</button>
-            </div>
-          </div>
-        </div>
-        <span class="gk-pencere-siluet" id="gk-pencere-siluet" aria-hidden="true"></span>
-        <span class="gk-bilincalti" id="gk-bilincalti" aria-hidden="true"></span>
-        <nav class="gk-han-odalar" id="gk-han-odalar" aria-label="Han içi noktalar" hidden>
-          <button type="button" class="gk-oda-btn aktif" data-oda="kapi">Kapı</button>
-          <button type="button" class="gk-oda-btn" data-oda="ocak">Ocak Başı</button>
-          <button type="button" class="gk-oda-btn" data-oda="pencere">Pencere</button>
-        </nav>
-        <div class="gk-pencere-oda" id="gk-pencere-oda" hidden aria-label="Buzlu han penceresi">
-          <div class="gk-pencere-cam" id="gk-pencere-cam" role="button" tabindex="0" aria-label="Buzlu camı silip dışarı bak">
-            <canvas id="gk-pencere-sahne" class="gk-pencere-canvas" width="420" height="240" aria-hidden="true"></canvas>
-            <canvas id="gk-pencere-buz-canvas" class="gk-pencere-canvas gk-pencere-buz-c" width="420" height="240" aria-hidden="true"></canvas>
-            <p class="gk-pencere-goruntu" id="gk-pencere-goruntu">Cam kırağı tutmuş — parmağınla ya da fareyle kazıyıp dışarı bak.</p>
-          </div>
-          <button type="button" class="gk-pencere-don" id="gk-pencere-don">Kapıya Dön</button>
-        </div>
-        <span class="gk-odak-etiket" id="gk-odak-etiket" hidden></span>
-        <div class="gk-ocak-iz" id="gk-ocak-iz" hidden aria-label="Hanın içindekiler"></div>
-        <div class="gk-portre-kap gk-cutout" id="gk-portre-kap" hidden>
-          <img id="gk-portre" src="../../../img/sahne/gece-kapisi/hanci/normal.webp" alt="Kapıdaki yabancı" draggable="false">
-          <span class="gk-goz-parilti" id="gk-goz-parilti" aria-hidden="true"></span>
-          <span class="gk-bugu" id="gk-bugu" aria-hidden="true"></span>
-          <span class="gk-fener-maske" id="gk-fener-maske" aria-hidden="true"></span>
-          <span class="gk-kapak-surgu" id="gk-kapak-surgu" aria-hidden="true"></span>
-          <span class="gk-emanet-efekt" id="gk-emanet-efekt" aria-hidden="true"></span>
-          <span class="gk-konusma-dalga" id="gk-konusma-dalga" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <div class="gk-hotspots" id="gk-hotspots" aria-label="Doğrudan eşik sınama bölgeleri">
-            <button type="button" class="gk-hotspot hs-goz" data-incele="gözlerine" title="Kurmalı Cep Saati · 1 dikkat harcar" aria-label="Kurmalı Cep Saati · 1 dikkat harcar">Cep Saati</button>
-            <button type="button" class="gk-hotspot hs-nefes" data-incele="nefesini" title="Yarım Ağıt &amp; Yankı · 1 dikkat harcar" aria-label="Yarım Ağıt ve Yankı · 1 dikkat harcar">Yarım Ağıt</button>
-            <button type="button" class="gk-hotspot hs-el" data-incele="ellerine" title="Kaynar Bakır Tas · 1 dikkat harcar" aria-label="Kaynar Bakır Tas · 1 dikkat harcar">Bakır Tas</button>
-            <button type="button" class="gk-hotspot hs-golge" data-incele="gölgesine" title="Kandil &amp; Ters Gölge · 1 dikkat harcar" aria-label="Kandil ve Ters Gölge · 1 dikkat harcar">Ters Gölge</button>
-          </div>
-        </div>
-        <div class="gk-vizor-kap" id="gk-vizor-kap" hidden aria-label="Yakın çekim inceleme sahnesi">
-          <video id="gk-vizor-video" class="gk-vizor-video" autoplay loop muted playsinline preload="none" hidden aria-hidden="true"></video>
-          <canvas id="gk-vizor-canvas" width="640" height="360"></canvas>
-          <div class="gk-vizor-ust">
-            <span class="gk-vizor-etiket" id="gk-vizor-etiket">Eşik Sınaması</span>
-            <button type="button" class="gk-vizor-kapat" id="gk-vizor-kapat" aria-label="Yakın çekimi kapat">Portreye Dön ×</button>
-          </div>
-        </div>
-        <div class="gk-alet-tepsi" id="gk-alet-tepsi" hidden role="toolbar" aria-label="Eşik Masası Nesneleri"></div>
-        <div class="gk-surgu-overlay" id="gk-surgu-overlay" hidden aria-live="polite">
-          <div class="gk-surgu-ray-v4"><span class="gk-surgu-demir" id="gk-surgu-demir"></span></div>
-          <span class="gk-surgu-yazi" id="gk-surgu-yazi">Sürgü çekiliyor…</span>
-        </div>
-        <button type="button" class="gk-delik-btn" id="gk-delik-btn" hidden>Delikten Bak</button>
-        <div class="gk-zar-katman" id="gk-zar-katman" hidden role="status" aria-live="polite"></div>
-        <span class="gk-motor-etiket" id="gk-motor" hidden>inkjs · PixiJS WebGL</span>
-      </div>
-      <div class="gk-diyalog-kutu" id="gk-diyalog-kutu">
-        <div class="gk-diyalog-ust">
-          <h1 class="gk-baslik" id="gk-baslik">Gece Kapısı · Giriş</h1>
-          <div class="gk-diyalog-ust-sag">
-            <span class="gk-konusan-etiket" id="gk-konusan-etiket" hidden>Konuşuyor</span>
-            <span class="gk-sayfa-bilgi" id="gk-sayfa-bilgi" hidden>1 / 1</span>
-          </div>
-        </div>
-        <div class="gk-defter" id="gk-defter" aria-live="polite"></div>
-        <div class="gk-diyalog-alt" id="gk-diyalog-alt" hidden>
-          <button type="button" class="gk-retro-devam" id="gk-retro-devam">Devam <span class="gk-imlec">▼</span></button>
-        </div>
-      </div>
-    </div>
-    <div class="gk-sag">
-      <div class="gk-panel">
-        <p class="gk-adim-serit" id="gk-adim-serit" hidden role="status"></p>
-        <p class="gk-uyari-serit" id="gk-uyari-serit" hidden></p>
-        <p class="gk-kayit-uyari" id="gk-kayit-uyari" hidden role="status"></p>
-        <div class="gk-alt-kontroller">
-          <div class="gk-risk-kutu" id="gk-risk-kutu" hidden role="region" aria-label="Riskli tekrar seçeneği"></div>
-          <div class="gk-sekme-bar" id="gk-sekme-bar" role="tablist" aria-label="Hancı masası sekmeleri" hidden>
-            <button type="button" class="gk-sekme-btn aktif" id="gk-tab-konus" role="tab" aria-selected="true" data-sekme="konus">Konuş <span class="gk-sekme-nokta" id="gk-nokta-konus" hidden></span></button>
-            <button type="button" class="gk-sekme-btn" id="gk-tab-incele" role="tab" aria-selected="false" data-sekme="incele">İncele <span class="gk-sekme-rozet" id="gk-sekme-dikkat">2</span></button>
-            <button type="button" class="gk-sekme-btn" id="gk-tab-belge" role="tab" aria-selected="false" data-sekme="belge">Eşik Emanetleri</button>
-          </div>
-          <div class="gk-sekme-icerik" id="gk-sekme-konus" role="tabpanel" aria-labelledby="gk-tab-konus" hidden>
-            <div class="gk-diyalog-cevaplar" id="gk-diyalog-cevaplar">
-              <button type="button" class="gk-capraz-btn" id="gk-capraz-btn" hidden>Çapraz sorgula</button>
-              <button type="button" class="gk-capraz-btn gk-alamet-btn" id="gk-alamet-btn" hidden>Eski inanışlara göre tart</button>
-            </div>
-          </div>
-          <div class="gk-sekme-icerik" id="gk-sekme-incele" role="tabpanel" aria-labelledby="gk-tab-incele">
-            <div class="gk-grup-bas" id="gk-grup-incele" hidden><span>Eşik Sınamaları</span><span>Her biri −1 dikkat</span></div>
-            <div class="gk-secimler" id="gk-secimler" role="group" aria-label="İnceleme ve kararlar"></div>
-          </div>
-          <div class="gk-sekme-icerik" id="gk-sekme-belge" role="tabpanel" aria-labelledby="gk-tab-belge" hidden>
-            <div class="gk-grup-bas" id="gk-grup-sorgu" hidden><span>Eşik Emanetleri</span><span>Gece boyu 1'er hak</span></div>
-            <div class="gk-belge-wrap" id="gk-belge-alan" hidden></div>
-            <div class="gk-emanet-kap" id="gk-emanet-kap" hidden>
-              <button type="button" class="gk-emanet-ac" id="gk-emanet-ac" aria-expanded="true"><span>Eşik Emanetleri <small>· gece boyu 1'er hak</small></span><span id="gk-emanet-sayi">3 / 3</span></button>
-              <div class="gk-emanet-bar" id="gk-emanet-bar" aria-label="Tek kullanımlık eşik emanetleri"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div id="gk-surgu-alan"></div>
-    </div>
-  </section>
-  <div class="gk-karartma" id="gk-karartma" hidden aria-hidden="true">
-    <span class="gk-karartma__ust" id="gk-karartma-ust"></span>
-    <strong class="gk-karartma__bas" id="gk-karartma-bas"></strong>
-  </div>
-  <div class="gk-kibrit-katman" id="gk-kibrit-katman" hidden role="dialog" aria-label="Kandil söndü">
-    <p class="gk-kibrit-metin">Bacadan sert bir rüzgâr girdi — kandil aniden söndü.</p>
-    <div class="gk-kibrit-serit" id="gk-kibrit-serit" aria-label="Kibriti şeritte sürükleyip çak">
-      <span class="gk-kibrit-iz">Sürükleyip çak →</span>
-      <span class="gk-kibrit-cop" id="gk-kibrit-cop" aria-hidden="true"></span>
-      <span class="gk-kibrit-kivilcim" id="gk-kibrit-kivilcim" aria-hidden="true"></span>
-    </div>
-    <button type="button" class="gk-kibrit-btn" id="gk-kibrit-btn">Kibrit Çak (Space)</button>
-  </div>
-  <div class="gk-korku-sekans" id="gk-korku-sekans" hidden aria-hidden="true">
-    <span class="gk-korku-sekans__ust" id="gk-korku-sekans-ust"></span>
-    <strong class="gk-korku-sekans__bas" id="gk-korku-sekans-bas"></strong>
-  </div>
-  <div class="gk-baslik-ekran" id="gk-baslik-ekran" role="dialog" aria-label="Gece Kapısı Başlangıç Ekranı">
-    <div class="gk-baslik-ekran__ic">
-      <span class="gk-baslik-ekran__ust">DAĞ GEÇİDİ HANI · 1894 KIŞI</span>
-      <h2 class="gk-baslik-ekran__ad">GECE KAPISI</h2>
-      <p class="gk-baslik-ekran__alt">Tipi yolu kesti. Kapıyı çalan her yüz insan değil. Şafağa kadar kimin içeri gireceğine yalnız sen karar vereceksin.</p>
-      <div class="gk-baslik-ekran__aks">
-        <button type="button" class="gk-baslik-ekran__btn ana" id="gk-basla-btn">Nöbete Başla</button>
-        <button type="button" class="gk-baslik-ekran__btn" id="gk-devam-btn" hidden>Kaldığın Nöbetten Devam Et</button>
-        <button type="button" class="gk-baslik-ekran__btn" id="gk-baslik-album-btn">Han Kayıt Albümü</button>
-      </div>
-    </div>
-  </div>
-  <div class="gk-talimat-kart" id="gk-talimat-kart" hidden role="dialog" aria-label="Nöbet Özeti">
-    <div class="gk-talimat-ic">
-      <div class="gk-talimat-ust">DAĞ GEÇİDİ HANI · NÖBET ÖZETİ</div>
-      <ol class="gk-talimat-liste">
-        <li><b>Olay:</b> 1894 kışında dağ hanında yalnız kaldın. Hancı odunluğa indi; şafağa kadar kapı sende.</li>
-        <li><b>Tehlike:</b> Tipide insan kılığına girip kapıyı çalan <b>taklitçiler</b> var. Birini bile içeri alırsan sabaha çıkamazsın.</li>
-        <li id="gk-talimat-madde3"><b>Görevin:</b> Gelen her yolcuyla <b>konuş</b>, şüphelenirsen <b>eşik sınaması</b> yap (Bakır Tas, Cep Saati, Yarım Ağıt, Ters Gölge) ve <b>içeri al</b> ya da <b>kapıyı kilitle</b>.</li>
-      </ol>
-      <button type="button" class="gk-baslik-ekran__btn ana" id="gk-talimat-kapat" style="width:100%;margin-top:14px;">Anladım, Kapıya Geç</button>
-    </div>
-  </div>
-  <div class="gk-ocak-oda" id="gk-ocak-oda" hidden role="dialog" aria-label="Ocak Odası">
-    <div class="gk-ocak-oda-ic">
-      <div class="gk-ocak-oda-ust">
-        <div>
-          <span class="gk-ocak-oda-etiket">HANIN İÇİ · OCAK BAŞI</span>
-          <h2 class="gk-ocak-oda-bas">İçerideki Konuklar</h2>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <button type="button" class="gk-btn" id="gk-ocak-harla">Ocağı Harla (+4 Metanet)</button>
-          <button type="button" class="gk-btn" id="gk-ocak-kapat">Kapıya Dön ×</button>
-        </div>
-      </div>
-      <canvas id="gk-ocak-ates" class="gk-ocak-ates" width="480" height="68" aria-hidden="true"></canvas>
-      <div class="gk-ocak-grid" id="gk-ocak-grid"></div>
-      <div class="gk-ocak-diyalog" id="gk-ocak-diyalog" hidden aria-live="polite"></div>
-    </div>
-  </div>
-  <div class="gk-basarim-toast" id="gk-basarim-toast" hidden role="status" aria-live="polite"></div>
-  <div class="gk-ocak-oda" id="gk-elci-modal" hidden role="dialog" aria-label="Gece Ortası Varlığı">
-    <div class="gk-ocak-oda-ic" style="max-width:460px;">
-      <div class="gk-ocak-oda-ust">
-        <div>
-          <span class="gk-ocak-oda-etiket">BUZLU CAMIN ARDINDA · SOĞUK SES</span>
-          <h2 class="gk-ocak-oda-bas">Kör Yıldız Elçisi</h2>
-        </div>
-      </div>
-      <p id="gk-elci-metin" style="color:#dfd1bc;line-height:1.55;margin:10px 0 14px;">Buzlu cama üç kez uzun bir tırnak sürttü. Dışarıdaki ses ne insan ne rüzgâr — doğrudan odanın ortasından konuşuyor gibi: <em>“İçeride yalnız mısın bekçi? Ocağın kokusu zayıf...”</em></p>
-      <div class="gk-baslik-ekran__aks" id="gk-elci-secimler">
-        <button type="button" class="gk-baslik-ekran__btn" id="gk-elci-kalabalik">“Yalnız değilim. Ocak başında insanlar var, uzaklaş.”</button>
-        <button type="button" class="gk-baslik-ekran__btn" id="gk-elci-sus">“Kapıyı açmıyorum. Kim olduğumu sorma.”</button>
-      </div>
-      <p id="gk-elci-sonuc" hidden style="color:#e4caa0;margin:12px 0 10px;line-height:1.5;"></p>
-      <button type="button" class="gk-baslik-ekran__btn ana" id="gk-elci-kapat" hidden style="width:100%;">Kapıya Dön</button>
-    </div>
-  </div>
-  <div class="gk-ocak-oda" id="gk-ikiz-modal" hidden role="dialog" aria-label="İkiz Kapı Paradoksu">
-    <div class="gk-ocak-oda-ic" style="max-width:500px;">
-      <div class="gk-ocak-oda-ust">
-        <div>
-          <span class="gk-ocak-oda-etiket">3. GECE · İKİZ KAPI PARADOKSU</span>
-          <h2 class="gk-ocak-oda-bas" id="gk-ikiz-bas">Kapıdaki Aynı Yüz</h2>
-        </div>
-      </div>
-      <p id="gk-ikiz-metin" style="color:#dfd1bc;line-height:1.58;margin:10px 0 14px;"></p>
-      <div class="gk-baslik-ekran__aks" id="gk-ikiz-secimler">
-        <button type="button" class="gk-baslik-ekran__btn" id="gk-ikiz-iceride">“İçerideki gerçek. Kapıyı açmıyorum, uzaklaş!”</button>
-        <button type="button" class="gk-baslik-ekran__btn" id="gk-ikiz-degistir">“İçeridekini kapı dışarı et — dışarıdakini içeri al!”</button>
-      </div>
-      <p id="gk-ikiz-sonuc" hidden style="color:#e4caa0;margin:12px 0 10px;line-height:1.55;"></p>
-      <button type="button" class="gk-baslik-ekran__btn ana" id="gk-ikiz-kapat" hidden style="width:100%;">Nöbete Devam Et</button>
-    </div>
-  </div>
-  <div class="gk-ocak-oda" id="gk-album-modal" hidden role="dialog" aria-label="Han Kayıt Albümü">
-    <div class="gk-ocak-oda-ic">
-      <div class="gk-ocak-oda-ust">
-        <div>
-          <span class="gk-ocak-oda-etiket">DAĞ GEÇİDİ HANI · KALICI ARŞİV</span>
-          <h2 class="gk-ocak-oda-bas">Han Kayıt Albümü</h2>
-        </div>
-        <button type="button" class="gk-btn" id="gk-album-kapat">Kapat ×</button>
-      </div>
-      <div id="gk-album-icerik"></div>
-    </div>
-  </div>
-  <aside class="gk-cep-panel" id="gk-cep-panel" hidden aria-label="Hancı Cep Defteri">
-    <div class="gk-cep-ust">
-      <b>Hancı Cep Defteri</b>
-      <button type="button" class="gk-btn" id="gk-cep-kapat">Kapat</button>
-    </div>
-    <p class="gk-cep-kural" id="gk-cep-kural"></p>
-    <div class="gk-cep-beceriler" id="gk-cep-beceriler"></div>
-    <div class="gk-cep-liste" id="gk-cep-liste"></div>
-    <div class="gk-cep-eslesme" id="gk-cep-eslesme" hidden></div>
-    <div class="gk-cep-hanci" id="gk-cep-hanci" hidden></div>
-    <div class="gk-cep-arsiv" id="gk-cep-arsiv"></div>
-    <div class="gk-cep-notlar" id="gk-cep-notlar"></div>
-  </aside>
-</main>
-<script type="module" src="../../../assets/tools/gece-kapisi.js?v=108&amp;mobil=1"></script>
-</body>
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":26438528,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
 </html>
+

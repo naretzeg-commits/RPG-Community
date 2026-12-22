@@ -1,0 +1,10 @@
+GECE KAPISI · LICENSES & CREDITS
+=================================
+- Engine: Godot Engine 4.8-stable (MIT License) — https://godotengine.org
+- Museum Props (saat, tas, kandil, tuz, ayna, defter, yag, kapi-kapali):
+  Cleveland Museum of Art Open Access API (CC0 1.0 Public Domain)
+- Sound Effects & Ambience: CC0 1.0 Public Domain Audio Library
+- Character Voice Acting (Kâtip Selim): Original recordings for Gece Kapısı
+- Typography:
+  - EB Garamond (SIL Open Font License 1.1)
+  - Special Elite (Apache License 2.0)
