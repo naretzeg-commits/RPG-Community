@@ -1,11 +1,21 @@
 {
-  "guncelleme": "2026-12-23T18:29:38.380Z",
+  "guncelleme": "2026-12-23T23:25:03.538Z",
   "kaynak": "Discord #oyun-duyurusu",
   "mesajlar": [
     {
+      "id": "1585411007398940853",
+      "baslik": "Oyun adı: Age of Ashes",
+      "ozet": "Oyun Sistemi: Pathfinder 2nd Edition · Platform: Discord + Roll20 · Oyun Tipi: Adventure Path (Level 1’den 20’ye kadar) · Oyuncu Sayısı: 3/4 · Evren Türü: Pathfinder - Golarion · Oyun zamanı: Hafta içi 19:00-00:00 ara...",
+      "sistem": "Pathfinder",
+      "format": "Oyun İlanı",
+      "yazar": "Sygex",
+      "tarih": "2026-12-23T21:37:19.676000+00:00",
+      "url": "https://discord.com/channels/758990269684121631/1516037537938931824/1585411007398940853"
+    },
+    {
       "id": "1584709262817628251",
-      "baslik": "Arkadaşlar sunucya yeni gelenler oluyor, veya yeni olmayıp eski olupta unutanlar oluyor...",
-      "ozet": "Arkadaşlar sunucya yeni gelenler oluyor, veya yeni olmayıp eski olupta unutanlar oluyor oyun paylaştığınızda lütfen rolünü etiketlemeyi unutmayınız.",
+      "baslik": "Arkadaşlar sunucuya yeni gelenler oluyor, veya yeni olmayıp eski olupta unutanlar oluyo...",
+      "ozet": "Arkadaşlar sunucuya yeni gelenler oluyor, veya yeni olmayıp eski olupta unutanlar oluyor oyun paylaştığınızda lütfen rolünü etiketlemeyi unutmayınız.",
       "sistem": "Genel FRP",
       "format": "Oyun İlanı",
       "yazar": "Justurtless",
