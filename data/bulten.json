@@ -1,8 +1,34 @@
 {
-  "guncelleme": "2026-12-23T22:22:49.291Z",
+  "guncelleme": "2026-12-24T03:55:41.335Z",
   "haberler": [
     {
       "id": "merlinin-kazani-1",
+      "baslik": "Pearl Abyss, Crimson Desert Evrenini Yeni Oyunlarla Büyütecek",
+      "ozet": "Crimson Desert, Pearl Abyss için önemli bir başarı oldu. Şirket şimdi oyuna dair gelecek planlarını anlatırken üzerinde çalıştığı yeni projelere de değindi.",
+      "url": "https://www.merlininkazani.com/pearl-abyss-crimson-desert-evrenini-yeni-oyunlarla-buyutecek-haber-265309",
+      "gorsel": "https://www.merlininkazani.com/social-image/article/265309.jpg",
+      "tarih": "2026-12-24T02:48:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-1",
+      "baslik": "The Exorcist Filmindeki İblis Pazuzu’yu Tasvir Eden 2.000 Yıllık Heykel Havalimanında Ele Geçirildi",
+      "ozet": "Mezopotamya mitolojisinin korkutucu figürlerinden biri olan ve 1973 yapımı The Exorcist (Şeytan) filmiyle popüler kültürde geniş yer edinen Pazuzu’yu tasvir eden antik bir taş heykel başı, İngiltere’de bir yol…",
+      "url": "https://kayiprihtim.com/haber/pazuzu-heykel-basi-exorcist-ele-gecirildi/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/The-Exorcist-Pazuzu-Heykel-Basi.jpg",
+      "tarih": "2026-12-23T23:10:11.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "merlinin-kazani-2",
       "baslik": "Saber Interactive Mass Effect Haklarını Almayı Açıkça İstiyormuş",
       "ozet": "Üst Yönetici Matt Karch tarafından belirtilene göre, Saber Interactive Mass Effect haklarını satın almayı gündemine getirmiş. Ne var ki resmi bir gelişme yok.",
       "url": "https://www.merlininkazani.com/saber-interactive-mass-effect-haklarini-almayi-acikca-istiyormus-haber-265304",
@@ -15,7 +41,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-1",
+      "id": "kayip-rihtim-2",
       "baslik": "Netflix’in Rekor Bütçeli Bilimkurgu Dizisi Dönüyor: İşte Yeni Sezon Fragmanı",
       "ozet": "Netflix, Çinli yazar Cixin Liu’nun dünyaca ünlü bilimkurgu üçlemesinden uyarlanan 3 Body Problem (3 Cisim Problemi) dizisinin 2. sezon fragmanını yayınladı. Yeni görüntüler, San-Ti uygarlığının Dünya’ya doğru…",
       "url": "https://kayiprihtim.com/haber/3-body-problem-2-sezon-yeni-fragman/",
@@ -41,7 +67,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-2",
+      "id": "merlinin-kazani-3",
       "baslik": "Baldur's Gate 3 Oyuncularına Yılbaşı Hediyesi! 15 Ücretsiz İçerik",
       "ozet": "Larian Studios, yılbaşında Baldur's Gate 3'e geri dönmek isteyen konsol oyuncuları için karakter seçeneklerinden savaş sistemine kadar birçok yenilik sundu.",
       "url": "https://www.merlininkazani.com/baldur-s-gate-3-oyuncularina-yilbasi-hediyesi-15-ucretsiz-icerik-haber-265301",
@@ -67,7 +93,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-2",
+      "id": "kayip-rihtim-3",
       "baslik": "Okan Çil, Plasenta’yı Anlatıyor: Cevabı Kolay Olmayan Sorular Sormak",
       "ozet": "Plasenta benim altıncı kitabım, beşinci romanım. Benim romanlarım genelde tek bir cümleden, tek bir andan doğar ve gelişir. Nitekim Plasenta da tek bir sorudan doğdu: “İdama çarptırılan ve bebeğini doğurduktan…",
       "url": "https://kayiprihtim.com/yazi/okan-cil-plasenta/",
@@ -80,7 +106,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-3",
+      "id": "kayip-rihtim-4",
       "baslik": "Yeni Anime Filmi, Hayao Miyazaki’nin Kült Yapımını Gişede Geride Bıraktı",
       "ozet": "Japonya’da bu yılın en dikkat çekici sinema başarılarından biri, ilk uzun metrajlı filmiyle beyaz perdeye taşınan Chiikawa serisinden geldi. Chiikawa the Movie: The Secret of the Mermaid Island, gişede elde et…",
       "url": "https://kayiprihtim.com/haber/chiikawa-anime-yuruyen-sato-geride-birakti/",
@@ -106,25 +132,12 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-4",
+      "id": "kayip-rihtim-5",
       "baslik": "Sinema Tarihinin Efsanevi İsmi Clint Eastwood 96 Yaşında Hayatını Kaybetti",
       "ozet": "Televizyon ekranlarındaki genç bir kovboydan, Amerikan sinemasının en büyük ve en üretken devlerinden birine uzanan olağanüstü bir kariyer sona erdi. Clint Eastwood, bir dönem belediye başkanlığını da üstlendi…",
       "url": "https://kayiprihtim.com/haber/clint-eastwood-96-yasinda-hayatini-kaybetti/",
       "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Clint-Eastwood-96-Yasinda-Hayatini-Kaybetti.jpg",
       "tarih": "2026-12-23T07:48:02.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-5",
-      "baslik": "Yazdığı Vampir Romanı Cinayetle İlişkilendirilince Yazarı Gözaltına Alındı",
-      "ozet": "Meksika’nın Jalisco eyaletinde korku yazarı Sergio Jesús Rodríguez Méndez, 2013’te yayımlanan Expediente Is 34:14 adlı vampir romanıyla bir cinayet arasında bağlantı kuran savcılığın talebi üzerine 18 Aralık 2…",
-      "url": "https://kayiprihtim.com/haber/vampir-romani-yazari-gozaltina-alindi/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Meksika-Yazar-Sergio-Jesus-Rodriguez-Mendez-Cinayet-Iddiasi.jpg",
-      "tarih": "2026-12-23T00:15:20.000Z",
       "kaynak": "Kayıp Rıhtım",
       "kaynakId": "kayip-rihtim",
       "kaynakUrl": "https://kayiprihtim.com/",
@@ -171,7 +184,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-3",
+      "id": "merlinin-kazani-4",
       "baslik": "206 TL Değerindeki Ücretsiz Epic Games Store Oyununu Kaçırmayın",
       "ozet": "Kart destesi oluşturma, roguelike ve zindan keşfi unsurlarını birleştiren ücretsiz Epic Games Store oyunu bir günlük süreyle sizi bekliyor. Kapmayı unutmayın.",
       "url": "https://www.merlininkazani.com/206-tl-degerindeki-ucretsiz-epic-games-store-oyununu-kacirmayin-haber-265284",
@@ -193,19 +206,6 @@
       "kaynak": "Roleplay Turk",
       "kaynakId": "roleplayturk",
       "kaynakUrl": "https://roleplayturk.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "merlinin-kazani-4",
-      "baslik": "Gothic'in Yaratıcılarından Efsane RPG Risen Android'e Geldi",
-      "ozet": "Gothic serisinin yaratıcıları tarafından geliştirilen RPG oyunu Risen, bir hayran projesi sayesinde artık Android işletim sistemli cihazlarda oynanabiliyor.",
-      "url": "https://www.merlininkazani.com/gothic-in-yaraticilarindan-efsane-rpg-risen-android-e-geldi-haber-265283",
-      "gorsel": "https://www.merlininkazani.com/social-image/article/265283.jpg",
-      "tarih": "2026-12-22T12:50:00.000Z",
-      "kaynak": "Merlin'in Kazanı",
-      "kaynakId": "merlinin-kazani",
-      "kaynakUrl": "https://www.merlininkazani.com/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -327,338 +327,7 @@
       "sehir": "Ulusal"
     }
   ],
-  "videolar": [
-    {
-      "id": "HbbB4U3V4tE",
-      "baslik": "Warhammer Slums of Estalia 8.Bölüm RPG/FRP",
-      "kanal": "NeonateRPG",
-      "kanalId": "neonaterpg",
-      "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=HbbB4U3V4tE",
-      "kapak": "https://i.ytimg.com/vi/HbbB4U3V4tE/hqdefault.jpg",
-      "tarih": "2026-12-23T19:28:45.000Z"
-    },
-    {
-      "id": "Hj6opHiRm5g",
-      "baslik": "FRP | 4. Bölüm 2. Parça | The Second Voyage",
-      "kanal": "DM4DnD",
-      "kanalId": "dm4dnd",
-      "kanalUrl": "https://www.youtube.com/channel/UCIKLc25O7OY3bxP68OtloaA",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=Hj6opHiRm5g",
-      "kapak": "https://i.ytimg.com/vi/Hj6opHiRm5g/hqdefault.jpg",
-      "tarih": "2026-12-23T18:30:15.000Z"
-    },
-    {
-      "id": "6AjMRZGsvMI",
-      "baslik": "Logan Grimnar'ın Sakladığı Sır: Dirge of Morkai ve Space Marineler #warhammer40k",
-      "kanal": "Engizitör Kelemvor",
-      "kanalId": "engizitor-kelemvor",
-      "kanalUrl": "https://www.youtube.com/channel/UCznvaheOfZG29ZcJBNU5Hwg",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=6AjMRZGsvMI",
-      "kapak": "https://i.ytimg.com/vi/6AjMRZGsvMI/hqdefault.jpg",
-      "tarih": "2026-12-23T17:45:40.000Z"
-    },
-    {
-      "id": "VDuz_GKxV84",
-      "baslik": "D&D 2024: Sihirli Silahı Olmayan Savaşçıya İyi ve Kötü Haber",
-      "kanal": "Charisma Check",
-      "kanalId": "charisma-check",
-      "kanalUrl": "https://www.youtube.com/channel/UCTH8zKy08VOKEax7R1tU8Eg",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=VDuz_GKxV84",
-      "kapak": "https://i.ytimg.com/vi/VDuz_GKxV84/hqdefault.jpg",
-      "tarih": "2026-12-23T16:00:35.000Z"
-    },
-    {
-      "id": "RxL4FiwItkU",
-      "baslik": "Hadi \"Yüzük Kardeşliği: Kart Oyunu\" Oynayalım! Bölüm 2: Shire’da Küçük Bir Gecikme 🕰️",
-      "kanal": "Meepled",
-      "kanalId": "meepled",
-      "kanalUrl": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=RxL4FiwItkU",
-      "kapak": "https://i.ytimg.com/vi/RxL4FiwItkU/hqdefault.jpg",
-      "tarih": "2026-12-23T15:18:51.000Z"
-    },
-    {
-      "id": "rufbqX5UobY",
-      "baslik": "TAZE ET | B43 | DIE VECNA DIE",
-      "kanal": "FRP Oynuyoruz",
-      "kanalId": "frp-oynuyoruz",
-      "kanalUrl": "https://www.youtube.com/channel/UCg3ehhLXkW3nFxIMbrqpDyA",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=rufbqX5UobY",
-      "kapak": "https://i.ytimg.com/vi/rufbqX5UobY/hqdefault.jpg",
-      "tarih": "2026-12-23T15:00:13.000Z"
-    },
-    {
-      "id": "nF0PjG6L8Dg",
-      "baslik": "Haydi şimdi hep beraber",
-      "kanal": "Shadowstar Chronicles",
-      "kanalId": "shadowstar-chronicles",
-      "kanalUrl": "https://www.youtube.com/channel/UC3JOY6VaC8I9GWR0iloq-NQ",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=nF0PjG6L8Dg",
-      "kapak": "https://i.ytimg.com/vi/nF0PjG6L8Dg/hqdefault.jpg",
-      "tarih": "2026-12-23T14:06:41.000Z"
-    },
-    {
-      "id": "fvK2Op8bxcw",
-      "baslik": "Boss'a stun atmak için... OMNI-MAN!",
-      "kanal": "Help Action",
-      "kanalId": "help-action",
-      "kanalUrl": "https://www.youtube.com/channel/UCYOu9CZ84RNoGGBS3ccd81Q",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=fvK2Op8bxcw",
-      "kapak": "https://i.ytimg.com/vi/fvK2Op8bxcw/hqdefault.jpg",
-      "tarih": "2026-12-23T12:29:06.000Z"
-    },
-    {
-      "id": "OPuAWlW-7zY",
-      "baslik": "🩸 Kan ve Kontrat #30: Gümüş Kadeh'in Eşiğinde | D&D 5e Türkçe FRP",
-      "kanal": "Leyami",
-      "kanalId": "leyami",
-      "kanalUrl": "https://www.youtube.com/channel/UCyBOc-aau0_9rMjU75edaAQ",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=OPuAWlW-7zY",
-      "kapak": "https://i.ytimg.com/vi/OPuAWlW-7zY/hqdefault.jpg",
-      "tarih": "2026-12-22T20:45:13.000Z"
-    },
-    {
-      "id": "kLyS6vTljxQ",
-      "baslik": "Doomsday ve Dune | Sürprizbozanlı Sohbet - RollTalks ep.10",
-      "kanal": "Roll 101",
-      "kanalId": "roll-101",
-      "kanalUrl": "https://www.youtube.com/channel/UCSNlV2pVWLk7CdIay-khwgw",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=kLyS6vTljxQ",
-      "kapak": "https://i.ytimg.com/vi/kLyS6vTljxQ/hqdefault.jpg",
-      "tarih": "2026-12-22T17:00:33.000Z"
-    },
-    {
-      "id": "ypohqCCWdh4",
-      "baslik": "Yamalı Yorgan (Patchwork) Oynadık!",
-      "kanal": "GameSensei",
-      "kanalId": "gamesensei",
-      "kanalUrl": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=ypohqCCWdh4",
-      "kapak": "https://i.ytimg.com/vi/ypohqCCWdh4/hqdefault.jpg",
-      "tarih": "2026-12-22T15:05:57.000Z"
-    },
-    {
-      "id": "XgEMbsk-HSc",
-      "baslik": "D&D 5e 4. Seviye Enchantment Büyüleri: Tek Fısıltıyla Kukla!",
-      "kanal": "Mythical Merchant",
-      "kanalId": "mythical-merchant",
-      "kanalUrl": "https://www.youtube.com/channel/UCnctINAOuKxfU4BX4OzJH8w",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=XgEMbsk-HSc",
-      "kapak": "https://i.ytimg.com/vi/XgEMbsk-HSc/hqdefault.jpg",
-      "tarih": "2026-12-22T14:00:07.000Z"
-    },
-    {
-      "id": "MK4PAMlWzwo",
-      "baslik": "İmparator Molech'te Ne Çaldı? Primarch'ların Sırrı ve Webway | Warhammer 40K Lore Türkçe | 3. Bölüm",
-      "kanal": "Titusinyt",
-      "kanalId": "titusinyt",
-      "kanalUrl": "https://www.youtube.com/channel/UC7lInRHM0OV4oXgbWKSdkNQ",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=MK4PAMlWzwo",
-      "kapak": "https://i.ytimg.com/vi/MK4PAMlWzwo/hqdefault.jpg",
-      "tarih": "2026-12-22T13:08:22.000Z"
-    },
-    {
-      "id": "XOB1uPHyRbY",
-      "baslik": "Son Tanıklar",
-      "kanal": "Takım Elbiseli St",
-      "kanalId": "takim-elbiseli-st",
-      "kanalUrl": "https://www.youtube.com/channel/UCruuaPBu4Vbz-fRM2_Kkofg",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=XOB1uPHyRbY",
-      "kapak": "https://i.ytimg.com/vi/XOB1uPHyRbY/hqdefault.jpg",
-      "tarih": "2026-12-22T10:17:14.000Z"
-    },
-    {
-      "id": "5eCE0RVGnYk",
-      "baslik": "Zindan ve Zindanlar Bölüm 84 | Skandal",
-      "kanal": "PurpleGob",
-      "kanalId": "purplegob",
-      "kanalUrl": "https://www.youtube.com/channel/UCVh50vH1XuIMG5Ob8Ps8QCA",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=5eCE0RVGnYk",
-      "kapak": "https://i.ytimg.com/vi/5eCE0RVGnYk/hqdefault.jpg",
-      "tarih": "2026-12-21T21:46:54.000Z"
-    },
-    {
-      "id": "kdOvpwh-uS0",
-      "baslik": "Mezar Soygunu | Grayhaven #13 D&D 5.5e",
-      "kanal": "Blazedyr",
-      "kanalId": "blazedyr",
-      "kanalUrl": "https://www.youtube.com/channel/UCWgYHvvUazJkbK_VnyU4NUQ",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=kdOvpwh-uS0",
-      "kapak": "https://i.ytimg.com/vi/kdOvpwh-uS0/hqdefault.jpg",
-      "tarih": "2026-12-21T15:43:35.000Z"
-    },
-    {
-      "id": "LSB2WGn0CKA",
-      "baslik": "ARİEN!? - D&D - Son Adım - Act 3 - Bölüm 7",
-      "kanal": "alpisala D&D",
-      "kanalId": "alpisala-dnd",
-      "kanalUrl": "https://www.youtube.com/channel/UCRiWkR_15KTfHYl_8yCXyuw",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=LSB2WGn0CKA",
-      "kapak": "https://i.ytimg.com/vi/LSB2WGn0CKA/hqdefault.jpg",
-      "tarih": "2026-12-21T15:00:14.000Z"
-    },
-    {
-      "id": "T8UDfQn6bng",
-      "baslik": "Tokyo'da Oink Games Mağazasını Geziyoruz! 🇯🇵",
-      "kanal": "Masadaki Kutu",
-      "kanalId": "masadaki-kutu",
-      "kanalUrl": "https://www.youtube.com/channel/UCMUDpKoMqRdZRlpzg2mUBDA",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=T8UDfQn6bng",
-      "kapak": "https://i.ytimg.com/vi/T8UDfQn6bng/hqdefault.jpg",
-      "tarih": "2026-12-21T14:24:28.000Z"
-    },
-    {
-      "id": "gZcoFO-3R8s",
-      "baslik": "Önce Oyna, Sonra Yaz: Gygax’ın 1975 D&D Macera Raporu (Greyhawk)",
-      "kanal": "Savaş Masası",
-      "kanalId": "savas-masasi",
-      "kanalUrl": "https://www.youtube.com/channel/UC8r3aBLL_cjJ_WQI8lGD0-w",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=gZcoFO-3R8s",
-      "kapak": "https://i.ytimg.com/vi/gZcoFO-3R8s/hqdefault.jpg",
-      "tarih": "2026-12-20T16:54:22.000Z"
-    },
-    {
-      "id": "Y85aLAIJ9Ec",
-      "baslik": "\"Üstümdekini Çıkarmak İstiyorum\" | Shadows of Suzail (D&D 5.5e) | Klip: 20",
-      "kanal": "+2 Intelligence",
-      "kanalId": "plus2-intelligence",
-      "kanalUrl": "https://www.youtube.com/channel/UCWyjUzoau2iJQvX9ZXWMF3w",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=Y85aLAIJ9Ec",
-      "kapak": "https://i.ytimg.com/vi/Y85aLAIJ9Ec/hqdefault.jpg",
-      "tarih": "2026-12-20T12:25:37.000Z"
-    },
-    {
-      "id": "muAeyAJSANk",
-      "baslik": "Zattir-i Zart Zurt Zort Büyücüleri - Epik Büyü Savaşları Oynadık!",
-      "kanal": "Zifirikaranlık Hikayeler",
-      "kanalId": "zifirikaranlik",
-      "kanalUrl": "https://www.youtube.com/@zifirikaranlikhikayeler",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=muAeyAJSANk",
-      "kapak": "https://i.ytimg.com/vi/muAeyAJSANk/hqdefault.jpg",
-      "tarih": "2026-12-20T11:50:14.000Z"
-    },
-    {
-      "id": "PbkubzDKbPE",
-      "baslik": "Toy Battle Kutu Oyunu Nasıl Oynanır? | 2 Kişilik Oyuncak Ordu Savaşı",
-      "kanal": "Keepers of Fun",
-      "kanalId": "keepers-of-fun",
-      "kanalUrl": "https://www.youtube.com/channel/UCu_bHID0cdvtnzEj5kq4gmg",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=PbkubzDKbPE",
-      "kapak": "https://i.ytimg.com/vi/PbkubzDKbPE/hqdefault.jpg",
-      "tarih": "2026-12-20T07:30:32.000Z"
-    },
-    {
-      "id": "MjgL1PJy8lc",
-      "baslik": "Ambarda Kan Gölü… ve Ay Karardı 🌑 | Tabula Rasa 8. Bölüm | Hibernia · Daggerheart Türkçe FRP",
-      "kanal": "Hibernia",
-      "kanalId": "hibernia",
-      "kanalUrl": "https://www.youtube.com/channel/UCBulGxjbj08hfbKJHuo8AoA",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=MjgL1PJy8lc",
-      "kapak": "https://i.ytimg.com/vi/MjgL1PJy8lc/hqdefault.jpg",
-      "tarih": "2026-12-19T14:00:35.000Z"
-    },
-    {
-      "id": "TuCDFTFHLv8",
-      "baslik": "Konuk: Tolga Şenel (Sinema, Video Oyunlar ve Kutu Oyunları)",
-      "kanal": "Seyirci Notları",
-      "kanalId": "seyirci-notlari",
-      "kanalUrl": "https://www.youtube.com/channel/UC4aAZtEHwUENxB8yW35zrDQ",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=TuCDFTFHLv8",
-      "kapak": "https://i.ytimg.com/vi/TuCDFTFHLv8/hqdefault.jpg",
-      "tarih": "2026-12-19T10:34:54.000Z"
-    },
-    {
-      "id": "Bzi5MEOydzo",
-      "baslik": "Biz kimiz? Neden buradayız? gezginler!🔥Bu videoyu görüp yeni gezgin olanlara bir not bırakın! #dnd",
-      "kanal": "Gezginler Kulübü",
-      "kanalId": "gezginler-kulubu",
-      "kanalUrl": "https://www.youtube.com/channel/UC2O0uwOskF-XJb3J9p2yK_w",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=Bzi5MEOydzo",
-      "kapak": "https://i.ytimg.com/vi/Bzi5MEOydzo/hqdefault.jpg",
-      "tarih": "2026-12-17T18:13:18.000Z"
-    },
-    {
-      "id": "dNTnUBm3QiQ",
-      "baslik": "Eberron Nedir? D&D'nin Büyü ve Teknolojiyle Dolu Evreni #dungeonsanddragons #zarcanist",
-      "kanal": "Zarcanist",
-      "kanalId": "zarcanist",
-      "kanalUrl": "https://www.youtube.com/@zarcanist",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=dNTnUBm3QiQ",
-      "kapak": "https://i.ytimg.com/vi/dNTnUBm3QiQ/hqdefault.jpg",
-      "tarih": "2026-12-15T17:49:29.000Z"
-    },
-    {
-      "id": "kIJu74gQU6A",
-      "baslik": "KORSANCILIK #shorts #shortvideo #gaming #funny #seaofthieves",
-      "kanal": "Galahad",
-      "kanalId": "galahad",
-      "kanalUrl": "https://www.youtube.com/channel/UCjSAVgaPsNJPqOadjUIqJRQ",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=kIJu74gQU6A",
-      "kapak": "https://i.ytimg.com/vi/kIJu74gQU6A/hqdefault.jpg",
-      "tarih": "2026-12-15T15:00:12.000Z"
-    },
-    {
-      "id": "lmqILU5Rb84",
-      "baslik": "Gömünün Bedeli LoL OneShot (Çıraklar Oynatıyor.)",
-      "kanal": "SanatAyısı FRP",
-      "kanalId": "sanatayisi-frp",
-      "kanalUrl": "https://www.youtube.com/channel/UCagoRQNjT3VbRBfzWJzB1wA",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=lmqILU5Rb84",
-      "kapak": "https://i.ytimg.com/vi/lmqILU5Rb84/hqdefault.jpg",
-      "tarih": "2026-12-15T09:15:54.000Z"
-    },
-    {
-      "id": "F4DSWG3MOhA",
-      "baslik": "Icewind Dale 2: Enhanced Edition Doğum günü yayını özel dnd bölüm 4.",
-      "kanal": "AloraL",
-      "kanalId": "aloral",
-      "kanalUrl": "https://www.youtube.com/channel/UCsauj-6d_OHpJNVt-JBDlsA",
-      "kategori": "rehber",
-      "url": "https://www.youtube.com/watch?v=F4DSWG3MOhA",
-      "kapak": "https://i.ytimg.com/vi/F4DSWG3MOhA/hqdefault.jpg",
-      "tarih": "2026-12-13T22:09:46.000Z"
-    },
-    {
-      "id": "e4dQj_Qdoec",
-      "baslik": "Friyas’ın Karanlık Sırları | Bölüm 15: Hastalıktan kurtulduk",
-      "kanal": "Napıyosun? DnD",
-      "kanalId": "napiyosun-dnd",
-      "kanalUrl": "https://www.youtube.com/channel/UC1xgremTmrMkxlA4KWYFIng",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=e4dQj_Qdoec",
-      "kapak": "https://i.ytimg.com/vi/e4dQj_Qdoec/hqdefault.jpg",
-      "tarih": "2026-12-10T21:00:19.000Z"
-    }
-  ],
+  "videolar": [],
   "kaynakSayisi": {
     "web": 13,
     "youtube": 37
