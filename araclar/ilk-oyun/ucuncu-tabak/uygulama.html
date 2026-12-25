@@ -993,7 +993,7 @@ if (typeof window !== 'undefined') {
     if (window.AudioWorklet) { const a = AudioWorklet.prototype.addModule
       AudioWorklet.prototype.addModule = function (u, o) { const f = ad(u); return a.call(this, veri[f] ? 'data:text/javascript;base64,' + btoa(new TextDecoder().decode(veri[f])) : u, o) } }
     const cubuk = document.querySelector('#c i')
-    await new Engine({"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5488548,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"emscriptenPoolSize":8,"godotPoolSize":4}).startGame({ onProgress: (a, b) => { if (b) cubuk.style.width = 100 * a / b + '%' } })
+    await new Engine({"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":11169220,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"emscriptenPoolSize":8,"godotPoolSize":4}).startGame({ onProgress: (a, b) => { if (b) cubuk.style.width = 100 * a / b + '%' } })
     const son = Date.now() + 60000 // oyun golgelendiricileri isitinca hazir der
     document.getElementById('m').textContent = 'Lambalar yakılıyor'
     while (!window.hazir && Date.now() < son) cubuk.style.width = 100 * (window.isit || 0) / 17 + '%', await new Promise(r => setTimeout(r, 50))
