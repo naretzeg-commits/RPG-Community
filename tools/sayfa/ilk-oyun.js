@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const oynaBtn = $('io-oyna-btn');
+const kart = $('io-bathy-kart');
 const sarici = $('io-sahne-sarici');
 const kutu = $('io-sahne-kutu');
 const tamBtn = $('io-tam-ekran');
@@ -16,13 +16,16 @@ function oyunuAc() {
     cerceve.allow = 'fullscreen; autoplay';
     cerceve.allowFullscreen = true;
     kutu.append(cerceve);
-    if (oynaBtn) oynaBtn.textContent = 'Oyuna Odaklan';
   }
   sarici.scrollIntoView({ behavior: 'smooth', block: 'center' });
   kutu.querySelector('iframe')?.focus();
 }
 
-oynaBtn?.addEventListener('click', oyunuAc);
+kart?.addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  oyunuAc();
+});
 
 tamBtn?.addEventListener('click', async () => {
   try {
