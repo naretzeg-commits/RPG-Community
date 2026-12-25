@@ -1,9 +1,12 @@
   <style>
     .io-ust-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:var(--s-5,24px)}
     .io-ust-bar h1{font-size:clamp(24px,2.8vw,32px);margin:0;line-height:1.15}
-    .frp-tek-vitrin{display:grid;gap:24px}
-    .frp-oyun-kart{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:34px;align-items:center;padding:32px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:#0c0d10 url('../../img/arac/mothership-bg.jpg') center/cover no-repeat;overflow:hidden;color:inherit;text-decoration:none;cursor:pointer;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+    .frp-tek-vitrin{display:grid;gap:28px}
+    .frp-oyun-kart{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:34px;align-items:center;padding:32px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:#0c0d10 center/cover no-repeat;overflow:hidden;color:inherit;text-decoration:none;cursor:pointer;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+    .frp-oyun-kart--mothership{background-image:url('../../img/arac/mothership-bg.jpg');background-position:center}
+    .frp-oyun-kart--kult{background-image:url('../../img/arac/kult-bg.jpg');background-size:74% auto;background-position:100% 30%}
     .frp-oyun-kart::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(8,9,12,.76) 0%,rgba(8,9,12,.74) 50%,rgba(8,9,12,.50) 100%);pointer-events:none}
+    .frp-oyun-kart--kult::before{background:linear-gradient(90deg,#0c0d10 0%,#0c0d10 34%,rgba(12,13,16,.78) 54%,rgba(12,13,16,.48) 100%)}
     .frp-oyun-kart:hover,.frp-oyun-kart:focus-visible{border-color:rgba(240,198,130,.58);transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.45)}
     .frp-oyun-kart:focus-visible{outline:2px solid #f0c682;outline-offset:3px}
     .frp-oyun-kart>*{position:relative;z-index:1}
@@ -12,8 +15,8 @@
     .frp-oyun-kart:hover .frp-oyun-kart__gorsel img{transform:scale(1.025)}
     .frp-oyun-kart__ic{display:grid;gap:20px;align-content:center;padding:8px 4px;text-shadow:0 2px 14px rgba(0,0,0,.9)}
     .frp-oyun-kart__baslik{display:grid;gap:10px}
-    .frp-oyun-kart__ad{margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:.06em;color:#f3efe6}
-    .frp-oyun-kart__sistem{margin:0;font:600 14px/1.2 var(--font-mono,monospace);letter-spacing:.12em;color:#f0c682}
+    .frp-oyun-kart__ad{margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:.04em;color:#f3efe6}
+    .frp-oyun-kart__sistem{margin:0;font:600 14px/1.2 var(--font-mono,monospace);letter-spacing:.1em;color:#f0c682}
     .frp-oyun-kart__ozet{margin:0;color:#dedad2;line-height:1.72;font-size:15.5px;max-width:46ch}
     .frp-sahne{border-radius:14px;border:1px solid rgba(255,255,255,.16);background:#030609;overflow:hidden}
     .frp-sahne__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1);background:#0d1012}
@@ -34,7 +37,7 @@
       </div>
 
       <div class="frp-tek-vitrin">
-        <a class="frp-oyun-kart" id="io-bathy-kart" href="./bathyphobia/uygulama.html" aria-label="BATHYPHOBIA (Mothership) oyununu başlat">
+        <a class="frp-oyun-kart frp-oyun-kart--mothership" id="io-bathy-kart" href="./bathyphobia/uygulama.html" data-oyun-ad="BATHYPHOBIA" data-oyun-sistem="Mothership" aria-label="BATHYPHOBIA (Mothership) oyununu başlat">
           <div class="frp-oyun-kart__gorsel">
             <img src="../../img/arac/bathyphobia.jpg" alt="BATHYPHOBIA — KOVAN-2 kokpitinden 10.912 metredeki KOVAN-1 görünümü" width="800" height="450" loading="eager">
           </div>
@@ -47,15 +50,28 @@
           </div>
         </a>
 
+        <a class="frp-oyun-kart frp-oyun-kart--kult" id="io-tabak-kart" href="./ucuncu-tabak/uygulama.html" data-oyun-ad="Üçüncü Tabak" data-oyun-sistem="Kult: Divinity Lost" aria-label="Üçüncü Tabak (Kult: Divinity Lost) oyununu başlat">
+          <div class="frp-oyun-kart__gorsel">
+            <img src="../../img/arac/ucuncu-tabak.jpg" alt="Üçüncü Tabak — karanlık daire koridoru ve telefon masası görünümü" width="800" height="450" loading="lazy">
+          </div>
+          <div class="frp-oyun-kart__ic">
+            <div class="frp-oyun-kart__baslik">
+              <h2 class="frp-oyun-kart__ad">Üçüncü Tabak</h2>
+              <p class="frp-oyun-kart__sistem">Kult: Divinity Lost</p>
+            </div>
+            <p class="frp-oyun-kart__ozet">Beş gece, tanıdık bir daire, masada fazladan bir tabak. Gece yarısı çalan telefonlar, atılan iki onluk zar ve evin sessizliğinde büyüyen çatlaklarla yüzleş.</p>
+          </div>
+        </a>
+
         <div class="frp-sahne" id="io-sahne-sarici" hidden>
           <div class="frp-sahne__bar">
             <div class="frp-sahne__baslik">
-              <b>BATHYPHOBIA</b>
-              <span>Mothership</span>
+              <b id="io-sahne-ad">BATHYPHOBIA</b>
+              <span id="io-sahne-sistem">Mothership</span>
             </div>
             <div class="btn-row" style="gap:8px;">
               <button type="button" class="btn btn--secondary" id="io-tam-ekran" style="padding:6px 12px;font-size:13px;">Tam Ekran</button>
-              <a class="btn btn--secondary" href="./bathyphobia/uygulama.html" style="padding:6px 12px;font-size:13px;">Ayrı Sayfada Aç</a>
+              <a class="btn btn--secondary" id="io-ayri-ac" href="./bathyphobia/uygulama.html" style="padding:6px 12px;font-size:13px;">Ayrı Sayfada Aç</a>
             </div>
           </div>
           <div class="frp-sahne__cerceve" id="io-sahne-kutu"></div>
