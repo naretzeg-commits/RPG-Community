@@ -53,6 +53,14 @@ function haftaAraligi(referansTarih = new Date()) {
   return `${bGun} ${bAy} – ${sGun} ${sAy} ${yil}`.toLocaleUpperCase('tr');
 }
 
+function gorselSrc(yol) {
+  const s = String(yol ?? '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  const tam = resolve(s);
+  return existsSync(tam) ? pathToFileURL(tam).href : '';
+}
+
 function jsonOku(yol, varsayilan) {
   try {
     if (!existsSync(yol)) return varsayilan;
@@ -151,10 +159,15 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], kulup
   // YouTube: farklı kanallardan Jaccard tekilleştirilmiş ve alaka puanlı 4 video
   const seciliVideolar = cesitliSec(videolar, 4, (v) => v.kanalId || v.kanal);
 
-  // Kulüp & Dernek Etkinlikleri: farklı şehirlerden en güncel 3 etkinlik (boşluksuz dev kelimeli spam/bozuk postları atla)
+  // Kulüp & Dernek Etkinlikleri: farklı şehirlerden en güncel 3 etkinlik (afişli olanlar öncelikli; boşluksuz dev kelimeli spam/bozuk postları atla)
   const gecerliEtkinlik = (Array.isArray(etkinlikler) ? etkinlikler : [])
-    .filter((e) => e && e.baslik && !/\S{30,}/.test(e.baslik));
-  const seciliEtkinlik = cesitliSec(gecerliEtkinlik, 3, (e) => (e.sehir || e.kurum || 'tr').split('/')[0].trim());
+    .filter((e) => e && e.baslik && !/\S{30,}/.test(e.baslik))
+    .map((e) => ({ ...e, _gorselSrc: gorselSrc(e.gorsel) }));
+  const afisliEtkinlik = gecerliEtkinlik.filter((e) => e._gorselSrc);
+  const etkinlikHavuzu = afisliEtkinlik.length >= 3
+    ? afisliEtkinlik
+    : [...afisliEtkinlik, ...gecerliEtkinlik.filter((e) => !e._gorselSrc)];
+  const seciliEtkinlik = cesitliSec(etkinlikHavuzu, 3, (e) => (e.sehir || e.kurum || 'tr').split('/')[0].trim());
   const etkinliklerHtml = seciliEtkinlik.length ? `
     <section class="etkinlik-serit">
       <div class="etkinlik-serit__ust">
@@ -163,17 +176,21 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], kulup
       </div>
       <div class="etkinlik-grid">
         ${seciliEtkinlik.map((e) => `
-          <article class="etk-kart">
-            <div class="kicker">${esc(e.sehir || 'Türkiye')} <span>· ${esc(tarihKisa(e.tarih))}</span></div>
-            <h3 class="etk-kart__h">${esc(kisalt(e.baslik, 68))}</h3>
-            <p class="etk-kart__kurum">${esc(kisalt(e.kurum || '', 54))}</p>
+          <article class="etk-kart${e._gorselSrc ? ' etk-kart--foto' : ''}">
+            ${e._gorselSrc ? `<img class="etk-kart__img" src="${esc(e._gorselSrc)}" alt="">` : ''}
+            <div class="etk-kart__govde">
+              <div class="kicker">${esc(e.sehir || 'Türkiye')} <span>· ${esc(tarihKisa(e.tarih))}</span></div>
+              <h3 class="etk-kart__h">${esc(kisalt(e.baslik, 68))}</h3>
+              <p class="etk-kart__kurum">${esc(kisalt(e.kurum || '', 54))}</p>
+            </div>
           </article>`).join('')}
       </div>
     </section>` : '';
 
+  const mansetImg = manset ? gorselSrc(manset.gorsel) : '';
   const mansetHtml = manset ? `
-    <article class="manset ${manset.gorsel ? '' : 'manset--gorselsiz'}">
-      ${manset.gorsel ? `<div class="manset__medya"><img src="${esc(manset.gorsel)}" alt="" referrerpolicy="no-referrer"></div>` : ''}
+    <article class="manset ${mansetImg ? '' : 'manset--gorselsiz'}">
+      ${mansetImg ? `<div class="manset__medya"><img src="${esc(mansetImg)}" alt="" referrerpolicy="no-referrer"></div>` : ''}
       <div class="manset__metin">
         <div class="kicker">${esc(manset.kaynak)} <span>· ${esc(tarihKisa(manset.tarih))}</span></div>
         <h2 class="manset__h">${esc(kisalt(manset.baslik, 115))}</h2>
@@ -181,18 +198,28 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], kulup
       </div>
     </article>` : '';
 
-  const altMansetHtml = altMansetler.map((h) => `
+  const altMansetHtml = altMansetler.map((h) => {
+    const imgSrc = gorselSrc(h.gorsel);
+    return `
     <article class="alt-yazi">
+      ${imgSrc ? `<div class="alt-yazi__medya"><img src="${esc(imgSrc)}" alt="" referrerpolicy="no-referrer"></div>` : ''}
       <div class="kicker">${esc(h.kaynak)} <span>· ${esc(tarihKisa(h.tarih))}</span></div>
       <h3 class="alt-yazi__h">${esc(kisalt(h.baslik, 95))}</h3>
       <p class="alt-yazi__ozet">${esc(kisalt(h.ozet, 135))}</p>
-    </article>`).join('');
+    </article>`;
+  }).join('');
 
-  const kisaHtml = kisaHaberler.map((h) => `
-    <li class="kisa-oge">
-      <div class="kicker">${esc(h.kaynak)} <span>· ${esc(tarihKisa(h.tarih))}</span></div>
-      <div class="kisa-oge__h">${esc(kisalt(h.baslik, 88))}</div>
-    </li>`).join('');
+  const kisaHtml = kisaHaberler.map((h) => {
+    const imgSrc = gorselSrc(h.gorsel);
+    return `
+    <li class="kisa-oge${imgSrc ? ' kisa-oge--foto' : ''}">
+      ${imgSrc ? `<img class="kisa-oge__img" src="${esc(imgSrc)}" alt="" referrerpolicy="no-referrer">` : ''}
+      <div class="kisa-oge__govde">
+        <div class="kicker">${esc(h.kaynak)} <span>· ${esc(tarihKisa(h.tarih))}</span></div>
+        <div class="kisa-oge__h">${esc(kisalt(h.baslik, 88))}</div>
+      </div>
+    </li>`;
+  }).join('');
 
   const videoHtml = seciliVideolar.map((v) => `
     <article class="video-kart">
@@ -229,7 +256,7 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], kulup
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 1200px;
-    height: 1240px;
+    height: 1360px;
     overflow: hidden;
     background: var(--paper);
     color: var(--ink);
@@ -238,7 +265,7 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], kulup
   }
   .sayfa {
     width: 1200px;
-    height: 1240px;
+    height: 1360px;
     padding: 28px 42px 24px;
     display: flex;
     flex-direction: column;
@@ -356,6 +383,15 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], kulup
     padding-right: 22px;
     border-right: 1px solid var(--line);
   }
+  .alt-yazi__medya img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--line-strong);
+    margin-bottom: 9px;
+    filter: contrast(1.03) saturate(0.92);
+  }
   .alt-yazi__h {
     font: 700 19.5px/1.22 var(--serif);
     letter-spacing: -0.015em;
@@ -393,6 +429,25 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], kulup
   .kisa-oge {
     padding-bottom: 10px;
     border-bottom: 1px solid var(--line);
+  }
+  .kisa-oge--foto {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .kisa-oge__img {
+    width: 52px;
+    height: 52px;
+    flex: none;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--line-strong);
+    margin-top: 2px;
+    filter: contrast(1.03) saturate(0.92);
+  }
+  .kisa-oge__govde {
+    min-width: 0;
+    flex: 1;
   }
   .kisa-oge:last-child { border-bottom: 0; padding-bottom: 0; }
   .kisa-oge__h {
@@ -516,6 +571,24 @@ export function gazeteHtmlUret({ bulten, etkinlikler = [], duyurular = [], kulup
     min-width: 0;
     padding-left: 12px;
     border-left: 2.5px solid var(--accent);
+  }
+  .etk-kart--foto {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .etk-kart__img {
+    width: 78px;
+    aspect-ratio: 4 / 5;
+    flex: none;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--line-strong);
+    filter: contrast(1.03) saturate(0.94);
+  }
+  .etk-kart__govde {
+    min-width: 0;
+    flex: 1;
   }
   .etk-kart__h {
     font: 700 14.5px/1.25 var(--serif);
@@ -673,7 +746,7 @@ export function gazetePngUret({
     '--no-sandbox',
     '--hide-scrollbars',
     '--force-device-scale-factor=1.5',
-    '--window-size=1200,1240',
+    '--window-size=1200,1360',
     '--virtual-time-budget=8000',
     `--screenshot=${tamOut}`,
     pathToFileURL(tamHtml).href,

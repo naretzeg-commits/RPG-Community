@@ -27,6 +27,14 @@ assert.equal(m.url, 'https://discord.com/channels/111/222/1234567890');
 
 assert.equal(mesajTemizle({ id: '1', content: '   ' }), null, 'boş mesaj elenmeli');
 assert.equal(mesajTemizle({ id: '2', content: 'İlan hala aktif' }), null, 'kısa bump mesajı elenmeli');
+assert.equal(
+  mesajTemizle({
+    id: '3',
+    content: 'Arkadaşlar sunucuya yeni gelenler oluyor, veya yeni olmayıp eski olupta unutanlar oluyor oyun paylaştığınızda lütfen rolünü etiketlemeyi unutmayınız.',
+  }),
+  null,
+  'moderatör hatırlatması elenmeli',
+);
 
 const veri = JSON.parse(readFileSync('data/duyurular.json', 'utf8'));
 assert.ok(Array.isArray(veri.mesajlar), 'data/duyurular.json mesajlar dizisi içermeli');

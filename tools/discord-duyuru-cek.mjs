@@ -5,6 +5,9 @@ import { pathToFileURL } from 'node:url';
 
 const DAVET = 'https://discord.gg/W9HGQgy';
 
+// Moderatör hatırlatma / sohbet mesajlarını gerçek açık masa ilanlarından ayırır
+export const MOD_NOT_RE = /(?:tag(?:ı|i)n(?:ı|i)|rol(?:ü|u)n(?:ü|u))\s+etiketlemeyi\s+unutmay(?:ı|i)n|oyun\s+payla(?:ş|s)t(?:ı|i)(?:ğ|g)(?:ı|i)n(?:ı|i)zda\s+l(?:ü|u)tfen|daha\s+a(?:ç|c)(?:ı|i)klay(?:ı|i)c(?:ı|i)\s+olursan(?:ı|i)z|hikayeden\s+biraz\s+daha\s+bahsedersen/i;
+
 export function metinTemizle(ham) {
   return String(ham ?? '')
     .replace(/<a?:([a-zA-Z0-9_]+):\d+>/g, '') // özel Discord emojileri
@@ -46,8 +49,9 @@ export function mesajTemizle(m, { guildId = '', channelId = '' } = {}) {
   const ham = metinTemizle(m?.content || m?.embeds?.[0]?.description || '');
   const baslikEmbed = metinTemizle(m?.embeds?.[0]?.title || '');
   if (!ham && !baslikEmbed) return null;
-  // "İlan hala aktif" / "up" gibi 40 karakterden kısa bump mesajlarını ele
+  // "İlan hala aktif" / "up" gibi 40 karakterden kısa bump mesajlarını ve moderatör hatırlatmalarını ele
   if (!baslikEmbed && ham.length < 40) return null;
+  if (MOD_NOT_RE.test(`${baslikEmbed} ${ham}`)) return null;
 
   const satirlar = ham.split('\n').map((s) => s.trim()).filter(Boolean);
   const hamBaslik = baslikEmbed || satirlar[0] || 'Oyun duyurusu';

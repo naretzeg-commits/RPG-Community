@@ -3,6 +3,7 @@
 // ve duyurular/feed.xml (Discord #oyun-duyurusu açık masa ilanları) RSS 2.0 akışlarını üretir.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { MOD_NOT_RE } from './discord-duyuru-cek.mjs';
 
 const SITE = 'https://rpgcommunity.live';
 const DISCORD_DAVET = 'https://discord.gg/W9HGQgy';
@@ -38,9 +39,6 @@ function rfc822(iso) {
 function tarihTr(d = new Date()) {
   return new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
 }
-
-// Moderatör hatırlatma / sohbet mesajlarını gerçek açık masa ilanlarından ayırır
-const MOD_NOT_RE = /(tagını etiketlemeyi unutmayın|daha açıklayıcı olursanız|hikayeden biraz daha bahsedersen)/i;
 
 function duyurularRssUret() {
   const yol = 'data/duyurular.json';
