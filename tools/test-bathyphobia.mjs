@@ -93,7 +93,9 @@ for (const role of ['hydrophone', 'machinist', 'observer']) {
 for (const key of ['depth_10912', 'first_crack', 'first_fault', 'retreat_start']) {
   assert.ok((rvBlock.match(new RegExp(`\\b${key}:`, 'g')) || []).length === 3, `ROLE_VOICE ${key} 3 rol için tanımlı değil`);
 }
-assert.ok(html.includes('PANİK (d20)') && html.includes('t&&W(t,5.2)') && html.includes('#rollStrip{position:fixed;right:14px;bottom:56px;'), 'V9.1 panik etiketi / roleSay / rollStrip düzeltmeleri eksik');
+assert.ok(html.includes('PANİK (d20)') && html.includes('t&&W(t,5.2)') && html.includes('#rollStrip{position:fixed;top:52px;right:14px;') && html.includes('#rollStrip{top:118px;right:12px;width:min(92vw,340px)}'), 'V9.1/V9.3 panik etiketi / roleSay / rollStrip konum düzeltmeleri eksik');
+assert.ok(html.includes('Ae("guideFocus").onmousedown=e=>e.preventDefault()') && html.includes('Ae("guideFocus").blur();'), 'V9.3 #guideFocus odak koruması eksik');
+assert.ok((html.match(/_rsKey="",/g) || []).length === 2, 'V9.3 Vs() ve Cp() içinde _rsKey sıfırlaması eksik');
 
 // 10. V9.2 hata avı regresyon testleri (tüm 7 son, yükseliş olayı limiti, modal tuş kilidi, Yn kapanışı, CANLI SİCİL panik formatı, #mhCard blur).
 assert.ok(html.includes('cause:l?n:"",endingId:n,'), 'rp() endingId döndürmüyor (sağ dönüş sonları arşive işlenmez)');
