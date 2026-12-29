@@ -93,6 +93,7 @@ for (const role of ['hydrophone', 'machinist', 'observer']) {
 for (const key of ['depth_10912', 'first_crack', 'first_fault', 'retreat_start']) {
   assert.ok((rvBlock.match(new RegExp(`\\b${key}:`, 'g')) || []).length === 3, `ROLE_VOICE ${key} 3 rol için tanımlı değil`);
 }
+assert.ok(html.includes('PANİK (d20)') && html.includes('t&&W(t,5.2)') && html.includes('#rollStrip{position:fixed;right:14px;bottom:56px;'), 'V9.1 panik etiketi / roleSay / rollStrip düzeltmeleri eksik');
 
 // 10. Yeni eklenen metinlerde AI-slop yok.
 const SLOP_RE = /fısıl|gölge|yankılan|kadim|gizemli|esrarengiz|\baura\b/i;
