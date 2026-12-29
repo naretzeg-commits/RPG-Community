@@ -1,9 +1,87 @@
 {
-  "guncelleme": "2026-12-28T14:59:30.518Z",
+  "guncelleme": "2026-12-29T01:20:32.266Z",
   "haberler": [
     {
+      "id": "frpnet-1",
+      "baslik": "Blade Çizgi Romanı İncelemesi",
+      "ozet": "Selamlar. Ben Seyfullah Araz. FRPNET’in YouTube kanalını takip edenler zaten beni tanıyorlar. İki aydan fazla zamandır FRPNET’in YouTube kanalı için film incelemeleri çekiyorum. Eğer henüz o video’lara bakma f…",
+      "url": "https://frpnet.net/incelemeler/blade-cizgi-romani-incelemesi",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/blade-cizgi-roman-663x1024.jpg",
+      "tarih": "2026-12-28T22:33:49.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "merlinin-kazani-1",
+      "baslik": "Yeni Schedule I Güncellemesi Görsellikte Büyük Sıçrayış Sağlıyor",
+      "ozet": "TVGS, yeni Schedule I güncellemesi ile oyuncuların karşısına çıktı. Ağırlıklı olarak görselliği geliştiriyor olup, hata çözümlemeleri ve dahası da uygulanıyor.",
+      "url": "https://www.merlininkazani.com/yeni-schedule-i-guncellemesi-gorsellikte-buyuk-sicrayis-sagliyor-haber-265428",
+      "gorsel": "https://www.merlininkazani.com/social-image/article/265428.jpg",
+      "tarih": "2026-12-28T22:02:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
       "id": "kayip-rihtim-1",
-      "baslik": "İzleyicilerin Merakla Beklediği Romantik Anime Serisi Yeni Sezon Onayını Aldı",
+      "baslik": "HBO’nun Yeni Fantazi Dizisi Sadece 3 Günde Dünya Çapında Rekor Kırdı",
+      "ozet": "HBO’nun Harry Potter ve Felsefe Taşı dizisi, 25 Aralık 2026’da yayınlanan açılış bölümüyle ilk üç günde dünya genelinde 46,8 milyon izleyiciye ulaştı. Variety’nin aktardığı verilere göre bu oran, HBO ve HBO Ma…",
+      "url": "https://kayiprihtim.com/haber/harry-potter-dizisi-hbo-rekoru/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Harry-Potter-Dizi-Rekor.jpeg",
+      "tarih": "2026-12-28T21:06:43.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-2",
+      "baslik": "Stephen King’in Bilimkurgu Dizisi Yeni Sezonda Romanın Ötesine Geçip Daha Karanlık Bir Yola Sapıyor",
+      "ozet": "MGM+ dizisi The Institute, 2. sezonunda Stephen King’in 2019 tarihli romanının finalinden sonrasını anlatıyor. Screen Rant, sezonun ilk üç bölümünü ele alan incelemesinde dizinin daha karanlık bir yöne gittiği…",
+      "url": "https://kayiprihtim.com/haber/the-institute-2-sezon-daha-karanlik/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/The-Institute-2.-Sezon-Karanlik-Ton.jpeg",
+      "tarih": "2026-12-28T20:55:34.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "fantastik-canavarlar-1",
+      "baslik": "Molly Weasley: Bir Annenin Kaybetmekten Korktukları",
+      "ozet": "Harry Potter evreninin en tanıdık anne figürlerinden Molly Weasley’ye geçmişi, kayıpları ve psikanalitik açıdan anneliği üzerinden yeniden bakıyoruz. The post Molly Weasley: Bir Annenin Kaybetmekten Korktuklar…",
+      "url": "https://fantastikcanavarlar.com/dusunseli/molly-weasley-psikanalitik/",
+      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/12/Molly-Weasley-650x366.jpg",
+      "tarih": "2026-12-28T17:15:04.000Z",
+      "kaynak": "Fantastik Canavarlar",
+      "kaynakId": "fantastik-canavarlar",
+      "kaynakUrl": "https://fantastikcanavarlar.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-2",
+      "baslik": "Brandon Sanderson’ın Gelmiş Geçmiş En Sıkıcı Kitap Adlı Eseri Türkçede",
+      "ozet": "Brandon Sanderson’ın yazdığı, Kazu Kibuishi’nin resimlediği Gelmiş Geçmiş En Sıkıcı Kitap, Destek Çocuk Yayınları etiketiyle Türkçede. Brandon Sanderson’ın Gelmiş Geçmiş En Sıkıcı Kitap Adlı Eseri Türkçede ilk…",
+      "url": "https://frpnet.net/haberler/edebiyat-haberleri/brandon-sanderson-gelmis-gecmis-en-sikici-kitap",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/GelmIs-Gecmis-Kitap-En-Sikici-Kitap-Kapak-1024x936.jpg",
+      "tarih": "2026-12-28T16:20:04.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "kayip-rihtim-3",
+      "baslik": "Merakla Beklenen Romantik Anime Dizisinden Müjdeli Haber",
       "ozet": "Spor ve romantizmi harmanlayan Blue Box, 3. sezonuyla devam edecek. Anime, ikinci sezon finalinin ardından yeni sezon onayını aldı. 27 Aralık’ta ikinci sezon finalini yapan anime, haberi özel bir fragman ve ta…",
       "url": "https://kayiprihtim.com/haber/blue-box-3-sezon-onayini-aldi/",
       "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Blue-Box-3.-Sezon-Onayini-Aldi.jpg",
@@ -15,7 +93,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-2",
+      "id": "kayip-rihtim-4",
       "baslik": "Kuzey Kutbu’nun Buzları Altında Beklenenden Çok Daha Büyük Bir Ekosistem Keşfedildi",
       "ozet": "Kuzey Kutbu’nun dondurucu buz tabakasının hemen altında, yıl boyunca hareketli bir ekosistem yaşıyor. Alfred Wegener Enstitüsü öncülüğündeki araştırma Arktik’teki bu yaşam alanının kışın nasıl işlediğine dair…",
       "url": "https://kayiprihtim.com/haber/kuzey-kutbu-beklenenden-daha-buyuk-yasam-agi/",
@@ -28,7 +106,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-1",
+      "id": "merlinin-kazani-2",
       "baslik": "Switch 2'ye Steam Yüklediler! Dark Souls 3 Bile Çalışıyor",
       "ozet": "Switch 2 için geliştirilen gayriresmi Steam istemcisi, Nintendo'nun yeni nesil konsolunda bilgisayar oyunlarının doğrudan çalıştırılmasına olanak tanıyor.",
       "url": "https://www.merlininkazani.com/switch-2-ye-steam-yuklediler-dark-souls-3-bile-calisiyor-teknoloji-265424",
@@ -41,7 +119,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-2",
+      "id": "merlinin-kazani-3",
       "baslik": "Evren Kendi Zaman Makinelerini Yaratmış Olabilir!",
       "ozet": "Evrenin ilk dönemlerinde doğal zaman makineleri oluşmuş olabileceğini öne süren bir araştırma, geçmişe yolculuk konusunda ilginç bir ihtimali ortaya koyuyor.",
       "url": "https://www.merlininkazani.com/evren-kendi-zaman-makinelerini-yaratmis-olabilir-bilim-265422",
@@ -54,7 +132,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-3",
+      "id": "merlinin-kazani-4",
       "baslik": "Cyberpunk 2077 Temalı VITURE Luma Cyber XR Gözlük Tanıtıldı",
       "ozet": "VITURE Luma Cyber XR, Cyberpunk 2077'nin fütüristik tasarım anlayışını taşınabilir ekran teknolojisiyle buluşturarak oyunculara sıra dışı bir deneyim sunuyor.",
       "url": "https://www.merlininkazani.com/cyberpunk-2077-temali-viture-luma-cyber-xr-gozluk-tanitildi-teknoloji-265421",
@@ -67,7 +145,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-1",
+      "id": "frpnet-3",
       "baslik": "Hogwarts Legacy’ye 1.024 Oyuncu Destekli Çok Oyunculu Mod Geldi",
       "ozet": "Hogwarts Legacy için geliştirilen ücretsiz ArcaneMP modu, 1.024 oyuncuya kadar sunucu desteği ve topluluklara özel rol yapma seçenekleri sunuyor. Hogwarts Legacy’ye 1.024 Oyuncu Destekli Çok Oyunculu Mod Geldi…",
       "url": "https://frpnet.net/haberler/oyun-haberleri/hogwarts-legacy-arcanemp-1024-oyuncu",
@@ -80,20 +158,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "merlinin-kazani-4",
-      "baslik": "Voskae'de Kendi Mecha Robotunuzu İnşa Edip Savaşabileceksiniz",
-      "ozet": "Voskae, İskandinav mitolojisini bilim kurgu dünyasıyla birleştirerek oyunculara dev robotlarla keşif yapabilecekleri farklı bir hayatta kalma deneyimi sunacak.",
-      "url": "https://www.merlininkazani.com/voskae-de-kendi-mecha-robotunuzu-insa-edip-savasabileceksiniz-haber-265417",
-      "gorsel": "https://www.merlininkazani.com/social-image/article/265417.jpg",
-      "tarih": "2026-12-28T10:04:00.000Z",
-      "kaynak": "Merlin'in Kazanı",
-      "kaynakId": "merlinin-kazani",
-      "kaynakUrl": "https://www.merlininkazani.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-2",
+      "id": "frpnet-4",
       "baslik": "C.S. Lewis’in The Great Divorce Romanı Sinemaya Uyarlanıyor",
       "ozet": "Narnia’nın yazarı C. S. Lewis’in The Great Divorce romanını Angel Studios sinemaya taşıyor. Filmin yönetmeni Alejandro Monteverde olacak. C.S. Lewis’in The Great Divorce Romanı Sinemaya Uyarlanıyor ilk olarak…",
       "url": "https://frpnet.net/haberler/sinema-haberleri/cs-lewis-the-great-divorce-film-uyarlamasi",
@@ -106,7 +171,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-1",
+      "id": "fantastik-canavarlar-2",
       "baslik": "Harry Potter Dizisindeki İlk İki Bölümde Gözden Kaçan 20 Gizli Detay",
       "ozet": "HBO'nun Harry Potter ve Felsefe Taşı dizisi ilk iki bölümüyle ekrana geldi. İşte yapımın yedinci kitaba kadar uzanan 20 dikkat çekici detayı. The post Harry Potter Dizisindeki İlk İki Bölümde Gözden Kaçan 20 G…",
       "url": "https://fantastikcanavarlar.com/liste/harry-potter-dizisi-ilk-iki-bolum-detay/",
@@ -119,77 +184,12 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-3",
-      "baslik": "Uzun Aranın Ardından Dönen Fantastik Animenin Final Sezonu için Düğmeye Basıldı",
-      "ozet": "Beş yıllık aranın ardından ekranlara dönen Black Clover, final sezonuyla seriyi noktalamaya hazırlanıyor. Yuki Tabata’nın aynı adlı mangasından uyarlanan yapımın 2. sezon finalinin ardından yeni sezonun prodük…",
-      "url": "https://kayiprihtim.com/haber/black-clover-final-sezonu-duyuruldu/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Black-Clover-Final-Sezonu-Duyuruldu.jpg",
-      "tarih": "2026-12-27T16:11:01.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-4",
-      "baslik": "İkiye Bölünmüş Bir Malikâne ve 50 Yıllık Cinayet Gizemi: Skulkmoor Malikânesi Türkçede",
-      "ozet": "Hana Tooke’un gotik atmosferi, mizahı ve gizemli olay örgüsüyle öne çıkan romanı Skulkmoor Malikânesi, Türkçe raflarındaki yerini aldı. İkiye bölünmüş bir malikâne, yıllardır çözülemeyen iki ölüm ve aile miras…",
-      "url": "https://kayiprihtim.com/haber/skulkmoor-malikanesi-hana-tooke/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/Skulkmoor-Malikanesi-Hana-Tooke-KAPAK.jpg",
-      "tarih": "2026-12-27T15:46:54.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-3",
+      "id": "frpnet-5",
       "baslik": "Bağışlanan 1942 Tarihli Hobbit Nüshası 5.200 Sterline Satıldı",
       "ozet": "Londra’da Oxfam’a bağışlanan 1942 tarihli nadir Hobbit nüshası, Bonhams tarafından düzenlenen açık artırmada 5.200 sterline satıldı. Bağışlanan 1942 Tarihli Hobbit Nüshası 5.200 Sterline Satıldı ilk olarak FRP…",
       "url": "https://frpnet.net/haberler/edebiyat-haberleri/hobbit-1942-oxfam-acik-artirma-5200-sterlin",
       "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/hobbit-1942-oxfam-kitap-kapagi.webp.jpg",
       "tarih": "2026-12-27T15:12:22.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "kayip-rihtim-5",
-      "baslik": "VisionQuest’in Yaratıcısı, Anime Tarihinin En İkonik Yapımlarından Birini Ekranlara Taşımak İstiyor",
-      "ozet": "Marvel dizisi VisionQuest ile gündemde olan Terry Matalas, anime ve manga dünyasının kült yapımlarından Death Note için yeni bir canlı aksiyon uyarlaması hazırlamak istiyor. Daha önce Star Trek: Picard ve 12 M…",
-      "url": "https://kayiprihtim.com/haber/terry-matalas-death-note-uyarlamak-istiyor/",
-      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2026/12/VisionQuest-Yaraticisi-Death-Note-Uyarlamak-Istiyor.jpg",
-      "tarih": "2026-12-27T15:04:12.000Z",
-      "kaynak": "Kayıp Rıhtım",
-      "kaynakId": "kayip-rihtim",
-      "kaynakUrl": "https://kayiprihtim.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-4",
-      "baslik": "The Walking Dead: Dead City İptal Edildi: Negan Dizisi, Tokyo Animesi ve Yeni Seri Geliyor",
-      "ozet": "AMC, The Walking Dead: Dead City'yi üç sezonun ardından bitirdi. Tokyo'da geçen iki sezonluk anime onaylandı; Negan ve yeni kuşak dizileri geliştiriliyor. The Walking Dead: Dead City İptal Edildi: Negan Dizisi…",
-      "url": "https://frpnet.net/haberler/dizi-haberleri/the-walking-dead-dead-city-iptal-negan-anime-yeni-diziler",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2023/05/AMC-Sunar-The-Walking-Dead-Dead-City.jpg",
-      "tarih": "2026-12-27T14:02:50.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-5",
-      "baslik": "Star Wars: KOTOR Remake Neden Bu Kadar Gecikti? Saber CEO’su Açıkladı",
-      "ozet": "Saber CEO’su Star Wars: KOTOR Remake projesinin neden stüdyo değiştirdiğini ve yıllarca geciktiğini açıkladı. Oyun şirketin en pahalı yapımı oldu. Star Wars: KOTOR Remake Neden Bu Kadar Gecikti? Saber CEO’su A…",
-      "url": "https://frpnet.net/haberler/oyun-haberleri/star-wars-kotor-remake-gecikme-nedeni",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/star-wars-kotor-remake-pazar-yeri-2026.jpg",
-      "tarih": "2026-12-27T09:12:49.000Z",
       "kaynak": "FRPNET",
       "kaynakId": "frpnet",
       "kaynakUrl": "https://frpnet.net/",
@@ -210,7 +210,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-2",
+      "id": "fantastik-canavarlar-3",
       "baslik": "Harry Potter Dizisi İlk İki Bölümüyle Filmlerin Gölgesinden Sıyrılıp Kalbimize Dokunuyor",
       "ozet": "HBO’nun yeni Harry Potter dizisi, filmlere sığmayan o küçük anların peşine düşerek Büyücülük Dünyası’na yeniden hayran olmamız için sağlam nedenler veriyor. The post Harry Potter Dizisi İlk İki Bölümüyle Filml…",
       "url": "https://fantastikcanavarlar.com/harry-potter-dizisi/harry-potter-dizisi-ilk-iki-bolum-inceleme/",
@@ -249,25 +249,12 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "fantastik-canavarlar-3",
+      "id": "fantastik-canavarlar-4",
       "baslik": "Harry Potter Dizisinin Yeni Bölümleri için Fragman Geldi!",
       "ozet": "İlk iki bölümüyle izleyiciyle buluşan Harry Potter ve Felsefe Taşı dizisi için gelecek bölümlerden kesitler sunan üç dakikalık fragman paylaşıldı. The post Harry Potter Dizisinin Yeni Bölümleri için Fragman Ge…",
       "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizisi-yeni-bolumler-fragman/",
       "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/12/Harry-Potter-Onumuzdeki-Haftalar-Fragman-650x366.jpg",
       "tarih": "2026-12-25T19:14:55.000Z",
-      "kaynak": "Fantastik Canavarlar",
-      "kaynakId": "fantastik-canavarlar",
-      "kaynakUrl": "https://fantastikcanavarlar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "fantastik-canavarlar-4",
-      "baslik": "Harry Potter Dizisi İlk İki Bölümüyle Türkiye’de Yayında: İşte Yayın Takvimi ve İzleme Seçenekleri",
-      "ozet": "HBO'nun merakla beklenen Harry Potter ve Felsefe Taşı dizisi, ilk iki bölümüyle bugün Türkiye'de izleyiciyle buluştu. İşte detaylar ve yayın takvimi. The post Harry Potter Dizisi İlk İki Bölümüyle Türkiye’de Y…",
-      "url": "https://fantastikcanavarlar.com/haberler/harry-potter-dizisi-yayinda/",
-      "gorsel": "https://cdn.fantastikcanavarlar.com/wp-content/uploads/2026/12/Yeni-Harry-Potter-Belgeseli-Making-Magic-650x366.jpg",
-      "tarih": "2026-12-25T10:15:25.000Z",
       "kaynak": "Fantastik Canavarlar",
       "kaynakId": "fantastik-canavarlar",
       "kaynakUrl": "https://fantastikcanavarlar.com/",
@@ -355,6 +342,39 @@
   ],
   "videolar": [
     {
+      "id": "Ff-FVYy-E4w",
+      "baslik": "Zindan ve Zindanlar Bölüm 85 | Nefret",
+      "kanal": "PurpleGob",
+      "kanalId": "purplegob",
+      "kanalUrl": "https://www.youtube.com/channel/UCVh50vH1XuIMG5Ob8Ps8QCA",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=Ff-FVYy-E4w",
+      "kapak": "https://i.ytimg.com/vi/Ff-FVYy-E4w/hqdefault.jpg",
+      "tarih": "2026-12-28T22:40:10.000Z"
+    },
+    {
+      "id": "eP-RbxU53zk",
+      "baslik": "Evvel Zaman (Take Time) Nasıl Oynanır?",
+      "kanal": "Meepled",
+      "kanalId": "meepled",
+      "kanalUrl": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=eP-RbxU53zk",
+      "kapak": "https://i.ytimg.com/vi/eP-RbxU53zk/hqdefault.jpg",
+      "tarih": "2026-12-28T15:29:17.000Z"
+    },
+    {
+      "id": "VDIP-0ONky4",
+      "baslik": "DEV BÖCEĞE DEV TERLİK I TANRILAR ACIKMIŞ OLMALI | B28",
+      "kanal": "FRP Oynuyoruz",
+      "kanalId": "frp-oynuyoruz",
+      "kanalUrl": "https://www.youtube.com/channel/UCg3ehhLXkW3nFxIMbrqpDyA",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=VDIP-0ONky4",
+      "kapak": "https://i.ytimg.com/vi/VDIP-0ONky4/hqdefault.jpg",
+      "tarih": "2026-12-28T15:00:24.000Z"
+    },
+    {
       "id": "zJEclE_d1Vs",
       "baslik": "Kız istemeye mi gidiyorsun?!",
       "kanal": "Zifirikaranlık Hikayeler",
@@ -430,17 +450,6 @@
       "url": "https://www.youtube.com/watch?v=PR-RQQY6Ie8",
       "kapak": "https://i.ytimg.com/vi/PR-RQQY6Ie8/hqdefault.jpg",
       "tarih": "2026-12-27T17:45:15.000Z"
-    },
-    {
-      "id": "xuqaQrP5lr0",
-      "baslik": "Hadi \"Fugu\" Oynayalım! 🐡🌊 Kapalı Kartlarla Sualtında Set Toplamaca",
-      "kanal": "Meepled",
-      "kanalId": "meepled",
-      "kanalUrl": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ",
-      "kategori": "kutu",
-      "url": "https://www.youtube.com/watch?v=xuqaQrP5lr0",
-      "kapak": "https://i.ytimg.com/vi/xuqaQrP5lr0/hqdefault.jpg",
-      "tarih": "2026-12-27T07:33:28.000Z"
     },
     {
       "id": "k7BC6TJ9Z1I",
@@ -597,17 +606,6 @@
       "tarih": "2026-12-23T16:00:35.000Z"
     },
     {
-      "id": "rufbqX5UobY",
-      "baslik": "TAZE ET | B43 | DIE VECNA DIE",
-      "kanal": "FRP Oynuyoruz",
-      "kanalId": "frp-oynuyoruz",
-      "kanalUrl": "https://www.youtube.com/channel/UCg3ehhLXkW3nFxIMbrqpDyA",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=rufbqX5UobY",
-      "kapak": "https://i.ytimg.com/vi/rufbqX5UobY/hqdefault.jpg",
-      "tarih": "2026-12-23T15:00:13.000Z"
-    },
-    {
       "id": "OPuAWlW-7zY",
       "baslik": "🩸 Kan ve Kontrat #30: Gümüş Kadeh'in Eşiğinde | D&D 5e Türkçe FRP",
       "kanal": "Leyami",
@@ -628,17 +626,6 @@
       "url": "https://www.youtube.com/watch?v=XgEMbsk-HSc",
       "kapak": "https://i.ytimg.com/vi/XgEMbsk-HSc/hqdefault.jpg",
       "tarih": "2026-12-22T14:00:07.000Z"
-    },
-    {
-      "id": "5eCE0RVGnYk",
-      "baslik": "Zindan ve Zindanlar Bölüm 84 | Skandal",
-      "kanal": "PurpleGob",
-      "kanalId": "purplegob",
-      "kanalUrl": "https://www.youtube.com/channel/UCVh50vH1XuIMG5Ob8Ps8QCA",
-      "kategori": "oturum",
-      "url": "https://www.youtube.com/watch?v=5eCE0RVGnYk",
-      "kapak": "https://i.ytimg.com/vi/5eCE0RVGnYk/hqdefault.jpg",
-      "tarih": "2026-12-21T21:46:54.000Z"
     },
     {
       "id": "Y85aLAIJ9Ec",
