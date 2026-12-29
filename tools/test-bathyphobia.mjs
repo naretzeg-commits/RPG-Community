@@ -40,6 +40,7 @@ for (const role of ['hydrophone', 'machinist', 'observer']) {
 // 5. Kritik DOM ID'leri mevcut.
 const requiredIds = [
   'roleModal',
+  'archiveModal',
   'missionHud',
   'mhGoal',
   'mhGear',
@@ -76,12 +77,30 @@ assert.ok(html.includes('e.exposure>=.38') && html.includes('e.exposure>=.52'), 
 assert.ok(html.includes('SAĞ DÖNÜŞ · YARIM KALAN SEFER'), 'V8 erken tahliye temiz başlığı eksik');
 assert.ok(html.includes('Maruziyet baskısı +%15') && html.includes('o.exposure>.2?1.15:1'), 'Makinist +%15 kart/kod tutarlılığı eksik');
 
-// 9. Yeni eklenen metinlerde AI-slop yok.
+// 9. V9 Sefer Arşivi, 3 yükseliş olayı ve rol bazlı kabin tepkileri.
+assert.ok(html.includes('data-archive') && html.includes('function openArchiveModal()'), 'V9 Sefer Arşivi UI/JS eksik');
+assert.ok(html.includes('unlockedEndings') && html.includes('maxDepth'), 'V9 arşiv şeması (unlockedEndings/maxDepth) eksik');
+const v9AscentEvents = ['a_decompression_groan', 'a_shadow_sonar', 'a_surface_static'];
+for (const ev of v9AscentEvents) {
+  assert.ok(html.includes(`{id:"${ev}"`), `Eksik V9 yükseliş olayı: ${ev}`);
+}
+const rvIdx = html.indexOf('var ROLE_VOICE={');
+assert.ok(rvIdx >= 0, 'ROLE_VOICE tablosu eksik');
+const rvBlock = html.slice(rvIdx, html.indexOf('function W(', rvIdx));
+for (const role of ['hydrophone', 'machinist', 'observer']) {
+  assert.ok(rvBlock.includes(`${role}:{`), `ROLE_VOICE içinde rol eksik: ${role}`);
+}
+for (const key of ['depth_10912', 'first_crack', 'first_fault', 'retreat_start']) {
+  assert.ok((rvBlock.match(new RegExp(`\\b${key}:`, 'g')) || []).length === 3, `ROLE_VOICE ${key} 3 rol için tanımlı değil`);
+}
+
+// 10. Yeni eklenen metinlerde AI-slop yok.
 const SLOP_RE = /fısıl|gölge|yankılan|kadim|gizemli|esrarengiz|\baura\b/i;
 const newBlocks = [
   html.slice(html.indexOf('d_shallow_valve:{id:"d_shallow_valve"'), html.indexOf('d_thermocline_drift:{')),
   html.slice(html.indexOf('<dt>I &nbsp;·&nbsp; Görevli Kartı</dt>'), html.indexOf('<dt>U &nbsp;·&nbsp; Ekipman')),
   html.slice(html.indexOf('{id:"t_thermocline_fog"'), html.indexOf('{id:"b_deep_silence"')),
+  rvBlock,
 ];
 for (const block of newBlocks) {
   assert.ok(block.length > 20, 'Kontrol bloğu bulunamadı');
