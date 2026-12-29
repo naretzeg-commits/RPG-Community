@@ -758,6 +758,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('.wasm') || url.pathname.endsWith('.pck') || url.pathname.includes('/araclar/ilk-oyun/ucuncu-tabak/')) return;
 
   // Filtreler tarayıcıda uygulanır. Her arama için aynı sayfayı tekrar saklama.
   const bulten = req.mode === 'navigate' && url.pathname === new URL('./bulten/', self.registration.scope).pathname;

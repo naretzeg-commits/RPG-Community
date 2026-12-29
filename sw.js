@@ -1,5 +1,5 @@
-// RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: rpg-community-20261225).
-const CACHE = 'rpg-community-20261225';
+// RPG Community çevrimdışı önbellek servisi (otomatik sürümlü: rpg-community-20261229).
+const CACHE = 'rpg-community-20261229';
 const ONBELLEK = ['./', './page.css', './araclar/', './bestiyer/', './kulupler/', './duyurular/', './data/arama-indeks.json'];
 const BULTEN = [
   "./bulten/",
@@ -38,6 +38,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('.wasm') || url.pathname.endsWith('.pck') || url.pathname.includes('/araclar/ilk-oyun/ucuncu-tabak/')) return;
 
   // Filtreler tarayıcıda uygulanır. Her arama için aynı sayfayı tekrar saklama.
   const bulten = req.mode === 'navigate' && url.pathname === new URL('./bulten/', self.registration.scope).pathname;

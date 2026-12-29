@@ -978,6 +978,7 @@ if (typeof window !== 'undefined') {
   const yaz = t => { document.getElementById('m').textContent = t; document.getElementById('c').style.display = 'none' }
   addEventListener('contextmenu', e => e.preventDefault())
   try {
+    if (true && location.protocol === 'file:') return yaz('Bu dosya doğrudan klasörden değil, site üzerinden açılmalı.')
     const eksik = Engine.getMissingFeatures({ threads: false })
     if (eksik.length || !window.DecompressionStream) return yaz('Bu tarayıcı oyunu açamıyor (' + (eksik.join(', ') || 'çok eski sürüm') + '). Güncel Brave, Chrome veya Edge ile dene.')
     const ac = async id => {
@@ -988,7 +989,7 @@ if (typeof window !== 'undefined') {
     const veri = {}
     for (const f of []) veri[f] = await ac(f)
     const asil = window.fetch.bind(window), ad = u => String(u && u.url || u).split('/').pop().split('?')[0]
-    window.fetch = (u, o) => { const f = ad(u); return veri[f] ? Promise.resolve(new Response(veri[f], { headers: { 'Content-Type': f.endsWith('wasm') ? 'application/wasm' : 'application/octet-stream' } })) : asil(u, o) }
+    window.fetch = (u, o) => { const f = ad(u); return veri[f] ? Promise.resolve(new Response(veri[f], { headers: { 'Content-Type': f.endsWith('wasm') ? 'application/wasm' : 'application/octet-stream' } })) : asil(u, o).catch(() => asil(u, Object.assign({}, o, { cache: 'no-store' }))) }
     if (window.AudioWorklet) { const a = AudioWorklet.prototype.addModule
       AudioWorklet.prototype.addModule = function (u, o) { const f = ad(u); return a.call(this, veri[f] ? 'data:text/javascript;base64,' + btoa(new TextDecoder().decode(veri[f])) : u, o) } }
     const cubuk = document.querySelector('#c i')
