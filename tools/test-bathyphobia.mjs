@@ -67,11 +67,21 @@ for (const m of rangeMatches) {
   assert.ok(minD < maxD, `Geçersiz derinlik aralığı: minD=${minD} >= maxD=${maxD}`);
 }
 
-// 8. Yeni eklenen metinlerde AI-slop yok.
+// 8. V8 yeni derinlik olayları, son eşikleri ve Makinist kart/kod tutarlılığı.
+const v8Events = ['t_thermocline_fog', 'o_hull_bolt_ping', 'm_abyssal_shear', 'm_hull_choir_hum'];
+for (const ev of v8Events) {
+  assert.ok(html.includes(`{id:"${ev}"`), `Eksik V8 derinlik olayı: ${ev}`);
+}
+assert.ok(html.includes('e.exposure>=.38') && html.includes('e.exposure>=.52'), 'V8 son eşikleri eksik');
+assert.ok(html.includes('SAĞ DÖNÜŞ · YARIM KALAN SEFER'), 'V8 erken tahliye temiz başlığı eksik');
+assert.ok(html.includes('Maruziyet baskısı +%15') && html.includes('o.exposure>.2?1.15:1'), 'Makinist +%15 kart/kod tutarlılığı eksik');
+
+// 9. Yeni eklenen metinlerde AI-slop yok.
 const SLOP_RE = /fısıl|gölge|yankılan|kadim|gizemli|esrarengiz|\baura\b/i;
 const newBlocks = [
   html.slice(html.indexOf('d_shallow_valve:{id:"d_shallow_valve"'), html.indexOf('d_thermocline_drift:{')),
   html.slice(html.indexOf('<dt>I &nbsp;·&nbsp; Görevli Kartı</dt>'), html.indexOf('<dt>U &nbsp;·&nbsp; Ekipman')),
+  html.slice(html.indexOf('{id:"t_thermocline_fog"'), html.indexOf('{id:"b_deep_silence"')),
 ];
 for (const block of newBlocks) {
   assert.ok(block.length > 20, 'Kontrol bloğu bulunamadı');
