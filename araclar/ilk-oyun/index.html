@@ -194,11 +194,19 @@ function oyunuAc({ ad, sistem, url }) {
     cerceve.title = `${ad} — ${sistem}`;
     cerceve.allow = 'fullscreen; autoplay';
     cerceve.allowFullscreen = true;
+    cerceve.addEventListener('load', () => {
+      cerceve.focus();
+      cerceve.contentWindow?.focus?.();
+    });
     kutu.append(cerceve);
   }
   sarici.scrollIntoView({ behavior: 'smooth', block: 'center' });
   kutu.querySelector('iframe')?.focus();
 }
+
+document.addEventListener('fullscreenchange', () => {
+  kutu?.querySelector('iframe')?.focus();
+});
 
 kartlar.forEach((kart) => {
   kart.addEventListener('click', (e) => {
