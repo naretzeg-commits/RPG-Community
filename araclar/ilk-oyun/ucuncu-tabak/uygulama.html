@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><title>Üçüncü Tabak</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="icon" href="data:,">
-<style>html,body{margin:0;height:100%;background:#04070b;overflow:hidden}canvas{display:block;outline:none}
+<style>html,body{margin:0;height:100%;background:#04070b;overflow:hidden}html,body,canvas{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}canvas{display:block;outline:none}
 #y{position:fixed;inset:0;display:grid;place-content:center;gap:14px;color:#9fb6cc;font:18px/1.5 Consolas,monospace;text-align:center;background:#04070b;padding:24px}
 #c{width:260px;height:3px;background:#16222e;margin:auto}#c i{display:block;height:100%;width:0;background:#6f8fb0}</style></head>
 <body><canvas id="canvas" tabindex="0"></canvas>
@@ -978,7 +978,6 @@ if (typeof window !== 'undefined') {
   const yaz = t => { document.getElementById('m').textContent = t; document.getElementById('c').style.display = 'none' }
   addEventListener('contextmenu', e => e.preventDefault())
   try {
-    if (true && matchMedia('(hover: none) and (pointer: coarse)').matches) return yaz('Bu oyun klavye ve fareyle oynanıyor. Bilgisayardan açman gerekiyor.')
     const eksik = Engine.getMissingFeatures({ threads: false })
     if (eksik.length || !window.DecompressionStream) return yaz('Bu tarayıcı oyunu açamıyor (' + (eksik.join(', ') || 'çok eski sürüm') + '). Güncel Brave, Chrome veya Edge ile dene.')
     const ac = async id => {
@@ -993,7 +992,7 @@ if (typeof window !== 'undefined') {
     if (window.AudioWorklet) { const a = AudioWorklet.prototype.addModule
       AudioWorklet.prototype.addModule = function (u, o) { const f = ad(u); return a.call(this, veri[f] ? 'data:text/javascript;base64,' + btoa(new TextDecoder().decode(veri[f])) : u, o) } }
     const cubuk = document.querySelector('#c i')
-    await new Engine({"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14778156,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"emscriptenPoolSize":8,"godotPoolSize":4}).startGame({ onProgress: (a, b) => { if (b) cubuk.style.width = 100 * a / b + '%' } })
+    await new Engine({"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14789948,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"emscriptenPoolSize":8,"godotPoolSize":4}).startGame({ onProgress: (a, b) => { if (b) cubuk.style.width = 100 * a / b + '%' } })
     const son = Date.now() + 60000 // oyun golgelendiricileri isitinca hazir der
     document.getElementById('m').textContent = 'Lambalar yakılıyor'
     while (!window.hazir && Date.now() < son) cubuk.style.width = 100 * (window.isit || 0) / 17 + '%', await new Promise(r => setTimeout(r, 50))
