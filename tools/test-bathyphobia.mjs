@@ -95,7 +95,37 @@ for (const key of ['depth_10912', 'first_crack', 'first_fault', 'retreat_start']
 }
 assert.ok(html.includes('PANİK (d20)') && html.includes('t&&W(t,5.2)') && html.includes('#rollStrip{position:fixed;right:14px;bottom:56px;'), 'V9.1 panik etiketi / roleSay / rollStrip düzeltmeleri eksik');
 
-// 10. Yeni eklenen metinlerde AI-slop yok.
+// 10. V9.2 hata avı regresyon testleri (tüm 7 son, yükseliş olayı limiti, modal tuş kilidi, Yn kapanışı, CANLI SİCİL panik formatı, #mhCard blur).
+assert.ok(html.includes('cause:l?n:"",endingId:n,'), 'rp() endingId döndürmüyor (sağ dönüş sonları arşive işlenmez)');
+assert.ok(html.includes('n.eventCount>=(u.s.returning?20:16)'), 'Yükseliş olay limiti 16da takılıyor');
+assert.ok(html.includes('if((Ae("archiveModal")&&!Ae("archiveModal").hidden)||(Ae("roleModal")&&!Ae("roleModal").hidden))return;'), 'Modal açıkken tuş sızıntısı koruması eksik');
+assert.ok(html.includes('closeRoleModal(),closeArchiveModal(),'), 'Ekran değişiminde (Yn) modal kapanışı eksik');
+assert.ok(html.includes('PANİK: ${r.label||""}'), 'CANLI SİCİL panik zarı formatı eksik');
+assert.ok(html.includes('Ae("mhCard").blur();'), '#mhCard tıklama sonrası blur eksik');
+
+// 11. Tüm save() stat anahtarları ve mh()/dp() çalışma zamanı testi (sağ dönüş + ölüm sonları dahil).
+const validStats = new Set(statKeys);
+for (const m of html.matchAll(/\.save\("([^"]+)"/g)) {
+  assert.ok(validStats.has(m[1]), `Geçersiz save() stat anahtarı: ${m[1]}`);
+}
+{
+  const s0 = html.indexOf('var fh="bathyphobia_cosmic_v4"');
+  const s1 = html.indexOf('function fp(', s0);
+  const store = new Map();
+  const mockLS = { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) };
+  const sb = { module: { exports: {} }, window: { localStorage: mockLS } };
+  vm.runInNewContext(html.slice(s0, s1) + '; module.exports = { fh, mh, dp };', sb);
+  const { mh, dp } = sb.module.exports;
+  dp({ role: 'machinist', name: 'A. Karaca', code: '07-M', outcome: 'SAĞ DÖNÜŞ', death: false, retreated: true, cause: '', endingId: 'retreat', depth: 11200, dilemmas: {}, scars: [] }, mockLS);
+  dp({ role: 'observer', name: 'S. Yalçın', code: '07-G', outcome: 'KURTARMA TUTANAĞI', death: false, retreated: false, cause: '', endingId: 'up', depth: 15800, dilemmas: {}, scars: [] }, mockLS);
+  dp({ role: 'hydrophone', name: 'N. Erdem', code: '07-B', outcome: 'GÖVDE ÇÖKÜŞÜ', death: true, retreated: false, cause: 'crush', endingId: 'crush', depth: 14100, dilemmas: {}, scars: [] }, mockLS);
+  const mem = mh(mockLS);
+  assert.strictEqual(mem.count, 3);
+  assert.strictEqual(mem.maxDepth, 15800);
+  assert.strictEqual(JSON.stringify(mem.unlockedEndings), '["retreat","up","crush"]');
+}
+
+// 12. Yeni eklenen metinlerde AI-slop yok.
 const SLOP_RE = /fısıl|gölge|yankılan|kadim|gizemli|esrarengiz|\baura\b/i;
 const newBlocks = [
   html.slice(html.indexOf('d_shallow_valve:{id:"d_shallow_valve"'), html.indexOf('d_thermocline_drift:{')),
