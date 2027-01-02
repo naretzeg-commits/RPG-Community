@@ -1,8 +1,60 @@
 {
-  "guncelleme": "2027-01-02T03:54:06.168Z",
+  "guncelleme": "2027-01-02T12:44:33.599Z",
   "haberler": [
     {
+      "id": "kayip-rihtim-1",
+      "baslik": "2027’nin İlk Meteor Yağmuru Geliyor: Quadrantidler için Geri Sayım Başladı",
+      "ozet": "Yeni yılın ilk büyük gökyüzü olaylarından biri olan Quadrantid meteor yağmuru için geri sayım başladı. Her yıl ocak ayının ilk günlerinde gerçekleşen gök olayı, 2027’de 3-4 Ocak gecesi en yüksek etkinliğine ul…",
+      "url": "https://kayiprihtim.com/haber/2027nin-ilk-meteor-yagmuru-geliyor/",
+      "gorsel": "https://cdn.kayiprihtim.com/wp-content/uploads/2027/01/2027nin-Ilk-Meteor-Yagmuru-Quadrantidler.jpg",
+      "tarih": "2027-01-02T12:32:52.000Z",
+      "kaynak": "Kayıp Rıhtım",
+      "kaynakId": "kayip-rihtim",
+      "kaynakUrl": "https://kayiprihtim.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
       "id": "merlinin-kazani-1",
+      "baslik": "The Witcher 4 Teknoloji Demosu Yapay Zekayla Oyuna Uyarlandı",
+      "ozet": "Bir içerik üreticisi, yapay zekayı kullanarak, The Witcher 4 teknoloji demosu için bir oyun uyarlaması yarattı. Sonucun ise dikkat çekici olduğunu söyleyelim.",
+      "url": "https://www.merlininkazani.com/the-witcher-4-teknoloji-demosu-yapay-zekayla-oyuna-uyarlandi-haber-265566",
+      "gorsel": "https://www.merlininkazani.com/social-image/article/265566.jpg",
+      "tarih": "2027-01-02T11:36:00.000Z",
+      "kaynak": "Merlin'in Kazanı",
+      "kaynakId": "merlinin-kazani",
+      "kaynakUrl": "https://www.merlininkazani.com/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-1",
+      "baslik": "Ahsoka 2. Sezon Son Fragmanı Yayınlandı: Galakside Savaş Başlıyor",
+      "ozet": "Ahsoka 2. sezon son fragmanında Anakin Skywalker, Büyük Amiral Thrawn ve Jedi sırları öne çıkıyor. Dizi 20 Ocak 2027'de Disney+'ta. Ahsoka 2. Sezon Son Fragmanı Yayınlandı: Galakside Savaş Başlıyor ilk olarak…",
+      "url": "https://frpnet.net/haberler/dizi-haberleri/ahsoka-2-sezon-son-fragman",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2027/01/ahsoka-tano-ikinci-sezon.jpg",
+      "tarih": "2027-01-02T10:09:41.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "frpnet-2",
+      "baslik": "Skyblivion Çıkış Tarihi Açıklandı: Oblivion 21 Yıl Sonra Geri Dönüyor",
+      "ozet": "Oblivion'ı Skyrim motoruyla yeniden yaratan ücretsiz Skyblivion modu 20 Mart 2027'de çıkıyor. İşte modun içeriği ve oynamak için gerekenler. Skyblivion Çıkış Tarihi Açıklandı: Oblivion 21 Yıl Sonra Geri Dönüyo…",
+      "url": "https://frpnet.net/haberler/oyun-haberleri/skyblivion-cikis-tarihi-20-mart-2027",
+      "gorsel": "https://frpnet.net/wp-content/uploads/2027/01/skyblivion-imparatorluk-sarayi.jpg",
+      "tarih": "2027-01-02T09:38:46.000Z",
+      "kaynak": "FRPNET",
+      "kaynakId": "frpnet",
+      "kaynakUrl": "https://frpnet.net/",
+      "tur": "Portal",
+      "sehir": "Ulusal"
+    },
+    {
+      "id": "merlinin-kazani-2",
       "baslik": "The Elder Scrolls 6 Project Helix Çıkışına Yetişebilir Mi?",
       "ozet": "Her ne kadar Jason Schreier ve Jez Corden tarafından The Elder Scrolls 6 çıkış aralığı 2029 olarak iddia edilse de, Microsoft 2028 yılı için zorlayabilir gibi.",
       "url": "https://www.merlininkazani.com/the-elder-scrolls-6-project-helix-cikisina-yetisebilir-mi-haber-265554",
@@ -28,7 +80,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-1",
+      "id": "kayip-rihtim-2",
       "baslik": "Eleştirmenleri Tatmin Etmeyen Yeni Bilimkurgu Dizisi Listelere Hükmetmeye Devam Ediyor",
       "ozet": "Ridley Scott’ın yapımcıları arasında yer aldığı Blade Runner 2099, Prime Video’daki prömiyerinin üzerinden bir ayı aşkın süre geçmiş olmasına Rotten Tomatoes’un popüler diziler listesinde 16. sırada yer almayı…",
       "url": "https://kayiprihtim.com/haber/blade-runner-2099-guncel-izlenmeler/",
@@ -41,7 +93,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-1",
+      "id": "frpnet-3",
       "baslik": "Kahramanının Bir At Arabası Olduğu Aksiyon RPG Arcanocalypse Geliyor",
       "ozet": "Arcanocalypse, Türkçe dil desteğiyle 1 Mart 2027'de Steam'e geliyor. Zırhlı at arabasıyla savaştığımız aksiyon RPG'nin ücretsiz demosu yenilendi. Kahramanının Bir At Arabası Olduğu Aksiyon RPG Arcanocalypse Ge…",
       "url": "https://frpnet.net/haberler/oyun-haberleri/at-arabasi-arcanocalypse-turkce-aksiyon-rpg",
@@ -67,7 +119,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "kayip-rihtim-2",
+      "id": "kayip-rihtim-3",
       "baslik": "60 Yıllık Bilimkurgu Evreninde Büyük Savaşın Fitili Yeniden Ateşleniyor: İşte Yeni Fragman",
       "ozet": "Disney+, Ahsoka dizisinin 2. sezonundan final fragmanını paylaştı. Rosario Dawson’ın Ahsoka Tano, Hayden Christensen’ın ise Anakin Skywalker rolüyle geri döndüğü yeni sezon, Büyük Amiral Thrawn’ın (Lars Mikkel…",
       "url": "https://kayiprihtim.com/haber/ahsoka-2-sezon-yeni-fragman/",
@@ -80,7 +132,7 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-2",
+      "id": "frpnet-4",
       "baslik": "D&D Çizgi Dizisi Metal Minyatürlerle Oyun Masalarına Dönüyor",
       "ozet": "Sirius Dice, 1980’lerin D&D çizgi dizisinden 13 karakteri iki metal minyatür setinde topluyor. Setlerin Şubat 2027’de çıkması bekleniyor. D&D Çizgi Dizisi Metal Minyatürlerle Oyun Masalarına Dönüyor ilk olarak…",
       "url": "https://frpnet.net/haberler/oyun-haberleri/dnd-cizgi-dizisi-metal-minyatur-setleri",
@@ -93,25 +145,12 @@
       "sehir": "Ulusal"
     },
     {
-      "id": "frpnet-3",
+      "id": "frpnet-5",
       "baslik": "Müzik Evrensel Değil, Sınıfsaldır",
       "ozet": "Müzik evrensel değil, sınıfsaldır. Bugün Viyana Filarmoni Orkestrası’nın geleneksel Yeni Yıl Konseri’ni televizyonda izliyordum. Konserin hemen başında ekranda üç kelime belirdi: Presented by Rolex. Neden Role…",
       "url": "https://frpnet.net/blog/kayra-keri-kupcu/muzik-evrensel-degil-sinifsaldir",
       "gorsel": "https://frpnet.net/wp-content/uploads/2027/01/klasik-muzik-keman-1024x682.jpg",
       "tarih": "2027-01-01T11:59:10.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-4",
-      "baslik": "Devrilmiş Ağacın Ardındaki Lanet: From Evrenini Çözen Karanlık Masal",
-      "ozet": "Bilimkurgu deneylerini ve klasik vampir klişelerini bir kenara bırakın; From kasabası, gerçekliği bükebilen iki kadim perinin kurallarını koyduğu bir Feywild satranç tahtası. Tılsımları aşan dev oyuncaklardan…",
-      "url": "https://frpnet.net/makaleler/devrilmis-agacin-ardindaki-lanet-from-evrenini-cozen-karanlik-masal",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2027/01/image1.jpg",
-      "tarih": "2027-01-01T09:02:42.000Z",
       "kaynak": "FRPNET",
       "kaynakId": "frpnet",
       "kaynakUrl": "https://frpnet.net/",
@@ -128,19 +167,6 @@
       "kaynak": "Fantastik Canavarlar",
       "kaynakId": "fantastik-canavarlar",
       "kaynakUrl": "https://fantastikcanavarlar.com/",
-      "tur": "Portal",
-      "sehir": "Ulusal"
-    },
-    {
-      "id": "frpnet-5",
-      "baslik": "FRPNET Ailesinin 2026 Yılı En İyileri Seçildi!",
-      "ozet": "Her yıl yaptığımız üzere, bu yıl da FRPNET Ailesi olarak yılın en iyilerini seçme zamanı geldi. Sinemadan, edebiyata, oyunlardan, anime serilerine kadar birçok kategoride seçtiklerimizi sizler için listeledik.…",
-      "url": "https://frpnet.net/haberler/frpnet-ailesinin-2026-yili-en-iyileri-secildi",
-      "gorsel": "https://frpnet.net/wp-content/uploads/2026/12/brandon-sanderson-ruzgar-ve-hakikat-667x1024.jpg",
-      "tarih": "2026-12-31T14:00:00.000Z",
-      "kaynak": "FRPNET",
-      "kaynakId": "frpnet",
-      "kaynakUrl": "https://frpnet.net/",
       "tur": "Portal",
       "sehir": "Ulusal"
     },
@@ -329,6 +355,17 @@
   ],
   "videolar": [
     {
+      "id": "WzSSQnABJ74",
+      "baslik": "Boys…!? #warhammer40k #shorts #viral",
+      "kanal": "Titusinyt",
+      "kanalId": "titusinyt",
+      "kanalUrl": "https://www.youtube.com/channel/UC7lInRHM0OV4oXgbWKSdkNQ",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=WzSSQnABJ74",
+      "kapak": "https://i.ytimg.com/vi/WzSSQnABJ74/hqdefault.jpg",
+      "tarih": "2027-01-02T08:16:37.000Z"
+    },
+    {
       "id": "2ckUSJld8gU",
       "baslik": "🩸 Kan ve Kontrat #31: Kırık Mühürler | D&D 5e Türkçe FRP",
       "kanal": "Leyami",
@@ -338,6 +375,39 @@
       "url": "https://www.youtube.com/watch?v=2ckUSJld8gU",
       "kapak": "https://i.ytimg.com/vi/2ckUSJld8gU/hqdefault.jpg",
       "tarih": "2027-01-01T21:08:48.000Z"
+    },
+    {
+      "id": "LgyYhkguXaA",
+      "baslik": "Bi doktor olmadığın kalmıştı",
+      "kanal": "Zifirikaranlık Hikayeler",
+      "kanalId": "zifirikaranlik",
+      "kanalUrl": "https://www.youtube.com/@zifirikaranlikhikayeler",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=LgyYhkguXaA",
+      "kapak": "https://i.ytimg.com/vi/LgyYhkguXaA/hqdefault.jpg",
+      "tarih": "2027-01-01T18:36:03.000Z"
+    },
+    {
+      "id": "FUDo75rMA-c",
+      "baslik": "Hadi \"Toy Battle\" Oynayalım! 🦖⚔️",
+      "kanal": "Meepled",
+      "kanalId": "meepled",
+      "kanalUrl": "https://www.youtube.com/channel/UC3jZWPB_Yk0q5kFIMGoXlbQ",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=FUDo75rMA-c",
+      "kapak": "https://i.ytimg.com/vi/FUDo75rMA-c/hqdefault.jpg",
+      "tarih": "2027-01-01T18:09:58.000Z"
+    },
+    {
+      "id": "932NeVGI4hg",
+      "baslik": "Ratatuka: Son Kaptan | Kutu Açılışı 🐭🏴‍☠️",
+      "kanal": "Masadaki Kutu",
+      "kanalId": "masadaki-kutu",
+      "kanalUrl": "https://www.youtube.com/channel/UCMUDpKoMqRdZRlpzg2mUBDA",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=932NeVGI4hg",
+      "kapak": "https://i.ytimg.com/vi/932NeVGI4hg/hqdefault.jpg",
+      "tarih": "2027-01-01T15:07:11.000Z"
     },
     {
       "id": "7Ed4ULDqMoc",
@@ -351,6 +421,160 @@
       "tarih": "2027-01-01T14:38:21.000Z"
     },
     {
+      "id": "dWXfX9AlPhM",
+      "baslik": "Demirhaneden Zindana… Boynumuzda Tasma ⛓️ | Kızıl Ay 7. Bölüm | Hibernia · Daggerheart Türkçe FRP",
+      "kanal": "Hibernia",
+      "kanalId": "hibernia",
+      "kanalUrl": "https://www.youtube.com/channel/UCBulGxjbj08hfbKJHuo8AoA",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=dWXfX9AlPhM",
+      "kapak": "https://i.ytimg.com/vi/dWXfX9AlPhM/hqdefault.jpg",
+      "tarih": "2027-01-01T14:00:07.000Z"
+    },
+    {
+      "id": "v3FxdBNExjM",
+      "baslik": "Star Wars vs Warhammer: Hangi Gemi Daha Devasa? #bilimkurgu #uzay #shorts",
+      "kanal": "Engizitör Kelemvor",
+      "kanalId": "engizitor-kelemvor",
+      "kanalUrl": "https://www.youtube.com/channel/UCznvaheOfZG29ZcJBNU5Hwg",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=v3FxdBNExjM",
+      "kapak": "https://i.ytimg.com/vi/v3FxdBNExjM/hqdefault.jpg",
+      "tarih": "2027-01-01T13:45:01.000Z"
+    },
+    {
+      "id": "j6HJs_8fSaI",
+      "baslik": "Vampire: The Masquerade (Dark Ages) - Hedeby Geceleri - S1B9 -Çiçekler Açarken (FRP Türkçe)",
+      "kanal": "Takım Elbiseli St",
+      "kanalId": "takim-elbiseli-st",
+      "kanalUrl": "https://www.youtube.com/channel/UCruuaPBu4Vbz-fRM2_Kkofg",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=j6HJs_8fSaI",
+      "kapak": "https://i.ytimg.com/vi/j6HJs_8fSaI/hqdefault.jpg",
+      "tarih": "2027-01-01T12:02:37.000Z"
+    },
+    {
+      "id": "IKPlpATc45o",
+      "baslik": "Bazıları Batman diyor... 🦇 - #dnd #dungeonsanddragons #türkçednd #ttrpg #komik #shorts",
+      "kanal": "Roll 101",
+      "kanalId": "roll-101",
+      "kanalUrl": "https://www.youtube.com/channel/UCSNlV2pVWLk7CdIay-khwgw",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=IKPlpATc45o",
+      "kapak": "https://i.ytimg.com/vi/IKPlpATc45o/hqdefault.jpg",
+      "tarih": "2027-01-01T12:00:20.000Z"
+    },
+    {
+      "id": "AvnPV5gzumQ",
+      "baslik": "2026'da En Çok Oynadığımız 10 Kutu Oyunu Falan",
+      "kanal": "Keepers of Fun",
+      "kanalId": "keepers-of-fun",
+      "kanalUrl": "https://www.youtube.com/channel/UCu_bHID0cdvtnzEj5kq4gmg",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=AvnPV5gzumQ",
+      "kapak": "https://i.ytimg.com/vi/AvnPV5gzumQ/hqdefault.jpg",
+      "tarih": "2026-12-31T09:15:25.000Z"
+    },
+    {
+      "id": "rkM9-gq8cP0",
+      "baslik": "ŞİŞEDE BİR YÜZ VAR | B44 | DIE VECNA DIE",
+      "kanal": "FRP Oynuyoruz",
+      "kanalId": "frp-oynuyoruz",
+      "kanalUrl": "https://www.youtube.com/channel/UCg3ehhLXkW3nFxIMbrqpDyA",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=rkM9-gq8cP0",
+      "kapak": "https://i.ytimg.com/vi/rkM9-gq8cP0/hqdefault.jpg",
+      "tarih": "2026-12-30T15:00:11.000Z"
+    },
+    {
+      "id": "KP5TYn_eLrQ",
+      "baslik": "FRP | 5. Bölüm 1. Parça | The Second Voyage",
+      "kanal": "DM4DnD",
+      "kanalId": "dm4dnd",
+      "kanalUrl": "https://www.youtube.com/channel/UCIKLc25O7OY3bxP68OtloaA",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=KP5TYn_eLrQ",
+      "kapak": "https://i.ytimg.com/vi/KP5TYn_eLrQ/hqdefault.jpg",
+      "tarih": "2026-12-29T18:30:29.000Z"
+    },
+    {
+      "id": "1mfv1vvR35w",
+      "baslik": "Dalga-Tutan Efsanesi (Türkçe D&D) | Sonsuzluğun Yankıları - Bölüm 7",
+      "kanal": "Shadowstar Chronicles",
+      "kanalId": "shadowstar-chronicles",
+      "kanalUrl": "https://www.youtube.com/channel/UC3JOY6VaC8I9GWR0iloq-NQ",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=1mfv1vvR35w",
+      "kapak": "https://i.ytimg.com/vi/1mfv1vvR35w/hqdefault.jpg",
+      "tarih": "2026-12-29T17:00:10.000Z"
+    },
+    {
+      "id": "AaQ5wzFdUr4",
+      "baslik": "Dünya Ruben'e Güvenme ve toplanmayan ekip günü 👀🔥👀🔥 #DungeonsandDragons",
+      "kanal": "Gezginler Kulübü",
+      "kanalId": "gezginler-kulubu",
+      "kanalUrl": "https://www.youtube.com/channel/UC2O0uwOskF-XJb3J9p2yK_w",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=AaQ5wzFdUr4",
+      "kapak": "https://i.ytimg.com/vi/AaQ5wzFdUr4/hqdefault.jpg",
+      "tarih": "2026-12-29T16:06:09.000Z"
+    },
+    {
+      "id": "Ff-FVYy-E4w",
+      "baslik": "Zindan ve Zindanlar Bölüm 85 | Nefret",
+      "kanal": "PurpleGob",
+      "kanalId": "purplegob",
+      "kanalUrl": "https://www.youtube.com/channel/UCVh50vH1XuIMG5Ob8Ps8QCA",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=Ff-FVYy-E4w",
+      "kapak": "https://i.ytimg.com/vi/Ff-FVYy-E4w/hqdefault.jpg",
+      "tarih": "2026-12-28T22:40:10.000Z"
+    },
+    {
+      "id": "AHQEhdXlZOo",
+      "baslik": "Aanres | Grayhaven #14 D&D 5.5e",
+      "kanal": "Blazedyr",
+      "kanalId": "blazedyr",
+      "kanalUrl": "https://www.youtube.com/channel/UCWgYHvvUazJkbK_VnyU4NUQ",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=AHQEhdXlZOo",
+      "kapak": "https://i.ytimg.com/vi/AHQEhdXlZOo/hqdefault.jpg",
+      "tarih": "2026-12-28T09:43:02.000Z"
+    },
+    {
+      "id": "TuCDFTFHLv8",
+      "baslik": "Konuk: Tolga Şenel (Sinema, Video Oyunlar ve Kutu Oyunları)",
+      "kanal": "Seyirci Notları",
+      "kanalId": "seyirci-notlari",
+      "kanalUrl": "https://www.youtube.com/channel/UC4aAZtEHwUENxB8yW35zrDQ",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=TuCDFTFHLv8",
+      "kapak": "https://i.ytimg.com/vi/TuCDFTFHLv8/hqdefault.jpg",
+      "tarih": "2026-12-26T06:45:02.000Z"
+    },
+    {
+      "id": "pZy7tJtWPnA",
+      "baslik": "Kuralca Hafif, Hakemce Ağır: Mörk Borg, Shadowdark, OSR",
+      "kanal": "Savaş Masası",
+      "kanalId": "savas-masasi",
+      "kanalUrl": "https://www.youtube.com/channel/UC8r3aBLL_cjJ_WQI8lGD0-w",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=pZy7tJtWPnA",
+      "kapak": "https://i.ytimg.com/vi/pZy7tJtWPnA/hqdefault.jpg",
+      "tarih": "2026-12-25T18:23:36.000Z"
+    },
+    {
+      "id": "Bq4rTk-EwN4",
+      "baslik": "Friyas'ın Karanlık Sırları #16: Lanetli Mızrak | Türkçe DnD 5e",
+      "kanal": "Napıyosun? DnD",
+      "kanalId": "napiyosun-dnd",
+      "kanalUrl": "https://www.youtube.com/channel/UC1xgremTmrMkxlA4KWYFIng",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=Bq4rTk-EwN4",
+      "kapak": "https://i.ytimg.com/vi/Bq4rTk-EwN4/hqdefault.jpg",
+      "tarih": "2026-12-25T16:30:28.000Z"
+    },
+    {
       "id": "ggP9Ii3kUo4",
       "baslik": "Soylular? - D&D - Son Adım - Act 3 - Bölüm 8",
       "kanal": "alpisala D&D",
@@ -360,6 +584,72 @@
       "url": "https://www.youtube.com/watch?v=ggP9Ii3kUo4",
       "kapak": "https://i.ytimg.com/vi/ggP9Ii3kUo4/hqdefault.jpg",
       "tarih": "2026-12-25T15:00:08.000Z"
+    },
+    {
+      "id": "-QDE6GXHMaQ",
+      "baslik": "Undaunted North Africa Oynanış - Senaryo - The Hammer (Ciddi Kural Hataları ve Bol Eğlence İçerir 😂)",
+      "kanal": "GameSensei",
+      "kanalId": "gamesensei",
+      "kanalUrl": "https://www.youtube.com/channel/UCk3uWKFkR-wg7zN580Q_h2A",
+      "kategori": "kutu",
+      "url": "https://www.youtube.com/watch?v=-QDE6GXHMaQ",
+      "kapak": "https://i.ytimg.com/vi/-QDE6GXHMaQ/hqdefault.jpg",
+      "tarih": "2026-12-25T14:45:33.000Z"
+    },
+    {
+      "id": "DVh1yN-16g4",
+      "baslik": "Gece Sohbetleri",
+      "kanal": "SanatAyısı FRP",
+      "kanalId": "sanatayisi-frp",
+      "kanalUrl": "https://www.youtube.com/channel/UCagoRQNjT3VbRBfzWJzB1wA",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=DVh1yN-16g4",
+      "kapak": "https://i.ytimg.com/vi/DVh1yN-16g4/hqdefault.jpg",
+      "tarih": "2026-12-24T21:29:03.000Z"
+    },
+    {
+      "id": "dbJrevW6etM",
+      "baslik": "Warhammer Extinguished Flame mehmet niye oynatıyor belli değil bölümü RPG/FRP",
+      "kanal": "NeonateRPG",
+      "kanalId": "neonaterpg",
+      "kanalUrl": "https://www.youtube.com/channel/UC0bB5u4_LRBkJGbT1Q4zRLg",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=dbJrevW6etM",
+      "kapak": "https://i.ytimg.com/vi/dbJrevW6etM/hqdefault.jpg",
+      "tarih": "2026-12-24T18:35:53.000Z"
+    },
+    {
+      "id": "kopx2H0WS-Q",
+      "baslik": "SOLAR NEDİR? DND YARATIKLARI TANIYALIM",
+      "kanal": "AloraL",
+      "kanalId": "aloral",
+      "kanalUrl": "https://www.youtube.com/channel/UCsauj-6d_OHpJNVt-JBDlsA",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=kopx2H0WS-Q",
+      "kapak": "https://i.ytimg.com/vi/kopx2H0WS-Q/hqdefault.jpg",
+      "tarih": "2026-12-24T17:00:10.000Z"
+    },
+    {
+      "id": "VDuz_GKxV84",
+      "baslik": "D&D 2024: Sihirli Silahı Olmayan Savaşçıya İyi ve Kötü Haber",
+      "kanal": "Charisma Check",
+      "kanalId": "charisma-check",
+      "kanalUrl": "https://www.youtube.com/channel/UCTH8zKy08VOKEax7R1tU8Eg",
+      "kategori": "rehber",
+      "url": "https://www.youtube.com/watch?v=VDuz_GKxV84",
+      "kapak": "https://i.ytimg.com/vi/VDuz_GKxV84/hqdefault.jpg",
+      "tarih": "2026-12-23T16:00:35.000Z"
+    },
+    {
+      "id": "Y85aLAIJ9Ec",
+      "baslik": "\"Üstümdekini Çıkarmak İstiyorum\" | Shadows of Suzail (D&D 5.5e) | Klip: 20",
+      "kanal": "+2 Intelligence",
+      "kanalId": "plus2-intelligence",
+      "kanalUrl": "https://www.youtube.com/channel/UCWyjUzoau2iJQvX9ZXWMF3w",
+      "kategori": "oturum",
+      "url": "https://www.youtube.com/watch?v=Y85aLAIJ9Ec",
+      "kapak": "https://i.ytimg.com/vi/Y85aLAIJ9Ec/hqdefault.jpg",
+      "tarih": "2026-12-20T12:25:37.000Z"
     }
   ],
   "kaynakSayisi": {
